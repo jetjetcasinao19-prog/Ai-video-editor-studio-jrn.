@@ -119,6 +119,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2027-01-11 Mon | 8:00 PM | Tue Jan 12, 9:00 AM | How it Started | TikTok | How did one assassination become a WORLD WAR? | content/posts/2026-11-30-world-war-1-ottomanvox.md | ready |
 | 2027-01-12 Tue | 7:00 PM | Wed Jan 13, 8:00 AM | How it Started | Instagram Reels | One assassination. Four years of world war. | content/posts/2026-11-30-world-war-1-ottomanvox.md | ready |
 | 2027-01-12 Tue | 8:00 PM | Wed Jan 13, 9:00 AM | How it Started | Facebook Reels | How one assassination in Sarajevo led to World War I | content/posts/2026-11-30-world-war-1-ottomanvox.md | ready |
+| 2027-01-13 Wed | 7:00 PM | Thu Jan 14, 8:00 AM | How it Started | YouTube Shorts | How Hannibal Beat Rome at Cannae (216 BC) | content/posts/2026-11-30-cannae-ottomanvox.md | ready |
+| 2027-01-13 Wed | 8:00 PM | Thu Jan 14, 9:00 AM | How it Started | TikTok | Rome was UNSTOPPABLE... until Hannibal | content/posts/2026-11-30-cannae-ottomanvox.md | ready |
+| 2027-01-14 Thu | 7:00 PM | Fri Jan 15, 8:00 AM | How it Started | Instagram Reels | Rome was unstoppable. Then came Hannibal. | content/posts/2026-11-30-cannae-ottomanvox.md | ready |
+| 2027-01-14 Thu | 8:00 PM | Fri Jan 15, 9:00 AM | How it Started | Facebook Reels | How Hannibal beat Rome at Cannae | content/posts/2026-11-30-cannae-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the

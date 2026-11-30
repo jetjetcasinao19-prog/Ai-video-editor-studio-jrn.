@@ -1,0 +1,416 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "Rome was once considered unstoppable, but in 216 BC, one commander made the impossible happen. His name was Hannibal Barca. Leading the Carthaginian army, Hannibal marched against Rome with a bold strategy that would change military history. At the Battle of Cannae, Rome sent a massive army to crush him. But Hannibal had other plans. He allowed the Roman forces to push forward while his army gradually surrounded them. What followed became one of the most famous military victories in ancient history.",
+ "words": [
+  {
+   "w": "Rome",
+   "start": 0.1,
+   "end": 0.36
+  },
+  {
+   "w": "was",
+   "start": 0.36,
+   "end": 0.6
+  },
+  {
+   "w": "once",
+   "start": 0.6,
+   "end": 1
+  },
+  {
+   "w": "considered",
+   "start": 1,
+   "end": 1.58
+  },
+  {
+   "w": "unstoppable,",
+   "start": 1.58,
+   "end": 3.28
+  },
+  {
+   "w": "but",
+   "start": 3.28,
+   "end": 3.32
+  },
+  {
+   "w": "in",
+   "start": 3.32,
+   "end": 3.56
+  },
+  {
+   "w": "216",
+   "start": 3.56,
+   "end": 4.28
+  },
+  {
+   "w": "BC,",
+   "start": 4.28,
+   "end": 4.74
+  },
+  {
+   "w": "one",
+   "start": 4.74,
+   "end": 5.56
+  },
+  {
+   "w": "commander",
+   "start": 5.56,
+   "end": 6.04
+  },
+  {
+   "w": "made",
+   "start": 6.04,
+   "end": 6.44
+  },
+  {
+   "w": "the",
+   "start": 6.44,
+   "end": 6.66
+  },
+  {
+   "w": "impossible",
+   "start": 6.66,
+   "end": 7.18
+  },
+  {
+   "w": "happen.",
+   "start": 7.18,
+   "end": 7.72
+  },
+  {
+   "w": "His",
+   "start": 8.6,
+   "end": 8.74
+  },
+  {
+   "w": "name",
+   "start": 8.74,
+   "end": 9.08
+  },
+  {
+   "w": "was",
+   "start": 9.08,
+   "end": 9.48
+  },
+  {
+   "w": "Hannibal",
+   "start": 9.48,
+   "end": 9.9
+  },
+  {
+   "w": "Barca.",
+   "start": 9.9,
+   "end": 11.12
+  },
+  {
+   "w": "Leading",
+   "start": 11.12,
+   "end": 11.4
+  },
+  {
+   "w": "the",
+   "start": 11.4,
+   "end": 11.62
+  },
+  {
+   "w": "Carthaginian",
+   "start": 11.62,
+   "end": 12.26
+  },
+  {
+   "w": "army,",
+   "start": 12.26,
+   "end": 13.04
+  },
+  {
+   "w": "Hannibal",
+   "start": 13.04,
+   "end": 13.26
+  },
+  {
+   "w": "marched",
+   "start": 13.26,
+   "end": 13.7
+  },
+  {
+   "w": "against",
+   "start": 13.7,
+   "end": 14.06
+  },
+  {
+   "w": "Rome",
+   "start": 14.06,
+   "end": 14.44
+  },
+  {
+   "w": "with",
+   "start": 14.44,
+   "end": 14.6
+  },
+  {
+   "w": "a",
+   "start": 14.6,
+   "end": 14.76
+  },
+  {
+   "w": "bold",
+   "start": 14.76,
+   "end": 15.16
+  },
+  {
+   "w": "strategy",
+   "start": 15.16,
+   "end": 15.72
+  },
+  {
+   "w": "that",
+   "start": 15.72,
+   "end": 15.98
+  },
+  {
+   "w": "would",
+   "start": 15.98,
+   "end": 16.12
+  },
+  {
+   "w": "change",
+   "start": 16.12,
+   "end": 16.66
+  },
+  {
+   "w": "military",
+   "start": 16.66,
+   "end": 17.22
+  },
+  {
+   "w": "history.",
+   "start": 17.22,
+   "end": 18.52
+  },
+  {
+   "w": "At",
+   "start": 18.52,
+   "end": 18.62
+  },
+  {
+   "w": "the",
+   "start": 18.62,
+   "end": 18.72
+  },
+  {
+   "w": "Battle",
+   "start": 18.72,
+   "end": 18.96
+  },
+  {
+   "w": "of",
+   "start": 18.96,
+   "end": 19.18
+  },
+  {
+   "w": "Cannae,",
+   "start": 19.18,
+   "end": 19.98
+  },
+  {
+   "w": "Rome",
+   "start": 19.98,
+   "end": 20.22
+  },
+  {
+   "w": "sent",
+   "start": 20.22,
+   "end": 20.48
+  },
+  {
+   "w": "a",
+   "start": 20.48,
+   "end": 20.64
+  },
+  {
+   "w": "massive",
+   "start": 20.64,
+   "end": 21.18
+  },
+  {
+   "w": "army",
+   "start": 21.18,
+   "end": 21.48
+  },
+  {
+   "w": "to",
+   "start": 21.48,
+   "end": 21.7
+  },
+  {
+   "w": "crush",
+   "start": 21.7,
+   "end": 22.06
+  },
+  {
+   "w": "him.",
+   "start": 22.06,
+   "end": 22.9
+  },
+  {
+   "w": "But",
+   "start": 22.9,
+   "end": 23.04
+  },
+  {
+   "w": "Hannibal",
+   "start": 23.04,
+   "end": 23.42
+  },
+  {
+   "w": "had",
+   "start": 23.42,
+   "end": 23.84
+  },
+  {
+   "w": "other",
+   "start": 23.84,
+   "end": 24.06
+  },
+  {
+   "w": "plans.",
+   "start": 24.06,
+   "end": 25.18
+  },
+  {
+   "w": "He",
+   "start": 25.18,
+   "end": 25.26
+  },
+  {
+   "w": "allowed",
+   "start": 25.26,
+   "end": 25.58
+  },
+  {
+   "w": "the",
+   "start": 25.58,
+   "end": 25.76
+  },
+  {
+   "w": "Roman",
+   "start": 25.76,
+   "end": 26.02
+  },
+  {
+   "w": "forces",
+   "start": 26.06,
+   "end": 26.5
+  },
+  {
+   "w": "to",
+   "start": 26.5,
+   "end": 26.72
+  },
+  {
+   "w": "push",
+   "start": 26.72,
+   "end": 27.04
+  },
+  {
+   "w": "forward",
+   "start": 27.04,
+   "end": 27.48
+  },
+  {
+   "w": "while",
+   "start": 27.48,
+   "end": 27.96
+  },
+  {
+   "w": "his",
+   "start": 27.96,
+   "end": 28.22
+  },
+  {
+   "w": "army",
+   "start": 28.22,
+   "end": 28.58
+  },
+  {
+   "w": "gradually",
+   "start": 28.58,
+   "end": 29.26
+  },
+  {
+   "w": "surrounded",
+   "start": 29.26,
+   "end": 29.82
+  },
+  {
+   "w": "them.",
+   "start": 29.82,
+   "end": 30.84
+  },
+  {
+   "w": "What",
+   "start": 30.84,
+   "end": 30.98
+  },
+  {
+   "w": "followed",
+   "start": 30.98,
+   "end": 31.4
+  },
+  {
+   "w": "became",
+   "start": 31.4,
+   "end": 31.76
+  },
+  {
+   "w": "one",
+   "start": 31.76,
+   "end": 31.96
+  },
+  {
+   "w": "of",
+   "start": 31.96,
+   "end": 32.08
+  },
+  {
+   "w": "the",
+   "start": 32.08,
+   "end": 32.16
+  },
+  {
+   "w": "most",
+   "start": 32.16,
+   "end": 32.38
+  },
+  {
+   "w": "famous",
+   "start": 32.38,
+   "end": 32.94
+  },
+  {
+   "w": "military",
+   "start": 32.94,
+   "end": 33.48
+  },
+  {
+   "w": "victories",
+   "start": 33.48,
+   "end": 33.98
+  },
+  {
+   "w": "in",
+   "start": 33.98,
+   "end": 34.3
+  },
+  {
+   "w": "ancient",
+   "start": 34.3,
+   "end": 34.86
+  },
+  {
+   "w": "history.",
+   "start": 34.86,
+   "end": 35.42
+  }
+ ]
+}

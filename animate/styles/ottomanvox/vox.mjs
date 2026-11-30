@@ -569,8 +569,9 @@ export function dolly(ctx, u, W, H, layers, cam = {}) {
 
 // ---------- timeline ruler ----------
 // years = [{ y: 1554, text: 'Busbecq', k }] placed on a ruler from y0 to y1.
+// o.fmt formats a year (BC dates: pass negative years and o.fmt = y => y < 0 ? -y + ' BC' : 'AD ' + y).
 export function timeline(ctx, x, y, w, from, to, k, marks = [], o = {}) {
-  const X = yr => x + (yr - from) / (to - from) * w, kk = clamp(k);
+  const X = yr => x + (yr - from) / (to - from) * w, kk = clamp(k), F = o.fmt || String;
   ctx.save();
   ctx.strokeStyle = VP.ink; ctx.lineWidth = 5; ctx.lineCap = 'round';
   ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w * kk, y); ctx.stroke();
@@ -579,14 +580,14 @@ export function timeline(ctx, x, y, w, from, to, k, marks = [], o = {}) {
     const px = X(yr); if (px > x + w * kk) break;
     const big = yr % (step * 5) === 0;
     ctx.lineWidth = big ? 4 : 2; ctx.beginPath(); ctx.moveTo(px, y - (big ? 18 : 9)); ctx.lineTo(px, y + (big ? 18 : 9)); ctx.stroke();
-    if (big) { ctx.font = FONT.mono(24); ctx.fillStyle = VP.inkSoft; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(String(yr), px, y + 26); }
+    if (big) { ctx.font = FONT.mono(24); ctx.fillStyle = VP.inkSoft; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(F(yr), px, y + 26); }
   }
   for (const m of marks) {
     const mk = m.k ?? 1; if (mk <= 0) continue;
     const px = X(m.y), p = ease.outBack(clamp(mk / 0.5));
     ctx.save(); ctx.translate(px, y); ctx.scale(p, p);
     ctx.fillStyle = m.color || VP.red; ctx.beginPath(); ctx.arc(0, 0, 14, 0, TAU); ctx.fill(); ctx.strokeStyle = VP.cream; ctx.lineWidth = 4; ctx.stroke();
-    ctx.font = FONT.head(46); ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillStyle = VP.ink; ctx.fillText(String(m.y), 0, -28);
+    ctx.font = FONT.head(46); ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillStyle = VP.ink; ctx.fillText(F(m.y), 0, -28);
     if (m.text) { ctx.font = FONT.mono(24); ctx.fillStyle = VP.inkSoft; ctx.fillText(m.text.toUpperCase(), 0, -82); }
     ctx.restore();
   }

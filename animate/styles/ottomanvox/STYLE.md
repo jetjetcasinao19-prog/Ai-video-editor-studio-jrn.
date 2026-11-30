@@ -84,7 +84,7 @@ const cam = S.v.fly([{ at: 0, center: [10, 40], span: 110 }, { at: 2.2, center: 
 S.v.CITIES   // 'Istanbul', 'Vienna', 'New York', 'Kitty Hawk'… usable anywhere a [lon, lat] goes (add new ones in geo.mjs)
 S.v.REGIONS  // ottomanEmpire, romanEmpire, austriaHungary, centralPowers, allies, mongolEmpire, britishEmpire, eu
              // (today's countries standing in for old borders — say "roughly" on screen)
-S.v.timeline(ctx, x, y, w, 1550, 1650, k, [{ y: 1593, text: 'Leiden', k }])
+S.v.timeline(ctx, x, y, w, 1550, 1650, k, [{ y: 1593, text: 'Leiden', k }], { step: 10, fmt })   // BC: negative years + fmt: y => y < 0 ? -y + ' BC' : 'AD ' + y
 S.v.dolly(ctx, [{ z: 3, blur: 4, draw }, { z: 1, draw }, { z: 0.6, blur: 3, draw }], { from: [x, y, zoom], to: [x, y, zoom], a, b })
 S.v.chapter(ctx, 2, 'The *crash*', k)
 S.v.highlight(ctx, x, y, w, h, k) · S.v.circle(ctx, x, y, rx, ry, k) · S.v.arrow(ctx, x0, y0, x1, y1, k)
