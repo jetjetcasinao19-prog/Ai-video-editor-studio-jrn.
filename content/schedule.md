@@ -115,6 +115,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2027-01-09 Sat | 8:00 PM | Sun Jan 10, 9:00 AM | How it Started | TikTok | Video games began in a SCIENCE LAB | content/posts/2026-11-30-video-games-ottomanvox.md | ready |
 | 2027-01-10 Sun | 7:00 PM | Mon Jan 11, 8:00 AM | How it Started | Instagram Reels | A glowing dot. A science lab. | content/posts/2026-11-30-video-games-ottomanvox.md | ready |
 | 2027-01-10 Sun | 8:00 PM | Mon Jan 11, 9:00 AM | How it Started | Facebook Reels | Video games began in a science lab | content/posts/2026-11-30-video-games-ottomanvox.md | ready |
+| 2027-01-11 Mon | 7:00 PM | Tue Jan 12, 8:00 AM | How it Started | YouTube Shorts | One Assassination Started World War I (Sarajevo, 1914) | content/posts/2026-11-30-world-war-1-ottomanvox.md | ready |
+| 2027-01-11 Mon | 8:00 PM | Tue Jan 12, 9:00 AM | How it Started | TikTok | How did one assassination become a WORLD WAR? | content/posts/2026-11-30-world-war-1-ottomanvox.md | ready |
+| 2027-01-12 Tue | 7:00 PM | Wed Jan 13, 8:00 AM | How it Started | Instagram Reels | One assassination. Four years of world war. | content/posts/2026-11-30-world-war-1-ottomanvox.md | ready |
+| 2027-01-12 Tue | 8:00 PM | Wed Jan 13, 9:00 AM | How it Started | Facebook Reels | How one assassination in Sarajevo led to World War I | content/posts/2026-11-30-world-war-1-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the

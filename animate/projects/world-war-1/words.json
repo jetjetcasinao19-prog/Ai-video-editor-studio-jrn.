@@ -1,0 +1,671 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "One assassination changed the course of world history. But how did the death of one man turn a European crisis into a world war? The story begins in 1914, when Europe was already divided by rival empires, nationalism, and competing alliances. On June 28, Archduke Franz Ferdinand, heir to the Austro-Hungarian throne, was assassinated in Sarajevo by Gavrilo Princip. Austria-Hungary blamed Serbia and declared war on July 28. Then the alliances and decisions of major powers pulled more countries into the conflict. Germany declared war on Russia and France. Britain entered the war on August 4 after Germany invaded Belgium. What began as a regional crisis had become World War I. The conflict lasted until 1918 and reshaped borders, governments, and the future of nations around the world. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "One",
+   "start": 0,
+   "end": 0.36
+  },
+  {
+   "w": "assassination",
+   "start": 0.36,
+   "end": 1.18
+  },
+  {
+   "w": "changed",
+   "start": 1.18,
+   "end": 1.84
+  },
+  {
+   "w": "the",
+   "start": 1.84,
+   "end": 2.06
+  },
+  {
+   "w": "course",
+   "start": 2.06,
+   "end": 2.52
+  },
+  {
+   "w": "of",
+   "start": 2.52,
+   "end": 2.78
+  },
+  {
+   "w": "world",
+   "start": 2.78,
+   "end": 3.18
+  },
+  {
+   "w": "history.",
+   "start": 3.18,
+   "end": 3.68
+  },
+  {
+   "w": "But",
+   "start": 4.62,
+   "end": 4.74
+  },
+  {
+   "w": "how",
+   "start": 4.74,
+   "end": 4.9
+  },
+  {
+   "w": "did",
+   "start": 4.9,
+   "end": 5.08
+  },
+  {
+   "w": "the",
+   "start": 5.08,
+   "end": 5.2
+  },
+  {
+   "w": "death",
+   "start": 5.2,
+   "end": 5.5
+  },
+  {
+   "w": "of",
+   "start": 5.5,
+   "end": 5.66
+  },
+  {
+   "w": "one",
+   "start": 5.66,
+   "end": 5.96
+  },
+  {
+   "w": "man",
+   "start": 5.96,
+   "end": 6.36
+  },
+  {
+   "w": "turn",
+   "start": 6.36,
+   "end": 6.78
+  },
+  {
+   "w": "a",
+   "start": 6.78,
+   "end": 6.94
+  },
+  {
+   "w": "European",
+   "start": 6.94,
+   "end": 7.48
+  },
+  {
+   "w": "crisis",
+   "start": 7.48,
+   "end": 7.96
+  },
+  {
+   "w": "into",
+   "start": 7.96,
+   "end": 8.58
+  },
+  {
+   "w": "a",
+   "start": 8.58,
+   "end": 8.84
+  },
+  {
+   "w": "world",
+   "start": 8.84,
+   "end": 9.42
+  },
+  {
+   "w": "war?",
+   "start": 9.42,
+   "end": 10.2
+  },
+  {
+   "w": "The",
+   "start": 10.84,
+   "end": 11
+  },
+  {
+   "w": "story",
+   "start": 11,
+   "end": 11.28
+  },
+  {
+   "w": "begins",
+   "start": 11.28,
+   "end": 11.74
+  },
+  {
+   "w": "in",
+   "start": 11.74,
+   "end": 12.04
+  },
+  {
+   "w": "1914,",
+   "start": 12.04,
+   "end": 12.8
+  },
+  {
+   "w": "when",
+   "start": 12.8,
+   "end": 13.72
+  },
+  {
+   "w": "Europe",
+   "start": 13.72,
+   "end": 13.98
+  },
+  {
+   "w": "was",
+   "start": 13.98,
+   "end": 14.18
+  },
+  {
+   "w": "already",
+   "start": 14.18,
+   "end": 14.54
+  },
+  {
+   "w": "divided",
+   "start": 14.54,
+   "end": 14.98
+  },
+  {
+   "w": "by",
+   "start": 14.98,
+   "end": 15.26
+  },
+  {
+   "w": "rival",
+   "start": 15.26,
+   "end": 15.7
+  },
+  {
+   "w": "empires,",
+   "start": 15.7,
+   "end": 16.76
+  },
+  {
+   "w": "nationalism,",
+   "start": 16.92,
+   "end": 17.76
+  },
+  {
+   "w": "and",
+   "start": 17.76,
+   "end": 17.9
+  },
+  {
+   "w": "competing",
+   "start": 17.9,
+   "end": 18.44
+  },
+  {
+   "w": "alliances.",
+   "start": 18.44,
+   "end": 20.26
+  },
+  {
+   "w": "On",
+   "start": 20.26,
+   "end": 20.38
+  },
+  {
+   "w": "June",
+   "start": 20.38,
+   "end": 20.7
+  },
+  {
+   "w": "28,",
+   "start": 20.7,
+   "end": 21.78
+  },
+  {
+   "w": "Archduke",
+   "start": 21.78,
+   "end": 22.36
+  },
+  {
+   "w": "Franz",
+   "start": 22.36,
+   "end": 22.84
+  },
+  {
+   "w": "Ferdinand,",
+   "start": 22.84,
+   "end": 23.9
+  },
+  {
+   "w": "heir",
+   "start": 23.86,
+   "end": 24.02
+  },
+  {
+   "w": "to",
+   "start": 24.02,
+   "end": 24.18
+  },
+  {
+   "w": "the",
+   "start": 24.18,
+   "end": 24.32
+  },
+  {
+   "w": "Austro-Hungarian",
+   "start": 24.32,
+   "end": 25.2
+  },
+  {
+   "w": "throne,",
+   "start": 25.2,
+   "end": 26.1
+  },
+  {
+   "w": "was",
+   "start": 26.1,
+   "end": 26.22
+  },
+  {
+   "w": "assassinated",
+   "start": 26.22,
+   "end": 26.88
+  },
+  {
+   "w": "in",
+   "start": 26.88,
+   "end": 27.24
+  },
+  {
+   "w": "Sarajevo",
+   "start": 27.24,
+   "end": 27.82
+  },
+  {
+   "w": "by",
+   "start": 27.82,
+   "end": 28.34
+  },
+  {
+   "w": "Gavrilo",
+   "start": 28.34,
+   "end": 28.84
+  },
+  {
+   "w": "Princip.",
+   "start": 28.84,
+   "end": 29.76
+  },
+  {
+   "w": "Austria-Hungary",
+   "start": 30.54,
+   "end": 31.3
+  },
+  {
+   "w": "blamed",
+   "start": 31.3,
+   "end": 31.72
+  },
+  {
+   "w": "Serbia",
+   "start": 31.72,
+   "end": 32.2
+  },
+  {
+   "w": "and",
+   "start": 32.2,
+   "end": 32.74
+  },
+  {
+   "w": "declared",
+   "start": 32.74,
+   "end": 33.14
+  },
+  {
+   "w": "war",
+   "start": 33.14,
+   "end": 33.52
+  },
+  {
+   "w": "on",
+   "start": 33.52,
+   "end": 33.88
+  },
+  {
+   "w": "July",
+   "start": 33.88,
+   "end": 34.14
+  },
+  {
+   "w": "28.",
+   "start": 34.14,
+   "end": 35.18
+  },
+  {
+   "w": "Then",
+   "start": 35.96,
+   "end": 36.22
+  },
+  {
+   "w": "the",
+   "start": 36.22,
+   "end": 36.48
+  },
+  {
+   "w": "alliances",
+   "start": 36.48,
+   "end": 36.9
+  },
+  {
+   "w": "and",
+   "start": 36.9,
+   "end": 37.26
+  },
+  {
+   "w": "decisions",
+   "start": 37.26,
+   "end": 37.64
+  },
+  {
+   "w": "of",
+   "start": 37.64,
+   "end": 37.94
+  },
+  {
+   "w": "major",
+   "start": 37.94,
+   "end": 38.3
+  },
+  {
+   "w": "powers",
+   "start": 38.3,
+   "end": 38.72
+  },
+  {
+   "w": "pulled",
+   "start": 38.72,
+   "end": 39.16
+  },
+  {
+   "w": "more",
+   "start": 39.16,
+   "end": 39.52
+  },
+  {
+   "w": "countries",
+   "start": 39.52,
+   "end": 40.02
+  },
+  {
+   "w": "into",
+   "start": 40.02,
+   "end": 40.34
+  },
+  {
+   "w": "the",
+   "start": 40.34,
+   "end": 40.48
+  },
+  {
+   "w": "conflict.",
+   "start": 40.48,
+   "end": 41.42
+  },
+  {
+   "w": "Germany",
+   "start": 41.9,
+   "end": 42.26
+  },
+  {
+   "w": "declared",
+   "start": 42.26,
+   "end": 42.68
+  },
+  {
+   "w": "war",
+   "start": 42.68,
+   "end": 42.98
+  },
+  {
+   "w": "on",
+   "start": 42.98,
+   "end": 43.18
+  },
+  {
+   "w": "Russia",
+   "start": 43.18,
+   "end": 43.5
+  },
+  {
+   "w": "and",
+   "start": 43.5,
+   "end": 43.82
+  },
+  {
+   "w": "France.",
+   "start": 43.82,
+   "end": 44.78
+  },
+  {
+   "w": "Britain",
+   "start": 45.12,
+   "end": 45.4
+  },
+  {
+   "w": "entered",
+   "start": 45.4,
+   "end": 45.78
+  },
+  {
+   "w": "the",
+   "start": 45.78,
+   "end": 45.96
+  },
+  {
+   "w": "war",
+   "start": 45.96,
+   "end": 46.18
+  },
+  {
+   "w": "on",
+   "start": 46.18,
+   "end": 46.4
+  },
+  {
+   "w": "August",
+   "start": 46.4,
+   "end": 46.78
+  },
+  {
+   "w": "4",
+   "start": 46.78,
+   "end": 47.12
+  },
+  {
+   "w": "after",
+   "start": 47.12,
+   "end": 47.78
+  },
+  {
+   "w": "Germany",
+   "start": 47.78,
+   "end": 48.28
+  },
+  {
+   "w": "invaded",
+   "start": 48.28,
+   "end": 48.72
+  },
+  {
+   "w": "Belgium.",
+   "start": 48.72,
+   "end": 49.62
+  },
+  {
+   "w": "What",
+   "start": 50.24,
+   "end": 50.34
+  },
+  {
+   "w": "began",
+   "start": 50.34,
+   "end": 50.76
+  },
+  {
+   "w": "as",
+   "start": 50.76,
+   "end": 51
+  },
+  {
+   "w": "a",
+   "start": 51,
+   "end": 51.16
+  },
+  {
+   "w": "regional",
+   "start": 51.16,
+   "end": 51.54
+  },
+  {
+   "w": "crisis",
+   "start": 51.54,
+   "end": 52.12
+  },
+  {
+   "w": "had",
+   "start": 52.12,
+   "end": 52.56
+  },
+  {
+   "w": "become",
+   "start": 52.56,
+   "end": 53.04
+  },
+  {
+   "w": "World",
+   "start": 53.04,
+   "end": 53.68
+  },
+  {
+   "w": "War",
+   "start": 53.68,
+   "end": 54.14
+  },
+  {
+   "w": "I.",
+   "start": 54.14,
+   "end": 54.4
+  },
+  {
+   "w": "The",
+   "start": 55.6,
+   "end": 55.72
+  },
+  {
+   "w": "conflict",
+   "start": 55.72,
+   "end": 56
+  },
+  {
+   "w": "lasted",
+   "start": 56,
+   "end": 56.52
+  },
+  {
+   "w": "until",
+   "start": 56.52,
+   "end": 56.86
+  },
+  {
+   "w": "1918",
+   "start": 56.86,
+   "end": 57.6
+  },
+  {
+   "w": "and",
+   "start": 57.6,
+   "end": 58.56
+  },
+  {
+   "w": "reshaped",
+   "start": 58.56,
+   "end": 59.18
+  },
+  {
+   "w": "borders,",
+   "start": 59.18,
+   "end": 60.38
+  },
+  {
+   "w": "governments,",
+   "start": 60.38,
+   "end": 61.2
+  },
+  {
+   "w": "and",
+   "start": 61.2,
+   "end": 61.32
+  },
+  {
+   "w": "the",
+   "start": 61.32,
+   "end": 61.44
+  },
+  {
+   "w": "future",
+   "start": 61.44,
+   "end": 61.66
+  },
+  {
+   "w": "of",
+   "start": 61.66,
+   "end": 61.88
+  },
+  {
+   "w": "nations",
+   "start": 61.88,
+   "end": 62.28
+  },
+  {
+   "w": "around",
+   "start": 62.28,
+   "end": 62.9
+  },
+  {
+   "w": "the",
+   "start": 62.9,
+   "end": 63.26
+  },
+  {
+   "w": "world.",
+   "start": 63.26,
+   "end": 64.14
+  },
+  {
+   "w": "Every",
+   "start": 65.06,
+   "end": 65.38
+  },
+  {
+   "w": "legend",
+   "start": 65.38,
+   "end": 65.84
+  },
+  {
+   "w": "has",
+   "start": 65.84,
+   "end": 66.38
+  },
+  {
+   "w": "a",
+   "start": 66.38,
+   "end": 66.48
+  },
+  {
+   "w": "beginning.",
+   "start": 66.48,
+   "end": 66.78
+  }
+ ]
+}
