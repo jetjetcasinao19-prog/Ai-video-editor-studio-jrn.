@@ -1,0 +1,536 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "Before the stars, before the planets, before even the galaxies, there was no universe as we know it. Scientists believe that around 13.8 billion years ago, the universe began expanding from an extremely hot and dense state. This idea became known as the Big Bang Theory. As the universe expanded, it cooled. Particles formed, followed by atoms, stars, and eventually entire galaxies. But here's the mystery. What caused the Big Bang? And what, if anything, existed before it? Scientists are still searching for answers. The story of everything we know may have started with an event we still don't fully understand. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "Before",
+   "start": 0.14,
+   "end": 0.34
+  },
+  {
+   "w": "the",
+   "start": 0.34,
+   "end": 0.6
+  },
+  {
+   "w": "stars,",
+   "start": 0.6,
+   "end": 1.58
+  },
+  {
+   "w": "before",
+   "start": 1.58,
+   "end": 1.7
+  },
+  {
+   "w": "the",
+   "start": 1.7,
+   "end": 1.94
+  },
+  {
+   "w": "planets,",
+   "start": 1.94,
+   "end": 3.1
+  },
+  {
+   "w": "before",
+   "start": 3.1,
+   "end": 3.26
+  },
+  {
+   "w": "even",
+   "start": 3.26,
+   "end": 3.72
+  },
+  {
+   "w": "the",
+   "start": 3.72,
+   "end": 3.96
+  },
+  {
+   "w": "galaxies,",
+   "start": 3.96,
+   "end": 5.56
+  },
+  {
+   "w": "there",
+   "start": 5.56,
+   "end": 5.62
+  },
+  {
+   "w": "was",
+   "start": 5.62,
+   "end": 5.88
+  },
+  {
+   "w": "no",
+   "start": 5.88,
+   "end": 6.12
+  },
+  {
+   "w": "universe",
+   "start": 6.12,
+   "end": 6.56
+  },
+  {
+   "w": "as",
+   "start": 6.56,
+   "end": 6.98
+  },
+  {
+   "w": "we",
+   "start": 6.98,
+   "end": 7.14
+  },
+  {
+   "w": "know",
+   "start": 7.14,
+   "end": 7.38
+  },
+  {
+   "w": "it.",
+   "start": 7.38,
+   "end": 7.62
+  },
+  {
+   "w": "Scientists",
+   "start": 9.04,
+   "end": 9.34
+  },
+  {
+   "w": "believe",
+   "start": 9.34,
+   "end": 9.84
+  },
+  {
+   "w": "that",
+   "start": 9.84,
+   "end": 10.04
+  },
+  {
+   "w": "around",
+   "start": 10.04,
+   "end": 10.38
+  },
+  {
+   "w": "13.8",
+   "start": 10.38,
+   "end": 11.62
+  },
+  {
+   "w": "billion",
+   "start": 11.62,
+   "end": 12.16
+  },
+  {
+   "w": "years",
+   "start": 12.16,
+   "end": 12.52
+  },
+  {
+   "w": "ago,",
+   "start": 12.52,
+   "end": 13.38
+  },
+  {
+   "w": "the",
+   "start": 13.38,
+   "end": 13.5
+  },
+  {
+   "w": "universe",
+   "start": 13.5,
+   "end": 13.86
+  },
+  {
+   "w": "began",
+   "start": 13.86,
+   "end": 14.22
+  },
+  {
+   "w": "expanding",
+   "start": 14.22,
+   "end": 14.84
+  },
+  {
+   "w": "from",
+   "start": 14.84,
+   "end": 15.26
+  },
+  {
+   "w": "an",
+   "start": 15.26,
+   "end": 15.38
+  },
+  {
+   "w": "extremely",
+   "start": 15.38,
+   "end": 15.88
+  },
+  {
+   "w": "hot",
+   "start": 15.88,
+   "end": 16.52
+  },
+  {
+   "w": "and",
+   "start": 16.52,
+   "end": 16.8
+  },
+  {
+   "w": "dense",
+   "start": 16.8,
+   "end": 17.3
+  },
+  {
+   "w": "state.",
+   "start": 17.3,
+   "end": 17.76
+  },
+  {
+   "w": "This",
+   "start": 18.6,
+   "end": 18.72
+  },
+  {
+   "w": "idea",
+   "start": 18.72,
+   "end": 19.14
+  },
+  {
+   "w": "became",
+   "start": 19.14,
+   "end": 19.52
+  },
+  {
+   "w": "known",
+   "start": 19.52,
+   "end": 19.88
+  },
+  {
+   "w": "as",
+   "start": 19.88,
+   "end": 20.24
+  },
+  {
+   "w": "the",
+   "start": 20.24,
+   "end": 20.44
+  },
+  {
+   "w": "Big",
+   "start": 20.44,
+   "end": 20.88
+  },
+  {
+   "w": "Bang",
+   "start": 20.88,
+   "end": 21.14
+  },
+  {
+   "w": "Theory.",
+   "start": 21.14,
+   "end": 22.06
+  },
+  {
+   "w": "As",
+   "start": 22.54,
+   "end": 22.64
+  },
+  {
+   "w": "the",
+   "start": 22.64,
+   "end": 22.78
+  },
+  {
+   "w": "universe",
+   "start": 22.78,
+   "end": 23.14
+  },
+  {
+   "w": "expanded,",
+   "start": 23.14,
+   "end": 24.22
+  },
+  {
+   "w": "it",
+   "start": 24.22,
+   "end": 24.26
+  },
+  {
+   "w": "cooled.",
+   "start": 24.26,
+   "end": 25.5
+  },
+  {
+   "w": "Particles",
+   "start": 25.5,
+   "end": 25.86
+  },
+  {
+   "w": "formed,",
+   "start": 25.86,
+   "end": 26.84
+  },
+  {
+   "w": "followed",
+   "start": 26.84,
+   "end": 26.98
+  },
+  {
+   "w": "by",
+   "start": 26.98,
+   "end": 27.26
+  },
+  {
+   "w": "atoms,",
+   "start": 27.26,
+   "end": 28.12
+  },
+  {
+   "w": "stars,",
+   "start": 28.12,
+   "end": 28.44
+  },
+  {
+   "w": "and",
+   "start": 28.44,
+   "end": 29.06
+  },
+  {
+   "w": "eventually",
+   "start": 29.06,
+   "end": 29.5
+  },
+  {
+   "w": "entire",
+   "start": 29.5,
+   "end": 30.46
+  },
+  {
+   "w": "galaxies.",
+   "start": 30.46,
+   "end": 31.12
+  },
+  {
+   "w": "But",
+   "start": 32.28,
+   "end": 32.38
+  },
+  {
+   "w": "here's",
+   "start": 32.38,
+   "end": 32.68
+  },
+  {
+   "w": "the",
+   "start": 32.68,
+   "end": 32.8
+  },
+  {
+   "w": "mystery.",
+   "start": 32.8,
+   "end": 34.02
+  },
+  {
+   "w": "What",
+   "start": 34.02,
+   "end": 34.16
+  },
+  {
+   "w": "caused",
+   "start": 34.16,
+   "end": 34.84
+  },
+  {
+   "w": "the",
+   "start": 34.84,
+   "end": 35.12
+  },
+  {
+   "w": "Big",
+   "start": 35.12,
+   "end": 35.44
+  },
+  {
+   "w": "Bang?",
+   "start": 35.44,
+   "end": 36.36
+  },
+  {
+   "w": "And",
+   "start": 36.36,
+   "end": 36.46
+  },
+  {
+   "w": "what,",
+   "start": 36.46,
+   "end": 37
+  },
+  {
+   "w": "if",
+   "start": 37,
+   "end": 37.24
+  },
+  {
+   "w": "anything,",
+   "start": 37.24,
+   "end": 38.04
+  },
+  {
+   "w": "existed",
+   "start": 38.04,
+   "end": 38.52
+  },
+  {
+   "w": "before",
+   "start": 38.52,
+   "end": 39.1
+  },
+  {
+   "w": "it?",
+   "start": 39.1,
+   "end": 39.4
+  },
+  {
+   "w": "Scientists",
+   "start": 40.32,
+   "end": 40.7
+  },
+  {
+   "w": "are",
+   "start": 40.7,
+   "end": 41.04
+  },
+  {
+   "w": "still",
+   "start": 41.04,
+   "end": 41.4
+  },
+  {
+   "w": "searching",
+   "start": 41.4,
+   "end": 41.9
+  },
+  {
+   "w": "for",
+   "start": 41.9,
+   "end": 42.12
+  },
+  {
+   "w": "answers.",
+   "start": 42.12,
+   "end": 42.44
+  },
+  {
+   "w": "The",
+   "start": 43.36,
+   "end": 43.48
+  },
+  {
+   "w": "story",
+   "start": 43.48,
+   "end": 43.86
+  },
+  {
+   "w": "of",
+   "start": 43.86,
+   "end": 44.04
+  },
+  {
+   "w": "everything",
+   "start": 44.04,
+   "end": 44.52
+  },
+  {
+   "w": "we",
+   "start": 44.52,
+   "end": 44.78
+  },
+  {
+   "w": "know",
+   "start": 44.78,
+   "end": 45.14
+  },
+  {
+   "w": "may",
+   "start": 45.14,
+   "end": 45.64
+  },
+  {
+   "w": "have",
+   "start": 45.64,
+   "end": 45.8
+  },
+  {
+   "w": "started",
+   "start": 45.8,
+   "end": 46.3
+  },
+  {
+   "w": "with",
+   "start": 46.3,
+   "end": 46.64
+  },
+  {
+   "w": "an",
+   "start": 46.64,
+   "end": 46.76
+  },
+  {
+   "w": "event",
+   "start": 46.76,
+   "end": 47.06
+  },
+  {
+   "w": "we",
+   "start": 47.06,
+   "end": 47.38
+  },
+  {
+   "w": "still",
+   "start": 47.38,
+   "end": 47.78
+  },
+  {
+   "w": "don't",
+   "start": 47.78,
+   "end": 48.18
+  },
+  {
+   "w": "fully",
+   "start": 48.18,
+   "end": 48.52
+  },
+  {
+   "w": "understand.",
+   "start": 48.52,
+   "end": 49.08
+  },
+  {
+   "w": "Every",
+   "start": 50.54,
+   "end": 50.72
+  },
+  {
+   "w": "legend",
+   "start": 50.72,
+   "end": 51.1
+  },
+  {
+   "w": "has",
+   "start": 51.1,
+   "end": 51.74
+  },
+  {
+   "w": "a",
+   "start": 51.74,
+   "end": 51.88
+  },
+  {
+   "w": "beginning.",
+   "start": 51.88,
+   "end": 52.18
+  }
+ ]
+}
