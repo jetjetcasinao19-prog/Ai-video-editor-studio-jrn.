@@ -1,0 +1,676 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "Imagine building a city that would eventually control one of the largest empires in history. But according to legend, its story began with two abandoned brothers. This is how Rome started. According to Roman mythology, twins named Romulus and Remus were abandoned near the Tiber River and raised by a she-wolf. As adults, they decided to build a city of their own. But the brothers argued, and Romulus eventually became the city's legendary founder. The traditional founding date was 753 BC. What started as a small settlement in central Italy gradually grew into a powerful kingdom, then a republic, and eventually an empire in 27 BC under Augustus. Rome would go on to shape law, architecture, language, and civilization for centuries. From a small settlement to a legendary empire, every legend has a beginning.",
+ "words": [
+  {
+   "w": "Imagine",
+   "start": 0.02,
+   "end": 0.46
+  },
+  {
+   "w": "building",
+   "start": 0.46,
+   "end": 0.84
+  },
+  {
+   "w": "a",
+   "start": 0.84,
+   "end": 1.1
+  },
+  {
+   "w": "city",
+   "start": 1.1,
+   "end": 1.34
+  },
+  {
+   "w": "that",
+   "start": 1.34,
+   "end": 1.72
+  },
+  {
+   "w": "would",
+   "start": 1.72,
+   "end": 1.84
+  },
+  {
+   "w": "eventually",
+   "start": 1.84,
+   "end": 2.32
+  },
+  {
+   "w": "control",
+   "start": 2.32,
+   "end": 2.94
+  },
+  {
+   "w": "one",
+   "start": 2.94,
+   "end": 3.18
+  },
+  {
+   "w": "of",
+   "start": 3.18,
+   "end": 3.32
+  },
+  {
+   "w": "the",
+   "start": 3.32,
+   "end": 3.44
+  },
+  {
+   "w": "largest",
+   "start": 3.44,
+   "end": 4.04
+  },
+  {
+   "w": "empires",
+   "start": 4.04,
+   "end": 4.7
+  },
+  {
+   "w": "in",
+   "start": 4.7,
+   "end": 5.02
+  },
+  {
+   "w": "history.",
+   "start": 5.02,
+   "end": 6.06
+  },
+  {
+   "w": "But",
+   "start": 6.34,
+   "end": 6.46
+  },
+  {
+   "w": "according",
+   "start": 6.46,
+   "end": 6.76
+  },
+  {
+   "w": "to",
+   "start": 6.76,
+   "end": 7.02
+  },
+  {
+   "w": "legend,",
+   "start": 7.02,
+   "end": 7.76
+  },
+  {
+   "w": "its",
+   "start": 7.76,
+   "end": 7.9
+  },
+  {
+   "w": "story",
+   "start": 7.9,
+   "end": 8.28
+  },
+  {
+   "w": "began",
+   "start": 8.28,
+   "end": 8.72
+  },
+  {
+   "w": "with",
+   "start": 8.72,
+   "end": 9.06
+  },
+  {
+   "w": "two",
+   "start": 9.06,
+   "end": 9.44
+  },
+  {
+   "w": "abandoned",
+   "start": 9.44,
+   "end": 10.32
+  },
+  {
+   "w": "brothers.",
+   "start": 10.32,
+   "end": 10.8
+  },
+  {
+   "w": "This",
+   "start": 11.84,
+   "end": 12.12
+  },
+  {
+   "w": "is",
+   "start": 12.12,
+   "end": 12.42
+  },
+  {
+   "w": "how",
+   "start": 12.42,
+   "end": 12.64
+  },
+  {
+   "w": "Rome",
+   "start": 12.64,
+   "end": 13.1
+  },
+  {
+   "w": "started.",
+   "start": 13.1,
+   "end": 13.56
+  },
+  {
+   "w": "According",
+   "start": 14.82,
+   "end": 15.1
+  },
+  {
+   "w": "to",
+   "start": 15.1,
+   "end": 15.34
+  },
+  {
+   "w": "Roman",
+   "start": 15.34,
+   "end": 15.62
+  },
+  {
+   "w": "mythology,",
+   "start": 15.62,
+   "end": 16.62
+  },
+  {
+   "w": "twins",
+   "start": 16.62,
+   "end": 16.86
+  },
+  {
+   "w": "named",
+   "start": 16.86,
+   "end": 17.28
+  },
+  {
+   "w": "Romulus",
+   "start": 17.28,
+   "end": 17.74
+  },
+  {
+   "w": "and",
+   "start": 17.74,
+   "end": 18.08
+  },
+  {
+   "w": "Remus",
+   "start": 18.08,
+   "end": 18.5
+  },
+  {
+   "w": "were",
+   "start": 18.5,
+   "end": 18.84
+  },
+  {
+   "w": "abandoned",
+   "start": 18.84,
+   "end": 19.28
+  },
+  {
+   "w": "near",
+   "start": 19.28,
+   "end": 19.72
+  },
+  {
+   "w": "the",
+   "start": 19.72,
+   "end": 19.88
+  },
+  {
+   "w": "Tiber",
+   "start": 19.84,
+   "end": 20.24
+  },
+  {
+   "w": "River",
+   "start": 20.24,
+   "end": 20.54
+  },
+  {
+   "w": "and",
+   "start": 20.54,
+   "end": 20.88
+  },
+  {
+   "w": "raised",
+   "start": 20.88,
+   "end": 21.28
+  },
+  {
+   "w": "by",
+   "start": 21.28,
+   "end": 21.54
+  },
+  {
+   "w": "a",
+   "start": 21.54,
+   "end": 21.74
+  },
+  {
+   "w": "she-wolf.",
+   "start": 21.74,
+   "end": 22.04
+  },
+  {
+   "w": "As",
+   "start": 23,
+   "end": 23.16
+  },
+  {
+   "w": "adults,",
+   "start": 23.16,
+   "end": 23.84
+  },
+  {
+   "w": "they",
+   "start": 23.84,
+   "end": 23.92
+  },
+  {
+   "w": "decided",
+   "start": 23.92,
+   "end": 24.36
+  },
+  {
+   "w": "to",
+   "start": 24.36,
+   "end": 24.58
+  },
+  {
+   "w": "build",
+   "start": 24.58,
+   "end": 24.86
+  },
+  {
+   "w": "a",
+   "start": 24.86,
+   "end": 25.04
+  },
+  {
+   "w": "city",
+   "start": 25.04,
+   "end": 25.34
+  },
+  {
+   "w": "of",
+   "start": 25.34,
+   "end": 25.66
+  },
+  {
+   "w": "their",
+   "start": 25.66,
+   "end": 25.84
+  },
+  {
+   "w": "own.",
+   "start": 25.84,
+   "end": 26.72
+  },
+  {
+   "w": "But",
+   "start": 26.96,
+   "end": 27.06
+  },
+  {
+   "w": "the",
+   "start": 27.06,
+   "end": 27.2
+  },
+  {
+   "w": "brothers",
+   "start": 27.2,
+   "end": 27.46
+  },
+  {
+   "w": "argued,",
+   "start": 27.46,
+   "end": 28.36
+  },
+  {
+   "w": "and",
+   "start": 28.36,
+   "end": 28.44
+  },
+  {
+   "w": "Romulus",
+   "start": 28.44,
+   "end": 28.88
+  },
+  {
+   "w": "eventually",
+   "start": 28.88,
+   "end": 29.42
+  },
+  {
+   "w": "became",
+   "start": 29.42,
+   "end": 29.94
+  },
+  {
+   "w": "the",
+   "start": 29.94,
+   "end": 30.2
+  },
+  {
+   "w": "city's",
+   "start": 30.2,
+   "end": 30.6
+  },
+  {
+   "w": "legendary",
+   "start": 30.6,
+   "end": 31.24
+  },
+  {
+   "w": "founder.",
+   "start": 31.24,
+   "end": 32.34
+  },
+  {
+   "w": "The",
+   "start": 32.64,
+   "end": 32.7
+  },
+  {
+   "w": "traditional",
+   "start": 32.7,
+   "end": 33.22
+  },
+  {
+   "w": "founding",
+   "start": 33.22,
+   "end": 33.66
+  },
+  {
+   "w": "date",
+   "start": 33.66,
+   "end": 34.02
+  },
+  {
+   "w": "was",
+   "start": 34.02,
+   "end": 34.38
+  },
+  {
+   "w": "753",
+   "start": 34.38,
+   "end": 35.38
+  },
+  {
+   "w": "BC.",
+   "start": 35.38,
+   "end": 35.8
+  },
+  {
+   "w": "What",
+   "start": 37.04,
+   "end": 37.16
+  },
+  {
+   "w": "started",
+   "start": 37.16,
+   "end": 37.58
+  },
+  {
+   "w": "as",
+   "start": 37.58,
+   "end": 37.74
+  },
+  {
+   "w": "a",
+   "start": 37.74,
+   "end": 37.92
+  },
+  {
+   "w": "small",
+   "start": 37.92,
+   "end": 38.2
+  },
+  {
+   "w": "settlement",
+   "start": 38.2,
+   "end": 38.64
+  },
+  {
+   "w": "in",
+   "start": 38.64,
+   "end": 38.94
+  },
+  {
+   "w": "central",
+   "start": 38.94,
+   "end": 39.3
+  },
+  {
+   "w": "Italy",
+   "start": 39.3,
+   "end": 39.7
+  },
+  {
+   "w": "gradually",
+   "start": 39.7,
+   "end": 40.48
+  },
+  {
+   "w": "grew",
+   "start": 40.48,
+   "end": 40.96
+  },
+  {
+   "w": "into",
+   "start": 40.96,
+   "end": 41.34
+  },
+  {
+   "w": "a",
+   "start": 41.34,
+   "end": 41.54
+  },
+  {
+   "w": "powerful",
+   "start": 41.54,
+   "end": 42.1
+  },
+  {
+   "w": "kingdom,",
+   "start": 42.1,
+   "end": 43.02
+  },
+  {
+   "w": "then",
+   "start": 43.18,
+   "end": 43.4
+  },
+  {
+   "w": "a",
+   "start": 43.4,
+   "end": 43.66
+  },
+  {
+   "w": "republic,",
+   "start": 43.66,
+   "end": 44.6
+  },
+  {
+   "w": "and",
+   "start": 44.6,
+   "end": 44.7
+  },
+  {
+   "w": "eventually",
+   "start": 44.7,
+   "end": 45.24
+  },
+  {
+   "w": "an",
+   "start": 45.24,
+   "end": 45.7
+  },
+  {
+   "w": "empire",
+   "start": 45.7,
+   "end": 46.3
+  },
+  {
+   "w": "in",
+   "start": 46.3,
+   "end": 46.7
+  },
+  {
+   "w": "27",
+   "start": 46.7,
+   "end": 47.36
+  },
+  {
+   "w": "BC",
+   "start": 47.36,
+   "end": 48.04
+  },
+  {
+   "w": "under",
+   "start": 48.04,
+   "end": 48.72
+  },
+  {
+   "w": "Augustus.",
+   "start": 48.72,
+   "end": 49.28
+  },
+  {
+   "w": "Rome",
+   "start": 50.2,
+   "end": 50.36
+  },
+  {
+   "w": "would",
+   "start": 50.36,
+   "end": 50.6
+  },
+  {
+   "w": "go",
+   "start": 50.6,
+   "end": 50.76
+  },
+  {
+   "w": "on",
+   "start": 50.76,
+   "end": 51.02
+  },
+  {
+   "w": "to",
+   "start": 51.02,
+   "end": 51.18
+  },
+  {
+   "w": "shape",
+   "start": 51.18,
+   "end": 51.46
+  },
+  {
+   "w": "law,",
+   "start": 51.46,
+   "end": 52.6
+  },
+  {
+   "w": "architecture,",
+   "start": 52.6,
+   "end": 53.7
+  },
+  {
+   "w": "language,",
+   "start": 53.7,
+   "end": 54.24
+  },
+  {
+   "w": "and",
+   "start": 54.24,
+   "end": 54.4
+  },
+  {
+   "w": "civilization",
+   "start": 54.4,
+   "end": 54.92
+  },
+  {
+   "w": "for",
+   "start": 54.92,
+   "end": 55.64
+  },
+  {
+   "w": "centuries.",
+   "start": 55.64,
+   "end": 56.22
+  },
+  {
+   "w": "From",
+   "start": 57.56,
+   "end": 57.72
+  },
+  {
+   "w": "a",
+   "start": 57.72,
+   "end": 57.9
+  },
+  {
+   "w": "small",
+   "start": 57.9,
+   "end": 58.2
+  },
+  {
+   "w": "settlement",
+   "start": 58.2,
+   "end": 58.66
+  },
+  {
+   "w": "to",
+   "start": 58.66,
+   "end": 59.2
+  },
+  {
+   "w": "a",
+   "start": 59.2,
+   "end": 59.34
+  },
+  {
+   "w": "legendary",
+   "start": 59.34,
+   "end": 60.06
+  },
+  {
+   "w": "empire,",
+   "start": 60.06,
+   "end": 61.58
+  },
+  {
+   "w": "every",
+   "start": 61.58,
+   "end": 61.86
+  },
+  {
+   "w": "legend",
+   "start": 61.86,
+   "end": 62.34
+  },
+  {
+   "w": "has",
+   "start": 62.34,
+   "end": 62.84
+  },
+  {
+   "w": "a",
+   "start": 62.84,
+   "end": 62.92
+  },
+  {
+   "w": "beginning.",
+   "start": 62.92,
+   "end": 63.24
+  }
+ ]
+}

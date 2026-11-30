@@ -87,6 +87,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2026-12-26 Sat | 8:00 PM | Sun Dec 27, 9:00 AM | How it Started | TikTok | The prize? An olive wreath, not gold | content/posts/2026-11-30-olympics-ottomanvox.md | ready |
 | 2026-12-27 Sun | 7:00 PM | Mon Dec 28, 8:00 AM | How it Started | Instagram Reels | NO GOLD. JUST OLIVES. | content/posts/2026-11-30-olympics-ottomanvox.md | ready |
 | 2026-12-27 Sun | 8:00 PM | Mon Dec 28, 9:00 AM | How it Started | Facebook Reels | The first recorded Games in 776 BC gave winners olive wreaths, not gold | content/posts/2026-11-30-olympics-ottomanvox.md | ready |
+| 2026-12-28 Mon | 7:00 PM | Tue Dec 29, 8:00 AM | How it Started | YouTube Shorts | Rome Started with Two Abandoned Brothers (According to Legend) | content/posts/2026-11-30-rome-ottomanvox.md | ready |
+| 2026-12-28 Mon | 8:00 PM | Tue Dec 29, 9:00 AM | How it Started | TikTok | Raised by a WOLF? According to legend, that's how Rome began | content/posts/2026-11-30-rome-ottomanvox.md | ready |
+| 2026-12-29 Tue | 7:00 PM | Wed Dec 30, 8:00 AM | How it Started | Instagram Reels | RAISED BY A WOLF. | content/posts/2026-11-30-rome-ottomanvox.md | ready |
+| 2026-12-29 Tue | 8:00 PM | Wed Dec 30, 9:00 AM | How it Started | Facebook Reels | According to legend, Rome began with two brothers and a she-wolf | content/posts/2026-11-30-rome-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the
