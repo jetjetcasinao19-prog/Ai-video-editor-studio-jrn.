@@ -1,0 +1,646 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "Imagine if doctors could create a machine that does the job of one of your organs. Sounds impossible, right? This is how the artificial kidney started. During World War II, a Dutch doctor named Willem Kolf wanted to help patients whose kidneys could no longer clean their blood. In 1943, while working in the Netherlands under Nazi occupation, he developed a working artificial kidney. But here's the surprising part. His machine was partly built using ordinary materials, including cellophane tubing and parts from a damaged aircraft. The machine used a rotating drum to help filter waste from the blood. His invention became the foundation for modern dialysis machines, helping countless people with kidney failure. One doctor's idea changed the future of medical technology. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "Imagine",
+   "start": 0,
+   "end": 0.44
+  },
+  {
+   "w": "if",
+   "start": 0.44,
+   "end": 0.68
+  },
+  {
+   "w": "doctors",
+   "start": 0.68,
+   "end": 1.12
+  },
+  {
+   "w": "could",
+   "start": 1.12,
+   "end": 1.38
+  },
+  {
+   "w": "create",
+   "start": 1.38,
+   "end": 1.7
+  },
+  {
+   "w": "a",
+   "start": 1.7,
+   "end": 1.86
+  },
+  {
+   "w": "machine",
+   "start": 1.86,
+   "end": 2.24
+  },
+  {
+   "w": "that",
+   "start": 2.24,
+   "end": 2.54
+  },
+  {
+   "w": "does",
+   "start": 2.54,
+   "end": 2.78
+  },
+  {
+   "w": "the",
+   "start": 2.78,
+   "end": 2.96
+  },
+  {
+   "w": "job",
+   "start": 2.96,
+   "end": 3.36
+  },
+  {
+   "w": "of",
+   "start": 3.36,
+   "end": 3.56
+  },
+  {
+   "w": "one",
+   "start": 3.56,
+   "end": 3.74
+  },
+  {
+   "w": "of",
+   "start": 3.74,
+   "end": 3.9
+  },
+  {
+   "w": "your",
+   "start": 3.9,
+   "end": 4.04
+  },
+  {
+   "w": "organs.",
+   "start": 4.04,
+   "end": 4.54
+  },
+  {
+   "w": "Sounds",
+   "start": 5.48,
+   "end": 5.7
+  },
+  {
+   "w": "impossible,",
+   "start": 5.7,
+   "end": 6.4
+  },
+  {
+   "w": "right?",
+   "start": 6.4,
+   "end": 7.48
+  },
+  {
+   "w": "This",
+   "start": 7.48,
+   "end": 7.78
+  },
+  {
+   "w": "is",
+   "start": 7.78,
+   "end": 8.06
+  },
+  {
+   "w": "how",
+   "start": 8.06,
+   "end": 8.24
+  },
+  {
+   "w": "the",
+   "start": 8.24,
+   "end": 8.42
+  },
+  {
+   "w": "artificial",
+   "start": 8.42,
+   "end": 9
+  },
+  {
+   "w": "kidney",
+   "start": 9,
+   "end": 9.46
+  },
+  {
+   "w": "started.",
+   "start": 9.46,
+   "end": 10.42
+  },
+  {
+   "w": "During",
+   "start": 11.08,
+   "end": 11.32
+  },
+  {
+   "w": "World",
+   "start": 11.32,
+   "end": 11.66
+  },
+  {
+   "w": "War",
+   "start": 11.66,
+   "end": 11.84
+  },
+  {
+   "w": "II,",
+   "start": 11.84,
+   "end": 12.36
+  },
+  {
+   "w": "a",
+   "start": 12.36,
+   "end": 12.48
+  },
+  {
+   "w": "Dutch",
+   "start": 12.48,
+   "end": 12.74
+  },
+  {
+   "w": "doctor",
+   "start": 12.74,
+   "end": 13.14
+  },
+  {
+   "w": "named",
+   "start": 13.14,
+   "end": 13.5
+  },
+  {
+   "w": "Willem",
+   "start": 13.5,
+   "end": 13.84
+  },
+  {
+   "w": "Kolff",
+   "start": 13.84,
+   "end": 14.12
+  },
+  {
+   "w": "wanted",
+   "start": 14.12,
+   "end": 14.78
+  },
+  {
+   "w": "to",
+   "start": 14.78,
+   "end": 14.98
+  },
+  {
+   "w": "help",
+   "start": 14.98,
+   "end": 15.24
+  },
+  {
+   "w": "patients",
+   "start": 15.24,
+   "end": 15.72
+  },
+  {
+   "w": "whose",
+   "start": 15.72,
+   "end": 16
+  },
+  {
+   "w": "kidneys",
+   "start": 16.06,
+   "end": 16.46
+  },
+  {
+   "w": "could",
+   "start": 16.46,
+   "end": 16.68
+  },
+  {
+   "w": "no",
+   "start": 16.68,
+   "end": 16.88
+  },
+  {
+   "w": "longer",
+   "start": 16.88,
+   "end": 17.22
+  },
+  {
+   "w": "clean",
+   "start": 17.22,
+   "end": 17.58
+  },
+  {
+   "w": "their",
+   "start": 17.58,
+   "end": 17.78
+  },
+  {
+   "w": "blood.",
+   "start": 17.78,
+   "end": 18.88
+  },
+  {
+   "w": "In",
+   "start": 18.88,
+   "end": 18.98
+  },
+  {
+   "w": "1943,",
+   "start": 18.98,
+   "end": 20.22
+  },
+  {
+   "w": "while",
+   "start": 20.22,
+   "end": 20.34
+  },
+  {
+   "w": "working",
+   "start": 20.34,
+   "end": 20.7
+  },
+  {
+   "w": "in",
+   "start": 20.7,
+   "end": 20.88
+  },
+  {
+   "w": "the",
+   "start": 20.88,
+   "end": 21
+  },
+  {
+   "w": "Netherlands",
+   "start": 21,
+   "end": 21.26
+  },
+  {
+   "w": "under",
+   "start": 21.32,
+   "end": 21.72
+  },
+  {
+   "w": "Nazi",
+   "start": 21.72,
+   "end": 22.08
+  },
+  {
+   "w": "occupation,",
+   "start": 22.08,
+   "end": 23.22
+  },
+  {
+   "w": "he",
+   "start": 23.22,
+   "end": 23.3
+  },
+  {
+   "w": "developed",
+   "start": 23.3,
+   "end": 23.74
+  },
+  {
+   "w": "a",
+   "start": 23.74,
+   "end": 24
+  },
+  {
+   "w": "working",
+   "start": 24,
+   "end": 24.48
+  },
+  {
+   "w": "artificial",
+   "start": 24.48,
+   "end": 25.24
+  },
+  {
+   "w": "kidney.",
+   "start": 25.24,
+   "end": 26.46
+  },
+  {
+   "w": "But",
+   "start": 26.46,
+   "end": 26.54
+  },
+  {
+   "w": "here's",
+   "start": 26.54,
+   "end": 26.76
+  },
+  {
+   "w": "the",
+   "start": 26.76,
+   "end": 26.9
+  },
+  {
+   "w": "surprising",
+   "start": 26.9,
+   "end": 27.34
+  },
+  {
+   "w": "part.",
+   "start": 27.34,
+   "end": 28.22
+  },
+  {
+   "w": "His",
+   "start": 28.24,
+   "end": 28.36
+  },
+  {
+   "w": "machine",
+   "start": 28.36,
+   "end": 28.68
+  },
+  {
+   "w": "was",
+   "start": 28.68,
+   "end": 28.96
+  },
+  {
+   "w": "partly",
+   "start": 28.96,
+   "end": 29.4
+  },
+  {
+   "w": "built",
+   "start": 29.4,
+   "end": 29.72
+  },
+  {
+   "w": "using",
+   "start": 29.72,
+   "end": 30.06
+  },
+  {
+   "w": "ordinary",
+   "start": 30.06,
+   "end": 30.62
+  },
+  {
+   "w": "materials,",
+   "start": 30.62,
+   "end": 31.84
+  },
+  {
+   "w": "including",
+   "start": 31.84,
+   "end": 32.12
+  },
+  {
+   "w": "cellophane",
+   "start": 32.12,
+   "end": 32.72
+  },
+  {
+   "w": "tubing",
+   "start": 32.72,
+   "end": 33.16
+  },
+  {
+   "w": "and",
+   "start": 33.16,
+   "end": 33.68
+  },
+  {
+   "w": "parts",
+   "start": 33.68,
+   "end": 34.08
+  },
+  {
+   "w": "from",
+   "start": 34.08,
+   "end": 34.3
+  },
+  {
+   "w": "a",
+   "start": 34.3,
+   "end": 34.42
+  },
+  {
+   "w": "damaged",
+   "start": 34.42,
+   "end": 34.86
+  },
+  {
+   "w": "aircraft.",
+   "start": 34.86,
+   "end": 35.48
+  },
+  {
+   "w": "The",
+   "start": 36.48,
+   "end": 36.54
+  },
+  {
+   "w": "machine",
+   "start": 36.54,
+   "end": 36.86
+  },
+  {
+   "w": "used",
+   "start": 36.86,
+   "end": 37.22
+  },
+  {
+   "w": "a",
+   "start": 37.22,
+   "end": 37.4
+  },
+  {
+   "w": "rotating",
+   "start": 37.4,
+   "end": 37.94
+  },
+  {
+   "w": "drum",
+   "start": 37.94,
+   "end": 38.38
+  },
+  {
+   "w": "to",
+   "start": 38.38,
+   "end": 38.62
+  },
+  {
+   "w": "help",
+   "start": 38.62,
+   "end": 38.84
+  },
+  {
+   "w": "filter",
+   "start": 38.84,
+   "end": 39.22
+  },
+  {
+   "w": "waste",
+   "start": 39.22,
+   "end": 39.64
+  },
+  {
+   "w": "from",
+   "start": 39.64,
+   "end": 39.86
+  },
+  {
+   "w": "the",
+   "start": 39.86,
+   "end": 40.02
+  },
+  {
+   "w": "blood.",
+   "start": 40.02,
+   "end": 40.76
+  },
+  {
+   "w": "His",
+   "start": 41.04,
+   "end": 41.16
+  },
+  {
+   "w": "invention",
+   "start": 41.16,
+   "end": 41.62
+  },
+  {
+   "w": "became",
+   "start": 41.62,
+   "end": 41.94
+  },
+  {
+   "w": "the",
+   "start": 41.94,
+   "end": 42.1
+  },
+  {
+   "w": "foundation",
+   "start": 42.1,
+   "end": 42.72
+  },
+  {
+   "w": "for",
+   "start": 42.72,
+   "end": 43
+  },
+  {
+   "w": "modern",
+   "start": 43,
+   "end": 43.4
+  },
+  {
+   "w": "dialysis",
+   "start": 43.4,
+   "end": 43.96
+  },
+  {
+   "w": "machines,",
+   "start": 43.96,
+   "end": 44.98
+  },
+  {
+   "w": "helping",
+   "start": 44.98,
+   "end": 45.22
+  },
+  {
+   "w": "countless",
+   "start": 45.22,
+   "end": 45.8
+  },
+  {
+   "w": "people",
+   "start": 45.8,
+   "end": 46.18
+  },
+  {
+   "w": "with",
+   "start": 46.18,
+   "end": 46.38
+  },
+  {
+   "w": "kidney",
+   "start": 46.38,
+   "end": 46.66
+  },
+  {
+   "w": "failure.",
+   "start": 46.66,
+   "end": 46.98
+  },
+  {
+   "w": "One",
+   "start": 48.06,
+   "end": 48.32
+  },
+  {
+   "w": "doctor's",
+   "start": 48.32,
+   "end": 48.86
+  },
+  {
+   "w": "idea",
+   "start": 48.86,
+   "end": 49.38
+  },
+  {
+   "w": "changed",
+   "start": 49.38,
+   "end": 50.06
+  },
+  {
+   "w": "the",
+   "start": 50.06,
+   "end": 50.24
+  },
+  {
+   "w": "future",
+   "start": 50.24,
+   "end": 50.72
+  },
+  {
+   "w": "of",
+   "start": 50.72,
+   "end": 51.08
+  },
+  {
+   "w": "medical",
+   "start": 51.08,
+   "end": 51.48
+  },
+  {
+   "w": "technology.",
+   "start": 51.48,
+   "end": 52.06
+  },
+  {
+   "w": "Every",
+   "start": 53.22,
+   "end": 53.52
+  },
+  {
+   "w": "legend",
+   "start": 53.52,
+   "end": 54.08
+  },
+  {
+   "w": "has",
+   "start": 54.08,
+   "end": 54.56
+  },
+  {
+   "w": "a",
+   "start": 54.56,
+   "end": 54.66
+  },
+  {
+   "w": "beginning.",
+   "start": 54.66,
+   "end": 54.96
+  }
+ ]
+}

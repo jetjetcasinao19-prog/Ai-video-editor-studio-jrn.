@@ -67,6 +67,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2026-12-16 Wed | 8:00 PM | Thu Dec 17, 9:00 AM | How it Started | TikTok | Surgery used to happen wide AWAKE | content/posts/2026-11-30-anesthesia-ottomanvox.md | ready |
 | 2026-12-17 Thu | 7:00 PM | Fri Dec 18, 8:00 AM | How it Started | Instagram Reels | Surgery, wide AWAKE | content/posts/2026-11-30-anesthesia-ottomanvox.md | ready |
 | 2026-12-17 Thu | 8:00 PM | Fri Dec 18, 9:00 AM | How it Started | Facebook Reels | How modern anesthesia started: the 1846 ether demonstration | content/posts/2026-11-30-anesthesia-ottomanvox.md | ready |
+| 2026-12-18 Fri | 7:00 PM | Sat Dec 19, 8:00 AM | How it Started | YouTube Shorts | The First Artificial Kidney Used Sausage Skins (Kolff, 1943) | content/posts/2026-11-30-artificial-kidney-ottomanvox.md | ready |
+| 2026-12-18 Fri | 8:00 PM | Sat Dec 19, 9:00 AM | How it Started | TikTok | The first artificial kidney was built partly from sausage skins | content/posts/2026-11-30-artificial-kidney-ottomanvox.md | ready |
+| 2026-12-19 Sat | 7:00 PM | Sun Dec 20, 8:00 AM | How it Started | Instagram Reels | Built from SAUSAGE skins | content/posts/2026-11-30-artificial-kidney-ottomanvox.md | ready |
+| 2026-12-19 Sat | 8:00 PM | Sun Dec 20, 9:00 AM | How it Started | Facebook Reels | How the artificial kidney started: Kolff, 1943 | content/posts/2026-11-30-artificial-kidney-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the
