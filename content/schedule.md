@@ -51,6 +51,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2026-12-08 Tue | 8:00 PM | Wed Dec 9, 9:00 AM | How it Started | TikTok | McDonald's didn't start with burgers. It started with 25 BBQ items. | content/posts/2026-11-30-mcdonalds-ottomanvox.md | ready |
 | 2026-12-09 Wed | 7:00 PM | Thu Dec 10, 8:00 AM | How it Started | Instagram Reels | An accidental empire | content/posts/2026-11-30-mcdonalds-ottomanvox.md | ready |
 | 2026-12-09 Wed | 8:00 PM | Thu Dec 10, 9:00 AM | How it Started | Facebook Reels | McDonald's started as a barbecue drive-in | content/posts/2026-11-30-mcdonalds-ottomanvox.md | ready |
+| 2026-12-10 Thu | 7:00 PM | Fri Dec 11, 8:00 AM | How it Started | YouTube Shorts | One Book Took Months to Copy. Then Gutenberg Changed Everything | content/posts/2026-11-30-printing-press-ottomanvox.md | ready |
+| 2026-12-10 Thu | 8:00 PM | Fri Dec 11, 9:00 AM | How it Started | TikTok | One book could take months to copy by hand | content/posts/2026-11-30-printing-press-ottomanvox.md | ready |
+| 2026-12-11 Fri | 7:00 PM | Sat Dec 12, 8:00 AM | How it Started | Instagram Reels | One book took MONTHS | content/posts/2026-11-30-printing-press-ottomanvox.md | ready |
+| 2026-12-11 Fri | 8:00 PM | Sat Dec 12, 9:00 AM | How it Started | Facebook Reels | Gutenberg's printing press changed how ideas travel | content/posts/2026-11-30-printing-press-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the

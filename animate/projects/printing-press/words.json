@@ -1,0 +1,586 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "Imagine a world where copying just one book could take months, until one man changed everything. This is how the printing press revolutionized the world. Around 1450, a German inventor named Johannes Gutenberg developed a printing system using reusable metal letters. Before this, many books had to be copied by hand, making them expensive and difficult to produce. But Gutenberg changed the game. His invention allowed printers to produce many copies of the same book much faster. Around 1455, his workshop produced the famous Gutenberg Bible. Suddenly, spreading knowledge became easier, books became more accessible, and information could travel further than ever before. One invention helped change how humanity shared ideas. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "Imagine",
+   "start": 0.02,
+   "end": 0.5
+  },
+  {
+   "w": "a",
+   "start": 0.5,
+   "end": 0.72
+  },
+  {
+   "w": "world",
+   "start": 0.72,
+   "end": 1.08
+  },
+  {
+   "w": "where",
+   "start": 1.08,
+   "end": 1.4
+  },
+  {
+   "w": "copying",
+   "start": 1.4,
+   "end": 1.88
+  },
+  {
+   "w": "just",
+   "start": 1.88,
+   "end": 2.26
+  },
+  {
+   "w": "one",
+   "start": 2.26,
+   "end": 2.64
+  },
+  {
+   "w": "book",
+   "start": 2.64,
+   "end": 3.02
+  },
+  {
+   "w": "could",
+   "start": 3.02,
+   "end": 3.32
+  },
+  {
+   "w": "take",
+   "start": 3.32,
+   "end": 3.62
+  },
+  {
+   "w": "months,",
+   "start": 3.62,
+   "end": 4.74
+  },
+  {
+   "w": "until",
+   "start": 4.88,
+   "end": 5.1
+  },
+  {
+   "w": "one",
+   "start": 5.1,
+   "end": 5.46
+  },
+  {
+   "w": "man",
+   "start": 5.46,
+   "end": 5.88
+  },
+  {
+   "w": "changed",
+   "start": 5.88,
+   "end": 6.44
+  },
+  {
+   "w": "everything.",
+   "start": 6.44,
+   "end": 6.96
+  },
+  {
+   "w": "This",
+   "start": 8.02,
+   "end": 8.18
+  },
+  {
+   "w": "is",
+   "start": 8.18,
+   "end": 8.34
+  },
+  {
+   "w": "how",
+   "start": 8.34,
+   "end": 8.46
+  },
+  {
+   "w": "the",
+   "start": 8.46,
+   "end": 8.64
+  },
+  {
+   "w": "printing",
+   "start": 8.64,
+   "end": 8.96
+  },
+  {
+   "w": "press",
+   "start": 8.96,
+   "end": 9.36
+  },
+  {
+   "w": "revolutionized",
+   "start": 9.36,
+   "end": 10.38
+  },
+  {
+   "w": "the",
+   "start": 10.38,
+   "end": 10.52
+  },
+  {
+   "w": "world.",
+   "start": 10.52,
+   "end": 11.42
+  },
+  {
+   "w": "Around",
+   "start": 11.7,
+   "end": 11.92
+  },
+  {
+   "w": "1450,",
+   "start": 11.92,
+   "end": 13.2
+  },
+  {
+   "w": "a",
+   "start": 13.2,
+   "end": 13.26
+  },
+  {
+   "w": "German",
+   "start": 13.26,
+   "end": 13.68
+  },
+  {
+   "w": "inventor",
+   "start": 13.68,
+   "end": 14.16
+  },
+  {
+   "w": "named",
+   "start": 14.16,
+   "end": 14.54
+  },
+  {
+   "w": "Johannes",
+   "start": 14.54,
+   "end": 15.04
+  },
+  {
+   "w": "Gutenberg",
+   "start": 15.04,
+   "end": 15.56
+  },
+  {
+   "w": "developed",
+   "start": 15.96,
+   "end": 16.36
+  },
+  {
+   "w": "a",
+   "start": 16.36,
+   "end": 16.54
+  },
+  {
+   "w": "printing",
+   "start": 16.54,
+   "end": 16.88
+  },
+  {
+   "w": "system",
+   "start": 16.88,
+   "end": 17.3
+  },
+  {
+   "w": "using",
+   "start": 17.3,
+   "end": 17.74
+  },
+  {
+   "w": "reusable",
+   "start": 17.74,
+   "end": 18.44
+  },
+  {
+   "w": "metal",
+   "start": 18.44,
+   "end": 18.8
+  },
+  {
+   "w": "letters.",
+   "start": 18.8,
+   "end": 19.22
+  },
+  {
+   "w": "Before",
+   "start": 20.02,
+   "end": 20.2
+  },
+  {
+   "w": "this,",
+   "start": 20.2,
+   "end": 20.96
+  },
+  {
+   "w": "many",
+   "start": 20.96,
+   "end": 21.14
+  },
+  {
+   "w": "books",
+   "start": 21.14,
+   "end": 21.46
+  },
+  {
+   "w": "had",
+   "start": 21.46,
+   "end": 21.62
+  },
+  {
+   "w": "to",
+   "start": 21.62,
+   "end": 21.74
+  },
+  {
+   "w": "be",
+   "start": 21.74,
+   "end": 21.84
+  },
+  {
+   "w": "copied",
+   "start": 21.84,
+   "end": 22.16
+  },
+  {
+   "w": "by",
+   "start": 22.16,
+   "end": 22.38
+  },
+  {
+   "w": "hand,",
+   "start": 22.38,
+   "end": 23.2
+  },
+  {
+   "w": "making",
+   "start": 23.22,
+   "end": 23.42
+  },
+  {
+   "w": "them",
+   "start": 23.42,
+   "end": 23.6
+  },
+  {
+   "w": "expensive",
+   "start": 23.6,
+   "end": 24.18
+  },
+  {
+   "w": "and",
+   "start": 24.18,
+   "end": 24.62
+  },
+  {
+   "w": "difficult",
+   "start": 24.62,
+   "end": 25.04
+  },
+  {
+   "w": "to",
+   "start": 25.04,
+   "end": 25.2
+  },
+  {
+   "w": "produce.",
+   "start": 25.2,
+   "end": 26.14
+  },
+  {
+   "w": "But",
+   "start": 26.34,
+   "end": 26.52
+  },
+  {
+   "w": "Gutenberg",
+   "start": 26.52,
+   "end": 27.08
+  },
+  {
+   "w": "changed",
+   "start": 27.08,
+   "end": 27.58
+  },
+  {
+   "w": "the",
+   "start": 27.58,
+   "end": 27.74
+  },
+  {
+   "w": "game.",
+   "start": 27.74,
+   "end": 28.6
+  },
+  {
+   "w": "His",
+   "start": 28.78,
+   "end": 28.88
+  },
+  {
+   "w": "invention",
+   "start": 28.88,
+   "end": 29.38
+  },
+  {
+   "w": "allowed",
+   "start": 29.38,
+   "end": 29.82
+  },
+  {
+   "w": "printers",
+   "start": 29.82,
+   "end": 30.22
+  },
+  {
+   "w": "to",
+   "start": 30.22,
+   "end": 30.56
+  },
+  {
+   "w": "produce",
+   "start": 30.56,
+   "end": 30.92
+  },
+  {
+   "w": "many",
+   "start": 30.92,
+   "end": 31.28
+  },
+  {
+   "w": "copies",
+   "start": 31.28,
+   "end": 31.7
+  },
+  {
+   "w": "of",
+   "start": 31.7,
+   "end": 31.92
+  },
+  {
+   "w": "the",
+   "start": 31.92,
+   "end": 32.04
+  },
+  {
+   "w": "same",
+   "start": 32.04,
+   "end": 32.34
+  },
+  {
+   "w": "book",
+   "start": 32.34,
+   "end": 32.68
+  },
+  {
+   "w": "much",
+   "start": 32.68,
+   "end": 32.96
+  },
+  {
+   "w": "faster.",
+   "start": 32.96,
+   "end": 33.94
+  },
+  {
+   "w": "Around",
+   "start": 34.34,
+   "end": 34.58
+  },
+  {
+   "w": "1455,",
+   "start": 34.58,
+   "end": 35.46
+  },
+  {
+   "w": "his",
+   "start": 35.46,
+   "end": 36.32
+  },
+  {
+   "w": "workshop",
+   "start": 36.32,
+   "end": 36.76
+  },
+  {
+   "w": "produced",
+   "start": 36.76,
+   "end": 37.2
+  },
+  {
+   "w": "the",
+   "start": 37.2,
+   "end": 37.36
+  },
+  {
+   "w": "famous",
+   "start": 37.36,
+   "end": 37.88
+  },
+  {
+   "w": "Gutenberg",
+   "start": 37.88,
+   "end": 38.48
+  },
+  {
+   "w": "Bible.",
+   "start": 38.48,
+   "end": 39.32
+  },
+  {
+   "w": "Suddenly,",
+   "start": 39.64,
+   "end": 40.54
+  },
+  {
+   "w": "spreading",
+   "start": 40.54,
+   "end": 40.78
+  },
+  {
+   "w": "knowledge",
+   "start": 40.78,
+   "end": 41.26
+  },
+  {
+   "w": "became",
+   "start": 41.26,
+   "end": 41.56
+  },
+  {
+   "w": "easier,",
+   "start": 41.56,
+   "end": 42.62
+  },
+  {
+   "w": "books",
+   "start": 42.62,
+   "end": 42.82
+  },
+  {
+   "w": "became",
+   "start": 42.82,
+   "end": 43.2
+  },
+  {
+   "w": "more",
+   "start": 43.2,
+   "end": 43.4
+  },
+  {
+   "w": "accessible,",
+   "start": 43.4,
+   "end": 44.34
+  },
+  {
+   "w": "and",
+   "start": 44.5,
+   "end": 44.6
+  },
+  {
+   "w": "information",
+   "start": 44.6,
+   "end": 45.2
+  },
+  {
+   "w": "could",
+   "start": 45.2,
+   "end": 45.42
+  },
+  {
+   "w": "travel",
+   "start": 45.42,
+   "end": 45.74
+  },
+  {
+   "w": "further",
+   "start": 45.74,
+   "end": 46.24
+  },
+  {
+   "w": "than",
+   "start": 46.24,
+   "end": 46.44
+  },
+  {
+   "w": "ever",
+   "start": 46.44,
+   "end": 46.62
+  },
+  {
+   "w": "before.",
+   "start": 46.62,
+   "end": 46.98
+  },
+  {
+   "w": "One",
+   "start": 47.78,
+   "end": 47.98
+  },
+  {
+   "w": "invention",
+   "start": 47.98,
+   "end": 48.5
+  },
+  {
+   "w": "helped",
+   "start": 48.5,
+   "end": 48.8
+  },
+  {
+   "w": "change",
+   "start": 48.8,
+   "end": 49.28
+  },
+  {
+   "w": "how",
+   "start": 49.28,
+   "end": 49.48
+  },
+  {
+   "w": "humanity",
+   "start": 49.48,
+   "end": 50.12
+  },
+  {
+   "w": "shared",
+   "start": 50.12,
+   "end": 50.42
+  },
+  {
+   "w": "ideas.",
+   "start": 50.42,
+   "end": 50.86
+  },
+  {
+   "w": "Every",
+   "start": 51.72,
+   "end": 52.02
+  },
+  {
+   "w": "legend",
+   "start": 52.02,
+   "end": 52.52
+  },
+  {
+   "w": "has",
+   "start": 52.52,
+   "end": 52.8
+  },
+  {
+   "w": "a",
+   "start": 52.8,
+   "end": 52.84
+  },
+  {
+   "w": "beginning.",
+   "start": 52.84,
+   "end": 53.14
+  }
+ ]
+}
