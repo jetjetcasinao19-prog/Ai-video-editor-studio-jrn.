@@ -50,6 +50,8 @@ export const CITIES = {
   Khartoum: [32.53, 15.6], Bratislava: [17.11, 48.15], Palos: [-6.89, 37.23], 'San Salvador': [-74.5, 24.05], Gallipoli: [26.67, 40.41],
   Nineveh: [43.15, 36.36], Mosul: [43.13, 36.34], Assur: [43.26, 35.46], Nimrud: [43.33, 36.1], Babylon: [44.42, 32.54], Ecbatana: [48.51, 34.8],
   Memphis: [31.25, 29.85], Carthage: [10.32, 36.85], Cartagena: [-0.98, 37.6], Cannae: [16.13, 41.31],
+  Sparta: [22.43, 37.07], Thermopylae: [22.53, 38.8], Thebes: [23.32, 38.32], Thespiae: [23.15, 38.3], Corinth: [22.93, 37.94],
+  Sardis: [28.05, 38.48], Abydos: [26.41, 40.19], Thessaloniki: [22.94, 40.64], Larissa: [22.42, 39.64], Persepolis: [52.89, 29.93], Susa: [48.25, 32.19],
 };
 // Historical shapes approximated with today's countries (say "roughly" on screen).
 export const REGIONS = {
@@ -66,6 +68,8 @@ export const REGIONS = {
   britishEmpire: ['United Kingdom', 'Ireland', 'Canada', 'Australia', 'New Zealand', 'India', 'Pakistan', 'Bangladesh', 'Myanmar', 'Sri Lanka', 'Malaysia',
     'South Africa', 'Egypt', 'Sudan', 'Kenya', 'Uganda', 'Tanzania', 'Nigeria', 'Ghana', 'Zimbabwe', 'Zambia', 'Botswana', 'Iraq', 'Jordan', 'Israel',
     'Palestine', 'Guyana', 'Jamaica'],
+  persianEmpire: ['Iran', 'Iraq', 'Turkey', 'Syria', 'Lebanon', 'Israel', 'Palestine', 'Jordan', 'Egypt', 'Kuwait', 'Afghanistan', 'Pakistan',
+    'Turkmenistan', 'Uzbekistan', 'Tajikistan', 'Armenia', 'Azerbaijan', 'Georgia', 'Cyprus', 'N. Cyprus'],
   assyrianEmpire: ['Iraq', 'Syria', 'Lebanon', 'Israel', 'Palestine', 'Jordan', 'Kuwait', 'Cyprus', 'N. Cyprus'],
   eu: ['Austria', 'Belgium', 'Bulgaria', 'Croatia', 'Cyprus', 'Czechia', 'Denmark', 'Estonia', 'Finland', 'France', 'Germany', 'Greece', 'Hungary', 'Ireland',
     'Italy', 'Latvia', 'Lithuania', 'Luxembourg', 'Netherlands', 'Poland', 'Portugal', 'Romania', 'Slovakia', 'Slovenia', 'Spain', 'Sweden'],
@@ -77,6 +81,7 @@ export const ROUTES = {
   spiceRoute: { pts: ['Calicut', [64, 14.5], 'Aden', [42.5, 14.2], [38.5, 20.5], [34.6, 26.5], 'Suez', 'Cairo', 'Alexandria', [24, 34.6], [19.6, 38.6], [18.9, 40.6], [15.2, 43.3], 'Venice'], icon: 'ship' },
   hajj: { pts: ['Istanbul', 'Konya', 'Aleppo', 'Damascus', [35.73, 30.2], [36.57, 28.38], 'Medina', 'Mecca'], icon: 'caravan' },
   istanbulVenice: { pts: ['Istanbul', [26.2, 40.1], [25.2, 37.6], [22.6, 36.1], [19.6, 38.6], [18.9, 40.6], [15.2, 43.3], 'Venice'], icon: 'ship' },
+  xerxes480: { pts: ['Sardis', 'Abydos', [26.0, 40.75], [24.4, 40.95], 'Thessaloniki', 'Larissa', 'Thermopylae'] },
   columbus1492: { pts: ['Palos', [-17.2, 28.1], [-40, 27], 'San Salvador'], icon: 'ship' },
   danube: { pts: [[8.5, 47.95], [9.99, 48.4], [12.1, 49.02], [13.46, 48.57], [14.29, 48.31], 'Vienna', 'Bratislava', 'Budapest', [19.84, 45.27], 'Belgrade', [22.5, 44.6], [25.95, 43.85], [28.3, 45.4], [29.65, 45.16]], river: true },
   tigris: { pts: [[39.4, 38.5], [40.23, 37.91], [42.19, 37.33], 'Mosul', [43.68, 34.6], [43.87, 34.2], 'Baghdad', [45.83, 32.5], [47.15, 31.84], [47.43, 31.0], [47.81, 30.51], [48.6, 29.9]], river: true },

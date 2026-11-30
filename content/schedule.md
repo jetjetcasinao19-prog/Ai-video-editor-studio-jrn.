@@ -127,6 +127,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2027-01-15 Fri | 8:00 PM | Sat Jan 16, 9:00 AM | How it Started | TikTok | An empire FEARED... until Nineveh fell | content/posts/2026-11-30-assyria-ottomanvox.md | ready |
 | 2027-01-16 Sat | 7:00 PM | Sun Jan 17, 8:00 AM | How it Started | Instagram Reels | An empire feared. Then Nineveh fell. | content/posts/2026-11-30-assyria-ottomanvox.md | ready |
 | 2027-01-16 Sat | 8:00 PM | Sun Jan 17, 9:00 AM | How it Started | Facebook Reels | How the Assyrian Empire fell: the siege of Nineveh, 612 BC | content/posts/2026-11-30-assyria-ottomanvox.md | ready |
+| 2027-01-17 Sun | 7:00 PM | Mon Jan 18, 8:00 AM | How it Started | YouTube Shorts | How 300 Spartans Held Thermopylae (480 BC) | content/posts/2026-11-30-thermopylae-ottomanvox.md | ready |
+| 2027-01-17 Sun | 8:00 PM | Mon Jan 18, 9:00 AM | How it Started | TikTok | 300 Spartans vs an EMPIRE | content/posts/2026-11-30-thermopylae-ottomanvox.md | ready |
+| 2027-01-18 Mon | 7:00 PM | Tue Jan 19, 8:00 AM | How it Started | Instagram Reels | 300 Spartans. One narrow pass. | content/posts/2026-11-30-thermopylae-ottomanvox.md | ready |
+| 2027-01-18 Mon | 8:00 PM | Tue Jan 19, 9:00 AM | How it Started | Facebook Reels | How 300 Spartans held Thermopylae in 480 BC | content/posts/2026-11-30-thermopylae-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the
