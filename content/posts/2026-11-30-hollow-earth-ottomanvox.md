@@ -1,7 +1,7 @@
 # The Hollow Earth Theory: How Did It Start? — OTTOMAN VOX short
 
 - **Channel:** How it Started (@HOWITSTARTED-YT1) — brand kit `brand/`
-- **Video:** `animate/projects/hollow-earth/build/hollow-earth-ottomanvox.mp4`
+- **Video:** `animate/projects/hollow-earth/out/hollow-earth-ottomanvox.mp4`
   (about 61 s, 1080x1920 vertical 9:16, OTTOMAN VOX style, How it Started brand.
   Under 3 minutes, so it fits YouTube Shorts, TikTok, Instagram Reels and Facebook Reels as is.)
 - **Hook (first line of the video):** "What if the ground beneath your feet wasn't solid all the way down?"
