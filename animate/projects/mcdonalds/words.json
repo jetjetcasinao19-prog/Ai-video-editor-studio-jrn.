@@ -1,0 +1,656 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "Imagine starting a small restaurant and accidentally creating one of the biggest fast food empires in history. This is how McDonald's started. In 1940, two brothers, Richard and Maurice McDonald, opened a small drive-in restaurant in San Bernardino, California. At first, they served barbecue and other meals to customers arriving by car. But they noticed something. Hamburgers were becoming their biggest seller. So in 1948, they completely changed their business. They simplified the menu, redesigned the kitchen, and introduced a system that made preparing food faster and more efficient. They called it the Speedy Service System. Then, a traveling salesman named Ray Kroc saw the potential and helped expand the business across America. And that's how a small restaurant became a global fast food icon. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "Imagine",
+   "start": 0.02,
+   "end": 0.58
+  },
+  {
+   "w": "starting",
+   "start": 0.58,
+   "end": 1.06
+  },
+  {
+   "w": "a",
+   "start": 1.06,
+   "end": 1.28
+  },
+  {
+   "w": "small",
+   "start": 1.28,
+   "end": 1.68
+  },
+  {
+   "w": "restaurant",
+   "start": 1.68,
+   "end": 2.14
+  },
+  {
+   "w": "and",
+   "start": 2.14,
+   "end": 2.94
+  },
+  {
+   "w": "accidentally",
+   "start": 2.94,
+   "end": 3.66
+  },
+  {
+   "w": "creating",
+   "start": 3.66,
+   "end": 4.2
+  },
+  {
+   "w": "one",
+   "start": 4.2,
+   "end": 4.4
+  },
+  {
+   "w": "of",
+   "start": 4.4,
+   "end": 4.5
+  },
+  {
+   "w": "the",
+   "start": 4.5,
+   "end": 4.6
+  },
+  {
+   "w": "biggest",
+   "start": 4.6,
+   "end": 5
+  },
+  {
+   "w": "fast",
+   "start": 5,
+   "end": 5.54
+  },
+  {
+   "w": "food",
+   "start": 5.54,
+   "end": 5.76
+  },
+  {
+   "w": "empires",
+   "start": 5.76,
+   "end": 6.3
+  },
+  {
+   "w": "in",
+   "start": 6.3,
+   "end": 6.56
+  },
+  {
+   "w": "history.",
+   "start": 6.56,
+   "end": 7.56
+  },
+  {
+   "w": "This",
+   "start": 7.88,
+   "end": 8.02
+  },
+  {
+   "w": "is",
+   "start": 8.02,
+   "end": 8.18
+  },
+  {
+   "w": "how",
+   "start": 8.18,
+   "end": 8.36
+  },
+  {
+   "w": "McDonald's",
+   "start": 8.36,
+   "end": 8.9
+  },
+  {
+   "w": "started.",
+   "start": 8.9,
+   "end": 9.7
+  },
+  {
+   "w": "In",
+   "start": 10.16,
+   "end": 10.26
+  },
+  {
+   "w": "1940,",
+   "start": 10.26,
+   "end": 11.62
+  },
+  {
+   "w": "two",
+   "start": 11.62,
+   "end": 11.7
+  },
+  {
+   "w": "brothers,",
+   "start": 11.7,
+   "end": 12.4
+  },
+  {
+   "w": "Richard",
+   "start": 12.4,
+   "end": 12.9
+  },
+  {
+   "w": "and",
+   "start": 12.9,
+   "end": 13.1
+  },
+  {
+   "w": "Maurice",
+   "start": 13.1,
+   "end": 13.52
+  },
+  {
+   "w": "McDonald,",
+   "start": 13.52,
+   "end": 14.62
+  },
+  {
+   "w": "opened",
+   "start": 14.62,
+   "end": 14.78
+  },
+  {
+   "w": "a",
+   "start": 14.78,
+   "end": 14.94
+  },
+  {
+   "w": "small",
+   "start": 14.94,
+   "end": 15.26
+  },
+  {
+   "w": "drive-in",
+   "start": 15.26,
+   "end": 15.8
+  },
+  {
+   "w": "restaurant",
+   "start": 15.8,
+   "end": 16.2
+  },
+  {
+   "w": "in",
+   "start": 16.2,
+   "end": 16.56
+  },
+  {
+   "w": "San",
+   "start": 16.56,
+   "end": 16.92
+  },
+  {
+   "w": "Bernardino,",
+   "start": 16.92,
+   "end": 17.64
+  },
+  {
+   "w": "California.",
+   "start": 17.64,
+   "end": 18.02
+  },
+  {
+   "w": "At",
+   "start": 18.88,
+   "end": 19
+  },
+  {
+   "w": "first,",
+   "start": 19,
+   "end": 19.78
+  },
+  {
+   "w": "they",
+   "start": 19.78,
+   "end": 19.9
+  },
+  {
+   "w": "served",
+   "start": 19.9,
+   "end": 20.22
+  },
+  {
+   "w": "barbecue",
+   "start": 20.22,
+   "end": 20.82
+  },
+  {
+   "w": "and",
+   "start": 20.82,
+   "end": 21.06
+  },
+  {
+   "w": "other",
+   "start": 21.06,
+   "end": 21.28
+  },
+  {
+   "w": "meals",
+   "start": 21.28,
+   "end": 21.62
+  },
+  {
+   "w": "to",
+   "start": 21.62,
+   "end": 21.8
+  },
+  {
+   "w": "customers",
+   "start": 21.8,
+   "end": 22.28
+  },
+  {
+   "w": "arriving",
+   "start": 22.28,
+   "end": 22.68
+  },
+  {
+   "w": "by",
+   "start": 22.68,
+   "end": 22.94
+  },
+  {
+   "w": "car.",
+   "start": 22.94,
+   "end": 23.82
+  },
+  {
+   "w": "But",
+   "start": 24,
+   "end": 24.12
+  },
+  {
+   "w": "they",
+   "start": 24.12,
+   "end": 24.24
+  },
+  {
+   "w": "noticed",
+   "start": 24.24,
+   "end": 24.66
+  },
+  {
+   "w": "something.",
+   "start": 24.66,
+   "end": 25.62
+  },
+  {
+   "w": "Hamburgers",
+   "start": 25.82,
+   "end": 26.24
+  },
+  {
+   "w": "were",
+   "start": 26.24,
+   "end": 26.38
+  },
+  {
+   "w": "becoming",
+   "start": 26.38,
+   "end": 26.74
+  },
+  {
+   "w": "their",
+   "start": 26.74,
+   "end": 26.92
+  },
+  {
+   "w": "biggest",
+   "start": 26.92,
+   "end": 27.36
+  },
+  {
+   "w": "seller.",
+   "start": 27.36,
+   "end": 28.2
+  },
+  {
+   "w": "So",
+   "start": 28.36,
+   "end": 28.48
+  },
+  {
+   "w": "in",
+   "start": 28.48,
+   "end": 28.58
+  },
+  {
+   "w": "1948,",
+   "start": 28.58,
+   "end": 29.94
+  },
+  {
+   "w": "they",
+   "start": 29.94,
+   "end": 30.02
+  },
+  {
+   "w": "completely",
+   "start": 30.02,
+   "end": 30.74
+  },
+  {
+   "w": "changed",
+   "start": 30.74,
+   "end": 31.28
+  },
+  {
+   "w": "their",
+   "start": 31.28,
+   "end": 31.46
+  },
+  {
+   "w": "business.",
+   "start": 31.46,
+   "end": 32.38
+  },
+  {
+   "w": "They",
+   "start": 32.44,
+   "end": 32.54
+  },
+  {
+   "w": "simplified",
+   "start": 32.54,
+   "end": 33.04
+  },
+  {
+   "w": "the",
+   "start": 33.04,
+   "end": 33.28
+  },
+  {
+   "w": "menu,",
+   "start": 33.28,
+   "end": 34.28
+  },
+  {
+   "w": "redesigned",
+   "start": 34.28,
+   "end": 34.62
+  },
+  {
+   "w": "the",
+   "start": 34.62,
+   "end": 34.86
+  },
+  {
+   "w": "kitchen,",
+   "start": 34.86,
+   "end": 35.68
+  },
+  {
+   "w": "and",
+   "start": 35.68,
+   "end": 35.76
+  },
+  {
+   "w": "introduced",
+   "start": 35.76,
+   "end": 36.18
+  },
+  {
+   "w": "a",
+   "start": 36.18,
+   "end": 36.38
+  },
+  {
+   "w": "system",
+   "start": 36.38,
+   "end": 36.72
+  },
+  {
+   "w": "that",
+   "start": 36.72,
+   "end": 36.98
+  },
+  {
+   "w": "made",
+   "start": 36.98,
+   "end": 37.18
+  },
+  {
+   "w": "preparing",
+   "start": 37.18,
+   "end": 37.64
+  },
+  {
+   "w": "food",
+   "start": 37.64,
+   "end": 38.02
+  },
+  {
+   "w": "faster",
+   "start": 38.02,
+   "end": 38.58
+  },
+  {
+   "w": "and",
+   "start": 38.58,
+   "end": 38.94
+  },
+  {
+   "w": "more",
+   "start": 38.94,
+   "end": 39.14
+  },
+  {
+   "w": "efficient.",
+   "start": 39.14,
+   "end": 39.5
+  },
+  {
+   "w": "They",
+   "start": 40.26,
+   "end": 40.38
+  },
+  {
+   "w": "called",
+   "start": 40.38,
+   "end": 40.62
+  },
+  {
+   "w": "it",
+   "start": 40.62,
+   "end": 40.78
+  },
+  {
+   "w": "the",
+   "start": 40.78,
+   "end": 40.96
+  },
+  {
+   "w": "Speedee",
+   "start": 40.96,
+   "end": 41.42
+  },
+  {
+   "w": "Service",
+   "start": 41.42,
+   "end": 41.94
+  },
+  {
+   "w": "System.",
+   "start": 41.94,
+   "end": 42.32
+  },
+  {
+   "w": "Then,",
+   "start": 43,
+   "end": 43.34
+  },
+  {
+   "w": "a",
+   "start": 43.34,
+   "end": 43.7
+  },
+  {
+   "w": "traveling",
+   "start": 43.7,
+   "end": 44.08
+  },
+  {
+   "w": "salesman",
+   "start": 44.08,
+   "end": 44.66
+  },
+  {
+   "w": "named",
+   "start": 44.66,
+   "end": 45
+  },
+  {
+   "w": "Ray",
+   "start": 45,
+   "end": 45.34
+  },
+  {
+   "w": "Kroc",
+   "start": 45.34,
+   "end": 45.62
+  },
+  {
+   "w": "saw",
+   "start": 45.62,
+   "end": 46
+  },
+  {
+   "w": "the",
+   "start": 46,
+   "end": 46.16
+  },
+  {
+   "w": "potential",
+   "start": 46.16,
+   "end": 46.56
+  },
+  {
+   "w": "and",
+   "start": 46.72,
+   "end": 47.12
+  },
+  {
+   "w": "helped",
+   "start": 47.12,
+   "end": 47.36
+  },
+  {
+   "w": "expand",
+   "start": 47.36,
+   "end": 47.84
+  },
+  {
+   "w": "the",
+   "start": 47.84,
+   "end": 47.98
+  },
+  {
+   "w": "business",
+   "start": 47.98,
+   "end": 48.34
+  },
+  {
+   "w": "across",
+   "start": 48.34,
+   "end": 48.66
+  },
+  {
+   "w": "America.",
+   "start": 48.66,
+   "end": 49.66
+  },
+  {
+   "w": "And",
+   "start": 49.72,
+   "end": 49.88
+  },
+  {
+   "w": "that's",
+   "start": 49.88,
+   "end": 50.16
+  },
+  {
+   "w": "how",
+   "start": 50.16,
+   "end": 50.28
+  },
+  {
+   "w": "a",
+   "start": 50.28,
+   "end": 50.46
+  },
+  {
+   "w": "small",
+   "start": 50.46,
+   "end": 50.8
+  },
+  {
+   "w": "restaurant",
+   "start": 50.8,
+   "end": 51.34
+  },
+  {
+   "w": "became",
+   "start": 51.34,
+   "end": 51.68
+  },
+  {
+   "w": "a",
+   "start": 51.68,
+   "end": 51.86
+  },
+  {
+   "w": "global",
+   "start": 51.86,
+   "end": 52.3
+  },
+  {
+   "w": "fast",
+   "start": 52.3,
+   "end": 52.8
+  },
+  {
+   "w": "food",
+   "start": 52.8,
+   "end": 52.94
+  },
+  {
+   "w": "icon.",
+   "start": 52.94,
+   "end": 53.8
+  },
+  {
+   "w": "Every",
+   "start": 54.24,
+   "end": 54.64
+  },
+  {
+   "w": "legend",
+   "start": 54.64,
+   "end": 55.1
+  },
+  {
+   "w": "has",
+   "start": 55.1,
+   "end": 55.38
+  },
+  {
+   "w": "a",
+   "start": 55.38,
+   "end": 55.44
+  },
+  {
+   "w": "beginning.",
+   "start": 55.44,
+   "end": 56.28
+  }
+ ]
+}

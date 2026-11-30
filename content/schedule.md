@@ -47,6 +47,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2026-12-06 Sun | 8:00 PM | Mon Dec 7, 9:00 AM | How it Started | TikTok | Coca-Cola started by selling only about 9 glasses a day | content/posts/2026-11-30-coca-cola-ottomanvox.md | ready |
 | 2026-12-07 Mon | 7:00 PM | Tue Dec 8, 8:00 AM | How it Started | Instagram Reels | 9 glasses a day | content/posts/2026-11-30-coca-cola-ottomanvox.md | ready |
 | 2026-12-07 Mon | 8:00 PM | Tue Dec 8, 9:00 AM | How it Started | Facebook Reels | Coca-Cola started by selling only about nine glasses a day | content/posts/2026-11-30-coca-cola-ottomanvox.md | ready |
+| 2026-12-08 Tue | 7:00 PM | Wed Dec 9, 8:00 AM | How it Started | YouTube Shorts | McDonald's Started as a BBQ Drive-In (Then the Burger Won) | content/posts/2026-11-30-mcdonalds-ottomanvox.md | ready |
+| 2026-12-08 Tue | 8:00 PM | Wed Dec 9, 9:00 AM | How it Started | TikTok | McDonald's didn't start with burgers. It started with 25 BBQ items. | content/posts/2026-11-30-mcdonalds-ottomanvox.md | ready |
+| 2026-12-09 Wed | 7:00 PM | Thu Dec 10, 8:00 AM | How it Started | Instagram Reels | An accidental empire | content/posts/2026-11-30-mcdonalds-ottomanvox.md | ready |
+| 2026-12-09 Wed | 8:00 PM | Thu Dec 10, 9:00 AM | How it Started | Facebook Reels | McDonald's started as a barbecue drive-in | content/posts/2026-11-30-mcdonalds-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the
