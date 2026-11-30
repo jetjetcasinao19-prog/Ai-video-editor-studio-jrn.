@@ -159,6 +159,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2027-01-31 Sun | 8:00 PM | Mon Feb 1, 9:00 AM | How it Started | TikTok | A computer the size of a STAR | content/posts/2026-11-30-matrioshka-brain-ottomanvox.md | ready |
 | 2027-02-01 Mon | 7:00 PM | Tue Feb 2, 8:00 AM | How it Started | Instagram Reels | A computer the size of a STAR | content/posts/2026-11-30-matrioshka-brain-ottomanvox.md | ready |
 | 2027-02-01 Mon | 8:00 PM | Tue Feb 2, 9:00 AM | How it Started | Facebook Reels | What if a civilization used a whole star to power one computer? | content/posts/2026-11-30-matrioshka-brain-ottomanvox.md | ready |
+| 2027-02-02 Tue | 7:00 PM | Wed Feb 3, 8:00 AM | How it Started | YouTube Shorts | Is Time Travel Possible? Einstein, Wormholes and the Mystery | content/posts/2026-11-30-time-travel-ottomanvox.md | ready |
+| 2027-02-02 Tue | 8:00 PM | Wed Feb 3, 9:00 AM | How it Started | TikTok | Is time travel possible? Einstein's answer | content/posts/2026-11-30-time-travel-ottomanvox.md | ready |
+| 2027-02-03 Wed | 7:00 PM | Thu Feb 4, 8:00 AM | How it Started | Instagram Reels | Travel through TIME? | content/posts/2026-11-30-time-travel-ottomanvox.md | ready |
+| 2027-02-03 Wed | 8:00 PM | Thu Feb 4, 9:00 AM | How it Started | Facebook Reels | Is time travel possible? One of the universe's greatest mysteries | content/posts/2026-11-30-time-travel-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the
