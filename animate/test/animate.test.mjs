@@ -315,6 +315,48 @@ test('ottoman vox: the map is real geography (Istanbul is east and south of Vien
   assert.ok(d[0] > 200 && d[1] < 80, 'Turkey is filled with its highlight colour');
 });
 
+test('ottoman vox: the globe is a real orthographic Earth (facing point in the middle, far side hidden)', async () => {
+  const vox = await import('../styles/ottomanvox/vox.mjs');
+  const pr = vox.orthographic(500, 500, 400, 'Istanbul');
+  const [cx, cy] = pr('Istanbul');
+  assert.ok(Math.abs(cx - 500) < 0.01 && Math.abs(cy - 500) < 0.01, 'the rotate point is the centre of the disc');
+  assert.ok(pr.z('Istanbul') > 0.99 && pr.z([28.98 + 180, -41.01]) < -0.99, 'the antipode is on the far side');
+  const [vx, vy] = pr('Vienna'), [kx] = pr('Cairo');
+  assert.ok(vx < cx && vy < cy && kx > vx, 'Vienna is up and left of Istanbul, Cairo right of Vienna');
+  const c = createCanvas(300, 300), x = c.getContext('2d');
+  const g = vox.globe(x, 150, 150, 120, { rotate: [35, 39], style: 'vox', highlight: { Turkey: '#ff0000' }, atmosphere: false, graticule: false });
+  const [tx, ty] = g([35, 39]), d = x.getImageData(Math.round(tx), Math.round(ty), 1, 1).data;
+  assert.ok(d[0] > 150 && d[1] < 90, 'Turkey is filled on the globe');
+  for (const style of ['earth', 'atlas', 'piri', 'night']) { x.clearRect(0, 0, 300, 300); vox.globe(x, 150, 150, 120, { style, sun: [80, 0], routes: [{ from: 'London', to: 'Tokyo', k: 0.6 }], cities: [{ at: 'Istanbul', name: 'IST' }] }); }
+});
+
+test('ottoman vox: map places, regions, camera keyframes and country slabs', async () => {
+  const vox = await import('../styles/ottomanvox/vox.mjs');
+  for (const detail of ['110m', '50m']) {
+    const names = new Set(vox.atlas(detail).map(c => c.name));
+    for (const [key, list] of Object.entries(vox.REGIONS)) for (const n of list) assert.ok(names.has(n), `${key}: "${n}" is a country in the ${detail} atlas`);
+  }
+  assert.deepEqual(vox.projection(0, 0, 100, 100, 'Istanbul', 20)('Istanbul').map(Math.round), [50, 50], 'city names work as points');
+  assert.throws(() => vox.projection(0, 0, 100, 100, 'Atlantis', 20), /unknown place/);
+  const mid = vox.fly(0.5, [{ at: 0, rotate: [170, 0], span: 100 }, { at: 1, rotate: [-170, 0], span: 1 }], t => t);
+  assert.ok(Math.abs(Math.abs(mid.rotate[0]) - 180) < 0.01, 'longitude takes the short way round the date line');
+  assert.ok(Math.abs(mid.span - 10) < 0.01, 'span zooms on a log scale');
+  const c = createCanvas(400, 400), x = c.getContext('2d');
+  const box = vox.country(x, 'ottomanEmpire', 200, 200, 300, { label: 'ROUGHLY', detail: '110m' });
+  assert.ok(box.w <= 300.5 && box.h <= 300.5 && Math.max(box.w, box.h) > 299, 'the slab fits its box');
+  const px = x.getImageData(0, 0, 400, 400).data; let n = 0; for (let i = 3; i < px.length; i += 4) n += px[i] > 0;
+  assert.ok(n > 20000, 'the slab is drawn');
+  assert.throws(() => vox.country(x, 'Narnia', 200, 200, 300), /no country named/);
+  for (const style of ['piri', 'vox', 'atlas', 'earth', 'night']) vox.map(x, 0, 0, 400, 400, { style, center: 'Vienna', span: 30, names: true, lift: 'austriaHungary', focus: 'Austria', spread: [{ names: 'ottomanEmpire', k: 0.5, from: 'Istanbul' }], compass: true, routes: [{ from: 'Istanbul', to: 'Venice', via: [[22.6, 36.1]], icon: 'ship' }] });
+});
+
+test('ottoman vox: the Earth reel loads and every scene draws', async () => {
+  const p = await loadProject(path.join(HERE, '..', 'demo', 'vox-earth'));
+  assert.deepEqual(checkStory(p.meta, p.story.scenes, p.words), []);
+  const fd = await makeFrameDrawer(p);
+  for (const sc of p.story.scenes) fd.frame(sc.start + 1.2);
+});
+
 test('ottoman vox: the device reel loads and every scene draws', async () => {
   const p = await loadProject(path.join(HERE, '..', 'demo', 'vox-ottoman'));
   assert.deepEqual(checkStory(p.meta, p.story.scenes, p.words), []);

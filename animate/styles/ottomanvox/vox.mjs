@@ -20,7 +20,10 @@
 //   S.v.label(ctx, text, x, y, tx, ty, k) a callout tag with a leader line
 //   S.v.counter(ctx, x, y, from, to, k, o) a big number counting up
 //   S.v.bars / S.v.line                   charts drawn on graph paper
-//   S.v.map(ctx, x, y, w, h, o)           real world map (Natural Earth), routes, cities → projector
+//   S.v.map(ctx, x, y, w, h, o)           real world map (Natural Earth): 5 styles, routes, cities, spread, focus → projector
+//   S.v.globe(ctx, cx, cy, r, o)          the Earth as a turning 3D globe with flight arcs, night side, astrolabe ring
+//   S.v.country(ctx, names, x, y, size, o) one country / an empire as a thick paper slab
+//   S.v.fly(keys)                         camera keyframes (center/span for maps, rotate/r for the globe)
 //   S.v.clipping(ctx, x, y, w, h, o, k)   newspaper / pamphlet / Ottoman firman clipping
 //   S.v.board(ctx, kind)                  desk backgrounds: cream grid, kraft, cork, slate, lapis, ebru
 //   S.v.dolly(ctx, u, layers, cam)        parallax camera across depth layers (far ones blurred)
@@ -427,125 +430,8 @@ export function line(ctx, x, y, w, h, pts, k, o = {}) {
   return (a, b) => P([a, b]);
 }
 
-// ---------- maps (Natural Earth via world-atlas) ----------
-const ATLAS = {};
-function atlas(detail) {
-  if (ATLAS[detail]) return ATLAS[detail];
-  const topo = require('topojson-client');
-  const file = require.resolve(`world-atlas/countries-${detail}.json`);
-  const w = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const fc = topo.feature(w, w.objects.countries);
-  ATLAS[detail] = fc.features.map(f => ({ id: f.id, name: f.properties.name, polys: f.geometry ? (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates) : [] }));
-  return ATLAS[detail];
-}
-// Mercator projection for a map placed at x, y, w × h. center = [lon, lat],
-// span = degrees of longitude across the width.
-export function projection(x, y, w, h, center = [20, 40], span = 60) {
-  const mY = lat => Math.log(Math.tan(Math.PI / 4 + clamp(lat, -84, 84) * Math.PI / 360)) * 180 / Math.PI;
-  const s = w / span, cy = mY(center[1]);
-  const f = ([lon, lat]) => { let d = lon - center[0]; while (d > 180) d -= 360; while (d < -180) d += 360; return [x + w / 2 + d * s, y + h / 2 - (mY(lat) - cy) * s]; };
-  f.scale = s; return f;
-}
-const pathCache = new Map();
-function countryPaths(detail, pr, key) {
-  if (pathCache.has(key)) return pathCache.get(key);
-  const out = atlas(detail).map(c => {
-    const p = new Path2D();
-    for (const poly of c.polys) for (const ring of poly) {
-      let prev = null;
-      ring.forEach((pt, i) => {
-        const q = pr(pt);
-        if (!i || (prev && Math.abs(q[0] - prev[0]) > pr.scale * 180)) p.moveTo(q[0], q[1]); else p.lineTo(q[0], q[1]);
-        prev = q;
-      });
-      p.closePath();
-    }
-    return { id: c.id, name: c.name, path: p };
-  });
-  if (pathCache.size > 40) pathCache.clear();
-  pathCache.set(key, out);
-  return out;
-}
-// Draw a map. o: { center:[lon,lat], span, detail:'110m'|'50m', style:'piri'|'vox',
-//   t (for the waves), highlight:{ 'Turkey': VP.red, … } (names or ids),
-//   lift: [names] (highlighted countries rise as paper cutouts),
-//   routes:[{ from:[lon,lat], to:[lon,lat], k, color, bend, ship }],
-//   cities:[{ at:[lon,lat], name, k, dx, dy }], graticule=true, labels:[{at, text, k, size}] }
-// Returns the projection so you can place your own things on the map.
-export function map(ctx, x, y, w, h, o = {}) {
-  const detail = o.detail || '110m', pr = projection(x, y, w, h, o.center, o.span);
-  const key = [detail, x, y, w, h, o.center, o.span].join(',');
-  const paths = countryPaths(detail, pr, key);
-  const piri = (o.style || 'piri') === 'piri';
-  ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
-  // sea
-  if (piri) kit.waves(ctx, x, y, w, h, o.t || 0, OP.lapis, OP.lapisLight, 10, 30);
-  else { ctx.fillStyle = '#c9dbe3'; ctx.fillRect(x, y, w, h); }
-  if (o.graticule !== false) {
-    ctx.strokeStyle = piri ? 'rgba(236,213,122,0.35)' : 'rgba(255,255,255,0.55)'; ctx.lineWidth = 1.5; ctx.setLineDash([6, 8]);
-    for (let lon = -180; lon <= 180; lon += 10) { const a = pr([lon, -80]), b = pr([lon, 80]); if (a[0] < x - 5 || a[0] > x + w + 5) continue; ctx.beginPath(); ctx.moveTo(a[0], y); ctx.lineTo(b[0], y + h); ctx.stroke(); }
-    for (let lat = -80; lat <= 80; lat += 10) { const a = pr([o.center?.[0] ?? 0, lat]); if (a[1] < y - 5 || a[1] > y + h + 5) continue; ctx.beginPath(); ctx.moveTo(x, a[1]); ctx.lineTo(x + w, a[1]); ctx.stroke(); }
-    ctx.setLineDash([]);
-  }
-  const hl = o.highlight || {}, lifted = new Set(o.lift || []);
-  const colorOf = c => hl[c.name] ?? hl[c.id];
-  // land: one paper layer with an ink coast, a gold rule inside it (Piri Reis)
-  ctx.save(); ctx.shadowColor = 'rgba(10,15,40,0.35)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 5;
-  ctx.fillStyle = piri ? OP.paperLight : VP.cream;
-  for (const c of paths) if (!lifted.has(c.name)) ctx.fill(c.path);
-  ctx.restore();
-  for (const c of paths) {
-    const col = colorOf(c);
-    if (col && !lifted.has(c.name)) { ctx.fillStyle = col; ctx.fill(c.path); ctx.fillStyle = kit.pattern(ctx, 'dots', 'rgba(0,0,0,0)', 'rgba(255,255,255,0.22)', 14); ctx.fill(c.path); }
-    ctx.strokeStyle = piri ? 'rgba(143,108,20,0.75)' : 'rgba(120,110,95,0.55)'; ctx.lineWidth = 1.4; ctx.stroke(c.path);
-  }
-  // lifted countries: paper cutouts floating off the map
-  for (const c of paths) if (lifted.has(c.name)) {
-    const col = colorOf(c) || VP.red;
-    ctx.save(); ctx.translate(-4, -8);
-    ctx.shadowColor = 'rgba(10,10,20,0.45)'; ctx.shadowBlur = 18; ctx.shadowOffsetX = 6; ctx.shadowOffsetY = 14;
-    ctx.strokeStyle = VP.cream; ctx.lineWidth = 9; ctx.lineJoin = 'round'; ctx.stroke(c.path); ctx.shadowColor = 'transparent';
-    ctx.fillStyle = col; ctx.fill(c.path); ctx.fillStyle = kit.pattern(ctx, 'cintamani', 'rgba(0,0,0,0)', 'rgba(255,255,255,0.28)', 30); ctx.fill(c.path);
-    ctx.strokeStyle = VP.ink; ctx.lineWidth = 2; ctx.stroke(c.path);
-    ctx.restore();
-  }
-  ctx.restore();
-  // routes
-  for (const r of o.routes || []) route(ctx, pr(r.from), pr(r.to), r.k ?? 1, r, o.t || 0);
-  for (const c of o.cities || []) city(ctx, pr(c.at), c.name, c.k ?? 1, c);
-  for (const l of o.labels || []) { const [lx, ly] = pr(l.at); if ((l.k ?? 1) > 0) headline(ctx, l.text, lx, ly, l.size || 34, { u: (l.k ?? 1) * 10, at: 0, stagger: 0, font: FONT.mono, color: l.color || (piri ? OP.goldDark : VP.inkSoft) }); }
-  return pr;
-}
-function route(ctx, [x0, y0], [x1, y1], k, r, t) {
-  if (k <= 0) return;
-  const bend = r.bend ?? 0.2, mx = (x0 + x1) / 2 - (y1 - y0) * bend, my = (y0 + y1) / 2 + (x1 - x0) * bend, pts = [];
-  for (let i = 0; i <= 60; i++) { const f = i / 60; pts.push([(1 - f) ** 2 * x0 + 2 * (1 - f) * f * mx + f * f * x1, (1 - f) ** 2 * y0 + 2 * (1 - f) * f * my + f * f * y1]); }
-  const cur = partial(pts, k), col = r.color || VP.red;
-  ctx.save(); ctx.lineCap = 'round';
-  polyline(ctx, cur); ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = (r.lw || 7) + 6; ctx.stroke();
-  polyline(ctx, cur); ctx.strokeStyle = col; ctx.lineWidth = r.lw || 7; ctx.setLineDash([20, 12]); ctx.lineDashOffset = -t * 40; ctx.stroke(); ctx.setLineDash([]);
-  const [hx, hy] = cur[cur.length - 1], [px, py] = cur[Math.max(0, cur.length - 3)], a = Math.atan2(hy - py, hx - px);
-  if (r.ship) { ctx.translate(hx, hy - 8); ctx.scale(Math.cos(a) < 0 ? -0.16 : 0.16, 0.16); kit.galley(ctx, 0, 0, 1, t); }
-  else if (k < 1) { ctx.beginPath(); ctx.arc(hx, hy, 10, 0, TAU); ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = VP.cream; ctx.lineWidth = 3; ctx.stroke(); }
-  else { ctx.translate(hx, hy); ctx.rotate(a); ctx.beginPath(); ctx.moveTo(4, 0); ctx.lineTo(-20, -13); ctx.lineTo(-20, 13); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); }
-  ctx.restore();
-}
-function city(ctx, [x, y], name, k, o) {
-  if (k <= 0) return;
-  const p = ease.outBack(clamp(k / 0.5));
-  ctx.save(); ctx.translate(x, y);
-  ctx.save(); ctx.scale(p, p); ctx.beginPath(); ctx.arc(0, 0, 11, 0, TAU); ctx.fillStyle = o.color || VP.ink; ctx.fill(); ctx.strokeStyle = VP.cream; ctx.lineWidth = 4; ctx.stroke(); ctx.restore();
-  if (name && k > 0.3) {
-    const q = ease.outBack(clamp((k - 0.3) / 0.5)), size = o.size || 30;
-    ctx.font = FONT.bold(size); const w = ctx.measureText(name).width + 26, h = size * 1.5;
-    ctx.translate(o.dx ?? 0, o.dy ?? -46); ctx.scale(q, q);
-    ctx.shadowColor = 'rgba(20,15,10,0.35)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 4;
-    ctx.fillStyle = VP.cream; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.shadowColor = 'transparent';
-    ctx.strokeStyle = VP.ink; ctx.lineWidth = 2; ctx.strokeRect(-w / 2, -h / 2, w, h);
-    ctx.fillStyle = VP.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(name, 0, 2);
-  }
-  ctx.restore();
-}
+// ---------- maps and the globe live in geo.mjs ----------
+export { map, globe, country, compass, fly, projection, orthographic, atlas, icon, CITIES, REGIONS, THEMES, resolveNames, naturalColor } from './geo.mjs';
 
 // ---------- document clippings ----------
 function tornRect(ctx, x, y, w, h, seed, edges = 'tb') {
@@ -631,7 +517,7 @@ function bgTexture(kind, W, H) {
   const key = kind + W + 'x' + H;
   if (bgCache.has(key)) return bgCache.get(key);
   const cv = createCanvas(W, H), x = cv.getContext('2d'), R = rng(kind.length * 31 + 7);
-  const base = { cream: VP.board, grid: VP.cream, kraft: VP.kraft, cork: VP.cork, slate: VP.slate, lapis: OP.lapisDeep }[kind] || VP.board;
+  const base = { cream: VP.board, grid: VP.cream, kraft: VP.kraft, cork: VP.cork, slate: VP.slate, lapis: OP.lapisDeep, space: '#070b1f' }[kind] || VP.board;
   x.fillStyle = base; x.fillRect(0, 0, W, H);
   // cloudy pulp / fibre texture shared by all papers
   for (let i = 0; i < 160; i++) {
@@ -643,15 +529,20 @@ function bgTexture(kind, W, H) {
   if (kind === 'cork') for (let i = 0; i < W * H / 60; i++) { x.fillStyle = R() < 0.5 ? 'rgba(90,55,25,0.35)' : 'rgba(230,190,140,0.3)'; x.fillRect(R() * W, R() * H, 1 + R() * 3, 1 + R() * 3); }
   if (kind === 'grid') { x.strokeStyle = VP.grid; x.lineWidth = 1; for (let gx = 0; gx < W; gx += 20) { x.globalAlpha = gx % 100 ? 0.5 : 1; x.beginPath(); x.moveTo(gx, 0); x.lineTo(gx, H); x.stroke(); } for (let gy = 0; gy < H; gy += 20) { x.globalAlpha = gy % 100 ? 0.5 : 1; x.beginPath(); x.moveTo(0, gy); x.lineTo(W, gy); x.stroke(); } x.globalAlpha = 1; }
   if (kind === 'slate') for (let i = 0; i < 90; i++) { x.strokeStyle = `rgba(255,255,255,${0.02 + R() * 0.04})`; x.lineWidth = 2 + R() * 10; x.beginPath(); const a = R() * W, b = R() * H; x.moveTo(a, b); x.quadraticCurveTo(a + 80, b - 30, a + 200 * R(), b + 40 * R()); x.stroke(); }
+  if (kind === 'space') { // deep space: nebula haze, stars, a faint gold star pattern
+    for (let i = 0; i < 6; i++) { const r = 300 + R() * 500, g = x.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, `rgba(${R() < 0.5 ? '70,60,160' : '40,90,170'},0.22)`); g.addColorStop(1, 'rgba(0,0,0,0)'); x.save(); x.translate(R() * W, R() * H); x.fillStyle = g; x.fillRect(-r, -r, 2 * r, 2 * r); x.restore(); }
+    for (let i = 0; i < W * H / 1800; i++) { const s = R(); x.fillStyle = `rgba(255,${235 + R() * 20 | 0},${200 + R() * 55 | 0},${0.35 + s * 0.6})`; x.beginPath(); x.arc(R() * W, R() * H, s < 0.93 ? 0.6 + s : 2.2, 0, TAU); x.fill(); }
+    x.save(); x.globalAlpha = 0.05; x.fillStyle = kit.pattern(x, 'cintamani', 'rgba(0,0,0,0)', OP.goldLight, 70); x.fillRect(0, 0, W, H); x.restore();
+  }
   if (kind === 'lapis') { x.save(); x.globalAlpha = 0.18; x.fillStyle = kit.pattern(x, 'cintamani', OP.lapisDeep, OP.goldLight, 60); x.fillRect(0, 0, W, H); x.restore(); }
   // vignette
   const v = x.createRadialGradient(W / 2, H * 0.45, Math.min(W, H) * 0.3, W / 2, H / 2, Math.max(W, H) * 0.75);
-  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, kind === 'slate' || kind === 'lapis' ? 'rgba(0,0,0,0.45)' : 'rgba(90,60,30,0.22)');
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, kind === 'slate' || kind === 'lapis' || kind === 'space' ? 'rgba(0,0,0,0.45)' : 'rgba(90,60,30,0.22)');
   x.fillStyle = v; x.fillRect(0, 0, W, H);
   bgCache.set(key, cv);
   return cv;
 }
-// kind: 'cream' (desk paper) | 'grid' (graph paper) | 'kraft' | 'cork' | 'slate' (dark Vox board) | 'lapis' (Ottoman night blue)
+// kind: 'cream' (desk paper) | 'grid' (graph paper) | 'kraft' | 'cork' | 'slate' (dark Vox board) | 'lapis' (Ottoman night blue) | 'space' (stars, for the globe)
 export function board(ctx, W, H, kind = 'cream') {
   ctx.drawImage(bgTexture(kind, W + 400, H + 400), -200, -200);
 }

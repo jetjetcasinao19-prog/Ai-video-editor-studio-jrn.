@@ -166,9 +166,10 @@ Everything lives in `animate/`:
 | `animate/projects/zeigarnik-effect/` | the first INKBLOT short (22 plates) — **copy it as the INKBLOT template** |
 | `animate/projects/<name>/` | one video: `voice.mp3`, `words.json`, `story.mjs` → `out/<slug>.mp4` |
 | `animate/projects/bubble-wrap/` | the first finished short — **copy it as the template** |
-| `animate/styles/ottomanvox/` | **OTTOMAN VOX** — read its `STYLE.md` first: the Ottoman kit's figures on a Vox research board. `vox.mjs` = the toolkit handed to stories as `S.v` (paper cutouts, halftone archive photos, highlighter + red marker, real maps with routes from Natural Earth, counters, bar/line charts, clippings incl. an Ottoman firman, callouts, parallax dolly, timeline, chapter cards, desk boards, tape, pins), `page.mjs` (ebru desk, graph-paper board, chapter tag, highlighted captions, route progress bar with a galley, SOURCE credits), `index.mjs` (transitions `slide`, `push`, `swipe` + Ottoman's) |
+| `animate/styles/ottomanvox/` | **OTTOMAN VOX** — read its `STYLE.md` first: the Ottoman kit's figures on a Vox research board. `vox.mjs` = the toolkit handed to stories as `S.v` (paper cutouts, halftone archive photos, highlighter + red marker, real maps and a 3D globe from Natural Earth (`geo.mjs`), counters, bar/line charts, clippings incl. an Ottoman firman, callouts, parallax dolly, timeline, chapter cards, desk boards, tape, pins), `page.mjs` (ebru desk, graph-paper board, chapter tag, highlighted captions, route progress bar with a galley, SOURCE credits), `index.mjs` (transitions `slide`, `push`, `swipe` + Ottoman's) |
 | `animate/projects/tulip-mania/` | the first OTTOMAN VOX short — **copy it as the OTTOMAN VOX template** |
 | `animate/demo/vox-ottoman/` | every OTTOMAN VOX device, captioned with its name — copy code from it |
+| `animate/demo/vox-earth/` | every OTTOMAN VOX map and globe device (globe, flight arc, empire spread, fly-to, lift, spotlight, war room, country slabs, sea chart, day/night) — copy code from it |
 | `animate/projects/post-it-notes/` | second short (sticky notes, alembic, choir, hymn book, bazaar stall, map of America) |
 
 Follow CLAUDE.md: never say it works until you rendered and looked at it.
@@ -365,7 +366,14 @@ is shown Vox-style. Everything in `styles/ottomanvox/STYLE.md`; in short:
   for a number, chart for a rise/crash, photo for "this is him", headline for
   the key sentence; mark it on the spoken word with a highlighter/circle/arrow
   and a `marker` sound. Desk sounds: `marker`, `tape`, `swish`, `pin`, `counter`, `scan`.
-- Maps use real coordinates `[lon, lat]` — never invent geography.
+- Maps use real coordinates `[lon, lat]` or city names from `S.v.CITIES` — never invent geography.
+- Maps and the Earth (`geo.mjs`): `S.v.map` has 5 looks (`piri`, `vox`, `atlas`, `earth`,
+  `night`); `S.v.globe` is a turning 3D Earth with flight arcs and a night side
+  (`board('space')` behind it); `spread` grows an empire from a city, `focus` dims
+  everything else, `lift` raises countries as paper slabs, `names` labels them;
+  `S.v.country` cuts out one country or a `S.v.REGIONS` empire; `S.v.fly` moves the
+  camera between keyframes. Make maps move (fly in on the spoken word) — see the
+  reel `animate/demo/vox-earth/` and STYLE.md rules 6–8.
 
 ## Style menu (unique, code-drawn, viral-friendly)
 Built: **OTTOMAN** (history/origins), **OTTOMAN VOX** (history/origins as a Vox explainer), **INKBLOT** (psychology). When the owner
