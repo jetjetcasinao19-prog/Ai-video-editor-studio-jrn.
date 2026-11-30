@@ -1,0 +1,706 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "Imagine a world without notebooks, books, or even paper money. How did humans go from writing on bamboo and silk to creating one of the most important inventions in history? The story begins in ancient China. Before paper became common, people used bamboo strips and silk to record information. Bamboo was heavy, while silk was expensive. Then, around 105 AD, a Han dynasty official named Cai Lun presented an improved papermaking process to the emperor. His method used materials such as tree bark, hemp, old cloth, and fishing nets. But paper actually existed in China before Cai Lun. His contribution helped improve its production and spread its use. Over centuries, papermaking traveled beyond China and changed how knowledge was preserved and shared. An invention that began in ancient China became essential to the modern world. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "Imagine",
+   "start": 0,
+   "end": 0.44
+  },
+  {
+   "w": "a",
+   "start": 0.44,
+   "end": 0.62
+  },
+  {
+   "w": "world",
+   "start": 0.62,
+   "end": 1
+  },
+  {
+   "w": "without",
+   "start": 1,
+   "end": 1.46
+  },
+  {
+   "w": "notebooks,",
+   "start": 1.46,
+   "end": 2.76
+  },
+  {
+   "w": "books,",
+   "start": 2.76,
+   "end": 3.06
+  },
+  {
+   "w": "or",
+   "start": 3.06,
+   "end": 3.62
+  },
+  {
+   "w": "even",
+   "start": 3.62,
+   "end": 3.94
+  },
+  {
+   "w": "paper",
+   "start": 3.94,
+   "end": 4.38
+  },
+  {
+   "w": "money.",
+   "start": 4.38,
+   "end": 5.68
+  },
+  {
+   "w": "How",
+   "start": 5.68,
+   "end": 5.78
+  },
+  {
+   "w": "did",
+   "start": 5.78,
+   "end": 5.96
+  },
+  {
+   "w": "humans",
+   "start": 5.96,
+   "end": 6.34
+  },
+  {
+   "w": "go",
+   "start": 6.34,
+   "end": 6.58
+  },
+  {
+   "w": "from",
+   "start": 6.58,
+   "end": 6.82
+  },
+  {
+   "w": "writing",
+   "start": 6.82,
+   "end": 7.16
+  },
+  {
+   "w": "on",
+   "start": 7.16,
+   "end": 7.38
+  },
+  {
+   "w": "bamboo",
+   "start": 7.52,
+   "end": 7.92
+  },
+  {
+   "w": "and",
+   "start": 7.92,
+   "end": 8.28
+  },
+  {
+   "w": "silk",
+   "start": 8.28,
+   "end": 8.68
+  },
+  {
+   "w": "to",
+   "start": 8.68,
+   "end": 9.24
+  },
+  {
+   "w": "creating",
+   "start": 9.24,
+   "end": 9.64
+  },
+  {
+   "w": "one",
+   "start": 9.64,
+   "end": 9.86
+  },
+  {
+   "w": "of",
+   "start": 9.86,
+   "end": 10
+  },
+  {
+   "w": "the",
+   "start": 10,
+   "end": 10.08
+  },
+  {
+   "w": "most",
+   "start": 10.08,
+   "end": 10.34
+  },
+  {
+   "w": "important",
+   "start": 10.34,
+   "end": 11.08
+  },
+  {
+   "w": "inventions",
+   "start": 11.08,
+   "end": 11.6
+  },
+  {
+   "w": "in",
+   "start": 11.6,
+   "end": 11.94
+  },
+  {
+   "w": "history?",
+   "start": 11.94,
+   "end": 12.78
+  },
+  {
+   "w": "The",
+   "start": 13.38,
+   "end": 13.5
+  },
+  {
+   "w": "story",
+   "start": 13.5,
+   "end": 13.82
+  },
+  {
+   "w": "begins",
+   "start": 13.82,
+   "end": 14.32
+  },
+  {
+   "w": "in",
+   "start": 14.32,
+   "end": 14.56
+  },
+  {
+   "w": "ancient",
+   "start": 14.56,
+   "end": 15.08
+  },
+  {
+   "w": "China.",
+   "start": 15.08,
+   "end": 16.62
+  },
+  {
+   "w": "Before",
+   "start": 16.62,
+   "end": 16.82
+  },
+  {
+   "w": "paper",
+   "start": 16.82,
+   "end": 17.2
+  },
+  {
+   "w": "became",
+   "start": 17.2,
+   "end": 17.54
+  },
+  {
+   "w": "common,",
+   "start": 17.54,
+   "end": 18.42
+  },
+  {
+   "w": "people",
+   "start": 18.42,
+   "end": 18.54
+  },
+  {
+   "w": "used",
+   "start": 18.54,
+   "end": 18.96
+  },
+  {
+   "w": "bamboo",
+   "start": 18.96,
+   "end": 19.46
+  },
+  {
+   "w": "strips",
+   "start": 19.46,
+   "end": 19.9
+  },
+  {
+   "w": "and",
+   "start": 19.9,
+   "end": 20.22
+  },
+  {
+   "w": "silk",
+   "start": 20.22,
+   "end": 20.56
+  },
+  {
+   "w": "to",
+   "start": 20.56,
+   "end": 20.9
+  },
+  {
+   "w": "record",
+   "start": 20.9,
+   "end": 21.28
+  },
+  {
+   "w": "information.",
+   "start": 21.28,
+   "end": 22.76
+  },
+  {
+   "w": "Bamboo",
+   "start": 22.76,
+   "end": 23.18
+  },
+  {
+   "w": "was",
+   "start": 23.18,
+   "end": 23.5
+  },
+  {
+   "w": "heavy,",
+   "start": 23.5,
+   "end": 24.28
+  },
+  {
+   "w": "while",
+   "start": 24.28,
+   "end": 24.5
+  },
+  {
+   "w": "silk",
+   "start": 24.5,
+   "end": 24.9
+  },
+  {
+   "w": "was",
+   "start": 24.9,
+   "end": 25.26
+  },
+  {
+   "w": "expensive.",
+   "start": 25.26,
+   "end": 26.8
+  },
+  {
+   "w": "Then,",
+   "start": 26.8,
+   "end": 27.08
+  },
+  {
+   "w": "around",
+   "start": 27.08,
+   "end": 27.64
+  },
+  {
+   "w": "105",
+   "start": 27.64,
+   "end": 28.18
+  },
+  {
+   "w": "AD,",
+   "start": 28.18,
+   "end": 29.3
+  },
+  {
+   "w": "a",
+   "start": 29.3,
+   "end": 29.38
+  },
+  {
+   "w": "Han",
+   "start": 29.38,
+   "end": 29.74
+  },
+  {
+   "w": "dynasty",
+   "start": 29.74,
+   "end": 30.12
+  },
+  {
+   "w": "official",
+   "start": 30.12,
+   "end": 30.62
+  },
+  {
+   "w": "named",
+   "start": 30.62,
+   "end": 31.1
+  },
+  {
+   "w": "Cai",
+   "start": 31.1,
+   "end": 31.52
+  },
+  {
+   "w": "Lun",
+   "start": 31.52,
+   "end": 31.7
+  },
+  {
+   "w": "presented",
+   "start": 31.7,
+   "end": 32.38
+  },
+  {
+   "w": "an",
+   "start": 32.38,
+   "end": 32.8
+  },
+  {
+   "w": "improved",
+   "start": 32.8,
+   "end": 33.42
+  },
+  {
+   "w": "papermaking",
+   "start": 33.42,
+   "end": 34.02
+  },
+  {
+   "w": "process",
+   "start": 34.02,
+   "end": 34.46
+  },
+  {
+   "w": "to",
+   "start": 34.46,
+   "end": 34.84
+  },
+  {
+   "w": "the",
+   "start": 34.84,
+   "end": 35
+  },
+  {
+   "w": "emperor.",
+   "start": 35,
+   "end": 35.8
+  },
+  {
+   "w": "His",
+   "start": 36.16,
+   "end": 36.3
+  },
+  {
+   "w": "method",
+   "start": 36.3,
+   "end": 36.66
+  },
+  {
+   "w": "used",
+   "start": 36.66,
+   "end": 36.98
+  },
+  {
+   "w": "materials",
+   "start": 36.98,
+   "end": 37.58
+  },
+  {
+   "w": "such",
+   "start": 37.58,
+   "end": 37.94
+  },
+  {
+   "w": "as",
+   "start": 37.94,
+   "end": 38.16
+  },
+  {
+   "w": "tree",
+   "start": 38.16,
+   "end": 38.5
+  },
+  {
+   "w": "bark,",
+   "start": 38.5,
+   "end": 39.26
+  },
+  {
+   "w": "hemp,",
+   "start": 39.26,
+   "end": 39.9
+  },
+  {
+   "w": "old",
+   "start": 39.9,
+   "end": 40.2
+  },
+  {
+   "w": "cloth,",
+   "start": 40.2,
+   "end": 40.92
+  },
+  {
+   "w": "and",
+   "start": 40.92,
+   "end": 41.08
+  },
+  {
+   "w": "fishing",
+   "start": 41.08,
+   "end": 41.44
+  },
+  {
+   "w": "nets.",
+   "start": 41.44,
+   "end": 42.74
+  },
+  {
+   "w": "But",
+   "start": 42.74,
+   "end": 42.84
+  },
+  {
+   "w": "paper",
+   "start": 42.84,
+   "end": 43.12
+  },
+  {
+   "w": "actually",
+   "start": 43.32,
+   "end": 43.72
+  },
+  {
+   "w": "existed",
+   "start": 43.72,
+   "end": 44.26
+  },
+  {
+   "w": "in",
+   "start": 44.26,
+   "end": 44.5
+  },
+  {
+   "w": "China",
+   "start": 44.5,
+   "end": 44.8
+  },
+  {
+   "w": "before",
+   "start": 44.8,
+   "end": 45.3
+  },
+  {
+   "w": "Cai",
+   "start": 45.3,
+   "end": 45.68
+  },
+  {
+   "w": "Lun.",
+   "start": 45.68,
+   "end": 46.64
+  },
+  {
+   "w": "His",
+   "start": 46.64,
+   "end": 46.78
+  },
+  {
+   "w": "contribution",
+   "start": 46.78,
+   "end": 47.38
+  },
+  {
+   "w": "helped",
+   "start": 47.38,
+   "end": 47.78
+  },
+  {
+   "w": "improve",
+   "start": 47.78,
+   "end": 48.26
+  },
+  {
+   "w": "its",
+   "start": 48.26,
+   "end": 48.48
+  },
+  {
+   "w": "production",
+   "start": 48.48,
+   "end": 48.92
+  },
+  {
+   "w": "and",
+   "start": 49.1,
+   "end": 49.5
+  },
+  {
+   "w": "spread",
+   "start": 49.5,
+   "end": 49.86
+  },
+  {
+   "w": "its",
+   "start": 49.86,
+   "end": 50.06
+  },
+  {
+   "w": "use.",
+   "start": 50.06,
+   "end": 51.32
+  },
+  {
+   "w": "Over",
+   "start": 51.32,
+   "end": 51.52
+  },
+  {
+   "w": "centuries,",
+   "start": 51.52,
+   "end": 52.68
+  },
+  {
+   "w": "papermaking",
+   "start": 52.68,
+   "end": 53.12
+  },
+  {
+   "w": "traveled",
+   "start": 53.12,
+   "end": 53.52
+  },
+  {
+   "w": "beyond",
+   "start": 53.52,
+   "end": 54.06
+  },
+  {
+   "w": "China",
+   "start": 54.06,
+   "end": 54.54
+  },
+  {
+   "w": "and",
+   "start": 54.54,
+   "end": 55.08
+  },
+  {
+   "w": "changed",
+   "start": 55.08,
+   "end": 55.66
+  },
+  {
+   "w": "how",
+   "start": 55.66,
+   "end": 55.86
+  },
+  {
+   "w": "knowledge",
+   "start": 55.86,
+   "end": 56.24
+  },
+  {
+   "w": "was",
+   "start": 56.3,
+   "end": 56.48
+  },
+  {
+   "w": "preserved",
+   "start": 56.48,
+   "end": 56.86
+  },
+  {
+   "w": "and",
+   "start": 56.86,
+   "end": 57.48
+  },
+  {
+   "w": "shared.",
+   "start": 57.48,
+   "end": 58.82
+  },
+  {
+   "w": "An",
+   "start": 58.82,
+   "end": 58.9
+  },
+  {
+   "w": "invention",
+   "start": 58.9,
+   "end": 59.32
+  },
+  {
+   "w": "that",
+   "start": 59.32,
+   "end": 59.62
+  },
+  {
+   "w": "began",
+   "start": 59.62,
+   "end": 59.94
+  },
+  {
+   "w": "in",
+   "start": 59.94,
+   "end": 60.28
+  },
+  {
+   "w": "ancient",
+   "start": 60.28,
+   "end": 60.74
+  },
+  {
+   "w": "China",
+   "start": 60.74,
+   "end": 61.18
+  },
+  {
+   "w": "became",
+   "start": 61.18,
+   "end": 61.88
+  },
+  {
+   "w": "essential",
+   "start": 61.88,
+   "end": 62.52
+  },
+  {
+   "w": "to",
+   "start": 62.52,
+   "end": 63.04
+  },
+  {
+   "w": "the",
+   "start": 63.04,
+   "end": 63.16
+  },
+  {
+   "w": "modern",
+   "start": 63.16,
+   "end": 63.42
+  },
+  {
+   "w": "world.",
+   "start": 64.86,
+   "end": 65.26
+  },
+  {
+   "w": "Every",
+   "start": 65.26,
+   "end": 65.56
+  },
+  {
+   "w": "legend",
+   "start": 65.56,
+   "end": 65.92
+  },
+  {
+   "w": "has",
+   "start": 65.92,
+   "end": 66.52
+  },
+  {
+   "w": "a",
+   "start": 66.52,
+   "end": 66.62
+  },
+  {
+   "w": "beginning.",
+   "start": 66.62,
+   "end": 66.92
+  }
+ ]
+}

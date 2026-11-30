@@ -95,6 +95,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2026-12-30 Wed | 8:00 PM | Thu Dec 31, 9:00 AM | How it Started | TikTok | Not built by ONE emperor: the Great Wall's real story | content/posts/2026-11-30-great-wall-ottomanvox.md | ready |
 | 2026-12-31 Thu | 7:00 PM | Fri Jan 1, 8:00 AM | How it Started | Instagram Reels | NOT ONE EMPEROR. | content/posts/2026-11-30-great-wall-ottomanvox.md | ready |
 | 2026-12-31 Thu | 8:00 PM | Fri Jan 1, 9:00 AM | How it Started | Facebook Reels | The Great Wall was the work of generations, not one emperor | content/posts/2026-11-30-great-wall-ottomanvox.md | ready |
+| 2027-01-01 Fri | 7:00 PM | Sat Jan 2, 8:00 AM | How it Started | YouTube Shorts | Paper Began With Fishing Nets (Cai Lun, AD 105) | content/posts/2026-11-30-paper-ottomanvox.md | ready |
+| 2027-01-01 Fri | 8:00 PM | Sat Jan 2, 9:00 AM | How it Started | TikTok | It began with FISHING NETS: the story of paper | content/posts/2026-11-30-paper-ottomanvox.md | ready |
+| 2027-01-02 Sat | 7:00 PM | Sun Jan 3, 8:00 AM | How it Started | Instagram Reels | Paper began with FISHING NETS | content/posts/2026-11-30-paper-ottomanvox.md | ready |
+| 2027-01-02 Sat | 8:00 PM | Sun Jan 3, 9:00 AM | How it Started | Facebook Reels | How paper started: Cai Lun, AD 105, and a recipe with fishing nets | content/posts/2026-11-30-paper-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the
