@@ -55,6 +55,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2026-12-10 Thu | 8:00 PM | Fri Dec 11, 9:00 AM | How it Started | TikTok | One book could take months to copy by hand | content/posts/2026-11-30-printing-press-ottomanvox.md | ready |
 | 2026-12-11 Fri | 7:00 PM | Sat Dec 12, 8:00 AM | How it Started | Instagram Reels | One book took MONTHS | content/posts/2026-11-30-printing-press-ottomanvox.md | ready |
 | 2026-12-11 Fri | 8:00 PM | Sat Dec 12, 9:00 AM | How it Started | Facebook Reels | Gutenberg's printing press changed how ideas travel | content/posts/2026-11-30-printing-press-ottomanvox.md | ready |
+| 2026-12-12 Sat | 7:00 PM | Sun Dec 13, 8:00 AM | How it Started | YouTube Shorts | The First Computer Mouse Was Made of Wood | content/posts/2026-11-30-computer-mouse-ottomanvox.md | ready |
+| 2026-12-12 Sat | 8:00 PM | Sun Dec 13, 9:00 AM | How it Started | TikTok | The first computer mouse was made of wood | content/posts/2026-11-30-computer-mouse-ottomanvox.md | ready |
+| 2026-12-13 Sun | 7:00 PM | Mon Dec 14, 8:00 AM | How it Started | Instagram Reels | The first mouse was WOOD | content/posts/2026-11-30-computer-mouse-ottomanvox.md | ready |
+| 2026-12-13 Sun | 8:00 PM | Mon Dec 14, 9:00 AM | How it Started | Facebook Reels | The first computer mouse had a wooden shell and two metal wheels | content/posts/2026-11-30-computer-mouse-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the

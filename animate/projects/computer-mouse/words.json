@@ -1,0 +1,631 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "Imagine using a computer without a mouse. Sounds difficult, right? But there was a time when this invention didn't even exist. This is how the computer mouse started. Back in the 1960s, an American inventor named Douglas Engelbart wanted to make computers easier for people to use. In 1964, his team built the first working prototype of the computer mouse. But here's the surprising part. It wasn't made of plastic. Its original design had a wooden shell and two metal wheels underneath. In 1968, Engelbart publicly demonstrated his invention, showing the world a new way to interact with computers. That simple wooden device helped shape the way we use computers today. From a wooden box to an essential computer tool, every legend has a beginning.",
+ "words": [
+  {
+   "w": "Imagine",
+   "start": 0,
+   "end": 0.56
+  },
+  {
+   "w": "using",
+   "start": 0.56,
+   "end": 0.98
+  },
+  {
+   "w": "a",
+   "start": 0.98,
+   "end": 1.18
+  },
+  {
+   "w": "computer",
+   "start": 1.18,
+   "end": 1.68
+  },
+  {
+   "w": "without",
+   "start": 1.68,
+   "end": 2.06
+  },
+  {
+   "w": "a",
+   "start": 2.06,
+   "end": 2.28
+  },
+  {
+   "w": "mouse.",
+   "start": 2.28,
+   "end": 3.18
+  },
+  {
+   "w": "Sounds",
+   "start": 3.36,
+   "end": 3.56
+  },
+  {
+   "w": "difficult,",
+   "start": 3.56,
+   "end": 4.14
+  },
+  {
+   "w": "right?",
+   "start": 4.14,
+   "end": 4.72
+  },
+  {
+   "w": "But",
+   "start": 4.8,
+   "end": 4.92
+  },
+  {
+   "w": "there",
+   "start": 4.92,
+   "end": 5.02
+  },
+  {
+   "w": "was",
+   "start": 5.02,
+   "end": 5.14
+  },
+  {
+   "w": "a",
+   "start": 5.14,
+   "end": 5.26
+  },
+  {
+   "w": "time",
+   "start": 5.26,
+   "end": 5.5
+  },
+  {
+   "w": "when",
+   "start": 5.5,
+   "end": 5.68
+  },
+  {
+   "w": "this",
+   "start": 5.68,
+   "end": 5.84
+  },
+  {
+   "w": "invention",
+   "start": 5.84,
+   "end": 6.26
+  },
+  {
+   "w": "didn't",
+   "start": 6.26,
+   "end": 6.76
+  },
+  {
+   "w": "even",
+   "start": 6.76,
+   "end": 7
+  },
+  {
+   "w": "exist.",
+   "start": 7,
+   "end": 8.04
+  },
+  {
+   "w": "This",
+   "start": 8.26,
+   "end": 8.4
+  },
+  {
+   "w": "is",
+   "start": 8.4,
+   "end": 8.58
+  },
+  {
+   "w": "how",
+   "start": 8.58,
+   "end": 8.74
+  },
+  {
+   "w": "the",
+   "start": 8.74,
+   "end": 8.88
+  },
+  {
+   "w": "computer",
+   "start": 8.88,
+   "end": 9.34
+  },
+  {
+   "w": "mouse",
+   "start": 9.34,
+   "end": 9.56
+  },
+  {
+   "w": "started.",
+   "start": 9.56,
+   "end": 10
+  },
+  {
+   "w": "Back",
+   "start": 10.8,
+   "end": 10.9
+  },
+  {
+   "w": "in",
+   "start": 10.9,
+   "end": 11.06
+  },
+  {
+   "w": "the",
+   "start": 11.06,
+   "end": 11.12
+  },
+  {
+   "w": "1960s,",
+   "start": 11.12,
+   "end": 12.48
+  },
+  {
+   "w": "an",
+   "start": 12.48,
+   "end": 12.52
+  },
+  {
+   "w": "American",
+   "start": 12.52,
+   "end": 12.98
+  },
+  {
+   "w": "inventor",
+   "start": 12.98,
+   "end": 13.44
+  },
+  {
+   "w": "named",
+   "start": 13.44,
+   "end": 13.76
+  },
+  {
+   "w": "Douglas",
+   "start": 13.76,
+   "end": 14.32
+  },
+  {
+   "w": "Engelbart",
+   "start": 14.32,
+   "end": 14.84
+  },
+  {
+   "w": "wanted",
+   "start": 14.84,
+   "end": 15.52
+  },
+  {
+   "w": "to",
+   "start": 15.52,
+   "end": 15.7
+  },
+  {
+   "w": "make",
+   "start": 15.7,
+   "end": 15.86
+  },
+  {
+   "w": "computers",
+   "start": 15.86,
+   "end": 16.42
+  },
+  {
+   "w": "easier",
+   "start": 16.42,
+   "end": 16.98
+  },
+  {
+   "w": "for",
+   "start": 16.98,
+   "end": 17.18
+  },
+  {
+   "w": "people",
+   "start": 17.18,
+   "end": 17.42
+  },
+  {
+   "w": "to",
+   "start": 17.42,
+   "end": 17.58
+  },
+  {
+   "w": "use.",
+   "start": 17.58,
+   "end": 18.48
+  },
+  {
+   "w": "In",
+   "start": 18.6,
+   "end": 18.7
+  },
+  {
+   "w": "1964,",
+   "start": 18.7,
+   "end": 20.18
+  },
+  {
+   "w": "his",
+   "start": 20.18,
+   "end": 20.28
+  },
+  {
+   "w": "team",
+   "start": 20.28,
+   "end": 20.54
+  },
+  {
+   "w": "built",
+   "start": 20.54,
+   "end": 20.8
+  },
+  {
+   "w": "the",
+   "start": 20.8,
+   "end": 20.96
+  },
+  {
+   "w": "first",
+   "start": 20.96,
+   "end": 21.36
+  },
+  {
+   "w": "working",
+   "start": 21.36,
+   "end": 21.82
+  },
+  {
+   "w": "prototype",
+   "start": 21.82,
+   "end": 22.36
+  },
+  {
+   "w": "of",
+   "start": 22.36,
+   "end": 22.68
+  },
+  {
+   "w": "the",
+   "start": 22.68,
+   "end": 22.78
+  },
+  {
+   "w": "computer",
+   "start": 22.78,
+   "end": 23.16
+  },
+  {
+   "w": "mouse.",
+   "start": 23.16,
+   "end": 24.04
+  },
+  {
+   "w": "But",
+   "start": 24.24,
+   "end": 24.38
+  },
+  {
+   "w": "here's",
+   "start": 24.38,
+   "end": 24.56
+  },
+  {
+   "w": "the",
+   "start": 24.56,
+   "end": 24.68
+  },
+  {
+   "w": "surprising",
+   "start": 24.68,
+   "end": 25.16
+  },
+  {
+   "w": "part.",
+   "start": 25.16,
+   "end": 25.92
+  },
+  {
+   "w": "It",
+   "start": 25.86,
+   "end": 25.98
+  },
+  {
+   "w": "wasn't",
+   "start": 25.98,
+   "end": 26.24
+  },
+  {
+   "w": "made",
+   "start": 26.24,
+   "end": 26.42
+  },
+  {
+   "w": "of",
+   "start": 26.42,
+   "end": 26.54
+  },
+  {
+   "w": "plastic.",
+   "start": 26.54,
+   "end": 27.46
+  },
+  {
+   "w": "Its",
+   "start": 27.66,
+   "end": 27.78
+  },
+  {
+   "w": "original",
+   "start": 27.78,
+   "end": 28.2
+  },
+  {
+   "w": "design",
+   "start": 28.2,
+   "end": 28.58
+  },
+  {
+   "w": "had",
+   "start": 28.58,
+   "end": 28.94
+  },
+  {
+   "w": "a",
+   "start": 28.94,
+   "end": 29.04
+  },
+  {
+   "w": "wooden",
+   "start": 29.04,
+   "end": 29.34
+  },
+  {
+   "w": "shell",
+   "start": 29.34,
+   "end": 29.76
+  },
+  {
+   "w": "and",
+   "start": 29.76,
+   "end": 30.1
+  },
+  {
+   "w": "two",
+   "start": 30.1,
+   "end": 30.48
+  },
+  {
+   "w": "metal",
+   "start": 30.48,
+   "end": 30.84
+  },
+  {
+   "w": "wheels",
+   "start": 30.84,
+   "end": 31.22
+  },
+  {
+   "w": "underneath.",
+   "start": 31.22,
+   "end": 32.14
+  },
+  {
+   "w": "In",
+   "start": 32.62,
+   "end": 32.72
+  },
+  {
+   "w": "1968,",
+   "start": 32.72,
+   "end": 34.16
+  },
+  {
+   "w": "Engelbart",
+   "start": 34.16,
+   "end": 34.54
+  },
+  {
+   "w": "publicly",
+   "start": 34.54,
+   "end": 35.1
+  },
+  {
+   "w": "demonstrated",
+   "start": 35.1,
+   "end": 35.78
+  },
+  {
+   "w": "his",
+   "start": 35.78,
+   "end": 36.02
+  },
+  {
+   "w": "invention,",
+   "start": 36.02,
+   "end": 36.96
+  },
+  {
+   "w": "showing",
+   "start": 37.08,
+   "end": 37.24
+  },
+  {
+   "w": "the",
+   "start": 37.24,
+   "end": 37.38
+  },
+  {
+   "w": "world",
+   "start": 37.38,
+   "end": 37.7
+  },
+  {
+   "w": "a",
+   "start": 37.7,
+   "end": 37.82
+  },
+  {
+   "w": "new",
+   "start": 37.82,
+   "end": 38.06
+  },
+  {
+   "w": "way",
+   "start": 38.06,
+   "end": 38.32
+  },
+  {
+   "w": "to",
+   "start": 38.32,
+   "end": 38.5
+  },
+  {
+   "w": "interact",
+   "start": 38.5,
+   "end": 38.92
+  },
+  {
+   "w": "with",
+   "start": 38.92,
+   "end": 39.16
+  },
+  {
+   "w": "computers.",
+   "start": 39.16,
+   "end": 39.56
+  },
+  {
+   "w": "That",
+   "start": 40.44,
+   "end": 40.58
+  },
+  {
+   "w": "simple",
+   "start": 40.58,
+   "end": 41.04
+  },
+  {
+   "w": "wooden",
+   "start": 41.04,
+   "end": 41.36
+  },
+  {
+   "w": "device",
+   "start": 41.36,
+   "end": 41.84
+  },
+  {
+   "w": "helped",
+   "start": 41.84,
+   "end": 42.22
+  },
+  {
+   "w": "shape",
+   "start": 42.22,
+   "end": 42.54
+  },
+  {
+   "w": "the",
+   "start": 42.54,
+   "end": 42.74
+  },
+  {
+   "w": "way",
+   "start": 42.74,
+   "end": 42.9
+  },
+  {
+   "w": "we",
+   "start": 42.9,
+   "end": 43.1
+  },
+  {
+   "w": "use",
+   "start": 43.1,
+   "end": 43.38
+  },
+  {
+   "w": "computers",
+   "start": 43.38,
+   "end": 43.84
+  },
+  {
+   "w": "today.",
+   "start": 43.84,
+   "end": 44.16
+  },
+  {
+   "w": "From",
+   "start": 44.94,
+   "end": 45.04
+  },
+  {
+   "w": "a",
+   "start": 45.04,
+   "end": 45.14
+  },
+  {
+   "w": "wooden",
+   "start": 45.14,
+   "end": 45.42
+  },
+  {
+   "w": "box",
+   "start": 45.42,
+   "end": 45.84
+  },
+  {
+   "w": "to",
+   "start": 45.84,
+   "end": 46.1
+  },
+  {
+   "w": "an",
+   "start": 46.1,
+   "end": 46.24
+  },
+  {
+   "w": "essential",
+   "start": 46.24,
+   "end": 46.7
+  },
+  {
+   "w": "computer",
+   "start": 46.7,
+   "end": 47.14
+  },
+  {
+   "w": "tool,",
+   "start": 47.14,
+   "end": 47.98
+  },
+  {
+   "w": "every",
+   "start": 48.22,
+   "end": 48.48
+  },
+  {
+   "w": "legend",
+   "start": 48.48,
+   "end": 48.9
+  },
+  {
+   "w": "has",
+   "start": 48.9,
+   "end": 49.18
+  },
+  {
+   "w": "a",
+   "start": 49.18,
+   "end": 49.24
+  },
+  {
+   "w": "beginning.",
+   "start": 49.24,
+   "end": 50.06
+  }
+ ]
+}
