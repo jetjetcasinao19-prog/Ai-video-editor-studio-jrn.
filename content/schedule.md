@@ -151,6 +151,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2027-01-27 Wed | 8:00 PM | Thu Jan 28, 9:00 AM | How it Started | TikTok | Why is space so silent? The Great Filter idea | content/posts/2026-11-30-great-filter-ottomanvox.md | ready |
 | 2027-01-28 Thu | 7:00 PM | Fri Jan 29, 8:00 AM | How it Started | Instagram Reels | Why is space so SILENT? | content/posts/2026-11-30-great-filter-ottomanvox.md | ready |
 | 2027-01-28 Thu | 8:00 PM | Fri Jan 29, 9:00 AM | How it Started | Facebook Reels | The Great Filter: is the hardest step behind us or ahead? | content/posts/2026-11-30-great-filter-ottomanvox.md | ready |
+| 2027-01-29 Fri | 7:00 PM | Sat Jan 30, 8:00 AM | How it Started | YouTube Shorts | The Kardashev Scale: Ranking Civilizations by Power | content/posts/2026-11-30-kardashev-scale-ottomanvox.md | ready |
+| 2027-01-29 Fri | 8:00 PM | Sat Jan 30, 9:00 AM | How it Started | TikTok | Humanity hasn't even reached Type I | content/posts/2026-11-30-kardashev-scale-ottomanvox.md | ready |
+| 2027-01-30 Sat | 7:00 PM | Sun Jan 31, 8:00 AM | How it Started | Instagram Reels | Ranked by POWER | content/posts/2026-11-30-kardashev-scale-ottomanvox.md | ready |
+| 2027-01-30 Sat | 8:00 PM | Sun Jan 31, 9:00 AM | How it Started | Facebook Reels | Can civilizations be ranked by their power? The Kardashev Scale | content/posts/2026-11-30-kardashev-scale-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the
