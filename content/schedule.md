@@ -171,6 +171,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2027-02-06 Sat | 8:00 PM | Sun Feb 7, 9:00 AM | How it Started | TikTok | A shortcut through space... and maybe time? | content/posts/2026-11-30-wormholes-ottomanvox.md | ready |
 | 2027-02-07 Sun | 7:00 PM | Mon Feb 8, 8:00 AM | How it Started | Instagram Reels | A SHORTCUT through space? | content/posts/2026-11-30-wormholes-ottomanvox.md | ready |
 | 2027-02-07 Sun | 8:00 PM | Mon Feb 8, 9:00 AM | How it Started | Facebook Reels | Could a wormhole be a shortcut through space and time? | content/posts/2026-11-30-wormholes-ottomanvox.md | ready |
+| 2027-02-08 Mon | 7:00 PM | Tue Feb 9, 8:00 AM | How it Started | YouTube Shorts | The Antarctica Ice Wall Theory: What's Really There? | content/posts/2026-11-30-ice-wall-ottomanvox.md | ready |
+| 2027-02-08 Mon | 8:00 PM | Tue Feb 9, 9:00 AM | How it Started | TikTok | The Antarctica "ice wall" theory, fact-checked | content/posts/2026-11-30-ice-wall-ottomanvox.md | ready |
+| 2027-02-09 Tue | 7:00 PM | Wed Feb 10, 8:00 AM | How it Started | Instagram Reels | A WALL of ice around the world? The fact check | content/posts/2026-11-30-ice-wall-ottomanvox.md | ready |
+| 2027-02-09 Tue | 8:00 PM | Wed Feb 10, 9:00 AM | How it Started | Facebook Reels | Is there a wall of ice around the world? The Antarctica fact check | content/posts/2026-11-30-ice-wall-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the

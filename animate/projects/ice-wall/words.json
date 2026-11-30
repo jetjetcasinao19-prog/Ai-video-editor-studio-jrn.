@@ -1,0 +1,796 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "What if the world had a giant wall of ice hiding something beyond it? This is the idea behind the famous Antarctica ice wall theory. Some people believe Antarctica isn't simply a frozen continent, but a massive wall surrounding the entire world. According to this theory, something mysterious could exist beyond the ice. Some even claim there are hidden lands that the public has never seen. But here's what science actually tells us. Antarctica is a real continent surrounding the South Pole, covered by an enormous ice sheet. Its ice cliffs can look like gigantic walls, especially along certain coastlines. Scientists have explored, mapped, and studied the continent for decades. There is no credible evidence that Antarctica forms a wall around a flat Earth or hides unknown continents beyond the edge. But its frozen landscapes, buried lakes, and unexplored subglacial environments still hold fascinating scientific mysteries. Sometimes the real world is mysterious enough. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "What",
+   "start": 0.26,
+   "end": 0.36
+  },
+  {
+   "w": "if",
+   "start": 0.36,
+   "end": 0.5
+  },
+  {
+   "w": "the",
+   "start": 0.5,
+   "end": 0.62
+  },
+  {
+   "w": "world",
+   "start": 0.62,
+   "end": 0.96
+  },
+  {
+   "w": "had",
+   "start": 0.96,
+   "end": 1.16
+  },
+  {
+   "w": "a",
+   "start": 1.16,
+   "end": 1.32
+  },
+  {
+   "w": "giant",
+   "start": 1.32,
+   "end": 1.64
+  },
+  {
+   "w": "wall",
+   "start": 1.64,
+   "end": 1.86
+  },
+  {
+   "w": "of",
+   "start": 1.86,
+   "end": 2.02
+  },
+  {
+   "w": "ice",
+   "start": 2.02,
+   "end": 2.36
+  },
+  {
+   "w": "hiding",
+   "start": 2.36,
+   "end": 2.9
+  },
+  {
+   "w": "something",
+   "start": 2.9,
+   "end": 3.26
+  },
+  {
+   "w": "beyond",
+   "start": 3.26,
+   "end": 3.64
+  },
+  {
+   "w": "it?",
+   "start": 3.64,
+   "end": 4.44
+  },
+  {
+   "w": "This",
+   "start": 4.44,
+   "end": 4.64
+  },
+  {
+   "w": "is",
+   "start": 4.64,
+   "end": 4.8
+  },
+  {
+   "w": "the",
+   "start": 4.8,
+   "end": 4.92
+  },
+  {
+   "w": "idea",
+   "start": 4.92,
+   "end": 5.4
+  },
+  {
+   "w": "behind",
+   "start": 5.4,
+   "end": 5.76
+  },
+  {
+   "w": "the",
+   "start": 5.76,
+   "end": 5.9
+  },
+  {
+   "w": "famous",
+   "start": 5.9,
+   "end": 6.3
+  },
+  {
+   "w": "Antarctica",
+   "start": 6.3,
+   "end": 7
+  },
+  {
+   "w": "ice",
+   "start": 7,
+   "end": 7.4
+  },
+  {
+   "w": "wall",
+   "start": 7.4,
+   "end": 7.62
+  },
+  {
+   "w": "theory.",
+   "start": 7.62,
+   "end": 8.48
+  },
+  {
+   "w": "Some",
+   "start": 8.68,
+   "end": 8.92
+  },
+  {
+   "w": "people",
+   "start": 8.92,
+   "end": 9.3
+  },
+  {
+   "w": "believe",
+   "start": 9.3,
+   "end": 9.76
+  },
+  {
+   "w": "Antarctica",
+   "start": 9.76,
+   "end": 10.38
+  },
+  {
+   "w": "isn't",
+   "start": 10.38,
+   "end": 10.98
+  },
+  {
+   "w": "simply",
+   "start": 10.98,
+   "end": 11.36
+  },
+  {
+   "w": "a",
+   "start": 11.36,
+   "end": 11.54
+  },
+  {
+   "w": "frozen",
+   "start": 11.54,
+   "end": 11.96
+  },
+  {
+   "w": "continent,",
+   "start": 11.96,
+   "end": 12.48
+  },
+  {
+   "w": "but",
+   "start": 12.72,
+   "end": 13.12
+  },
+  {
+   "w": "a",
+   "start": 13.12,
+   "end": 13.3
+  },
+  {
+   "w": "massive",
+   "start": 13.3,
+   "end": 13.72
+  },
+  {
+   "w": "wall",
+   "start": 13.72,
+   "end": 14.08
+  },
+  {
+   "w": "surrounding",
+   "start": 14.08,
+   "end": 14.6
+  },
+  {
+   "w": "the",
+   "start": 14.6,
+   "end": 14.76
+  },
+  {
+   "w": "entire",
+   "start": 14.76,
+   "end": 15.24
+  },
+  {
+   "w": "world.",
+   "start": 15.24,
+   "end": 16.32
+  },
+  {
+   "w": "According",
+   "start": 16.32,
+   "end": 16.68
+  },
+  {
+   "w": "to",
+   "start": 16.68,
+   "end": 16.9
+  },
+  {
+   "w": "this",
+   "start": 16.9,
+   "end": 17.04
+  },
+  {
+   "w": "theory,",
+   "start": 17.04,
+   "end": 17.84
+  },
+  {
+   "w": "something",
+   "start": 17.84,
+   "end": 18.12
+  },
+  {
+   "w": "mysterious",
+   "start": 18.12,
+   "end": 18.7
+  },
+  {
+   "w": "could",
+   "start": 18.7,
+   "end": 18.92
+  },
+  {
+   "w": "exist",
+   "start": 18.92,
+   "end": 19.32
+  },
+  {
+   "w": "beyond",
+   "start": 19.32,
+   "end": 19.68
+  },
+  {
+   "w": "the",
+   "start": 19.68,
+   "end": 19.82
+  },
+  {
+   "w": "ice.",
+   "start": 19.82,
+   "end": 20.24
+  },
+  {
+   "w": "Some",
+   "start": 20.72,
+   "end": 21.12
+  },
+  {
+   "w": "even",
+   "start": 21.12,
+   "end": 21.48
+  },
+  {
+   "w": "claim",
+   "start": 21.48,
+   "end": 21.92
+  },
+  {
+   "w": "there",
+   "start": 21.92,
+   "end": 22.16
+  },
+  {
+   "w": "are",
+   "start": 22.16,
+   "end": 22.28
+  },
+  {
+   "w": "hidden",
+   "start": 22.28,
+   "end": 22.56
+  },
+  {
+   "w": "lands",
+   "start": 22.56,
+   "end": 23.02
+  },
+  {
+   "w": "that",
+   "start": 23.02,
+   "end": 23.48
+  },
+  {
+   "w": "the",
+   "start": 23.48,
+   "end": 23.6
+  },
+  {
+   "w": "public",
+   "start": 23.6,
+   "end": 23.92
+  },
+  {
+   "w": "has",
+   "start": 23.92,
+   "end": 24.08
+  },
+  {
+   "w": "never",
+   "start": 24.08,
+   "end": 24.32
+  },
+  {
+   "w": "seen.",
+   "start": 24.32,
+   "end": 24.48
+  },
+  {
+   "w": "But",
+   "start": 25.1,
+   "end": 25.5
+  },
+  {
+   "w": "here's",
+   "start": 25.5,
+   "end": 25.76
+  },
+  {
+   "w": "what",
+   "start": 25.76,
+   "end": 25.94
+  },
+  {
+   "w": "science",
+   "start": 25.94,
+   "end": 26.36
+  },
+  {
+   "w": "actually",
+   "start": 26.36,
+   "end": 26.84
+  },
+  {
+   "w": "tells",
+   "start": 26.84,
+   "end": 27.16
+  },
+  {
+   "w": "us.",
+   "start": 27.16,
+   "end": 27.9
+  },
+  {
+   "w": "Antarctica",
+   "start": 28.04,
+   "end": 28.58
+  },
+  {
+   "w": "is",
+   "start": 28.58,
+   "end": 28.88
+  },
+  {
+   "w": "a",
+   "start": 28.88,
+   "end": 29.06
+  },
+  {
+   "w": "real",
+   "start": 29.06,
+   "end": 29.34
+  },
+  {
+   "w": "continent",
+   "start": 29.34,
+   "end": 29.82
+  },
+  {
+   "w": "surrounding",
+   "start": 29.82,
+   "end": 30.2
+  },
+  {
+   "w": "the",
+   "start": 30.2,
+   "end": 30.4
+  },
+  {
+   "w": "South",
+   "start": 30.4,
+   "end": 30.74
+  },
+  {
+   "w": "Pole,",
+   "start": 30.74,
+   "end": 31.68
+  },
+  {
+   "w": "covered",
+   "start": 31.68,
+   "end": 31.8
+  },
+  {
+   "w": "by",
+   "start": 31.8,
+   "end": 31.98
+  },
+  {
+   "w": "an",
+   "start": 31.98,
+   "end": 32.16
+  },
+  {
+   "w": "enormous",
+   "start": 32.16,
+   "end": 32.68
+  },
+  {
+   "w": "ice",
+   "start": 32.68,
+   "end": 33
+  },
+  {
+   "w": "sheet.",
+   "start": 33,
+   "end": 33.68
+  },
+  {
+   "w": "Its",
+   "start": 33.72,
+   "end": 33.78
+  },
+  {
+   "w": "ice",
+   "start": 33.78,
+   "end": 34.16
+  },
+  {
+   "w": "cliffs",
+   "start": 34.16,
+   "end": 34.34
+  },
+  {
+   "w": "can",
+   "start": 34.34,
+   "end": 34.6
+  },
+  {
+   "w": "look",
+   "start": 34.6,
+   "end": 34.78
+  },
+  {
+   "w": "like",
+   "start": 34.78,
+   "end": 34.98
+  },
+  {
+   "w": "gigantic",
+   "start": 34.98,
+   "end": 35.56
+  },
+  {
+   "w": "walls,",
+   "start": 35.56,
+   "end": 36.5
+  },
+  {
+   "w": "especially",
+   "start": 36.5,
+   "end": 36.94
+  },
+  {
+   "w": "along",
+   "start": 36.94,
+   "end": 37.34
+  },
+  {
+   "w": "certain",
+   "start": 37.34,
+   "end": 37.8
+  },
+  {
+   "w": "coastlines.",
+   "start": 37.8,
+   "end": 38.94
+  },
+  {
+   "w": "Scientists",
+   "start": 39.4,
+   "end": 39.58
+  },
+  {
+   "w": "have",
+   "start": 39.58,
+   "end": 39.84
+  },
+  {
+   "w": "explored,",
+   "start": 39.84,
+   "end": 40.56
+  },
+  {
+   "w": "mapped,",
+   "start": 40.56,
+   "end": 40.86
+  },
+  {
+   "w": "and",
+   "start": 40.86,
+   "end": 41.34
+  },
+  {
+   "w": "studied",
+   "start": 41.34,
+   "end": 41.62
+  },
+  {
+   "w": "the",
+   "start": 41.62,
+   "end": 41.76
+  },
+  {
+   "w": "continent",
+   "start": 41.76,
+   "end": 42.08
+  },
+  {
+   "w": "for",
+   "start": 42.08,
+   "end": 42.32
+  },
+  {
+   "w": "decades.",
+   "start": 42.32,
+   "end": 42.7
+  },
+  {
+   "w": "There",
+   "start": 43.66,
+   "end": 43.76
+  },
+  {
+   "w": "is",
+   "start": 43.76,
+   "end": 43.9
+  },
+  {
+   "w": "no",
+   "start": 43.9,
+   "end": 44.16
+  },
+  {
+   "w": "credible",
+   "start": 44.16,
+   "end": 44.58
+  },
+  {
+   "w": "evidence",
+   "start": 44.58,
+   "end": 45.1
+  },
+  {
+   "w": "that",
+   "start": 45.1,
+   "end": 45.34
+  },
+  {
+   "w": "Antarctica",
+   "start": 45.34,
+   "end": 45.88
+  },
+  {
+   "w": "forms",
+   "start": 45.88,
+   "end": 46.32
+  },
+  {
+   "w": "a",
+   "start": 46.32,
+   "end": 46.5
+  },
+  {
+   "w": "wall",
+   "start": 46.5,
+   "end": 46.84
+  },
+  {
+   "w": "around",
+   "start": 46.84,
+   "end": 47.16
+  },
+  {
+   "w": "a",
+   "start": 47.16,
+   "end": 47.36
+  },
+  {
+   "w": "flat",
+   "start": 47.36,
+   "end": 47.62
+  },
+  {
+   "w": "Earth",
+   "start": 47.62,
+   "end": 47.86
+  },
+  {
+   "w": "or",
+   "start": 47.86,
+   "end": 48.44
+  },
+  {
+   "w": "hides",
+   "start": 48.44,
+   "end": 48.8
+  },
+  {
+   "w": "unknown",
+   "start": 48.8,
+   "end": 49.36
+  },
+  {
+   "w": "continents",
+   "start": 49.36,
+   "end": 49.98
+  },
+  {
+   "w": "beyond",
+   "start": 49.98,
+   "end": 50.38
+  },
+  {
+   "w": "the",
+   "start": 50.38,
+   "end": 50.62
+  },
+  {
+   "w": "edge.",
+   "start": 50.62,
+   "end": 51.34
+  },
+  {
+   "w": "But",
+   "start": 51.64,
+   "end": 51.72
+  },
+  {
+   "w": "its",
+   "start": 51.72,
+   "end": 51.84
+  },
+  {
+   "w": "frozen",
+   "start": 51.84,
+   "end": 52.28
+  },
+  {
+   "w": "landscapes,",
+   "start": 52.28,
+   "end": 53.68
+  },
+  {
+   "w": "buried",
+   "start": 53.68,
+   "end": 53.78
+  },
+  {
+   "w": "lakes,",
+   "start": 53.78,
+   "end": 54.56
+  },
+  {
+   "w": "and",
+   "start": 54.56,
+   "end": 54.64
+  },
+  {
+   "w": "unexplored",
+   "start": 54.64,
+   "end": 55.32
+  },
+  {
+   "w": "subglacial",
+   "start": 55.32,
+   "end": 55.96
+  },
+  {
+   "w": "environments",
+   "start": 55.96,
+   "end": 56.62
+  },
+  {
+   "w": "still",
+   "start": 56.62,
+   "end": 57.04
+  },
+  {
+   "w": "hold",
+   "start": 57.04,
+   "end": 57.44
+  },
+  {
+   "w": "fascinating",
+   "start": 57.44,
+   "end": 58.16
+  },
+  {
+   "w": "scientific",
+   "start": 58.16,
+   "end": 58.84
+  },
+  {
+   "w": "mysteries.",
+   "start": 58.84,
+   "end": 59.32
+  },
+  {
+   "w": "Sometimes",
+   "start": 60.22,
+   "end": 60.72
+  },
+  {
+   "w": "the",
+   "start": 60.72,
+   "end": 60.96
+  },
+  {
+   "w": "real",
+   "start": 60.96,
+   "end": 61.3
+  },
+  {
+   "w": "world",
+   "start": 61.3,
+   "end": 61.62
+  },
+  {
+   "w": "is",
+   "start": 61.62,
+   "end": 61.82
+  },
+  {
+   "w": "mysterious",
+   "start": 61.82,
+   "end": 62.34
+  },
+  {
+   "w": "enough.",
+   "start": 62.34,
+   "end": 63.22
+  },
+  {
+   "w": "Every",
+   "start": 63.46,
+   "end": 63.66
+  },
+  {
+   "w": "legend",
+   "start": 63.66,
+   "end": 64.1
+  },
+  {
+   "w": "has",
+   "start": 64.1,
+   "end": 64.36
+  },
+  {
+   "w": "a",
+   "start": 64.36,
+   "end": 64.46
+  },
+  {
+   "w": "beginning.",
+   "start": 64.46,
+   "end": 65.38
+  }
+ ]
+}
