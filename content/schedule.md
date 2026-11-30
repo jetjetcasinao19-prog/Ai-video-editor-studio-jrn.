@@ -103,6 +103,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2027-01-03 Sun | 8:00 PM | Mon Jan 4, 9:00 AM | How it Started | TikTok | The first photo took HOURS | content/posts/2026-11-30-photography-ottomanvox.md | ready |
 | 2027-01-04 Mon | 7:00 PM | Tue Jan 5, 8:00 AM | How it Started | Instagram Reels | A moment, kept: the oldest surviving photo | content/posts/2026-11-30-photography-ottomanvox.md | ready |
 | 2027-01-04 Mon | 8:00 PM | Tue Jan 5, 9:00 AM | How it Started | Facebook Reels | The oldest surviving photograph took hours of exposure | content/posts/2026-11-30-photography-ottomanvox.md | ready |
+| 2027-01-05 Tue | 7:00 PM | Wed Jan 6, 8:00 AM | How it Started | YouTube Shorts | The First Internet Message Was Just "LO" (ARPANET, 1969) | content/posts/2026-11-30-internet-ottomanvox.md | ready |
+| 2027-01-05 Tue | 8:00 PM | Wed Jan 6, 9:00 AM | How it Started | TikTok | The first message sent over ARPANET crashed after two letters | content/posts/2026-11-30-internet-ottomanvox.md | ready |
+| 2027-01-06 Wed | 7:00 PM | Thu Jan 7, 8:00 AM | How it Started | Instagram Reels | The first message was just "LO" | content/posts/2026-11-30-internet-ottomanvox.md | ready |
+| 2027-01-06 Wed | 8:00 PM | Thu Jan 7, 9:00 AM | How it Started | Facebook Reels | The first ARPANET message crashed after two letters: "LO" | content/posts/2026-11-30-internet-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the

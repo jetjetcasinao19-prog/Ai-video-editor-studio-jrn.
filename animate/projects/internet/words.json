@@ -1,0 +1,681 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "Imagine a world where you couldn't send a message to someone on the other side of the planet. No websites, no social media, no instant communication. But in 1969, something extraordinary happened. The story began with ARPANET, an experimental computer network developed through research supported by the United States government. On October 29, 1969, researchers at UCLA attempted to send the word LOGIN to a computer at Stanford Research Institute. But something went wrong. The system crashed after transmitting just two letters, L and O. It was a small message, but a massive breakthrough. By the end of 1969, four computers were connected through ARPANET. Over the following decades, new technologies transformed that early network into the global internet we use today. From four computers to billions of connected devices. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "Imagine",
+   "start": 0.02,
+   "end": 0.42
+  },
+  {
+   "w": "a",
+   "start": 0.42,
+   "end": 0.62
+  },
+  {
+   "w": "world",
+   "start": 0.62,
+   "end": 1.04
+  },
+  {
+   "w": "where",
+   "start": 1.04,
+   "end": 1.3
+  },
+  {
+   "w": "you",
+   "start": 1.3,
+   "end": 1.4
+  },
+  {
+   "w": "couldn't",
+   "start": 1.4,
+   "end": 1.74
+  },
+  {
+   "w": "send",
+   "start": 1.74,
+   "end": 2
+  },
+  {
+   "w": "a",
+   "start": 2,
+   "end": 2.14
+  },
+  {
+   "w": "message",
+   "start": 2.14,
+   "end": 2.46
+  },
+  {
+   "w": "to",
+   "start": 2.46,
+   "end": 2.7
+  },
+  {
+   "w": "someone",
+   "start": 2.7,
+   "end": 3
+  },
+  {
+   "w": "on",
+   "start": 3,
+   "end": 3.2
+  },
+  {
+   "w": "the",
+   "start": 3.2,
+   "end": 3.34
+  },
+  {
+   "w": "other",
+   "start": 3.34,
+   "end": 3.6
+  },
+  {
+   "w": "side",
+   "start": 3.6,
+   "end": 3.92
+  },
+  {
+   "w": "of",
+   "start": 3.92,
+   "end": 4.06
+  },
+  {
+   "w": "the",
+   "start": 4.06,
+   "end": 4.16
+  },
+  {
+   "w": "planet.",
+   "start": 4.16,
+   "end": 4.46
+  },
+  {
+   "w": "No",
+   "start": 5.16,
+   "end": 5.34
+  },
+  {
+   "w": "websites,",
+   "start": 5.34,
+   "end": 6.4
+  },
+  {
+   "w": "no",
+   "start": 6.4,
+   "end": 6.52
+  },
+  {
+   "w": "social",
+   "start": 6.52,
+   "end": 6.88
+  },
+  {
+   "w": "media,",
+   "start": 6.88,
+   "end": 7.78
+  },
+  {
+   "w": "no",
+   "start": 7.78,
+   "end": 7.96
+  },
+  {
+   "w": "instant",
+   "start": 7.96,
+   "end": 8.52
+  },
+  {
+   "w": "communication.",
+   "start": 8.52,
+   "end": 9.62
+  },
+  {
+   "w": "But",
+   "start": 10.06,
+   "end": 10.2
+  },
+  {
+   "w": "in",
+   "start": 10.2,
+   "end": 10.32
+  },
+  {
+   "w": "1969,",
+   "start": 10.32,
+   "end": 11.98
+  },
+  {
+   "w": "something",
+   "start": 11.98,
+   "end": 12.26
+  },
+  {
+   "w": "extraordinary",
+   "start": 12.26,
+   "end": 13.36
+  },
+  {
+   "w": "happened.",
+   "start": 13.36,
+   "end": 13.74
+  },
+  {
+   "w": "The",
+   "start": 14.96,
+   "end": 15.08
+  },
+  {
+   "w": "story",
+   "start": 15.08,
+   "end": 15.4
+  },
+  {
+   "w": "began",
+   "start": 15.4,
+   "end": 15.84
+  },
+  {
+   "w": "with",
+   "start": 15.84,
+   "end": 16.22
+  },
+  {
+   "w": "ARPANET,",
+   "start": 16.22,
+   "end": 16.76
+  },
+  {
+   "w": "an",
+   "start": 16.76,
+   "end": 17.3
+  },
+  {
+   "w": "experimental",
+   "start": 17.3,
+   "end": 18
+  },
+  {
+   "w": "computer",
+   "start": 18,
+   "end": 18.46
+  },
+  {
+   "w": "network",
+   "start": 18.46,
+   "end": 18.86
+  },
+  {
+   "w": "developed",
+   "start": 18.86,
+   "end": 19.26
+  },
+  {
+   "w": "through",
+   "start": 19.26,
+   "end": 19.58
+  },
+  {
+   "w": "research",
+   "start": 19.58,
+   "end": 20.16
+  },
+  {
+   "w": "supported",
+   "start": 20.16,
+   "end": 20.74
+  },
+  {
+   "w": "by",
+   "start": 20.74,
+   "end": 20.96
+  },
+  {
+   "w": "the",
+   "start": 20.96,
+   "end": 21.06
+  },
+  {
+   "w": "United",
+   "start": 21.06,
+   "end": 21.54
+  },
+  {
+   "w": "States",
+   "start": 21.54,
+   "end": 21.84
+  },
+  {
+   "w": "government.",
+   "start": 21.84,
+   "end": 22.7
+  },
+  {
+   "w": "On",
+   "start": 22.78,
+   "end": 23.18
+  },
+  {
+   "w": "October",
+   "start": 23.18,
+   "end": 23.6
+  },
+  {
+   "w": "29,",
+   "start": 23.6,
+   "end": 24.4
+  },
+  {
+   "w": "1969,",
+   "start": 24.4,
+   "end": 26.2
+  },
+  {
+   "w": "researchers",
+   "start": 26.2,
+   "end": 26.34
+  },
+  {
+   "w": "at",
+   "start": 26.34,
+   "end": 26.68
+  },
+  {
+   "w": "UCLA",
+   "start": 26.68,
+   "end": 27.3
+  },
+  {
+   "w": "attempted",
+   "start": 27.3,
+   "end": 28
+  },
+  {
+   "w": "to",
+   "start": 28,
+   "end": 28.26
+  },
+  {
+   "w": "send",
+   "start": 28.26,
+   "end": 28.48
+  },
+  {
+   "w": "the",
+   "start": 28.48,
+   "end": 28.66
+  },
+  {
+   "w": "word",
+   "start": 28.66,
+   "end": 28.96
+  },
+  {
+   "w": "LOGIN",
+   "start": 29.12,
+   "end": 29.6
+  },
+  {
+   "w": "to",
+   "start": 29.6,
+   "end": 29.92
+  },
+  {
+   "w": "a",
+   "start": 29.92,
+   "end": 30.06
+  },
+  {
+   "w": "computer",
+   "start": 30.06,
+   "end": 30.48
+  },
+  {
+   "w": "at",
+   "start": 30.48,
+   "end": 30.76
+  },
+  {
+   "w": "Stanford",
+   "start": 30.76,
+   "end": 31.28
+  },
+  {
+   "w": "Research",
+   "start": 31.28,
+   "end": 31.74
+  },
+  {
+   "w": "Institute.",
+   "start": 31.74,
+   "end": 32.26
+  },
+  {
+   "w": "But",
+   "start": 33.18,
+   "end": 33.28
+  },
+  {
+   "w": "something",
+   "start": 33.28,
+   "end": 33.68
+  },
+  {
+   "w": "went",
+   "start": 33.68,
+   "end": 33.98
+  },
+  {
+   "w": "wrong.",
+   "start": 33.98,
+   "end": 34.82
+  },
+  {
+   "w": "The",
+   "start": 35.06,
+   "end": 35.12
+  },
+  {
+   "w": "system",
+   "start": 35.12,
+   "end": 35.46
+  },
+  {
+   "w": "crashed",
+   "start": 35.46,
+   "end": 36
+  },
+  {
+   "w": "after",
+   "start": 36,
+   "end": 36.32
+  },
+  {
+   "w": "transmitting",
+   "start": 36.32,
+   "end": 36.84
+  },
+  {
+   "w": "just",
+   "start": 36.84,
+   "end": 37.26
+  },
+  {
+   "w": "two",
+   "start": 37.26,
+   "end": 37.68
+  },
+  {
+   "w": "letters,",
+   "start": 37.68,
+   "end": 38.72
+  },
+  {
+   "w": "L",
+   "start": 38.72,
+   "end": 38.96
+  },
+  {
+   "w": "and",
+   "start": 38.96,
+   "end": 39.5
+  },
+  {
+   "w": "O.",
+   "start": 39.5,
+   "end": 39.8
+  },
+  {
+   "w": "It",
+   "start": 40.72,
+   "end": 40.82
+  },
+  {
+   "w": "was",
+   "start": 40.82,
+   "end": 40.94
+  },
+  {
+   "w": "a",
+   "start": 40.94,
+   "end": 41.06
+  },
+  {
+   "w": "small",
+   "start": 41.06,
+   "end": 41.3
+  },
+  {
+   "w": "message,",
+   "start": 41.3,
+   "end": 42.12
+  },
+  {
+   "w": "but",
+   "start": 42.12,
+   "end": 42.22
+  },
+  {
+   "w": "a",
+   "start": 42.22,
+   "end": 42.34
+  },
+  {
+   "w": "massive",
+   "start": 42.34,
+   "end": 42.94
+  },
+  {
+   "w": "breakthrough.",
+   "start": 42.94,
+   "end": 43.46
+  },
+  {
+   "w": "By",
+   "start": 44.42,
+   "end": 44.52
+  },
+  {
+   "w": "the",
+   "start": 44.52,
+   "end": 44.68
+  },
+  {
+   "w": "end",
+   "start": 44.68,
+   "end": 44.88
+  },
+  {
+   "w": "of",
+   "start": 44.88,
+   "end": 45
+  },
+  {
+   "w": "1969,",
+   "start": 45,
+   "end": 46.54
+  },
+  {
+   "w": "four",
+   "start": 46.54,
+   "end": 46.74
+  },
+  {
+   "w": "computers",
+   "start": 46.74,
+   "end": 47.3
+  },
+  {
+   "w": "were",
+   "start": 47.3,
+   "end": 47.48
+  },
+  {
+   "w": "connected",
+   "start": 47.48,
+   "end": 47.88
+  },
+  {
+   "w": "through",
+   "start": 47.88,
+   "end": 48.32
+  },
+  {
+   "w": "ARPANET.",
+   "start": 48.32,
+   "end": 48.72
+  },
+  {
+   "w": "Over",
+   "start": 49.74,
+   "end": 49.86
+  },
+  {
+   "w": "the",
+   "start": 49.86,
+   "end": 50
+  },
+  {
+   "w": "following",
+   "start": 50,
+   "end": 50.36
+  },
+  {
+   "w": "decades,",
+   "start": 50.36,
+   "end": 51.34
+  },
+  {
+   "w": "new",
+   "start": 51.34,
+   "end": 51.44
+  },
+  {
+   "w": "technologies",
+   "start": 51.44,
+   "end": 52.08
+  },
+  {
+   "w": "transformed",
+   "start": 52.08,
+   "end": 52.84
+  },
+  {
+   "w": "that",
+   "start": 52.84,
+   "end": 53.34
+  },
+  {
+   "w": "early",
+   "start": 53.34,
+   "end": 53.76
+  },
+  {
+   "w": "network",
+   "start": 53.76,
+   "end": 54.14
+  },
+  {
+   "w": "into",
+   "start": 54.14,
+   "end": 54.46
+  },
+  {
+   "w": "the",
+   "start": 54.46,
+   "end": 54.62
+  },
+  {
+   "w": "global",
+   "start": 54.62,
+   "end": 55.06
+  },
+  {
+   "w": "internet",
+   "start": 55.06,
+   "end": 55.5
+  },
+  {
+   "w": "we",
+   "start": 55.5,
+   "end": 55.8
+  },
+  {
+   "w": "use",
+   "start": 55.8,
+   "end": 56.12
+  },
+  {
+   "w": "today.",
+   "start": 56.12,
+   "end": 56.48
+  },
+  {
+   "w": "From",
+   "start": 57.18,
+   "end": 57.32
+  },
+  {
+   "w": "four",
+   "start": 57.32,
+   "end": 57.66
+  },
+  {
+   "w": "computers",
+   "start": 57.66,
+   "end": 58.2
+  },
+  {
+   "w": "to",
+   "start": 58.2,
+   "end": 58.66
+  },
+  {
+   "w": "billions",
+   "start": 58.66,
+   "end": 59.32
+  },
+  {
+   "w": "of",
+   "start": 59.32,
+   "end": 59.62
+  },
+  {
+   "w": "connected",
+   "start": 59.62,
+   "end": 60.02
+  },
+  {
+   "w": "devices.",
+   "start": 60.02,
+   "end": 60.48
+  },
+  {
+   "w": "Every",
+   "start": 61.72,
+   "end": 62.02
+  },
+  {
+   "w": "legend",
+   "start": 62.02,
+   "end": 62.48
+  },
+  {
+   "w": "has",
+   "start": 62.48,
+   "end": 62.92
+  },
+  {
+   "w": "a",
+   "start": 62.92,
+   "end": 63.02
+  },
+  {
+   "w": "beginning.",
+   "start": 63.02,
+   "end": 63.3
+  }
+ ]
+}
