@@ -75,6 +75,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2026-12-20 Sun | 8:00 PM | Mon Dec 21, 9:00 AM | How it Started | TikTok | The first pacemaker was the size of a small radio | content/posts/2026-11-30-pacemaker-ottomanvox.md | ready |
 | 2026-12-21 Mon | 7:00 PM | Tue Dec 22, 8:00 AM | How it Started | Instagram Reels | It began as big as a RADIO | content/posts/2026-11-30-pacemaker-ottomanvox.md | ready |
 | 2026-12-21 Mon | 8:00 PM | Tue Dec 22, 9:00 AM | How it Started | Facebook Reels | How the pacemaker started: from radio-sized to compact | content/posts/2026-11-30-pacemaker-ottomanvox.md | ready |
+| 2026-12-22 Tue | 7:00 PM | Wed Dec 23, 8:00 AM | How it Started | YouTube Shorts | The First Human MRI Scan Took Almost 5 Hours (1977) | content/posts/2026-11-30-mri-ottomanvox.md | ready |
+| 2026-12-22 Tue | 8:00 PM | Wed Dec 23, 9:00 AM | How it Started | TikTok | The first human MRI scan took almost 5 hours | content/posts/2026-11-30-mri-ottomanvox.md | ready |
+| 2026-12-23 Wed | 7:00 PM | Thu Dec 24, 8:00 AM | How it Started | Instagram Reels | Seeing inside with MAGNETS | content/posts/2026-11-30-mri-ottomanvox.md | ready |
+| 2026-12-23 Wed | 8:00 PM | Thu Dec 24, 9:00 AM | How it Started | Facebook Reels | How the MRI scanner started: three names, one big story | content/posts/2026-11-30-mri-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the
