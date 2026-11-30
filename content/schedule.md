@@ -167,6 +167,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2027-02-04 Thu | 8:00 PM | Fri Feb 5, 9:00 AM | How it Started | TikTok | Does your future already exist? | content/posts/2026-11-30-block-universe-ottomanvox.md | ready |
 | 2027-02-05 Fri | 7:00 PM | Sat Feb 6, 8:00 AM | How it Started | Instagram Reels | Your future ALREADY exists? | content/posts/2026-11-30-block-universe-ottomanvox.md | ready |
 | 2027-02-05 Fri | 8:00 PM | Sat Feb 6, 9:00 AM | How it Started | Facebook Reels | Does your future already exist? The Block Universe, explained | content/posts/2026-11-30-block-universe-ottomanvox.md | ready |
+| 2027-02-06 Sat | 7:00 PM | Sun Feb 7, 8:00 AM | How it Started | YouTube Shorts | Wormholes: Shortcuts Through Space and Time? | content/posts/2026-11-30-wormholes-ottomanvox.md | ready |
+| 2027-02-06 Sat | 8:00 PM | Sun Feb 7, 9:00 AM | How it Started | TikTok | A shortcut through space... and maybe time? | content/posts/2026-11-30-wormholes-ottomanvox.md | ready |
+| 2027-02-07 Sun | 7:00 PM | Mon Feb 8, 8:00 AM | How it Started | Instagram Reels | A SHORTCUT through space? | content/posts/2026-11-30-wormholes-ottomanvox.md | ready |
+| 2027-02-07 Sun | 8:00 PM | Mon Feb 8, 9:00 AM | How it Started | Facebook Reels | Could a wormhole be a shortcut through space and time? | content/posts/2026-11-30-wormholes-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the

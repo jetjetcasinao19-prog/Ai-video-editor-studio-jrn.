@@ -1,0 +1,746 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "What if the fastest way to travel across the universe wasn't through space, but through a shortcut hidden inside it? Scientists call this possibility a wormhole. According to Einstein's general theory of relativity, space and time can bend under gravity. Some mathematical solutions suggest that two distant regions of spacetime could be connected through a tunnel-like structure. Imagine traveling through that tunnel instead of crossing billions of light years. But here's where things become even more mysterious. If the two ends of a wormhole experience time differently, some theoretical models suggest it might create a pathway between different moments in time. However, there's a problem. We have never discovered a real wormhole, and keeping one open might require exotic conditions that we don't know how to create. So could wormholes become humanity's first-time machines? For now, they are mathematical possibilities waiting for evidence. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "What",
+   "start": 0.28,
+   "end": 0.4
+  },
+  {
+   "w": "if",
+   "start": 0.4,
+   "end": 0.54
+  },
+  {
+   "w": "the",
+   "start": 0.54,
+   "end": 0.68
+  },
+  {
+   "w": "fastest",
+   "start": 0.68,
+   "end": 1.14
+  },
+  {
+   "w": "way",
+   "start": 1.14,
+   "end": 1.46
+  },
+  {
+   "w": "to",
+   "start": 1.46,
+   "end": 1.62
+  },
+  {
+   "w": "travel",
+   "start": 1.62,
+   "end": 1.96
+  },
+  {
+   "w": "across",
+   "start": 1.96,
+   "end": 2.28
+  },
+  {
+   "w": "the",
+   "start": 2.28,
+   "end": 2.48
+  },
+  {
+   "w": "universe",
+   "start": 2.48,
+   "end": 2.9
+  },
+  {
+   "w": "wasn't",
+   "start": 2.9,
+   "end": 3.5
+  },
+  {
+   "w": "through",
+   "start": 3.5,
+   "end": 3.74
+  },
+  {
+   "w": "space,",
+   "start": 3.74,
+   "end": 4.3
+  },
+  {
+   "w": "but",
+   "start": 4.3,
+   "end": 5.02
+  },
+  {
+   "w": "through",
+   "start": 5.02,
+   "end": 5.22
+  },
+  {
+   "w": "a",
+   "start": 5.22,
+   "end": 5.38
+  },
+  {
+   "w": "shortcut",
+   "start": 5.38,
+   "end": 5.8
+  },
+  {
+   "w": "hidden",
+   "start": 5.8,
+   "end": 6.16
+  },
+  {
+   "w": "inside",
+   "start": 6.16,
+   "end": 6.64
+  },
+  {
+   "w": "it?",
+   "start": 6.64,
+   "end": 7.46
+  },
+  {
+   "w": "Scientists",
+   "start": 7.46,
+   "end": 7.98
+  },
+  {
+   "w": "call",
+   "start": 7.98,
+   "end": 8.28
+  },
+  {
+   "w": "this",
+   "start": 8.28,
+   "end": 8.44
+  },
+  {
+   "w": "possibility",
+   "start": 8.44,
+   "end": 9.04
+  },
+  {
+   "w": "a",
+   "start": 9.04,
+   "end": 9.32
+  },
+  {
+   "w": "wormhole.",
+   "start": 9.32,
+   "end": 10.44
+  },
+  {
+   "w": "According",
+   "start": 10.4,
+   "end": 10.74
+  },
+  {
+   "w": "to",
+   "start": 10.74,
+   "end": 10.94
+  },
+  {
+   "w": "Einstein's",
+   "start": 10.94,
+   "end": 11.68
+  },
+  {
+   "w": "general",
+   "start": 11.68,
+   "end": 11.98
+  },
+  {
+   "w": "theory",
+   "start": 11.98,
+   "end": 12.4
+  },
+  {
+   "w": "of",
+   "start": 12.4,
+   "end": 12.6
+  },
+  {
+   "w": "relativity,",
+   "start": 12.6,
+   "end": 13.82
+  },
+  {
+   "w": "space",
+   "start": 13.82,
+   "end": 14.14
+  },
+  {
+   "w": "and",
+   "start": 14.14,
+   "end": 14.48
+  },
+  {
+   "w": "time",
+   "start": 14.48,
+   "end": 14.9
+  },
+  {
+   "w": "can",
+   "start": 14.9,
+   "end": 15.28
+  },
+  {
+   "w": "bend",
+   "start": 15.28,
+   "end": 15.58
+  },
+  {
+   "w": "under",
+   "start": 15.58,
+   "end": 15.82
+  },
+  {
+   "w": "gravity.",
+   "start": 15.82,
+   "end": 16.36
+  },
+  {
+   "w": "Some",
+   "start": 16.94,
+   "end": 17.2
+  },
+  {
+   "w": "mathematical",
+   "start": 17.2,
+   "end": 17.94
+  },
+  {
+   "w": "solutions",
+   "start": 17.94,
+   "end": 18.64
+  },
+  {
+   "w": "suggest",
+   "start": 18.64,
+   "end": 19.4
+  },
+  {
+   "w": "that",
+   "start": 19.4,
+   "end": 19.6
+  },
+  {
+   "w": "two",
+   "start": 19.6,
+   "end": 19.94
+  },
+  {
+   "w": "distant",
+   "start": 19.94,
+   "end": 20.4
+  },
+  {
+   "w": "regions",
+   "start": 20.4,
+   "end": 20.82
+  },
+  {
+   "w": "of",
+   "start": 20.82,
+   "end": 21.04
+  },
+  {
+   "w": "spacetime",
+   "start": 21.04,
+   "end": 21.62
+  },
+  {
+   "w": "could",
+   "start": 21.62,
+   "end": 21.98
+  },
+  {
+   "w": "be",
+   "start": 21.98,
+   "end": 22.1
+  },
+  {
+   "w": "connected",
+   "start": 22.1,
+   "end": 22.54
+  },
+  {
+   "w": "through",
+   "start": 22.54,
+   "end": 22.86
+  },
+  {
+   "w": "a",
+   "start": 22.86,
+   "end": 23.06
+  },
+  {
+   "w": "tunnel-like",
+   "start": 23.06,
+   "end": 23.62
+  },
+  {
+   "w": "structure.",
+   "start": 23.62,
+   "end": 24.16
+  },
+  {
+   "w": "Imagine",
+   "start": 24.74,
+   "end": 25.22
+  },
+  {
+   "w": "traveling",
+   "start": 25.22,
+   "end": 25.72
+  },
+  {
+   "w": "through",
+   "start": 25.72,
+   "end": 26.02
+  },
+  {
+   "w": "that",
+   "start": 26.02,
+   "end": 26.24
+  },
+  {
+   "w": "tunnel",
+   "start": 26.24,
+   "end": 26.66
+  },
+  {
+   "w": "instead",
+   "start": 26.66,
+   "end": 27.22
+  },
+  {
+   "w": "of",
+   "start": 27.22,
+   "end": 27.44
+  },
+  {
+   "w": "crossing",
+   "start": 27.44,
+   "end": 27.76
+  },
+  {
+   "w": "billions",
+   "start": 27.76,
+   "end": 28.26
+  },
+  {
+   "w": "of",
+   "start": 28.26,
+   "end": 28.56
+  },
+  {
+   "w": "light",
+   "start": 28.56,
+   "end": 28.9
+  },
+  {
+   "w": "years.",
+   "start": 28.9,
+   "end": 29.2
+  },
+  {
+   "w": "But",
+   "start": 29.5,
+   "end": 29.9
+  },
+  {
+   "w": "here's",
+   "start": 29.9,
+   "end": 30.26
+  },
+  {
+   "w": "where",
+   "start": 30.26,
+   "end": 30.4
+  },
+  {
+   "w": "things",
+   "start": 30.4,
+   "end": 30.72
+  },
+  {
+   "w": "become",
+   "start": 30.72,
+   "end": 31.14
+  },
+  {
+   "w": "even",
+   "start": 31.14,
+   "end": 31.5
+  },
+  {
+   "w": "more",
+   "start": 31.5,
+   "end": 31.78
+  },
+  {
+   "w": "mysterious.",
+   "start": 31.78,
+   "end": 32.66
+  },
+  {
+   "w": "If",
+   "start": 33.14,
+   "end": 33.24
+  },
+  {
+   "w": "the",
+   "start": 33.24,
+   "end": 33.38
+  },
+  {
+   "w": "two",
+   "start": 33.38,
+   "end": 33.62
+  },
+  {
+   "w": "ends",
+   "start": 33.62,
+   "end": 33.92
+  },
+  {
+   "w": "of",
+   "start": 33.92,
+   "end": 34.06
+  },
+  {
+   "w": "a",
+   "start": 34.06,
+   "end": 34.22
+  },
+  {
+   "w": "wormhole",
+   "start": 34.22,
+   "end": 34.58
+  },
+  {
+   "w": "experience",
+   "start": 34.58,
+   "end": 35.34
+  },
+  {
+   "w": "time",
+   "start": 35.34,
+   "end": 35.7
+  },
+  {
+   "w": "differently,",
+   "start": 35.7,
+   "end": 36.66
+  },
+  {
+   "w": "some",
+   "start": 36.8,
+   "end": 36.98
+  },
+  {
+   "w": "theoretical",
+   "start": 36.98,
+   "end": 37.64
+  },
+  {
+   "w": "models",
+   "start": 37.64,
+   "end": 38.16
+  },
+  {
+   "w": "suggest",
+   "start": 38.16,
+   "end": 38.68
+  },
+  {
+   "w": "it",
+   "start": 38.68,
+   "end": 38.86
+  },
+  {
+   "w": "might",
+   "start": 38.86,
+   "end": 39.18
+  },
+  {
+   "w": "create",
+   "start": 39.18,
+   "end": 39.5
+  },
+  {
+   "w": "a",
+   "start": 39.5,
+   "end": 39.64
+  },
+  {
+   "w": "pathway",
+   "start": 39.64,
+   "end": 40.08
+  },
+  {
+   "w": "between",
+   "start": 40.08,
+   "end": 40.42
+  },
+  {
+   "w": "different",
+   "start": 40.42,
+   "end": 40.8
+  },
+  {
+   "w": "moments",
+   "start": 40.8,
+   "end": 41.24
+  },
+  {
+   "w": "in",
+   "start": 41.24,
+   "end": 41.42
+  },
+  {
+   "w": "time.",
+   "start": 41.42,
+   "end": 41.78
+  },
+  {
+   "w": "However,",
+   "start": 42.14,
+   "end": 42.6
+  },
+  {
+   "w": "there's",
+   "start": 42.6,
+   "end": 42.78
+  },
+  {
+   "w": "a",
+   "start": 42.78,
+   "end": 42.86
+  },
+  {
+   "w": "problem.",
+   "start": 42.86,
+   "end": 43.76
+  },
+  {
+   "w": "We",
+   "start": 44.02,
+   "end": 44.1
+  },
+  {
+   "w": "have",
+   "start": 44.1,
+   "end": 44.22
+  },
+  {
+   "w": "never",
+   "start": 44.22,
+   "end": 44.48
+  },
+  {
+   "w": "discovered",
+   "start": 44.48,
+   "end": 45
+  },
+  {
+   "w": "a",
+   "start": 45,
+   "end": 45.18
+  },
+  {
+   "w": "real",
+   "start": 45.18,
+   "end": 45.58
+  },
+  {
+   "w": "wormhole,",
+   "start": 45.58,
+   "end": 46.6
+  },
+  {
+   "w": "and",
+   "start": 46.6,
+   "end": 46.7
+  },
+  {
+   "w": "keeping",
+   "start": 46.7,
+   "end": 47.02
+  },
+  {
+   "w": "one",
+   "start": 47.02,
+   "end": 47.28
+  },
+  {
+   "w": "open",
+   "start": 47.28,
+   "end": 47.68
+  },
+  {
+   "w": "might",
+   "start": 47.68,
+   "end": 48.2
+  },
+  {
+   "w": "require",
+   "start": 48.2,
+   "end": 48.76
+  },
+  {
+   "w": "exotic",
+   "start": 48.76,
+   "end": 49.3
+  },
+  {
+   "w": "conditions",
+   "start": 49.3,
+   "end": 49.78
+  },
+  {
+   "w": "that",
+   "start": 49.78,
+   "end": 50.16
+  },
+  {
+   "w": "we",
+   "start": 50.16,
+   "end": 50.5
+  },
+  {
+   "w": "don't",
+   "start": 50.5,
+   "end": 50.66
+  },
+  {
+   "w": "know",
+   "start": 50.66,
+   "end": 50.88
+  },
+  {
+   "w": "how",
+   "start": 50.88,
+   "end": 51.1
+  },
+  {
+   "w": "to",
+   "start": 51.1,
+   "end": 51.24
+  },
+  {
+   "w": "create.",
+   "start": 51.24,
+   "end": 52.06
+  },
+  {
+   "w": "So",
+   "start": 52.28,
+   "end": 52.46
+  },
+  {
+   "w": "could",
+   "start": 52.46,
+   "end": 52.7
+  },
+  {
+   "w": "wormholes",
+   "start": 52.7,
+   "end": 53.24
+  },
+  {
+   "w": "become",
+   "start": 53.24,
+   "end": 53.62
+  },
+  {
+   "w": "humanity's",
+   "start": 53.62,
+   "end": 54.36
+  },
+  {
+   "w": "first-time",
+   "start": 54.36,
+   "end": 54.84
+  },
+  {
+   "w": "machines?",
+   "start": 54.84,
+   "end": 55.18
+  },
+  {
+   "w": "For",
+   "start": 56.14,
+   "end": 56.18
+  },
+  {
+   "w": "now,",
+   "start": 56.18,
+   "end": 56.8
+  },
+  {
+   "w": "they",
+   "start": 56.8,
+   "end": 56.86
+  },
+  {
+   "w": "are",
+   "start": 56.86,
+   "end": 56.92
+  },
+  {
+   "w": "mathematical",
+   "start": 56.92,
+   "end": 57.64
+  },
+  {
+   "w": "possibilities",
+   "start": 57.64,
+   "end": 58.34
+  },
+  {
+   "w": "waiting",
+   "start": 58.34,
+   "end": 58.92
+  },
+  {
+   "w": "for",
+   "start": 58.92,
+   "end": 59.18
+  },
+  {
+   "w": "evidence.",
+   "start": 59.18,
+   "end": 60.14
+  },
+  {
+   "w": "Every",
+   "start": 60.48,
+   "end": 60.68
+  },
+  {
+   "w": "legend",
+   "start": 60.68,
+   "end": 61.1
+  },
+  {
+   "w": "has",
+   "start": 61.1,
+   "end": 61.4
+  },
+  {
+   "w": "a",
+   "start": 61.4,
+   "end": 61.5
+  },
+  {
+   "w": "beginning.",
+   "start": 61.5,
+   "end": 62.38
+  }
+ ]
+}
