@@ -155,6 +155,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2027-01-29 Fri | 8:00 PM | Sat Jan 30, 9:00 AM | How it Started | TikTok | Humanity hasn't even reached Type I | content/posts/2026-11-30-kardashev-scale-ottomanvox.md | ready |
 | 2027-01-30 Sat | 7:00 PM | Sun Jan 31, 8:00 AM | How it Started | Instagram Reels | Ranked by POWER | content/posts/2026-11-30-kardashev-scale-ottomanvox.md | ready |
 | 2027-01-30 Sat | 8:00 PM | Sun Jan 31, 9:00 AM | How it Started | Facebook Reels | Can civilizations be ranked by their power? The Kardashev Scale | content/posts/2026-11-30-kardashev-scale-ottomanvox.md | ready |
+| 2027-01-31 Sun | 7:00 PM | Mon Feb 1, 8:00 AM | How it Started | YouTube Shorts | The Matrioshka Brain: A Computer the Size of a Star | content/posts/2026-11-30-matrioshka-brain-ottomanvox.md | ready |
+| 2027-01-31 Sun | 8:00 PM | Mon Feb 1, 9:00 AM | How it Started | TikTok | A computer the size of a STAR | content/posts/2026-11-30-matrioshka-brain-ottomanvox.md | ready |
+| 2027-02-01 Mon | 7:00 PM | Tue Feb 2, 8:00 AM | How it Started | Instagram Reels | A computer the size of a STAR | content/posts/2026-11-30-matrioshka-brain-ottomanvox.md | ready |
+| 2027-02-01 Mon | 8:00 PM | Tue Feb 2, 9:00 AM | How it Started | Facebook Reels | What if a civilization used a whole star to power one computer? | content/posts/2026-11-30-matrioshka-brain-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the

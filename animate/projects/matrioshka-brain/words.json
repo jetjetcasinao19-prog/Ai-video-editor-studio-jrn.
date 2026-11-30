@@ -1,0 +1,721 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "What if an advanced civilization could use the energy of an entire star to power one enormous computer? It sounds impossible, but there's a theoretical concept called the Matryoshka brain. Proposed by futurist Robert Bradbury in 1999, it describes a hypothetical megastructure built around a star. Unlike a Dyson sphere, designed primarily to collect stellar energy, a Matryoshka brain would use multiple layers to capture energy and power massive computational systems. Imagine a machine capable of processing unimaginable amounts of information. It could potentially simulate complex environments, run advanced artificial intelligence, and perform calculations far beyond anything humanity can achieve today. But here's the fascinating part. Building such a structure would require technology far beyond our current capabilities. Some imagine it as a possibility for a future Type II civilization. But whether it will ever exist remains unknown. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "What",
+   "start": 0.02,
+   "end": 0.38
+  },
+  {
+   "w": "if",
+   "start": 0.38,
+   "end": 0.56
+  },
+  {
+   "w": "an",
+   "start": 0.56,
+   "end": 0.74
+  },
+  {
+   "w": "advanced",
+   "start": 0.74,
+   "end": 1.08
+  },
+  {
+   "w": "civilization",
+   "start": 1.08,
+   "end": 1.54
+  },
+  {
+   "w": "could",
+   "start": 1.54,
+   "end": 2.04
+  },
+  {
+   "w": "use",
+   "start": 2.04,
+   "end": 2.28
+  },
+  {
+   "w": "the",
+   "start": 2.28,
+   "end": 2.42
+  },
+  {
+   "w": "energy",
+   "start": 2.42,
+   "end": 2.82
+  },
+  {
+   "w": "of",
+   "start": 2.82,
+   "end": 3.02
+  },
+  {
+   "w": "an",
+   "start": 3.02,
+   "end": 3.1
+  },
+  {
+   "w": "entire",
+   "start": 3.1,
+   "end": 3.54
+  },
+  {
+   "w": "star",
+   "start": 3.54,
+   "end": 3.98
+  },
+  {
+   "w": "to",
+   "start": 3.98,
+   "end": 4.52
+  },
+  {
+   "w": "power",
+   "start": 4.52,
+   "end": 4.84
+  },
+  {
+   "w": "one",
+   "start": 4.84,
+   "end": 5.22
+  },
+  {
+   "w": "enormous",
+   "start": 5.22,
+   "end": 5.78
+  },
+  {
+   "w": "computer?",
+   "start": 5.78,
+   "end": 6.82
+  },
+  {
+   "w": "It",
+   "start": 7.06,
+   "end": 7.18
+  },
+  {
+   "w": "sounds",
+   "start": 7.18,
+   "end": 7.5
+  },
+  {
+   "w": "impossible,",
+   "start": 7.5,
+   "end": 8.66
+  },
+  {
+   "w": "but",
+   "start": 8.66,
+   "end": 8.74
+  },
+  {
+   "w": "there's",
+   "start": 8.74,
+   "end": 8.94
+  },
+  {
+   "w": "a",
+   "start": 8.94,
+   "end": 9.06
+  },
+  {
+   "w": "theoretical",
+   "start": 9.06,
+   "end": 9.62
+  },
+  {
+   "w": "concept",
+   "start": 9.62,
+   "end": 10.16
+  },
+  {
+   "w": "called",
+   "start": 10.16,
+   "end": 10.54
+  },
+  {
+   "w": "the",
+   "start": 10.54,
+   "end": 10.72
+  },
+  {
+   "w": "Matrioshka",
+   "start": 10.72,
+   "end": 11.36
+  },
+  {
+   "w": "brain.",
+   "start": 11.36,
+   "end": 12.06
+  },
+  {
+   "w": "Proposed",
+   "start": 12.46,
+   "end": 12.88
+  },
+  {
+   "w": "by",
+   "start": 12.88,
+   "end": 13.1
+  },
+  {
+   "w": "futurist",
+   "start": 13.1,
+   "end": 13.8
+  },
+  {
+   "w": "Robert",
+   "start": 13.8,
+   "end": 14.24
+  },
+  {
+   "w": "Bradbury",
+   "start": 14.24,
+   "end": 14.76
+  },
+  {
+   "w": "in",
+   "start": 14.76,
+   "end": 15
+  },
+  {
+   "w": "1999,",
+   "start": 15,
+   "end": 16.48
+  },
+  {
+   "w": "it",
+   "start": 16.48,
+   "end": 16.56
+  },
+  {
+   "w": "describes",
+   "start": 16.56,
+   "end": 17.08
+  },
+  {
+   "w": "a",
+   "start": 17.08,
+   "end": 17.28
+  },
+  {
+   "w": "hypothetical",
+   "start": 17.28,
+   "end": 18.04
+  },
+  {
+   "w": "megastructure",
+   "start": 18.04,
+   "end": 18.76
+  },
+  {
+   "w": "built",
+   "start": 18.76,
+   "end": 19.24
+  },
+  {
+   "w": "around",
+   "start": 19.24,
+   "end": 19.54
+  },
+  {
+   "w": "a",
+   "start": 19.54,
+   "end": 19.7
+  },
+  {
+   "w": "star.",
+   "start": 19.7,
+   "end": 20
+  },
+  {
+   "w": "Unlike",
+   "start": 20.78,
+   "end": 20.96
+  },
+  {
+   "w": "a",
+   "start": 20.96,
+   "end": 21.34
+  },
+  {
+   "w": "Dyson",
+   "start": 21.34,
+   "end": 21.62
+  },
+  {
+   "w": "sphere,",
+   "start": 21.62,
+   "end": 22.12
+  },
+  {
+   "w": "designed",
+   "start": 22.12,
+   "end": 22.88
+  },
+  {
+   "w": "primarily",
+   "start": 22.88,
+   "end": 23.46
+  },
+  {
+   "w": "to",
+   "start": 23.46,
+   "end": 23.72
+  },
+  {
+   "w": "collect",
+   "start": 23.72,
+   "end": 24.06
+  },
+  {
+   "w": "stellar",
+   "start": 24.06,
+   "end": 24.42
+  },
+  {
+   "w": "energy,",
+   "start": 24.42,
+   "end": 25.46
+  },
+  {
+   "w": "a",
+   "start": 25.46,
+   "end": 25.58
+  },
+  {
+   "w": "Matrioshka",
+   "start": 25.58,
+   "end": 26.28
+  },
+  {
+   "w": "brain",
+   "start": 26.28,
+   "end": 26.6
+  },
+  {
+   "w": "would",
+   "start": 26.6,
+   "end": 26.96
+  },
+  {
+   "w": "use",
+   "start": 26.96,
+   "end": 27.22
+  },
+  {
+   "w": "multiple",
+   "start": 27.22,
+   "end": 27.7
+  },
+  {
+   "w": "layers",
+   "start": 27.7,
+   "end": 28.16
+  },
+  {
+   "w": "to",
+   "start": 28.16,
+   "end": 28.38
+  },
+  {
+   "w": "capture",
+   "start": 28.38,
+   "end": 28.78
+  },
+  {
+   "w": "energy",
+   "start": 28.78,
+   "end": 29.3
+  },
+  {
+   "w": "and",
+   "start": 29.3,
+   "end": 29.74
+  },
+  {
+   "w": "power",
+   "start": 29.74,
+   "end": 30.14
+  },
+  {
+   "w": "massive",
+   "start": 30.14,
+   "end": 30.68
+  },
+  {
+   "w": "computational",
+   "start": 30.68,
+   "end": 31.44
+  },
+  {
+   "w": "systems.",
+   "start": 31.44,
+   "end": 32.04
+  },
+  {
+   "w": "Imagine",
+   "start": 32.9,
+   "end": 33.24
+  },
+  {
+   "w": "a",
+   "start": 33.24,
+   "end": 33.46
+  },
+  {
+   "w": "machine",
+   "start": 33.46,
+   "end": 33.96
+  },
+  {
+   "w": "capable",
+   "start": 33.96,
+   "end": 34.56
+  },
+  {
+   "w": "of",
+   "start": 34.56,
+   "end": 34.78
+  },
+  {
+   "w": "processing",
+   "start": 34.78,
+   "end": 35.36
+  },
+  {
+   "w": "unimaginable",
+   "start": 35.36,
+   "end": 36.28
+  },
+  {
+   "w": "amounts",
+   "start": 36.28,
+   "end": 36.7
+  },
+  {
+   "w": "of",
+   "start": 36.7,
+   "end": 36.84
+  },
+  {
+   "w": "information.",
+   "start": 36.84,
+   "end": 37.84
+  },
+  {
+   "w": "It",
+   "start": 37.84,
+   "end": 37.96
+  },
+  {
+   "w": "could",
+   "start": 37.96,
+   "end": 38.02
+  },
+  {
+   "w": "potentially",
+   "start": 38.02,
+   "end": 38.54
+  },
+  {
+   "w": "simulate",
+   "start": 38.54,
+   "end": 39.06
+  },
+  {
+   "w": "complex",
+   "start": 39.06,
+   "end": 39.66
+  },
+  {
+   "w": "environments,",
+   "start": 39.66,
+   "end": 40.98
+  },
+  {
+   "w": "run",
+   "start": 40.98,
+   "end": 41.24
+  },
+  {
+   "w": "advanced",
+   "start": 41.24,
+   "end": 41.88
+  },
+  {
+   "w": "artificial",
+   "start": 41.88,
+   "end": 42.52
+  },
+  {
+   "w": "intelligence,",
+   "start": 42.52,
+   "end": 43.66
+  },
+  {
+   "w": "and",
+   "start": 43.66,
+   "end": 43.76
+  },
+  {
+   "w": "perform",
+   "start": 43.76,
+   "end": 44.22
+  },
+  {
+   "w": "calculations",
+   "start": 44.22,
+   "end": 45.08
+  },
+  {
+   "w": "far",
+   "start": 45.08,
+   "end": 45.52
+  },
+  {
+   "w": "beyond",
+   "start": 45.52,
+   "end": 45.96
+  },
+  {
+   "w": "anything",
+   "start": 45.96,
+   "end": 46.46
+  },
+  {
+   "w": "humanity",
+   "start": 46.46,
+   "end": 47.16
+  },
+  {
+   "w": "can",
+   "start": 47.16,
+   "end": 47.38
+  },
+  {
+   "w": "achieve",
+   "start": 47.38,
+   "end": 47.78
+  },
+  {
+   "w": "today.",
+   "start": 47.78,
+   "end": 48.12
+  },
+  {
+   "w": "But",
+   "start": 48.88,
+   "end": 49
+  },
+  {
+   "w": "here's",
+   "start": 49,
+   "end": 49.26
+  },
+  {
+   "w": "the",
+   "start": 49.26,
+   "end": 49.4
+  },
+  {
+   "w": "fascinating",
+   "start": 49.4,
+   "end": 49.94
+  },
+  {
+   "w": "part.",
+   "start": 49.94,
+   "end": 50.9
+  },
+  {
+   "w": "Building",
+   "start": 51.2,
+   "end": 51.36
+  },
+  {
+   "w": "such",
+   "start": 51.36,
+   "end": 51.74
+  },
+  {
+   "w": "a",
+   "start": 51.74,
+   "end": 51.84
+  },
+  {
+   "w": "structure",
+   "start": 51.84,
+   "end": 52.22
+  },
+  {
+   "w": "would",
+   "start": 52.22,
+   "end": 52.52
+  },
+  {
+   "w": "require",
+   "start": 52.52,
+   "end": 52.98
+  },
+  {
+   "w": "technology",
+   "start": 52.98,
+   "end": 53.72
+  },
+  {
+   "w": "far",
+   "start": 53.72,
+   "end": 54.46
+  },
+  {
+   "w": "beyond",
+   "start": 54.46,
+   "end": 54.82
+  },
+  {
+   "w": "our",
+   "start": 54.82,
+   "end": 55.02
+  },
+  {
+   "w": "current",
+   "start": 55.02,
+   "end": 55.36
+  },
+  {
+   "w": "capabilities.",
+   "start": 55.36,
+   "end": 55.94
+  },
+  {
+   "w": "Some",
+   "start": 56.92,
+   "end": 57.12
+  },
+  {
+   "w": "imagine",
+   "start": 57.12,
+   "end": 57.66
+  },
+  {
+   "w": "it",
+   "start": 57.66,
+   "end": 57.86
+  },
+  {
+   "w": "as",
+   "start": 57.86,
+   "end": 58.18
+  },
+  {
+   "w": "a",
+   "start": 58.18,
+   "end": 58.28
+  },
+  {
+   "w": "possibility",
+   "start": 58.28,
+   "end": 58.82
+  },
+  {
+   "w": "for",
+   "start": 58.82,
+   "end": 59.24
+  },
+  {
+   "w": "a",
+   "start": 59.24,
+   "end": 59.36
+  },
+  {
+   "w": "future",
+   "start": 59.36,
+   "end": 59.7
+  },
+  {
+   "w": "Type",
+   "start": 59.7,
+   "end": 60.04
+  },
+  {
+   "w": "II",
+   "start": 60.04,
+   "end": 60.18
+  },
+  {
+   "w": "civilization.",
+   "start": 60.18,
+   "end": 60.72
+  },
+  {
+   "w": "But",
+   "start": 61.68,
+   "end": 61.78
+  },
+  {
+   "w": "whether",
+   "start": 61.78,
+   "end": 61.98
+  },
+  {
+   "w": "it",
+   "start": 61.98,
+   "end": 62.12
+  },
+  {
+   "w": "will",
+   "start": 62.12,
+   "end": 62.22
+  },
+  {
+   "w": "ever",
+   "start": 62.22,
+   "end": 62.52
+  },
+  {
+   "w": "exist",
+   "start": 62.52,
+   "end": 63
+  },
+  {
+   "w": "remains",
+   "start": 63,
+   "end": 63.46
+  },
+  {
+   "w": "unknown.",
+   "start": 63.46,
+   "end": 63.9
+  },
+  {
+   "w": "Every",
+   "start": 64.68,
+   "end": 64.88
+  },
+  {
+   "w": "legend",
+   "start": 64.88,
+   "end": 65.3
+  },
+  {
+   "w": "has",
+   "start": 65.3,
+   "end": 65.58
+  },
+  {
+   "w": "a",
+   "start": 65.58,
+   "end": 65.68
+  },
+  {
+   "w": "beginning.",
+   "start": 65.68,
+   "end": 66.6
+  }
+ ]
+}
