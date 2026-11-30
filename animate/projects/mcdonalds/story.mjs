@@ -344,8 +344,8 @@ export const scenes = [
       v.board(ctx, 'slate');
       S.fx.speedLines(ctx, u, sp - 0.1, sp + 1.6, { dir: 0, color: 'rgba(242,183,5,0.5)' });
       S.fx.punch(ctx, u, sp, 0.06, 0.3);
-      v.headline(ctx, 'The *Speedee*\nService System', W / 2, 420, 92, { at: sp - 0.1, color: v.VP.cream, accentColor: v.VP.ink, hiBlend: 'source-over', maxW: 860 });
-      v.cutout(ctx, W / 2, 940, { w: 300, h: 320, ox: 150, oy: 300, at: sp + 0.4, enter: 'up', border: 9 }, c => { c.translate(0, -140); stopwatch(c, k, 110, tween(u, sp + 0.4, sp + 1.8)); });
+      v.headline(ctx, 'The *Speedee*\nService System', W / 2, 420, 92, { at: 0.1, stagger: 0.18, color: v.VP.cream, accentColor: v.VP.ink, hiBlend: 'source-over', maxW: 860 });
+      v.cutout(ctx, W / 2, 940, { w: 300, h: 320, ox: 150, oy: 300, at: 0.0, enter: 'up', border: 9 }, c => { c.translate(0, -140); stopwatch(c, k, 110, tween(u, 0.1, sp + 1.8)); });
     },
   },
   { // 43.00 "Then, a traveling salesman named Ray Kroc…"
