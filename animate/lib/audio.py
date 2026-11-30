@@ -9,9 +9,10 @@ cues.json (written by lib/engine.mjs):
   sfx       [{t, type, gain, pitch}]
   out       output .wav (voice + score + effects, ducked and loudness-normalised)
 
-Scores: music.kit = 'ottoman' (default) or 'mind' (INKBLOT: music box, felt
+Scores: music.kit = 'ottoman' (default), 'mind' (INKBLOT: music box, felt
 piano, low strings, ticking clock, heartbeat; music.scale = minor | dorian |
-harmonic | major | lydian).
+harmonic | major | lydian) or 'vox' (OTTOMAN VOX: an explainer pulse — kick,
+sub bass, ticking clicks, felt piano — played with kanun, oud and ney in a maqam).
 Space (both kits): the score sits in a synthetic stereo hall/room, effects in
 a lighter room, the voice stays dry but gets a rumble filter + gentle
 compression, notes are humanised (timing/velocity), and a faint analog bed
@@ -339,6 +340,86 @@ def score_mind(cfg, dur):
     return left[:L], right[:L]
 
 
+# ---------- 'vox' kit (OTTOMAN VOX style): the explainer pulse of a Vox video
+# played by an Ottoman ensemble. A soft four-on-the-floor kick and a sub bass
+# on the maqam's root, a felt-piano chord pad, ticking 16th "clock" clicks,
+# kanun (plucked zither) arpeggios in the maqam, darbuka tek accents, ney in
+# the quiet parts. Moods: intro, groove, sad, tense, drive, triumph, end.
+# Select with music.kit = 'vox' and music.maqam (hicaz | rast | nihavend). ----------
+VOX_BASS = [0, 0, 5, 3]  # maqam degrees for the bass, one per bar
+
+
+def sub(freq, dur):
+    t = np.arange(int(dur * SR)) / SR
+    s = np.sin(2 * np.pi * freq * t) + 0.25 * np.sin(4 * np.pi * freq * t)
+    return s * np.clip(t / 0.01, 0, 1) * np.clip((dur - t) / 0.08, 0, 1) * 0.5
+
+
+def score_vox(cfg, dur):
+    L = int(dur * SR)
+    left = np.zeros(L + SR * 4); right = np.zeros(L + SR * 4)
+    root = NOTE.get(cfg.get('root', 'D'), 293.66) / 2  # D3
+    scale = MAQAM.get(cfg.get('maqam', 'hicaz'), MAQAM['hicaz'])
+    beat = 60 / cfg.get('bpm', 104); s16 = beat / 4
+    cache = {}
+
+    def add(sig, t, g=1.0, pan=0.0):
+        t = t + HUM.normal(0, 0.004); g = g * (1 + HUM.normal(0, 0.08))
+        i = int(t * SR)
+        if i < 0 or i >= len(left): return
+        s = sig[:len(left) - i] * g
+        left[i:i + len(s)] += s * (1 - max(0, pan)); right[i:i + len(s)] += s * (1 + min(0, pan))
+
+    def get(name, f, d, *a):
+        k = (name, round(f, 2), d) + a
+        if k not in cache:
+            cache[k] = {'kanun': lambda: ks_string(f, d, 0.85, 0.995), 'oud': lambda: ks_string(f, d, 0.45, 0.996),
+                        'piano': lambda: piano(f, d), 'sub': lambda: sub(f, d), 'ney': lambda: ney(f, d)}[name]()
+        return cache[k]
+
+    F = lambda deg, octv=0: degree_freq(root, scale, deg, octv)
+    kk, tk, tc, tek, hb = kick(0.3), tick(True), tick(False), drum_tek(), heartbeat()
+    arp = [0, 2, 4, 7, 4, 2, 4, 6, 0, 2, 4, 7, 6, 4, 2, 1]
+    for sec in cfg.get('sections', []):
+        a, b, mood = sec['from'], sec['to'], sec['mood']
+        if mood in ('intro', 'sad', 'tense'):  # the ney breathes under the quiet parts
+            add(get('ney', root * (1.5 if mood == 'tense' else 1), round(b - a + 0.6, 2)), a, 0.16, -0.2)
+        bar = int(a / (beat * 4)); t = bar * beat * 4
+        while t < b:
+            bd = VOX_BASS[bar % 4]
+            chord = [bd, bd + 2, bd + 4]
+            st = max(t, a); d = round(min(beat * 4, b - st) + 0.3, 2)
+            if mood in ('groove', 'drive', 'triumph', 'sad') and d > 0.35:
+                for j, dg in enumerate(chord):
+                    add(get('piano', F(dg, 0), 2.4), st + j * 0.012, 0.22 if mood != 'sad' else 0.3, (j - 1) * 0.35)
+            if mood in ('groove', 'drive', 'triumph', 'tense') and d > 0.35:
+                add(get('sub', F(bd, -1), d), st, 0.5 if mood != 'tense' else 0.35)
+            for k16 in range(16):
+                tt = t + k16 * s16
+                if tt < a or tt >= b: continue
+                if mood in ('groove', 'drive', 'triumph') and k16 % 4 == 0: add(kk, tt, 0.55 if mood == 'groove' else 0.7)
+                if mood in ('intro', 'groove', 'tense', 'drive', 'triumph') and k16 % 2 == 0:
+                    add(tk if k16 % 4 else tc, tt, {'intro': 0.18, 'groove': 0.14, 'tense': 0.24, 'drive': 0.16, 'triumph': 0.16}[mood], 0.4 if k16 % 4 else -0.3)
+                if mood in ('drive', 'triumph') and k16 in (4, 12): add(tek, tt, 0.4, 0.25)
+                if mood == 'tense' and k16 == 0: add(hb, tt, 0.7)
+                # kanun arpeggio in the maqam (16ths in drive/triumph, 8ths otherwise)
+                step = 1 if mood in ('drive', 'triumph') else 2
+                if mood in ('intro', 'groove', 'drive', 'triumph') and k16 % step == 0:
+                    dg = bd + arp[k16]
+                    g = {'intro': 0.2, 'groove': 0.2, 'drive': 0.17, 'triumph': 0.2}[mood]
+                    add(get('kanun', F(dg, 1), 0.7), tt, g, 0.3 if (k16 // 2) % 2 else -0.05)
+                if mood == 'sad' and k16 in (0, 6, 10):
+                    add(get('oud', F(chord[(k16 // 6) % 3], 0), 1.6), tt, 0.28, -0.1)
+            t += beat * 4; bar += 1
+        if mood == 'end':
+            for j, dg in enumerate((0, 2, 4, 7)):
+                add(get('piano', F(dg, -1 if j == 0 else 0), 4.0), a + 0.03 * j, 0.45, (j - 1.5) * 0.3)
+                add(get('kanun', F(dg, 1), 1.6), a + 0.2 + 0.12 * j, 0.3, 0.3)
+            add(get('sub', F(0, -1), 2.5), a, 0.6)
+            add(kk, a, 0.8)
+    return left[:L], right[:L]
+
+
 # ---------- sound effects ----------
 def sfx_signal(kind, pitch=1.0):
     t = lambda d: np.arange(int(d * SR)) / SR
@@ -602,6 +683,30 @@ def sfx_signal(kind, pitch=1.0):
         return out
     if kind == 'zil':  # finger cymbals
         tt = t(1.6); return sum(g * np.sin(2 * np.pi * f * pitch * tt) for f, g in ((3520, 1), (5280, 0.6), (7900, 0.3))) * np.exp(-tt * 3) * 0.35
+    # --- OTTOMAN VOX kit (explainer desk) ---
+    if kind == 'marker':  # felt marker squeaking across paper (a circle, an underline)
+        tt = t(0.55); f = 2400 + 900 * np.sin(2 * np.pi * 5 * tt)
+        squeak = np.sin(2 * np.pi * np.cumsum(f * pitch) / SR) * 0.12 * (np.sin(2 * np.pi * 9 * tt) > 0.6)
+        return (bandnoise(len(tt), 1800, 7000) * (0.45 + 0.55 * np.abs(np.sin(2 * np.pi * 4.5 * tt))) * 0.35 + squeak) * np.sin(np.pi * tt / tt[-1]) ** 0.6
+    if kind == 'tape':  # masking tape pulled off the roll, then pressed down
+        tt = t(0.5); rate = 40 + 400 * (tt / tt[-1])
+        crack = (RNG.random(len(tt)) < rate / SR * 6) * RNG.uniform(-1, 1, len(tt))
+        out = (bandnoise(len(tt), 1200, 8000) * 0.25 + crack * 0.8) * np.clip((0.38 - tt) / 0.05, 0, 1)
+        n = int(0.06 * SR); j = int(0.4 * SR); out[j:j + n] += bandnoise(n, 150, 1200) * np.exp(-np.arange(n) / SR * 70) * 0.8
+        return out
+    if kind == 'swish':  # a sheet of paper sliding across the desk
+        tt = t(0.3); return bandnoise(len(tt), 700 * pitch, 6000) * np.sin(np.pi * tt / tt[-1]) ** 2 * 0.5
+    if kind == 'pin':  # a push pin pressed into cork
+        tt = t(0.12); return (bandnoise(len(tt), 3000, 9000) * np.exp(-tt * 200) * 0.6 + np.sin(2 * np.pi * 180 * tt) * np.exp(-tt * 45) * 0.7)
+    if kind == 'counter':  # a number counting up: a run of ticks that speeds up
+        out = np.zeros(int(1.0 * SR)); k = tick(True) * 0.5; tt0 = 0.0; gap = 0.09
+        while tt0 < 0.92:
+            j = int(tt0 * SR); out[j:j + len(k)] += k[:len(out) - j]; tt0 += gap; gap = max(0.028, gap * 0.86)
+        return out
+    if kind == 'scan':  # photocopier / scanner sweep (an archive photo appearing)
+        tt = t(0.9); hum = np.sin(2 * np.pi * 120 * tt) * 0.15 + np.sin(2 * np.pi * 240 * tt) * 0.08
+        sweep = bandnoise(len(tt), 800, 5000) * (0.3 + 0.7 * tt / tt[-1]) * 0.3
+        return (hum + sweep) * np.sin(np.pi * tt / tt[-1])
     raise ValueError('unknown sfx ' + kind)
 
 
@@ -669,14 +774,15 @@ def main(path):
     dur = float(cue['duration'])
     voice = load_voice(cue['voice'], dur)
     mind = (cue.get('music') or {}).get('kit') == 'mind'
+    vox = (cue.get('music') or {}).get('kit') == 'vox'
     space = cue.get('space') or {}  # optional: {reverb: seconds, wet, sfxWet, bed}
     if space.get('polish', True): voice = polish_voice(voice)
     n = int(dur * SR)
     L = np.zeros(n); R = np.zeros(n)
     if cue.get('music'):
-        ml, mr = (score_mind if mind else score)(cue['music'], dur)
+        ml, mr = (score_mind if mind else score_vox if vox else score)(cue['music'], dur)
         # the score lives in a room: an intimate one for the mind kit, a hall for Ottoman
-        ml, mr = reverb(ml, mr, space.get('reverb', 1.5 if mind else 2.3), space.get('wet', 0.28 if mind else 0.33), 0.55 if mind else 0.4, 21)
+        ml, mr = reverb(ml, mr, space.get('reverb', 1.5 if mind else 1.7 if vox else 2.3), space.get('wet', 0.28 if mind else 0.24 if vox else 0.33), 0.55 if mind else 0.4, 21)
         # duck the score under the voice
         win = int(0.02 * SR)
         rms = np.sqrt(np.convolve(voice ** 2, np.ones(win) / win, mode='same'))

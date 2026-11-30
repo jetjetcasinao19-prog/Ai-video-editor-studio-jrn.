@@ -1,0 +1,501 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "This flower was named after a turban. The tulip was the Ottomans' flower. Sultans filled palace gardens with it and wore it on their turbans. In the 1550s, a Habsburg ambassador sent bulbs from Istanbul to Vienna. Europe named them after the Turkish word for turban. In 1593, a botanist planted them in Leiden. Then the Dutch went wild. By 1637, one rare bulb was priced at 10,000 guilders. About the cost of a canal house in Amsterdam. Then in February, the buyers vanished. Prices crashed in days. The flower named after a turban became history's most famous bubble.",
+ "words": [
+  {
+   "w": "This",
+   "start": 0,
+   "end": 0.42
+  },
+  {
+   "w": "flower",
+   "start": 0.42,
+   "end": 0.76
+  },
+  {
+   "w": "was",
+   "start": 0.76,
+   "end": 1
+  },
+  {
+   "w": "named",
+   "start": 1,
+   "end": 1.36
+  },
+  {
+   "w": "after",
+   "start": 1.36,
+   "end": 1.74
+  },
+  {
+   "w": "a",
+   "start": 1.74,
+   "end": 1.94
+  },
+  {
+   "w": "turban.",
+   "start": 1.94,
+   "end": 2.68
+  },
+  {
+   "w": "The",
+   "start": 2.88,
+   "end": 2.98
+  },
+  {
+   "w": "tulip",
+   "start": 2.98,
+   "end": 3.28
+  },
+  {
+   "w": "was",
+   "start": 3.28,
+   "end": 3.54
+  },
+  {
+   "w": "the",
+   "start": 3.54,
+   "end": 3.72
+  },
+  {
+   "w": "Ottomans'",
+   "start": 3.72,
+   "end": 4.18
+  },
+  {
+   "w": "flower.",
+   "start": 4.18,
+   "end": 5.04
+  },
+  {
+   "w": "Sultans",
+   "start": 5.14,
+   "end": 5.38
+  },
+  {
+   "w": "filled",
+   "start": 5.38,
+   "end": 5.68
+  },
+  {
+   "w": "palace",
+   "start": 5.68,
+   "end": 6.04
+  },
+  {
+   "w": "gardens",
+   "start": 6.04,
+   "end": 6.38
+  },
+  {
+   "w": "with",
+   "start": 6.38,
+   "end": 6.68
+  },
+  {
+   "w": "it",
+   "start": 6.68,
+   "end": 6.84
+  },
+  {
+   "w": "and",
+   "start": 6.84,
+   "end": 7.22
+  },
+  {
+   "w": "wore",
+   "start": 7.22,
+   "end": 7.46
+  },
+  {
+   "w": "it",
+   "start": 7.46,
+   "end": 7.58
+  },
+  {
+   "w": "on",
+   "start": 7.58,
+   "end": 7.66
+  },
+  {
+   "w": "their",
+   "start": 7.66,
+   "end": 7.78
+  },
+  {
+   "w": "turbans.",
+   "start": 7.78,
+   "end": 8.16
+  },
+  {
+   "w": "In",
+   "start": 9,
+   "end": 9.06
+  },
+  {
+   "w": "the",
+   "start": 9.06,
+   "end": 9.2
+  },
+  {
+   "w": "1550s,",
+   "start": 9.2,
+   "end": 10.36
+  },
+  {
+   "w": "a",
+   "start": 10.36,
+   "end": 10.48
+  },
+  {
+   "w": "Habsburg",
+   "start": 10.48,
+   "end": 10.98
+  },
+  {
+   "w": "ambassador",
+   "start": 10.98,
+   "end": 11.42
+  },
+  {
+   "w": "sent",
+   "start": 11.42,
+   "end": 11.78
+  },
+  {
+   "w": "bulbs",
+   "start": 11.78,
+   "end": 12.16
+  },
+  {
+   "w": "from",
+   "start": 12.16,
+   "end": 12.44
+  },
+  {
+   "w": "Istanbul",
+   "start": 12.44,
+   "end": 12.84
+  },
+  {
+   "w": "to",
+   "start": 12.84,
+   "end": 13.18
+  },
+  {
+   "w": "Vienna.",
+   "start": 13.18,
+   "end": 13.98
+  },
+  {
+   "w": "Europe",
+   "start": 13.94,
+   "end": 14.2
+  },
+  {
+   "w": "named",
+   "start": 14.2,
+   "end": 14.52
+  },
+  {
+   "w": "them",
+   "start": 14.52,
+   "end": 14.74
+  },
+  {
+   "w": "after",
+   "start": 14.74,
+   "end": 15.22
+  },
+  {
+   "w": "the",
+   "start": 15.22,
+   "end": 15.36
+  },
+  {
+   "w": "Turkish",
+   "start": 15.36,
+   "end": 15.7
+  },
+  {
+   "w": "word",
+   "start": 15.7,
+   "end": 15.98
+  },
+  {
+   "w": "for",
+   "start": 15.98,
+   "end": 16.16
+  },
+  {
+   "w": "turban.",
+   "start": 16.16,
+   "end": 17
+  },
+  {
+   "w": "In",
+   "start": 17.22,
+   "end": 17.32
+  },
+  {
+   "w": "1593,",
+   "start": 17.32,
+   "end": 18.58
+  },
+  {
+   "w": "a",
+   "start": 18.58,
+   "end": 18.72
+  },
+  {
+   "w": "botanist",
+   "start": 18.72,
+   "end": 19.24
+  },
+  {
+   "w": "planted",
+   "start": 19.24,
+   "end": 19.66
+  },
+  {
+   "w": "them",
+   "start": 19.66,
+   "end": 19.92
+  },
+  {
+   "w": "in",
+   "start": 19.92,
+   "end": 20.16
+  },
+  {
+   "w": "Leiden.",
+   "start": 20.16,
+   "end": 20.86
+  },
+  {
+   "w": "Then",
+   "start": 20.78,
+   "end": 20.88
+  },
+  {
+   "w": "the",
+   "start": 20.88,
+   "end": 20.98
+  },
+  {
+   "w": "Dutch",
+   "start": 20.98,
+   "end": 21.22
+  },
+  {
+   "w": "went",
+   "start": 21.22,
+   "end": 21.42
+  },
+  {
+   "w": "wild.",
+   "start": 21.42,
+   "end": 22.32
+  },
+  {
+   "w": "By",
+   "start": 22.62,
+   "end": 22.76
+  },
+  {
+   "w": "1637,",
+   "start": 22.76,
+   "end": 24.16
+  },
+  {
+   "w": "one",
+   "start": 24.16,
+   "end": 24.32
+  },
+  {
+   "w": "rare",
+   "start": 24.32,
+   "end": 24.64
+  },
+  {
+   "w": "bulb",
+   "start": 24.64,
+   "end": 24.86
+  },
+  {
+   "w": "was",
+   "start": 24.86,
+   "end": 25
+  },
+  {
+   "w": "priced",
+   "start": 25,
+   "end": 25.36
+  },
+  {
+   "w": "at",
+   "start": 25.36,
+   "end": 25.56
+  },
+  {
+   "w": "10,000",
+   "start": 25.56,
+   "end": 26.16
+  },
+  {
+   "w": "guilders.",
+   "start": 26.16,
+   "end": 27.06
+  },
+  {
+   "w": "About",
+   "start": 27.28,
+   "end": 27.44
+  },
+  {
+   "w": "the",
+   "start": 27.44,
+   "end": 27.6
+  },
+  {
+   "w": "cost",
+   "start": 27.6,
+   "end": 27.9
+  },
+  {
+   "w": "of",
+   "start": 27.9,
+   "end": 28.06
+  },
+  {
+   "w": "a",
+   "start": 28.06,
+   "end": 28.2
+  },
+  {
+   "w": "canal",
+   "start": 28.2,
+   "end": 28.5
+  },
+  {
+   "w": "house",
+   "start": 28.5,
+   "end": 28.74
+  },
+  {
+   "w": "in",
+   "start": 28.74,
+   "end": 28.96
+  },
+  {
+   "w": "Amsterdam.",
+   "start": 28.96,
+   "end": 29.46
+  },
+  {
+   "w": "Then",
+   "start": 30.14,
+   "end": 30.32
+  },
+  {
+   "w": "in",
+   "start": 30.32,
+   "end": 30.46
+  },
+  {
+   "w": "February,",
+   "start": 30.46,
+   "end": 31.14
+  },
+  {
+   "w": "the",
+   "start": 31.14,
+   "end": 31.24
+  },
+  {
+   "w": "buyers",
+   "start": 31.24,
+   "end": 31.54
+  },
+  {
+   "w": "vanished.",
+   "start": 31.54,
+   "end": 32.74
+  },
+  {
+   "w": "Prices",
+   "start": 32.48,
+   "end": 32.76
+  },
+  {
+   "w": "crashed",
+   "start": 32.76,
+   "end": 33.16
+  },
+  {
+   "w": "in",
+   "start": 33.16,
+   "end": 33.36
+  },
+  {
+   "w": "days.",
+   "start": 33.36,
+   "end": 34.14
+  },
+  {
+   "w": "The",
+   "start": 34.18,
+   "end": 34.58
+  },
+  {
+   "w": "flower",
+   "start": 34.58,
+   "end": 34.84
+  },
+  {
+   "w": "named",
+   "start": 34.84,
+   "end": 35.18
+  },
+  {
+   "w": "after",
+   "start": 35.18,
+   "end": 35.54
+  },
+  {
+   "w": "a",
+   "start": 35.54,
+   "end": 35.82
+  },
+  {
+   "w": "turban",
+   "start": 35.82,
+   "end": 35.98
+  },
+  {
+   "w": "became",
+   "start": 35.98,
+   "end": 36.6
+  },
+  {
+   "w": "history's",
+   "start": 36.6,
+   "end": 37.22
+  },
+  {
+   "w": "most",
+   "start": 37.22,
+   "end": 37.44
+  },
+  {
+   "w": "famous",
+   "start": 37.44,
+   "end": 37.88
+  },
+  {
+   "w": "bubble.",
+   "start": 37.88,
+   "end": 38.54
+  }
+ ]
+}

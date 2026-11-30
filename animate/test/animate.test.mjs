@@ -20,6 +20,7 @@ import { HOOK_THEME } from '../styles/ottoman/index.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT = path.join(HERE, '..', 'projects', 'bubble-wrap');
 const INKBLOT = path.join(HERE, '..', 'projects', 'zeigarnik-effect');
+const VOX = path.join(HERE, '..', 'projects', 'tulip-mania');
 // every finished short is checked, so a change to the style can't break an older video
 const PROJECTS = fs.readdirSync(path.join(HERE, '..', 'projects')).filter(d => fs.existsSync(path.join(HERE, '..', 'projects', d, 'story.mjs'))).map(d => path.join(HERE, '..', 'projects', d));
 
@@ -235,8 +236,8 @@ test('effects: sounds are added on transitions and freezes, never on top of the 
 
 test('effects: every sound effect the styles and transitions use is synthesised', async () => {
   const { TRANSITIONS } = await import('../lib/transitions.mjs');
-  const ink = await import('../styles/inkblot/index.mjs'), ott = await import('../styles/ottoman/index.mjs');
-  const kinds = new Set(['scratch', ...Object.values(TRANSITIONS).map(t => t.sfx.type), ...Object.values(ink.TRANS_SFX).map(t => t.type), ...Object.values(ott.TRANS_SFX).map(t => t.type),
+  const ink = await import('../styles/inkblot/index.mjs'), ott = await import('../styles/ottoman/index.mjs'), ovx = await import('../styles/ottomanvox/index.mjs');
+  const kinds = new Set(['scratch', ...Object.values(TRANSITIONS).map(t => t.sfx.type), ...Object.values(ink.TRANS_SFX).map(t => t.type), ...Object.values(ott.TRANS_SFX).map(t => t.type), ...Object.values(ovx.TRANS_SFX).map(t => t.type), 'marker', 'tape', 'swish', 'pin', 'counter', 'scan',
     ...'boom hit slam reverse ding buzzer sparkle zoom shutter glitch static rip page fire drip bubble clack door knock footsteps glass rumble crowd applause cannon sword hooves strum zil'.split(' ')]);
   const r = spawnSync('python3', ['-I', '-c', `
 import sys; sys.path.insert(0, ${JSON.stringify(path.join(HERE, '..', 'lib'))})
@@ -265,9 +266,58 @@ test('skill trigger "edit this in 2D(OTTOMAN)" points at an existing style', () 
   const skill = fs.readFileSync(path.join(root, '.claude', 'skills', 'animated-short', 'SKILL.md'), 'utf8');
   const desc = skill.split('\n').find(l => l.startsWith('description:'));
   assert.ok(desc.includes('edit this in 2D(OTTOMAN)'), 'phrase is in the skill description');
-  const styles = [...desc.matchAll(/edit this in 2D\((\w+)\)/g)].map(m => m[1].toLowerCase());
+  // "2D(OTTOMAN VOX)" → styles/ottomanvox (lower-cased, spaces and hyphens dropped)
+  const styles = [...desc.matchAll(/edit this in 2D\(([\w -]+)\)/g)].map(m => m[1].toLowerCase().replace(/[\s-]+/g, ''));
   assert.ok(styles.includes('inkblot'), 'INKBLOT is a trigger too');
+  assert.ok(styles.includes('ottomanvox'), 'OTTOMAN VOX is a trigger too');
   for (const style of styles) assert.ok(fs.existsSync(path.join(HERE, '..', 'styles', style, 'index.mjs')), 'styles/' + style + ' exists');
   const editThis = fs.readFileSync(path.join(root, '.claude', 'skills', 'edit-this', 'SKILL.md'), 'utf8');
   assert.match(editThis.split('\n').find(l => l.startsWith('description:')), /NOT for "edit this in 2D/);
+});
+
+// ---------- OTTOMAN VOX ----------
+test('ottoman vox: renders a 1-second MP4 through a paper-slide transition with the vox score', { skip: process.env.NODE_TEST_QUICK === '1' }, async () => {
+  const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'animate-')), 'slice.mp4');
+  await render(VOX, { out, build: path.join(path.dirname(out), 'build'), workers: 2, from: 4.8, to: 5.8, log: () => {} });
+  const probe = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_type,width,height', '-of', 'csv=p=0', out], { encoding: 'utf8' }).stdout;
+  assert.match(probe, /video,1080,1920/);
+  assert.match(probe, /audio/);
+});
+
+test('ottoman vox: cutouts get a paper edge + shadow, halftone prints are deterministic, jitter moves on threes', async () => {
+  const vox = await import('../styles/ottomanvox/vox.mjs');
+  const draw = (o = {}) => { const c = createCanvas(300, 300), x = c.getContext('2d'); vox.cutout(x, 150, 150, { w: 120, h: 120, t: 1, seed: 4, ...o }, cc => { cc.fillStyle = '#c4371f'; cc.fillRect(-40, -40, 80, 80); }); return x.getImageData(0, 0, 300, 300).data; };
+  const a = draw(), b = draw();
+  assert.ok(Buffer.from(a).equals(Buffer.from(b)), 'same frame, same cutout');
+  // the white edge: just outside the red square there is light paper, not empty
+  const px = (d, x, y) => [d[(y * 300 + x) * 4], d[(y * 300 + x) * 4 + 1], d[(y * 300 + x) * 4 + 2], d[(y * 300 + x) * 4 + 3]];
+  const edge = px(a, 150, 150 - 46);
+  assert.ok(edge[3] > 200 && edge[0] > 220 && edge[2] > 200, 'paper edge around the cut: ' + edge);
+  const shadow = px(a, 150 + 3, 150 + 51);
+  assert.ok(shadow[3] > 10 && shadow[0] < 120, 'drop shadow under the cutout');
+  assert.notDeepEqual(vox.jitter(1.0, 3), vox.jitter(1.2, 3), 'jitter changes over time');
+  assert.deepEqual(vox.jitter(1.0, 3), vox.jitter(1.05, 3), 'jitter holds for a third of the frames (8 drawings a second)');
+  const src = createCanvas(80, 80), sx = src.getContext('2d'); sx.fillStyle = '#806040'; sx.fillRect(0, 0, 80, 80);
+  const h1 = Buffer.from(vox.halftone(src, { key: 't1' }).getContext('2d').getImageData(0, 0, 80, 80).data);
+  const h2 = Buffer.from(vox.halftone(src, { key: 't2' }).getContext('2d').getImageData(0, 0, 80, 80).data);
+  assert.ok(h1.equals(h2), 'halftone is deterministic');
+});
+
+test('ottoman vox: the map is real geography (Istanbul is east and south of Vienna; Leiden north-west)', async () => {
+  const vox = await import('../styles/ottomanvox/vox.mjs');
+  const pr = vox.projection(0, 0, 1000, 1180, [16, 47], 34);
+  const [ix, iy] = pr([28.98, 41.01]), [vx, vy] = pr([16.37, 48.21]), [lx, ly] = pr([4.49, 52.16]);
+  assert.ok(ix > vx && iy > vy, 'Istanbul is right of and below Vienna');
+  assert.ok(lx < vx && ly < vy, 'Leiden is left of and above Vienna');
+  const c = createCanvas(200, 236), x = c.getContext('2d');
+  const back = vox.map(x, 0, 0, 200, 236, { center: [28, 41], span: 30, highlight: { Turkey: '#ff0000' }, style: 'vox' });
+  const [tx, ty] = back([33, 39.5]), d = x.getImageData(Math.round(tx), Math.round(ty), 1, 1).data;
+  assert.ok(d[0] > 200 && d[1] < 80, 'Turkey is filled with its highlight colour');
+});
+
+test('ottoman vox: the device reel loads and every scene draws', async () => {
+  const p = await loadProject(path.join(HERE, '..', 'demo', 'vox-ottoman'));
+  assert.deepEqual(checkStory(p.meta, p.story.scenes, p.words), []);
+  const fd = await makeFrameDrawer(p);
+  for (const sc of p.story.scenes) fd.frame(sc.start + 1.2);
 });

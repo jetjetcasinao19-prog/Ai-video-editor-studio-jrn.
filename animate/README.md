@@ -31,5 +31,12 @@ speed lines, rays, rings, flash, spotlight, squash), freeze frames and
 automatic transition sounds + impact shakes (`lib/stage.mjs`), and ~60
 synthesised sound effects (`lib/audio.py`). See them all in
 `demo/fx-inkblot` and `demo/fx-ottoman`.
+**OTTOMAN VOX** (`styles/ottomanvox/`, guide `STYLE.md`): the Ottoman figures
+shown as a Vox explainer — paper cutouts with stop-motion jitter, halftone
+archive photos, highlighter + red marker, real maps (Natural Earth via
+`world-atlas`) with routes, counters, bar/line charts, clippings and Ottoman
+firmans, callouts, parallax dolly, chapter tags, highlighted captions, and a
+`vox` score (explainer pulse on kanun, oud and ney). Example:
+`projects/tulip-mania/`; every device: `demo/vox-ottoman/`.
 Full workflow:
 `.claude/skills/animated-short/SKILL.md`.
