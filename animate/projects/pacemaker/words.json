@@ -1,0 +1,666 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "Imagine a tiny machine that can help keep a human heart beating regularly. But before modern pacemakers existed, doctors faced a serious challenge. This is how the artificial pacemaker started. In 1950, Canadian electrical engineer John Hopps developed an early electronic pacemaker while working with heart surgeons Wilfred Bigelow and John Callahan. His invention used electrical impulses to stimulate the heart. But there was one problem. The original machine was huge, roughly the size of a small radio. Years later, engineers and doctors continued improving the technology. In 1958, the first fully implantable pacemaker was placed in a human patient in Sweden by surgeon Åke Senning, using a device developed by engineer Rune Elmqvist. That early invention helped pave the way for the compact pacemakers used today. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "Imagine",
+   "start": 0.02,
+   "end": 0.42
+  },
+  {
+   "w": "a",
+   "start": 0.42,
+   "end": 0.68
+  },
+  {
+   "w": "tiny",
+   "start": 0.68,
+   "end": 1.14
+  },
+  {
+   "w": "machine",
+   "start": 1.14,
+   "end": 1.62
+  },
+  {
+   "w": "that",
+   "start": 1.62,
+   "end": 2.02
+  },
+  {
+   "w": "can",
+   "start": 2.02,
+   "end": 2.18
+  },
+  {
+   "w": "help",
+   "start": 2.18,
+   "end": 2.42
+  },
+  {
+   "w": "keep",
+   "start": 2.42,
+   "end": 2.74
+  },
+  {
+   "w": "a",
+   "start": 2.74,
+   "end": 2.88
+  },
+  {
+   "w": "human",
+   "start": 2.88,
+   "end": 3.28
+  },
+  {
+   "w": "heart",
+   "start": 3.28,
+   "end": 3.68
+  },
+  {
+   "w": "beating",
+   "start": 3.68,
+   "end": 4.12
+  },
+  {
+   "w": "regularly.",
+   "start": 4.12,
+   "end": 5.16
+  },
+  {
+   "w": "But",
+   "start": 5.64,
+   "end": 5.74
+  },
+  {
+   "w": "before",
+   "start": 5.74,
+   "end": 6.06
+  },
+  {
+   "w": "modern",
+   "start": 6.06,
+   "end": 6.52
+  },
+  {
+   "w": "pacemakers",
+   "start": 6.52,
+   "end": 7.06
+  },
+  {
+   "w": "existed,",
+   "start": 7.06,
+   "end": 8.22
+  },
+  {
+   "w": "doctors",
+   "start": 8.22,
+   "end": 8.48
+  },
+  {
+   "w": "faced",
+   "start": 8.48,
+   "end": 8.88
+  },
+  {
+   "w": "a",
+   "start": 8.88,
+   "end": 9.1
+  },
+  {
+   "w": "serious",
+   "start": 9.1,
+   "end": 9.68
+  },
+  {
+   "w": "challenge.",
+   "start": 9.68,
+   "end": 10.66
+  },
+  {
+   "w": "This",
+   "start": 11.04,
+   "end": 11.32
+  },
+  {
+   "w": "is",
+   "start": 11.32,
+   "end": 11.64
+  },
+  {
+   "w": "how",
+   "start": 11.64,
+   "end": 11.76
+  },
+  {
+   "w": "the",
+   "start": 11.76,
+   "end": 11.92
+  },
+  {
+   "w": "artificial",
+   "start": 11.92,
+   "end": 12.5
+  },
+  {
+   "w": "pacemaker",
+   "start": 12.5,
+   "end": 13.04
+  },
+  {
+   "w": "started.",
+   "start": 13.04,
+   "end": 14
+  },
+  {
+   "w": "In",
+   "start": 14.68,
+   "end": 14.78
+  },
+  {
+   "w": "1950,",
+   "start": 14.78,
+   "end": 16
+  },
+  {
+   "w": "Canadian",
+   "start": 16,
+   "end": 16.42
+  },
+  {
+   "w": "electrical",
+   "start": 16.42,
+   "end": 16.94
+  },
+  {
+   "w": "engineer",
+   "start": 16.94,
+   "end": 17.48
+  },
+  {
+   "w": "John",
+   "start": 17.48,
+   "end": 17.9
+  },
+  {
+   "w": "Hopps",
+   "start": 17.9,
+   "end": 18.36
+  },
+  {
+   "w": "developed",
+   "start": 18.36,
+   "end": 18.94
+  },
+  {
+   "w": "an",
+   "start": 18.94,
+   "end": 19.22
+  },
+  {
+   "w": "early",
+   "start": 19.22,
+   "end": 19.6
+  },
+  {
+   "w": "electronic",
+   "start": 19.6,
+   "end": 20.28
+  },
+  {
+   "w": "pacemaker",
+   "start": 20.28,
+   "end": 20.84
+  },
+  {
+   "w": "while",
+   "start": 21.14,
+   "end": 21.54
+  },
+  {
+   "w": "working",
+   "start": 21.54,
+   "end": 21.88
+  },
+  {
+   "w": "with",
+   "start": 21.88,
+   "end": 22.1
+  },
+  {
+   "w": "heart",
+   "start": 22.1,
+   "end": 22.38
+  },
+  {
+   "w": "surgeons",
+   "start": 22.38,
+   "end": 22.84
+  },
+  {
+   "w": "Wilfred",
+   "start": 22.84,
+   "end": 23.42
+  },
+  {
+   "w": "Bigelow",
+   "start": 23.42,
+   "end": 23.82
+  },
+  {
+   "w": "and",
+   "start": 23.82,
+   "end": 24.3
+  },
+  {
+   "w": "John",
+   "start": 24.3,
+   "end": 24.72
+  },
+  {
+   "w": "Callaghan.",
+   "start": 24.72,
+   "end": 25.04
+  },
+  {
+   "w": "His",
+   "start": 26.04,
+   "end": 26.16
+  },
+  {
+   "w": "invention",
+   "start": 26.16,
+   "end": 26.62
+  },
+  {
+   "w": "used",
+   "start": 26.62,
+   "end": 27.02
+  },
+  {
+   "w": "electrical",
+   "start": 27.02,
+   "end": 27.6
+  },
+  {
+   "w": "impulses",
+   "start": 27.6,
+   "end": 28.2
+  },
+  {
+   "w": "to",
+   "start": 28.2,
+   "end": 28.52
+  },
+  {
+   "w": "stimulate",
+   "start": 28.52,
+   "end": 29.02
+  },
+  {
+   "w": "the",
+   "start": 29.02,
+   "end": 29.26
+  },
+  {
+   "w": "heart.",
+   "start": 29.26,
+   "end": 29.98
+  },
+  {
+   "w": "But",
+   "start": 30.22,
+   "end": 30.36
+  },
+  {
+   "w": "there",
+   "start": 30.36,
+   "end": 30.48
+  },
+  {
+   "w": "was",
+   "start": 30.48,
+   "end": 30.64
+  },
+  {
+   "w": "one",
+   "start": 30.64,
+   "end": 30.94
+  },
+  {
+   "w": "problem.",
+   "start": 30.94,
+   "end": 32.08
+  },
+  {
+   "w": "The",
+   "start": 32.08,
+   "end": 32.14
+  },
+  {
+   "w": "original",
+   "start": 32.14,
+   "end": 32.58
+  },
+  {
+   "w": "machine",
+   "start": 32.58,
+   "end": 32.98
+  },
+  {
+   "w": "was",
+   "start": 32.98,
+   "end": 33.34
+  },
+  {
+   "w": "huge,",
+   "start": 33.34,
+   "end": 34.5
+  },
+  {
+   "w": "roughly",
+   "start": 34.5,
+   "end": 34.7
+  },
+  {
+   "w": "the",
+   "start": 34.7,
+   "end": 34.88
+  },
+  {
+   "w": "size",
+   "start": 34.88,
+   "end": 35.2
+  },
+  {
+   "w": "of",
+   "start": 35.2,
+   "end": 35.36
+  },
+  {
+   "w": "a",
+   "start": 35.36,
+   "end": 35.44
+  },
+  {
+   "w": "small",
+   "start": 35.44,
+   "end": 35.86
+  },
+  {
+   "w": "radio.",
+   "start": 35.86,
+   "end": 36.86
+  },
+  {
+   "w": "Years",
+   "start": 37.34,
+   "end": 37.58
+  },
+  {
+   "w": "later,",
+   "start": 37.58,
+   "end": 38.24
+  },
+  {
+   "w": "engineers",
+   "start": 38.24,
+   "end": 38.74
+  },
+  {
+   "w": "and",
+   "start": 38.74,
+   "end": 38.96
+  },
+  {
+   "w": "doctors",
+   "start": 38.96,
+   "end": 39.38
+  },
+  {
+   "w": "continued",
+   "start": 39.38,
+   "end": 40.04
+  },
+  {
+   "w": "improving",
+   "start": 40.04,
+   "end": 40.56
+  },
+  {
+   "w": "the",
+   "start": 40.56,
+   "end": 40.76
+  },
+  {
+   "w": "technology.",
+   "start": 40.76,
+   "end": 41.78
+  },
+  {
+   "w": "In",
+   "start": 41.78,
+   "end": 42.12
+  },
+  {
+   "w": "1958,",
+   "start": 42.12,
+   "end": 43.54
+  },
+  {
+   "w": "the",
+   "start": 43.54,
+   "end": 43.62
+  },
+  {
+   "w": "first",
+   "start": 43.62,
+   "end": 44
+  },
+  {
+   "w": "fully",
+   "start": 44,
+   "end": 44.42
+  },
+  {
+   "w": "implantable",
+   "start": 44.42,
+   "end": 45.38
+  },
+  {
+   "w": "pacemaker",
+   "start": 45.38,
+   "end": 45.86
+  },
+  {
+   "w": "was",
+   "start": 45.86,
+   "end": 46.16
+  },
+  {
+   "w": "placed",
+   "start": 46.16,
+   "end": 46.54
+  },
+  {
+   "w": "in",
+   "start": 46.54,
+   "end": 46.72
+  },
+  {
+   "w": "a",
+   "start": 46.72,
+   "end": 46.82
+  },
+  {
+   "w": "human",
+   "start": 46.82,
+   "end": 47.16
+  },
+  {
+   "w": "patient",
+   "start": 47.16,
+   "end": 47.58
+  },
+  {
+   "w": "in",
+   "start": 47.58,
+   "end": 47.88
+  },
+  {
+   "w": "Sweden",
+   "start": 47.88,
+   "end": 48.3
+  },
+  {
+   "w": "by",
+   "start": 48.3,
+   "end": 48.84
+  },
+  {
+   "w": "surgeon",
+   "start": 48.84,
+   "end": 49.32
+  },
+  {
+   "w": "Åke",
+   "start": 49.32,
+   "end": 49.78
+  },
+  {
+   "w": "Senning,",
+   "start": 49.78,
+   "end": 50.82
+  },
+  {
+   "w": "using",
+   "start": 50.82,
+   "end": 50.96
+  },
+  {
+   "w": "a",
+   "start": 50.96,
+   "end": 51.1
+  },
+  {
+   "w": "device",
+   "start": 51.1,
+   "end": 51.52
+  },
+  {
+   "w": "developed",
+   "start": 51.52,
+   "end": 51.94
+  },
+  {
+   "w": "by",
+   "start": 51.94,
+   "end": 52.26
+  },
+  {
+   "w": "engineer",
+   "start": 52.26,
+   "end": 52.86
+  },
+  {
+   "w": "Rune",
+   "start": 52.86,
+   "end": 53.32
+  },
+  {
+   "w": "Elmqvist.",
+   "start": 53.32,
+   "end": 54.48
+  },
+  {
+   "w": "That",
+   "start": 54.8,
+   "end": 54.98
+  },
+  {
+   "w": "early",
+   "start": 54.98,
+   "end": 55.42
+  },
+  {
+   "w": "invention",
+   "start": 55.42,
+   "end": 55.96
+  },
+  {
+   "w": "helped",
+   "start": 55.96,
+   "end": 56.42
+  },
+  {
+   "w": "pave",
+   "start": 56.42,
+   "end": 56.84
+  },
+  {
+   "w": "the",
+   "start": 56.84,
+   "end": 57.02
+  },
+  {
+   "w": "way",
+   "start": 57.02,
+   "end": 57.24
+  },
+  {
+   "w": "for",
+   "start": 57.24,
+   "end": 57.46
+  },
+  {
+   "w": "the",
+   "start": 57.46,
+   "end": 57.62
+  },
+  {
+   "w": "compact",
+   "start": 57.62,
+   "end": 58.26
+  },
+  {
+   "w": "pacemakers",
+   "start": 58.26,
+   "end": 58.94
+  },
+  {
+   "w": "used",
+   "start": 58.94,
+   "end": 59.46
+  },
+  {
+   "w": "today.",
+   "start": 59.46,
+   "end": 59.98
+  },
+  {
+   "w": "Every",
+   "start": 61.02,
+   "end": 61.26
+  },
+  {
+   "w": "legend",
+   "start": 61.26,
+   "end": 61.58
+  },
+  {
+   "w": "has",
+   "start": 61.58,
+   "end": 62.1
+  },
+  {
+   "w": "a",
+   "start": 62.1,
+   "end": 62.24
+  },
+  {
+   "w": "beginning.",
+   "start": 62.24,
+   "end": 62.58
+  }
+ ]
+}
