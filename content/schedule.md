@@ -143,6 +143,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2027-01-23 Sat | 8:00 PM | Sun Jan 24, 9:00 AM | How it Started | TikTok | Is our universe the ONLY one? | content/posts/2026-11-30-multiverse-ottomanvox.md | ready |
 | 2027-01-24 Sun | 7:00 PM | Mon Jan 25, 8:00 AM | How it Started | Instagram Reels | What if ours isn't the only universe? | content/posts/2026-11-30-multiverse-ottomanvox.md | ready |
 | 2027-01-24 Sun | 8:00 PM | Mon Jan 25, 9:00 AM | How it Started | Facebook Reels | Is our universe the only one? The multiverse idea, explained | content/posts/2026-11-30-multiverse-ottomanvox.md | ready |
+| 2027-01-25 Mon | 7:00 PM | Tue Jan 26, 8:00 AM | How it Started | YouTube Shorts | The Fermi Paradox: Where Is Everybody? | content/posts/2026-11-30-fermi-paradox-ottomanvox.md | ready |
+| 2027-01-25 Mon | 8:00 PM | Tue Jan 26, 9:00 AM | How it Started | TikTok | Billions of galaxies... so where is everybody? | content/posts/2026-11-30-fermi-paradox-ottomanvox.md | ready |
+| 2027-01-26 Tue | 7:00 PM | Wed Jan 27, 8:00 AM | How it Started | Instagram Reels | "Where is everybody?" | content/posts/2026-11-30-fermi-paradox-ottomanvox.md | ready |
+| 2027-01-26 Tue | 8:00 PM | Wed Jan 27, 9:00 AM | How it Started | Facebook Reels | Where is everybody? The Fermi Paradox, explained | content/posts/2026-11-30-fermi-paradox-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the
