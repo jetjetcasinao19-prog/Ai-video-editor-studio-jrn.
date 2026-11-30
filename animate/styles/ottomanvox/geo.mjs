@@ -13,7 +13,10 @@
 //   country(ctx, names, x, y, size, o)  one country / region as a paper slab
 //   fly(u, keys)                     camera keyframes: center/rotate/span/r…
 //   compass(ctx, x, y, r, o)         Ottoman compass rose
-//   CITIES, REGIONS                  'Istanbul' → [lon, lat]; 'ottomanEmpire' → countries
+//   unfold(ctx, x, y, w, h, k, draw)  anything (a map) unfolding like a folded paper chart
+//   legend(ctx, x, y, w, o)          colour key for a number map (values)
+//   CITIES, REGIONS, ROUTES          'Istanbul' → [lon, lat]; 'ottomanEmpire' → countries;
+//                                     'silkRoad' → the road through its real cities
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import { createCanvas, Path2D } from '@napi-rs/canvas';
@@ -42,6 +45,9 @@ export const CITIES = {
   'San Francisco': [-122.42, 37.77], Seattle: [-122.33, 47.61], Toronto: [-79.38, 43.65], 'Mexico City': [-99.13, 19.43], Havana: [-82.37, 23.11],
   'Rio de Janeiro': [-43.17, -22.91], 'Buenos Aires': [-58.38, -34.6], Lima: [-77.04, -12.05],
   Lagos: [3.38, 6.52], Nairobi: [36.82, -1.29], 'Cape Town': [18.42, -33.92],
+  Lanzhou: [103.83, 36.06], Dunhuang: [94.66, 40.14], Kashgar: [75.99, 39.47], Merv: [61.83, 37.6], Aleppo: [37.16, 36.2], Antioch: [36.16, 36.2],
+  Konya: [32.49, 37.87], Aden: [45.03, 12.8], Calicut: [75.78, 11.25], Suez: [32.55, 29.97], Aswan: [32.9, 24.09], Luxor: [32.64, 25.69],
+  Khartoum: [32.53, 15.6], Bratislava: [17.11, 48.15], Palos: [-6.89, 37.23], 'San Salvador': [-74.5, 24.05], Gallipoli: [26.67, 40.41],
 };
 // Historical shapes approximated with today's countries (say "roughly" on screen).
 export const REGIONS = {
@@ -61,6 +67,24 @@ export const REGIONS = {
   eu: ['Austria', 'Belgium', 'Bulgaria', 'Croatia', 'Cyprus', 'Czechia', 'Denmark', 'Estonia', 'Finland', 'France', 'Germany', 'Greece', 'Hungary', 'Ireland',
     'Italy', 'Latvia', 'Lithuania', 'Luxembourg', 'Netherlands', 'Poland', 'Portugal', 'Romania', 'Slovakia', 'Slovenia', 'Spain', 'Sweden'],
 };
+// Famous journeys and rivers, drawn through real places on them (approximate
+// lines between those places). Use as a route: { path: 'silkRoad', k }.
+export const ROUTES = {
+  silkRoad: { pts: ["Xi'an", 'Lanzhou', 'Dunhuang', 'Kashgar', 'Samarkand', 'Merv', 'Tehran', 'Baghdad', 'Aleppo', 'Antioch'], icon: 'caravan' },
+  spiceRoute: { pts: ['Calicut', [64, 14.5], 'Aden', [42.5, 14.2], [38.5, 20.5], [34.6, 26.5], 'Suez', 'Cairo', 'Alexandria', [24, 34.6], [19.6, 38.6], [18.9, 40.6], [15.2, 43.3], 'Venice'], icon: 'ship' },
+  hajj: { pts: ['Istanbul', 'Konya', 'Aleppo', 'Damascus', [35.73, 30.2], [36.57, 28.38], 'Medina', 'Mecca'], icon: 'caravan' },
+  istanbulVenice: { pts: ['Istanbul', [26.2, 40.1], [25.2, 37.6], [22.6, 36.1], [19.6, 38.6], [18.9, 40.6], [15.2, 43.3], 'Venice'], icon: 'ship' },
+  columbus1492: { pts: ['Palos', [-17.2, 28.1], [-40, 27], 'San Salvador'], icon: 'ship' },
+  danube: { pts: [[8.5, 47.95], [9.99, 48.4], [12.1, 49.02], [13.46, 48.57], [14.29, 48.31], 'Vienna', 'Bratislava', 'Budapest', [19.84, 45.27], 'Belgrade', [22.5, 44.6], [25.95, 43.85], [28.3, 45.4], [29.65, 45.16]], river: true },
+  nile: { pts: ['Khartoum', [33.98, 17.7], [33.32, 19.53], [30.48, 19.17], [31.35, 21.8], 'Aswan', 'Luxor', [31.18, 27.18], 'Cairo', [30.42, 31.45]], river: true },
+};
+// A route as { from, to, via, … } (expands { path: 'silkRoad' }).
+function expandRoute(r) {
+  if (!r.path) return r;
+  const R = ROUTES[r.path]; if (!R) throw new Error(`unknown route path "${r.path}" — see ROUTES in styles/ottomanvox/geo.mjs`);
+  const pts = R.pts.map(at);
+  return { icon: R.icon, river: R.river, ...r, from: pts[0], to: pts[pts.length - 1], via: pts.slice(1, -1) };
+}
 export function at(p) {
   if (typeof p !== 'string') return p;
   const hit = CITIES[p] || CITIES[Object.keys(CITIES).find(k => k.toLowerCase() === p.toLowerCase())];
@@ -143,6 +167,17 @@ function grain(ctx) { // relief / paper grain overlay pattern
   }
   return ctx.createPattern(grainCv, 'repeat');
 }
+const hex = c => { const n = parseInt(c.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+export function mix(a, b, f) { const A = hex(a), B = hex(b); return '#' + A.map((v, i) => Math.round(lerp(v, B[i], clamp(f))).toString(16).padStart(2, '0')).join(''); }
+// Number map scale: o.values { Country: n }, o.scale { from, to, mid, min, max, log }.
+function valueScale(o) {
+  const sc = o.scale || {}, vals = Object.values(o.values || {});
+  const lo = sc.min ?? Math.min(...vals), hi = sc.max ?? Math.max(...vals), f = sc.log ? x => Math.log(Math.max(1e-9, x)) : x => x;
+  const pos = v => clamp((f(v) - f(lo)) / ((f(hi) - f(lo)) || 1));
+  const from = sc.from || '#fbeab0', to = sc.to || '#b3261e', mid = sc.mid;
+  const color = v => { const q = pos(v); return mid ? (q < 0.5 ? mix(from, mid, q * 2) : mix(mid, to, q * 2 - 1)) : mix(from, to, q); };
+  return { lo, hi, pos, color, from, to, mid, log: !!sc.log };
+}
 const fillStyleOf = v => (typeof v === 'string' ? { color: v, k: 1 } : { k: 1, ...v });
 
 // ---------- projections ----------
@@ -222,8 +257,19 @@ function paintLand(ctx, paths, o, th, style, clipFn) {
   ctx.save(); ctx.shadowColor = style === 'night' ? 'rgba(0,0,0,0.6)' : 'rgba(10,15,40,0.35)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 5;
   ctx.fillStyle = th.land({ name: '', centroid: [0, 45] }); ctx.fill(paths.all);
   ctx.restore();
-  for (const c of paths) { ctx.fillStyle = th.land(c.c); ctx.fill(c.path); }
+  // on a number map, countries without a number are a neutral grey
+  const landOf = o.values ? (c => (o.values[c.name] == null ? (style === 'night' ? '#222a44' : style === 'piri' ? OP.paperDark : '#dcd7cb') : th.land(c))) : th.land;
+  for (const c of paths) { ctx.fillStyle = landOf(c.c); ctx.fill(c.path); }
   if (style === 'earth' || style === 'atlas' || style === 'piri') { ctx.save(); ctx.globalAlpha = style === 'earth' ? 0.5 : 0.55; ctx.fillStyle = grain(ctx); ctx.fill(paths.all); ctx.restore(); }
+  // number map: each country coloured by its value, filling in from smallest to largest
+  if (o.values) {
+    const vs = valueScale(o), ranked = Object.entries(o.values).sort((a, b) => a[1] - b[1]).map(e => e[0]), vk = o.valuesK ?? 1;
+    for (const c of paths) {
+      const v = o.values[c.name]; if (v == null) continue;
+      const p = clamp((vk - ranked.indexOf(c.name) / Math.max(1, ranked.length) * 0.6) / 0.4); if (p <= 0) continue;
+      ctx.save(); ctx.globalAlpha *= p; ctx.fillStyle = vs.color(v); ctx.fill(c.path); ctx.restore();
+    }
+  }
   // highlighted countries
   for (const c of paths) {
     const v = colorOf(c);
@@ -344,7 +390,8 @@ export function map(ctx, x, y, w, h, o = {}) {
   });
   ctx.restore();
   if (o.compass) { const cp = o.compass === true ? {} : o.compass; compass(ctx, cp.x ?? x + w - 80, cp.y ?? y + h - 90, cp.r ?? 58, { t: o.t, style, k: cp.k }); }
-  for (const r of o.routes || []) route(ctx, pr(r.from), pr(r.to), r.k ?? 1, r, o.t || 0, pr);
+  if (o.values && o.legend) { const lg = o.legend === true ? {} : o.legend; legend(ctx, lg.x ?? x + 40, lg.y ?? y + h - 110, lg.w ?? Math.min(420, w - 80), { ...o, ...lg, k: lg.k ?? o.valuesK ?? 1, style }); }
+  for (const r0 of o.routes || []) { const r = expandRoute(r0); route(ctx, pr(r.from), pr(r.to), r.k ?? 1, r, o.t || 0, pr); }
   for (const c of o.cities || []) city(ctx, pr(c.at), c.name, c.k ?? 1, c, o.t || 0);
   for (const l of o.labels || []) { const [lx, ly] = pr(l.at); if ((l.k ?? 1) > 0) headline(ctx, l.text, lx, ly, l.size || 34, { u: (l.k ?? 1) * 10, at: 0, stagger: 0, font: FONT.mono, color: l.color || th.label }); }
   return pr;
@@ -402,7 +449,8 @@ export function globe(ctx, cx, cy, r, o = {}) {
   // rim
   ctx.save(); ctx.strokeStyle = th.rim; ctx.globalAlpha = 0.8; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.stroke(); ctx.restore();
   if (o.ring ?? style === 'piri') astrolabe(ctx, cx, cy, r, t);
-  for (const rt of o.routes || []) globeRoute(ctx, pr, rt, rt.k ?? 1, t);
+  if (o.values && o.legend) { const lg = o.legend === true ? {} : o.legend; legend(ctx, lg.x ?? cx - 210, lg.y ?? cy + r + 90, lg.w ?? 420, { ...o, ...lg, k: lg.k ?? o.valuesK ?? 1, style }); }
+  for (const rt of o.routes || []) globeRoute(ctx, pr, expandRoute(rt), rt.k ?? 1, t);
   for (const c of o.cities || []) { const z = pr.z(at(c.at)); if (z > 0.05) { ctx.save(); ctx.globalAlpha *= clamp((z - 0.05) * 5); city(ctx, pr(c.at), c.name, c.k ?? 1, { pulse: true, ...c }, t); ctx.restore(); } }
   for (const l of o.labels || []) { const z = pr.z(at(l.at)); if (z > 0.1 && (l.k ?? 1) > 0) { const [lx, ly] = pr(l.at); headline(ctx, l.text, lx, ly, l.size || 34, { u: (l.k ?? 1) * 10, at: 0, stagger: 0, font: FONT.mono, color: l.color || th.label }); } }
   return pr;
@@ -430,27 +478,32 @@ function astrolabe(ctx, cx, cy, r, t) {
 function globeRoute(ctx, pr, rt, k, t) {
   if (k <= 0) return;
   const v = p => { const [lon, lat] = at(p).map(a => a * D); return [Math.cos(lat) * Math.cos(lon), Math.cos(lat) * Math.sin(lon), Math.sin(lat)]; };
-  const A = v(rt.from), B = v(rt.to), om = Math.acos(clamp(A[0] * B[0] + A[1] * B[1] + A[2] * B[2], -1, 1)) || 1e-6;
-  const alt = rt.alt ?? (0.04 + 0.22 * om / Math.PI), N = 90, pts = [];
+  // the line: one great circle (a flight), or great circles through waypoints (a road, a river, a sea lane)
+  const stops = [rt.from, ...(rt.via || []), rt.to].map(v), legs = [];
+  for (let i = 1; i < stops.length; i++) { const A = stops[i - 1], B = stops[i]; legs.push({ A, B, om: Math.acos(clamp(A[0] * B[0] + A[1] * B[1] + A[2] * B[2], -1, 1)) || 1e-6 }); }
+  const total = legs.reduce((s, l) => s + l.om, 0), flight = stops.length === 2;
+  const alt = rt.alt ?? (flight ? 0.04 + 0.22 * total / Math.PI : 0.004), N = flight ? 90 : 160, pts = [];
   for (let i = 0; i <= N * clamp(k); i++) {
-    const f = i / N, a = Math.sin((1 - f) * om) / Math.sin(om), b = Math.sin(f * om) / Math.sin(om);
-    const p = [a * A[0] + b * B[0], a * A[1] + b * B[1], a * A[2] + b * B[2]], ll = [Math.atan2(p[1], p[0]) / D, Math.asin(clamp(p[2], -1, 1)) / D];
-    const s = 1 + alt * Math.sin(Math.PI * f), q = pr(ll), z = pr.z(ll);
+    let d = i / N * total, L = legs[0];
+    for (const l of legs) { L = l; if (d <= l.om) break; d -= l.om; }
+    const f = clamp(d / L.om), a = Math.sin((1 - f) * L.om) / Math.sin(L.om), b = Math.sin(f * L.om) / Math.sin(L.om);
+    const p = [a * L.A[0] + b * L.B[0], a * L.A[1] + b * L.B[1], a * L.A[2] + b * L.B[2]], ll = [Math.atan2(p[1], p[0]) / D, Math.asin(clamp(p[2], -1, 1)) / D];
+    const s = 1 + alt * Math.sin(Math.PI * i / N), q = pr(ll), z = pr.z(ll);
     const x = pr.cx + (q[0] - pr.cx) * s, y = pr.cy + (q[1] - pr.cy) * s;
     pts.push({ x, y, vis: z > 0 || Math.hypot(x - pr.cx, y - pr.cy) > pr.r });
   }
   if (pts.length < 2) return;
-  const col = rt.color || VP.red, lw = rt.lw || 6;
+  const col = rt.color || (rt.river ? '#2f7fc8' : VP.red), lw = rt.lw || 6;
   ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   const runs = []; let cur = null;
   for (const p of pts) { if (!cur || cur.vis !== p.vis) { cur = { vis: p.vis, pts: cur ? [cur.pts[cur.pts.length - 1]] : [] }; runs.push(cur); } cur.pts.push([p.x, p.y]); }
   for (const run of runs) {
     if (!run.vis) { polyline(ctx, run.pts); ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 2; ctx.setLineDash([4, 8]); ctx.stroke(); ctx.setLineDash([]); continue; }
     polyline(ctx, run.pts); ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = lw + 6; ctx.stroke();
-    polyline(ctx, run.pts); ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.setLineDash([18, 10]); ctx.lineDashOffset = -t * 40; ctx.stroke(); ctx.setLineDash([]);
+    polyline(ctx, run.pts); ctx.strokeStyle = col; ctx.lineWidth = lw; if (!rt.river) ctx.setLineDash([18, 10]); ctx.lineDashOffset = -t * 40; ctx.stroke(); ctx.setLineDash([]);
   }
   const h = pts[pts.length - 1], pv = pts[Math.max(0, pts.length - 3)];
-  if (h.vis) icon(ctx, h.x, h.y, Math.atan2(h.y - pv.y, h.x - pv.x), rt.icon || (k < 1 ? 'plane' : 'dot'), col, t);
+  if (h.vis && !rt.river) icon(ctx, h.x, h.y, Math.atan2(h.y - pv.y, h.x - pv.x), rt.icon || (k < 1 ? (flight ? 'plane' : 'dot') : 'dot'), col, t);
   ctx.restore();
 }
 
@@ -478,6 +531,14 @@ export function icon(ctx, x, y, a, kind, col = VP.red, t = 0) {
     ctx.lineTo(-23, 0); ctx.lineTo(-26, 12); ctx.lineTo(-22, 12); ctx.lineTo(-17, 4); ctx.lineTo(-6, 4); ctx.lineTo(-11, 24); ctx.lineTo(-4, 24); ctx.lineTo(4, 4); ctx.quadraticCurveTo(18, 4, 22, 0); ctx.closePath();
     ctx.fillStyle = VP.cream; ctx.fill(); ctx.shadowColor = 'transparent'; ctx.strokeStyle = VP.ink; ctx.lineWidth = 2.5; ctx.stroke();
     ctx.fillStyle = col; ctx.fillRect(-8, -2, 12, 4);
+  } else if (kind === 'caravan') { // a camel, walking
+    const f = Math.cos(a) < 0 ? -1 : 1, st = Math.sin(t * 9) * 4;
+    ctx.translate(0, -18); ctx.scale(f, 1); ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 4;
+    ctx.fillStyle = '#c99a5b'; ctx.strokeStyle = VP.ink; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(-22, 2); ctx.quadraticCurveTo(-20, -12, -10, -10); ctx.quadraticCurveTo(-4, -22, 4, -10); ctx.quadraticCurveTo(10, -8, 14, -4);
+    ctx.lineTo(18, -22); ctx.quadraticCurveTo(22, -28, 28, -22); ctx.lineTo(28, -18); ctx.lineTo(22, -16); ctx.lineTo(20, 4); ctx.quadraticCurveTo(0, 10, -22, 2); ctx.closePath(); ctx.fill(); ctx.shadowColor = 'transparent'; ctx.stroke();
+    for (const [lx, ph] of [[-16, st], [-10, -st], [10, st], [16, -st]]) { ctx.beginPath(); ctx.moveTo(lx, 4); ctx.lineTo(lx + ph * 0.6, 18); ctx.stroke(); }
+    ctx.fillStyle = VP.red; ctx.fillRect(-12, -12, 14, 5);
   } else if (kind === 'dot') { ctx.beginPath(); ctx.arc(0, 0, 10, 0, TAU); ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = VP.cream; ctx.lineWidth = 3; ctx.stroke(); }
   else { ctx.rotate(a); ctx.beginPath(); ctx.moveTo(4, 0); ctx.lineTo(-20, -13); ctx.lineTo(-20, 13); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); }
   ctx.restore();
@@ -496,13 +557,40 @@ function route(ctx, [x0, y0], [x1, y1], k, r, t, pr) {
     const bend = r.bend ?? 0.2, mx = (x0 + x1) / 2 - (y1 - y0) * bend, my = (y0 + y1) / 2 + (x1 - x0) * bend;
     for (let i = 0; i <= 60; i++) { const f = i / 60; pts.push([(1 - f) ** 2 * x0 + 2 * (1 - f) * f * mx + f * f * x1, (1 - f) ** 2 * y0 + 2 * (1 - f) * f * my + f * f * y1]); }
   }
-  const cur = partial(pts, k), col = r.color || VP.red;
-  ctx.save(); ctx.lineCap = 'round';
+  const cur = partial(pts, k), col = r.color || (r.river ? '#2f7fc8' : VP.red);
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (r.river) { // a river: solid water, widening towards the mouth, with a light current running down it
+    for (let i = 1; i < cur.length; i++) { const f = i / Math.max(1, pts.length - 1), w = (r.lw || 9) * (0.45 + 0.75 * f); ctx.beginPath(); ctx.moveTo(cur[i - 1][0], cur[i - 1][1]); ctx.lineTo(cur[i][0], cur[i][1]); ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = w + 5; ctx.stroke(); }
+    for (let i = 1; i < cur.length; i++) { const f = i / Math.max(1, pts.length - 1), w = (r.lw || 9) * (0.45 + 0.75 * f); ctx.beginPath(); ctx.moveTo(cur[i - 1][0], cur[i - 1][1]); ctx.lineTo(cur[i][0], cur[i][1]); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.stroke(); }
+    polyline(ctx, cur); ctx.strokeStyle = 'rgba(200,235,255,0.75)'; ctx.lineWidth = 2; ctx.setLineDash([6, 22]); ctx.lineDashOffset = -t * 60; ctx.stroke(); ctx.setLineDash([]);
+    ctx.restore(); return;
+  }
   polyline(ctx, cur); ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = (r.lw || 7) + 6; ctx.stroke();
   polyline(ctx, cur); ctx.strokeStyle = col; ctx.lineWidth = r.lw || 7; ctx.setLineDash([20, 12]); ctx.lineDashOffset = -t * 40; ctx.stroke(); ctx.setLineDash([]);
   ctx.restore();
+  if (r.march) march(ctx, cur, r.march, t);
   const [hx, hy] = cur[cur.length - 1], [px, py] = cur[Math.max(0, cur.length - 3)];
-  icon(ctx, hx, hy, Math.atan2(hy - py, hx - px), r.icon || (r.ship ? 'ship' : k < 1 ? 'dot' : 'arrow'), col, t);
+  if (!r.march || r.icon) icon(ctx, hx, hy, Math.atan2(hy - py, hx - px), r.icon || (r.ship ? 'ship' : k < 1 ? 'dot' : 'arrow'), col, t);
+}
+// Little Ottoman figures walking along the drawn part of a route (an army, a
+// caravan, pilgrims). m: { n=5, gap=46 (px apart), s=0.2, robe, hat, flag: true }
+function march(ctx, cur, m, t) {
+  m = m === true ? {} : m;
+  const n = m.n ?? 5, gap = m.gap ?? 46, s = m.s ?? 0.2, seg = [0];
+  for (let i = 1; i < cur.length; i++) seg.push(seg[i - 1] + Math.hypot(cur[i][0] - cur[i - 1][0], cur[i][1] - cur[i - 1][1]));
+  const L = seg[seg.length - 1], posAt = d => { let i = 1; while (i < seg.length - 1 && seg[i] < d) i++; const f = clamp((d - seg[i - 1]) / ((seg[i] - seg[i - 1]) || 1)); return [lerp(cur[i - 1][0], cur[i][0], f), lerp(cur[i - 1][1], cur[i][1], f), cur[i][0] - cur[i - 1][0]]; };
+  for (let j = n - 1; j >= 0; j--) {
+    const d = L - j * gap; if (d < 0) continue;
+    const [x, y, dx] = posAt(d), face = dx < 0 ? -1 : 1;
+    ctx.save(); ctx.shadowColor = 'rgba(10,10,20,0.4)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 4;
+    kit.figure(ctx, x, y + 6, { s, face, walk: t * 9 + j * 1.3, robe: m.robe || OP.verm, inner: OP.goldLight, hat: m.hat || 'turban', sash: OP.lapis, beard: 'short', armF: [0.4, 0.3] });
+    ctx.restore();
+    if (j === 0 && m.flag !== false) { // the leader carries a red banner
+      ctx.save(); ctx.translate(x + 12 * s / 0.2 * face, y - 300 * s); ctx.strokeStyle = VP.ink; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 60 * s / 0.2); ctx.lineTo(0, -40 * s / 0.2); ctx.stroke();
+      const wv = Math.sin(t * 6) * 4; ctx.beginPath(); ctx.moveTo(0, -40 * s / 0.2); ctx.quadraticCurveTo(18 * face, -46 * s / 0.2 + wv, 38 * face, -36 * s / 0.2); ctx.lineTo(0, -14 * s / 0.2); ctx.closePath(); ctx.fillStyle = m.flagColor || VP.red; ctx.fill(); ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.restore();
+    }
+  }
 }
 function city(ctx, [x, y], name, k, o, t = 0) {
   if (k <= 0) return;
@@ -519,6 +607,26 @@ function city(ctx, [x, y], name, k, o, t = 0) {
     ctx.strokeStyle = VP.ink; ctx.lineWidth = 2; ctx.strokeRect(-w / 2, -h / 2, w, h);
     ctx.fillStyle = VP.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(name, 0, 2);
   }
+  ctx.restore();
+}
+
+// ---------- number-map key ----------
+// legend(ctx, x, y, w, { values, scale, title, k, format, style }) — a gradient bar
+// whose top number counts up with k.
+export function legend(ctx, x, y, w, o = {}) {
+  const k = clamp(o.k ?? 1); if (k <= 0 || !o.values) return;
+  const vs = valueScale(o), fmt = o.format || (n => (n >= 100 ? Math.round(n) : Math.round(n * 10) / 10).toLocaleString('en-US'));
+  const dark = o.style === 'night' || o.style === 'earth', ink = dark ? '#fbf7ec' : VP.ink;
+  ctx.save(); ctx.translate(x, y); ctx.globalAlpha *= clamp(k * 3);
+  ctx.shadowColor = 'rgba(0,0,0,0.3)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 4;
+  ctx.fillStyle = dark ? 'rgba(10,14,30,0.78)' : 'rgba(251,247,236,0.93)'; ctx.fillRect(-18, -54, w + 36, 124); ctx.shadowColor = 'transparent';
+  ctx.font = FONT.mono(22); ctx.fillStyle = ink; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillText((o.title || '').toUpperCase(), 0, -30);
+  const g = ctx.createLinearGradient(0, 0, w, 0);
+  for (let i = 0; i <= 10; i++) g.addColorStop(i / 10, vs.mid ? (i < 5 ? mix(vs.from, vs.mid, i / 5) : mix(vs.mid, vs.to, i / 5 - 1)) : mix(vs.from, vs.to, i / 10));
+  const bw = w * ease.outCubic(k);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, bw, 22); ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.strokeRect(0, 0, w, 22);
+  ctx.font = FONT.bold(26); ctx.fillStyle = ink; ctx.fillText(fmt(vs.lo), 0, 46);
+  ctx.textAlign = 'right'; ctx.fillText(fmt(vs.log ? Math.exp(lerp(Math.log(Math.max(1e-9, vs.lo)), Math.log(vs.hi), k)) : lerp(vs.lo, vs.hi, k)), w, 46);
   ctx.restore();
 }
 
@@ -611,4 +719,30 @@ export function fly(u, keys, e = ease.inOut) {
     else out[n] = f < 0.5 ? va : vb;
   }
   return out;
+}
+
+// ---------- a folded paper chart opening ----------
+// unfold(ctx, x, y, w, h, k, draw, { panels=4 }): draw(c) paints the content in
+// the same coordinates (e.g. c => S.v.map(c, x, y, w, h, {...})); at k = 0 the
+// sheet is folded shut like an accordion, at k = 1 it lies flat on the desk.
+const foldCache = new Map();
+export function unfold(ctx, x, y, w, h, k, draw, o = {}) {
+  const e = ease.outCubic(clamp(k)); if (e <= 0) return;
+  const W = Math.ceil(w), H = Math.ceil(h), key = W + 'x' + H;
+  let cv = foldCache.get(key); if (!cv) { cv = createCanvas(W, H); foldCache.set(key, cv); }
+  const c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); c.save(); c.translate(-x, -y); draw(c); c.restore();
+  const n = o.panels || 4, th = (1 - e) * 1.32, pw = w / n, cw = pw * Math.cos(th), total = cw * n, x0 = x + (w - total) / 2, lift = Math.sin(th) * pw * 0.14;
+  ctx.save();
+  ctx.shadowColor = 'rgba(20,12,5,0.4)'; ctx.shadowBlur = 24 + 30 * (1 - e); ctx.shadowOffsetY = 12 + 20 * (1 - e);
+  ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(x0 + 4, y + lift + 4, total - 8, h - 8); ctx.shadowColor = 'transparent';
+  for (let i = 0; i < n; i++) {
+    const up = i % 2 === 0, sk = (up ? -1 : 1) * Math.sin(th) * 0.14 * pw / Math.max(1, cw);
+    ctx.save(); ctx.translate(x0 + i * cw, y + (up ? lift : 0));
+    ctx.transform(1, sk, 0, 1, 0, 0);
+    ctx.drawImage(cv, i * pw, 0, pw, h, 0, 0, cw, h);
+    ctx.fillStyle = up ? `rgba(255,250,235,${0.25 * Math.sin(th)})` : `rgba(25,15,5,${0.45 * Math.sin(th)})`; ctx.fillRect(0, 0, cw, h);
+    if (i) { ctx.strokeStyle = `rgba(60,40,20,${0.25 + 0.3 * Math.sin(th)})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, h); ctx.stroke(); }
+    ctx.restore();
+  }
+  ctx.restore();
 }

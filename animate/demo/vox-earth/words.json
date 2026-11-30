@@ -101,19 +101,69 @@
    "end": 22.95
   },
   {
-   "w": "Day",
+   "w": "Number",
    "start": 23.65,
    "end": 23.93
   },
   {
-   "w": "and",
+   "w": "map.",
    "start": 23.95,
-   "end": 24.23
+   "end": 25.55
+  },
+  {
+   "w": "Trade",
+   "start": 26.25,
+   "end": 26.53
+  },
+  {
+   "w": "routes",
+   "start": 26.55,
+   "end": 26.83
+  },
+  {
+   "w": "and",
+   "start": 26.85,
+   "end": 27.13
+  },
+  {
+   "w": "rivers.",
+   "start": 27.15,
+   "end": 28.15
+  },
+  {
+   "w": "Marching",
+   "start": 28.85,
+   "end": 29.13
+  },
+  {
+   "w": "army.",
+   "start": 29.15,
+   "end": 30.75
+  },
+  {
+   "w": "Unfolding",
+   "start": 31.45,
+   "end": 31.73
+  },
+  {
+   "w": "chart.",
+   "start": 31.75,
+   "end": 33.35
+  },
+  {
+   "w": "Day",
+   "start": 34.05,
+   "end": 34.33
+  },
+  {
+   "w": "and",
+   "start": 34.35,
+   "end": 34.63
   },
   {
    "w": "night.",
-   "start": 24.25,
-   "end": 25.55
+   "start": 34.65,
+   "end": 35.95
   }
  ]
 }

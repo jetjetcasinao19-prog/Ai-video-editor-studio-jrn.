@@ -169,7 +169,7 @@ Everything lives in `animate/`:
 | `animate/styles/ottomanvox/` | **OTTOMAN VOX** — read its `STYLE.md` first: the Ottoman kit's figures on a Vox research board. `vox.mjs` = the toolkit handed to stories as `S.v` (paper cutouts, halftone archive photos, highlighter + red marker, real maps and a 3D globe from Natural Earth (`geo.mjs`), counters, bar/line charts, clippings incl. an Ottoman firman, callouts, parallax dolly, timeline, chapter cards, desk boards, tape, pins), `page.mjs` (ebru desk, graph-paper board, chapter tag, highlighted captions, route progress bar with a galley, SOURCE credits), `index.mjs` (transitions `slide`, `push`, `swipe` + Ottoman's) |
 | `animate/projects/tulip-mania/` | the first OTTOMAN VOX short — **copy it as the OTTOMAN VOX template** |
 | `animate/demo/vox-ottoman/` | every OTTOMAN VOX device, captioned with its name — copy code from it |
-| `animate/demo/vox-earth/` | every OTTOMAN VOX map and globe device (globe, flight arc, empire spread, fly-to, lift, spotlight, war room, country slabs, sea chart, day/night) — copy code from it |
+| `animate/demo/vox-earth/` | every OTTOMAN VOX map and globe device (globe, flight arc, empire spread, fly-to, lift, spotlight, war room, country slabs, sea chart, number map, trade routes and rivers, marching army, unfolding chart, day/night) — copy code from it |
 | `animate/projects/post-it-notes/` | second short (sticky notes, alembic, choir, hymn book, bazaar stall, map of America) |
 
 Follow CLAUDE.md: never say it works until you rendered and looked at it.
@@ -372,7 +372,9 @@ is shown Vox-style. Everything in `styles/ottomanvox/STYLE.md`; in short:
   (`board('space')` behind it); `spread` grows an empire from a city, `focus` dims
   everything else, `lift` raises countries as paper slabs, `names` labels them;
   `S.v.country` cuts out one country or a `S.v.REGIONS` empire; `S.v.fly` moves the
-  camera between keyframes. Make maps move (fly in on the spoken word) — see the
+  camera between keyframes; `values` + `legend` make a number map (cite the data);
+  `routes: [{ path: 'silkRoad' }]` (also spiceRoute, hajj, danube, nile…), `march` puts
+  walking figures on a route, `S.v.unfold` opens a folded chart. Make maps move (fly in on the spoken word) — see the
   reel `animate/demo/vox-earth/` and STYLE.md rules 6–8.
 
 ## Style menu (unique, code-drawn, viral-friendly)

@@ -22,6 +22,10 @@ research desk.
 | An empire growing, a country singled out | `spread` (ink floods outward from a city), `focus` (everything else dims), `lift` (countries rise as thick paper slabs), `names` (country names on the map) |
 | "This is the country" cut-out | `S.v.country`: one country, several, or a historical region as a thick paper slab with a pattern and a name tag |
 | Camera flying across the world | `S.v.fly`: keyframes for `center`/`span` (map) or `rotate`/`r` (globe), short way round, smooth zoom |
+| Data on a map (population, deaths, prices…) | `values: { Country: n }` on a map or globe colours each country from its number, smallest first, with `legend` (a key whose top number counts up); cite the data with `source` |
+| Famous journeys and rivers | `routes: [{ path: 'silkRoad' }]` — `S.v.ROUTES`: `silkRoad`, `spiceRoute`, `hajj`, `istanbulVenice`, `columbus1492`, and rivers `danube`, `nile` (solid water with a current) |
+| An army or a caravan on the move | `march: { n, s, gap, robe, hat }` on a route: little Ottoman figures walk behind its head, the leader carries a banner; `icon: 'caravan'` is a camel |
+| An old chart unfolding on the desk | `S.v.unfold(ctx, x, y, w, h, k, c => S.v.map(c, x, y, w, h, {...}))` (works on anything you draw) |
 | Big numbers, bar and line charts on graph paper | `S.v.counter`, `S.v.bars`, `S.v.line` |
 | Newspaper / pamphlet clippings, Ottoman decrees | `S.v.clipping` (`kind: 'news' | 'pamphlet' | 'ledger' | 'firman'`) with a highlighted and a circled line |
 | Kinetic type with highlighted key words | `S.v.headline` (`*word*` = highlighted) |
@@ -67,7 +71,11 @@ const pr = S.v.map(ctx, 0, 0, S.W, S.H, { center: [lon, lat] | 'Vienna', span, d
   spread: [{ names: 'ottomanEmpire', color, k, from: 'Istanbul', reach: 900, pattern }],
   focus: 'Egypt', focusK, names: true | ['Egypt'] | { 'United States of America': 'USA' }, nameSize,
   routes: [{ from, to, k, bend, via: [[lon, lat], …], icon: 'arrow' | 'dot' | 'ship' | 'plane' | 'none', color, lw }],
-  cities: [{ at, name, k, dx, dy, pulse }], labels: [{ at, text, k, size }], compass: true | { x, y, r, k } })
+  cities: [{ at, name, k, dx, dy, pulse }], labels: [{ at, text, k, size }], compass: true | { x, y, r, k },
+  values: { India: 1429, … }, valuesK, scale: { from, to, mid, min, max, log }, legend: true | { title, x, y, w, format } })
+  // routes also take { path: 'silkRoad' | 'spiceRoute' | 'hajj' | 'istanbulVenice' | 'columbus1492' | 'danube' | 'nile', k }
+  // and { march: { n: 5, s: 0.22, gap: 50, robe, hat, flag } } (figures walking it), icon: 'caravan'
+S.v.unfold(ctx, x, y, w, h, k, c => S.v.map(c, x, y, w, h, {...}), { panels: 4 })
 const g = S.v.globe(ctx, S.W / 2, 500, 400, { rotate: 'Istanbul' | [lon, lat], spin: 20 /* °/s */, style: 'earth',
   sun: [lon, lat] /* night side */, ring /* astrolabe */, routes: [{ from, to, k, alt, icon: 'plane' }], cities, labels,
   highlight, lift, spread, focus, names })          // g(p) → [x, y]; g.z(p) > 0 on the near side

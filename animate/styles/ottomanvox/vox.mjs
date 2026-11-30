@@ -431,7 +431,7 @@ export function line(ctx, x, y, w, h, pts, k, o = {}) {
 }
 
 // ---------- maps and the globe live in geo.mjs ----------
-export { map, globe, country, compass, fly, projection, orthographic, atlas, icon, CITIES, REGIONS, THEMES, resolveNames, naturalColor } from './geo.mjs';
+export { map, globe, country, compass, fly, unfold, legend, mix, projection, orthographic, atlas, icon, CITIES, REGIONS, ROUTES, THEMES, resolveNames, naturalColor } from './geo.mjs';
 
 // ---------- document clippings ----------
 function tornRect(ctx, x, y, w, h, seed, edges = 'tb') {

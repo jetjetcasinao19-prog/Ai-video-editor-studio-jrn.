@@ -348,6 +348,20 @@ test('ottoman vox: map places, regions, camera keyframes and country slabs', asy
   assert.ok(n > 20000, 'the slab is drawn');
   assert.throws(() => vox.country(x, 'Narnia', 200, 200, 300), /no country named/);
   for (const style of ['piri', 'vox', 'atlas', 'earth', 'night']) vox.map(x, 0, 0, 400, 400, { style, center: 'Vienna', span: 30, names: true, lift: 'austriaHungary', focus: 'Austria', spread: [{ names: 'ottomanEmpire', k: 0.5, from: 'Istanbul' }], compass: true, routes: [{ from: 'Istanbul', to: 'Venice', via: [[22.6, 36.1]], icon: 'ship' }] });
+  for (const [name, r] of Object.entries(vox.ROUTES)) for (const p of r.pts) assert.doesNotThrow(() => vox.projection(0, 0, 10, 10, p, 10), `${name}: ${p} is a known place`);
+  assert.throws(() => vox.map(x, 0, 0, 400, 400, { routes: [{ path: 'nowhere' }] }), /unknown route path/);
+  x.clearRect(0, 0, 400, 400);
+  const nm = vox.map(x, 0, 0, 400, 400, { style: 'vox', center: [35, 35], span: 40, graticule: false, values: { Turkey: 85, Egypt: 113, Greece: 10 }, scale: { from: '#ffffff', to: '#ff0000' }, legend: { y: 60, w: 200 },
+    routes: [{ path: 'nile' }, { path: 'hajj', march: { n: 3 } }, { from: 'Istanbul', to: 'Aleppo', icon: 'caravan' }] });
+  const [ex, ey] = nm([30.5, 26]), eg = x.getImageData(Math.round(ex), Math.round(ey), 1, 1).data;
+  assert.ok(eg[0] > 230 && eg[1] < 40, 'the biggest value gets the "to" colour');
+  const [gx, gy] = nm([22.2, 39.5]), gr = x.getImageData(Math.round(gx), Math.round(gy), 1, 1).data;
+  assert.ok(gr[0] > 230 && gr[1] > 200, 'the smallest value gets the "from" colour');
+  assert.equal(vox.mix('#000000', '#ffffff', 0.5), '#808080');
+  x.clearRect(0, 0, 400, 400); vox.unfold(x, 50, 50, 300, 300, 0, c => { c.fillStyle = '#ff0000'; c.fillRect(50, 50, 300, 300); });
+  assert.equal(x.getImageData(200, 200, 1, 1).data[3], 0, 'k = 0: the chart is still shut');
+  vox.unfold(x, 50, 50, 300, 300, 1, c => { c.fillStyle = '#ff0000'; c.fillRect(50, 50, 300, 300); });
+  const uf = x.getImageData(120, 200, 1, 1).data; assert.ok(uf[0] > 200 && uf[1] < 50, 'k = 1: it lies flat, showing what was drawn');
 });
 
 test('ottoman vox: the Earth reel loads and every scene draws', async () => {
