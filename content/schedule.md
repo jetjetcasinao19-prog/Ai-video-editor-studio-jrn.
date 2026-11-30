@@ -63,6 +63,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2026-12-14 Mon | 8:00 PM | Tue Dec 15, 9:00 AM | How it Started | TikTok | X-rays were discovered by accident | content/posts/2026-11-30-x-rays-ottomanvox.md | ready |
 | 2026-12-15 Tue | 7:00 PM | Wed Dec 16, 8:00 AM | How it Started | Instagram Reels | Seeing INSIDE the body | content/posts/2026-11-30-x-rays-ottomanvox.md | ready |
 | 2026-12-15 Tue | 8:00 PM | Wed Dec 16, 9:00 AM | How it Started | Facebook Reels | A glowing screen led to the first X-ray, and the first Nobel Prize in Physics | content/posts/2026-11-30-x-rays-ottomanvox.md | ready |
+| 2026-12-16 Wed | 7:00 PM | Thu Dec 17, 8:00 AM | How it Started | YouTube Shorts | Surgery Before Anesthesia: The Ether Demo of 1846 | content/posts/2026-11-30-anesthesia-ottomanvox.md | ready |
+| 2026-12-16 Wed | 8:00 PM | Thu Dec 17, 9:00 AM | How it Started | TikTok | Surgery used to happen wide AWAKE | content/posts/2026-11-30-anesthesia-ottomanvox.md | ready |
+| 2026-12-17 Thu | 7:00 PM | Fri Dec 18, 8:00 AM | How it Started | Instagram Reels | Surgery, wide AWAKE | content/posts/2026-11-30-anesthesia-ottomanvox.md | ready |
+| 2026-12-17 Thu | 8:00 PM | Fri Dec 18, 9:00 AM | How it Started | Facebook Reels | How modern anesthesia started: the 1846 ether demonstration | content/posts/2026-11-30-anesthesia-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the

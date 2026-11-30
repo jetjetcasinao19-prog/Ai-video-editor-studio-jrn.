@@ -1,0 +1,691 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "Imagine a time when even a simple surgery could be an extremely painful experience. Then, one discovery changed medicine forever. This is how modern anesthesia started. In 1846, a dentist named William T. G. Morton publicly demonstrated the use of ether to reduce pain during surgery. The demonstration happened at Massachusetts General Hospital in Boston. A surgeon named John Warren performed an operation on a patient named Gilbert Abbott while Morton administered the anesthetic, and the result amazed the doctors watching. For the first time, they witnessed how surgery could be performed with greatly reduced pain. But here's something most people don't know. Another doctor, Crawford Long, had already used ether during surgery back in 1842. The discovery had several contributors, but the famous 1846 demonstration helped change the future of surgery. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "Imagine",
+   "start": 0.1,
+   "end": 0.5
+  },
+  {
+   "w": "a",
+   "start": 0.5,
+   "end": 0.72
+  },
+  {
+   "w": "time",
+   "start": 0.72,
+   "end": 1.12
+  },
+  {
+   "w": "when",
+   "start": 1.12,
+   "end": 1.42
+  },
+  {
+   "w": "even",
+   "start": 1.42,
+   "end": 1.66
+  },
+  {
+   "w": "a",
+   "start": 1.66,
+   "end": 1.84
+  },
+  {
+   "w": "simple",
+   "start": 1.84,
+   "end": 2.32
+  },
+  {
+   "w": "surgery",
+   "start": 2.32,
+   "end": 2.88
+  },
+  {
+   "w": "could",
+   "start": 2.88,
+   "end": 3.18
+  },
+  {
+   "w": "be",
+   "start": 3.18,
+   "end": 3.34
+  },
+  {
+   "w": "an",
+   "start": 3.34,
+   "end": 3.46
+  },
+  {
+   "w": "extremely",
+   "start": 3.46,
+   "end": 4.18
+  },
+  {
+   "w": "painful",
+   "start": 4.18,
+   "end": 4.68
+  },
+  {
+   "w": "experience.",
+   "start": 4.68,
+   "end": 5.24
+  },
+  {
+   "w": "Then,",
+   "start": 6.16,
+   "end": 6.6
+  },
+  {
+   "w": "one",
+   "start": 6.6,
+   "end": 7.16
+  },
+  {
+   "w": "discovery",
+   "start": 7.16,
+   "end": 7.78
+  },
+  {
+   "w": "changed",
+   "start": 7.78,
+   "end": 8.38
+  },
+  {
+   "w": "medicine",
+   "start": 8.38,
+   "end": 8.88
+  },
+  {
+   "w": "forever.",
+   "start": 8.88,
+   "end": 9.7
+  },
+  {
+   "w": "This",
+   "start": 10.12,
+   "end": 10.26
+  },
+  {
+   "w": "is",
+   "start": 10.26,
+   "end": 10.42
+  },
+  {
+   "w": "how",
+   "start": 10.42,
+   "end": 10.6
+  },
+  {
+   "w": "modern",
+   "start": 10.6,
+   "end": 11.06
+  },
+  {
+   "w": "anesthesia",
+   "start": 11.06,
+   "end": 11.68
+  },
+  {
+   "w": "started.",
+   "start": 11.68,
+   "end": 12.66
+  },
+  {
+   "w": "In",
+   "start": 13.02,
+   "end": 13.12
+  },
+  {
+   "w": "1846,",
+   "start": 13.12,
+   "end": 14.62
+  },
+  {
+   "w": "a",
+   "start": 14.62,
+   "end": 14.74
+  },
+  {
+   "w": "dentist",
+   "start": 14.74,
+   "end": 15.16
+  },
+  {
+   "w": "named",
+   "start": 15.16,
+   "end": 15.56
+  },
+  {
+   "w": "William",
+   "start": 15.56,
+   "end": 16.1
+  },
+  {
+   "w": "T.",
+   "start": 16.1,
+   "end": 16.82
+  },
+  {
+   "w": "G.",
+   "start": 16.82,
+   "end": 17.22
+  },
+  {
+   "w": "Morton",
+   "start": 17.22,
+   "end": 17.8
+  },
+  {
+   "w": "publicly",
+   "start": 18.32,
+   "end": 18.72
+  },
+  {
+   "w": "demonstrated",
+   "start": 18.72,
+   "end": 19.38
+  },
+  {
+   "w": "the",
+   "start": 19.38,
+   "end": 19.6
+  },
+  {
+   "w": "use",
+   "start": 19.6,
+   "end": 19.84
+  },
+  {
+   "w": "of",
+   "start": 19.84,
+   "end": 20.06
+  },
+  {
+   "w": "ether",
+   "start": 20.06,
+   "end": 20.36
+  },
+  {
+   "w": "to",
+   "start": 20.36,
+   "end": 20.66
+  },
+  {
+   "w": "reduce",
+   "start": 20.66,
+   "end": 21.04
+  },
+  {
+   "w": "pain",
+   "start": 21.04,
+   "end": 21.42
+  },
+  {
+   "w": "during",
+   "start": 21.42,
+   "end": 21.74
+  },
+  {
+   "w": "surgery.",
+   "start": 21.74,
+   "end": 22.74
+  },
+  {
+   "w": "The",
+   "start": 22.94,
+   "end": 23.04
+  },
+  {
+   "w": "demonstration",
+   "start": 23.04,
+   "end": 23.62
+  },
+  {
+   "w": "happened",
+   "start": 23.62,
+   "end": 24.02
+  },
+  {
+   "w": "at",
+   "start": 24.02,
+   "end": 24.22
+  },
+  {
+   "w": "Massachusetts",
+   "start": 24.22,
+   "end": 24.88
+  },
+  {
+   "w": "General",
+   "start": 24.88,
+   "end": 25.28
+  },
+  {
+   "w": "Hospital",
+   "start": 25.28,
+   "end": 25.72
+  },
+  {
+   "w": "in",
+   "start": 25.72,
+   "end": 25.92
+  },
+  {
+   "w": "Boston.",
+   "start": 25.92,
+   "end": 26.8
+  },
+  {
+   "w": "A",
+   "start": 26.96,
+   "end": 27.08
+  },
+  {
+   "w": "surgeon",
+   "start": 27.08,
+   "end": 27.3
+  },
+  {
+   "w": "named",
+   "start": 27.3,
+   "end": 27.64
+  },
+  {
+   "w": "John",
+   "start": 27.64,
+   "end": 28
+  },
+  {
+   "w": "Warren",
+   "start": 28,
+   "end": 28.38
+  },
+  {
+   "w": "performed",
+   "start": 28.38,
+   "end": 28.92
+  },
+  {
+   "w": "an",
+   "start": 28.92,
+   "end": 29.1
+  },
+  {
+   "w": "operation",
+   "start": 29.1,
+   "end": 29.54
+  },
+  {
+   "w": "on",
+   "start": 29.54,
+   "end": 29.84
+  },
+  {
+   "w": "a",
+   "start": 29.84,
+   "end": 29.94
+  },
+  {
+   "w": "patient",
+   "start": 29.94,
+   "end": 30.26
+  },
+  {
+   "w": "named",
+   "start": 30.26,
+   "end": 30.66
+  },
+  {
+   "w": "Gilbert",
+   "start": 30.66,
+   "end": 31.08
+  },
+  {
+   "w": "Abbott",
+   "start": 31.08,
+   "end": 31.54
+  },
+  {
+   "w": "while",
+   "start": 31.54,
+   "end": 31.86
+  },
+  {
+   "w": "Morton",
+   "start": 31.86,
+   "end": 32.24
+  },
+  {
+   "w": "administered",
+   "start": 32.24,
+   "end": 32.7
+  },
+  {
+   "w": "the",
+   "start": 32.7,
+   "end": 33
+  },
+  {
+   "w": "anesthetic,",
+   "start": 33,
+   "end": 33.48
+  },
+  {
+   "w": "and",
+   "start": 34.26,
+   "end": 34.36
+  },
+  {
+   "w": "the",
+   "start": 34.36,
+   "end": 34.48
+  },
+  {
+   "w": "result",
+   "start": 34.48,
+   "end": 34.82
+  },
+  {
+   "w": "amazed",
+   "start": 34.82,
+   "end": 35.58
+  },
+  {
+   "w": "the",
+   "start": 35.58,
+   "end": 35.8
+  },
+  {
+   "w": "doctors",
+   "start": 35.8,
+   "end": 36.16
+  },
+  {
+   "w": "watching.",
+   "start": 36.16,
+   "end": 36.5
+  },
+  {
+   "w": "For",
+   "start": 37.28,
+   "end": 37.36
+  },
+  {
+   "w": "the",
+   "start": 37.36,
+   "end": 37.46
+  },
+  {
+   "w": "first",
+   "start": 37.46,
+   "end": 37.72
+  },
+  {
+   "w": "time,",
+   "start": 37.72,
+   "end": 38.6
+  },
+  {
+   "w": "they",
+   "start": 38.6,
+   "end": 38.7
+  },
+  {
+   "w": "witnessed",
+   "start": 38.7,
+   "end": 39.08
+  },
+  {
+   "w": "how",
+   "start": 39.08,
+   "end": 39.32
+  },
+  {
+   "w": "surgery",
+   "start": 39.32,
+   "end": 39.82
+  },
+  {
+   "w": "could",
+   "start": 39.82,
+   "end": 40.02
+  },
+  {
+   "w": "be",
+   "start": 40.02,
+   "end": 40.14
+  },
+  {
+   "w": "performed",
+   "start": 40.14,
+   "end": 40.7
+  },
+  {
+   "w": "with",
+   "start": 40.7,
+   "end": 40.98
+  },
+  {
+   "w": "greatly",
+   "start": 40.98,
+   "end": 41.44
+  },
+  {
+   "w": "reduced",
+   "start": 41.44,
+   "end": 41.9
+  },
+  {
+   "w": "pain.",
+   "start": 41.9,
+   "end": 42.3
+  },
+  {
+   "w": "But",
+   "start": 43.16,
+   "end": 43.26
+  },
+  {
+   "w": "here's",
+   "start": 43.26,
+   "end": 43.42
+  },
+  {
+   "w": "something",
+   "start": 43.42,
+   "end": 43.7
+  },
+  {
+   "w": "most",
+   "start": 43.7,
+   "end": 43.94
+  },
+  {
+   "w": "people",
+   "start": 43.94,
+   "end": 44.18
+  },
+  {
+   "w": "don't",
+   "start": 44.18,
+   "end": 44.42
+  },
+  {
+   "w": "know.",
+   "start": 44.42,
+   "end": 44.74
+  },
+  {
+   "w": "Another",
+   "start": 45.44,
+   "end": 45.7
+  },
+  {
+   "w": "doctor,",
+   "start": 45.7,
+   "end": 46.5
+  },
+  {
+   "w": "Crawford",
+   "start": 46.5,
+   "end": 46.9
+  },
+  {
+   "w": "Long,",
+   "start": 46.9,
+   "end": 47.36
+  },
+  {
+   "w": "had",
+   "start": 47.36,
+   "end": 47.78
+  },
+  {
+   "w": "already",
+   "start": 47.78,
+   "end": 48.22
+  },
+  {
+   "w": "used",
+   "start": 48.22,
+   "end": 48.62
+  },
+  {
+   "w": "ether",
+   "start": 48.62,
+   "end": 48.88
+  },
+  {
+   "w": "during",
+   "start": 48.88,
+   "end": 49.18
+  },
+  {
+   "w": "surgery",
+   "start": 49.18,
+   "end": 49.68
+  },
+  {
+   "w": "back",
+   "start": 49.68,
+   "end": 49.94
+  },
+  {
+   "w": "in",
+   "start": 49.94,
+   "end": 50.04
+  },
+  {
+   "w": "1842.",
+   "start": 50.04,
+   "end": 50.76
+  },
+  {
+   "w": "The",
+   "start": 50.78,
+   "end": 51.58
+  },
+  {
+   "w": "discovery",
+   "start": 51.58,
+   "end": 52.02
+  },
+  {
+   "w": "had",
+   "start": 52.02,
+   "end": 52.38
+  },
+  {
+   "w": "several",
+   "start": 52.38,
+   "end": 52.78
+  },
+  {
+   "w": "contributors,",
+   "start": 52.78,
+   "end": 54.06
+  },
+  {
+   "w": "but",
+   "start": 54.06,
+   "end": 54.18
+  },
+  {
+   "w": "the",
+   "start": 54.18,
+   "end": 54.3
+  },
+  {
+   "w": "famous",
+   "start": 54.3,
+   "end": 54.54
+  },
+  {
+   "w": "1846",
+   "start": 54.54,
+   "end": 55.52
+  },
+  {
+   "w": "demonstration",
+   "start": 55.52,
+   "end": 56.04
+  },
+  {
+   "w": "helped",
+   "start": 56.04,
+   "end": 56.86
+  },
+  {
+   "w": "change",
+   "start": 56.86,
+   "end": 57.28
+  },
+  {
+   "w": "the",
+   "start": 57.28,
+   "end": 57.48
+  },
+  {
+   "w": "future",
+   "start": 57.48,
+   "end": 57.82
+  },
+  {
+   "w": "of",
+   "start": 57.82,
+   "end": 58.04
+  },
+  {
+   "w": "surgery.",
+   "start": 58.04,
+   "end": 58.94
+  },
+  {
+   "w": "Every",
+   "start": 59.08,
+   "end": 59.32
+  },
+  {
+   "w": "legend",
+   "start": 59.32,
+   "end": 59.78
+  },
+  {
+   "w": "has",
+   "start": 59.78,
+   "end": 60.04
+  },
+  {
+   "w": "a",
+   "start": 60.04,
+   "end": 60.1
+  },
+  {
+   "w": "beginning.",
+   "start": 60.1,
+   "end": 60.92
+  }
+ ]
+}
