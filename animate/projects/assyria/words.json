@@ -1,0 +1,531 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "There was once an empire so powerful that entire kingdoms feared its name. It was called the Assyrian Empire. For centuries, Assyria dominated the ancient Near East through powerful armies, military innovation, and ruthless expansion. Its capital, Nineveh, was one of the greatest cities of the ancient world. But even the strongest empires have enemies. In 612 BC, a powerful alliance of Babylonian and Medes attacked Nineveh. After a fierce siege, the legendary city fell. The empire that once conquered countless kingdoms was finally brought to its knees, and its collapse changed the balance of power across the ancient world. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "There",
+   "start": 0,
+   "end": 0.2
+  },
+  {
+   "w": "was",
+   "start": 0.2,
+   "end": 0.4
+  },
+  {
+   "w": "once",
+   "start": 0.4,
+   "end": 0.68
+  },
+  {
+   "w": "an",
+   "start": 0.68,
+   "end": 0.86
+  },
+  {
+   "w": "empire",
+   "start": 0.86,
+   "end": 1.26
+  },
+  {
+   "w": "so",
+   "start": 1.26,
+   "end": 1.68
+  },
+  {
+   "w": "powerful",
+   "start": 1.68,
+   "end": 2.24
+  },
+  {
+   "w": "that",
+   "start": 2.24,
+   "end": 2.7
+  },
+  {
+   "w": "entire",
+   "start": 2.7,
+   "end": 3.24
+  },
+  {
+   "w": "kingdoms",
+   "start": 3.24,
+   "end": 3.9
+  },
+  {
+   "w": "feared",
+   "start": 3.9,
+   "end": 4.4
+  },
+  {
+   "w": "its",
+   "start": 4.4,
+   "end": 4.64
+  },
+  {
+   "w": "name.",
+   "start": 4.64,
+   "end": 5.46
+  },
+  {
+   "w": "It",
+   "start": 5.76,
+   "end": 5.86
+  },
+  {
+   "w": "was",
+   "start": 5.86,
+   "end": 6.02
+  },
+  {
+   "w": "called",
+   "start": 6.02,
+   "end": 6.46
+  },
+  {
+   "w": "the",
+   "start": 6.46,
+   "end": 7.02
+  },
+  {
+   "w": "Assyrian",
+   "start": 7.02,
+   "end": 7.52
+  },
+  {
+   "w": "Empire.",
+   "start": 7.52,
+   "end": 9.22
+  },
+  {
+   "w": "For",
+   "start": 9.22,
+   "end": 9.28
+  },
+  {
+   "w": "centuries,",
+   "start": 9.28,
+   "end": 10.14
+  },
+  {
+   "w": "Assyria",
+   "start": 10.14,
+   "end": 10.52
+  },
+  {
+   "w": "dominated",
+   "start": 10.52,
+   "end": 11.06
+  },
+  {
+   "w": "the",
+   "start": 11.06,
+   "end": 11.36
+  },
+  {
+   "w": "ancient",
+   "start": 11.36,
+   "end": 11.72
+  },
+  {
+   "w": "Near",
+   "start": 11.82,
+   "end": 12.16
+  },
+  {
+   "w": "East",
+   "start": 12.16,
+   "end": 12.44
+  },
+  {
+   "w": "through",
+   "start": 12.44,
+   "end": 12.7
+  },
+  {
+   "w": "powerful",
+   "start": 12.7,
+   "end": 13.22
+  },
+  {
+   "w": "armies,",
+   "start": 13.22,
+   "end": 14.14
+  },
+  {
+   "w": "military",
+   "start": 14.14,
+   "end": 14.54
+  },
+  {
+   "w": "innovation,",
+   "start": 14.54,
+   "end": 15.52
+  },
+  {
+   "w": "and",
+   "start": 15.52,
+   "end": 15.64
+  },
+  {
+   "w": "ruthless",
+   "start": 15.64,
+   "end": 16.16
+  },
+  {
+   "w": "expansion.",
+   "start": 16.16,
+   "end": 17.7
+  },
+  {
+   "w": "Its",
+   "start": 17.7,
+   "end": 17.8
+  },
+  {
+   "w": "capital,",
+   "start": 17.8,
+   "end": 18.74
+  },
+  {
+   "w": "Nineveh,",
+   "start": 18.9,
+   "end": 19.3
+  },
+  {
+   "w": "was",
+   "start": 19.3,
+   "end": 19.44
+  },
+  {
+   "w": "one",
+   "start": 19.44,
+   "end": 19.58
+  },
+  {
+   "w": "of",
+   "start": 19.58,
+   "end": 19.7
+  },
+  {
+   "w": "the",
+   "start": 19.7,
+   "end": 19.8
+  },
+  {
+   "w": "greatest",
+   "start": 19.8,
+   "end": 20.3
+  },
+  {
+   "w": "cities",
+   "start": 20.3,
+   "end": 20.78
+  },
+  {
+   "w": "of",
+   "start": 20.78,
+   "end": 21.04
+  },
+  {
+   "w": "the",
+   "start": 21.04,
+   "end": 21.18
+  },
+  {
+   "w": "ancient",
+   "start": 21.18,
+   "end": 21.54
+  },
+  {
+   "w": "world.",
+   "start": 21.54,
+   "end": 21.9
+  },
+  {
+   "w": "But",
+   "start": 23.02,
+   "end": 23.18
+  },
+  {
+   "w": "even",
+   "start": 23.18,
+   "end": 23.4
+  },
+  {
+   "w": "the",
+   "start": 23.4,
+   "end": 23.58
+  },
+  {
+   "w": "strongest",
+   "start": 23.58,
+   "end": 24.1
+  },
+  {
+   "w": "empires",
+   "start": 24.1,
+   "end": 24.68
+  },
+  {
+   "w": "have",
+   "start": 24.68,
+   "end": 25.1
+  },
+  {
+   "w": "enemies.",
+   "start": 25.1,
+   "end": 26.54
+  },
+  {
+   "w": "In",
+   "start": 26.54,
+   "end": 26.68
+  },
+  {
+   "w": "612",
+   "start": 26.68,
+   "end": 27.3
+  },
+  {
+   "w": "BC,",
+   "start": 27.3,
+   "end": 27.68
+  },
+  {
+   "w": "a",
+   "start": 27.68,
+   "end": 28.32
+  },
+  {
+   "w": "powerful",
+   "start": 28.32,
+   "end": 28.8
+  },
+  {
+   "w": "alliance",
+   "start": 28.8,
+   "end": 29.22
+  },
+  {
+   "w": "of",
+   "start": 29.22,
+   "end": 29.44
+  },
+  {
+   "w": "Babylonian",
+   "start": 29.44,
+   "end": 29.98
+  },
+  {
+   "w": "and",
+   "start": 29.98,
+   "end": 30.34
+  },
+  {
+   "w": "Medes",
+   "start": 30.34,
+   "end": 30.98
+  },
+  {
+   "w": "attacked",
+   "start": 30.98,
+   "end": 31.58
+  },
+  {
+   "w": "Nineveh.",
+   "start": 31.58,
+   "end": 32.94
+  },
+  {
+   "w": "After",
+   "start": 32.94,
+   "end": 33.06
+  },
+  {
+   "w": "a",
+   "start": 33.06,
+   "end": 33.14
+  },
+  {
+   "w": "fierce",
+   "start": 33.14,
+   "end": 33.5
+  },
+  {
+   "w": "siege,",
+   "start": 33.5,
+   "end": 34.44
+  },
+  {
+   "w": "the",
+   "start": 34.44,
+   "end": 34.54
+  },
+  {
+   "w": "legendary",
+   "start": 34.54,
+   "end": 35
+  },
+  {
+   "w": "city",
+   "start": 35,
+   "end": 35.42
+  },
+  {
+   "w": "fell.",
+   "start": 35.42,
+   "end": 36.64
+  },
+  {
+   "w": "The",
+   "start": 36.64,
+   "end": 36.72
+  },
+  {
+   "w": "empire",
+   "start": 36.72,
+   "end": 37.04
+  },
+  {
+   "w": "that",
+   "start": 37.04,
+   "end": 37.36
+  },
+  {
+   "w": "once",
+   "start": 37.36,
+   "end": 37.68
+  },
+  {
+   "w": "conquered",
+   "start": 37.78,
+   "end": 38.18
+  },
+  {
+   "w": "countless",
+   "start": 38.18,
+   "end": 38.78
+  },
+  {
+   "w": "kingdoms",
+   "start": 38.78,
+   "end": 39.3
+  },
+  {
+   "w": "was",
+   "start": 39.3,
+   "end": 39.9
+  },
+  {
+   "w": "finally",
+   "start": 39.9,
+   "end": 40.42
+  },
+  {
+   "w": "brought",
+   "start": 40.42,
+   "end": 40.78
+  },
+  {
+   "w": "to",
+   "start": 40.78,
+   "end": 41.02
+  },
+  {
+   "w": "its",
+   "start": 41.02,
+   "end": 41.24
+  },
+  {
+   "w": "knees,",
+   "start": 41.24,
+   "end": 41.6
+  },
+  {
+   "w": "and",
+   "start": 41.6,
+   "end": 42.28
+  },
+  {
+   "w": "its",
+   "start": 42.28,
+   "end": 42.42
+  },
+  {
+   "w": "collapse",
+   "start": 42.42,
+   "end": 42.9
+  },
+  {
+   "w": "changed",
+   "start": 42.9,
+   "end": 43.56
+  },
+  {
+   "w": "the",
+   "start": 43.56,
+   "end": 43.76
+  },
+  {
+   "w": "balance",
+   "start": 43.76,
+   "end": 44.02
+  },
+  {
+   "w": "of",
+   "start": 43.88,
+   "end": 44.3
+  },
+  {
+   "w": "power",
+   "start": 44.3,
+   "end": 44.76
+  },
+  {
+   "w": "across",
+   "start": 44.76,
+   "end": 45.42
+  },
+  {
+   "w": "the",
+   "start": 45.42,
+   "end": 45.66
+  },
+  {
+   "w": "ancient",
+   "start": 45.66,
+   "end": 46.06
+  },
+  {
+   "w": "world.",
+   "start": 46.06,
+   "end": 47.88
+  },
+  {
+   "w": "Every",
+   "start": 47.88,
+   "end": 48.2
+  },
+  {
+   "w": "legend",
+   "start": 48.2,
+   "end": 48.7
+  },
+  {
+   "w": "has",
+   "start": 48.7,
+   "end": 49.14
+  },
+  {
+   "w": "a",
+   "start": 49.14,
+   "end": 49.26
+  },
+  {
+   "w": "beginning.",
+   "start": 49.26,
+   "end": 50.04
+  }
+ ]
+}

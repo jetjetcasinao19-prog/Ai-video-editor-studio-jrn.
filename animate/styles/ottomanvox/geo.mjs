@@ -48,6 +48,8 @@ export const CITIES = {
   Lanzhou: [103.83, 36.06], Dunhuang: [94.66, 40.14], Kashgar: [75.99, 39.47], Merv: [61.83, 37.6], Aleppo: [37.16, 36.2], Antioch: [36.16, 36.2],
   Konya: [32.49, 37.87], Aden: [45.03, 12.8], Calicut: [75.78, 11.25], Suez: [32.55, 29.97], Aswan: [32.9, 24.09], Luxor: [32.64, 25.69],
   Khartoum: [32.53, 15.6], Bratislava: [17.11, 48.15], Palos: [-6.89, 37.23], 'San Salvador': [-74.5, 24.05], Gallipoli: [26.67, 40.41],
+  Nineveh: [43.15, 36.36], Mosul: [43.13, 36.34], Assur: [43.26, 35.46], Nimrud: [43.33, 36.1], Babylon: [44.42, 32.54], Ecbatana: [48.51, 34.8],
+  Memphis: [31.25, 29.85], Carthage: [10.32, 36.85], Cartagena: [-0.98, 37.6], Cannae: [16.13, 41.31],
 };
 // Historical shapes approximated with today's countries (say "roughly" on screen).
 export const REGIONS = {
@@ -64,6 +66,7 @@ export const REGIONS = {
   britishEmpire: ['United Kingdom', 'Ireland', 'Canada', 'Australia', 'New Zealand', 'India', 'Pakistan', 'Bangladesh', 'Myanmar', 'Sri Lanka', 'Malaysia',
     'South Africa', 'Egypt', 'Sudan', 'Kenya', 'Uganda', 'Tanzania', 'Nigeria', 'Ghana', 'Zimbabwe', 'Zambia', 'Botswana', 'Iraq', 'Jordan', 'Israel',
     'Palestine', 'Guyana', 'Jamaica'],
+  assyrianEmpire: ['Iraq', 'Syria', 'Lebanon', 'Israel', 'Palestine', 'Jordan', 'Kuwait', 'Cyprus', 'N. Cyprus'],
   eu: ['Austria', 'Belgium', 'Bulgaria', 'Croatia', 'Cyprus', 'Czechia', 'Denmark', 'Estonia', 'Finland', 'France', 'Germany', 'Greece', 'Hungary', 'Ireland',
     'Italy', 'Latvia', 'Lithuania', 'Luxembourg', 'Netherlands', 'Poland', 'Portugal', 'Romania', 'Slovakia', 'Slovenia', 'Spain', 'Sweden'],
 };
@@ -76,6 +79,8 @@ export const ROUTES = {
   istanbulVenice: { pts: ['Istanbul', [26.2, 40.1], [25.2, 37.6], [22.6, 36.1], [19.6, 38.6], [18.9, 40.6], [15.2, 43.3], 'Venice'], icon: 'ship' },
   columbus1492: { pts: ['Palos', [-17.2, 28.1], [-40, 27], 'San Salvador'], icon: 'ship' },
   danube: { pts: [[8.5, 47.95], [9.99, 48.4], [12.1, 49.02], [13.46, 48.57], [14.29, 48.31], 'Vienna', 'Bratislava', 'Budapest', [19.84, 45.27], 'Belgrade', [22.5, 44.6], [25.95, 43.85], [28.3, 45.4], [29.65, 45.16]], river: true },
+  tigris: { pts: [[39.4, 38.5], [40.23, 37.91], [42.19, 37.33], 'Mosul', [43.68, 34.6], [43.87, 34.2], 'Baghdad', [45.83, 32.5], [47.15, 31.84], [47.43, 31.0], [47.81, 30.51], [48.6, 29.9]], river: true },
+  euphrates: { pts: [[38.75, 38.8], [37.98, 37.03], [39.0, 35.95], [40.14, 35.33], [40.92, 34.45], [42.36, 34.14], [43.3, 33.42], [43.78, 33.35], 'Babylon', [45.29, 31.31], [46.26, 31.04], [47.43, 31.0]], river: true },
   nile: { pts: ['Khartoum', [33.98, 17.7], [33.32, 19.53], [30.48, 19.17], [31.35, 21.8], 'Aswan', 'Luxor', [31.18, 27.18], 'Cairo', [30.42, 31.45]], river: true },
 };
 // A route as { from, to, via, … } (expands { path: 'silkRoad' }).

@@ -23,7 +23,7 @@ research desk.
 | "This is the country" cut-out | `S.v.country`: one country, several, or a historical region as a thick paper slab with a pattern and a name tag |
 | Camera flying across the world | `S.v.fly`: keyframes for `center`/`span` (map) or `rotate`/`r` (globe), short way round, smooth zoom |
 | Data on a map (population, deaths, prices…) | `values: { Country: n }` on a map or globe colours each country from its number, smallest first, with `legend` (a key whose top number counts up); cite the data with `source` |
-| Famous journeys and rivers | `routes: [{ path: 'silkRoad' }]` — `S.v.ROUTES`: `silkRoad`, `spiceRoute`, `hajj`, `istanbulVenice`, `columbus1492`, and rivers `danube`, `nile` (solid water with a current) |
+| Famous journeys and rivers | `routes: [{ path: 'silkRoad' }]` — `S.v.ROUTES`: `silkRoad`, `spiceRoute`, `hajj`, `istanbulVenice`, `columbus1492`, and rivers `danube`, `nile`, `tigris`, `euphrates` (solid water with a current) |
 | An army or a caravan on the move | `march: { n, s, gap, robe, hat }` on a route: little Ottoman figures walk behind its head, the leader carries a banner; `icon: 'caravan'` is a camel |
 | An old chart unfolding on the desk | `S.v.unfold(ctx, x, y, w, h, k, c => S.v.map(c, x, y, w, h, {...}))` (works on anything you draw) |
 | Big numbers, bar and line charts on graph paper | `S.v.counter`, `S.v.bars`, `S.v.line` |
@@ -73,7 +73,7 @@ const pr = S.v.map(ctx, 0, 0, S.W, S.H, { center: [lon, lat] | 'Vienna', span, d
   routes: [{ from, to, k, bend, via: [[lon, lat], …], icon: 'arrow' | 'dot' | 'ship' | 'plane' | 'none', color, lw }],
   cities: [{ at, name, k, dx, dy, pulse }], labels: [{ at, text, k, size }], compass: true | { x, y, r, k },
   values: { India: 1429, … }, valuesK, scale: { from, to, mid, min, max, log }, legend: true | { title, x, y, w, format } })
-  // routes also take { path: 'silkRoad' | 'spiceRoute' | 'hajj' | 'istanbulVenice' | 'columbus1492' | 'danube' | 'nile', k }
+  // routes also take { path: 'silkRoad' | 'spiceRoute' | 'hajj' | 'istanbulVenice' | 'columbus1492' | 'danube' | 'nile' | 'tigris' | 'euphrates', k }
   // and { march: { n: 5, s: 0.22, gap: 50, robe, hat, flag } } (figures walking it), icon: 'caravan'
 S.v.unfold(ctx, x, y, w, h, k, c => S.v.map(c, x, y, w, h, {...}), { panels: 4 })
 const g = S.v.globe(ctx, S.W / 2, 500, 400, { rotate: 'Istanbul' | [lon, lat], spin: 20 /* °/s */, style: 'earth',
@@ -82,7 +82,7 @@ const g = S.v.globe(ctx, S.W / 2, 500, 400, { rotate: 'Istanbul' | [lon, lat], s
 S.v.country(ctx, 'Turkey' | ['Austria', 'Hungary'] | 'romanEmpire', x, y, size, { k, color, pattern, label, depth, all })
 const cam = S.v.fly([{ at: 0, center: [10, 40], span: 110 }, { at: 2.2, center: 'Vienna', span: 18 }])  // → spread into map/globe
 S.v.CITIES   // 'Istanbul', 'Vienna', 'New York', 'Kitty Hawk'… usable anywhere a [lon, lat] goes (add new ones in geo.mjs)
-S.v.REGIONS  // ottomanEmpire, romanEmpire, austriaHungary, centralPowers, allies, mongolEmpire, britishEmpire, eu
+S.v.REGIONS  // ottomanEmpire, romanEmpire, assyrianEmpire, austriaHungary, centralPowers, allies, mongolEmpire, britishEmpire, eu
              // (today's countries standing in for old borders — say "roughly" on screen)
 S.v.timeline(ctx, x, y, w, 1550, 1650, k, [{ y: 1593, text: 'Leiden', k }], { step: 10, fmt })   // BC: negative years + fmt: y => y < 0 ? -y + ' BC' : 'AD ' + y
 S.v.dolly(ctx, [{ z: 3, blur: 4, draw }, { z: 1, draw }, { z: 0.6, blur: 3, draw }], { from: [x, y, zoom], to: [x, y, zoom], a, b })

@@ -123,6 +123,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2027-01-13 Wed | 8:00 PM | Thu Jan 14, 9:00 AM | How it Started | TikTok | Rome was UNSTOPPABLE... until Hannibal | content/posts/2026-11-30-cannae-ottomanvox.md | ready |
 | 2027-01-14 Thu | 7:00 PM | Fri Jan 15, 8:00 AM | How it Started | Instagram Reels | Rome was unstoppable. Then came Hannibal. | content/posts/2026-11-30-cannae-ottomanvox.md | ready |
 | 2027-01-14 Thu | 8:00 PM | Fri Jan 15, 9:00 AM | How it Started | Facebook Reels | How Hannibal beat Rome at Cannae | content/posts/2026-11-30-cannae-ottomanvox.md | ready |
+| 2027-01-15 Fri | 7:00 PM | Sat Jan 16, 8:00 AM | How it Started | YouTube Shorts | How the Assyrian Empire Fell (Nineveh, 612 BC) | content/posts/2026-11-30-assyria-ottomanvox.md | ready |
+| 2027-01-15 Fri | 8:00 PM | Sat Jan 16, 9:00 AM | How it Started | TikTok | An empire FEARED... until Nineveh fell | content/posts/2026-11-30-assyria-ottomanvox.md | ready |
+| 2027-01-16 Sat | 7:00 PM | Sun Jan 17, 8:00 AM | How it Started | Instagram Reels | An empire feared. Then Nineveh fell. | content/posts/2026-11-30-assyria-ottomanvox.md | ready |
+| 2027-01-16 Sat | 8:00 PM | Sun Jan 17, 9:00 AM | How it Started | Facebook Reels | How the Assyrian Empire fell: the siege of Nineveh, 612 BC | content/posts/2026-11-30-assyria-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the
