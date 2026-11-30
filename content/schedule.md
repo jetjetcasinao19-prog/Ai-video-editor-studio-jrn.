@@ -43,6 +43,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2026-12-04 Fri | 8:00 PM | Sat Dec 5, 9:00 AM | How it Started | TikTok | Cleopatra lived closer to the Moon landing than to the pyramids | content/posts/2026-11-30-cleopatra-moon-ottomanvox.md | ready |
 | 2026-12-05 Sat | 7:00 PM | Sun Dec 6, 8:00 AM | How it Started | Instagram Reels | Cleopatra vs THE MOON | content/posts/2026-11-30-cleopatra-moon-ottomanvox.md | ready |
 | 2026-12-05 Sat | 8:00 PM | Sun Dec 6, 9:00 AM | How it Started | Facebook Reels | Cleopatra lived closer to the Moon landing than to the Great Pyramid | content/posts/2026-11-30-cleopatra-moon-ottomanvox.md | ready |
+| 2026-12-06 Sun | 7:00 PM | Mon Dec 7, 8:00 AM | How it Started | YouTube Shorts | Coca-Cola Started by Selling Just 9 Glasses a Day | content/posts/2026-11-30-coca-cola-ottomanvox.md | ready |
+| 2026-12-06 Sun | 8:00 PM | Mon Dec 7, 9:00 AM | How it Started | TikTok | Coca-Cola started by selling only about 9 glasses a day | content/posts/2026-11-30-coca-cola-ottomanvox.md | ready |
+| 2026-12-07 Mon | 7:00 PM | Tue Dec 8, 8:00 AM | How it Started | Instagram Reels | 9 glasses a day | content/posts/2026-11-30-coca-cola-ottomanvox.md | ready |
+| 2026-12-07 Mon | 8:00 PM | Tue Dec 8, 9:00 AM | How it Started | Facebook Reels | Coca-Cola started by selling only about nine glasses a day | content/posts/2026-11-30-coca-cola-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the

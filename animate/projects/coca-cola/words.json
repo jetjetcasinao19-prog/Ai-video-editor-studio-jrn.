@@ -1,0 +1,676 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "Imagine creating a drink that sells only nine glasses a day, and somehow it becomes one of the most recognizable brands on earth. This is how Coca-Cola started. Back in 1886, a pharmacist named John Pemberton created a new drink in Atlanta, Georgia. He brought his syrup to a pharmacy called Jacob's Pharmacy, where it was mixed with carbonated water and sold for just five cents a glass. But here's something interesting. The name Coca-Cola wasn't even his idea. His bookkeeper, Frank Robinson, suggested the name and designed its famous handwritten logo. At first, the drink sold only around nine glasses a day. But through marketing, business expansion, and a recognizable identity, Coca-Cola grew into a global brand. And that's how one small pharmacy drink became a worldwide icon. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "Imagine",
+   "start": 0.02,
+   "end": 0.54
+  },
+  {
+   "w": "creating",
+   "start": 0.54,
+   "end": 1.06
+  },
+  {
+   "w": "a",
+   "start": 1.06,
+   "end": 1.26
+  },
+  {
+   "w": "drink",
+   "start": 1.26,
+   "end": 1.6
+  },
+  {
+   "w": "that",
+   "start": 1.6,
+   "end": 1.82
+  },
+  {
+   "w": "sells",
+   "start": 1.82,
+   "end": 2.14
+  },
+  {
+   "w": "only",
+   "start": 2.14,
+   "end": 2.48
+  },
+  {
+   "w": "nine",
+   "start": 2.48,
+   "end": 2.88
+  },
+  {
+   "w": "glasses",
+   "start": 2.88,
+   "end": 3.38
+  },
+  {
+   "w": "a",
+   "start": 3.38,
+   "end": 3.6
+  },
+  {
+   "w": "day,",
+   "start": 3.6,
+   "end": 4.36
+  },
+  {
+   "w": "and",
+   "start": 4.36,
+   "end": 4.5
+  },
+  {
+   "w": "somehow",
+   "start": 4.5,
+   "end": 4.94
+  },
+  {
+   "w": "it",
+   "start": 4.94,
+   "end": 5.62
+  },
+  {
+   "w": "becomes",
+   "start": 5.62,
+   "end": 5.94
+  },
+  {
+   "w": "one",
+   "start": 5.94,
+   "end": 6.18
+  },
+  {
+   "w": "of",
+   "start": 6.18,
+   "end": 6.26
+  },
+  {
+   "w": "the",
+   "start": 6.26,
+   "end": 6.34
+  },
+  {
+   "w": "most",
+   "start": 6.34,
+   "end": 6.54
+  },
+  {
+   "w": "recognizable",
+   "start": 6.54,
+   "end": 7.2
+  },
+  {
+   "w": "brands",
+   "start": 7.2,
+   "end": 7.9
+  },
+  {
+   "w": "on",
+   "start": 7.9,
+   "end": 8.22
+  },
+  {
+   "w": "earth.",
+   "start": 8.22,
+   "end": 9.06
+  },
+  {
+   "w": "This",
+   "start": 9.34,
+   "end": 9.5
+  },
+  {
+   "w": "is",
+   "start": 9.5,
+   "end": 9.66
+  },
+  {
+   "w": "how",
+   "start": 9.66,
+   "end": 9.88
+  },
+  {
+   "w": "Coca-Cola",
+   "start": 9.88,
+   "end": 10.52
+  },
+  {
+   "w": "started.",
+   "start": 10.52,
+   "end": 11.5
+  },
+  {
+   "w": "Back",
+   "start": 11.82,
+   "end": 11.98
+  },
+  {
+   "w": "in",
+   "start": 11.98,
+   "end": 12.08
+  },
+  {
+   "w": "1886,",
+   "start": 12.08,
+   "end": 12.84
+  },
+  {
+   "w": "a",
+   "start": 12.84,
+   "end": 13.62
+  },
+  {
+   "w": "pharmacist",
+   "start": 13.62,
+   "end": 14.28
+  },
+  {
+   "w": "named",
+   "start": 14.28,
+   "end": 14.62
+  },
+  {
+   "w": "John",
+   "start": 14.62,
+   "end": 15.06
+  },
+  {
+   "w": "Pemberton",
+   "start": 15.06,
+   "end": 15.6
+  },
+  {
+   "w": "created",
+   "start": 15.6,
+   "end": 16.1
+  },
+  {
+   "w": "a",
+   "start": 16.1,
+   "end": 16.32
+  },
+  {
+   "w": "new",
+   "start": 16.32,
+   "end": 16.56
+  },
+  {
+   "w": "drink",
+   "start": 16.56,
+   "end": 16.88
+  },
+  {
+   "w": "in",
+   "start": 16.88,
+   "end": 17.08
+  },
+  {
+   "w": "Atlanta,",
+   "start": 17.08,
+   "end": 17.76
+  },
+  {
+   "w": "Georgia.",
+   "start": 17.76,
+   "end": 18.6
+  },
+  {
+   "w": "He",
+   "start": 18.88,
+   "end": 18.98
+  },
+  {
+   "w": "brought",
+   "start": 18.98,
+   "end": 19.2
+  },
+  {
+   "w": "his",
+   "start": 19.2,
+   "end": 19.38
+  },
+  {
+   "w": "syrup",
+   "start": 19.38,
+   "end": 19.7
+  },
+  {
+   "w": "to",
+   "start": 19.7,
+   "end": 19.88
+  },
+  {
+   "w": "a",
+   "start": 19.88,
+   "end": 20
+  },
+  {
+   "w": "pharmacy",
+   "start": 20,
+   "end": 20.48
+  },
+  {
+   "w": "called",
+   "start": 20.48,
+   "end": 20.88
+  },
+  {
+   "w": "Jacobs'",
+   "start": 20.88,
+   "end": 21.52
+  },
+  {
+   "w": "Pharmacy,",
+   "start": 21.52,
+   "end": 22.52
+  },
+  {
+   "w": "where",
+   "start": 22.48,
+   "end": 22.62
+  },
+  {
+   "w": "it",
+   "start": 22.62,
+   "end": 22.66
+  },
+  {
+   "w": "was",
+   "start": 22.66,
+   "end": 22.82
+  },
+  {
+   "w": "mixed",
+   "start": 22.82,
+   "end": 23.14
+  },
+  {
+   "w": "with",
+   "start": 23.14,
+   "end": 23.36
+  },
+  {
+   "w": "carbonated",
+   "start": 23.36,
+   "end": 23.92
+  },
+  {
+   "w": "water",
+   "start": 23.92,
+   "end": 24.3
+  },
+  {
+   "w": "and",
+   "start": 24.3,
+   "end": 24.82
+  },
+  {
+   "w": "sold",
+   "start": 24.82,
+   "end": 25.16
+  },
+  {
+   "w": "for",
+   "start": 25.16,
+   "end": 25.32
+  },
+  {
+   "w": "just",
+   "start": 25.32,
+   "end": 25.6
+  },
+  {
+   "w": "five",
+   "start": 25.6,
+   "end": 26.08
+  },
+  {
+   "w": "cents",
+   "start": 26.08,
+   "end": 26.42
+  },
+  {
+   "w": "a",
+   "start": 26.42,
+   "end": 26.56
+  },
+  {
+   "w": "glass.",
+   "start": 26.56,
+   "end": 27.46
+  },
+  {
+   "w": "But",
+   "start": 27.48,
+   "end": 27.6
+  },
+  {
+   "w": "here's",
+   "start": 27.6,
+   "end": 27.76
+  },
+  {
+   "w": "something",
+   "start": 27.76,
+   "end": 28.02
+  },
+  {
+   "w": "interesting.",
+   "start": 28.02,
+   "end": 28.98
+  },
+  {
+   "w": "The",
+   "start": 28.98,
+   "end": 29.16
+  },
+  {
+   "w": "name",
+   "start": 29.16,
+   "end": 29.62
+  },
+  {
+   "w": "Coca-Cola",
+   "start": 29.62,
+   "end": 30.32
+  },
+  {
+   "w": "wasn't",
+   "start": 30.32,
+   "end": 31.02
+  },
+  {
+   "w": "even",
+   "start": 31.02,
+   "end": 31.3
+  },
+  {
+   "w": "his",
+   "start": 31.3,
+   "end": 31.46
+  },
+  {
+   "w": "idea.",
+   "start": 31.46,
+   "end": 32.48
+  },
+  {
+   "w": "His",
+   "start": 32.56,
+   "end": 32.68
+  },
+  {
+   "w": "bookkeeper,",
+   "start": 32.68,
+   "end": 33.7
+  },
+  {
+   "w": "Frank",
+   "start": 33.7,
+   "end": 33.92
+  },
+  {
+   "w": "Robinson,",
+   "start": 33.92,
+   "end": 35
+  },
+  {
+   "w": "suggested",
+   "start": 35,
+   "end": 35.18
+  },
+  {
+   "w": "the",
+   "start": 35.18,
+   "end": 35.54
+  },
+  {
+   "w": "name",
+   "start": 35.54,
+   "end": 35.82
+  },
+  {
+   "w": "and",
+   "start": 35.82,
+   "end": 36.26
+  },
+  {
+   "w": "designed",
+   "start": 36.26,
+   "end": 36.68
+  },
+  {
+   "w": "its",
+   "start": 36.68,
+   "end": 36.94
+  },
+  {
+   "w": "famous",
+   "start": 36.94,
+   "end": 37.4
+  },
+  {
+   "w": "handwritten",
+   "start": 37.4,
+   "end": 37.98
+  },
+  {
+   "w": "logo.",
+   "start": 37.98,
+   "end": 38.42
+  },
+  {
+   "w": "At",
+   "start": 39.18,
+   "end": 39.3
+  },
+  {
+   "w": "first,",
+   "start": 39.3,
+   "end": 39.96
+  },
+  {
+   "w": "the",
+   "start": 39.96,
+   "end": 40.08
+  },
+  {
+   "w": "drink",
+   "start": 40.08,
+   "end": 40.28
+  },
+  {
+   "w": "sold",
+   "start": 40.28,
+   "end": 40.56
+  },
+  {
+   "w": "only",
+   "start": 40.56,
+   "end": 40.86
+  },
+  {
+   "w": "around",
+   "start": 40.86,
+   "end": 41.14
+  },
+  {
+   "w": "nine",
+   "start": 41.14,
+   "end": 41.48
+  },
+  {
+   "w": "glasses",
+   "start": 41.48,
+   "end": 41.92
+  },
+  {
+   "w": "a",
+   "start": 41.92,
+   "end": 42.12
+  },
+  {
+   "w": "day.",
+   "start": 42.12,
+   "end": 42.9
+  },
+  {
+   "w": "But",
+   "start": 42.9,
+   "end": 43.04
+  },
+  {
+   "w": "through",
+   "start": 43.04,
+   "end": 43.2
+  },
+  {
+   "w": "marketing,",
+   "start": 43.2,
+   "end": 44.32
+  },
+  {
+   "w": "business",
+   "start": 44.32,
+   "end": 44.52
+  },
+  {
+   "w": "expansion,",
+   "start": 44.52,
+   "end": 45.5
+  },
+  {
+   "w": "and",
+   "start": 45.5,
+   "end": 45.62
+  },
+  {
+   "w": "a",
+   "start": 45.62,
+   "end": 45.78
+  },
+  {
+   "w": "recognizable",
+   "start": 45.78,
+   "end": 46.36
+  },
+  {
+   "w": "identity,",
+   "start": 46.36,
+   "end": 47.64
+  },
+  {
+   "w": "Coca-Cola",
+   "start": 47.64,
+   "end": 48.24
+  },
+  {
+   "w": "grew",
+   "start": 48.24,
+   "end": 48.56
+  },
+  {
+   "w": "into",
+   "start": 48.56,
+   "end": 48.92
+  },
+  {
+   "w": "a",
+   "start": 48.92,
+   "end": 49.1
+  },
+  {
+   "w": "global",
+   "start": 49.1,
+   "end": 49.5
+  },
+  {
+   "w": "brand.",
+   "start": 49.5,
+   "end": 50.52
+  },
+  {
+   "w": "And",
+   "start": 50.6,
+   "end": 50.7
+  },
+  {
+   "w": "that's",
+   "start": 50.7,
+   "end": 50.96
+  },
+  {
+   "w": "how",
+   "start": 50.96,
+   "end": 51.14
+  },
+  {
+   "w": "one",
+   "start": 51.14,
+   "end": 51.52
+  },
+  {
+   "w": "small",
+   "start": 51.52,
+   "end": 51.92
+  },
+  {
+   "w": "pharmacy",
+   "start": 51.92,
+   "end": 52.42
+  },
+  {
+   "w": "drink",
+   "start": 52.42,
+   "end": 52.78
+  },
+  {
+   "w": "became",
+   "start": 52.78,
+   "end": 53.28
+  },
+  {
+   "w": "a",
+   "start": 53.28,
+   "end": 53.48
+  },
+  {
+   "w": "worldwide",
+   "start": 53.48,
+   "end": 54.02
+  },
+  {
+   "w": "icon.",
+   "start": 54.02,
+   "end": 54.44
+  },
+  {
+   "w": "Every",
+   "start": 55.22,
+   "end": 55.54
+  },
+  {
+   "w": "legend",
+   "start": 55.54,
+   "end": 56.04
+  },
+  {
+   "w": "has",
+   "start": 56.04,
+   "end": 56.3
+  },
+  {
+   "w": "a",
+   "start": 56.3,
+   "end": 56.4
+  },
+  {
+   "w": "beginning.",
+   "start": 56.4,
+   "end": 57.24
+  }
+ ]
+}
