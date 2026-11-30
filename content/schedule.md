@@ -111,6 +111,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2027-01-07 Thu | 8:00 PM | Fri Jan 8, 9:00 AM | How it Started | TikTok | The first powered flight lasted just 12 seconds | content/posts/2026-11-30-wright-brothers-ottomanvox.md | ready |
 | 2027-01-08 Fri | 7:00 PM | Sat Jan 9, 8:00 AM | How it Started | Instagram Reels | Two bicycle mechanics. One 12-second flight. | content/posts/2026-11-30-wright-brothers-ottomanvox.md | ready |
 | 2027-01-08 Fri | 8:00 PM | Sat Jan 9, 9:00 AM | How it Started | Facebook Reels | The first powered flight lasted just 12 seconds | content/posts/2026-11-30-wright-brothers-ottomanvox.md | ready |
+| 2027-01-09 Sat | 7:00 PM | Sun Jan 10, 8:00 AM | How it Started | YouTube Shorts | Video Games Began in a Science Lab (Tennis for Two, 1958) | content/posts/2026-11-30-video-games-ottomanvox.md | ready |
+| 2027-01-09 Sat | 8:00 PM | Sun Jan 10, 9:00 AM | How it Started | TikTok | Video games began in a SCIENCE LAB | content/posts/2026-11-30-video-games-ottomanvox.md | ready |
+| 2027-01-10 Sun | 7:00 PM | Mon Jan 11, 8:00 AM | How it Started | Instagram Reels | A glowing dot. A science lab. | content/posts/2026-11-30-video-games-ottomanvox.md | ready |
+| 2027-01-10 Sun | 8:00 PM | Mon Jan 11, 9:00 AM | How it Started | Facebook Reels | Video games began in a science lab | content/posts/2026-11-30-video-games-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the

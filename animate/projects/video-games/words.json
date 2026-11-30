@@ -1,0 +1,711 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "What if I told you video games once ran on a machine originally designed for scientific calculations? The story begins in 1958 at Brookhaven National Laboratory in New York. A physicist named William Higginbotham wanted to make the laboratory's public exhibition more exciting. So, with help from technician Robert Dvorak, he created something unusual. It was called Tennis for Two. Instead of a television, the game used a small oscilloscope screen connected to an analog computer. Two players used controllers to hit a glowing dot back and forth across a digital tennis court. Visitors loved it. But here's the surprising part. Higginbotham never imagined it would help inspire an entire entertainment industry. Other developers continued experimenting, leading to games like Spacewar! and eventually the Arcade Era. From a tiny glowing dot came a worldwide gaming revolution. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "What",
+   "start": 0.02,
+   "end": 0.2
+  },
+  {
+   "w": "if",
+   "start": 0.2,
+   "end": 0.34
+  },
+  {
+   "w": "I",
+   "start": 0.34,
+   "end": 0.42
+  },
+  {
+   "w": "told",
+   "start": 0.42,
+   "end": 0.76
+  },
+  {
+   "w": "you",
+   "start": 0.76,
+   "end": 1.1
+  },
+  {
+   "w": "video",
+   "start": 1.1,
+   "end": 1.66
+  },
+  {
+   "w": "games",
+   "start": 1.66,
+   "end": 1.92
+  },
+  {
+   "w": "once",
+   "start": 1.92,
+   "end": 2.3
+  },
+  {
+   "w": "ran",
+   "start": 2.3,
+   "end": 2.58
+  },
+  {
+   "w": "on",
+   "start": 2.58,
+   "end": 2.76
+  },
+  {
+   "w": "a",
+   "start": 2.76,
+   "end": 2.84
+  },
+  {
+   "w": "machine",
+   "start": 2.84,
+   "end": 3.24
+  },
+  {
+   "w": "originally",
+   "start": 3.24,
+   "end": 3.94
+  },
+  {
+   "w": "designed",
+   "start": 3.94,
+   "end": 4.48
+  },
+  {
+   "w": "for",
+   "start": 4.48,
+   "end": 4.74
+  },
+  {
+   "w": "scientific",
+   "start": 4.74,
+   "end": 5.32
+  },
+  {
+   "w": "calculations?",
+   "start": 5.32,
+   "end": 6.16
+  },
+  {
+   "w": "The",
+   "start": 7.56,
+   "end": 7.68
+  },
+  {
+   "w": "story",
+   "start": 7.68,
+   "end": 7.96
+  },
+  {
+   "w": "begins",
+   "start": 7.96,
+   "end": 8.38
+  },
+  {
+   "w": "in",
+   "start": 8.38,
+   "end": 8.64
+  },
+  {
+   "w": "1958",
+   "start": 8.64,
+   "end": 9.58
+  },
+  {
+   "w": "at",
+   "start": 9.58,
+   "end": 10.14
+  },
+  {
+   "w": "Brookhaven",
+   "start": 10.14,
+   "end": 10.7
+  },
+  {
+   "w": "National",
+   "start": 10.7,
+   "end": 11.24
+  },
+  {
+   "w": "Laboratory",
+   "start": 11.24,
+   "end": 11.64
+  },
+  {
+   "w": "in",
+   "start": 11.64,
+   "end": 12.14
+  },
+  {
+   "w": "New",
+   "start": 12.14,
+   "end": 12.34
+  },
+  {
+   "w": "York.",
+   "start": 12.34,
+   "end": 13.12
+  },
+  {
+   "w": "A",
+   "start": 13.42,
+   "end": 13.46
+  },
+  {
+   "w": "physicist",
+   "start": 13.46,
+   "end": 14.02
+  },
+  {
+   "w": "named",
+   "start": 14.02,
+   "end": 14.46
+  },
+  {
+   "w": "William",
+   "start": 14.46,
+   "end": 14.98
+  },
+  {
+   "w": "Higginbotham",
+   "start": 14.98,
+   "end": 15.66
+  },
+  {
+   "w": "wanted",
+   "start": 15.66,
+   "end": 16.12
+  },
+  {
+   "w": "to",
+   "start": 16.12,
+   "end": 16.32
+  },
+  {
+   "w": "make",
+   "start": 16.32,
+   "end": 16.5
+  },
+  {
+   "w": "the",
+   "start": 16.5,
+   "end": 16.72
+  },
+  {
+   "w": "laboratory's",
+   "start": 16.72,
+   "end": 17.36
+  },
+  {
+   "w": "public",
+   "start": 17.36,
+   "end": 17.76
+  },
+  {
+   "w": "exhibition",
+   "start": 17.76,
+   "end": 18.26
+  },
+  {
+   "w": "more",
+   "start": 18.26,
+   "end": 18.78
+  },
+  {
+   "w": "exciting.",
+   "start": 18.78,
+   "end": 19.74
+  },
+  {
+   "w": "So,",
+   "start": 20,
+   "end": 20.52
+  },
+  {
+   "w": "with",
+   "start": 20.52,
+   "end": 20.62
+  },
+  {
+   "w": "help",
+   "start": 20.62,
+   "end": 20.82
+  },
+  {
+   "w": "from",
+   "start": 20.82,
+   "end": 21
+  },
+  {
+   "w": "technician",
+   "start": 21,
+   "end": 21.56
+  },
+  {
+   "w": "Robert",
+   "start": 21.56,
+   "end": 22.04
+  },
+  {
+   "w": "Dvorak,",
+   "start": 22.04,
+   "end": 23.02
+  },
+  {
+   "w": "he",
+   "start": 23.02,
+   "end": 23.12
+  },
+  {
+   "w": "created",
+   "start": 23.12,
+   "end": 23.52
+  },
+  {
+   "w": "something",
+   "start": 23.52,
+   "end": 23.98
+  },
+  {
+   "w": "unusual.",
+   "start": 23.98,
+   "end": 24.62
+  },
+  {
+   "w": "It",
+   "start": 25.44,
+   "end": 25.56
+  },
+  {
+   "w": "was",
+   "start": 25.56,
+   "end": 25.72
+  },
+  {
+   "w": "called",
+   "start": 25.72,
+   "end": 26.18
+  },
+  {
+   "w": "Tennis",
+   "start": 26.18,
+   "end": 26.9
+  },
+  {
+   "w": "for",
+   "start": 26.9,
+   "end": 27.2
+  },
+  {
+   "w": "Two.",
+   "start": 27.2,
+   "end": 27.44
+  },
+  {
+   "w": "Instead",
+   "start": 28.5,
+   "end": 28.7
+  },
+  {
+   "w": "of",
+   "start": 28.7,
+   "end": 28.86
+  },
+  {
+   "w": "a",
+   "start": 28.86,
+   "end": 28.96
+  },
+  {
+   "w": "television,",
+   "start": 28.96,
+   "end": 29.8
+  },
+  {
+   "w": "the",
+   "start": 29.8,
+   "end": 29.84
+  },
+  {
+   "w": "game",
+   "start": 29.84,
+   "end": 30.06
+  },
+  {
+   "w": "used",
+   "start": 30.06,
+   "end": 30.4
+  },
+  {
+   "w": "a",
+   "start": 30.4,
+   "end": 30.54
+  },
+  {
+   "w": "small",
+   "start": 30.54,
+   "end": 30.94
+  },
+  {
+   "w": "oscilloscope",
+   "start": 30.94,
+   "end": 31.58
+  },
+  {
+   "w": "screen",
+   "start": 31.58,
+   "end": 32.06
+  },
+  {
+   "w": "connected",
+   "start": 32.06,
+   "end": 32.52
+  },
+  {
+   "w": "to",
+   "start": 32.52,
+   "end": 32.84
+  },
+  {
+   "w": "an",
+   "start": 32.84,
+   "end": 33
+  },
+  {
+   "w": "analog",
+   "start": 33,
+   "end": 33.36
+  },
+  {
+   "w": "computer.",
+   "start": 33.36,
+   "end": 34.52
+  },
+  {
+   "w": "Two",
+   "start": 34.88,
+   "end": 35.04
+  },
+  {
+   "w": "players",
+   "start": 35.04,
+   "end": 35.52
+  },
+  {
+   "w": "used",
+   "start": 35.52,
+   "end": 35.86
+  },
+  {
+   "w": "controllers",
+   "start": 35.86,
+   "end": 36.44
+  },
+  {
+   "w": "to",
+   "start": 36.44,
+   "end": 36.7
+  },
+  {
+   "w": "hit",
+   "start": 36.7,
+   "end": 36.88
+  },
+  {
+   "w": "a",
+   "start": 36.88,
+   "end": 37.04
+  },
+  {
+   "w": "glowing",
+   "start": 37.04,
+   "end": 37.42
+  },
+  {
+   "w": "dot",
+   "start": 37.42,
+   "end": 37.8
+  },
+  {
+   "w": "back",
+   "start": 37.8,
+   "end": 38.16
+  },
+  {
+   "w": "and",
+   "start": 38.16,
+   "end": 38.3
+  },
+  {
+   "w": "forth",
+   "start": 38.3,
+   "end": 38.66
+  },
+  {
+   "w": "across",
+   "start": 38.66,
+   "end": 38.98
+  },
+  {
+   "w": "a",
+   "start": 38.98,
+   "end": 39.2
+  },
+  {
+   "w": "digital",
+   "start": 39.2,
+   "end": 39.6
+  },
+  {
+   "w": "tennis",
+   "start": 39.6,
+   "end": 39.98
+  },
+  {
+   "w": "court.",
+   "start": 39.98,
+   "end": 40.8
+  },
+  {
+   "w": "Visitors",
+   "start": 41.16,
+   "end": 41.54
+  },
+  {
+   "w": "loved",
+   "start": 41.54,
+   "end": 42.08
+  },
+  {
+   "w": "it.",
+   "start": 42.08,
+   "end": 42.8
+  },
+  {
+   "w": "But",
+   "start": 43.06,
+   "end": 43.18
+  },
+  {
+   "w": "here's",
+   "start": 43.18,
+   "end": 43.4
+  },
+  {
+   "w": "the",
+   "start": 43.4,
+   "end": 43.54
+  },
+  {
+   "w": "surprising",
+   "start": 43.54,
+   "end": 44.02
+  },
+  {
+   "w": "part.",
+   "start": 44.02,
+   "end": 44.88
+  },
+  {
+   "w": "Higginbotham",
+   "start": 45.06,
+   "end": 45.58
+  },
+  {
+   "w": "never",
+   "start": 45.58,
+   "end": 46
+  },
+  {
+   "w": "imagined",
+   "start": 46,
+   "end": 46.52
+  },
+  {
+   "w": "it",
+   "start": 46.52,
+   "end": 46.72
+  },
+  {
+   "w": "would",
+   "start": 46.72,
+   "end": 46.84
+  },
+  {
+   "w": "help",
+   "start": 46.84,
+   "end": 47.06
+  },
+  {
+   "w": "inspire",
+   "start": 47.06,
+   "end": 47.58
+  },
+  {
+   "w": "an",
+   "start": 47.58,
+   "end": 47.84
+  },
+  {
+   "w": "entire",
+   "start": 47.84,
+   "end": 48.34
+  },
+  {
+   "w": "entertainment",
+   "start": 48.34,
+   "end": 49.02
+  },
+  {
+   "w": "industry.",
+   "start": 49.02,
+   "end": 50.14
+  },
+  {
+   "w": "Other",
+   "start": 50.42,
+   "end": 50.58
+  },
+  {
+   "w": "developers",
+   "start": 50.58,
+   "end": 51.12
+  },
+  {
+   "w": "continued",
+   "start": 51.12,
+   "end": 51.68
+  },
+  {
+   "w": "experimenting,",
+   "start": 51.68,
+   "end": 52.9
+  },
+  {
+   "w": "leading",
+   "start": 52.9,
+   "end": 53.02
+  },
+  {
+   "w": "to",
+   "start": 53.02,
+   "end": 53.22
+  },
+  {
+   "w": "games",
+   "start": 53.22,
+   "end": 53.48
+  },
+  {
+   "w": "like",
+   "start": 53.48,
+   "end": 53.8
+  },
+  {
+   "w": "Spacewar!",
+   "start": 53.8,
+   "end": 54.56
+  },
+  {
+   "w": "and",
+   "start": 54.56,
+   "end": 55.08
+  },
+  {
+   "w": "eventually",
+   "start": 55.08,
+   "end": 55.5
+  },
+  {
+   "w": "the",
+   "start": 55.5,
+   "end": 55.96
+  },
+  {
+   "w": "Arcade",
+   "start": 55.96,
+   "end": 56.52
+  },
+  {
+   "w": "Era.",
+   "start": 56.52,
+   "end": 57.28
+  },
+  {
+   "w": "From",
+   "start": 57.6,
+   "end": 57.72
+  },
+  {
+   "w": "a",
+   "start": 57.72,
+   "end": 57.86
+  },
+  {
+   "w": "tiny",
+   "start": 57.86,
+   "end": 58.32
+  },
+  {
+   "w": "glowing",
+   "start": 58.32,
+   "end": 58.78
+  },
+  {
+   "w": "dot",
+   "start": 58.78,
+   "end": 59.24
+  },
+  {
+   "w": "came",
+   "start": 59.24,
+   "end": 59.7
+  },
+  {
+   "w": "a",
+   "start": 59.7,
+   "end": 59.9
+  },
+  {
+   "w": "worldwide",
+   "start": 59.9,
+   "end": 60.72
+  },
+  {
+   "w": "gaming",
+   "start": 60.72,
+   "end": 61.34
+  },
+  {
+   "w": "revolution.",
+   "start": 61.34,
+   "end": 62.44
+  },
+  {
+   "w": "Every",
+   "start": 63.22,
+   "end": 63.48
+  },
+  {
+   "w": "legend",
+   "start": 63.48,
+   "end": 63.82
+  },
+  {
+   "w": "has",
+   "start": 63.82,
+   "end": 64.36
+  },
+  {
+   "w": "a",
+   "start": 64.36,
+   "end": 64.48
+  },
+  {
+   "w": "beginning.",
+   "start": 64.48,
+   "end": 65.26
+  }
+ ]
+}
