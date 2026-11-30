@@ -1,0 +1,666 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "Imagine competing in a sporting event where winners became legends, thousands of years before modern sports even existed. This is how the Olympic Games started. Around 776 BC, the first recorded Olympic Games took place in Olympia, ancient Greece. But here's something surprising. These games weren't just about winning medals. They were held as part of a religious festival honoring Zeus, the king of the Greek gods. Athletes traveled from different Greek communities to compete in events like running. And unlike today's Olympics, winners didn't receive gold medals. They were crowned with olive wreaths. The ancient games continued for centuries before eventually ending in the Roman era. Then, in 1896, the modern Olympic Games returned in Athens, Greece. From an ancient sporting festival to a worldwide event. Every legend has a beginning",
+ "words": [
+  {
+   "w": "Imagine",
+   "start": 0.02,
+   "end": 0.42
+  },
+  {
+   "w": "competing",
+   "start": 0.42,
+   "end": 0.96
+  },
+  {
+   "w": "in",
+   "start": 0.96,
+   "end": 1.16
+  },
+  {
+   "w": "a",
+   "start": 1.16,
+   "end": 1.26
+  },
+  {
+   "w": "sporting",
+   "start": 1.26,
+   "end": 1.72
+  },
+  {
+   "w": "event",
+   "start": 1.72,
+   "end": 2.02
+  },
+  {
+   "w": "where",
+   "start": 2.02,
+   "end": 2.36
+  },
+  {
+   "w": "winners",
+   "start": 2.36,
+   "end": 2.72
+  },
+  {
+   "w": "became",
+   "start": 2.72,
+   "end": 3.22
+  },
+  {
+   "w": "legends,",
+   "start": 3.22,
+   "end": 4.48
+  },
+  {
+   "w": "thousands",
+   "start": 4.6,
+   "end": 5
+  },
+  {
+   "w": "of",
+   "start": 5,
+   "end": 5.26
+  },
+  {
+   "w": "years",
+   "start": 5.26,
+   "end": 5.56
+  },
+  {
+   "w": "before",
+   "start": 5.56,
+   "end": 5.94
+  },
+  {
+   "w": "modern",
+   "start": 5.94,
+   "end": 6.32
+  },
+  {
+   "w": "sports",
+   "start": 6.32,
+   "end": 6.78
+  },
+  {
+   "w": "even",
+   "start": 6.78,
+   "end": 7.08
+  },
+  {
+   "w": "existed.",
+   "start": 7.08,
+   "end": 8.04
+  },
+  {
+   "w": "This",
+   "start": 8.28,
+   "end": 8.58
+  },
+  {
+   "w": "is",
+   "start": 8.58,
+   "end": 9.02
+  },
+  {
+   "w": "how",
+   "start": 9.02,
+   "end": 9.18
+  },
+  {
+   "w": "the",
+   "start": 9.18,
+   "end": 9.38
+  },
+  {
+   "w": "Olympic",
+   "start": 9.38,
+   "end": 9.92
+  },
+  {
+   "w": "Games",
+   "start": 9.92,
+   "end": 10.3
+  },
+  {
+   "w": "started.",
+   "start": 10.3,
+   "end": 10.78
+  },
+  {
+   "w": "Around",
+   "start": 11.92,
+   "end": 12.24
+  },
+  {
+   "w": "776",
+   "start": 12.24,
+   "end": 13.36
+  },
+  {
+   "w": "BC,",
+   "start": 13.36,
+   "end": 14.26
+  },
+  {
+   "w": "the",
+   "start": 14.26,
+   "end": 14.34
+  },
+  {
+   "w": "first",
+   "start": 14.34,
+   "end": 14.66
+  },
+  {
+   "w": "recorded",
+   "start": 14.66,
+   "end": 15.14
+  },
+  {
+   "w": "Olympic",
+   "start": 15.14,
+   "end": 15.62
+  },
+  {
+   "w": "Games",
+   "start": 15.62,
+   "end": 15.94
+  },
+  {
+   "w": "took",
+   "start": 15.94,
+   "end": 16.2
+  },
+  {
+   "w": "place",
+   "start": 16.2,
+   "end": 16.58
+  },
+  {
+   "w": "in",
+   "start": 16.58,
+   "end": 16.86
+  },
+  {
+   "w": "Olympia,",
+   "start": 16.86,
+   "end": 17.58
+  },
+  {
+   "w": "ancient",
+   "start": 17.58,
+   "end": 17.92
+  },
+  {
+   "w": "Greece.",
+   "start": 17.92,
+   "end": 18.32
+  },
+  {
+   "w": "But",
+   "start": 19.12,
+   "end": 19.24
+  },
+  {
+   "w": "here's",
+   "start": 19.24,
+   "end": 19.46
+  },
+  {
+   "w": "something",
+   "start": 19.46,
+   "end": 19.76
+  },
+  {
+   "w": "surprising.",
+   "start": 19.76,
+   "end": 20.76
+  },
+  {
+   "w": "These",
+   "start": 20.98,
+   "end": 21.18
+  },
+  {
+   "w": "games",
+   "start": 21.18,
+   "end": 21.46
+  },
+  {
+   "w": "weren't",
+   "start": 21.46,
+   "end": 21.8
+  },
+  {
+   "w": "just",
+   "start": 21.8,
+   "end": 22.16
+  },
+  {
+   "w": "about",
+   "start": 22.16,
+   "end": 22.48
+  },
+  {
+   "w": "winning",
+   "start": 22.48,
+   "end": 22.84
+  },
+  {
+   "w": "medals.",
+   "start": 22.84,
+   "end": 23.18
+  },
+  {
+   "w": "They",
+   "start": 23.92,
+   "end": 24.02
+  },
+  {
+   "w": "were",
+   "start": 24.02,
+   "end": 24.16
+  },
+  {
+   "w": "held",
+   "start": 24.16,
+   "end": 24.46
+  },
+  {
+   "w": "as",
+   "start": 24.46,
+   "end": 24.68
+  },
+  {
+   "w": "part",
+   "start": 24.68,
+   "end": 24.94
+  },
+  {
+   "w": "of",
+   "start": 24.94,
+   "end": 25.06
+  },
+  {
+   "w": "a",
+   "start": 25.06,
+   "end": 25.16
+  },
+  {
+   "w": "religious",
+   "start": 25.16,
+   "end": 25.58
+  },
+  {
+   "w": "festival",
+   "start": 25.58,
+   "end": 26.1
+  },
+  {
+   "w": "honoring",
+   "start": 26.1,
+   "end": 26.7
+  },
+  {
+   "w": "Zeus,",
+   "start": 26.7,
+   "end": 27.76
+  },
+  {
+   "w": "the",
+   "start": 27.76,
+   "end": 27.84
+  },
+  {
+   "w": "king",
+   "start": 27.84,
+   "end": 28.14
+  },
+  {
+   "w": "of",
+   "start": 28.14,
+   "end": 28.42
+  },
+  {
+   "w": "the",
+   "start": 28.42,
+   "end": 28.52
+  },
+  {
+   "w": "Greek",
+   "start": 28.52,
+   "end": 28.86
+  },
+  {
+   "w": "gods.",
+   "start": 28.86,
+   "end": 29.22
+  },
+  {
+   "w": "Athletes",
+   "start": 30.32,
+   "end": 30.7
+  },
+  {
+   "w": "traveled",
+   "start": 30.7,
+   "end": 31.04
+  },
+  {
+   "w": "from",
+   "start": 31.04,
+   "end": 31.3
+  },
+  {
+   "w": "different",
+   "start": 31.3,
+   "end": 31.72
+  },
+  {
+   "w": "Greek",
+   "start": 31.72,
+   "end": 32.04
+  },
+  {
+   "w": "communities",
+   "start": 32.04,
+   "end": 32.54
+  },
+  {
+   "w": "to",
+   "start": 32.54,
+   "end": 32.84
+  },
+  {
+   "w": "compete",
+   "start": 32.84,
+   "end": 33.2
+  },
+  {
+   "w": "in",
+   "start": 33.2,
+   "end": 33.4
+  },
+  {
+   "w": "events",
+   "start": 33.4,
+   "end": 33.76
+  },
+  {
+   "w": "like",
+   "start": 33.76,
+   "end": 34.12
+  },
+  {
+   "w": "running.",
+   "start": 34.12,
+   "end": 34.94
+  },
+  {
+   "w": "And",
+   "start": 35.26,
+   "end": 35.4
+  },
+  {
+   "w": "unlike",
+   "start": 35.4,
+   "end": 35.72
+  },
+  {
+   "w": "today's",
+   "start": 35.72,
+   "end": 36.22
+  },
+  {
+   "w": "Olympics,",
+   "start": 36.22,
+   "end": 37.16
+  },
+  {
+   "w": "winners",
+   "start": 37.16,
+   "end": 37.36
+  },
+  {
+   "w": "didn't",
+   "start": 37.36,
+   "end": 37.92
+  },
+  {
+   "w": "receive",
+   "start": 37.92,
+   "end": 38.38
+  },
+  {
+   "w": "gold",
+   "start": 38.38,
+   "end": 38.9
+  },
+  {
+   "w": "medals.",
+   "start": 38.9,
+   "end": 39.24
+  },
+  {
+   "w": "They",
+   "start": 39.94,
+   "end": 40.04
+  },
+  {
+   "w": "were",
+   "start": 40.04,
+   "end": 40.16
+  },
+  {
+   "w": "crowned",
+   "start": 40.16,
+   "end": 40.7
+  },
+  {
+   "w": "with",
+   "start": 40.7,
+   "end": 40.96
+  },
+  {
+   "w": "olive",
+   "start": 40.96,
+   "end": 41.42
+  },
+  {
+   "w": "wreaths.",
+   "start": 41.42,
+   "end": 42.44
+  },
+  {
+   "w": "The",
+   "start": 42.86,
+   "end": 42.98
+  },
+  {
+   "w": "ancient",
+   "start": 42.98,
+   "end": 43.36
+  },
+  {
+   "w": "games",
+   "start": 43.36,
+   "end": 43.66
+  },
+  {
+   "w": "continued",
+   "start": 43.66,
+   "end": 44.16
+  },
+  {
+   "w": "for",
+   "start": 44.16,
+   "end": 44.36
+  },
+  {
+   "w": "centuries",
+   "start": 44.36,
+   "end": 44.96
+  },
+  {
+   "w": "before",
+   "start": 44.96,
+   "end": 45.52
+  },
+  {
+   "w": "eventually",
+   "start": 45.52,
+   "end": 46.14
+  },
+  {
+   "w": "ending",
+   "start": 46.14,
+   "end": 46.58
+  },
+  {
+   "w": "in",
+   "start": 46.58,
+   "end": 46.86
+  },
+  {
+   "w": "the",
+   "start": 46.86,
+   "end": 47
+  },
+  {
+   "w": "Roman",
+   "start": 47,
+   "end": 47.3
+  },
+  {
+   "w": "era.",
+   "start": 47.3,
+   "end": 48.08
+  },
+  {
+   "w": "Then,",
+   "start": 48.38,
+   "end": 48.64
+  },
+  {
+   "w": "in",
+   "start": 48.64,
+   "end": 49.04
+  },
+  {
+   "w": "1896,",
+   "start": 49.04,
+   "end": 50.58
+  },
+  {
+   "w": "the",
+   "start": 50.58,
+   "end": 50.7
+  },
+  {
+   "w": "modern",
+   "start": 50.7,
+   "end": 51.08
+  },
+  {
+   "w": "Olympic",
+   "start": 51.08,
+   "end": 51.52
+  },
+  {
+   "w": "Games",
+   "start": 51.52,
+   "end": 51.9
+  },
+  {
+   "w": "returned",
+   "start": 51.9,
+   "end": 52.42
+  },
+  {
+   "w": "in",
+   "start": 52.42,
+   "end": 52.74
+  },
+  {
+   "w": "Athens,",
+   "start": 52.74,
+   "end": 53.42
+  },
+  {
+   "w": "Greece.",
+   "start": 53.42,
+   "end": 53.76
+  },
+  {
+   "w": "From",
+   "start": 54.82,
+   "end": 54.96
+  },
+  {
+   "w": "an",
+   "start": 54.96,
+   "end": 55.16
+  },
+  {
+   "w": "ancient",
+   "start": 55.16,
+   "end": 55.66
+  },
+  {
+   "w": "sporting",
+   "start": 55.66,
+   "end": 56.14
+  },
+  {
+   "w": "festival",
+   "start": 56.14,
+   "end": 56.64
+  },
+  {
+   "w": "to",
+   "start": 56.64,
+   "end": 57.14
+  },
+  {
+   "w": "a",
+   "start": 57.14,
+   "end": 57.32
+  },
+  {
+   "w": "worldwide",
+   "start": 57.32,
+   "end": 57.96
+  },
+  {
+   "w": "event.",
+   "start": 57.96,
+   "end": 58.54
+  },
+  {
+   "w": "Every",
+   "start": 59.68,
+   "end": 59.86
+  },
+  {
+   "w": "legend",
+   "start": 59.86,
+   "end": 60.2
+  },
+  {
+   "w": "has",
+   "start": 60.2,
+   "end": 60.78
+  },
+  {
+   "w": "a",
+   "start": 60.78,
+   "end": 60.9
+  },
+  {
+   "w": "beginning",
+   "start": 60.9,
+   "end": 61.24
+  }
+ ]
+}

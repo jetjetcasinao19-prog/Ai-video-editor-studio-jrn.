@@ -83,6 +83,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2026-12-24 Thu | 8:00 PM | Fri Dec 25, 9:00 AM | How it Started | TikTok | Insulin's first patient was just 14 | content/posts/2026-11-30-insulin-ottomanvox.md | ready |
 | 2026-12-25 Fri | 7:00 PM | Sat Dec 26, 8:00 AM | How it Started | Instagram Reels | Its first patient was 14 | content/posts/2026-11-30-insulin-ottomanvox.md | ready |
 | 2026-12-25 Fri | 8:00 PM | Sat Dec 26, 9:00 AM | How it Started | Facebook Reels | How insulin started: four names, one breakthrough in Toronto | content/posts/2026-11-30-insulin-ottomanvox.md | ready |
+| 2026-12-26 Sat | 7:00 PM | Sun Dec 27, 8:00 AM | How it Started | YouTube Shorts | The First Olympic Games Had No Gold Medals (776 BC) | content/posts/2026-11-30-olympics-ottomanvox.md | ready |
+| 2026-12-26 Sat | 8:00 PM | Sun Dec 27, 9:00 AM | How it Started | TikTok | The prize? An olive wreath, not gold | content/posts/2026-11-30-olympics-ottomanvox.md | ready |
+| 2026-12-27 Sun | 7:00 PM | Mon Dec 28, 8:00 AM | How it Started | Instagram Reels | NO GOLD. JUST OLIVES. | content/posts/2026-11-30-olympics-ottomanvox.md | ready |
+| 2026-12-27 Sun | 8:00 PM | Mon Dec 28, 9:00 AM | How it Started | Facebook Reels | The first recorded Games in 776 BC gave winners olive wreaths, not gold | content/posts/2026-11-30-olympics-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the
