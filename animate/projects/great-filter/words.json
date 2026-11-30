@@ -1,0 +1,631 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "What if there's a reason we haven't discovered intelligent life beyond Earth? Scientists have explored a frightening possibility called the Great Filter Theory. It suggests that somewhere between the birth of life and the rise of advanced civilizations, there may be an almost impossible barrier. Perhaps creating simple life is extremely rare. Perhaps intelligent beings struggle to survive their own technological progress. Or perhaps civilizations disappear before they can explore the stars. But here's the biggest mystery. Has humanity already passed this barrier? Or is the greatest challenge still waiting ahead? Nobody knows. The universe may be filled with possibilities, but the Great Filter asks one terrifying question. What if most civilizations never make it far enough to be discovered? Every legend has a beginning.",
+ "words": [
+  {
+   "w": "What",
+   "start": 0.02,
+   "end": 0.22
+  },
+  {
+   "w": "if",
+   "start": 0.22,
+   "end": 0.38
+  },
+  {
+   "w": "there's",
+   "start": 0.38,
+   "end": 0.54
+  },
+  {
+   "w": "a",
+   "start": 0.54,
+   "end": 0.72
+  },
+  {
+   "w": "reason",
+   "start": 0.72,
+   "end": 1.1
+  },
+  {
+   "w": "we",
+   "start": 1.1,
+   "end": 1.46
+  },
+  {
+   "w": "haven't",
+   "start": 1.46,
+   "end": 1.74
+  },
+  {
+   "w": "discovered",
+   "start": 1.74,
+   "end": 2.18
+  },
+  {
+   "w": "intelligent",
+   "start": 2.18,
+   "end": 2.72
+  },
+  {
+   "w": "life",
+   "start": 2.72,
+   "end": 3.12
+  },
+  {
+   "w": "beyond",
+   "start": 3.12,
+   "end": 3.6
+  },
+  {
+   "w": "Earth?",
+   "start": 3.6,
+   "end": 4.56
+  },
+  {
+   "w": "Scientists",
+   "start": 5.14,
+   "end": 5.5
+  },
+  {
+   "w": "have",
+   "start": 5.5,
+   "end": 5.84
+  },
+  {
+   "w": "explored",
+   "start": 5.84,
+   "end": 6.28
+  },
+  {
+   "w": "a",
+   "start": 6.28,
+   "end": 6.54
+  },
+  {
+   "w": "frightening",
+   "start": 6.54,
+   "end": 7.08
+  },
+  {
+   "w": "possibility",
+   "start": 7.08,
+   "end": 7.76
+  },
+  {
+   "w": "called",
+   "start": 7.76,
+   "end": 8.62
+  },
+  {
+   "w": "the",
+   "start": 8.62,
+   "end": 8.88
+  },
+  {
+   "w": "Great",
+   "start": 8.88,
+   "end": 9.34
+  },
+  {
+   "w": "Filter",
+   "start": 9.34,
+   "end": 9.9
+  },
+  {
+   "w": "Theory.",
+   "start": 9.9,
+   "end": 10.36
+  },
+  {
+   "w": "It",
+   "start": 11.32,
+   "end": 11.44
+  },
+  {
+   "w": "suggests",
+   "start": 11.44,
+   "end": 11.92
+  },
+  {
+   "w": "that",
+   "start": 11.92,
+   "end": 12.2
+  },
+  {
+   "w": "somewhere",
+   "start": 12.2,
+   "end": 12.62
+  },
+  {
+   "w": "between",
+   "start": 12.62,
+   "end": 13.04
+  },
+  {
+   "w": "the",
+   "start": 13.04,
+   "end": 13.3
+  },
+  {
+   "w": "birth",
+   "start": 13.3,
+   "end": 13.64
+  },
+  {
+   "w": "of",
+   "start": 13.64,
+   "end": 13.78
+  },
+  {
+   "w": "life",
+   "start": 13.78,
+   "end": 14.14
+  },
+  {
+   "w": "and",
+   "start": 14.14,
+   "end": 14.6
+  },
+  {
+   "w": "the",
+   "start": 14.6,
+   "end": 14.74
+  },
+  {
+   "w": "rise",
+   "start": 14.74,
+   "end": 15.08
+  },
+  {
+   "w": "of",
+   "start": 15.08,
+   "end": 15.24
+  },
+  {
+   "w": "advanced",
+   "start": 15.24,
+   "end": 15.72
+  },
+  {
+   "w": "civilizations,",
+   "start": 15.72,
+   "end": 16.94
+  },
+  {
+   "w": "there",
+   "start": 17.2,
+   "end": 17.34
+  },
+  {
+   "w": "may",
+   "start": 17.34,
+   "end": 17.56
+  },
+  {
+   "w": "be",
+   "start": 17.56,
+   "end": 17.76
+  },
+  {
+   "w": "an",
+   "start": 17.76,
+   "end": 18.02
+  },
+  {
+   "w": "almost",
+   "start": 18.02,
+   "end": 18.56
+  },
+  {
+   "w": "impossible",
+   "start": 18.56,
+   "end": 19.4
+  },
+  {
+   "w": "barrier.",
+   "start": 19.4,
+   "end": 19.92
+  },
+  {
+   "w": "Perhaps",
+   "start": 21,
+   "end": 21.28
+  },
+  {
+   "w": "creating",
+   "start": 21.28,
+   "end": 21.72
+  },
+  {
+   "w": "simple",
+   "start": 21.72,
+   "end": 22.2
+  },
+  {
+   "w": "life",
+   "start": 22.2,
+   "end": 22.64
+  },
+  {
+   "w": "is",
+   "start": 22.64,
+   "end": 22.86
+  },
+  {
+   "w": "extremely",
+   "start": 22.86,
+   "end": 23.54
+  },
+  {
+   "w": "rare.",
+   "start": 23.54,
+   "end": 24.44
+  },
+  {
+   "w": "Perhaps",
+   "start": 24.86,
+   "end": 25.18
+  },
+  {
+   "w": "intelligent",
+   "start": 25.18,
+   "end": 25.82
+  },
+  {
+   "w": "beings",
+   "start": 25.82,
+   "end": 26.34
+  },
+  {
+   "w": "struggle",
+   "start": 26.34,
+   "end": 26.88
+  },
+  {
+   "w": "to",
+   "start": 26.88,
+   "end": 27.1
+  },
+  {
+   "w": "survive",
+   "start": 27.1,
+   "end": 27.56
+  },
+  {
+   "w": "their",
+   "start": 27.56,
+   "end": 27.82
+  },
+  {
+   "w": "own",
+   "start": 27.82,
+   "end": 28.14
+  },
+  {
+   "w": "technological",
+   "start": 28.14,
+   "end": 28.94
+  },
+  {
+   "w": "progress.",
+   "start": 28.94,
+   "end": 29.98
+  },
+  {
+   "w": "Or",
+   "start": 30.38,
+   "end": 30.48
+  },
+  {
+   "w": "perhaps",
+   "start": 30.48,
+   "end": 31
+  },
+  {
+   "w": "civilizations",
+   "start": 31,
+   "end": 31.64
+  },
+  {
+   "w": "disappear",
+   "start": 31.64,
+   "end": 32.62
+  },
+  {
+   "w": "before",
+   "start": 32.62,
+   "end": 33.52
+  },
+  {
+   "w": "they",
+   "start": 33.52,
+   "end": 33.84
+  },
+  {
+   "w": "can",
+   "start": 33.84,
+   "end": 34
+  },
+  {
+   "w": "explore",
+   "start": 34,
+   "end": 34.48
+  },
+  {
+   "w": "the",
+   "start": 34.48,
+   "end": 34.72
+  },
+  {
+   "w": "stars.",
+   "start": 34.72,
+   "end": 35.62
+  },
+  {
+   "w": "But",
+   "start": 36.24,
+   "end": 36.36
+  },
+  {
+   "w": "here's",
+   "start": 36.36,
+   "end": 36.78
+  },
+  {
+   "w": "the",
+   "start": 36.78,
+   "end": 36.92
+  },
+  {
+   "w": "biggest",
+   "start": 36.92,
+   "end": 37.36
+  },
+  {
+   "w": "mystery.",
+   "start": 37.36,
+   "end": 38.38
+  },
+  {
+   "w": "Has",
+   "start": 38.86,
+   "end": 39
+  },
+  {
+   "w": "humanity",
+   "start": 39,
+   "end": 39.56
+  },
+  {
+   "w": "already",
+   "start": 39.56,
+   "end": 40.28
+  },
+  {
+   "w": "passed",
+   "start": 40.28,
+   "end": 40.88
+  },
+  {
+   "w": "this",
+   "start": 40.88,
+   "end": 41.22
+  },
+  {
+   "w": "barrier?",
+   "start": 41.22,
+   "end": 42.08
+  },
+  {
+   "w": "Or",
+   "start": 42.46,
+   "end": 42.62
+  },
+  {
+   "w": "is",
+   "start": 42.62,
+   "end": 42.76
+  },
+  {
+   "w": "the",
+   "start": 42.76,
+   "end": 42.9
+  },
+  {
+   "w": "greatest",
+   "start": 42.9,
+   "end": 43.3
+  },
+  {
+   "w": "challenge",
+   "start": 43.3,
+   "end": 43.94
+  },
+  {
+   "w": "still",
+   "start": 43.94,
+   "end": 44.46
+  },
+  {
+   "w": "waiting",
+   "start": 44.46,
+   "end": 44.86
+  },
+  {
+   "w": "ahead?",
+   "start": 44.86,
+   "end": 45.78
+  },
+  {
+   "w": "Nobody",
+   "start": 46.3,
+   "end": 46.56
+  },
+  {
+   "w": "knows.",
+   "start": 46.56,
+   "end": 47.48
+  },
+  {
+   "w": "The",
+   "start": 47.84,
+   "end": 47.98
+  },
+  {
+   "w": "universe",
+   "start": 47.98,
+   "end": 48.44
+  },
+  {
+   "w": "may",
+   "start": 48.44,
+   "end": 48.74
+  },
+  {
+   "w": "be",
+   "start": 48.74,
+   "end": 48.82
+  },
+  {
+   "w": "filled",
+   "start": 48.82,
+   "end": 49.3
+  },
+  {
+   "w": "with",
+   "start": 49.3,
+   "end": 49.54
+  },
+  {
+   "w": "possibilities,",
+   "start": 49.54,
+   "end": 50.66
+  },
+  {
+   "w": "but",
+   "start": 51.02,
+   "end": 51.14
+  },
+  {
+   "w": "the",
+   "start": 51.14,
+   "end": 51.32
+  },
+  {
+   "w": "Great",
+   "start": 51.32,
+   "end": 51.6
+  },
+  {
+   "w": "Filter",
+   "start": 51.6,
+   "end": 51.94
+  },
+  {
+   "w": "asks",
+   "start": 51.94,
+   "end": 52.58
+  },
+  {
+   "w": "one",
+   "start": 52.58,
+   "end": 53.02
+  },
+  {
+   "w": "terrifying",
+   "start": 53.02,
+   "end": 53.84
+  },
+  {
+   "w": "question.",
+   "start": 53.84,
+   "end": 54.36
+  },
+  {
+   "w": "What",
+   "start": 55.34,
+   "end": 55.44
+  },
+  {
+   "w": "if",
+   "start": 55.44,
+   "end": 55.64
+  },
+  {
+   "w": "most",
+   "start": 55.64,
+   "end": 56.08
+  },
+  {
+   "w": "civilizations",
+   "start": 56.08,
+   "end": 56.76
+  },
+  {
+   "w": "never",
+   "start": 56.76,
+   "end": 57.66
+  },
+  {
+   "w": "make",
+   "start": 57.66,
+   "end": 57.96
+  },
+  {
+   "w": "it",
+   "start": 57.96,
+   "end": 58.08
+  },
+  {
+   "w": "far",
+   "start": 58.08,
+   "end": 58.34
+  },
+  {
+   "w": "enough",
+   "start": 58.34,
+   "end": 58.72
+  },
+  {
+   "w": "to",
+   "start": 58.72,
+   "end": 59.2
+  },
+  {
+   "w": "be",
+   "start": 59.2,
+   "end": 59.32
+  },
+  {
+   "w": "discovered?",
+   "start": 59.32,
+   "end": 59.98
+  },
+  {
+   "w": "Every",
+   "start": 62.06,
+   "end": 62.24
+  },
+  {
+   "w": "legend",
+   "start": 62.24,
+   "end": 62.62
+  },
+  {
+   "w": "has",
+   "start": 62.62,
+   "end": 63.26
+  },
+  {
+   "w": "a",
+   "start": 63.26,
+   "end": 63.46
+  },
+  {
+   "w": "beginning.",
+   "start": 63.46,
+   "end": 63.76
+  }
+ ]
+}

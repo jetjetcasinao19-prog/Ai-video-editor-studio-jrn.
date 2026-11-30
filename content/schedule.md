@@ -147,6 +147,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2027-01-25 Mon | 8:00 PM | Tue Jan 26, 9:00 AM | How it Started | TikTok | Billions of galaxies... so where is everybody? | content/posts/2026-11-30-fermi-paradox-ottomanvox.md | ready |
 | 2027-01-26 Tue | 7:00 PM | Wed Jan 27, 8:00 AM | How it Started | Instagram Reels | "Where is everybody?" | content/posts/2026-11-30-fermi-paradox-ottomanvox.md | ready |
 | 2027-01-26 Tue | 8:00 PM | Wed Jan 27, 9:00 AM | How it Started | Facebook Reels | Where is everybody? The Fermi Paradox, explained | content/posts/2026-11-30-fermi-paradox-ottomanvox.md | ready |
+| 2027-01-27 Wed | 7:00 PM | Thu Jan 28, 8:00 AM | How it Started | YouTube Shorts | The Great Filter: Why Is Space So Silent? | content/posts/2026-11-30-great-filter-ottomanvox.md | ready |
+| 2027-01-27 Wed | 8:00 PM | Thu Jan 28, 9:00 AM | How it Started | TikTok | Why is space so silent? The Great Filter idea | content/posts/2026-11-30-great-filter-ottomanvox.md | ready |
+| 2027-01-28 Thu | 7:00 PM | Fri Jan 29, 8:00 AM | How it Started | Instagram Reels | Why is space so SILENT? | content/posts/2026-11-30-great-filter-ottomanvox.md | ready |
+| 2027-01-28 Thu | 8:00 PM | Fri Jan 29, 9:00 AM | How it Started | Facebook Reels | The Great Filter: is the hardest step behind us or ahead? | content/posts/2026-11-30-great-filter-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the
