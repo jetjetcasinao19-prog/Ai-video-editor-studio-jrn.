@@ -1,14 +1,16 @@
 ---
 name: animated-short
-description: Turn a voice-over (or just a script) into a 2D animated short drawn entirely in code (no stock footage, no AI images) — every frame painted on a canvas, synced word-by-word to the voice, with a generated soundtrack, sound effects, post copy and a schedule row. ALWAYS use when the owner says "edit this in 2D(OTTOMAN)", "edit this in 2D(INKBLOT)" or "edit this in 2D (<style>)" (any spacing or capitals, e.g. "edit this in 2d inkblot"), and when the owner sends a voice-over (mp3/wav) or a script and asks for an animated video, a cartoon, a "2D animated short", a psychology explainer, or a video "written from code". Styles: OTTOMAN (Ottoman miniature painting — history/origins), INKBLOT (Rorschach case file — psychology).
+description: Turn a voice-over (or just a script) into a 2D animated short drawn entirely in code (no stock footage, no AI images) — every frame painted on a canvas, synced word-by-word to the voice, with a generated soundtrack, sound effects, post copy and a schedule row. ALWAYS use when the owner says "edit this in 2D(OTTOMAN)", "edit this in 2D(OTTOMAN VOX)", "edit this in 2D(INKBLOT)" or "edit this in 2D (<style>)" (any spacing or capitals, e.g. "edit this in 2d inkblot"), and when the owner sends a voice-over (mp3/wav) or a script and asks for an animated video, a cartoon, a "2D animated short", a psychology explainer, or a video "written from code". Styles: OTTOMAN (Ottoman miniature painting — history/origins), OTTOMAN VOX (the same 2D Ottoman figures shown as a Vox explainer — paper cutouts, maps, charts, highlighter), INKBLOT (Rorschach case file — psychology).
 ---
 
 ## Trigger: "edit this in 2D(STYLE)"
 This is the owner's one-command phrase for this skill (the plain "edit this"
 skill is for real footage; anything with "in 2D" comes here). Do every step
 below without asking questions you can answer yourself:
-- **Style** = the word in brackets, lower-cased → `animate/styles/<style>/`
-  (`OTTOMAN` → `styles/ottoman`, `INKBLOT` → `styles/inkblot`). No brackets →
+- **Style** = the words in brackets, lower-cased, spaces and hyphens dropped
+  → `animate/styles/<style>/` (`OTTOMAN` → `styles/ottoman`, `INKBLOT` →
+  `styles/inkblot`, `OTTOMAN VOX` / `OTTOMAN-VOX` / `OTTOMANVOX` / `VOX` /
+  "Vox style" → `styles/ottomanvox` — read its `STYLE.md` first). No brackets →
   INKBLOT for psychology / mind / behaviour topics, Ottoman for everything else. A style that does
   not exist yet: say so in one line and offer to build it as a new style
   (see the end of this file) or to use Ottoman now.
@@ -18,7 +20,7 @@ below without asking questions you can answer yourself:
 - **Script** = the text the owner pasted, if any (use it to fix the spelling
   of names); otherwise the transcript.
 - **Channel** = the one the owner names; else INKBLOT → MindTrace
-  (`meta.brandKit: 'mindtrace'`, `brand/mindtrace/`), OTTOMAN → How it Started
+  (`meta.brandKit: 'mindtrace'`, `brand/mindtrace/`), OTTOMAN and OTTOMAN VOX → How it Started
   (`meta.brandKit: ''`, `brand/`). The kit supplies the logo, handle, tagline
   and outro line; never hard-code them in the story.
 - **Finish the whole job**: render → check → send the MP4 → publisher agent
@@ -164,6 +166,9 @@ Everything lives in `animate/`:
 | `animate/projects/zeigarnik-effect/` | the first INKBLOT short (22 plates) — **copy it as the INKBLOT template** |
 | `animate/projects/<name>/` | one video: `voice.mp3`, `words.json`, `story.mjs` → `out/<slug>.mp4` |
 | `animate/projects/bubble-wrap/` | the first finished short — **copy it as the template** |
+| `animate/styles/ottomanvox/` | **OTTOMAN VOX** — read its `STYLE.md` first: the Ottoman kit's figures on a Vox research board. `vox.mjs` = the toolkit handed to stories as `S.v` (paper cutouts, halftone archive photos, highlighter + red marker, real maps with routes from Natural Earth, counters, bar/line charts, clippings incl. an Ottoman firman, callouts, parallax dolly, timeline, chapter cards, desk boards, tape, pins), `page.mjs` (ebru desk, graph-paper board, chapter tag, highlighted captions, route progress bar with a galley, SOURCE credits), `index.mjs` (transitions `slide`, `push`, `swipe` + Ottoman's) |
+| `animate/projects/tulip-mania/` | the first OTTOMAN VOX short — **copy it as the OTTOMAN VOX template** |
+| `animate/demo/vox-ottoman/` | every OTTOMAN VOX device, captioned with its name — copy code from it |
 | `animate/projects/post-it-notes/` | second short (sticky notes, alembic, choir, hymn book, bazaar stall, map of America) |
 
 Follow CLAUDE.md: never say it works until you rendered and looked at it.
@@ -220,7 +225,7 @@ Start from `projects/bubble-wrap/story.mjs`. It exports:
   `S.cam(zoom, cx, cy)` = camera. `S.k` = the style kit, `S.P` = palette,
   `S.W/S.H` = painting size (940×1060). Ottoman's own transitions: `iris`
   (scalloped gold circle, default), `wipe`, `unroll` (scroll), `flash` (gold),
-  `cut`. **Both styles** also have the shared ones (table below). `transDur`
+  `cut`. **Every style** also has the shared ones (table below). `transDur`
   on a scene overrides a transition's length.
 - `sfx` — `{ t, type, gain, pitch }`; types: pop, whoosh, paper, chime, stamp,
   thud, pluck, slide, sizzle, wind, rain, waves, crickets, flop, riser, gong,
@@ -348,8 +353,22 @@ You cannot hear the audio — say so, and ask the owner to listen.
 **Never post anything without the owner's explicit yes**, and never mark a
 row `posted` unless the owner says they posted it.
 
+## OTTOMAN VOX (2D Ottoman, Vox explainer)
+Use it when a story needs **explaining** — a route, a price, a date, a word's
+origin, a rise and fall: the Ottoman cast stays 2D miniature, the evidence
+is shown Vox-style. Everything in `styles/ottomanvox/STYLE.md`; in short:
+- `meta.style: 'ottomanvox'`, `brandKit: ''`, `music: { kit: 'vox', maqam: 'hicaz', … }`.
+- Scenes may set `source: 'Natural Earth'` (shown as "SOURCE: …" on the plate).
+- Draw Ottoman things with `S.k` as always, but place them with
+  `S.v.cutout(ctx, x, y, { w, h, ox, oy, at, enter: 'drop' }, c => k.figure(c, 0, 0, {...}))`.
+- One device per beat: map for a journey, clipping for a word/quote, counter
+  for a number, chart for a rise/crash, photo for "this is him", headline for
+  the key sentence; mark it on the spoken word with a highlighter/circle/arrow
+  and a `marker` sound. Desk sounds: `marker`, `tape`, `swish`, `pin`, `counter`, `scan`.
+- Maps use real coordinates `[lon, lat]` — never invent geography.
+
 ## Style menu (unique, code-drawn, viral-friendly)
-Built: **OTTOMAN** (history/origins), **INKBLOT** (psychology). When the owner
+Built: **OTTOMAN** (history/origins), **OTTOMAN VOX** (history/origins as a Vox explainer), **INKBLOT** (psychology). When the owner
 asks for a new look, offer these (each is a new `styles/<name>/`):
 - **ANATOMY** — 1800s anatomical engraving: cross-hatched brains and nerves,
   Latin labels, sepia plates (neuroscience, body facts).

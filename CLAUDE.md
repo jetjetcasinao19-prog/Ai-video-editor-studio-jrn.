@@ -69,12 +69,15 @@ OmniRoute gateway if `OMNIROUTE_URL` is set, else Groq Whisper or local Whisper
 explicit yes in the conversation. Guide: `docs/AI-WORKFLOW.md`.
 
 ## Animated shorts from code (server side)
-When the owner says **"edit this in 2D(OTTOMAN)"**, **"edit this in 2D(INKBLOT)"**
+When the owner says **"edit this in 2D(OTTOMAN)"**, **"edit this in 2D(OTTOMAN VOX)"**, **"edit this in 2D(INKBLOT)"**
 (or "edit this in 2D(<style>)"), or sends a voice-over or script and asks for an
 animated short / cartoon "written from code", use the `animated-short` skill
 (`.claude/skills/animated-short/SKILL.md`). It lives in `animate/`
 (Node canvas frames → FFmpeg, Python-generated score and sound effects).
-Styles: OTTOMAN (Ottoman miniature painting) and INKBLOT (Rorschach psychology
+Styles: OTTOMAN (Ottoman miniature painting), OTTOMAN VOX (the same 2D Ottoman
+figures explained Vox-style: paper cutouts, halftone archive prints, highlighter,
+real maps with routes, counters, charts, parallax — guide
+`animate/styles/ottomanvox/STYLE.md`, example `animate/projects/tulip-mania/`) and INKBLOT (Rorschach psychology
 case file: living mirror-symmetric ink blots, red-pen notes — for psychology
 topics; guide `animate/styles/inkblot/STYLE.md`). Script only, no recording:
 `node animate/voice.mjs` (Groq Orpheus or local Kokoro TTS).
@@ -110,7 +113,7 @@ builder downloads the submodules and fails.
 ## Brand kits — the owner has TWO channels
 | Channel | Niche | Brand kit | Animated style |
 |---|---|---|---|
-| **How it Started** (@HOWITSTARTED-YT1) | origin stories | `brand/` | OTTOMAN |
+| **How it Started** (@HOWITSTARTED-YT1) | origin stories | `brand/` | OTTOMAN, OTTOMAN VOX |
 | **MindTrace** (@MINDTRACEOFFICIAL-YT) | psychology | `brand/mindtrace/` | INKBLOT |
 
 Each kit has `brand.json` (name, @handle, colours, caption style, intro, outro,

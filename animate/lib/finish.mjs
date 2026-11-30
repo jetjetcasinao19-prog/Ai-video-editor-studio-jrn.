@@ -30,6 +30,9 @@ export const STYLE_FINISH = {
   // ink on absorbent card: strong boil, ink bleed, no gold
   inkblot: { boil: 1.5, twos: true, bleed: 0.55, gold: 0, grain: 0.075, flicker: 0.018, breathe: 0.022, light: 0.1, lightTint: [255, 251, 244], paper: { tone: [250, 246, 238], fibres: 0.11, clouds: 14, grit: 10, foxing: 14 } },
   // gouache on burnished paper: gentler boil, gold leaf that shines
+  // printed paper cutouts on a Vox desk: lighter boil (print, not hand-traced
+  // ink), the Ottoman gold still shines, more grain, a stronger push-in
+  ottomanvox: { boil: 0.75, twos: true, bleed: 0.18, gold: 0.7, grain: 0.07, flicker: 0.012, breathe: 0.03, light: 0.12, lightTint: [255, 249, 236], paper: { tone: [252, 247, 236], fibres: 0.07, clouds: 10, grit: 11, foxing: 6 } },
   ottoman: { boil: 1.15, twos: true, bleed: 0.3, gold: 0.85, grain: 0.06, flicker: 0.01, breathe: 0.02, light: 0.09, lightTint: [255, 250, 238], paper: { tone: [250, 243, 226], fibres: 0.08, clouds: 12, grit: 13, foxing: 10 } },
 };
 
