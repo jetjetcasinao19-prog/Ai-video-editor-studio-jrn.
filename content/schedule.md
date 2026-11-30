@@ -163,6 +163,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2027-02-02 Tue | 8:00 PM | Wed Feb 3, 9:00 AM | How it Started | TikTok | Is time travel possible? Einstein's answer | content/posts/2026-11-30-time-travel-ottomanvox.md | ready |
 | 2027-02-03 Wed | 7:00 PM | Thu Feb 4, 8:00 AM | How it Started | Instagram Reels | Travel through TIME? | content/posts/2026-11-30-time-travel-ottomanvox.md | ready |
 | 2027-02-03 Wed | 8:00 PM | Thu Feb 4, 9:00 AM | How it Started | Facebook Reels | Is time travel possible? One of the universe's greatest mysteries | content/posts/2026-11-30-time-travel-ottomanvox.md | ready |
+| 2027-02-04 Thu | 7:00 PM | Fri Feb 5, 8:00 AM | How it Started | YouTube Shorts | The Block Universe: Does Your Future Already Exist? | content/posts/2026-11-30-block-universe-ottomanvox.md | ready |
+| 2027-02-04 Thu | 8:00 PM | Fri Feb 5, 9:00 AM | How it Started | TikTok | Does your future already exist? | content/posts/2026-11-30-block-universe-ottomanvox.md | ready |
+| 2027-02-05 Fri | 7:00 PM | Sat Feb 6, 8:00 AM | How it Started | Instagram Reels | Your future ALREADY exists? | content/posts/2026-11-30-block-universe-ottomanvox.md | ready |
+| 2027-02-05 Fri | 8:00 PM | Sat Feb 6, 9:00 AM | How it Started | Facebook Reels | Does your future already exist? The Block Universe, explained | content/posts/2026-11-30-block-universe-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the

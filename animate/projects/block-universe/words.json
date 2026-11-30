@@ -1,0 +1,746 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "What if your future already exists, and time isn't moving at all? This is the idea behind the block universe theory, a concept inspired by Einstein's theory of relativity. Imagine the universe as a giant four-dimensional structure, where past, present, and future are all part of space-time. In this view, yesterday hasn't disappeared, and tomorrow isn't necessarily waiting to be created. They are simply different points in the same structure. Einstein's theory of relativity shows that observers can disagree about which distant events are happening at the same time. This challenges the idea of one universal present. But does it mean our future is already determined? Not necessarily. The block universe is an interpretation of physics, not a proven answer to whether everything is predetermined. So here's the question. Are we creating the future, or simply experiencing a universe where it already exists? Every legend has a beginning.",
+ "words": [
+  {
+   "w": "What",
+   "start": 0.26,
+   "end": 0.38
+  },
+  {
+   "w": "if",
+   "start": 0.38,
+   "end": 0.52
+  },
+  {
+   "w": "your",
+   "start": 0.52,
+   "end": 0.62
+  },
+  {
+   "w": "future",
+   "start": 0.62,
+   "end": 1.04
+  },
+  {
+   "w": "already",
+   "start": 1.04,
+   "end": 1.5
+  },
+  {
+   "w": "exists,",
+   "start": 1.5,
+   "end": 2.06
+  },
+  {
+   "w": "and",
+   "start": 2.06,
+   "end": 2.82
+  },
+  {
+   "w": "time",
+   "start": 2.82,
+   "end": 3.16
+  },
+  {
+   "w": "isn't",
+   "start": 3.16,
+   "end": 3.42
+  },
+  {
+   "w": "moving",
+   "start": 3.42,
+   "end": 3.72
+  },
+  {
+   "w": "at",
+   "start": 3.72,
+   "end": 3.96
+  },
+  {
+   "w": "all?",
+   "start": 3.96,
+   "end": 4.22
+  },
+  {
+   "w": "This",
+   "start": 4.88,
+   "end": 5.02
+  },
+  {
+   "w": "is",
+   "start": 5.02,
+   "end": 5.2
+  },
+  {
+   "w": "the",
+   "start": 5.2,
+   "end": 5.32
+  },
+  {
+   "w": "idea",
+   "start": 5.32,
+   "end": 5.78
+  },
+  {
+   "w": "behind",
+   "start": 5.78,
+   "end": 6.12
+  },
+  {
+   "w": "the",
+   "start": 6.12,
+   "end": 6.3
+  },
+  {
+   "w": "block",
+   "start": 6.3,
+   "end": 6.56
+  },
+  {
+   "w": "universe",
+   "start": 6.56,
+   "end": 7
+  },
+  {
+   "w": "theory,",
+   "start": 7,
+   "end": 7.92
+  },
+  {
+   "w": "a",
+   "start": 7.92,
+   "end": 8
+  },
+  {
+   "w": "concept",
+   "start": 8,
+   "end": 8.56
+  },
+  {
+   "w": "inspired",
+   "start": 8.56,
+   "end": 9.28
+  },
+  {
+   "w": "by",
+   "start": 9.28,
+   "end": 9.52
+  },
+  {
+   "w": "Einstein's",
+   "start": 9.52,
+   "end": 10.28
+  },
+  {
+   "w": "theory",
+   "start": 10.28,
+   "end": 10.58
+  },
+  {
+   "w": "of",
+   "start": 10.58,
+   "end": 10.8
+  },
+  {
+   "w": "relativity.",
+   "start": 10.8,
+   "end": 11.22
+  },
+  {
+   "w": "Imagine",
+   "start": 12.16,
+   "end": 12.48
+  },
+  {
+   "w": "the",
+   "start": 12.48,
+   "end": 12.66
+  },
+  {
+   "w": "universe",
+   "start": 12.66,
+   "end": 13.06
+  },
+  {
+   "w": "as",
+   "start": 13.06,
+   "end": 13.26
+  },
+  {
+   "w": "a",
+   "start": 13.26,
+   "end": 13.38
+  },
+  {
+   "w": "giant",
+   "start": 13.38,
+   "end": 13.78
+  },
+  {
+   "w": "four-dimensional",
+   "start": 13.78,
+   "end": 14.42
+  },
+  {
+   "w": "structure,",
+   "start": 14.42,
+   "end": 15.44
+  },
+  {
+   "w": "where",
+   "start": 15.48,
+   "end": 15.62
+  },
+  {
+   "w": "past,",
+   "start": 15.62,
+   "end": 16.48
+  },
+  {
+   "w": "present,",
+   "start": 16.48,
+   "end": 16.94
+  },
+  {
+   "w": "and",
+   "start": 16.94,
+   "end": 17.06
+  },
+  {
+   "w": "future",
+   "start": 17.06,
+   "end": 17.4
+  },
+  {
+   "w": "are",
+   "start": 17.4,
+   "end": 17.62
+  },
+  {
+   "w": "all",
+   "start": 17.62,
+   "end": 17.9
+  },
+  {
+   "w": "part",
+   "start": 17.9,
+   "end": 18.16
+  },
+  {
+   "w": "of",
+   "start": 18.16,
+   "end": 18.32
+  },
+  {
+   "w": "space-time.",
+   "start": 18.32,
+   "end": 18.88
+  },
+  {
+   "w": "In",
+   "start": 19.56,
+   "end": 19.68
+  },
+  {
+   "w": "this",
+   "start": 19.68,
+   "end": 19.86
+  },
+  {
+   "w": "view,",
+   "start": 19.86,
+   "end": 20.46
+  },
+  {
+   "w": "yesterday",
+   "start": 20.46,
+   "end": 20.88
+  },
+  {
+   "w": "hasn't",
+   "start": 20.88,
+   "end": 21.28
+  },
+  {
+   "w": "disappeared,",
+   "start": 21.28,
+   "end": 22.28
+  },
+  {
+   "w": "and",
+   "start": 22.32,
+   "end": 22.44
+  },
+  {
+   "w": "tomorrow",
+   "start": 22.44,
+   "end": 22.9
+  },
+  {
+   "w": "isn't",
+   "start": 22.9,
+   "end": 23.28
+  },
+  {
+   "w": "necessarily",
+   "start": 23.28,
+   "end": 23.98
+  },
+  {
+   "w": "waiting",
+   "start": 23.98,
+   "end": 24.36
+  },
+  {
+   "w": "to",
+   "start": 24.36,
+   "end": 24.6
+  },
+  {
+   "w": "be",
+   "start": 24.6,
+   "end": 24.7
+  },
+  {
+   "w": "created.",
+   "start": 24.7,
+   "end": 25.64
+  },
+  {
+   "w": "They",
+   "start": 25.86,
+   "end": 25.96
+  },
+  {
+   "w": "are",
+   "start": 25.96,
+   "end": 26.02
+  },
+  {
+   "w": "simply",
+   "start": 26.02,
+   "end": 26.38
+  },
+  {
+   "w": "different",
+   "start": 26.38,
+   "end": 26.72
+  },
+  {
+   "w": "points",
+   "start": 26.72,
+   "end": 27.1
+  },
+  {
+   "w": "in",
+   "start": 27.1,
+   "end": 27.26
+  },
+  {
+   "w": "the",
+   "start": 27.26,
+   "end": 27.42
+  },
+  {
+   "w": "same",
+   "start": 27.42,
+   "end": 27.66
+  },
+  {
+   "w": "structure.",
+   "start": 27.66,
+   "end": 28.1
+  },
+  {
+   "w": "Einstein's",
+   "start": 28.16,
+   "end": 29.54
+  },
+  {
+   "w": "theory",
+   "start": 29.54,
+   "end": 29.84
+  },
+  {
+   "w": "of",
+   "start": 29.84,
+   "end": 30.08
+  },
+  {
+   "w": "relativity",
+   "start": 30.08,
+   "end": 30.6
+  },
+  {
+   "w": "shows",
+   "start": 30.6,
+   "end": 31.36
+  },
+  {
+   "w": "that",
+   "start": 31.36,
+   "end": 31.62
+  },
+  {
+   "w": "observers",
+   "start": 31.62,
+   "end": 32.16
+  },
+  {
+   "w": "can",
+   "start": 32.16,
+   "end": 32.46
+  },
+  {
+   "w": "disagree",
+   "start": 32.46,
+   "end": 32.92
+  },
+  {
+   "w": "about",
+   "start": 32.92,
+   "end": 33.26
+  },
+  {
+   "w": "which",
+   "start": 33.26,
+   "end": 33.52
+  },
+  {
+   "w": "distant",
+   "start": 33.52,
+   "end": 33.9
+  },
+  {
+   "w": "events",
+   "start": 33.9,
+   "end": 34.32
+  },
+  {
+   "w": "are",
+   "start": 34.32,
+   "end": 34.5
+  },
+  {
+   "w": "happening",
+   "start": 34.5,
+   "end": 34.86
+  },
+  {
+   "w": "at",
+   "start": 34.86,
+   "end": 35.12
+  },
+  {
+   "w": "the",
+   "start": 35.12,
+   "end": 35.24
+  },
+  {
+   "w": "same",
+   "start": 35.24,
+   "end": 35.46
+  },
+  {
+   "w": "time.",
+   "start": 35.46,
+   "end": 35.64
+  },
+  {
+   "w": "This",
+   "start": 36.06,
+   "end": 36.32
+  },
+  {
+   "w": "challenges",
+   "start": 36.32,
+   "end": 36.86
+  },
+  {
+   "w": "the",
+   "start": 36.86,
+   "end": 37.08
+  },
+  {
+   "w": "idea",
+   "start": 37.08,
+   "end": 37.6
+  },
+  {
+   "w": "of",
+   "start": 37.6,
+   "end": 38.08
+  },
+  {
+   "w": "one",
+   "start": 38.08,
+   "end": 38.32
+  },
+  {
+   "w": "universal",
+   "start": 38.32,
+   "end": 38.9
+  },
+  {
+   "w": "present.",
+   "start": 38.9,
+   "end": 39.64
+  },
+  {
+   "w": "But",
+   "start": 39.82,
+   "end": 40.08
+  },
+  {
+   "w": "does",
+   "start": 40.08,
+   "end": 40.26
+  },
+  {
+   "w": "it",
+   "start": 40.26,
+   "end": 40.44
+  },
+  {
+   "w": "mean",
+   "start": 40.44,
+   "end": 40.7
+  },
+  {
+   "w": "our",
+   "start": 40.7,
+   "end": 41.1
+  },
+  {
+   "w": "future",
+   "start": 41.1,
+   "end": 41.54
+  },
+  {
+   "w": "is",
+   "start": 41.54,
+   "end": 41.8
+  },
+  {
+   "w": "already",
+   "start": 41.8,
+   "end": 42.2
+  },
+  {
+   "w": "determined?",
+   "start": 42.2,
+   "end": 43.36
+  },
+  {
+   "w": "Not",
+   "start": 43.4,
+   "end": 43.8
+  },
+  {
+   "w": "necessarily.",
+   "start": 43.8,
+   "end": 44.68
+  },
+  {
+   "w": "The",
+   "start": 44.68,
+   "end": 45.04
+  },
+  {
+   "w": "block",
+   "start": 45.04,
+   "end": 45.34
+  },
+  {
+   "w": "universe",
+   "start": 45.34,
+   "end": 45.68
+  },
+  {
+   "w": "is",
+   "start": 45.68,
+   "end": 46.16
+  },
+  {
+   "w": "an",
+   "start": 46.16,
+   "end": 46.28
+  },
+  {
+   "w": "interpretation",
+   "start": 46.28,
+   "end": 46.88
+  },
+  {
+   "w": "of",
+   "start": 46.88,
+   "end": 47.26
+  },
+  {
+   "w": "physics,",
+   "start": 47.26,
+   "end": 47.82
+  },
+  {
+   "w": "not",
+   "start": 47.82,
+   "end": 48.24
+  },
+  {
+   "w": "a",
+   "start": 48.24,
+   "end": 48.48
+  },
+  {
+   "w": "proven",
+   "start": 48.48,
+   "end": 48.72
+  },
+  {
+   "w": "answer",
+   "start": 48.72,
+   "end": 49.16
+  },
+  {
+   "w": "to",
+   "start": 49.16,
+   "end": 49.38
+  },
+  {
+   "w": "whether",
+   "start": 49.38,
+   "end": 49.6
+  },
+  {
+   "w": "everything",
+   "start": 49.6,
+   "end": 50.16
+  },
+  {
+   "w": "is",
+   "start": 50.16,
+   "end": 50.48
+  },
+  {
+   "w": "predetermined.",
+   "start": 50.48,
+   "end": 51.64
+  },
+  {
+   "w": "So",
+   "start": 51.8,
+   "end": 51.94
+  },
+  {
+   "w": "here's",
+   "start": 51.94,
+   "end": 52.28
+  },
+  {
+   "w": "the",
+   "start": 52.28,
+   "end": 52.44
+  },
+  {
+   "w": "question.",
+   "start": 52.44,
+   "end": 53.68
+  },
+  {
+   "w": "Are",
+   "start": 53.68,
+   "end": 53.74
+  },
+  {
+   "w": "we",
+   "start": 53.74,
+   "end": 53.86
+  },
+  {
+   "w": "creating",
+   "start": 53.86,
+   "end": 54.24
+  },
+  {
+   "w": "the",
+   "start": 54.24,
+   "end": 54.42
+  },
+  {
+   "w": "future,",
+   "start": 54.42,
+   "end": 55.4
+  },
+  {
+   "w": "or",
+   "start": 55.4,
+   "end": 55.52
+  },
+  {
+   "w": "simply",
+   "start": 55.52,
+   "end": 55.82
+  },
+  {
+   "w": "experiencing",
+   "start": 55.82,
+   "end": 56.56
+  },
+  {
+   "w": "a",
+   "start": 56.56,
+   "end": 56.82
+  },
+  {
+   "w": "universe",
+   "start": 56.82,
+   "end": 57.16
+  },
+  {
+   "w": "where",
+   "start": 57.16,
+   "end": 57.5
+  },
+  {
+   "w": "it",
+   "start": 57.5,
+   "end": 57.62
+  },
+  {
+   "w": "already",
+   "start": 57.62,
+   "end": 57.96
+  },
+  {
+   "w": "exists?",
+   "start": 57.96,
+   "end": 59.02
+  },
+  {
+   "w": "Every",
+   "start": 59.3,
+   "end": 59.52
+  },
+  {
+   "w": "legend",
+   "start": 59.52,
+   "end": 59.96
+  },
+  {
+   "w": "has",
+   "start": 59.96,
+   "end": 60.22
+  },
+  {
+   "w": "a",
+   "start": 60.22,
+   "end": 60.32
+  },
+  {
+   "w": "beginning.",
+   "start": 60.32,
+   "end": 61.14
+  }
+ ]
+}
