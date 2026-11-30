@@ -1,0 +1,736 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "What if the ground beneath your feet wasn't solid all the way down? What if an entire hidden world existed beneath Earth's surface? This idea is known as the hollow Earth theory. But how did it start? One of its earliest famous supporters was astronomer Edmund Halley, who proposed in 1692 that Earth might contain several nested shells. Centuries later, other writers expanded the idea, imagining hidden civilizations and mysterious underground worlds. The theory became popular through books, stories, and legends. But modern science tells a different story. Earth isn't hollow. It has a solid inner core, a liquid outer core, a thick mantle, and a thin outer crust. Scientists discovered these layers by studying earthquake waves traveling through the planet. Still, the real question is fascinating. How much do we still have to discover about the world beneath our feet. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "What",
+   "start": 0.26,
+   "end": 0.38
+  },
+  {
+   "w": "if",
+   "start": 0.38,
+   "end": 0.5
+  },
+  {
+   "w": "the",
+   "start": 0.5,
+   "end": 0.6
+  },
+  {
+   "w": "ground",
+   "start": 0.6,
+   "end": 0.98
+  },
+  {
+   "w": "beneath",
+   "start": 0.98,
+   "end": 1.24
+  },
+  {
+   "w": "your",
+   "start": 1.24,
+   "end": 1.42
+  },
+  {
+   "w": "feet",
+   "start": 1.42,
+   "end": 1.84
+  },
+  {
+   "w": "wasn't",
+   "start": 1.84,
+   "end": 2.34
+  },
+  {
+   "w": "solid",
+   "start": 2.34,
+   "end": 2.84
+  },
+  {
+   "w": "all",
+   "start": 2.84,
+   "end": 3.1
+  },
+  {
+   "w": "the",
+   "start": 3.1,
+   "end": 3.26
+  },
+  {
+   "w": "way",
+   "start": 3.26,
+   "end": 3.42
+  },
+  {
+   "w": "down?",
+   "start": 3.42,
+   "end": 4.36
+  },
+  {
+   "w": "What",
+   "start": 4.36,
+   "end": 4.52
+  },
+  {
+   "w": "if",
+   "start": 4.52,
+   "end": 4.68
+  },
+  {
+   "w": "an",
+   "start": 4.68,
+   "end": 4.78
+  },
+  {
+   "w": "entire",
+   "start": 4.78,
+   "end": 5.32
+  },
+  {
+   "w": "hidden",
+   "start": 5.32,
+   "end": 5.58
+  },
+  {
+   "w": "world",
+   "start": 5.58,
+   "end": 5.96
+  },
+  {
+   "w": "existed",
+   "start": 5.96,
+   "end": 6.52
+  },
+  {
+   "w": "beneath",
+   "start": 6.52,
+   "end": 6.94
+  },
+  {
+   "w": "Earth's",
+   "start": 6.94,
+   "end": 7.26
+  },
+  {
+   "w": "surface?",
+   "start": 7.26,
+   "end": 8.12
+  },
+  {
+   "w": "This",
+   "start": 8.42,
+   "end": 8.64
+  },
+  {
+   "w": "idea",
+   "start": 8.64,
+   "end": 9.1
+  },
+  {
+   "w": "is",
+   "start": 9.1,
+   "end": 9.42
+  },
+  {
+   "w": "known",
+   "start": 9.42,
+   "end": 9.68
+  },
+  {
+   "w": "as",
+   "start": 9.68,
+   "end": 9.96
+  },
+  {
+   "w": "the",
+   "start": 9.96,
+   "end": 10.08
+  },
+  {
+   "w": "hollow",
+   "start": 10.08,
+   "end": 10.36
+  },
+  {
+   "w": "Earth",
+   "start": 10.36,
+   "end": 10.64
+  },
+  {
+   "w": "theory.",
+   "start": 10.64,
+   "end": 11.48
+  },
+  {
+   "w": "But",
+   "start": 11.6,
+   "end": 11.8
+  },
+  {
+   "w": "how",
+   "start": 11.8,
+   "end": 12
+  },
+  {
+   "w": "did",
+   "start": 12,
+   "end": 12.16
+  },
+  {
+   "w": "it",
+   "start": 12.16,
+   "end": 12.28
+  },
+  {
+   "w": "start?",
+   "start": 12.28,
+   "end": 13.3
+  },
+  {
+   "w": "One",
+   "start": 13.3,
+   "end": 13.44
+  },
+  {
+   "w": "of",
+   "start": 13.44,
+   "end": 13.6
+  },
+  {
+   "w": "its",
+   "start": 13.6,
+   "end": 13.68
+  },
+  {
+   "w": "earliest",
+   "start": 13.68,
+   "end": 14.16
+  },
+  {
+   "w": "famous",
+   "start": 14.16,
+   "end": 14.58
+  },
+  {
+   "w": "supporters",
+   "start": 14.58,
+   "end": 15.14
+  },
+  {
+   "w": "was",
+   "start": 15.14,
+   "end": 15.46
+  },
+  {
+   "w": "astronomer",
+   "start": 15.46,
+   "end": 16.04
+  },
+  {
+   "w": "Edmund",
+   "start": 16.04,
+   "end": 16.56
+  },
+  {
+   "w": "Halley,",
+   "start": 16.56,
+   "end": 17.46
+  },
+  {
+   "w": "who",
+   "start": 17.46,
+   "end": 17.5
+  },
+  {
+   "w": "proposed",
+   "start": 17.5,
+   "end": 18.04
+  },
+  {
+   "w": "in",
+   "start": 18.04,
+   "end": 18.22
+  },
+  {
+   "w": "1692",
+   "start": 18.22,
+   "end": 19.22
+  },
+  {
+   "w": "that",
+   "start": 19.22,
+   "end": 19.74
+  },
+  {
+   "w": "Earth",
+   "start": 19.74,
+   "end": 20.04
+  },
+  {
+   "w": "might",
+   "start": 20.04,
+   "end": 20.28
+  },
+  {
+   "w": "contain",
+   "start": 20.28,
+   "end": 20.78
+  },
+  {
+   "w": "several",
+   "start": 20.78,
+   "end": 21.26
+  },
+  {
+   "w": "nested",
+   "start": 21.26,
+   "end": 21.78
+  },
+  {
+   "w": "shells.",
+   "start": 21.78,
+   "end": 22.48
+  },
+  {
+   "w": "Centuries",
+   "start": 22.82,
+   "end": 23.26
+  },
+  {
+   "w": "later,",
+   "start": 23.26,
+   "end": 23.92
+  },
+  {
+   "w": "other",
+   "start": 23.92,
+   "end": 24.28
+  },
+  {
+   "w": "writers",
+   "start": 24.28,
+   "end": 24.64
+  },
+  {
+   "w": "expanded",
+   "start": 24.64,
+   "end": 25.24
+  },
+  {
+   "w": "the",
+   "start": 25.24,
+   "end": 25.44
+  },
+  {
+   "w": "idea,",
+   "start": 25.44,
+   "end": 26.38
+  },
+  {
+   "w": "imagining",
+   "start": 26.5,
+   "end": 26.9
+  },
+  {
+   "w": "hidden",
+   "start": 26.9,
+   "end": 27.36
+  },
+  {
+   "w": "civilizations",
+   "start": 27.36,
+   "end": 28.02
+  },
+  {
+   "w": "and",
+   "start": 28.02,
+   "end": 28.36
+  },
+  {
+   "w": "mysterious",
+   "start": 28.36,
+   "end": 28.96
+  },
+  {
+   "w": "underground",
+   "start": 28.96,
+   "end": 29.58
+  },
+  {
+   "w": "worlds.",
+   "start": 29.58,
+   "end": 30.76
+  },
+  {
+   "w": "The",
+   "start": 30.76,
+   "end": 30.96
+  },
+  {
+   "w": "theory",
+   "start": 30.96,
+   "end": 31.3
+  },
+  {
+   "w": "became",
+   "start": 31.3,
+   "end": 31.62
+  },
+  {
+   "w": "popular",
+   "start": 31.62,
+   "end": 32.06
+  },
+  {
+   "w": "through",
+   "start": 32.06,
+   "end": 32.3
+  },
+  {
+   "w": "books,",
+   "start": 32.3,
+   "end": 33.08
+  },
+  {
+   "w": "stories,",
+   "start": 33.08,
+   "end": 33.58
+  },
+  {
+   "w": "and",
+   "start": 33.58,
+   "end": 33.7
+  },
+  {
+   "w": "legends.",
+   "start": 33.7,
+   "end": 34.68
+  },
+  {
+   "w": "But",
+   "start": 34.54,
+   "end": 35.04
+  },
+  {
+   "w": "modern",
+   "start": 35.04,
+   "end": 35.3
+  },
+  {
+   "w": "science",
+   "start": 35.3,
+   "end": 35.82
+  },
+  {
+   "w": "tells",
+   "start": 35.82,
+   "end": 36.08
+  },
+  {
+   "w": "a",
+   "start": 36.08,
+   "end": 36.22
+  },
+  {
+   "w": "different",
+   "start": 36.22,
+   "end": 36.44
+  },
+  {
+   "w": "story.",
+   "start": 36.44,
+   "end": 37.3
+  },
+  {
+   "w": "Earth",
+   "start": 37.3,
+   "end": 37.46
+  },
+  {
+   "w": "isn't",
+   "start": 37.46,
+   "end": 37.76
+  },
+  {
+   "w": "hollow.",
+   "start": 37.76,
+   "end": 38.34
+  },
+  {
+   "w": "It",
+   "start": 38.34,
+   "end": 38.7
+  },
+  {
+   "w": "has",
+   "start": 38.7,
+   "end": 38.82
+  },
+  {
+   "w": "a",
+   "start": 38.82,
+   "end": 38.94
+  },
+  {
+   "w": "solid",
+   "start": 38.94,
+   "end": 39.36
+  },
+  {
+   "w": "inner",
+   "start": 39.36,
+   "end": 39.7
+  },
+  {
+   "w": "core,",
+   "start": 39.7,
+   "end": 40.14
+  },
+  {
+   "w": "a",
+   "start": 40.14,
+   "end": 40.28
+  },
+  {
+   "w": "liquid",
+   "start": 40.28,
+   "end": 40.56
+  },
+  {
+   "w": "outer",
+   "start": 40.56,
+   "end": 40.94
+  },
+  {
+   "w": "core,",
+   "start": 40.94,
+   "end": 41.38
+  },
+  {
+   "w": "a",
+   "start": 41.38,
+   "end": 41.48
+  },
+  {
+   "w": "thick",
+   "start": 41.48,
+   "end": 41.68
+  },
+  {
+   "w": "mantle,",
+   "start": 41.68,
+   "end": 42.2
+  },
+  {
+   "w": "and",
+   "start": 42.2,
+   "end": 42.44
+  },
+  {
+   "w": "a",
+   "start": 42.44,
+   "end": 42.66
+  },
+  {
+   "w": "thin",
+   "start": 42.66,
+   "end": 42.84
+  },
+  {
+   "w": "outer",
+   "start": 42.84,
+   "end": 43.18
+  },
+  {
+   "w": "crust.",
+   "start": 43.18,
+   "end": 43.98
+  },
+  {
+   "w": "Scientists",
+   "start": 43.98,
+   "end": 44.72
+  },
+  {
+   "w": "discovered",
+   "start": 44.72,
+   "end": 45.24
+  },
+  {
+   "w": "these",
+   "start": 45.24,
+   "end": 45.54
+  },
+  {
+   "w": "layers",
+   "start": 45.54,
+   "end": 45.98
+  },
+  {
+   "w": "by",
+   "start": 46.08,
+   "end": 46.48
+  },
+  {
+   "w": "studying",
+   "start": 46.48,
+   "end": 46.88
+  },
+  {
+   "w": "earthquake",
+   "start": 46.88,
+   "end": 47.42
+  },
+  {
+   "w": "waves",
+   "start": 47.42,
+   "end": 47.94
+  },
+  {
+   "w": "traveling",
+   "start": 47.94,
+   "end": 48.38
+  },
+  {
+   "w": "through",
+   "start": 48.38,
+   "end": 48.62
+  },
+  {
+   "w": "the",
+   "start": 48.62,
+   "end": 48.74
+  },
+  {
+   "w": "planet.",
+   "start": 48.74,
+   "end": 49.56
+  },
+  {
+   "w": "Still,",
+   "start": 49.62,
+   "end": 50.02
+  },
+  {
+   "w": "the",
+   "start": 50.02,
+   "end": 50.2
+  },
+  {
+   "w": "real",
+   "start": 50.2,
+   "end": 50.42
+  },
+  {
+   "w": "question",
+   "start": 50.42,
+   "end": 50.88
+  },
+  {
+   "w": "is",
+   "start": 50.88,
+   "end": 51.12
+  },
+  {
+   "w": "fascinating.",
+   "start": 51.12,
+   "end": 52.38
+  },
+  {
+   "w": "How",
+   "start": 52.38,
+   "end": 52.64
+  },
+  {
+   "w": "much",
+   "start": 52.64,
+   "end": 52.92
+  },
+  {
+   "w": "do",
+   "start": 52.92,
+   "end": 53.16
+  },
+  {
+   "w": "we",
+   "start": 53.28,
+   "end": 53.38
+  },
+  {
+   "w": "still",
+   "start": 53.38,
+   "end": 53.62
+  },
+  {
+   "w": "have",
+   "start": 53.62,
+   "end": 53.84
+  },
+  {
+   "w": "to",
+   "start": 53.84,
+   "end": 53.98
+  },
+  {
+   "w": "discover",
+   "start": 53.98,
+   "end": 54.34
+  },
+  {
+   "w": "about",
+   "start": 54.34,
+   "end": 54.68
+  },
+  {
+   "w": "the",
+   "start": 54.68,
+   "end": 54.86
+  },
+  {
+   "w": "world",
+   "start": 54.86,
+   "end": 55.18
+  },
+  {
+   "w": "beneath",
+   "start": 55.18,
+   "end": 55.54
+  },
+  {
+   "w": "our",
+   "start": 55.54,
+   "end": 55.8
+  },
+  {
+   "w": "feet.",
+   "start": 55.8,
+   "end": 56.52
+  },
+  {
+   "w": "Every",
+   "start": 56.7,
+   "end": 56.9
+  },
+  {
+   "w": "legend",
+   "start": 56.9,
+   "end": 57.26
+  },
+  {
+   "w": "has",
+   "start": 57.26,
+   "end": 57.6
+  },
+  {
+   "w": "a",
+   "start": 57.6,
+   "end": 57.7
+  },
+  {
+   "w": "beginning.",
+   "start": 57.7,
+   "end": 58.52
+  }
+ ]
+}

@@ -175,6 +175,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2027-02-08 Mon | 8:00 PM | Tue Feb 9, 9:00 AM | How it Started | TikTok | The Antarctica "ice wall" theory, fact-checked | content/posts/2026-11-30-ice-wall-ottomanvox.md | ready |
 | 2027-02-09 Tue | 7:00 PM | Wed Feb 10, 8:00 AM | How it Started | Instagram Reels | A WALL of ice around the world? The fact check | content/posts/2026-11-30-ice-wall-ottomanvox.md | ready |
 | 2027-02-09 Tue | 8:00 PM | Wed Feb 10, 9:00 AM | How it Started | Facebook Reels | Is there a wall of ice around the world? The Antarctica fact check | content/posts/2026-11-30-ice-wall-ottomanvox.md | ready |
+| 2027-02-10 Wed | 7:00 PM | Thu Feb 11, 8:00 AM | How it Started | YouTube Shorts | The Hollow Earth Theory: How Did It Start? | content/posts/2026-11-30-hollow-earth-ottomanvox.md | ready |
+| 2027-02-10 Wed | 8:00 PM | Thu Feb 11, 9:00 AM | How it Started | TikTok | Is the Earth hollow? How the theory started | content/posts/2026-11-30-hollow-earth-ottomanvox.md | ready |
+| 2027-02-11 Thu | 7:00 PM | Fri Feb 12, 8:00 AM | How it Started | Instagram Reels | Is the ground beneath you SOLID all the way down? | content/posts/2026-11-30-hollow-earth-ottomanvox.md | ready |
+| 2027-02-11 Thu | 8:00 PM | Fri Feb 12, 9:00 AM | How it Started | Facebook Reels | Where did the Hollow Earth Theory come from? | content/posts/2026-11-30-hollow-earth-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the
