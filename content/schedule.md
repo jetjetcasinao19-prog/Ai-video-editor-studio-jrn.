@@ -139,6 +139,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2027-01-21 Thu | 8:00 PM | Fri Jan 22, 9:00 AM | How it Started | TikTok | Before EVERYTHING: how the universe started | content/posts/2026-11-30-big-bang-ottomanvox.md | ready |
 | 2027-01-22 Fri | 7:00 PM | Sat Jan 23, 8:00 AM | How it Started | Instagram Reels | Before the stars. Before the planets. | content/posts/2026-11-30-big-bang-ottomanvox.md | ready |
 | 2027-01-22 Fri | 8:00 PM | Sat Jan 23, 9:00 AM | How it Started | Facebook Reels | How did the universe start? The Big Bang, explained | content/posts/2026-11-30-big-bang-ottomanvox.md | ready |
+| 2027-01-23 Sat | 7:00 PM | Sun Jan 24, 8:00 AM | How it Started | YouTube Shorts | The Multiverse: Is Ours the Only Universe? | content/posts/2026-11-30-multiverse-ottomanvox.md | ready |
+| 2027-01-23 Sat | 8:00 PM | Sun Jan 24, 9:00 AM | How it Started | TikTok | Is our universe the ONLY one? | content/posts/2026-11-30-multiverse-ottomanvox.md | ready |
+| 2027-01-24 Sun | 7:00 PM | Mon Jan 25, 8:00 AM | How it Started | Instagram Reels | What if ours isn't the only universe? | content/posts/2026-11-30-multiverse-ottomanvox.md | ready |
+| 2027-01-24 Sun | 8:00 PM | Mon Jan 25, 9:00 AM | How it Started | Facebook Reels | Is our universe the only one? The multiverse idea, explained | content/posts/2026-11-30-multiverse-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the
