@@ -1,0 +1,671 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "Imagine doctors trying to find a broken bone without opening the human body. Before this invention, that was a serious challenge. This is how x-rays started. In 1895, a German physicist named Wilhelm Conrad Röntgen was experimenting with electrical equipment in his laboratory. Suddenly, he noticed something strange. A nearby screen started glowing, even though the light was blocked. He discovered a completely new type of invisible radiation. To test it, he placed his wife's hand near the equipment and captured an image showing her bones and wedding ring. For the first time, doctors had a way to see inside the human body without surgery. His discovery transformed medical diagnosis and earned him the first Nobel Prize in physics in 1901. An accidental discovery that changed medicine forever. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "Imagine",
+   "start": 0.18,
+   "end": 0.64
+  },
+  {
+   "w": "doctors",
+   "start": 0.64,
+   "end": 1.28
+  },
+  {
+   "w": "trying",
+   "start": 1.28,
+   "end": 1.66
+  },
+  {
+   "w": "to",
+   "start": 1.66,
+   "end": 1.84
+  },
+  {
+   "w": "find",
+   "start": 1.84,
+   "end": 2.08
+  },
+  {
+   "w": "a",
+   "start": 2.08,
+   "end": 2.22
+  },
+  {
+   "w": "broken",
+   "start": 2.22,
+   "end": 2.58
+  },
+  {
+   "w": "bone",
+   "start": 2.58,
+   "end": 3.08
+  },
+  {
+   "w": "without",
+   "start": 3.08,
+   "end": 3.42
+  },
+  {
+   "w": "opening",
+   "start": 3.42,
+   "end": 3.82
+  },
+  {
+   "w": "the",
+   "start": 3.82,
+   "end": 4.02
+  },
+  {
+   "w": "human",
+   "start": 4.02,
+   "end": 4.26
+  },
+  {
+   "w": "body.",
+   "start": 4.26,
+   "end": 5.18
+  },
+  {
+   "w": "Before",
+   "start": 5.5,
+   "end": 5.7
+  },
+  {
+   "w": "this",
+   "start": 5.7,
+   "end": 5.96
+  },
+  {
+   "w": "invention,",
+   "start": 5.96,
+   "end": 6.44
+  },
+  {
+   "w": "that",
+   "start": 6.44,
+   "end": 7.12
+  },
+  {
+   "w": "was",
+   "start": 7.12,
+   "end": 7.26
+  },
+  {
+   "w": "a",
+   "start": 7.26,
+   "end": 7.38
+  },
+  {
+   "w": "serious",
+   "start": 7.38,
+   "end": 7.88
+  },
+  {
+   "w": "challenge.",
+   "start": 7.88,
+   "end": 8.3
+  },
+  {
+   "w": "This",
+   "start": 9.26,
+   "end": 9.44
+  },
+  {
+   "w": "is",
+   "start": 9.44,
+   "end": 9.6
+  },
+  {
+   "w": "how",
+   "start": 9.6,
+   "end": 9.78
+  },
+  {
+   "w": "x-rays",
+   "start": 9.78,
+   "end": 10.3
+  },
+  {
+   "w": "started.",
+   "start": 10.3,
+   "end": 11.22
+  },
+  {
+   "w": "In",
+   "start": 11.5,
+   "end": 11.62
+  },
+  {
+   "w": "1895,",
+   "start": 11.62,
+   "end": 13.08
+  },
+  {
+   "w": "a",
+   "start": 13.08,
+   "end": 13.14
+  },
+  {
+   "w": "German",
+   "start": 13.14,
+   "end": 13.56
+  },
+  {
+   "w": "physicist",
+   "start": 13.56,
+   "end": 14.02
+  },
+  {
+   "w": "named",
+   "start": 14.02,
+   "end": 14.6
+  },
+  {
+   "w": "Wilhelm",
+   "start": 14.6,
+   "end": 15.12
+  },
+  {
+   "w": "Conrad",
+   "start": 15.12,
+   "end": 15.72
+  },
+  {
+   "w": "Röntgen",
+   "start": 15.72,
+   "end": 16.08
+  },
+  {
+   "w": "was",
+   "start": 16.38,
+   "end": 16.78
+  },
+  {
+   "w": "experimenting",
+   "start": 16.78,
+   "end": 17.32
+  },
+  {
+   "w": "with",
+   "start": 17.32,
+   "end": 17.64
+  },
+  {
+   "w": "electrical",
+   "start": 17.64,
+   "end": 18.12
+  },
+  {
+   "w": "equipment",
+   "start": 18.12,
+   "end": 18.52
+  },
+  {
+   "w": "in",
+   "start": 18.52,
+   "end": 18.74
+  },
+  {
+   "w": "his",
+   "start": 18.74,
+   "end": 18.86
+  },
+  {
+   "w": "laboratory.",
+   "start": 18.86,
+   "end": 19.78
+  },
+  {
+   "w": "Suddenly,",
+   "start": 20.32,
+   "end": 21.28
+  },
+  {
+   "w": "he",
+   "start": 21.28,
+   "end": 21.36
+  },
+  {
+   "w": "noticed",
+   "start": 21.36,
+   "end": 21.64
+  },
+  {
+   "w": "something",
+   "start": 21.64,
+   "end": 21.98
+  },
+  {
+   "w": "strange.",
+   "start": 21.98,
+   "end": 23.2
+  },
+  {
+   "w": "A",
+   "start": 23.4,
+   "end": 23.52
+  },
+  {
+   "w": "nearby",
+   "start": 23.52,
+   "end": 23.82
+  },
+  {
+   "w": "screen",
+   "start": 23.82,
+   "end": 24.42
+  },
+  {
+   "w": "started",
+   "start": 24.42,
+   "end": 24.82
+  },
+  {
+   "w": "glowing,",
+   "start": 24.82,
+   "end": 25.8
+  },
+  {
+   "w": "even",
+   "start": 25.8,
+   "end": 25.94
+  },
+  {
+   "w": "though",
+   "start": 25.94,
+   "end": 26.08
+  },
+  {
+   "w": "the",
+   "start": 26.08,
+   "end": 26.2
+  },
+  {
+   "w": "light",
+   "start": 26.2,
+   "end": 26.44
+  },
+  {
+   "w": "was",
+   "start": 26.44,
+   "end": 26.64
+  },
+  {
+   "w": "blocked.",
+   "start": 26.64,
+   "end": 27.52
+  },
+  {
+   "w": "He",
+   "start": 27.52,
+   "end": 27.66
+  },
+  {
+   "w": "discovered",
+   "start": 27.66,
+   "end": 28.06
+  },
+  {
+   "w": "a",
+   "start": 28.06,
+   "end": 28.22
+  },
+  {
+   "w": "completely",
+   "start": 28.22,
+   "end": 28.7
+  },
+  {
+   "w": "new",
+   "start": 28.7,
+   "end": 29.22
+  },
+  {
+   "w": "type",
+   "start": 29.22,
+   "end": 29.58
+  },
+  {
+   "w": "of",
+   "start": 29.58,
+   "end": 29.78
+  },
+  {
+   "w": "invisible",
+   "start": 29.78,
+   "end": 30.26
+  },
+  {
+   "w": "radiation.",
+   "start": 30.26,
+   "end": 31.36
+  },
+  {
+   "w": "To",
+   "start": 31.66,
+   "end": 31.7
+  },
+  {
+   "w": "test",
+   "start": 31.7,
+   "end": 31.98
+  },
+  {
+   "w": "it,",
+   "start": 31.98,
+   "end": 32.56
+  },
+  {
+   "w": "he",
+   "start": 32.56,
+   "end": 32.64
+  },
+  {
+   "w": "placed",
+   "start": 32.64,
+   "end": 32.92
+  },
+  {
+   "w": "his",
+   "start": 32.92,
+   "end": 33.12
+  },
+  {
+   "w": "wife's",
+   "start": 33.12,
+   "end": 33.46
+  },
+  {
+   "w": "hand",
+   "start": 33.46,
+   "end": 33.9
+  },
+  {
+   "w": "near",
+   "start": 33.9,
+   "end": 34.14
+  },
+  {
+   "w": "the",
+   "start": 34.14,
+   "end": 34.28
+  },
+  {
+   "w": "equipment",
+   "start": 34.28,
+   "end": 34.66
+  },
+  {
+   "w": "and",
+   "start": 34.84,
+   "end": 35.24
+  },
+  {
+   "w": "captured",
+   "start": 35.24,
+   "end": 35.66
+  },
+  {
+   "w": "an",
+   "start": 35.66,
+   "end": 35.82
+  },
+  {
+   "w": "image",
+   "start": 35.82,
+   "end": 36.32
+  },
+  {
+   "w": "showing",
+   "start": 36.32,
+   "end": 36.66
+  },
+  {
+   "w": "her",
+   "start": 36.66,
+   "end": 36.86
+  },
+  {
+   "w": "bones",
+   "start": 36.86,
+   "end": 37.32
+  },
+  {
+   "w": "and",
+   "start": 37.32,
+   "end": 37.62
+  },
+  {
+   "w": "wedding",
+   "start": 37.62,
+   "end": 37.88
+  },
+  {
+   "w": "ring.",
+   "start": 37.88,
+   "end": 38.7
+  },
+  {
+   "w": "For",
+   "start": 38.9,
+   "end": 38.98
+  },
+  {
+   "w": "the",
+   "start": 38.98,
+   "end": 39.08
+  },
+  {
+   "w": "first",
+   "start": 39.08,
+   "end": 39.32
+  },
+  {
+   "w": "time,",
+   "start": 39.32,
+   "end": 40.08
+  },
+  {
+   "w": "doctors",
+   "start": 40.08,
+   "end": 40.44
+  },
+  {
+   "w": "had",
+   "start": 40.44,
+   "end": 40.66
+  },
+  {
+   "w": "a",
+   "start": 40.66,
+   "end": 40.86
+  },
+  {
+   "w": "way",
+   "start": 40.86,
+   "end": 40.98
+  },
+  {
+   "w": "to",
+   "start": 40.98,
+   "end": 41.04
+  },
+  {
+   "w": "see",
+   "start": 41.04,
+   "end": 41.32
+  },
+  {
+   "w": "inside",
+   "start": 41.32,
+   "end": 41.78
+  },
+  {
+   "w": "the",
+   "start": 41.78,
+   "end": 42.06
+  },
+  {
+   "w": "human",
+   "start": 42.06,
+   "end": 42.36
+  },
+  {
+   "w": "body",
+   "start": 42.36,
+   "end": 42.74
+  },
+  {
+   "w": "without",
+   "start": 42.74,
+   "end": 43.04
+  },
+  {
+   "w": "surgery.",
+   "start": 43.04,
+   "end": 43.54
+  },
+  {
+   "w": "His",
+   "start": 44.26,
+   "end": 44.38
+  },
+  {
+   "w": "discovery",
+   "start": 44.38,
+   "end": 44.96
+  },
+  {
+   "w": "transformed",
+   "start": 44.96,
+   "end": 45.72
+  },
+  {
+   "w": "medical",
+   "start": 45.72,
+   "end": 46.16
+  },
+  {
+   "w": "diagnosis",
+   "start": 46.16,
+   "end": 46.72
+  },
+  {
+   "w": "and",
+   "start": 47.02,
+   "end": 47.42
+  },
+  {
+   "w": "earned",
+   "start": 47.42,
+   "end": 47.76
+  },
+  {
+   "w": "him",
+   "start": 47.76,
+   "end": 47.94
+  },
+  {
+   "w": "the",
+   "start": 47.94,
+   "end": 48.12
+  },
+  {
+   "w": "first",
+   "start": 48.12,
+   "end": 48.5
+  },
+  {
+   "w": "Nobel",
+   "start": 48.5,
+   "end": 48.9
+  },
+  {
+   "w": "Prize",
+   "start": 48.9,
+   "end": 49.18
+  },
+  {
+   "w": "in",
+   "start": 49.18,
+   "end": 49.5
+  },
+  {
+   "w": "physics",
+   "start": 49.5,
+   "end": 49.82
+  },
+  {
+   "w": "in",
+   "start": 49.82,
+   "end": 50.16
+  },
+  {
+   "w": "1901.",
+   "start": 50.16,
+   "end": 51.42
+  },
+  {
+   "w": "An",
+   "start": 51.4,
+   "end": 51.5
+  },
+  {
+   "w": "accidental",
+   "start": 51.5,
+   "end": 52.1
+  },
+  {
+   "w": "discovery",
+   "start": 52.1,
+   "end": 52.7
+  },
+  {
+   "w": "that",
+   "start": 52.7,
+   "end": 53
+  },
+  {
+   "w": "changed",
+   "start": 53,
+   "end": 53.62
+  },
+  {
+   "w": "medicine",
+   "start": 53.62,
+   "end": 54.12
+  },
+  {
+   "w": "forever.",
+   "start": 54.12,
+   "end": 55.1
+  },
+  {
+   "w": "Every",
+   "start": 55.44,
+   "end": 55.7
+  },
+  {
+   "w": "legend",
+   "start": 55.7,
+   "end": 56.22
+  },
+  {
+   "w": "has",
+   "start": 56.22,
+   "end": 56.52
+  },
+  {
+   "w": "a",
+   "start": 56.52,
+   "end": 56.6
+  },
+  {
+   "w": "beginning.",
+   "start": 56.6,
+   "end": 56.98
+  }
+ ]
+}
