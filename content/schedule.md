@@ -107,6 +107,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2027-01-05 Tue | 8:00 PM | Wed Jan 6, 9:00 AM | How it Started | TikTok | The first message sent over ARPANET crashed after two letters | content/posts/2026-11-30-internet-ottomanvox.md | ready |
 | 2027-01-06 Wed | 7:00 PM | Thu Jan 7, 8:00 AM | How it Started | Instagram Reels | The first message was just "LO" | content/posts/2026-11-30-internet-ottomanvox.md | ready |
 | 2027-01-06 Wed | 8:00 PM | Thu Jan 7, 9:00 AM | How it Started | Facebook Reels | The first ARPANET message crashed after two letters: "LO" | content/posts/2026-11-30-internet-ottomanvox.md | ready |
+| 2027-01-07 Thu | 7:00 PM | Fri Jan 8, 8:00 AM | How it Started | YouTube Shorts | The First Flight Lasted Just 12 Seconds (Wright Brothers, 1903) | content/posts/2026-11-30-wright-brothers-ottomanvox.md | ready |
+| 2027-01-07 Thu | 8:00 PM | Fri Jan 8, 9:00 AM | How it Started | TikTok | The first powered flight lasted just 12 seconds | content/posts/2026-11-30-wright-brothers-ottomanvox.md | ready |
+| 2027-01-08 Fri | 7:00 PM | Sat Jan 9, 8:00 AM | How it Started | Instagram Reels | Two bicycle mechanics. One 12-second flight. | content/posts/2026-11-30-wright-brothers-ottomanvox.md | ready |
+| 2027-01-08 Fri | 8:00 PM | Sat Jan 9, 9:00 AM | How it Started | Facebook Reels | The first powered flight lasted just 12 seconds | content/posts/2026-11-30-wright-brothers-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the
