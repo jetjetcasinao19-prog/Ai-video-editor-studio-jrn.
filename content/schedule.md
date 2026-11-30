@@ -79,6 +79,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2026-12-22 Tue | 8:00 PM | Wed Dec 23, 9:00 AM | How it Started | TikTok | The first human MRI scan took almost 5 hours | content/posts/2026-11-30-mri-ottomanvox.md | ready |
 | 2026-12-23 Wed | 7:00 PM | Thu Dec 24, 8:00 AM | How it Started | Instagram Reels | Seeing inside with MAGNETS | content/posts/2026-11-30-mri-ottomanvox.md | ready |
 | 2026-12-23 Wed | 8:00 PM | Thu Dec 24, 9:00 AM | How it Started | Facebook Reels | How the MRI scanner started: three names, one big story | content/posts/2026-11-30-mri-ottomanvox.md | ready |
+| 2026-12-24 Thu | 7:00 PM | Fri Dec 25, 8:00 AM | How it Started | YouTube Shorts | Insulin's First Patient Was Just 14 (Toronto, 1922) | content/posts/2026-11-30-insulin-ottomanvox.md | ready |
+| 2026-12-24 Thu | 8:00 PM | Fri Dec 25, 9:00 AM | How it Started | TikTok | Insulin's first patient was just 14 | content/posts/2026-11-30-insulin-ottomanvox.md | ready |
+| 2026-12-25 Fri | 7:00 PM | Sat Dec 26, 8:00 AM | How it Started | Instagram Reels | Its first patient was 14 | content/posts/2026-11-30-insulin-ottomanvox.md | ready |
+| 2026-12-25 Fri | 8:00 PM | Sat Dec 26, 9:00 AM | How it Started | Facebook Reels | How insulin started: four names, one breakthrough in Toronto | content/posts/2026-11-30-insulin-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the
