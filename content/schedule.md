@@ -91,6 +91,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2026-12-28 Mon | 8:00 PM | Tue Dec 29, 9:00 AM | How it Started | TikTok | Raised by a WOLF? According to legend, that's how Rome began | content/posts/2026-11-30-rome-ottomanvox.md | ready |
 | 2026-12-29 Tue | 7:00 PM | Wed Dec 30, 8:00 AM | How it Started | Instagram Reels | RAISED BY A WOLF. | content/posts/2026-11-30-rome-ottomanvox.md | ready |
 | 2026-12-29 Tue | 8:00 PM | Wed Dec 30, 9:00 AM | How it Started | Facebook Reels | According to legend, Rome began with two brothers and a she-wolf | content/posts/2026-11-30-rome-ottomanvox.md | ready |
+| 2026-12-30 Wed | 7:00 PM | Thu Dec 31, 8:00 AM | How it Started | YouTube Shorts | The Great Wall Wasn't Built by Just One Emperor | content/posts/2026-11-30-great-wall-ottomanvox.md | ready |
+| 2026-12-30 Wed | 8:00 PM | Thu Dec 31, 9:00 AM | How it Started | TikTok | Not built by ONE emperor: the Great Wall's real story | content/posts/2026-11-30-great-wall-ottomanvox.md | ready |
+| 2026-12-31 Thu | 7:00 PM | Fri Jan 1, 8:00 AM | How it Started | Instagram Reels | NOT ONE EMPEROR. | content/posts/2026-11-30-great-wall-ottomanvox.md | ready |
+| 2026-12-31 Thu | 8:00 PM | Fri Jan 1, 9:00 AM | How it Started | Facebook Reels | The Great Wall was the work of generations, not one emperor | content/posts/2026-11-30-great-wall-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the

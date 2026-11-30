@@ -1,0 +1,546 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "What if I told you the Great Wall of China wasn't built by just one emperor? More than 2,000 years ago, China was divided into rival states. Each built defensive walls to protect its territory. Then, around 220 BC, Qin Shi Huang unified China and ordered many of these existing walls to be connected and extended. But the wall didn't stop there. For centuries, different Chinese dynasties continued rebuilding and expanding it. The famous sections tourists visit today were mostly built during the Ming dynasty, between 1368 and 1644. So the Great Wall wasn't one emperor's creation, it was the work of generations. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "What",
+   "start": 0.02,
+   "end": 0.2
+  },
+  {
+   "w": "if",
+   "start": 0.2,
+   "end": 0.34
+  },
+  {
+   "w": "I",
+   "start": 0.34,
+   "end": 0.42
+  },
+  {
+   "w": "told",
+   "start": 0.42,
+   "end": 0.7
+  },
+  {
+   "w": "you",
+   "start": 0.7,
+   "end": 0.94
+  },
+  {
+   "w": "the",
+   "start": 0.94,
+   "end": 1.1
+  },
+  {
+   "w": "Great",
+   "start": 1.1,
+   "end": 1.5
+  },
+  {
+   "w": "Wall",
+   "start": 1.5,
+   "end": 1.62
+  },
+  {
+   "w": "of",
+   "start": 1.62,
+   "end": 1.78
+  },
+  {
+   "w": "China",
+   "start": 1.78,
+   "end": 2.2
+  },
+  {
+   "w": "wasn't",
+   "start": 2.2,
+   "end": 2.78
+  },
+  {
+   "w": "built",
+   "start": 2.78,
+   "end": 3.08
+  },
+  {
+   "w": "by",
+   "start": 3.08,
+   "end": 3.34
+  },
+  {
+   "w": "just",
+   "start": 3.34,
+   "end": 3.7
+  },
+  {
+   "w": "one",
+   "start": 3.7,
+   "end": 4.18
+  },
+  {
+   "w": "emperor?",
+   "start": 4.18,
+   "end": 5.16
+  },
+  {
+   "w": "More",
+   "start": 5.84,
+   "end": 5.98
+  },
+  {
+   "w": "than",
+   "start": 5.98,
+   "end": 6.18
+  },
+  {
+   "w": "2,000",
+   "start": 6.18,
+   "end": 6.78
+  },
+  {
+   "w": "years",
+   "start": 6.78,
+   "end": 7.08
+  },
+  {
+   "w": "ago,",
+   "start": 7.08,
+   "end": 7.82
+  },
+  {
+   "w": "China",
+   "start": 7.82,
+   "end": 8
+  },
+  {
+   "w": "was",
+   "start": 8,
+   "end": 8.2
+  },
+  {
+   "w": "divided",
+   "start": 8.2,
+   "end": 8.64
+  },
+  {
+   "w": "into",
+   "start": 8.64,
+   "end": 8.98
+  },
+  {
+   "w": "rival",
+   "start": 8.98,
+   "end": 9.44
+  },
+  {
+   "w": "states.",
+   "start": 9.44,
+   "end": 10.46
+  },
+  {
+   "w": "Each",
+   "start": 10.58,
+   "end": 10.8
+  },
+  {
+   "w": "built",
+   "start": 10.8,
+   "end": 11.12
+  },
+  {
+   "w": "defensive",
+   "start": 11.12,
+   "end": 11.74
+  },
+  {
+   "w": "walls",
+   "start": 11.74,
+   "end": 12.14
+  },
+  {
+   "w": "to",
+   "start": 12.14,
+   "end": 12.38
+  },
+  {
+   "w": "protect",
+   "start": 12.38,
+   "end": 12.8
+  },
+  {
+   "w": "its",
+   "start": 12.8,
+   "end": 13.02
+  },
+  {
+   "w": "territory.",
+   "start": 13.02,
+   "end": 13.4
+  },
+  {
+   "w": "Then,",
+   "start": 14.34,
+   "end": 14.74
+  },
+  {
+   "w": "around",
+   "start": 14.74,
+   "end": 15.18
+  },
+  {
+   "w": "220",
+   "start": 15.18,
+   "end": 15.86
+  },
+  {
+   "w": "BC,",
+   "start": 15.86,
+   "end": 17.02
+  },
+  {
+   "w": "Qin",
+   "start": 17.02,
+   "end": 17.32
+  },
+  {
+   "w": "Shi",
+   "start": 17.32,
+   "end": 17.54
+  },
+  {
+   "w": "Huang",
+   "start": 17.54,
+   "end": 17.78
+  },
+  {
+   "w": "unified",
+   "start": 17.78,
+   "end": 18.5
+  },
+  {
+   "w": "China",
+   "start": 18.5,
+   "end": 18.98
+  },
+  {
+   "w": "and",
+   "start": 19.2,
+   "end": 19.6
+  },
+  {
+   "w": "ordered",
+   "start": 19.6,
+   "end": 19.86
+  },
+  {
+   "w": "many",
+   "start": 19.86,
+   "end": 20.14
+  },
+  {
+   "w": "of",
+   "start": 20.14,
+   "end": 20.32
+  },
+  {
+   "w": "these",
+   "start": 20.32,
+   "end": 20.54
+  },
+  {
+   "w": "existing",
+   "start": 20.54,
+   "end": 21.08
+  },
+  {
+   "w": "walls",
+   "start": 21.08,
+   "end": 21.36
+  },
+  {
+   "w": "to",
+   "start": 21.36,
+   "end": 21.58
+  },
+  {
+   "w": "be",
+   "start": 21.58,
+   "end": 21.68
+  },
+  {
+   "w": "connected",
+   "start": 21.68,
+   "end": 22.02
+  },
+  {
+   "w": "and",
+   "start": 22.02,
+   "end": 22.48
+  },
+  {
+   "w": "extended.",
+   "start": 22.48,
+   "end": 23.4
+  },
+  {
+   "w": "But",
+   "start": 23.78,
+   "end": 24
+  },
+  {
+   "w": "the",
+   "start": 24,
+   "end": 24.14
+  },
+  {
+   "w": "wall",
+   "start": 24.14,
+   "end": 24.42
+  },
+  {
+   "w": "didn't",
+   "start": 24.42,
+   "end": 24.86
+  },
+  {
+   "w": "stop",
+   "start": 24.86,
+   "end": 25.2
+  },
+  {
+   "w": "there.",
+   "start": 25.2,
+   "end": 26.02
+  },
+  {
+   "w": "For",
+   "start": 26.3,
+   "end": 26.38
+  },
+  {
+   "w": "centuries,",
+   "start": 26.38,
+   "end": 27.56
+  },
+  {
+   "w": "different",
+   "start": 27.56,
+   "end": 27.72
+  },
+  {
+   "w": "Chinese",
+   "start": 27.72,
+   "end": 28.26
+  },
+  {
+   "w": "dynasties",
+   "start": 28.26,
+   "end": 28.74
+  },
+  {
+   "w": "continued",
+   "start": 28.74,
+   "end": 29.42
+  },
+  {
+   "w": "rebuilding",
+   "start": 29.42,
+   "end": 30.08
+  },
+  {
+   "w": "and",
+   "start": 30.08,
+   "end": 30.52
+  },
+  {
+   "w": "expanding",
+   "start": 30.52,
+   "end": 31.02
+  },
+  {
+   "w": "it.",
+   "start": 31.02,
+   "end": 31.78
+  },
+  {
+   "w": "The",
+   "start": 32.02,
+   "end": 32.1
+  },
+  {
+   "w": "famous",
+   "start": 32.1,
+   "end": 32.44
+  },
+  {
+   "w": "sections",
+   "start": 32.44,
+   "end": 32.88
+  },
+  {
+   "w": "tourists",
+   "start": 32.88,
+   "end": 33.44
+  },
+  {
+   "w": "visit",
+   "start": 33.44,
+   "end": 33.74
+  },
+  {
+   "w": "today",
+   "start": 33.74,
+   "end": 34.14
+  },
+  {
+   "w": "were",
+   "start": 34.14,
+   "end": 34.62
+  },
+  {
+   "w": "mostly",
+   "start": 34.62,
+   "end": 35.02
+  },
+  {
+   "w": "built",
+   "start": 35.02,
+   "end": 35.28
+  },
+  {
+   "w": "during",
+   "start": 35.28,
+   "end": 35.58
+  },
+  {
+   "w": "the",
+   "start": 35.58,
+   "end": 35.86
+  },
+  {
+   "w": "Ming",
+   "start": 35.86,
+   "end": 36.06
+  },
+  {
+   "w": "dynasty,",
+   "start": 36.06,
+   "end": 37
+  },
+  {
+   "w": "between",
+   "start": 37,
+   "end": 37.26
+  },
+  {
+   "w": "1368",
+   "start": 37.26,
+   "end": 38.26
+  },
+  {
+   "w": "and",
+   "start": 38.26,
+   "end": 38.7
+  },
+  {
+   "w": "1644.",
+   "start": 38.7,
+   "end": 39.7
+  },
+  {
+   "w": "So",
+   "start": 39.7,
+   "end": 40.82
+  },
+  {
+   "w": "the",
+   "start": 40.82,
+   "end": 40.98
+  },
+  {
+   "w": "Great",
+   "start": 40.98,
+   "end": 41.24
+  },
+  {
+   "w": "Wall",
+   "start": 41.24,
+   "end": 41.42
+  },
+  {
+   "w": "wasn't",
+   "start": 41.42,
+   "end": 41.94
+  },
+  {
+   "w": "one",
+   "start": 41.94,
+   "end": 42.3
+  },
+  {
+   "w": "emperor's",
+   "start": 42.3,
+   "end": 42.86
+  },
+  {
+   "w": "creation,",
+   "start": 42.86,
+   "end": 43.28
+  },
+  {
+   "w": "it",
+   "start": 43.94,
+   "end": 44.06
+  },
+  {
+   "w": "was",
+   "start": 44.06,
+   "end": 44.2
+  },
+  {
+   "w": "the",
+   "start": 44.2,
+   "end": 44.36
+  },
+  {
+   "w": "work",
+   "start": 44.36,
+   "end": 44.66
+  },
+  {
+   "w": "of",
+   "start": 44.66,
+   "end": 44.92
+  },
+  {
+   "w": "generations.",
+   "start": 44.92,
+   "end": 46.9
+  },
+  {
+   "w": "Every",
+   "start": 46.9,
+   "end": 47.16
+  },
+  {
+   "w": "legend",
+   "start": 47.16,
+   "end": 47.58
+  },
+  {
+   "w": "has",
+   "start": 47.58,
+   "end": 47.96
+  },
+  {
+   "w": "a",
+   "start": 47.96,
+   "end": 48.04
+  },
+  {
+   "w": "beginning.",
+   "start": 48.04,
+   "end": 48.34
+  }
+ ]
+}
