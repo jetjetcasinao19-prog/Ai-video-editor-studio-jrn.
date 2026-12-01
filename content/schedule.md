@@ -199,6 +199,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2027-02-20 Sat | 8:00 PM | Sun Feb 21, 9:00 AM | How it Started | TikTok | Powerful civilizations fell one after another. Why? | content/posts/2026-12-01-bronze-age-collapse-ottomanvox.md | ready |
 | 2027-02-21 Sun | 7:00 PM | Mon Feb 22, 8:00 AM | How it Started | Instagram Reels | What if the world's greatest civilizations vanished one by one? | content/posts/2026-12-01-bronze-age-collapse-ottomanvox.md | ready |
 | 2027-02-21 Sun | 8:00 PM | Mon Feb 22, 9:00 AM | How it Started | Facebook Reels | What caused the Bronze Age Collapse? Historians still debate it | content/posts/2026-12-01-bronze-age-collapse-ottomanvox.md | ready |
+| 2027-02-22 Mon | 7:00 PM | Tue Feb 23, 8:00 AM | How it Started | YouTube Shorts | Pompeii: How Did It Start? (Vesuvius, AD 79) | content/posts/2026-12-01-pompeii-ottomanvox.md | ready |
+| 2027-02-22 Mon | 8:00 PM | Tue Feb 23, 9:00 AM | How it Started | TikTok | A whole city buried beneath ash. Then forgotten. | content/posts/2026-12-01-pompeii-ottomanvox.md | ready |
+| 2027-02-23 Tue | 7:00 PM | Wed Feb 24, 8:00 AM | How it Started | Instagram Reels | What if an entire city vanished beneath ash in one day? | content/posts/2026-12-01-pompeii-ottomanvox.md | ready |
+| 2027-02-23 Tue | 8:00 PM | Wed Feb 24, 9:00 AM | How it Started | Facebook Reels | How many secrets of the ancient world are still buried? The story of Pompeii | content/posts/2026-12-01-pompeii-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the
