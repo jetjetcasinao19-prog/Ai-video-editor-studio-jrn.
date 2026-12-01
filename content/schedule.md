@@ -203,6 +203,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2027-02-22 Mon | 8:00 PM | Tue Feb 23, 9:00 AM | How it Started | TikTok | A whole city buried beneath ash. Then forgotten. | content/posts/2026-12-01-pompeii-ottomanvox.md | ready |
 | 2027-02-23 Tue | 7:00 PM | Wed Feb 24, 8:00 AM | How it Started | Instagram Reels | What if an entire city vanished beneath ash in one day? | content/posts/2026-12-01-pompeii-ottomanvox.md | ready |
 | 2027-02-23 Tue | 8:00 PM | Wed Feb 24, 9:00 AM | How it Started | Facebook Reels | How many secrets of the ancient world are still buried? The story of Pompeii | content/posts/2026-12-01-pompeii-ottomanvox.md | ready |
+| 2027-02-24 Wed | 7:00 PM | Thu Feb 25, 8:00 AM | How it Started | YouTube Shorts | The Fall of Constantinople: How Did It Start? (1453) | content/posts/2026-12-01-constantinople-ottomanvox.md | ready |
+| 2027-02-24 Wed | 8:00 PM | Thu Feb 25, 9:00 AM | How it Started | TikTok | One city. About 53 days. A turning point in history. | content/posts/2026-12-01-constantinople-ottomanvox.md | ready |
+| 2027-02-25 Thu | 7:00 PM | Fri Feb 26, 8:00 AM | How it Started | Instagram Reels | What if the fall of one city changed world history? | content/posts/2026-12-01-constantinople-ottomanvox.md | ready |
+| 2027-02-25 Thu | 8:00 PM | Fri Feb 26, 9:00 AM | How it Started | Facebook Reels | Can the fall of a single city change world history? The story of 1453 | content/posts/2026-12-01-constantinople-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the
