@@ -191,6 +191,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2027-02-16 Tue | 8:00 PM | Wed Feb 17, 9:00 AM | How it Started | TikTok | How did the Titanic begin? | content/posts/2026-12-01-titanic-ottomanvox.md | ready |
 | 2027-02-17 Wed | 7:00 PM | Thu Feb 18, 8:00 AM | How it Started | Instagram Reels | The world believed this ship was impossible to sink | content/posts/2026-12-01-titanic-ottomanvox.md | ready |
 | 2027-02-17 Wed | 8:00 PM | Thu Feb 18, 9:00 AM | How it Started | Facebook Reels | How did the Titanic begin? From Belfast, 1909, to April 1912 | content/posts/2026-12-01-titanic-ottomanvox.md | ready |
+| 2027-02-18 Thu | 7:00 PM | Fri Feb 19, 8:00 AM | How it Started | YouTube Shorts | Atlantis: How Did the Legend Start? (Plato, c. 360 BC) | content/posts/2026-12-01-atlantis-ottomanvox.md | ready |
+| 2027-02-18 Thu | 8:00 PM | Fri Feb 19, 9:00 AM | How it Started | TikTok | How did the legend of Atlantis start? | content/posts/2026-12-01-atlantis-ottomanvox.md | ready |
+| 2027-02-19 Fri | 7:00 PM | Sat Feb 20, 8:00 AM | How it Started | Instagram Reels | What if a great civilization vanished beneath the ocean? | content/posts/2026-12-01-atlantis-ottomanvox.md | ready |
+| 2027-02-19 Fri | 8:00 PM | Sat Feb 20, 9:00 AM | How it Started | Facebook Reels | Where did the legend of Atlantis come from? | content/posts/2026-12-01-atlantis-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the
