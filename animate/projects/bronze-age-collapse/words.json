@@ -1,0 +1,741 @@
+{
+  "engine": "Groq whisper-large-v3",
+  "text": "Imagine waking up one day and discovering that the world's most powerful civilizations are disappearing one after another. This actually happened around 1200 BC. It became known as the Bronze Age Collapse. For centuries, powerful civilizations like the Hittites, Mycenaeans, and ancient Egyptians dominated the ancient world. They built impressive cities, developed weapons, and controlled important trade routes. But suddenly, everything began to change. Cities were destroyed, kingdoms weakened, trade networks collapsed. So what caused this disaster? Historians believe several factors may have contributed: devastating droughts, earthquakes, economic instability, internal rebellions, and invasions by mysterious groups known as the Sea Peoples. One crisis triggered another, bringing powerful civilizations to their knees. But here's the most fascinating part… A world that had thrived for centuries was transformed within just a few generations. And even today, historians are still investigating exactly why it happened. Every legend has a beginning.",
+  "words": [
+    {
+      "w": "Imagine",
+      "start": 0.28,
+      "end": 0.72
+    },
+    {
+      "w": "waking",
+      "start": 0.72,
+      "end": 1.1
+    },
+    {
+      "w": "up",
+      "start": 1.1,
+      "end": 1.36
+    },
+    {
+      "w": "one",
+      "start": 1.36,
+      "end": 1.52
+    },
+    {
+      "w": "day",
+      "start": 1.52,
+      "end": 1.86
+    },
+    {
+      "w": "and",
+      "start": 1.86,
+      "end": 2.3
+    },
+    {
+      "w": "discovering",
+      "start": 2.3,
+      "end": 2.82
+    },
+    {
+      "w": "that",
+      "start": 2.82,
+      "end": 3.08
+    },
+    {
+      "w": "the",
+      "start": 3.08,
+      "end": 3.2
+    },
+    {
+      "w": "world's",
+      "start": 3.2,
+      "end": 3.64
+    },
+    {
+      "w": "most",
+      "start": 3.64,
+      "end": 3.82
+    },
+    {
+      "w": "powerful",
+      "start": 3.82,
+      "end": 4.4
+    },
+    {
+      "w": "civilizations",
+      "start": 4.4,
+      "end": 4.96
+    },
+    {
+      "w": "are",
+      "start": 4.96,
+      "end": 5.74
+    },
+    {
+      "w": "disappearing",
+      "start": 5.74,
+      "end": 6.44
+    },
+    {
+      "w": "one",
+      "start": 6.44,
+      "end": 6.76
+    },
+    {
+      "w": "after",
+      "start": 6.76,
+      "end": 7.1
+    },
+    {
+      "w": "another.",
+      "start": 7.1,
+      "end": 7.86
+    },
+    {
+      "w": "This",
+      "start": 8.18,
+      "end": 8.3
+    },
+    {
+      "w": "actually",
+      "start": 8.3,
+      "end": 8.78
+    },
+    {
+      "w": "happened",
+      "start": 8.78,
+      "end": 9.18
+    },
+    {
+      "w": "around",
+      "start": 9.18,
+      "end": 9.6
+    },
+    {
+      "w": "1200",
+      "start": 9.6,
+      "end": 10.24
+    },
+    {
+      "w": "BC.",
+      "start": 10.24,
+      "end": 11.14
+    },
+    {
+      "w": "It",
+      "start": 11.48,
+      "end": 11.58
+    },
+    {
+      "w": "became",
+      "start": 11.58,
+      "end": 11.88
+    },
+    {
+      "w": "known",
+      "start": 11.88,
+      "end": 12.24
+    },
+    {
+      "w": "as",
+      "start": 12.24,
+      "end": 12.44
+    },
+    {
+      "w": "the",
+      "start": 12.44,
+      "end": 12.58
+    },
+    {
+      "w": "Bronze",
+      "start": 12.58,
+      "end": 12.88
+    },
+    {
+      "w": "Age",
+      "start": 12.88,
+      "end": 13.24
+    },
+    {
+      "w": "Collapse.",
+      "start": 13.24,
+      "end": 14.2
+    },
+    {
+      "w": "For",
+      "start": 14.46,
+      "end": 14.56
+    },
+    {
+      "w": "centuries,",
+      "start": 14.56,
+      "end": 15.84
+    },
+    {
+      "w": "powerful",
+      "start": 15.84,
+      "end": 16.04
+    },
+    {
+      "w": "civilizations",
+      "start": 16.04,
+      "end": 16.62
+    },
+    {
+      "w": "like",
+      "start": 16.62,
+      "end": 17.16
+    },
+    {
+      "w": "the",
+      "start": 17.16,
+      "end": 17.38
+    },
+    {
+      "w": "Hittites,",
+      "start": 17.38,
+      "end": 18.32
+    },
+    {
+      "w": "Mycenaeans,",
+      "start": 18.32,
+      "end": 18.94
+    },
+    {
+      "w": "and",
+      "start": 18.94,
+      "end": 19.24
+    },
+    {
+      "w": "ancient",
+      "start": 19.24,
+      "end": 19.64
+    },
+    {
+      "w": "Egyptians",
+      "start": 19.64,
+      "end": 20.12
+    },
+    {
+      "w": "dominated",
+      "start": 20.12,
+      "end": 20.94
+    },
+    {
+      "w": "the",
+      "start": 20.94,
+      "end": 21.16
+    },
+    {
+      "w": "ancient",
+      "start": 21.16,
+      "end": 21.48
+    },
+    {
+      "w": "world.",
+      "start": 21.48,
+      "end": 22.36
+    },
+    {
+      "w": "They",
+      "start": 22.62,
+      "end": 22.72
+    },
+    {
+      "w": "built",
+      "start": 22.72,
+      "end": 22.96
+    },
+    {
+      "w": "impressive",
+      "start": 22.96,
+      "end": 23.44
+    },
+    {
+      "w": "cities,",
+      "start": 23.44,
+      "end": 24.38
+    },
+    {
+      "w": "developed",
+      "start": 24.38,
+      "end": 24.72
+    },
+    {
+      "w": "weapons,",
+      "start": 24.72,
+      "end": 25.36
+    },
+    {
+      "w": "and",
+      "start": 25.36,
+      "end": 25.46
+    },
+    {
+      "w": "controlled",
+      "start": 25.46,
+      "end": 25.94
+    },
+    {
+      "w": "important",
+      "start": 25.94,
+      "end": 26.46
+    },
+    {
+      "w": "trade",
+      "start": 26.46,
+      "end": 26.8
+    },
+    {
+      "w": "routes.",
+      "start": 26.8,
+      "end": 27.1
+    },
+    {
+      "w": "But",
+      "start": 27.9,
+      "end": 28
+    },
+    {
+      "w": "suddenly,",
+      "start": 28,
+      "end": 28.84
+    },
+    {
+      "w": "everything",
+      "start": 28.84,
+      "end": 29.06
+    },
+    {
+      "w": "began",
+      "start": 29.06,
+      "end": 29.44
+    },
+    {
+      "w": "to",
+      "start": 29.44,
+      "end": 29.62
+    },
+    {
+      "w": "change.",
+      "start": 29.62,
+      "end": 30.52
+    },
+    {
+      "w": "Cities",
+      "start": 30.98,
+      "end": 31.12
+    },
+    {
+      "w": "were",
+      "start": 31.12,
+      "end": 31.34
+    },
+    {
+      "w": "destroyed,",
+      "start": 31.34,
+      "end": 32.42
+    },
+    {
+      "w": "kingdoms",
+      "start": 32.42,
+      "end": 32.7
+    },
+    {
+      "w": "weakened,",
+      "start": 32.7,
+      "end": 33.72
+    },
+    {
+      "w": "trade",
+      "start": 33.72,
+      "end": 33.9
+    },
+    {
+      "w": "networks",
+      "start": 33.9,
+      "end": 34.4
+    },
+    {
+      "w": "collapsed.",
+      "start": 34.4,
+      "end": 34.94
+    },
+    {
+      "w": "So",
+      "start": 35.72,
+      "end": 35.86
+    },
+    {
+      "w": "what",
+      "start": 35.86,
+      "end": 36.04
+    },
+    {
+      "w": "caused",
+      "start": 36.04,
+      "end": 36.4
+    },
+    {
+      "w": "this",
+      "start": 36.4,
+      "end": 36.6
+    },
+    {
+      "w": "disaster?",
+      "start": 36.6,
+      "end": 37.66
+    },
+    {
+      "w": "Historians",
+      "start": 37.82,
+      "end": 38.26
+    },
+    {
+      "w": "believe",
+      "start": 38.26,
+      "end": 38.68
+    },
+    {
+      "w": "several",
+      "start": 38.68,
+      "end": 39.06
+    },
+    {
+      "w": "factors",
+      "start": 39.06,
+      "end": 39.58
+    },
+    {
+      "w": "may",
+      "start": 39.58,
+      "end": 39.8
+    },
+    {
+      "w": "have",
+      "start": 39.8,
+      "end": 39.88
+    },
+    {
+      "w": "contributed:",
+      "start": 39.88,
+      "end": 40.88
+    },
+    {
+      "w": "devastating",
+      "start": 41.2,
+      "end": 41.66
+    },
+    {
+      "w": "droughts,",
+      "start": 41.66,
+      "end": 42.56
+    },
+    {
+      "w": "earthquakes,",
+      "start": 42.56,
+      "end": 43.52
+    },
+    {
+      "w": "economic",
+      "start": 43.52,
+      "end": 44
+    },
+    {
+      "w": "instability,",
+      "start": 44,
+      "end": 45.04
+    },
+    {
+      "w": "internal",
+      "start": 45.04,
+      "end": 45.44
+    },
+    {
+      "w": "rebellions,",
+      "start": 45.44,
+      "end": 46.42
+    },
+    {
+      "w": "and",
+      "start": 46.46,
+      "end": 46.6
+    },
+    {
+      "w": "invasions",
+      "start": 46.6,
+      "end": 47.08
+    },
+    {
+      "w": "by",
+      "start": 47.08,
+      "end": 47.3
+    },
+    {
+      "w": "mysterious",
+      "start": 47.3,
+      "end": 47.88
+    },
+    {
+      "w": "groups",
+      "start": 47.88,
+      "end": 48.22
+    },
+    {
+      "w": "known",
+      "start": 48.22,
+      "end": 48.52
+    },
+    {
+      "w": "as",
+      "start": 48.52,
+      "end": 48.74
+    },
+    {
+      "w": "the",
+      "start": 48.74,
+      "end": 48.88
+    },
+    {
+      "w": "Sea",
+      "start": 48.88,
+      "end": 49.08
+    },
+    {
+      "w": "Peoples.",
+      "start": 49.08,
+      "end": 49.82
+    },
+    {
+      "w": "One",
+      "start": 50.04,
+      "end": 50.22
+    },
+    {
+      "w": "crisis",
+      "start": 50.22,
+      "end": 50.68
+    },
+    {
+      "w": "triggered",
+      "start": 50.68,
+      "end": 51.04
+    },
+    {
+      "w": "another,",
+      "start": 51.04,
+      "end": 51.84
+    },
+    {
+      "w": "bringing",
+      "start": 51.84,
+      "end": 52.08
+    },
+    {
+      "w": "powerful",
+      "start": 52.08,
+      "end": 52.66
+    },
+    {
+      "w": "civilizations",
+      "start": 52.66,
+      "end": 53.16
+    },
+    {
+      "w": "to",
+      "start": 53.16,
+      "end": 53.66
+    },
+    {
+      "w": "their",
+      "start": 53.66,
+      "end": 53.84
+    },
+    {
+      "w": "knees.",
+      "start": 53.84,
+      "end": 54.1
+    },
+    {
+      "w": "But",
+      "start": 54.96,
+      "end": 55.08
+    },
+    {
+      "w": "here's",
+      "start": 55.08,
+      "end": 55.32
+    },
+    {
+      "w": "the",
+      "start": 55.32,
+      "end": 55.46
+    },
+    {
+      "w": "most",
+      "start": 55.46,
+      "end": 55.7
+    },
+    {
+      "w": "fascinating",
+      "start": 55.7,
+      "end": 56.3
+    },
+    {
+      "w": "part…",
+      "start": 56.3,
+      "end": 57.14
+    },
+    {
+      "w": "A",
+      "start": 57.3,
+      "end": 57.4
+    },
+    {
+      "w": "world",
+      "start": 57.4,
+      "end": 57.7
+    },
+    {
+      "w": "that",
+      "start": 57.7,
+      "end": 57.92
+    },
+    {
+      "w": "had",
+      "start": 57.92,
+      "end": 58.02
+    },
+    {
+      "w": "thrived",
+      "start": 58.02,
+      "end": 58.44
+    },
+    {
+      "w": "for",
+      "start": 58.44,
+      "end": 58.64
+    },
+    {
+      "w": "centuries",
+      "start": 58.64,
+      "end": 59.74
+    },
+    {
+      "w": "was",
+      "start": 59.74,
+      "end": 59.86
+    },
+    {
+      "w": "transformed",
+      "start": 59.86,
+      "end": 60.32
+    },
+    {
+      "w": "within",
+      "start": 60.32,
+      "end": 60.8
+    },
+    {
+      "w": "just",
+      "start": 60.8,
+      "end": 61.14
+    },
+    {
+      "w": "a",
+      "start": 61.14,
+      "end": 61.3
+    },
+    {
+      "w": "few",
+      "start": 61.3,
+      "end": 61.48
+    },
+    {
+      "w": "generations.",
+      "start": 61.48,
+      "end": 62.46
+    },
+    {
+      "w": "And",
+      "start": 62.76,
+      "end": 62.86
+    },
+    {
+      "w": "even",
+      "start": 62.86,
+      "end": 63.08
+    },
+    {
+      "w": "today,",
+      "start": 63.08,
+      "end": 64.08
+    },
+    {
+      "w": "historians",
+      "start": 64.08,
+      "end": 64.5
+    },
+    {
+      "w": "are",
+      "start": 64.5,
+      "end": 64.7
+    },
+    {
+      "w": "still",
+      "start": 64.7,
+      "end": 64.96
+    },
+    {
+      "w": "investigating",
+      "start": 64.96,
+      "end": 65.54
+    },
+    {
+      "w": "exactly",
+      "start": 65.54,
+      "end": 66.36
+    },
+    {
+      "w": "why",
+      "start": 66.36,
+      "end": 66.72
+    },
+    {
+      "w": "it",
+      "start": 66.72,
+      "end": 66.88
+    },
+    {
+      "w": "happened.",
+      "start": 66.88,
+      "end": 67.2
+    },
+    {
+      "w": "Every",
+      "start": 68.04,
+      "end": 68.24
+    },
+    {
+      "w": "legend",
+      "start": 68.24,
+      "end": 68.7
+    },
+    {
+      "w": "has",
+      "start": 68.7,
+      "end": 68.96
+    },
+    {
+      "w": "a",
+      "start": 68.96,
+      "end": 69.06
+    },
+    {
+      "w": "beginning.",
+      "start": 69.06,
+      "end": 69.46
+    }
+  ]
+}
