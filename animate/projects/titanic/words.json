@@ -1,0 +1,731 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "The world believed this ship was impossible to sink, until one iceberg changed history forever. But how did the Titanic become one of the most famous ships ever built? In 1909, construction began at the Harland and Wolfe shipyard in Belfast, Ireland. Designed for the White Star Line, the Titanic was built to represent luxury, engineering, and human ambition. On April 10, 1912, it began its maiden voyage from Southampton, England, toward New York. But just four days later, disaster struck. The Titanic collided with an iceberg in the North Atlantic. On April 15, 1912, the ship disappeared beneath the ocean, taking more than 1,500 lives with it. Its tragic sinking changed maritime history forever, leading to major improvements in international ship safety. A ship built to showcase human greatness became a reminder that even the greatest creations have limits. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "The",
+   "start": 0.22,
+   "end": 0.34
+  },
+  {
+   "w": "world",
+   "start": 0.34,
+   "end": 0.62
+  },
+  {
+   "w": "believed",
+   "start": 0.62,
+   "end": 1.06
+  },
+  {
+   "w": "this",
+   "start": 1.06,
+   "end": 1.28
+  },
+  {
+   "w": "ship",
+   "start": 1.28,
+   "end": 1.52
+  },
+  {
+   "w": "was",
+   "start": 1.52,
+   "end": 1.76
+  },
+  {
+   "w": "impossible",
+   "start": 1.76,
+   "end": 2.3
+  },
+  {
+   "w": "to",
+   "start": 2.3,
+   "end": 2.64
+  },
+  {
+   "w": "sink,",
+   "start": 2.64,
+   "end": 3.58
+  },
+  {
+   "w": "until",
+   "start": 3.58,
+   "end": 3.72
+  },
+  {
+   "w": "one",
+   "start": 3.72,
+   "end": 4.02
+  },
+  {
+   "w": "iceberg",
+   "start": 4.02,
+   "end": 4.52
+  },
+  {
+   "w": "changed",
+   "start": 4.52,
+   "end": 4.96
+  },
+  {
+   "w": "history",
+   "start": 4.96,
+   "end": 5.4
+  },
+  {
+   "w": "forever.",
+   "start": 5.4,
+   "end": 6.28
+  },
+  {
+   "w": "But",
+   "start": 6.52,
+   "end": 6.64
+  },
+  {
+   "w": "how",
+   "start": 6.64,
+   "end": 6.8
+  },
+  {
+   "w": "did",
+   "start": 6.8,
+   "end": 6.98
+  },
+  {
+   "w": "the",
+   "start": 6.98,
+   "end": 7.14
+  },
+  {
+   "w": "Titanic",
+   "start": 7.14,
+   "end": 7.58
+  },
+  {
+   "w": "become",
+   "start": 7.58,
+   "end": 7.96
+  },
+  {
+   "w": "one",
+   "start": 7.96,
+   "end": 8.3
+  },
+  {
+   "w": "of",
+   "start": 8.3,
+   "end": 8.42
+  },
+  {
+   "w": "the",
+   "start": 8.42,
+   "end": 8.5
+  },
+  {
+   "w": "most",
+   "start": 8.5,
+   "end": 8.66
+  },
+  {
+   "w": "famous",
+   "start": 8.66,
+   "end": 9.1
+  },
+  {
+   "w": "ships",
+   "start": 9.1,
+   "end": 9.44
+  },
+  {
+   "w": "ever",
+   "start": 9.44,
+   "end": 9.74
+  },
+  {
+   "w": "built?",
+   "start": 9.74,
+   "end": 10.36
+  },
+  {
+   "w": "In",
+   "start": 10.68,
+   "end": 10.78
+  },
+  {
+   "w": "1909,",
+   "start": 10.78,
+   "end": 12.24
+  },
+  {
+   "w": "construction",
+   "start": 12.24,
+   "end": 12.54
+  },
+  {
+   "w": "began",
+   "start": 12.54,
+   "end": 12.96
+  },
+  {
+   "w": "at",
+   "start": 12.96,
+   "end": 13.12
+  },
+  {
+   "w": "the",
+   "start": 13.12,
+   "end": 13.26
+  },
+  {
+   "w": "Harland",
+   "start": 13.26,
+   "end": 13.7
+  },
+  {
+   "w": "and",
+   "start": 13.7,
+   "end": 13.88
+  },
+  {
+   "w": "Wolff",
+   "start": 13.88,
+   "end": 14.1
+  },
+  {
+   "w": "shipyard",
+   "start": 14.1,
+   "end": 14.58
+  },
+  {
+   "w": "in",
+   "start": 14.58,
+   "end": 14.8
+  },
+  {
+   "w": "Belfast,",
+   "start": 14.8,
+   "end": 15.66
+  },
+  {
+   "w": "Ireland.",
+   "start": 15.66,
+   "end": 16.04
+  },
+  {
+   "w": "Designed",
+   "start": 17,
+   "end": 17.38
+  },
+  {
+   "w": "for",
+   "start": 17.38,
+   "end": 17.5
+  },
+  {
+   "w": "the",
+   "start": 17.5,
+   "end": 17.66
+  },
+  {
+   "w": "White",
+   "start": 17.66,
+   "end": 17.96
+  },
+  {
+   "w": "Star",
+   "start": 17.96,
+   "end": 18.2
+  },
+  {
+   "w": "Line,",
+   "start": 18.2,
+   "end": 19.02
+  },
+  {
+   "w": "the",
+   "start": 19.02,
+   "end": 19.12
+  },
+  {
+   "w": "Titanic",
+   "start": 19.12,
+   "end": 19.6
+  },
+  {
+   "w": "was",
+   "start": 19.6,
+   "end": 19.84
+  },
+  {
+   "w": "built",
+   "start": 19.84,
+   "end": 20.08
+  },
+  {
+   "w": "to",
+   "start": 20.08,
+   "end": 20.24
+  },
+  {
+   "w": "represent",
+   "start": 20.24,
+   "end": 20.66
+  },
+  {
+   "w": "luxury,",
+   "start": 20.66,
+   "end": 21.68
+  },
+  {
+   "w": "engineering,",
+   "start": 21.68,
+   "end": 22.36
+  },
+  {
+   "w": "and",
+   "start": 22.36,
+   "end": 22.4
+  },
+  {
+   "w": "human",
+   "start": 22.4,
+   "end": 22.76
+  },
+  {
+   "w": "ambition.",
+   "start": 22.76,
+   "end": 23.7
+  },
+  {
+   "w": "On",
+   "start": 24.1,
+   "end": 24.22
+  },
+  {
+   "w": "April",
+   "start": 24.22,
+   "end": 24.38
+  },
+  {
+   "w": "10,",
+   "start": 24.38,
+   "end": 25.02
+  },
+  {
+   "w": "1912,",
+   "start": 25.02,
+   "end": 25.9
+  },
+  {
+   "w": "it",
+   "start": 25.9,
+   "end": 26.38
+  },
+  {
+   "w": "began",
+   "start": 26.38,
+   "end": 26.68
+  },
+  {
+   "w": "its",
+   "start": 26.68,
+   "end": 26.92
+  },
+  {
+   "w": "maiden",
+   "start": 26.92,
+   "end": 27.26
+  },
+  {
+   "w": "voyage",
+   "start": 27.26,
+   "end": 27.76
+  },
+  {
+   "w": "from",
+   "start": 27.76,
+   "end": 28.02
+  },
+  {
+   "w": "Southampton,",
+   "start": 28.02,
+   "end": 28.78
+  },
+  {
+   "w": "England,",
+   "start": 28.78,
+   "end": 29.34
+  },
+  {
+   "w": "toward",
+   "start": 29.34,
+   "end": 29.82
+  },
+  {
+   "w": "New",
+   "start": 29.82,
+   "end": 30.1
+  },
+  {
+   "w": "York.",
+   "start": 30.1,
+   "end": 30.92
+  },
+  {
+   "w": "But",
+   "start": 31.1,
+   "end": 31.24
+  },
+  {
+   "w": "just",
+   "start": 31.24,
+   "end": 31.44
+  },
+  {
+   "w": "four",
+   "start": 31.44,
+   "end": 31.7
+  },
+  {
+   "w": "days",
+   "start": 31.7,
+   "end": 32.02
+  },
+  {
+   "w": "later,",
+   "start": 32.02,
+   "end": 32.54
+  },
+  {
+   "w": "disaster",
+   "start": 32.54,
+   "end": 33.1
+  },
+  {
+   "w": "struck.",
+   "start": 33.1,
+   "end": 33.96
+  },
+  {
+   "w": "The",
+   "start": 33.96,
+   "end": 34.34
+  },
+  {
+   "w": "Titanic",
+   "start": 34.34,
+   "end": 34.8
+  },
+  {
+   "w": "collided",
+   "start": 34.8,
+   "end": 35.32
+  },
+  {
+   "w": "with",
+   "start": 35.32,
+   "end": 35.56
+  },
+  {
+   "w": "an",
+   "start": 35.56,
+   "end": 35.68
+  },
+  {
+   "w": "iceberg",
+   "start": 35.68,
+   "end": 36.18
+  },
+  {
+   "w": "in",
+   "start": 36.18,
+   "end": 36.58
+  },
+  {
+   "w": "the",
+   "start": 36.58,
+   "end": 36.72
+  },
+  {
+   "w": "North",
+   "start": 36.72,
+   "end": 36.92
+  },
+  {
+   "w": "Atlantic.",
+   "start": 36.92,
+   "end": 37.96
+  },
+  {
+   "w": "On",
+   "start": 38.04,
+   "end": 38.22
+  },
+  {
+   "w": "April",
+   "start": 38.22,
+   "end": 38.5
+  },
+  {
+   "w": "15,",
+   "start": 38.5,
+   "end": 39.34
+  },
+  {
+   "w": "1912,",
+   "start": 39.34,
+   "end": 40.34
+  },
+  {
+   "w": "the",
+   "start": 40.34,
+   "end": 40.94
+  },
+  {
+   "w": "ship",
+   "start": 40.94,
+   "end": 41.1
+  },
+  {
+   "w": "disappeared",
+   "start": 41.1,
+   "end": 41.7
+  },
+  {
+   "w": "beneath",
+   "start": 41.7,
+   "end": 42
+  },
+  {
+   "w": "the",
+   "start": 42,
+   "end": 42.22
+  },
+  {
+   "w": "ocean,",
+   "start": 42.22,
+   "end": 43.06
+  },
+  {
+   "w": "taking",
+   "start": 43.06,
+   "end": 43.3
+  },
+  {
+   "w": "more",
+   "start": 43.3,
+   "end": 43.6
+  },
+  {
+   "w": "than",
+   "start": 43.6,
+   "end": 43.84
+  },
+  {
+   "w": "1,500",
+   "start": 43.84,
+   "end": 44.84
+  },
+  {
+   "w": "lives",
+   "start": 44.84,
+   "end": 45.4
+  },
+  {
+   "w": "with",
+   "start": 45.4,
+   "end": 45.68
+  },
+  {
+   "w": "it.",
+   "start": 45.68,
+   "end": 46.16
+  },
+  {
+   "w": "Its",
+   "start": 46.42,
+   "end": 46.58
+  },
+  {
+   "w": "tragic",
+   "start": 46.58,
+   "end": 47.04
+  },
+  {
+   "w": "sinking",
+   "start": 47.04,
+   "end": 47.4
+  },
+  {
+   "w": "changed",
+   "start": 47.4,
+   "end": 47.98
+  },
+  {
+   "w": "maritime",
+   "start": 47.98,
+   "end": 48.6
+  },
+  {
+   "w": "history",
+   "start": 48.6,
+   "end": 49.18
+  },
+  {
+   "w": "forever,",
+   "start": 49.18,
+   "end": 50.24
+  },
+  {
+   "w": "leading",
+   "start": 50.24,
+   "end": 50.34
+  },
+  {
+   "w": "to",
+   "start": 50.34,
+   "end": 50.54
+  },
+  {
+   "w": "major",
+   "start": 50.54,
+   "end": 50.9
+  },
+  {
+   "w": "improvements",
+   "start": 50.9,
+   "end": 51.52
+  },
+  {
+   "w": "in",
+   "start": 51.52,
+   "end": 51.74
+  },
+  {
+   "w": "international",
+   "start": 51.74,
+   "end": 52.4
+  },
+  {
+   "w": "ship",
+   "start": 52.4,
+   "end": 52.7
+  },
+  {
+   "w": "safety.",
+   "start": 52.7,
+   "end": 53.28
+  },
+  {
+   "w": "A",
+   "start": 53.84,
+   "end": 53.96
+  },
+  {
+   "w": "ship",
+   "start": 53.96,
+   "end": 54.18
+  },
+  {
+   "w": "built",
+   "start": 54.18,
+   "end": 54.44
+  },
+  {
+   "w": "to",
+   "start": 54.44,
+   "end": 54.64
+  },
+  {
+   "w": "showcase",
+   "start": 54.64,
+   "end": 55.14
+  },
+  {
+   "w": "human",
+   "start": 55.14,
+   "end": 55.48
+  },
+  {
+   "w": "greatness",
+   "start": 55.48,
+   "end": 56
+  },
+  {
+   "w": "became",
+   "start": 56,
+   "end": 56.72
+  },
+  {
+   "w": "a",
+   "start": 56.72,
+   "end": 56.92
+  },
+  {
+   "w": "reminder",
+   "start": 56.92,
+   "end": 57.4
+  },
+  {
+   "w": "that",
+   "start": 57.4,
+   "end": 57.66
+  },
+  {
+   "w": "even",
+   "start": 57.66,
+   "end": 57.96
+  },
+  {
+   "w": "the",
+   "start": 57.96,
+   "end": 58.14
+  },
+  {
+   "w": "greatest",
+   "start": 58.14,
+   "end": 58.5
+  },
+  {
+   "w": "creations",
+   "start": 58.5,
+   "end": 59.08
+  },
+  {
+   "w": "have",
+   "start": 59.08,
+   "end": 59.4
+  },
+  {
+   "w": "limits.",
+   "start": 59.4,
+   "end": 59.86
+  },
+  {
+   "w": "Every",
+   "start": 60.56,
+   "end": 60.82
+  },
+  {
+   "w": "legend",
+   "start": 60.82,
+   "end": 61.28
+  },
+  {
+   "w": "has",
+   "start": 61.28,
+   "end": 61.54
+  },
+  {
+   "w": "a",
+   "start": 61.54,
+   "end": 61.74
+  },
+  {
+   "w": "beginning.",
+   "start": 61.74,
+   "end": 62.7
+  }
+ ]
+}
