@@ -1,0 +1,756 @@
+{
+  "engine": "Groq whisper-large-v3",
+  "text": "What if I told you that the fall of just one city helped change the course of world history? In 1453, Constantinople was the capital of the Byzantine Empire and one of the most important cities on earth. But a powerful enemy was approaching. The Ottoman Empire, led by Sultan Mehmed II, wanted to capture the city. For weeks, Ottoman forces surrounded Constantinople, using enormous cannons to bombard its massive defensive walls. The Byzantine defenders fought desperately, but their numbers were limited. On May 29, 1453, Ottoman forces finally broke through. Constantinople fell, ending the Byzantine Empire after more than a thousand years of history. The city later became the center of the Ottoman Empire and is known today as Istanbul. But here's what makes this event extraordinary… Its fall became a major turning point in European and world history, influencing trade, politics, and exploration. Every legend has a beginning.",
+  "words": [
+    {
+      "w": "What",
+      "start": 0.26,
+      "end": 0.38
+    },
+    {
+      "w": "if",
+      "start": 0.38,
+      "end": 0.5
+    },
+    {
+      "w": "I",
+      "start": 0.5,
+      "end": 0.6
+    },
+    {
+      "w": "told",
+      "start": 0.6,
+      "end": 0.9
+    },
+    {
+      "w": "you",
+      "start": 0.9,
+      "end": 1.14
+    },
+    {
+      "w": "that",
+      "start": 1.14,
+      "end": 1.36
+    },
+    {
+      "w": "the",
+      "start": 1.36,
+      "end": 1.5
+    },
+    {
+      "w": "fall",
+      "start": 1.5,
+      "end": 1.8
+    },
+    {
+      "w": "of",
+      "start": 1.8,
+      "end": 2
+    },
+    {
+      "w": "just",
+      "start": 2,
+      "end": 2.22
+    },
+    {
+      "w": "one",
+      "start": 2.22,
+      "end": 2.52
+    },
+    {
+      "w": "city",
+      "start": 2.52,
+      "end": 2.86
+    },
+    {
+      "w": "helped",
+      "start": 2.86,
+      "end": 3.34
+    },
+    {
+      "w": "change",
+      "start": 3.34,
+      "end": 3.76
+    },
+    {
+      "w": "the",
+      "start": 3.76,
+      "end": 3.92
+    },
+    {
+      "w": "course",
+      "start": 3.92,
+      "end": 4.18
+    },
+    {
+      "w": "of",
+      "start": 4.18,
+      "end": 4.34
+    },
+    {
+      "w": "world",
+      "start": 4.34,
+      "end": 4.56
+    },
+    {
+      "w": "history?",
+      "start": 4.56,
+      "end": 5.52
+    },
+    {
+      "w": "In",
+      "start": 5.74,
+      "end": 5.84
+    },
+    {
+      "w": "1453,",
+      "start": 5.84,
+      "end": 7.52
+    },
+    {
+      "w": "Constantinople",
+      "start": 7.52,
+      "end": 8.3
+    },
+    {
+      "w": "was",
+      "start": 8.3,
+      "end": 8.52
+    },
+    {
+      "w": "the",
+      "start": 8.52,
+      "end": 8.7
+    },
+    {
+      "w": "capital",
+      "start": 8.7,
+      "end": 9.06
+    },
+    {
+      "w": "of",
+      "start": 9.06,
+      "end": 9.32
+    },
+    {
+      "w": "the",
+      "start": 9.32,
+      "end": 9.44
+    },
+    {
+      "w": "Byzantine",
+      "start": 9.44,
+      "end": 10.02
+    },
+    {
+      "w": "Empire",
+      "start": 10.02,
+      "end": 10.4
+    },
+    {
+      "w": "and",
+      "start": 10.4,
+      "end": 11.14
+    },
+    {
+      "w": "one",
+      "start": 11.14,
+      "end": 11.3
+    },
+    {
+      "w": "of",
+      "start": 11.3,
+      "end": 11.42
+    },
+    {
+      "w": "the",
+      "start": 11.42,
+      "end": 11.5
+    },
+    {
+      "w": "most",
+      "start": 11.5,
+      "end": 11.68
+    },
+    {
+      "w": "important",
+      "start": 11.68,
+      "end": 12.18
+    },
+    {
+      "w": "cities",
+      "start": 12.18,
+      "end": 12.64
+    },
+    {
+      "w": "on",
+      "start": 12.64,
+      "end": 12.92
+    },
+    {
+      "w": "earth.",
+      "start": 12.92,
+      "end": 13.7
+    },
+    {
+      "w": "But",
+      "start": 13.94,
+      "end": 14.06
+    },
+    {
+      "w": "a",
+      "start": 14.06,
+      "end": 14.14
+    },
+    {
+      "w": "powerful",
+      "start": 14.14,
+      "end": 14.64
+    },
+    {
+      "w": "enemy",
+      "start": 14.64,
+      "end": 15.02
+    },
+    {
+      "w": "was",
+      "start": 15.02,
+      "end": 15.22
+    },
+    {
+      "w": "approaching.",
+      "start": 15.22,
+      "end": 16.16
+    },
+    {
+      "w": "The",
+      "start": 16.48,
+      "end": 16.58
+    },
+    {
+      "w": "Ottoman",
+      "start": 16.58,
+      "end": 16.96
+    },
+    {
+      "w": "Empire,",
+      "start": 16.96,
+      "end": 17.86
+    },
+    {
+      "w": "led",
+      "start": 17.86,
+      "end": 17.96
+    },
+    {
+      "w": "by",
+      "start": 17.96,
+      "end": 18.2
+    },
+    {
+      "w": "Sultan",
+      "start": 18.2,
+      "end": 18.6
+    },
+    {
+      "w": "Mehmed",
+      "start": 18.6,
+      "end": 18.9
+    },
+    {
+      "w": "II,",
+      "start": 18.9,
+      "end": 19.86
+    },
+    {
+      "w": "wanted",
+      "start": 19.86,
+      "end": 20.02
+    },
+    {
+      "w": "to",
+      "start": 20.02,
+      "end": 20.18
+    },
+    {
+      "w": "capture",
+      "start": 20.18,
+      "end": 20.56
+    },
+    {
+      "w": "the",
+      "start": 20.56,
+      "end": 20.74
+    },
+    {
+      "w": "city.",
+      "start": 20.74,
+      "end": 21.48
+    },
+    {
+      "w": "For",
+      "start": 21.72,
+      "end": 21.8
+    },
+    {
+      "w": "weeks,",
+      "start": 21.8,
+      "end": 22.52
+    },
+    {
+      "w": "Ottoman",
+      "start": 22.52,
+      "end": 22.78
+    },
+    {
+      "w": "forces",
+      "start": 22.78,
+      "end": 23.26
+    },
+    {
+      "w": "surrounded",
+      "start": 23.26,
+      "end": 23.82
+    },
+    {
+      "w": "Constantinople,",
+      "start": 23.82,
+      "end": 25.38
+    },
+    {
+      "w": "using",
+      "start": 25.38,
+      "end": 25.56
+    },
+    {
+      "w": "enormous",
+      "start": 25.56,
+      "end": 26.18
+    },
+    {
+      "w": "cannons",
+      "start": 26.18,
+      "end": 26.54
+    },
+    {
+      "w": "to",
+      "start": 26.54,
+      "end": 26.82
+    },
+    {
+      "w": "bombard",
+      "start": 26.82,
+      "end": 27.26
+    },
+    {
+      "w": "its",
+      "start": 27.26,
+      "end": 27.46
+    },
+    {
+      "w": "massive",
+      "start": 27.46,
+      "end": 27.98
+    },
+    {
+      "w": "defensive",
+      "start": 27.98,
+      "end": 28.48
+    },
+    {
+      "w": "walls.",
+      "start": 28.48,
+      "end": 29.46
+    },
+    {
+      "w": "The",
+      "start": 29.78,
+      "end": 29.9
+    },
+    {
+      "w": "Byzantine",
+      "start": 29.9,
+      "end": 30.4
+    },
+    {
+      "w": "defenders",
+      "start": 30.4,
+      "end": 30.88
+    },
+    {
+      "w": "fought",
+      "start": 30.88,
+      "end": 31.26
+    },
+    {
+      "w": "desperately,",
+      "start": 31.26,
+      "end": 32.32
+    },
+    {
+      "w": "but",
+      "start": 32.32,
+      "end": 32.4
+    },
+    {
+      "w": "their",
+      "start": 32.4,
+      "end": 32.58
+    },
+    {
+      "w": "numbers",
+      "start": 32.58,
+      "end": 33.02
+    },
+    {
+      "w": "were",
+      "start": 33.02,
+      "end": 33.22
+    },
+    {
+      "w": "limited.",
+      "start": 33.22,
+      "end": 34.02
+    },
+    {
+      "w": "On",
+      "start": 34.4,
+      "end": 34.48
+    },
+    {
+      "w": "May",
+      "start": 34.48,
+      "end": 34.6
+    },
+    {
+      "w": "29,",
+      "start": 34.6,
+      "end": 35.6
+    },
+    {
+      "w": "1453,",
+      "start": 35.6,
+      "end": 37.12
+    },
+    {
+      "w": "Ottoman",
+      "start": 37.12,
+      "end": 37.3
+    },
+    {
+      "w": "forces",
+      "start": 37.3,
+      "end": 37.74
+    },
+    {
+      "w": "finally",
+      "start": 37.74,
+      "end": 38.3
+    },
+    {
+      "w": "broke",
+      "start": 38.3,
+      "end": 38.62
+    },
+    {
+      "w": "through.",
+      "start": 38.62,
+      "end": 39.44
+    },
+    {
+      "w": "Constantinople",
+      "start": 40,
+      "end": 40.4
+    },
+    {
+      "w": "fell,",
+      "start": 40.4,
+      "end": 41.34
+    },
+    {
+      "w": "ending",
+      "start": 41.34,
+      "end": 41.58
+    },
+    {
+      "w": "the",
+      "start": 41.58,
+      "end": 41.74
+    },
+    {
+      "w": "Byzantine",
+      "start": 41.74,
+      "end": 42.38
+    },
+    {
+      "w": "Empire",
+      "start": 42.38,
+      "end": 42.66
+    },
+    {
+      "w": "after",
+      "start": 42.66,
+      "end": 43.22
+    },
+    {
+      "w": "more",
+      "start": 43.22,
+      "end": 43.52
+    },
+    {
+      "w": "than",
+      "start": 43.52,
+      "end": 43.76
+    },
+    {
+      "w": "a",
+      "start": 43.76,
+      "end": 43.86
+    },
+    {
+      "w": "thousand",
+      "start": 43.86,
+      "end": 44.2
+    },
+    {
+      "w": "years",
+      "start": 44.2,
+      "end": 44.64
+    },
+    {
+      "w": "of",
+      "start": 44.64,
+      "end": 44.84
+    },
+    {
+      "w": "history.",
+      "start": 44.84,
+      "end": 45.2
+    },
+    {
+      "w": "The",
+      "start": 45.96,
+      "end": 46.06
+    },
+    {
+      "w": "city",
+      "start": 46.06,
+      "end": 46.28
+    },
+    {
+      "w": "later",
+      "start": 46.28,
+      "end": 46.54
+    },
+    {
+      "w": "became",
+      "start": 46.54,
+      "end": 46.94
+    },
+    {
+      "w": "the",
+      "start": 46.94,
+      "end": 47.1
+    },
+    {
+      "w": "center",
+      "start": 47.1,
+      "end": 47.38
+    },
+    {
+      "w": "of",
+      "start": 47.38,
+      "end": 47.56
+    },
+    {
+      "w": "the",
+      "start": 47.56,
+      "end": 47.7
+    },
+    {
+      "w": "Ottoman",
+      "start": 47.7,
+      "end": 48.1
+    },
+    {
+      "w": "Empire",
+      "start": 48.1,
+      "end": 48.48
+    },
+    {
+      "w": "and",
+      "start": 48.48,
+      "end": 49.16
+    },
+    {
+      "w": "is",
+      "start": 49.16,
+      "end": 49.28
+    },
+    {
+      "w": "known",
+      "start": 49.28,
+      "end": 49.52
+    },
+    {
+      "w": "today",
+      "start": 49.52,
+      "end": 49.94
+    },
+    {
+      "w": "as",
+      "start": 49.94,
+      "end": 50.32
+    },
+    {
+      "w": "Istanbul.",
+      "start": 50.32,
+      "end": 51.26
+    },
+    {
+      "w": "But",
+      "start": 51.6,
+      "end": 51.72
+    },
+    {
+      "w": "here's",
+      "start": 51.72,
+      "end": 52
+    },
+    {
+      "w": "what",
+      "start": 52,
+      "end": 52.16
+    },
+    {
+      "w": "makes",
+      "start": 52.16,
+      "end": 52.4
+    },
+    {
+      "w": "this",
+      "start": 52.4,
+      "end": 52.66
+    },
+    {
+      "w": "event",
+      "start": 52.66,
+      "end": 53.08
+    },
+    {
+      "w": "extraordinary…",
+      "start": 53.08,
+      "end": 53.7
+    },
+    {
+      "w": "Its",
+      "start": 54.74,
+      "end": 54.84
+    },
+    {
+      "w": "fall",
+      "start": 54.84,
+      "end": 55.12
+    },
+    {
+      "w": "became",
+      "start": 55.12,
+      "end": 55.46
+    },
+    {
+      "w": "a",
+      "start": 55.46,
+      "end": 55.64
+    },
+    {
+      "w": "major",
+      "start": 55.64,
+      "end": 56
+    },
+    {
+      "w": "turning",
+      "start": 56,
+      "end": 56.4
+    },
+    {
+      "w": "point",
+      "start": 56.4,
+      "end": 56.72
+    },
+    {
+      "w": "in",
+      "start": 56.72,
+      "end": 56.9
+    },
+    {
+      "w": "European",
+      "start": 56.9,
+      "end": 57.28
+    },
+    {
+      "w": "and",
+      "start": 57.28,
+      "end": 57.6
+    },
+    {
+      "w": "world",
+      "start": 57.6,
+      "end": 57.86
+    },
+    {
+      "w": "history,",
+      "start": 57.86,
+      "end": 58.84
+    },
+    {
+      "w": "influencing",
+      "start": 59.02,
+      "end": 59.42
+    },
+    {
+      "w": "trade,",
+      "start": 59.42,
+      "end": 60.68
+    },
+    {
+      "w": "politics,",
+      "start": 60.68,
+      "end": 61.06
+    },
+    {
+      "w": "and",
+      "start": 61.06,
+      "end": 61.16
+    },
+    {
+      "w": "exploration.",
+      "start": 61.16,
+      "end": 61.66
+    },
+    {
+      "w": "Every",
+      "start": 62.62,
+      "end": 62.84
+    },
+    {
+      "w": "legend",
+      "start": 62.84,
+      "end": 63.28
+    },
+    {
+      "w": "has",
+      "start": 63.28,
+      "end": 63.54
+    },
+    {
+      "w": "a",
+      "start": 63.54,
+      "end": 63.62
+    },
+    {
+      "w": "beginning.",
+      "start": 63.62,
+      "end": 64.46
+    }
+  ]
+}
