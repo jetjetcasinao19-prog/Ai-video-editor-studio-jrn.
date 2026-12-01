@@ -187,6 +187,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2027-02-14 Sun | 8:00 PM | Mon Feb 15, 9:00 AM | How it Started | TikTok | The Bermuda Triangle: where did the legend come from? | content/posts/2026-12-01-bermuda-triangle-ottomanvox.md | ready |
 | 2027-02-15 Mon | 7:00 PM | Tue Feb 16, 8:00 AM | How it Started | Instagram Reels | What if a stretch of ocean became famous for things that vanish? | content/posts/2026-12-01-bermuda-triangle-ottomanvox.md | ready |
 | 2027-02-15 Mon | 8:00 PM | Tue Feb 16, 9:00 AM | How it Started | Facebook Reels | Where did the legend of the Bermuda Triangle come from? | content/posts/2026-12-01-bermuda-triangle-ottomanvox.md | ready |
+| 2027-02-16 Tue | 7:00 PM | Wed Feb 17, 8:00 AM | How it Started | YouTube Shorts | The Titanic: How Did It Start? (Belfast, 1909) | content/posts/2026-12-01-titanic-ottomanvox.md | ready |
+| 2027-02-16 Tue | 8:00 PM | Wed Feb 17, 9:00 AM | How it Started | TikTok | How did the Titanic begin? | content/posts/2026-12-01-titanic-ottomanvox.md | ready |
+| 2027-02-17 Wed | 7:00 PM | Thu Feb 18, 8:00 AM | How it Started | Instagram Reels | The world believed this ship was impossible to sink | content/posts/2026-12-01-titanic-ottomanvox.md | ready |
+| 2027-02-17 Wed | 8:00 PM | Thu Feb 18, 9:00 AM | How it Started | Facebook Reels | How did the Titanic begin? From Belfast, 1909, to April 1912 | content/posts/2026-12-01-titanic-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the
