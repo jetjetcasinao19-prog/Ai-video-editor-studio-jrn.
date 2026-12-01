@@ -138,7 +138,7 @@ function seaShip(c, S, s = 1) {
 function dominoes(ctx, S, labels, k) {
   const n = labels.length, W = S.W;
   for (let i = 0; i < n; i++) {
-    const f = ease.inOut(clamp(k * (n + 1) - i)), x = 120 + i * ((W - 240) / (n - 1)), y = 860;
+    const f = ease.inOut(clamp(k * (n + 1) - i)), x = 100 + i * ((W - 420) / (n - 1)), y = 860;
     ctx.save(); ctx.translate(x, y); ctx.rotate(f * 1.15);
     ctx.fillStyle = i === n - 1 ? RED : INK; ctx.fillRect(-40, -300, 80, 300); ctx.strokeStyle = GOLD_D; ctx.lineWidth = 4; ctx.strokeRect(-40, -300, 80, 300);
     ctx.save(); ctx.translate(0, -150); ctx.rotate(-Math.PI / 2); ctx.font = S.v.FONT.head(30); ctx.fillStyle = GOLD; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(labels[i], 0, 2); ctx.restore();
