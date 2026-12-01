@@ -1,0 +1,741 @@
+{
+  "engine": "Groq whisper-large-v3",
+  "text": "Imagine living in an empire where four different men claimed the throne in just one year. This actually happened in ancient Rome in 69 AD. It became known as the Year of the Four Emperors. It all started when Emperor Nero died in 68 AD, leaving Rome without a stable successor. Soon, powerful generals began fighting for control of the empire. First came Galba, who became emperor but was quickly overthrown. Then Otho took power, only to lose it to Vitellius after another bloody civil war. But the final contender was Vespasian, a powerful general with an army of his own. His forces eventually defeated Vitellius, and Vespasian became emperor. In just one year, Rome experienced political chaos, competing armies, and multiple changes in leadership. But here's the surprising part… Vespasian's victory began a new dynasty that would rule Rome for decades. Every legend has a beginning.",
+  "words": [
+    {
+      "w": "Imagine",
+      "start": 0.26,
+      "end": 0.78
+    },
+    {
+      "w": "living",
+      "start": 0.78,
+      "end": 1.14
+    },
+    {
+      "w": "in",
+      "start": 1.14,
+      "end": 1.28
+    },
+    {
+      "w": "an",
+      "start": 1.28,
+      "end": 1.46
+    },
+    {
+      "w": "empire",
+      "start": 1.46,
+      "end": 1.74
+    },
+    {
+      "w": "where",
+      "start": 1.74,
+      "end": 2.34
+    },
+    {
+      "w": "four",
+      "start": 2.34,
+      "end": 2.62
+    },
+    {
+      "w": "different",
+      "start": 2.62,
+      "end": 2.96
+    },
+    {
+      "w": "men",
+      "start": 2.96,
+      "end": 3.2
+    },
+    {
+      "w": "claimed",
+      "start": 3.2,
+      "end": 3.56
+    },
+    {
+      "w": "the",
+      "start": 3.56,
+      "end": 3.7
+    },
+    {
+      "w": "throne",
+      "start": 3.7,
+      "end": 4
+    },
+    {
+      "w": "in",
+      "start": 4,
+      "end": 4.32
+    },
+    {
+      "w": "just",
+      "start": 4.32,
+      "end": 4.58
+    },
+    {
+      "w": "one",
+      "start": 4.58,
+      "end": 4.84
+    },
+    {
+      "w": "year.",
+      "start": 4.84,
+      "end": 5.54
+    },
+    {
+      "w": "This",
+      "start": 5.8,
+      "end": 5.9
+    },
+    {
+      "w": "actually",
+      "start": 5.9,
+      "end": 6.4
+    },
+    {
+      "w": "happened",
+      "start": 6.4,
+      "end": 6.78
+    },
+    {
+      "w": "in",
+      "start": 6.78,
+      "end": 6.96
+    },
+    {
+      "w": "ancient",
+      "start": 6.96,
+      "end": 7.28
+    },
+    {
+      "w": "Rome",
+      "start": 7.28,
+      "end": 7.62
+    },
+    {
+      "w": "in",
+      "start": 7.62,
+      "end": 8.06
+    },
+    {
+      "w": "69",
+      "start": 8.06,
+      "end": 8.66
+    },
+    {
+      "w": "AD.",
+      "start": 8.66,
+      "end": 9.5
+    },
+    {
+      "w": "It",
+      "start": 9.82,
+      "end": 9.9
+    },
+    {
+      "w": "became",
+      "start": 9.9,
+      "end": 10.2
+    },
+    {
+      "w": "known",
+      "start": 10.2,
+      "end": 10.56
+    },
+    {
+      "w": "as",
+      "start": 10.56,
+      "end": 10.84
+    },
+    {
+      "w": "the",
+      "start": 10.84,
+      "end": 11.04
+    },
+    {
+      "w": "Year",
+      "start": 11.04,
+      "end": 11.28
+    },
+    {
+      "w": "of",
+      "start": 11.28,
+      "end": 11.44
+    },
+    {
+      "w": "the",
+      "start": 11.44,
+      "end": 11.62
+    },
+    {
+      "w": "Four",
+      "start": 11.62,
+      "end": 11.82
+    },
+    {
+      "w": "Emperors.",
+      "start": 11.82,
+      "end": 12.86
+    },
+    {
+      "w": "It",
+      "start": 13.12,
+      "end": 13.22
+    },
+    {
+      "w": "all",
+      "start": 13.22,
+      "end": 13.42
+    },
+    {
+      "w": "started",
+      "start": 13.42,
+      "end": 13.82
+    },
+    {
+      "w": "when",
+      "start": 13.82,
+      "end": 14.02
+    },
+    {
+      "w": "Emperor",
+      "start": 14.02,
+      "end": 14.38
+    },
+    {
+      "w": "Nero",
+      "start": 14.38,
+      "end": 14.68
+    },
+    {
+      "w": "died",
+      "start": 14.68,
+      "end": 15.14
+    },
+    {
+      "w": "in",
+      "start": 15.14,
+      "end": 15.32
+    },
+    {
+      "w": "68",
+      "start": 15.32,
+      "end": 15.86
+    },
+    {
+      "w": "AD,",
+      "start": 15.86,
+      "end": 16.96
+    },
+    {
+      "w": "leaving",
+      "start": 16.96,
+      "end": 17.18
+    },
+    {
+      "w": "Rome",
+      "start": 17.18,
+      "end": 17.6
+    },
+    {
+      "w": "without",
+      "start": 17.6,
+      "end": 17.88
+    },
+    {
+      "w": "a",
+      "start": 17.88,
+      "end": 18.1
+    },
+    {
+      "w": "stable",
+      "start": 18.1,
+      "end": 18.44
+    },
+    {
+      "w": "successor.",
+      "start": 18.44,
+      "end": 19.4
+    },
+    {
+      "w": "Soon,",
+      "start": 19.78,
+      "end": 20.54
+    },
+    {
+      "w": "powerful",
+      "start": 20.54,
+      "end": 20.68
+    },
+    {
+      "w": "generals",
+      "start": 20.68,
+      "end": 21.22
+    },
+    {
+      "w": "began",
+      "start": 21.22,
+      "end": 21.58
+    },
+    {
+      "w": "fighting",
+      "start": 21.58,
+      "end": 22.04
+    },
+    {
+      "w": "for",
+      "start": 22.04,
+      "end": 22.28
+    },
+    {
+      "w": "control",
+      "start": 22.28,
+      "end": 22.7
+    },
+    {
+      "w": "of",
+      "start": 22.7,
+      "end": 22.86
+    },
+    {
+      "w": "the",
+      "start": 22.86,
+      "end": 23
+    },
+    {
+      "w": "empire.",
+      "start": 23,
+      "end": 23.86
+    },
+    {
+      "w": "First",
+      "start": 24.16,
+      "end": 24.42
+    },
+    {
+      "w": "came",
+      "start": 24.42,
+      "end": 24.72
+    },
+    {
+      "w": "Galba,",
+      "start": 24.72,
+      "end": 25.38
+    },
+    {
+      "w": "who",
+      "start": 25.38,
+      "end": 25.62
+    },
+    {
+      "w": "became",
+      "start": 25.62,
+      "end": 25.98
+    },
+    {
+      "w": "emperor",
+      "start": 25.98,
+      "end": 26.46
+    },
+    {
+      "w": "but",
+      "start": 26.46,
+      "end": 26.66
+    },
+    {
+      "w": "was",
+      "start": 26.66,
+      "end": 26.8
+    },
+    {
+      "w": "quickly",
+      "start": 26.8,
+      "end": 27.2
+    },
+    {
+      "w": "overthrown.",
+      "start": 27.2,
+      "end": 27.8
+    },
+    {
+      "w": "Then",
+      "start": 28.6,
+      "end": 28.72
+    },
+    {
+      "w": "Otho",
+      "start": 28.72,
+      "end": 29.2
+    },
+    {
+      "w": "took",
+      "start": 29.2,
+      "end": 29.44
+    },
+    {
+      "w": "power,",
+      "start": 29.44,
+      "end": 30
+    },
+    {
+      "w": "only",
+      "start": 30,
+      "end": 30.62
+    },
+    {
+      "w": "to",
+      "start": 30.62,
+      "end": 30.86
+    },
+    {
+      "w": "lose",
+      "start": 30.86,
+      "end": 31.12
+    },
+    {
+      "w": "it",
+      "start": 31.12,
+      "end": 31.26
+    },
+    {
+      "w": "to",
+      "start": 31.26,
+      "end": 31.52
+    },
+    {
+      "w": "Vitellius",
+      "start": 31.52,
+      "end": 31.94
+    },
+    {
+      "w": "after",
+      "start": 31.94,
+      "end": 32.36
+    },
+    {
+      "w": "another",
+      "start": 32.36,
+      "end": 32.72
+    },
+    {
+      "w": "bloody",
+      "start": 32.72,
+      "end": 33.12
+    },
+    {
+      "w": "civil",
+      "start": 33.12,
+      "end": 33.44
+    },
+    {
+      "w": "war.",
+      "start": 33.44,
+      "end": 33.8
+    },
+    {
+      "w": "But",
+      "start": 34.48,
+      "end": 34.58
+    },
+    {
+      "w": "the",
+      "start": 34.58,
+      "end": 34.7
+    },
+    {
+      "w": "final",
+      "start": 34.7,
+      "end": 35.1
+    },
+    {
+      "w": "contender",
+      "start": 35.1,
+      "end": 35.62
+    },
+    {
+      "w": "was",
+      "start": 35.62,
+      "end": 35.92
+    },
+    {
+      "w": "Vespasian,",
+      "start": 35.92,
+      "end": 36.54
+    },
+    {
+      "w": "a",
+      "start": 36.54,
+      "end": 37.04
+    },
+    {
+      "w": "powerful",
+      "start": 37.04,
+      "end": 37.6
+    },
+    {
+      "w": "general",
+      "start": 37.6,
+      "end": 38.02
+    },
+    {
+      "w": "with",
+      "start": 38.02,
+      "end": 38.32
+    },
+    {
+      "w": "an",
+      "start": 38.32,
+      "end": 38.46
+    },
+    {
+      "w": "army",
+      "start": 38.46,
+      "end": 38.8
+    },
+    {
+      "w": "of",
+      "start": 38.8,
+      "end": 39
+    },
+    {
+      "w": "his",
+      "start": 39,
+      "end": 39.12
+    },
+    {
+      "w": "own.",
+      "start": 39.12,
+      "end": 39.42
+    },
+    {
+      "w": "His",
+      "start": 40.06,
+      "end": 40.2
+    },
+    {
+      "w": "forces",
+      "start": 40.2,
+      "end": 40.72
+    },
+    {
+      "w": "eventually",
+      "start": 40.72,
+      "end": 41.4
+    },
+    {
+      "w": "defeated",
+      "start": 41.4,
+      "end": 41.86
+    },
+    {
+      "w": "Vitellius,",
+      "start": 41.86,
+      "end": 43
+    },
+    {
+      "w": "and",
+      "start": 43,
+      "end": 43.12
+    },
+    {
+      "w": "Vespasian",
+      "start": 43.12,
+      "end": 43.72
+    },
+    {
+      "w": "became",
+      "start": 43.72,
+      "end": 44.16
+    },
+    {
+      "w": "emperor.",
+      "start": 44.16,
+      "end": 45.08
+    },
+    {
+      "w": "In",
+      "start": 45.34,
+      "end": 45.42
+    },
+    {
+      "w": "just",
+      "start": 45.42,
+      "end": 45.68
+    },
+    {
+      "w": "one",
+      "start": 45.68,
+      "end": 45.9
+    },
+    {
+      "w": "year,",
+      "start": 45.9,
+      "end": 46.66
+    },
+    {
+      "w": "Rome",
+      "start": 46.66,
+      "end": 46.94
+    },
+    {
+      "w": "experienced",
+      "start": 46.94,
+      "end": 47.62
+    },
+    {
+      "w": "political",
+      "start": 47.62,
+      "end": 48.14
+    },
+    {
+      "w": "chaos,",
+      "start": 48.14,
+      "end": 49.16
+    },
+    {
+      "w": "competing",
+      "start": 49.16,
+      "end": 49.4
+    },
+    {
+      "w": "armies,",
+      "start": 49.4,
+      "end": 50.28
+    },
+    {
+      "w": "and",
+      "start": 50.28,
+      "end": 50.4
+    },
+    {
+      "w": "multiple",
+      "start": 50.4,
+      "end": 50.66
+    },
+    {
+      "w": "changes",
+      "start": 50.66,
+      "end": 51.16
+    },
+    {
+      "w": "in",
+      "start": 51.16,
+      "end": 51.42
+    },
+    {
+      "w": "leadership.",
+      "start": 51.42,
+      "end": 52.36
+    },
+    {
+      "w": "But",
+      "start": 52.58,
+      "end": 52.7
+    },
+    {
+      "w": "here's",
+      "start": 52.7,
+      "end": 53.06
+    },
+    {
+      "w": "the",
+      "start": 53.06,
+      "end": 53.22
+    },
+    {
+      "w": "surprising",
+      "start": 53.22,
+      "end": 53.76
+    },
+    {
+      "w": "part…",
+      "start": 53.76,
+      "end": 54.66
+    },
+    {
+      "w": "Vespasian's",
+      "start": 55.16,
+      "end": 55.56
+    },
+    {
+      "w": "victory",
+      "start": 55.56,
+      "end": 55.94
+    },
+    {
+      "w": "began",
+      "start": 55.94,
+      "end": 56.46
+    },
+    {
+      "w": "a",
+      "start": 56.46,
+      "end": 56.68
+    },
+    {
+      "w": "new",
+      "start": 56.68,
+      "end": 56.84
+    },
+    {
+      "w": "dynasty",
+      "start": 56.84,
+      "end": 57.36
+    },
+    {
+      "w": "that",
+      "start": 57.36,
+      "end": 57.8
+    },
+    {
+      "w": "would",
+      "start": 57.8,
+      "end": 57.94
+    },
+    {
+      "w": "rule",
+      "start": 57.94,
+      "end": 58.28
+    },
+    {
+      "w": "Rome",
+      "start": 58.28,
+      "end": 58.64
+    },
+    {
+      "w": "for",
+      "start": 58.64,
+      "end": 58.84
+    },
+    {
+      "w": "decades.",
+      "start": 58.84,
+      "end": 59.78
+    },
+    {
+      "w": "Every",
+      "start": 60.18,
+      "end": 60.38
+    },
+    {
+      "w": "legend",
+      "start": 60.38,
+      "end": 60.84
+    },
+    {
+      "w": "has",
+      "start": 60.84,
+      "end": 61.12
+    },
+    {
+      "w": "a",
+      "start": 61.12,
+      "end": 61.22
+    },
+    {
+      "w": "beginning.",
+      "start": 61.22,
+      "end": 62.14
+    }
+  ]
+}
