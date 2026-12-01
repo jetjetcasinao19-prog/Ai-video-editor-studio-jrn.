@@ -74,7 +74,7 @@ function liner(c, t = 0, o = {}) {
   }
   // hull: ribs first, then plates up to `plating`
   const hull = () => { c.beginPath(); c.moveTo(-400, -60); c.quadraticCurveTo(-420, -110, -380, -112); c.lineTo(390, -112); c.lineTo(410, -110); c.lineTo(370, 40); c.lineTo(-370, 40); c.quadraticCurveTo(-400, 20, -400, -60); c.closePath(); };
-  if (plating < 1) { c.strokeStyle = '#6a5a48'; c.lineWidth = 3; for (let x = -390; x <= 390; x += 26) { c.beginPath(); c.moveTo(x, -112); c.lineTo(x * 0.96, 40); c.stroke(); } c.beginPath(); c.moveTo(-400, 40); c.lineTo(400, 40); c.stroke(); }
+  if (plating < 1) { c.strokeStyle = INK; c.lineWidth = 4; for (let x = -390; x <= 390; x += 26) { c.beginPath(); c.moveTo(x, -112); c.lineTo(x * 0.96, 40); c.stroke(); } c.beginPath(); c.moveTo(-400, 40); c.lineTo(400, 40); c.stroke(); }
   c.save(); if (plating < 1) { c.beginPath(); c.rect(-430, -130, 860 * plating, 200); c.clip(); }
   hull(); c.fillStyle = '#1d1a17'; c.fill();
   if (o.dry) { c.save(); hull(); c.clip(); c.fillStyle = '#9a2a1a'; c.fillRect(-430, 0, 860, 60); c.restore(); }
@@ -95,12 +95,12 @@ function iceberg(c, s = 1, o = {}) {
 }
 // Night or dusk sea painting with stars; returns the sea line.
 function nightSea(ctx, S, o = {}) {
-  const { k } = S, t = S.t, W = 940, sea = o.sea ?? 640;
+  const { k } = S, t = S.t, W = S.W, sea = o.sea ?? 640;
   if (o.dusk) { const g = ctx.createLinearGradient(0, 0, 0, sea); g.addColorStop(0, '#3a2a5a'); g.addColorStop(1, '#e8a33a'); ctx.fillStyle = g; ctx.fillRect(-100, -300, W + 200, sea + 320); }
   else { k.nightSky(ctx, -100, -300, W + 200, sea + 320, t); for (let i = 0; i < 50; i++) k.star(ctx, (i * 197) % W, (i * 89) % (sea - 60), 2 + (i % 3) * 2, 0.5 + 0.4 * Math.sin(t * 3 + i)); }
   return sea;
 }
-const seaOver = (ctx, S, sea, o = {}) => S.k.waves(ctx, 0, sea, 940, 1060 - sea, S.t, o.c1 || '#0b1a40', o.c2 || '#20408f', 12, 22);
+const seaOver = (ctx, S, sea, o = {}) => S.k.waves(ctx, 0, sea, S.W, S.H - sea, S.t, o.c1 || '#0b1a40', o.c2 || '#20408f', 12, 22);
 // A calendar page: weekday, day number, month and year. k pops it in.
 function calPage(ctx, S, x, y, day, wk, k, o = {}) {
   if (k <= 0) return; const s = ease.outBack(clamp(k / 0.5));
@@ -142,10 +142,10 @@ function whiteStarFlag(ctx, S, x, y, w, k = 1) {
 }
 // The shipyard: a tall steel gantry with the hull growing inside (k 0 → 1).
 function shipyard(ctx, S, k, o = {}) {
-  const { k: K } = S, t = S.t, W = 940;
-  const sky = ctx.createLinearGradient(0, 0, 0, 760); sky.addColorStop(0, '#9aa8b8'); sky.addColorStop(1, '#e9d9b0'); ctx.fillStyle = sky; ctx.fillRect(0, 0, W, 1060);
+  const { k: K } = S, t = S.t, W = S.W, H = S.H;
+  const sky = ctx.createLinearGradient(0, 0, 0, 760); sky.addColorStop(0, '#9aa8b8'); sky.addColorStop(1, '#e9d9b0'); ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
   for (let i = 0; i < 4; i++) K.cloud(ctx, 120 + i * 240, 120 + (i % 2) * 50, 1.6, i + 4, '#d8cdb4', '#8a7a6a');
-  ctx.fillStyle = '#6a5a48'; ctx.fillRect(0, 760, W, 300);
+  ctx.fillStyle = '#6a5a48'; ctx.fillRect(0, 760, W, H - 760);
   ctx.save(); ctx.translate(470, 700); ctx.scale(0.95, 0.95); liner(ctx, t, { plating: k, dry: true }); ctx.restore();
   ctx.strokeStyle = '#3a3a40'; ctx.lineWidth = 7;
   for (let i = 0; i <= 8; i++) { const x = 40 + i * 107; ctx.beginPath(); ctx.moveTo(x, 760); ctx.lineTo(x, 200); ctx.stroke(); }
@@ -156,15 +156,15 @@ function shipyard(ctx, S, k, o = {}) {
 }
 // The wreck on the sea floor, dark blue water, a few particles drifting.
 function wreck(ctx, S, o = {}) {
-  const t = S.t, W = 940;
-  const g = ctx.createLinearGradient(0, 0, 0, 1060); g.addColorStop(0, '#0b1a40'); g.addColorStop(1, '#02060f'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 1060);
-  ctx.fillStyle = '#2a2a30'; ctx.beginPath(); ctx.moveTo(0, 820); for (let x = 0; x <= W; x += 40) ctx.lineTo(x, 820 + Math.sin(x / 90) * 14); ctx.lineTo(W, 1060); ctx.lineTo(0, 1060); ctx.closePath(); ctx.fill();
+  const t = S.t, W = S.W, H = S.H;
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0b1a40'); g.addColorStop(1, '#02060f'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#2a2a30'; ctx.beginPath(); ctx.moveTo(0, 820); for (let x = 0; x <= W; x += 40) ctx.lineTo(x, 820 + Math.sin(x / 90) * 14); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
   ctx.save(); ctx.translate(560, 800); ctx.rotate(0.06); ctx.scale(0.7, 0.7); ctx.globalAlpha = 0.85;
   ctx.beginPath(); ctx.rect(-60, -400, 520, 520); ctx.clip(); liner(ctx, 0, {}); ctx.restore();
   ctx.save(); ctx.translate(200, 830); ctx.rotate(-0.15); ctx.scale(0.5, 0.5); ctx.globalAlpha = 0.7; ctx.beginPath(); ctx.rect(-430, -400, 380, 520); ctx.clip(); liner(ctx, 0, {}); ctx.restore();
-  ctx.fillStyle = 'rgba(160,100,50,0.25)'; ctx.fillRect(0, 0, W, 1060);
-  for (let i = 0; i < 60; i++) { const x = (i * 197 + t * 8) % W, y = (i * 131 - t * 12 + 2000) % 1060; ctx.beginPath(); ctx.arc(x, y, 1.5 + (i % 3), 0, TAU); ctx.fillStyle = 'rgba(220,230,255,0.35)'; ctx.fill(); }
-  if (o.light) { const lg = ctx.createRadialGradient(560, 600, 0, 560, 600, 420); lg.addColorStop(0, 'rgba(255,240,200,0.25)'); lg.addColorStop(1, 'rgba(255,240,200,0)'); ctx.fillStyle = lg; ctx.fillRect(0, 0, W, 1060); }
+  ctx.fillStyle = 'rgba(160,100,50,0.25)'; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 60; i++) { const x = (i * 197 + t * 8) % W, y = (i * 131 - t * 12 + 2000) % H; ctx.beginPath(); ctx.arc(x, y, 1.5 + (i % 3), 0, TAU); ctx.fillStyle = 'rgba(220,230,255,0.35)'; ctx.fill(); }
+  if (o.light) { const lg = ctx.createRadialGradient(560, 600, 0, 560, 600, 420); lg.addColorStop(0, 'rgba(255,240,200,0.25)'); lg.addColorStop(1, 'rgba(255,240,200,0)'); ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H); }
 }
 // A checklist line that ticks itself.
 function check(ctx, S, text, x, y, k) {
@@ -240,7 +240,7 @@ export const scenes = [
     start: 13.1, title: 'Harland & Wolff, Belfast', trans: 'push', source: 'Harland & Wolff; Encyclopaedia Britannica',
     draw(ctx, u, S) {
       const { v } = S, be = S.at('Belfast');
-      shipyard(ctx, S, tween(u, 0, 3.6, ease.inOut));
+      shipyard(ctx, S, lerp(0.15, 1, tween(u, 0, 3.6, ease.inOut)));
       v.label(ctx, 'HARLAND & WOLFF', 470, 90, 470, 200, tween(u, 0.1, 0.5), { color: INK, mono: true, size: 28 });
       v.label(ctx, 'BELFAST · 1909–1911', 470, 940, 470, 790, tween(u, be - 0.2, be + 0.2), { color: RED, mono: true, size: 28 });
     },
@@ -258,7 +258,7 @@ export const scenes = [
     start: 19.0, title: 'Luxury', trans: 'push',
     draw(ctx, u, S) {
       const { k, W, v } = S, t = S.t, lu = S.at('luxury');
-      k.goldSky(ctx, 0, 0, W, 1060, t);
+      k.goldSky(ctx, 0, 0, W, S.H, t);
       // a glass dome with a chandelier, carpet and a carved balustrade
       ctx.save(); ctx.beginPath(); ctx.arc(W / 2, 260, 330, Math.PI, TAU); ctx.closePath(); ctx.fillStyle = 'rgba(233,244,251,0.8)'; ctx.fill(); ctx.strokeStyle = GOLD_D; ctx.lineWidth = 10; ctx.stroke();
       for (let i = 1; i < 8; i++) { const a = Math.PI + i * Math.PI / 8; ctx.beginPath(); ctx.moveTo(W / 2, 260); ctx.lineTo(W / 2 + Math.cos(a) * 330, 260 + Math.sin(a) * 330); ctx.lineWidth = 4; ctx.stroke(); }
@@ -266,7 +266,7 @@ export const scenes = [
       ctx.restore();
       ctx.beginPath(); ctx.moveTo(W / 2, 260); ctx.lineTo(W / 2, 380); ctx.strokeStyle = GOLD_D; ctx.lineWidth = 4; ctx.stroke();
       for (let i = 0; i < 9; i++) { const a = i / 9 * TAU + t * 0.3, x = W / 2 + Math.cos(a) * 110, y = 420 + Math.sin(a) * 26; ctx.beginPath(); ctx.moveTo(W / 2, 390); ctx.quadraticCurveTo((W / 2 + x) / 2, 440, x, y); ctx.strokeStyle = GOLD_D; ctx.lineWidth = 3; ctx.stroke(); k.circle(ctx, x, y + 14, 10, '#fff3c4', GOLD_D, 2); }
-      ctx.fillStyle = '#8a2a2a'; ctx.fillRect(0, 760, W, 300); ctx.fillStyle = '#6a5a48'; ctx.fillRect(0, 740, W, 24);
+      ctx.fillStyle = '#8a2a2a'; ctx.fillRect(0, 760, W, S.H - 760); ctx.fillStyle = '#6a5a48'; ctx.fillRect(0, 740, W, 24);
       for (let x = 30; x < W; x += 60) { k.rect(ctx, x, 620, 18, 120, '#d6b06a', INK, 2); } k.rect(ctx, 0, 600, W, 24, '#c9a227', INK, 2);
       v.label(ctx, 'LUXURY', 470, 960, 470, 450, tween(u, lu - 0.2, lu + 0.2), { color: INK, mono: true, size: 32 });
     },
@@ -296,10 +296,10 @@ export const scenes = [
     start: 28.0, title: 'Southampton to New York', trans: 'zoom', source: 'Natural Earth; Encyclopaedia Britannica',
     draw(ctx, u, S) {
       const { v } = S, so = S.at('Southampton'), ny = S.at('York');
-      v.map(ctx, 0, 0, 940, 1060, { center: [-36, 46], span: 92, style: 'piri', t: S.t, compass: false,
+      const pr = v.map(ctx, 0, 0, S.W, S.H, { center: [-36, 46], span: 92, style: 'piri', t: S.t, compass: false,
         cities: [{ at: SOUTHAMPTON, name: 'Southampton', k: tween(u, 0, 0.4), dy: -50 }, { at: CHERBOURG, name: 'Cherbourg', k: tween(u, 0.6, 1.0), dy: 30 }, { at: QUEENSTOWN, name: 'Queenstown', k: tween(u, 0.9, 1.3), dx: -120, dy: -10 }, { at: NEWYORK, name: 'New York', k: tween(u, ny - 0.3, ny), dx: 40 }],
         routes: [{ from: WRECK, to: NEWYORK, k: tween(u, ny - 0.6, ny + 0.2), icon: 'none', color: 'rgba(251,247,236,0.7)' }, { from: SOUTHAMPTON, to: WRECK, via: [CHERBOURG, QUEENSTOWN], k: tween(u, so - 0.2, 2.9, ease.linear), icon: 'ship', color: RED }] });
-      v.label(ctx, 'PLANNED', 200, 940, 260, 810, tween(u, ny, ny + 0.4), { color: INK, mono: true, size: 22 });
+      v.label(ctx, 'PLANNED', 300, 1000, ...pr([-62, 41.3]), tween(u, ny, ny + 0.4), { color: INK, mono: true, size: 22 });
     },
   },
   { // 31.10 "But just four days later, disaster struck."

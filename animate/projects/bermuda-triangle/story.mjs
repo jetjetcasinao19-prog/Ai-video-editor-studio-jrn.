@@ -89,16 +89,16 @@ function avenger(c, t = 0, o = {}) {
 // The sea as a miniature painting. o: storm, night, ship {x,k (visible)},
 // plane {x,y,k}, tri (red triangle on the water, 0 → 1), calm sun.
 function seaScene(ctx, S, o = {}) {
-  const { k } = S, t = S.t, W = 940, sea = o.sea ?? 600;
+  const { k } = S, t = S.t, W = S.W, sea = o.sea ?? 600;
   if (o.storm) {
     const g = ctx.createLinearGradient(0, 0, 0, sea); g.addColorStop(0, '#1d2230'); g.addColorStop(1, '#4a5468'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, sea + 20);
     for (let i = 0; i < 5; i++) k.cloud(ctx, 100 + i * 190 + Math.sin(t * 0.5 + i) * 20, 120 + (i % 2) * 70, 2.2, i + 2, '#5a6478', '#2a3040');
-    const fl = (t * 0.9) % 2.3; if (fl < 0.12) { ctx.save(); ctx.globalAlpha = 0.7; ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, 1060); ctx.restore(); ctx.beginPath(); ctx.moveTo(620, 160); ctx.lineTo(580, 300); ctx.lineTo(620, 300); ctx.lineTo(560, sea); ctx.strokeStyle = GOLD; ctx.lineWidth = 8; ctx.stroke(); }
+    const fl = (t * 0.9) % 2.3; if (fl < 0.12) { ctx.save(); ctx.globalAlpha = 0.7; ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, S.H); ctx.restore(); ctx.beginPath(); ctx.moveTo(620, 160); ctx.lineTo(580, 300); ctx.lineTo(620, 300); ctx.lineTo(560, sea); ctx.strokeStyle = GOLD; ctx.lineWidth = 8; ctx.stroke(); }
     for (let i = 0; i < 60; i++) { const x = (i * 157 + t * 300) % W, y = (i * 97 + t * 900) % sea; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 10, y + 30); ctx.strokeStyle = 'rgba(200,210,230,0.4)'; ctx.lineWidth = 2; ctx.stroke(); }
   } else if (o.night) { k.nightSky(ctx, 0, 0, W, sea + 20, t); k.moon(ctx, 760, 140, 46); }
   else { k.goldSky(ctx, 0, 0, W, sea + 20, t); if (o.sun) k.sun(ctx, 760, 170, 70, t, true); }
   if (o.plane && o.plane.k > 0) { ctx.save(); ctx.globalAlpha = clamp(o.plane.k); ctx.translate(o.plane.x, o.plane.y); ctx.scale(o.plane.s || 0.8, o.plane.s || 0.8); avenger(ctx, t); ctx.restore(); }
-  k.waves(ctx, 0, sea, W, 1060 - sea, t * (o.storm ? 2.2 : 1), o.storm ? '#1a2a50' : '#20408f', o.storm ? '#3a5080' : '#3f68bd', 12, o.storm ? 40 : 26);
+  k.waves(ctx, 0, sea, W, S.H - sea, t * (o.storm ? 2.2 : 1), o.storm ? '#1a2a50' : '#20408f', o.storm ? '#3a5080' : '#3f68bd', 12, o.storm ? 40 : 26);
   if (o.tri > 0) { const P = [[470, sea + 70], [860, sea + 420], [80, sea + 420]]; ctx.save(); ctx.setLineDash([18, 12]); ctx.strokeStyle = RED; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(...P[0]); const kk = clamp(o.tri) * 3; for (let i = 0; i < 3; i++) { const f = clamp(kk - i); if (f <= 0) break; const a = P[i], b = P[(i + 1) % 3]; ctx.lineTo(lerp(a[0], b[0], f), lerp(a[1], b[1], f)); } ctx.stroke(); ctx.restore(); }
   if (o.ship && o.ship.k > 0) { const sk = clamp(o.ship.k), sy = sea + 140 + (1 - sk) * 60; ctx.save(); ctx.globalAlpha = sk; ctx.translate(o.ship.x ?? 470, sy); ctx.rotate(Math.sin(t * (o.storm ? 3 : 1.4)) * (o.storm ? 0.12 : 0.04)); ctx.scale(o.ship.s || 0.7, o.ship.s || 0.7); k.galley(ctx, 0, 0, 1, t); ctx.restore();
     if (sk < 1) for (let i = 0; i < 3; i++) { const r = ((t * 0.7 + i / 3) % 1); ctx.beginPath(); ctx.ellipse(o.ship.x ?? 470, sea + 200, 60 + r * 220, 14 + r * 50, 0, 0, TAU); ctx.strokeStyle = `rgba(255,255,255,${0.5 * (1 - r) * (1 - sk)})`; ctx.lineWidth = 3; ctx.stroke(); } }
@@ -112,7 +112,7 @@ function tag(ctx, S, name, note, x, y, k, o = {}) {
   if (note) { ctx.font = S.v.FONT.mono(20); ctx.fillStyle = CREAM; ctx.textAlign = 'right'; ctx.fillText(note, w / 2 - 24, 2); }
   ctx.restore();
 }
-const triMap = (S, ctx, o = {}) => S.v.map(ctx, 0, 0, 940, 1060, { ...TRIMAP, style: 'earth', t: S.t, compass: false, ...o });
+const triMap = (S, ctx, o = {}) => S.v.map(ctx, 0, 0, S.W, S.H, { ...TRIMAP, style: 'earth', t: S.t, compass: false, ...o });
 
 export const scenes = [
   { // 0.24 "What if a part of the ocean became so mysterious"
@@ -264,7 +264,7 @@ export const scenes = [
     start: 42.4, title: 'The Training Flight', trans: 'zoom', source: 'U.S. Naval History and Heritage Command (route roughly)',
     draw(ctx, u, S) {
       const { k, v } = S, di = S.at('disappeared'), tr = S.at('training'), yr = S.at('1945');
-      const pr = v.map(ctx, 0, 0, 940, 1060, { center: [-78.6, 27], span: 7, style: 'earth', t: S.t, compass: false, cities: [{ at: FTL, name: 'Fort Lauderdale', k: 1 }], routes: [{ from: F19[0], to: F19[3], via: F19.slice(1, 3), k: tween(u, 0.2, tr - 0.2, ease.linear), icon: 'plane', color: GOLD }] });
+      const pr = v.map(ctx, 0, 0, S.W, S.H, { center: [-78.6, 27], span: 7, style: 'earth', t: S.t, compass: false, cities: [{ at: FTL, name: 'Fort Lauderdale', k: 1 }], routes: [{ from: F19[0], to: F19[3], via: F19.slice(1, 3), k: tween(u, 0.2, tr - 0.2, ease.linear), icon: 'plane', color: GOLD }] });
       const lk = tween(u, di - 0.3, di + 1.2, ease.linear), a = pr(F19[3]), b = pr([-79.2, 29.3]);
       if (lk > 0) { ctx.save(); ctx.setLineDash([12, 10]); ctx.strokeStyle = RED; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(lerp(a[0], b[0], lk), lerp(a[1], b[1], lk)); ctx.stroke(); ctx.restore(); }
       if (lk >= 1) { ctx.font = '900 90px Franklin'; ctx.fillStyle = RED; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', b[0], b[1] - 10 + Math.sin(S.t * 4) * 6); }

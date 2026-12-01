@@ -89,7 +89,7 @@ function driftMap(ctx, S, x, y, w, h, f, o = {}) {
 }
 // A sea painting with an island city sinking (sink 0 → 1). night, glow.
 function sunkenLand(ctx, S, o = {}) {
-  const { k } = S, t = S.t, W = 940, sea = o.sea ?? 640, sink = clamp(o.sink || 0);
+  const { k } = S, t = S.t, W = S.W, sea = o.sea ?? 640, sink = clamp(o.sink || 0);
   if (o.night) { k.nightSky(ctx, 0, 0, W, sea + 20, t); k.moon(ctx, 760, 150, 50); for (let i = 0; i < 30; i++) k.star(ctx, (i * 197) % W, (i * 89) % (sea - 150), 3 + (i % 3) * 2, 0.5 + 0.4 * Math.sin(t * 3 + i)); }
   else k.goldSky(ctx, 0, 0, W, sea + 20, t);
   const iy = sea + sink * 470, hy = x => { const q = (x - 100) / 740; return iy + 40 - 600 * q * (1 - q); };
@@ -101,7 +101,7 @@ function sunkenLand(ctx, S, o = {}) {
   k.circle(ctx, 470, ty - 175, 14, GOLD, INK, 2);
   k.dome(ctx, 300, hy(300), 46, '#3f68bd'); k.dome(ctx, 640, hy(640), 52, '#c4371f'); k.dome(ctx, 720, hy(720), 34, '#20408f');
   k.cypress(ctx, 220, hy(220), 110, t, 1); k.cypress(ctx, 380, hy(380), 140, t, 2); k.cypress(ctx, 565, hy(565), 120, t, 3);
-  k.waves(ctx, 0, sea, W, 1060 - sea, t, '#20408f', '#3f68bd', 12, 26);
+  k.waves(ctx, 0, sea, W, S.H - sea, t, '#20408f', '#3f68bd', 12, 26);
   if (o.galley) { ctx.save(); ctx.translate(lerp(80, 300, (t * 0.05) % 1), sea + 70); ctx.scale(0.35, 0.35); k.galley(ctx, 0, 0, 1, t); ctx.restore(); }
 }
 // A ring-tailed lemur (tail = true) or a slender loris (tail = false), sitting.
@@ -125,9 +125,9 @@ function lemur(c, S, o = {}) {
 }
 // Two plates pulling apart over the mantle (sep 0 → 1), a ridge of magma.
 function plates(ctx, S, o = {}) {
-  const { k } = S, t = S.t, W = 940, sep = clamp(o.sep ?? 0), gap = 30 + sep * 120, sh = sep * 90;
+  const { k } = S, t = S.t, W = S.W, sep = clamp(o.sep ?? 0), gap = 30 + sep * 120, sh = sep * 90;
   const sky = ctx.createLinearGradient(0, 0, 0, 400); sky.addColorStop(0, '#9cc6e0'); sky.addColorStop(1, '#e8f4fb'); ctx.fillStyle = sky; ctx.fillRect(0, 0, W, 420);
-  const m = ctx.createLinearGradient(0, 560, 0, 1060); m.addColorStop(0, '#f0a83a'); m.addColorStop(1, '#c4371f'); ctx.fillStyle = m; ctx.fillRect(0, 540, W, 520);
+  const m = ctx.createLinearGradient(0, 560, 0, 1060); m.addColorStop(0, '#f0a83a'); m.addColorStop(1, '#c4371f'); ctx.fillStyle = m; ctx.fillRect(0, 540, W, S.H - 540);
   ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 5;
   for (const sg of [-1, 1]) for (let i = 0; i < 2; i++) { const r = 120 + i * 90, s = t * 0.8 * sg; ctx.beginPath(); ctx.ellipse(470 + sg * 230, 820, r * 1.3, r * 0.8, 0, s, s + 1.4); ctx.stroke(); }
   ctx.fillStyle = '#3f68bd'; ctx.fillRect(0, 380, W, 60);
@@ -144,10 +144,10 @@ function plates(ctx, S, o = {}) {
 // The ocean floor in cross-section: thick granite continent at the left, thin
 // basalt ocean crust under the sea.
 function seafloor(ctx, S, o = {}) {
-  const { k } = S, t = S.t, W = 940;
+  const { k } = S, t = S.t, W = S.W;
   ctx.fillStyle = '#9cc6e0'; ctx.fillRect(0, 0, W, 240);
   k.waves(ctx, 300, 240, W - 300, 440, t, '#20408f', '#3f68bd', 10, 22);
-  const m = ctx.createLinearGradient(0, 760, 0, 1060); m.addColorStop(0, '#d8632a'); m.addColorStop(1, '#a8341a'); ctx.fillStyle = m; ctx.fillRect(0, 740, W, 320);
+  const m = ctx.createLinearGradient(0, 760, 0, 1060); m.addColorStop(0, '#d8632a'); m.addColorStop(1, '#a8341a'); ctx.fillStyle = m; ctx.fillRect(0, 740, W, S.H - 740);
   ctx.beginPath(); ctx.moveTo(0, 200); ctx.lineTo(260, 200); ctx.quadraticCurveTo(300, 420, 360, 680); ctx.lineTo(360, 760); ctx.lineTo(260, 980); ctx.lineTo(0, 980); ctx.closePath(); ctx.fillStyle = '#d8cdb4'; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.stroke();
   for (let i = 0; i < 40; i++) { ctx.fillStyle = i % 2 ? 'rgba(196,55,31,0.35)' : 'rgba(29,26,23,0.3)'; ctx.fillRect((i * 53) % 280 + 10, 240 + ((i * 97) % 700), 6, 6); }
   ctx.fillStyle = '#3a3a40'; ctx.fillRect(300, 680, W - 300, 70);
@@ -161,7 +161,7 @@ function sclaterClip(ctx, S, x, y, w, h, o = {}) {
 }
 
 const INDIAN = [62, -5];
-const mapLand = (S, ctx, o = {}) => S.v.map(ctx, 0, 0, 940, 1060, { center: o.center || INDIAN, span: o.span || 70, style: o.style || 'piri', t: S.t, ...o });
+const mapLand = (S, ctx, o = {}) => S.v.map(ctx, 0, 0, S.W, S.H, { center: o.center || INDIAN, span: o.span || 70, style: o.style || 'piri', t: S.t, ...o });
 
 export const scenes = [
   { // 0.28 "What if an entire continent once existed in the Indian Ocean"
@@ -269,8 +269,8 @@ export const scenes = [
     start: 24.1, title: 'At the Time', trans: 'push',
     draw(ctx, u, S) {
       const { k, W, v } = S, t = S.t, un = S.at('understand');
-      k.goldSky(ctx, 0, 0, W, 1060, t);
-      ctx.fillStyle = '#c9a26a'; ctx.fillRect(0, 760, W, 300);
+      k.goldSky(ctx, 0, 0, W, S.H, t);
+      ctx.fillStyle = '#c9a26a'; ctx.fillRect(0, 760, W, S.H - 760);
       k.rect(ctx, 290, 640, 360, 30, '#8a5a34', INK, 2); k.rect(ctx, 320, 670, 20, 100, '#8a5a34', INK, 2); k.rect(ctx, 600, 670, 20, 100, '#8a5a34', INK, 2);
       v.globe(ctx, W / 2, 470, 150, { rotate: [20 + t * 20, 15], style: 'piri', ring: true });
       k.figure(ctx, 190, 770, { ...SCHOLAR, s: 1.25, armF: [-1.2, 0.4], look: 0.4 });
@@ -314,7 +314,7 @@ export const scenes = [
     start: 33.9, title: 'India Beside Madagascar', trans: 'push', source: 'USGS (schematic, roughly)',
     draw(ctx, u, S) {
       const { W, v } = S;
-      const m = driftMap(ctx, S, 0, 0, 940, 1060, 1);
+      const m = driftMap(ctx, S, 0, 0, S.W, S.H, 1);
       v.label(ctx, 'INDIA', m.india[0] + 120, m.india[1] - 160, ...m.india, tween(u, 0.4, 0.8), { color: INK, mono: true, size: 28 });
       v.label(ctx, 'MADAGASCAR', m.mada[0] - 60, m.mada[1] + 230, ...m.mada, tween(u, 0.6, 1.0), { color: INK, mono: true, size: 28 });
       v.headline(ctx, '~88 million years *ago*', W / 2, 120, 64, { at: 0.2 });
@@ -324,7 +324,7 @@ export const scenes = [
     start: 36.2, title: 'India Drifts North', trans: 'cut', source: 'USGS (schematic, roughly)',
     draw(ctx, u, S) {
       const { v } = S, f = 1 - tween(u, 0.1, 2.3, ease.linear);
-      const m = driftMap(ctx, S, 0, 0, 940, 1060, f);
+      const m = driftMap(ctx, S, 0, 0, S.W, S.H, f);
       v.counter(ctx, 470, 130, 88, 0, tween(u, 0.1, 2.3, ease.linear), { size: 100, suffix: ' M', label: 'million years ago' });
       v.label(ctx, 'A FEW CM A YEAR', 700, 860, ...m.india, tween(u, 0.6, 1.0), { color: RED, mono: true, size: 26 });
     },
@@ -333,7 +333,7 @@ export const scenes = [
     start: 38.75, title: 'Old Neighbours', trans: 'push', source: 'USGS (schematic, roughly)',
     draw(ctx, u, S) {
       const { W, v } = S, bi = S.at('biological');
-      const m = driftMap(ctx, S, 0, 0, 940, 1060, 1);
+      const m = driftMap(ctx, S, 0, 0, S.W, S.H, 1);
       for (const [p, loris, d] of [[m.mada, false, 0], [m.india, true, 0.3]]) v.cutout(ctx, p[0] + (loris ? 190 : -190), p[1] + (loris ? -90 : 40), { w: 190, h: 220, at: 0.1 + d, enter: 'pop', border: 8 }, c => { c.fillStyle = loris ? '#ecd39a' : '#c8dcae'; c.fillRect(-95, -110, 190, 220); c.save(); c.translate(0, 40); c.scale(0.55, 0.55); lemur(c, S, { loris }); c.restore(); });
       v.headline(ctx, 'once *neighbours*', W / 2, 120, 76, { at: bi - 0.6 });
     },
