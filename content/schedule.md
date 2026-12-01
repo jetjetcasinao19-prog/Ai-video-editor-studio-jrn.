@@ -195,6 +195,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2027-02-18 Thu | 8:00 PM | Fri Feb 19, 9:00 AM | How it Started | TikTok | How did the legend of Atlantis start? | content/posts/2026-12-01-atlantis-ottomanvox.md | ready |
 | 2027-02-19 Fri | 7:00 PM | Sat Feb 20, 8:00 AM | How it Started | Instagram Reels | What if a great civilization vanished beneath the ocean? | content/posts/2026-12-01-atlantis-ottomanvox.md | ready |
 | 2027-02-19 Fri | 8:00 PM | Sat Feb 20, 9:00 AM | How it Started | Facebook Reels | Where did the legend of Atlantis come from? | content/posts/2026-12-01-atlantis-ottomanvox.md | ready |
+| 2027-02-20 Sat | 7:00 PM | Sun Feb 21, 8:00 AM | How it Started | YouTube Shorts | The Bronze Age Collapse: How Did It Start? (c. 1200 BC) | content/posts/2026-12-01-bronze-age-collapse-ottomanvox.md | ready |
+| 2027-02-20 Sat | 8:00 PM | Sun Feb 21, 9:00 AM | How it Started | TikTok | Powerful civilizations fell one after another. Why? | content/posts/2026-12-01-bronze-age-collapse-ottomanvox.md | ready |
+| 2027-02-21 Sun | 7:00 PM | Mon Feb 22, 8:00 AM | How it Started | Instagram Reels | What if the world's greatest civilizations vanished one by one? | content/posts/2026-12-01-bronze-age-collapse-ottomanvox.md | ready |
+| 2027-02-21 Sun | 8:00 PM | Mon Feb 22, 9:00 AM | How it Started | Facebook Reels | What caused the Bronze Age Collapse? Historians still debate it | content/posts/2026-12-01-bronze-age-collapse-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the
