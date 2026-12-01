@@ -1,0 +1,766 @@
+{
+  "engine": "Groq whisper-large-v3",
+  "text": "Imagine an entire city disappearing beneath a mountain of ash in just one day. This happened in 79 AD, when Mount Vesuvius erupted near the Roman city of Pompeii. At the time, Pompeii was a thriving city filled with homes, markets, businesses, and thousands of people. But everything changed when the volcano suddenly exploded. A massive column of ash and volcanic material shot into the sky. Soon, ash began covering the streets, buildings, and surrounding areas. Then came devastating pyroclastic flows, destroying and burying much of the city. Pompeii was eventually buried and forgotten for centuries. But in the 18th century, excavations revealed an extraordinary discovery. An ancient Roman city, remarkably preserved beneath volcanic deposits. Its streets, houses, paintings, and everyday objects revealed how people lived nearly 2,000 years ago. But here's the question… How many secrets of the ancient world are still buried beneath our feet? Every legend has a beginning.",
+  "words": [
+    {
+      "w": "Imagine",
+      "start": 0.32,
+      "end": 0.68
+    },
+    {
+      "w": "an",
+      "start": 0.68,
+      "end": 0.9
+    },
+    {
+      "w": "entire",
+      "start": 0.9,
+      "end": 1.36
+    },
+    {
+      "w": "city",
+      "start": 1.36,
+      "end": 1.76
+    },
+    {
+      "w": "disappearing",
+      "start": 1.76,
+      "end": 2.44
+    },
+    {
+      "w": "beneath",
+      "start": 2.44,
+      "end": 2.96
+    },
+    {
+      "w": "a",
+      "start": 2.96,
+      "end": 3.16
+    },
+    {
+      "w": "mountain",
+      "start": 3.16,
+      "end": 3.48
+    },
+    {
+      "w": "of",
+      "start": 3.48,
+      "end": 3.7
+    },
+    {
+      "w": "ash",
+      "start": 3.7,
+      "end": 4.06
+    },
+    {
+      "w": "in",
+      "start": 4.06,
+      "end": 4.26
+    },
+    {
+      "w": "just",
+      "start": 4.26,
+      "end": 4.52
+    },
+    {
+      "w": "one",
+      "start": 4.52,
+      "end": 4.78
+    },
+    {
+      "w": "day.",
+      "start": 4.78,
+      "end": 5.48
+    },
+    {
+      "w": "This",
+      "start": 5.68,
+      "end": 5.78
+    },
+    {
+      "w": "happened",
+      "start": 5.78,
+      "end": 6.16
+    },
+    {
+      "w": "in",
+      "start": 6.16,
+      "end": 6.36
+    },
+    {
+      "w": "79",
+      "start": 6.36,
+      "end": 6.98
+    },
+    {
+      "w": "AD,",
+      "start": 6.98,
+      "end": 8
+    },
+    {
+      "w": "when",
+      "start": 8,
+      "end": 8.1
+    },
+    {
+      "w": "Mount",
+      "start": 8.1,
+      "end": 8.46
+    },
+    {
+      "w": "Vesuvius",
+      "start": 8.46,
+      "end": 9.08
+    },
+    {
+      "w": "erupted",
+      "start": 9.08,
+      "end": 9.6
+    },
+    {
+      "w": "near",
+      "start": 9.6,
+      "end": 9.9
+    },
+    {
+      "w": "the",
+      "start": 9.9,
+      "end": 10.06
+    },
+    {
+      "w": "Roman",
+      "start": 10.06,
+      "end": 10.48
+    },
+    {
+      "w": "city",
+      "start": 10.48,
+      "end": 10.72
+    },
+    {
+      "w": "of",
+      "start": 10.72,
+      "end": 10.94
+    },
+    {
+      "w": "Pompeii.",
+      "start": 10.94,
+      "end": 11.44
+    },
+    {
+      "w": "At",
+      "start": 12.12,
+      "end": 12.22
+    },
+    {
+      "w": "the",
+      "start": 12.22,
+      "end": 12.34
+    },
+    {
+      "w": "time,",
+      "start": 12.34,
+      "end": 12.8
+    },
+    {
+      "w": "Pompeii",
+      "start": 12.8,
+      "end": 13.26
+    },
+    {
+      "w": "was",
+      "start": 13.26,
+      "end": 13.46
+    },
+    {
+      "w": "a",
+      "start": 13.46,
+      "end": 13.6
+    },
+    {
+      "w": "thriving",
+      "start": 13.6,
+      "end": 13.96
+    },
+    {
+      "w": "city",
+      "start": 13.96,
+      "end": 14.32
+    },
+    {
+      "w": "filled",
+      "start": 14.32,
+      "end": 14.68
+    },
+    {
+      "w": "with",
+      "start": 14.68,
+      "end": 14.88
+    },
+    {
+      "w": "homes,",
+      "start": 14.88,
+      "end": 15.88
+    },
+    {
+      "w": "markets,",
+      "start": 15.88,
+      "end": 16.82
+    },
+    {
+      "w": "businesses,",
+      "start": 16.82,
+      "end": 17.34
+    },
+    {
+      "w": "and",
+      "start": 17.34,
+      "end": 17.38
+    },
+    {
+      "w": "thousands",
+      "start": 17.38,
+      "end": 17.82
+    },
+    {
+      "w": "of",
+      "start": 17.82,
+      "end": 18
+    },
+    {
+      "w": "people.",
+      "start": 18,
+      "end": 18.8
+    },
+    {
+      "w": "But",
+      "start": 19.06,
+      "end": 19.16
+    },
+    {
+      "w": "everything",
+      "start": 19.16,
+      "end": 19.6
+    },
+    {
+      "w": "changed",
+      "start": 19.6,
+      "end": 20.24
+    },
+    {
+      "w": "when",
+      "start": 20.24,
+      "end": 20.64
+    },
+    {
+      "w": "the",
+      "start": 20.64,
+      "end": 20.76
+    },
+    {
+      "w": "volcano",
+      "start": 20.76,
+      "end": 21.32
+    },
+    {
+      "w": "suddenly",
+      "start": 21.32,
+      "end": 21.8
+    },
+    {
+      "w": "exploded.",
+      "start": 21.8,
+      "end": 22.88
+    },
+    {
+      "w": "A",
+      "start": 23.12,
+      "end": 23.18
+    },
+    {
+      "w": "massive",
+      "start": 23.18,
+      "end": 23.6
+    },
+    {
+      "w": "column",
+      "start": 23.6,
+      "end": 24
+    },
+    {
+      "w": "of",
+      "start": 24,
+      "end": 24.22
+    },
+    {
+      "w": "ash",
+      "start": 24.22,
+      "end": 24.62
+    },
+    {
+      "w": "and",
+      "start": 24.62,
+      "end": 24.74
+    },
+    {
+      "w": "volcanic",
+      "start": 24.74,
+      "end": 25.3
+    },
+    {
+      "w": "material",
+      "start": 25.3,
+      "end": 25.88
+    },
+    {
+      "w": "shot",
+      "start": 25.88,
+      "end": 26.38
+    },
+    {
+      "w": "into",
+      "start": 26.38,
+      "end": 26.56
+    },
+    {
+      "w": "the",
+      "start": 26.56,
+      "end": 26.72
+    },
+    {
+      "w": "sky.",
+      "start": 26.72,
+      "end": 27.48
+    },
+    {
+      "w": "Soon,",
+      "start": 27.76,
+      "end": 28
+    },
+    {
+      "w": "ash",
+      "start": 28,
+      "end": 28.4
+    },
+    {
+      "w": "began",
+      "start": 28.4,
+      "end": 28.74
+    },
+    {
+      "w": "covering",
+      "start": 28.74,
+      "end": 29.1
+    },
+    {
+      "w": "the",
+      "start": 29.1,
+      "end": 29.28
+    },
+    {
+      "w": "streets,",
+      "start": 29.28,
+      "end": 30.26
+    },
+    {
+      "w": "buildings,",
+      "start": 30.26,
+      "end": 30.58
+    },
+    {
+      "w": "and",
+      "start": 30.58,
+      "end": 30.68
+    },
+    {
+      "w": "surrounding",
+      "start": 30.68,
+      "end": 31.16
+    },
+    {
+      "w": "areas.",
+      "start": 31.16,
+      "end": 31.72
+    },
+    {
+      "w": "Then",
+      "start": 32.1,
+      "end": 32.5
+    },
+    {
+      "w": "came",
+      "start": 32.5,
+      "end": 32.78
+    },
+    {
+      "w": "devastating",
+      "start": 32.78,
+      "end": 33.46
+    },
+    {
+      "w": "pyroclastic",
+      "start": 33.46,
+      "end": 34.3
+    },
+    {
+      "w": "flows,",
+      "start": 34.3,
+      "end": 35.52
+    },
+    {
+      "w": "destroying",
+      "start": 35.52,
+      "end": 35.82
+    },
+    {
+      "w": "and",
+      "start": 35.82,
+      "end": 36.14
+    },
+    {
+      "w": "burying",
+      "start": 36.14,
+      "end": 36.48
+    },
+    {
+      "w": "much",
+      "start": 36.48,
+      "end": 36.82
+    },
+    {
+      "w": "of",
+      "start": 36.82,
+      "end": 36.96
+    },
+    {
+      "w": "the",
+      "start": 36.96,
+      "end": 37.06
+    },
+    {
+      "w": "city.",
+      "start": 37.06,
+      "end": 37.7
+    },
+    {
+      "w": "Pompeii",
+      "start": 37.82,
+      "end": 38.52
+    },
+    {
+      "w": "was",
+      "start": 38.52,
+      "end": 38.82
+    },
+    {
+      "w": "eventually",
+      "start": 38.82,
+      "end": 39.42
+    },
+    {
+      "w": "buried",
+      "start": 39.42,
+      "end": 39.88
+    },
+    {
+      "w": "and",
+      "start": 39.88,
+      "end": 40.1
+    },
+    {
+      "w": "forgotten",
+      "start": 40.1,
+      "end": 40.54
+    },
+    {
+      "w": "for",
+      "start": 40.54,
+      "end": 40.74
+    },
+    {
+      "w": "centuries.",
+      "start": 40.74,
+      "end": 42
+    },
+    {
+      "w": "But",
+      "start": 42,
+      "end": 42.18
+    },
+    {
+      "w": "in",
+      "start": 42.18,
+      "end": 42.26
+    },
+    {
+      "w": "the",
+      "start": 42.26,
+      "end": 42.42
+    },
+    {
+      "w": "18th",
+      "start": 42.42,
+      "end": 42.86
+    },
+    {
+      "w": "century,",
+      "start": 42.86,
+      "end": 43.7
+    },
+    {
+      "w": "excavations",
+      "start": 43.7,
+      "end": 44.46
+    },
+    {
+      "w": "revealed",
+      "start": 44.46,
+      "end": 44.98
+    },
+    {
+      "w": "an",
+      "start": 44.98,
+      "end": 45.18
+    },
+    {
+      "w": "extraordinary",
+      "start": 45.18,
+      "end": 45.9
+    },
+    {
+      "w": "discovery.",
+      "start": 45.9,
+      "end": 46.82
+    },
+    {
+      "w": "An",
+      "start": 46.9,
+      "end": 47.3
+    },
+    {
+      "w": "ancient",
+      "start": 47.3,
+      "end": 47.76
+    },
+    {
+      "w": "Roman",
+      "start": 47.76,
+      "end": 48.1
+    },
+    {
+      "w": "city,",
+      "start": 48.1,
+      "end": 48.76
+    },
+    {
+      "w": "remarkably",
+      "start": 48.76,
+      "end": 49.38
+    },
+    {
+      "w": "preserved",
+      "start": 49.38,
+      "end": 49.98
+    },
+    {
+      "w": "beneath",
+      "start": 49.98,
+      "end": 50.38
+    },
+    {
+      "w": "volcanic",
+      "start": 50.38,
+      "end": 51
+    },
+    {
+      "w": "deposits.",
+      "start": 51,
+      "end": 52.44
+    },
+    {
+      "w": "Its",
+      "start": 52.42,
+      "end": 52.58
+    },
+    {
+      "w": "streets,",
+      "start": 52.58,
+      "end": 53.14
+    },
+    {
+      "w": "houses,",
+      "start": 53.14,
+      "end": 54.06
+    },
+    {
+      "w": "paintings,",
+      "start": 54.06,
+      "end": 54.56
+    },
+    {
+      "w": "and",
+      "start": 54.56,
+      "end": 54.9
+    },
+    {
+      "w": "everyday",
+      "start": 54.9,
+      "end": 55.28
+    },
+    {
+      "w": "objects",
+      "start": 55.28,
+      "end": 55.94
+    },
+    {
+      "w": "revealed",
+      "start": 55.94,
+      "end": 56.66
+    },
+    {
+      "w": "how",
+      "start": 56.66,
+      "end": 56.92
+    },
+    {
+      "w": "people",
+      "start": 56.92,
+      "end": 57.28
+    },
+    {
+      "w": "lived",
+      "start": 57.28,
+      "end": 57.62
+    },
+    {
+      "w": "nearly",
+      "start": 57.62,
+      "end": 57.94
+    },
+    {
+      "w": "2,000",
+      "start": 57.94,
+      "end": 58.62
+    },
+    {
+      "w": "years",
+      "start": 58.62,
+      "end": 58.96
+    },
+    {
+      "w": "ago.",
+      "start": 58.96,
+      "end": 59.28
+    },
+    {
+      "w": "But",
+      "start": 60,
+      "end": 60.1
+    },
+    {
+      "w": "here's",
+      "start": 60.1,
+      "end": 60.46
+    },
+    {
+      "w": "the",
+      "start": 60.46,
+      "end": 60.6
+    },
+    {
+      "w": "question…",
+      "start": 60.6,
+      "end": 61.5
+    },
+    {
+      "w": "How",
+      "start": 61.82,
+      "end": 61.92
+    },
+    {
+      "w": "many",
+      "start": 61.92,
+      "end": 62.12
+    },
+    {
+      "w": "secrets",
+      "start": 62.12,
+      "end": 62.62
+    },
+    {
+      "w": "of",
+      "start": 62.62,
+      "end": 62.78
+    },
+    {
+      "w": "the",
+      "start": 62.78,
+      "end": 62.96
+    },
+    {
+      "w": "ancient",
+      "start": 62.96,
+      "end": 63.28
+    },
+    {
+      "w": "world",
+      "start": 63.28,
+      "end": 63.6
+    },
+    {
+      "w": "are",
+      "start": 63.6,
+      "end": 63.8
+    },
+    {
+      "w": "still",
+      "start": 63.8,
+      "end": 64.02
+    },
+    {
+      "w": "buried",
+      "start": 64.02,
+      "end": 64.46
+    },
+    {
+      "w": "beneath",
+      "start": 64.46,
+      "end": 64.84
+    },
+    {
+      "w": "our",
+      "start": 64.84,
+      "end": 65.08
+    },
+    {
+      "w": "feet?",
+      "start": 65.08,
+      "end": 65.26
+    },
+    {
+      "w": "Every",
+      "start": 65.94,
+      "end": 66.16
+    },
+    {
+      "w": "legend",
+      "start": 66.16,
+      "end": 66.6
+    },
+    {
+      "w": "has",
+      "start": 66.6,
+      "end": 66.86
+    },
+    {
+      "w": "a",
+      "start": 66.86,
+      "end": 66.96
+    },
+    {
+      "w": "beginning.",
+      "start": 66.96,
+      "end": 67.78
+    }
+  ]
+}
