@@ -1,0 +1,781 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "What if an entire continent once existed in the Indian Ocean, but disappeared beneath the waves? This is the story of Lemuria. But how did it start? In 1864, zoologist Philip Sclater proposed a sunken land bridge between India and Madagascar to explain similarities between certain animal species. He called it Lemuria. At the time, scientists didn't yet understand how continents moved across Earth's surface. But decades later, the theory of plate tectonics changed everything. Scientists discovered that continents move slowly over millions of years, explaining many of those biological similarities without needing a lost continent. Yet Lemuria didn't disappear from popular imagination. Writers and mystical movements transformed the scientific hypothesis into stories of ancient civilizations and forgotten worlds. Today, there's no geological evidence for a lost continent called Lemuria as originally imagined. But its story reveals something fascinating. Sometimes, a scientific idea can become a legend of its own. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "What",
+   "start": 0.28,
+   "end": 0.38
+  },
+  {
+   "w": "if",
+   "start": 0.38,
+   "end": 0.58
+  },
+  {
+   "w": "an",
+   "start": 0.58,
+   "end": 0.7
+  },
+  {
+   "w": "entire",
+   "start": 0.7,
+   "end": 1.26
+  },
+  {
+   "w": "continent",
+   "start": 1.26,
+   "end": 1.78
+  },
+  {
+   "w": "once",
+   "start": 1.78,
+   "end": 2.2
+  },
+  {
+   "w": "existed",
+   "start": 2.2,
+   "end": 2.72
+  },
+  {
+   "w": "in",
+   "start": 2.72,
+   "end": 2.94
+  },
+  {
+   "w": "the",
+   "start": 2.94,
+   "end": 3.08
+  },
+  {
+   "w": "Indian",
+   "start": 3.08,
+   "end": 3.48
+  },
+  {
+   "w": "Ocean,",
+   "start": 3.48,
+   "end": 4.48
+  },
+  {
+   "w": "but",
+   "start": 4.48,
+   "end": 4.56
+  },
+  {
+   "w": "disappeared",
+   "start": 4.56,
+   "end": 5.1
+  },
+  {
+   "w": "beneath",
+   "start": 5.1,
+   "end": 5.46
+  },
+  {
+   "w": "the",
+   "start": 5.46,
+   "end": 5.7
+  },
+  {
+   "w": "waves?",
+   "start": 5.7,
+   "end": 6.58
+  },
+  {
+   "w": "This",
+   "start": 6.86,
+   "end": 7
+  },
+  {
+   "w": "is",
+   "start": 7,
+   "end": 7.2
+  },
+  {
+   "w": "the",
+   "start": 7.2,
+   "end": 7.28
+  },
+  {
+   "w": "story",
+   "start": 7.28,
+   "end": 7.7
+  },
+  {
+   "w": "of",
+   "start": 7.7,
+   "end": 7.96
+  },
+  {
+   "w": "Lemuria.",
+   "start": 7.96,
+   "end": 8.28
+  },
+  {
+   "w": "But",
+   "start": 9.18,
+   "end": 9.28
+  },
+  {
+   "w": "how",
+   "start": 9.28,
+   "end": 9.5
+  },
+  {
+   "w": "did",
+   "start": 9.5,
+   "end": 9.66
+  },
+  {
+   "w": "it",
+   "start": 9.66,
+   "end": 9.76
+  },
+  {
+   "w": "start?",
+   "start": 9.76,
+   "end": 10.38
+  },
+  {
+   "w": "In",
+   "start": 10.84,
+   "end": 10.94
+  },
+  {
+   "w": "1864,",
+   "start": 10.94,
+   "end": 12.72
+  },
+  {
+   "w": "zoologist",
+   "start": 12.72,
+   "end": 13.32
+  },
+  {
+   "w": "Philip",
+   "start": 13.32,
+   "end": 13.74
+  },
+  {
+   "w": "Sclater",
+   "start": 13.74,
+   "end": 14.08
+  },
+  {
+   "w": "proposed",
+   "start": 14.08,
+   "end": 14.56
+  },
+  {
+   "w": "a",
+   "start": 14.56,
+   "end": 14.84
+  },
+  {
+   "w": "sunken",
+   "start": 14.84,
+   "end": 15.22
+  },
+  {
+   "w": "land",
+   "start": 15.22,
+   "end": 15.62
+  },
+  {
+   "w": "bridge",
+   "start": 15.62,
+   "end": 15.96
+  },
+  {
+   "w": "between",
+   "start": 15.96,
+   "end": 16.28
+  },
+  {
+   "w": "India",
+   "start": 16.28,
+   "end": 16.76
+  },
+  {
+   "w": "and",
+   "start": 16.76,
+   "end": 16.98
+  },
+  {
+   "w": "Madagascar",
+   "start": 16.98,
+   "end": 17.72
+  },
+  {
+   "w": "to",
+   "start": 17.86,
+   "end": 18.26
+  },
+  {
+   "w": "explain",
+   "start": 18.26,
+   "end": 18.76
+  },
+  {
+   "w": "similarities",
+   "start": 18.76,
+   "end": 19.5
+  },
+  {
+   "w": "between",
+   "start": 19.5,
+   "end": 19.86
+  },
+  {
+   "w": "certain",
+   "start": 19.86,
+   "end": 20.32
+  },
+  {
+   "w": "animal",
+   "start": 20.32,
+   "end": 20.84
+  },
+  {
+   "w": "species.",
+   "start": 20.84,
+   "end": 21.3
+  },
+  {
+   "w": "He",
+   "start": 22.24,
+   "end": 22.34
+  },
+  {
+   "w": "called",
+   "start": 22.34,
+   "end": 22.64
+  },
+  {
+   "w": "it",
+   "start": 22.64,
+   "end": 22.84
+  },
+  {
+   "w": "Lemuria.",
+   "start": 22.84,
+   "end": 23.32
+  },
+  {
+   "w": "At",
+   "start": 24.24,
+   "end": 24.3
+  },
+  {
+   "w": "the",
+   "start": 24.3,
+   "end": 24.42
+  },
+  {
+   "w": "time,",
+   "start": 24.42,
+   "end": 25.04
+  },
+  {
+   "w": "scientists",
+   "start": 25.04,
+   "end": 25.58
+  },
+  {
+   "w": "didn't",
+   "start": 25.58,
+   "end": 25.86
+  },
+  {
+   "w": "yet",
+   "start": 25.86,
+   "end": 26.06
+  },
+  {
+   "w": "understand",
+   "start": 26.06,
+   "end": 26.54
+  },
+  {
+   "w": "how",
+   "start": 26.54,
+   "end": 26.82
+  },
+  {
+   "w": "continents",
+   "start": 26.82,
+   "end": 27.34
+  },
+  {
+   "w": "moved",
+   "start": 27.34,
+   "end": 27.66
+  },
+  {
+   "w": "across",
+   "start": 27.66,
+   "end": 28
+  },
+  {
+   "w": "Earth's",
+   "start": 28,
+   "end": 28.36
+  },
+  {
+   "w": "surface.",
+   "start": 28.36,
+   "end": 29.28
+  },
+  {
+   "w": "But",
+   "start": 29.28,
+   "end": 29.64
+  },
+  {
+   "w": "decades",
+   "start": 29.64,
+   "end": 30.08
+  },
+  {
+   "w": "later,",
+   "start": 30.08,
+   "end": 30.9
+  },
+  {
+   "w": "the",
+   "start": 30.9,
+   "end": 31
+  },
+  {
+   "w": "theory",
+   "start": 31,
+   "end": 31.34
+  },
+  {
+   "w": "of",
+   "start": 31.34,
+   "end": 31.54
+  },
+  {
+   "w": "plate",
+   "start": 31.54,
+   "end": 31.76
+  },
+  {
+   "w": "tectonics",
+   "start": 31.76,
+   "end": 32.3
+  },
+  {
+   "w": "changed",
+   "start": 32.3,
+   "end": 32.74
+  },
+  {
+   "w": "everything.",
+   "start": 32.74,
+   "end": 33.78
+  },
+  {
+   "w": "Scientists",
+   "start": 34.28,
+   "end": 34.58
+  },
+  {
+   "w": "discovered",
+   "start": 34.58,
+   "end": 35.12
+  },
+  {
+   "w": "that",
+   "start": 35.12,
+   "end": 35.42
+  },
+  {
+   "w": "continents",
+   "start": 35.42,
+   "end": 35.96
+  },
+  {
+   "w": "move",
+   "start": 35.96,
+   "end": 36.3
+  },
+  {
+   "w": "slowly",
+   "start": 36.3,
+   "end": 36.8
+  },
+  {
+   "w": "over",
+   "start": 36.8,
+   "end": 37.16
+  },
+  {
+   "w": "millions",
+   "start": 37.16,
+   "end": 37.52
+  },
+  {
+   "w": "of",
+   "start": 37.52,
+   "end": 37.74
+  },
+  {
+   "w": "years,",
+   "start": 37.74,
+   "end": 38.68
+  },
+  {
+   "w": "explaining",
+   "start": 38.86,
+   "end": 39.2
+  },
+  {
+   "w": "many",
+   "start": 39.2,
+   "end": 39.56
+  },
+  {
+   "w": "of",
+   "start": 39.56,
+   "end": 39.78
+  },
+  {
+   "w": "those",
+   "start": 39.78,
+   "end": 40.02
+  },
+  {
+   "w": "biological",
+   "start": 40.02,
+   "end": 40.9
+  },
+  {
+   "w": "similarities",
+   "start": 40.9,
+   "end": 41.52
+  },
+  {
+   "w": "without",
+   "start": 41.52,
+   "end": 42.34
+  },
+  {
+   "w": "needing",
+   "start": 42.34,
+   "end": 42.66
+  },
+  {
+   "w": "a",
+   "start": 42.66,
+   "end": 42.86
+  },
+  {
+   "w": "lost",
+   "start": 42.86,
+   "end": 43.22
+  },
+  {
+   "w": "continent.",
+   "start": 43.22,
+   "end": 44.2
+  },
+  {
+   "w": "Yet",
+   "start": 44.42,
+   "end": 44.62
+  },
+  {
+   "w": "Lemuria",
+   "start": 44.62,
+   "end": 45.08
+  },
+  {
+   "w": "didn't",
+   "start": 45.08,
+   "end": 45.74
+  },
+  {
+   "w": "disappear",
+   "start": 45.74,
+   "end": 46.18
+  },
+  {
+   "w": "from",
+   "start": 46.18,
+   "end": 46.48
+  },
+  {
+   "w": "popular",
+   "start": 46.48,
+   "end": 47.02
+  },
+  {
+   "w": "imagination.",
+   "start": 47.02,
+   "end": 47.62
+  },
+  {
+   "w": "Writers",
+   "start": 48.62,
+   "end": 48.92
+  },
+  {
+   "w": "and",
+   "start": 48.92,
+   "end": 49.16
+  },
+  {
+   "w": "mystical",
+   "start": 49.16,
+   "end": 49.56
+  },
+  {
+   "w": "movements",
+   "start": 49.56,
+   "end": 50.02
+  },
+  {
+   "w": "transformed",
+   "start": 50.02,
+   "end": 50.88
+  },
+  {
+   "w": "the",
+   "start": 50.88,
+   "end": 51.08
+  },
+  {
+   "w": "scientific",
+   "start": 51.08,
+   "end": 51.68
+  },
+  {
+   "w": "hypothesis",
+   "start": 51.68,
+   "end": 52.28
+  },
+  {
+   "w": "into",
+   "start": 52.58,
+   "end": 53.08
+  },
+  {
+   "w": "stories",
+   "start": 53.08,
+   "end": 53.62
+  },
+  {
+   "w": "of",
+   "start": 53.62,
+   "end": 53.84
+  },
+  {
+   "w": "ancient",
+   "start": 53.84,
+   "end": 54.28
+  },
+  {
+   "w": "civilizations",
+   "start": 54.28,
+   "end": 54.82
+  },
+  {
+   "w": "and",
+   "start": 54.82,
+   "end": 55.3
+  },
+  {
+   "w": "forgotten",
+   "start": 55.3,
+   "end": 55.76
+  },
+  {
+   "w": "worlds.",
+   "start": 55.76,
+   "end": 56.12
+  },
+  {
+   "w": "Today,",
+   "start": 57.02,
+   "end": 57.64
+  },
+  {
+   "w": "there's",
+   "start": 57.64,
+   "end": 57.74
+  },
+  {
+   "w": "no",
+   "start": 57.74,
+   "end": 57.98
+  },
+  {
+   "w": "geological",
+   "start": 57.98,
+   "end": 58.74
+  },
+  {
+   "w": "evidence",
+   "start": 58.74,
+   "end": 59.22
+  },
+  {
+   "w": "for",
+   "start": 59.22,
+   "end": 59.42
+  },
+  {
+   "w": "a",
+   "start": 59.42,
+   "end": 59.62
+  },
+  {
+   "w": "lost",
+   "start": 59.62,
+   "end": 59.92
+  },
+  {
+   "w": "continent",
+   "start": 59.92,
+   "end": 60.34
+  },
+  {
+   "w": "called",
+   "start": 60.34,
+   "end": 60.76
+  },
+  {
+   "w": "Lemuria",
+   "start": 60.76,
+   "end": 61.3
+  },
+  {
+   "w": "as",
+   "start": 61.3,
+   "end": 61.96
+  },
+  {
+   "w": "originally",
+   "start": 61.96,
+   "end": 62.62
+  },
+  {
+   "w": "imagined.",
+   "start": 62.62,
+   "end": 63.3
+  },
+  {
+   "w": "But",
+   "start": 64,
+   "end": 64.12
+  },
+  {
+   "w": "its",
+   "start": 64.12,
+   "end": 64.24
+  },
+  {
+   "w": "story",
+   "start": 64.24,
+   "end": 64.66
+  },
+  {
+   "w": "reveals",
+   "start": 64.66,
+   "end": 65.14
+  },
+  {
+   "w": "something",
+   "start": 65.14,
+   "end": 65.46
+  },
+  {
+   "w": "fascinating.",
+   "start": 65.46,
+   "end": 66.82
+  },
+  {
+   "w": "Sometimes,",
+   "start": 67,
+   "end": 67.84
+  },
+  {
+   "w": "a",
+   "start": 67.84,
+   "end": 67.94
+  },
+  {
+   "w": "scientific",
+   "start": 67.94,
+   "end": 68.52
+  },
+  {
+   "w": "idea",
+   "start": 68.52,
+   "end": 69.04
+  },
+  {
+   "w": "can",
+   "start": 69.04,
+   "end": 69.22
+  },
+  {
+   "w": "become",
+   "start": 69.22,
+   "end": 69.46
+  },
+  {
+   "w": "a",
+   "start": 69.46,
+   "end": 69.62
+  },
+  {
+   "w": "legend",
+   "start": 69.62,
+   "end": 69.98
+  },
+  {
+   "w": "of",
+   "start": 69.98,
+   "end": 70.2
+  },
+  {
+   "w": "its",
+   "start": 70.2,
+   "end": 70.34
+  },
+  {
+   "w": "own.",
+   "start": 70.34,
+   "end": 70.98
+  },
+  {
+   "w": "Every",
+   "start": 71.26,
+   "end": 71.48
+  },
+  {
+   "w": "legend",
+   "start": 71.48,
+   "end": 71.94
+  },
+  {
+   "w": "has",
+   "start": 71.94,
+   "end": 72.2
+  },
+  {
+   "w": "a",
+   "start": 72.2,
+   "end": 72.32
+  },
+  {
+   "w": "beginning.",
+   "start": 72.32,
+   "end": 73.24
+  }
+ ]
+}

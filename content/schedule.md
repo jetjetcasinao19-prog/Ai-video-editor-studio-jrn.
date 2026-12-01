@@ -179,6 +179,10 @@ owner's Philippine time (PHT) is shown next to them. PHT = ET + 13 h
 | 2027-02-10 Wed | 8:00 PM | Thu Feb 11, 9:00 AM | How it Started | TikTok | Is the Earth hollow? How the theory started | content/posts/2026-11-30-hollow-earth-ottomanvox.md | ready |
 | 2027-02-11 Thu | 7:00 PM | Fri Feb 12, 8:00 AM | How it Started | Instagram Reels | Is the ground beneath you SOLID all the way down? | content/posts/2026-11-30-hollow-earth-ottomanvox.md | ready |
 | 2027-02-11 Thu | 8:00 PM | Fri Feb 12, 9:00 AM | How it Started | Facebook Reels | Where did the Hollow Earth Theory come from? | content/posts/2026-11-30-hollow-earth-ottomanvox.md | ready |
+| 2027-02-12 Fri | 7:00 PM | Sat Feb 13, 8:00 AM | How it Started | YouTube Shorts | Lemuria: The Lost Continent That Never Was | content/posts/2026-12-01-lemuria-ottomanvox.md | ready |
+| 2027-02-12 Fri | 8:00 PM | Sat Feb 13, 9:00 AM | How it Started | TikTok | A lost continent in the Indian Ocean? The Lemuria story | content/posts/2026-12-01-lemuria-ottomanvox.md | ready |
+| 2027-02-13 Sat | 7:00 PM | Sun Feb 14, 8:00 AM | How it Started | Instagram Reels | A continent beneath the WAVES? | content/posts/2026-12-01-lemuria-ottomanvox.md | ready |
+| 2027-02-13 Sat | 8:00 PM | Sun Feb 14, 9:00 AM | How it Started | Facebook Reels | Where did the legend of Lemuria come from? | content/posts/2026-12-01-lemuria-ottomanvox.md | ready |
 
 Times are general guidance for US viewers (evenings ET are the busiest), not
 based on the channel's own analytics. Once the channel has data, use the
