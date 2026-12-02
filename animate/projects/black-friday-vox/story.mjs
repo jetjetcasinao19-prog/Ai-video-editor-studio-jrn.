@@ -74,7 +74,7 @@ function clockFace(c, k, r, ang) {
 }
 function bigSign(c, text, col, w = 640) {
   c.fillStyle = col; c.fillRect(-w / 2, -70, w, 140); c.strokeStyle = '#fbf7ec'; c.lineWidth = 6; c.strokeRect(-w / 2 + 12, -58, w - 24, 116);
-  c.fillStyle = '#fbf7ec'; c.font = '400 64px ArchivoBlack'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, 0, 6);
+  c.fillStyle = '#fbf7ec'; c.font = `400 ${Math.min(64, Math.round(w / 9))}px ArchivoBlack`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, 0, 6);
 }
 
 export const scenes = [
@@ -84,9 +84,9 @@ export const scenes = [
       { draw(ctx, u, S) { // the subject BIG: the sign
         const { k, P, W, v } = S;
         v.board(ctx, 'slate');
-        S.cam(lerp(1.1, 1.0, tween(u, 0, 0.5, ease.outCubic)), W / 2, 900);
-        storefront(ctx, k, P, W / 2, 1300, 760, '#e8dcc0', 'SALE · SALE · SALE');
-        v.cutout(ctx, W / 2, 820, { w: 760, h: 200, at: 0, enter: 'slap', border: 10, rot: -0.03 }, c => bigSign(c, 'BLACK FRIDAY', INK, 700));
+        S.cam(lerp(1.1, 1.0, tween(u, 0, 0.5, ease.outCubic)), W / 2, 1060);
+        storefront(ctx, k, P, W / 2, 1380, 760, '#e8dcc0', 'SALE · SALE · SALE');
+        v.cutout(ctx, W / 2, 1230, { w: 760, h: 200, at: 0, enter: 'slap', border: 10, rot: -0.03 }, c => bigSign(c, 'BLACK FRIDAY', INK, 700));
       } },
       { at: 'Black', trans: 'flashcut', draw(ctx, u, S) { // archive film: the rush
         const { k, P, v } = S;
@@ -100,8 +100,8 @@ export const scenes = [
       { at: 'finally', trans: 'whipup', draw(ctx, u, S) { // profit line up
         const { W, v } = S;
         v.board(ctx, 'cream');
-        v.line(ctx, 140, 1260, 800, 460, [2, 1.6, 1.2, 1.4, 1.1, 3.6], tween(u, 0, 0.9), { color: v.VP.red });
-        v.label(ctx, 'PROFIT!', 850, 760, 900, 860, tween(u, 0.6, 0.9), { mono: true, size: 40, color: v.VP.red });
+        v.line(ctx, 140, 600, 800, 600, [[0, 0.35], [0.2, 0.28], [0.4, 0.2], [0.6, 0.3], [0.8, 0.24], [1, 0.92]], tween(u, 0, 0.9), { color: v.VP.red });
+        v.label(ctx, 'PROFIT!', 760, 520, 930, 640, tween(u, 0.6, 0.9), { mono: true, size: 40, color: v.VP.red });
       } },
     ],
   },
@@ -230,7 +230,7 @@ export const scenes = [
         v.cross(ctx, W / 2, 640, 240, tween(u, re, re + 0.4));
         v.cutout(ctx, W / 2, 1000, { w: 760, h: 220, at: bi - 0.3, enter: 'slap', border: 10, rot: 0.03 }, c => bigSign(c, 'BIG FRIDAY', '#2f7f7a', 700));
       } },
-      { at: 'It', trans: 'flashcut', draw(ctx, u, S) {
+      { at: /^It$/, trans: 'flashcut', draw(ctx, u, S) {
         const { k, W, v } = S, st = S.at('stick');
         v.board(ctx, 'grid');
         ctx.save(); ctx.translate(W / 2, lerp(860, 1500, tween(u, st, st + 0.8, ease.inCubic))); ctx.rotate(tween(u, st, st + 0.8) * 0.7); bigSign(ctx, 'BIG FRIDAY', '#2f7f7a', 700); ctx.restore();
