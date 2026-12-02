@@ -392,3 +392,41 @@ test('hook montage: older OTTOMAN VOX stories get automatic B-roll cuts on their
   assert.ok(!p.story.scenes.some(s => s.auto), 'Tulip Mania keeps its hand-made montage');
   assert.equal(prepare([{ start: 0, draw: d }], words, { ...meta, hookMontage: false }).length, 1, 'meta.hookMontage = false turns it off');
 });
+
+test('2.5D world: projection, every set builds and renders lit (not blank), a character billboard is drawn, cinema layout', async () => {
+  const w3 = await import('../styles/ottomanvox/world3d.mjs');
+  const { SETS } = await import('../styles/ottomanvox/sets3d.mjs');
+  const kit = await import('../styles/ottoman/kit.mjs');
+  // a point straight ahead of the camera lands in the middle of the frame; nearer = bigger depth order
+  const cam = { pos: [0, 1.5, 5], target: [0, 1.5, 0], fov: 40 };
+  const W = 270, H = 480;
+  const c = createCanvas(W, H), x = c.getContext('2d');
+  const empty = w3.createWorld({ seed: 1 });
+  const view = w3.renderWorld(x, W, H, empty, cam, { dof: 0, t: 0 });
+  const [px, py] = view.project([0, 1.5, 0]);
+  assert.ok(Math.abs(px - W / 2) < 1 && Math.abs(py - H / 2) < 1, 'centre projects to the middle: ' + px + ',' + py);
+  assert.ok(view.project([0.5, 1.5, 0])[0] > W / 2, '+x is to the right');
+  assert.ok(view.project([0, 2.5, 0])[1] < H / 2, '+y is up');
+  for (const m of ['push', 'pull', 'orbit', 'crane', 'drop', 'track', 'reveal', 'zoom', 'drift', 'static']) {
+    const a = w3.move(m, { target: [0, 1, 0], dist: 4 }, 0, 3), b = w3.move(m, { target: [0, 1, 0], dist: 4 }, 0.9, 3);
+    assert.ok(a.pos.every(Number.isFinite) && b.pos.every(Number.isFinite), m + ' gives a camera');
+  }
+  for (const [name, set] of Object.entries(SETS)) {
+    const world = w3.createWorld({ seed: 3, light: set.light || 'golden' });
+    const S0 = { t: 0, local: 0 };
+    const r = set.build(world, {}, S0) || {};
+    world.actor(world.spots?.center || [0, 0, 0], g => kit.figure(g, 0, 0, {}), { h: 1.7 });
+    const camS = w3.move('push', r.cam || { target: [0, 1, 0], dist: 5 }, 0.5, 3);
+    const cv = createCanvas(W, H), g = cv.getContext('2d');
+    w3.renderWorld(g, W, H, world, camS, { dof: 0.4, t: 0.5, rays: r.rays, dust: r.dust, sun: r.sun, stars: r.stars });
+    const d = g.getImageData(0, 0, W, H).data;
+    let sum = 0, min = 255, max = 0;
+    for (let i = 0; i < d.length; i += 16) { const v = (d[i] + d[i + 1] + d[i + 2]) / 3; sum += v; min = Math.min(min, v); max = Math.max(max, v); }
+    assert.ok(max - min > 40, name + ' has contrast (not blank): ' + (max - min).toFixed(0));
+    assert.ok(sum / (d.length / 16) > 8, name + ' is lit');
+  }
+  const cin = await import('../styles/ottomanvox/cinema.mjs');
+  assert.deepEqual(cin.CINEMA.paint, { x: 0, y: 0, w: 1080, h: 1920 }, 'cinema picture fills the frame');
+  const p = await loadProject(path.join(HERE, '..', 'projects', 'laconic-vox'));
+  assert.equal(p.meta.layout, 'cinema');
+});

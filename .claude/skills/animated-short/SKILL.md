@@ -168,6 +168,8 @@ Everything lives in `animate/`:
 | `animate/projects/bubble-wrap/` | the first finished short — **copy it as the template** |
 | `animate/styles/ottomanvox/` | **OTTOMAN VOX** — read its `STYLE.md` first: the Ottoman kit's figures on a Vox research board. `vox.mjs` = the toolkit handed to stories as `S.v` (paper cutouts, halftone archive photos, highlighter + red marker, real maps with routes from Natural Earth, counters, bar/line charts, clippings incl. an Ottoman firman, callouts, parallax dolly, timeline, chapter cards, desk boards, tape, pins), `page.mjs` (ebru desk, graph-paper board, chapter tag, highlighted captions, route progress bar with a galley, SOURCE credits), `index.mjs` (transitions `slide`, `push`, `swipe` + Ottoman's) |
 | `animate/projects/tulip-mania/` | the first OTTOMAN VOX short — **copy it as the OTTOMAN VOX template** |
+| `animate/styles/ottomanvox/world3d.mjs`, `sets3d.mjs`, `cinema.mjs` | **OTTOMAN VOX CINEMA (2.5D)** — a code-drawn 3D renderer (perspective camera, lights, fog, depth of field, god rays), ready-made 3D sets (divan, street, study, maproom, landscape, harbor, camp, room) and the full-frame cinema layout; stories call `S.d3.shot(ctx, {...})`. STYLE.md → "CINEMA" |
+| `animate/projects/laconic-vox/` | the first OTTOMAN VOX CINEMA short — **copy it as the 2.5D template** |
 | `animate/demo/vox-ottoman/` | every OTTOMAN VOX device, captioned with its name — copy code from it |
 | `animate/demo/vox-hook/` | the OTTOMAN VOX hook kit: every B-roll device (`styles/ottomanvox/broll.mjs`) and fast hook cut, captioned with its name |
 | `animate/projects/post-it-notes/` | second short (sticky notes, alembic, choir, hymn book, bazaar stall, map of America) |
@@ -379,6 +381,15 @@ is shown Vox-style. Everything in `styles/ottomanvox/STYLE.md`; in short:
   (`meta.hookMontage`: archive film / close-up / print / lens cuts on their
   words), but new videos get a hand-made one. `--check` warns under 3 cuts in the first 3 s. Reel with every
   device: `animate/demo/vox-hook/`. Full rules: STYLE.md → "The hook".
+- **CINEMA (2.5D) — the default look for new OTTOMAN VOX shorts** (`meta.layout:
+  'cinema'`): the flat 2D Ottoman cast stands in real 3D sets with lights,
+  fog and depth of field, and the camera always moves (push, orbit, crane,
+  drop, track…). Build each shot with `S.d3.shot(ctx, { set, light, actors,
+  move, labels })`; characters talk (`S.talk()`) and blink (`S.blink(seed)`).
+  Mix 3D shots with the Vox devices (a map on the war-room table, a scroll on
+  the desk, labels pinned to people). Portrait frames are narrow: keep actors
+  within ±0.7 m of the target. Template: `animate/projects/laconic-vox/`.
+  Full rules: STYLE.md → "CINEMA".
 
 ## Style menu (unique, code-drawn, viral-friendly)
 Built: **OTTOMAN** (history/origins), **OTTOMAN VOX** (history/origins as a Vox explainer), **INKBLOT** (psychology). When the owner

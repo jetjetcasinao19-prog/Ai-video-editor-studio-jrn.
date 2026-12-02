@@ -175,3 +175,72 @@ plus every sound in the skill.
 7. The Ottoman retention and craft rules in the skill still apply (hook card,
    subject big on frame 0, something new every 2–3 s, ≤ 4.5 s per plate) —
    and the hook is a B-roll montage (see "The hook" above).
+
+## CINEMA: the 2.5D world (Dec 2026) — 2D characters, 3D sets
+The upgrade inspired by the "2.5D" history-cartoon look (flat 2D characters
+standing in fully 3D, lit sets with a moving camera), made our own: the cast is
+still the flat Ottoman miniature kit, but they now stand inside **real 3D
+sets** drawn in code — a divan hall with iznik tiles and mosque lamps, a
+lamp-lit street of overhanging wooden houses, a scholar's study, a war-room
+map table, open hills, a harbour with galleys, an army camp at night — and the
+Vox graphics (highlighter captions, chapter tag, labels, sources) sit on top
+like a film's titles. Example: `animate/projects/laconic-vox/` (copy it as the
+CINEMA template).
+
+Turn it on with `meta.layout: 'cinema'`:
+- the picture fills the whole 1080×1920 frame inside a thin gold illuminated
+  frame with rumi corners (`cinema.mjs`); chapter tag top-left; big outlined
+  cream captions low in the frame with the spoken word on a yellow
+  highlighter; a slim progress line with a sailing galley; the channel handle
+  and `SOURCE:` credit in small mono type.
+- the finish is a clean film finish (no line boil, no twos, light grain);
+  default transition `dissolve`, `meta.transSpeed` default 0.85.
+- New transitions (any layout): `dissolve`, `dip` (dip to black), `focus`
+  (rack-focus blur through), `lightwipe` (a bright light sweep).
+
+### One shot = `S.d3.shot(ctx, o)`
+```js
+S.d3.shot(ctx, {
+  set: 'divan', light: 'candle',          // set + light preset (each set has a default)
+  actors: [{ at: 'throne', h: 1.7, talk: S.talk(), blink: S.blink(3),
+             draw: (c, f) => k.figure(c, 0, 0, { ...SULTAN, talk: f.talk, blink: f.blink }) }],
+  move: { kind: 'push', target: [0, 1.3, -2.9], dist: 4.5, amount: 0.25 },
+  dof: 0.55, rays: true, dust: true,
+  labels: [{ at: 'throne', text: 'PHILIP II', k: S.after(0.4) }],
+});
+```
+- **Sets** (`sets3d.mjs` → `SETS`): `divan`, `street`, `study`, `maproom`,
+  `landscape`, `harbor`, `camp`, `room`. Each has named spots (`center`,
+  `left`, `right`, `throne`, `desk`, `fire`, `north`…) for `at:` and its own
+  options (`papers` on the study desk, `mapTex` + `tokens` on the map table,
+  `hills`/`trees`/`river` for landscapes, `lit` for the street).
+- **Lights** (`world3d.mjs` → `LIGHTS`): `golden`, `day`, `dusk`, `night`,
+  `candle`, `interior` — sky, ambient, one key light, fog and a colour grade.
+  Lamps, candles, torches and windows are real point lights that warm the
+  walls and the characters near them.
+- **Camera moves** (`move.kind`): `push`, `pull`, `orbit`, `crane`, `drop`,
+  `track`, `reveal`, `zoom`, `drift`, `static`, all with a slight handheld
+  shake. **The camera never stops** — every shot moves.
+- **Characters** are the 2D kit figures as billboards: thick black outline,
+  flat colour tinted by the set's light, a rim light, a warm wash from nearby
+  lamps, a contact shadow and a cast shadow on the floor. `talk: S.talk()`
+  opens the mouth on the voice; `blink: S.blink(seed)` blinks.
+- **Props on the set**: `S.d3.texture(key, w, h, paint)` turns any 2D drawing
+  (scroll, map, letter, `S.v.map`, a seal) into a cached texture
+  (`S.d3.live(...)` repaints it every frame, for animated props); `build(w)` lets a
+  shot add `w.card(...)`, `w.box(...)`, `w.lamp(...)`, `pieces.mosqueLamp`,
+  `pieces.cypress`, `pieces.galley`.
+- **Labels** (`labels: [{ at, text }]`) are Vox callouts pinned to a 3D point
+  — they follow it as the camera moves.
+
+### Framing rules (portrait is narrow!)
+- At 4.5 m the frame is only about ±0.9 m wide — keep actors within ±0.7 m of
+  the camera's target, or they get cut off at the sides.
+- Full figure: distance ≈ 5 m, target y ≈ 0.8 × figure height. Close-up:
+  distance ≈ 2 m on the head. During the hook card keep heads below y ≈ 500.
+- Depth of field: the focus is the target; foreground and far set are blurred.
+  Use it — it is what makes the 2D cast feel like it is standing in a world.
+- Light the subject: put a lamp, window or fire near whoever is talking;
+  night/candle sets with one warm source look best.
+- All the Vox and retention rules still apply: B-roll hook with ≥ 3 cuts in
+  the first 3 s, a new shot every 2–3 s, mark the key word, cite facts.
