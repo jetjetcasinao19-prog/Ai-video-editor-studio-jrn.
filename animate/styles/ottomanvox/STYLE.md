@@ -86,6 +86,20 @@ between its shots.
 clack), `whipup` (vertical whip pan → whoosh), `seal` (a gold Ottoman seal
 stamps, the next shot opens out of it → stamp).
 
+**Automatic hook montage** (`meta.hookMontage`, on by default): a story with
+fewer than 3 cuts in its first 3 s (every short made before this upgrade) gets
+up to 4 automatic cuts on its spoken words — the opening picture comes back as
+archive film, a close-up, a halftone print, under a magnifying glass, joined by
+the fast cuts — so old storyboards re-render with a moving hook. A hand-made
+montage is better: write `shots` for new videos. Off with `meta.hookMontage = false`.
+
+**Fast, accurate cuts** (`meta.transSpeed`, default 0.55): every transition in
+this style runs at about half its catalogue length (0.14–0.32 s). A scene cut
+on — not just before — its first word gets a shorter transition still (down to
+0.12 s), so the new picture is half in when the word starts (838 of 847 cuts in
+the 44 shorts land within 2 frames). `transDur` on a scene is kept as written;
+`meta.transSpeed = 1` restores the old lengths.
+
 **Hook energy, automatic** (`meta.hookFx`, on by default): until ~1.4 s after
 the hook card leaves, every spoken word gives a small zoom punch, every cut a
 colour-split kick and a warm light-leak, and the first cut after the hook card

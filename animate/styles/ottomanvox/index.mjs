@@ -156,6 +156,40 @@ export function hookWindow(meta, words) {
   const end = meta.hook ? hookUntil(meta.hook, words) : 1.8;
   return clamp(end + 1.4, 3, 5);
 }
+// ---- automatic hook montage (meta.hookMontage, on by default) ----
+// A story whose first 3 s hold fewer than 3 cuts (every short made before the
+// hook upgrade) gets B-roll cuts on its spoken words: the opening picture
+// comes back as archive film, a close-up, a halftone print, under a
+// magnifying glass — joined by the fast hook cuts. The story keeps its own
+// timing (each piece draws the same scene, `u` runs on). A hand-made montage
+// (shots: [...]) is never touched. meta.hookMontage = false turns it off.
+const AUTO_TREAT = ['film', 'close', 'print', 'lens', 'none'];
+const AUTO_TRANS = ['flashcut', 'slam', 'stack', 'whipup', 'leak'];
+export function prepare(scenes, words, meta) {
+  if (meta.hookFx === false || meta.hookMontage === false || !scenes.length) return scenes;
+  const WIN = 3.0, have = scenes.filter(s => s.start > 0 && s.start <= WIN).length;
+  if (have >= 3) return scenes;
+  const starts = scenes.map(s => s.start), cuts = [];
+  for (const w of words) {
+    const c = +(w.start - 0.08).toFixed(3);
+    if (c < 0.35 || c > WIN - 0.2) continue;
+    if (starts.some(s => Math.abs(s - c) < 0.45) || (cuts.length && c - cuts[cuts.length - 1] < 0.5)) continue;
+    cuts.push(c);
+    if (have + cuts.length >= 4) break;
+  }
+  if (!cuts.length) return scenes;
+  const out = []; let n = 0;
+  scenes.forEach((sc, i) => {
+    const end = i + 1 < scenes.length ? scenes[i + 1].start : meta.duration;
+    const mine = cuts.filter(c => c > sc.start && c < end - 0.3);
+    if (!mine.length) return out.push(sc);
+    const origin = sc.origin ?? sc.start;
+    out.push({ ...sc, origin });
+    for (const c of mine) { out.push({ ...sc, start: c, origin, trans: AUTO_TRANS[n % AUTO_TRANS.length], transDur: undefined, treat: AUTO_TREAT[n % AUTO_TREAT.length], auto: true }); n++; }
+  });
+  return out;
+}
+
 // The hook's sounds, added by themselves: a reverse swell into the first cut
 // after the hook card and a soft trailer hit on it (unless the story has its
 // own sound there). Called by the engine (style.autoSfx).
@@ -248,6 +282,7 @@ export async function createRenderer(project) {
   const lines = groupLines(words, meta.captionChars || 18);
   const hookEnd = meta.hook ? hookUntil(meta.hook, words) : 0;
   const scenes = story.scenes.map((s, i, a) => ({ ...s, end: i + 1 < a.length ? a[i + 1].start : meta.duration }));
+  for (const s of scenes) if (s.origin != null) s.origEnd = Math.max(...scenes.filter(x => x.origin === s.origin && x.title === s.title).map(x => x.end));
   // chapter numbers: a new number each time the header title changes
   let num = 0; scenes.forEach((s, i) => { if (!i || s.title !== scenes[i - 1].title) num++; s.num = num; });
   const findWord = (re, after = 0) => { const w = words.find(x => x.start >= after - 0.05 && re.test(x.w)); return w ? w.start : null; };
@@ -265,15 +300,43 @@ export async function createRenderer(project) {
   const chromaCv = createCanvas(PA.w, PA.h);
   const TO = { ink: VP.ink, paper: VP.cream, accent: VP.red, gold: kit.P.gold, colors: [kit.P.lapis, VP.hi, VP.red, kit.P.gold, VP.cream, kit.P.turq], doorFill: palaceDoor, tileBack: 'rgba(29,26,23,0.9)', dripColor: VP.ink, flashColor: '#fff6d0', bladeEdge: 'rgba(255,212,59,0.8)', seed: meta.seed || 11 };
 
+  // Fast cuts (meta.transSpeed, default 0.55): every transition runs at about
+  // half its catalogue length, 0.14–0.32 s, so the new picture is in by the
+  // time its word is spoken (scenes start ~0.1 s before their word). An
+  // explicit transDur on a scene is kept as written. Accurate: when a scene
+  // was cut on (not before) its first word, its transition gets shorter still
+  // (down to 0.12 s) so the new picture is half in when that word starts.
+  const SPEED = meta.transSpeed ?? 0.55;
+  const transLen = (sc, two) => {
+    if (sc._len) return sc._len;
+    if (sc.transDur) return (sc._len = sc.transDur);
+    let len = SPEED === 1 ? (two ? two.dur : TRANS) : clamp((two ? two.dur : TRANS) * SPEED, 0.14, 0.32);
+    const w = words.find(x => x.start >= sc.start - 0.02);
+    if (SPEED !== 1 && w && w.start - sc.start < 1 && w.start - sc.start < len / 2) len = clamp(2 * (w.start - sc.start) + 0.04, 0.12, len);
+    return (sc._len = len);
+  };
   function drawScene(ctx, sc, t) {
-    const u = t - sc.start;
+    if (sc.treat && sc.treat !== 'none') return treated(ctx, sc, t);
+    const o0 = sc.origin ?? sc.start, u = t - o0;
     const S = {
-      W: PA.w, H: PA.h, t, u, d: sc.end - sc.start, k: kit, P: kit.P, VP, logo, fx,
-      at: w => { const g = findWord(w instanceof RegExp ? w : new RegExp('^' + w, 'i'), sc.start); return g == null ? 0 : g - sc.start; },
+      W: PA.w, H: PA.h, t, u, d: (sc.origEnd ?? sc.end) - o0, k: kit, P: kit.P, VP, logo, fx,
+      at: w => { const g = findWord(w instanceof RegExp ? w : new RegExp('^' + w, 'i'), o0); return g == null ? 0 : g - o0; },
       cam(z = 1, cx = PA.w / 2, cy = PA.h / 2, rot = 0) { ctx.translate(PA.w / 2, PA.h / 2); ctx.rotate(rot); ctx.scale(z, z); ctx.translate(-cx, -cy); },
     };
     S.v = bindVox(S);
     ctx.save(); if (finish && !sc.still) finish.breathe(ctx, u, S.d); sc.draw(ctx, u, S); ctx.restore();
+  }
+  // automatic hook montage: the scene drawn as usual, then shown as B-roll
+  const treatCv = createCanvas(PA.w, PA.h);
+  const focalY = meta.hook && (meta.hook.y ?? 0.2) > 0.5 ? PA.h * 0.36 : PA.h * 0.64;
+  function treated(ctx, sc, t) {
+    const c = treatCv.getContext('2d'); c.save(); c.clearRect(0, 0, PA.w, PA.h); drawScene(c, { ...sc, treat: null }, t); c.restore();
+    const u = t - sc.start, W = PA.w, H = PA.h;
+    if (sc.treat === 'film') broll.film(ctx, W, H, t, (cc, w, h) => cc.drawImage(treatCv, (w - W) / 2, 0), { tone: 'color', label: (sc.title || '').toUpperCase().slice(0, 22) });
+    else if (sc.treat === 'close') { const z = 1.42 + 0.08 * clamp(u / 0.8); ctx.save(); ctx.translate(W / 2, focalY); ctx.scale(z, z); ctx.rotate(0.012); ctx.translate(-W / 2, -focalY); ctx.drawImage(treatCv, 0, 0); ctx.restore(); }
+    else if (sc.treat === 'print') { vox.board(ctx, W, H, 'kraft'); vox.photo(ctx, W / 2, H / 2 - 24, W * 0.84, H * 0.8, { rot: -0.03, t, u, seed: 9, print: { mode: 'color', cell: 6 } }, cc => cc.drawImage(treatCv, -W * 0.08, -H * 0.08)); }
+    else if (sc.treat === 'lens') { ctx.drawImage(treatCv, 0, 0); broll.lens(ctx, W * 0.56, focalY, 190, 1.9, cc => cc.drawImage(treatCv, 0, 0), { k: clamp(u / 0.25), sx: W / 2, sy: focalY, angle: 0.75 }, W, H); }
+    else ctx.drawImage(treatCv, 0, 0);
   }
   const into = (buf, sc, t) => { const c = buf.getContext('2d'); c.save(); c.clearRect(0, 0, PA.w, PA.h); drawScene(c, sc, t); c.restore(); return buf; };
 
@@ -285,7 +348,7 @@ export async function createRenderer(project) {
     const sc = scenes[i], prev = scenes[i - 1];
     const type = sc.trans || DEFAULT_TRANS;
     const two = !OTTOMAN_OWN.includes(type) && (OWN_TRANSITIONS[type] || TRANSITIONS[type]);
-    const kTrans = prev ? (t - sc.start) / (sc.transDur || (two ? two.dur : TRANS)) : 1;
+    const kTrans = prev ? (t - sc.start) / transLen(sc, two) : 1;
 
     const ctx = paintCv.getContext('2d'); ctx.save(); ctx.clearRect(0, 0, PA.w, PA.h);
     applyShake(ctx, shakes, t, PA.w, PA.h);
