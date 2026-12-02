@@ -319,11 +319,11 @@ export const scenes = [
 ];
 
 export const sfx = [
-  { t: 0.02, type: 'slam', gain: 0.4 }, { t: 0.6, type: 'rumble', gain: 0.3 }, { t: 1.4, type: 'pen', gain: 0 }, { t: 2.0, type: 'marker', gain: 0.3 },
+  { t: 0.02, type: 'slam', gain: 0.4 }, { t: 0.6, type: 'rumble', gain: 0.3 }, { t: 2.0, type: 'marker', gain: 0.3 },
   { t: 3.3, type: 'drip', gain: 0.35 }, { t: 4.8, type: 'counter', gain: 0.4 }, { t: 6.1, type: 'pin', gain: 0.4 },
   { t: 10.3, type: 'marker', gain: 0.35 }, { t: 11.9, type: 'bubble', gain: 0.35 }, { t: 14.1, type: 'zoom', gain: 0.3 }, { t: 14.6, type: 'marker', gain: 0.35 },
   { t: 16.4, type: 'whoosh', gain: 0.7 }, { t: 16.45, type: 'waves', gain: 0.35 }, { t: 18.8, type: 'splat', gain: 0.4 }, { t: 18.85, type: 'glass', gain: 0.3 },
-  { t: 21.0, type: 'pen', gain: 0 }, { t: 21.6, type: 'marker', gain: 0.4 },
+  { t: 21.6, type: 'marker', gain: 0.4 },
   { t: 23.5, type: 'clank', gain: 0.4 }, { t: 23.8, type: 'marker', gain: 0.3 },
   ...[25.05, 25.5, 25.95, 26.4, 26.85].map((t, i) => ({ t, type: 'stamp', gain: 0.32, pitch: 1 + i * 0.05 })), { t: 28.2, type: 'footsteps', gain: 0.35 },
   { t: 31.0, type: 'marker', gain: 0.4 }, { t: 32.0, type: 'stamp', gain: 0.55 }, { t: 32.1, type: 'applause', gain: 0.25 },

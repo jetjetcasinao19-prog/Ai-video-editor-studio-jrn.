@@ -349,7 +349,7 @@ export const sfx = [
   { t: 42.0, type: 'paper', gain: 0.4 }, { t: 42.8, type: 'ding', gain: 0.45 }, { t: 42.9, type: 'sparkle', gain: 0.35 },
   { t: 44.5, type: 'waves', gain: 0.25 }, { t: 45.7, type: 'pin', gain: 0.45 },
   { t: 46.8, type: 'slam', gain: 0.35 }, ...pops(48.6, 6, 0.16, 0.35),
-  { t: 49.75, type: 'cross', gain: 0 }, { t: 49.7, type: 'marker', gain: 0.4 }, { t: 51.2, type: 'riser', gain: 0.25 }, { t: 52.6, type: 'whoosh', gain: 0.3 },
+  { t: 49.7, type: 'marker', gain: 0.4 }, { t: 51.2, type: 'riser', gain: 0.25 }, { t: 52.6, type: 'whoosh', gain: 0.3 },
   { t: 55.0, type: 'strum', gain: 0.45 }, ...pops(55.1, 4, 0.12, 0.3),
 ].filter(s => s.gain > 0);
 

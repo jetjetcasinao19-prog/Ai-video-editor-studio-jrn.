@@ -309,7 +309,7 @@ export const sfx = [
   { t: 15.5, type: 'counter', gain: 0.35 }, { t: 17.6, type: 'strum', gain: 0.3 }, { t: 18.3, type: 'marker', gain: 0.35 },
   { t: 20.4, type: 'paper', gain: 0.4 }, { t: 20.9, type: 'flop', gain: 0.3 },
   { t: 23.0, type: 'ding', gain: 0.5 }, { t: 23.05, type: 'pop', gain: 0.5 },
-  { t: 26.1, type: 'marker', gain: 0.45 }, { t: 25.0, type: 'scratch', gain: 0 },
+  { t: 26.1, type: 'marker', gain: 0.45 },
   { t: 28.3, type: 'marker', gain: 0.35 }, { t: 29.9, type: 'pop', gain: 0.4 }, { t: 30.6, type: 'marker', gain: 0.4 },
   { t: 31.6, type: 'thud', gain: 0.5 }, { t: 31.7, type: 'stamp', gain: 0.45 },
   { t: 33.9, type: 'hit', gain: 0.4 },
