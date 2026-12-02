@@ -70,6 +70,12 @@ export const scenes = [
         const { k, v } = S;
         v.film(ctx, (c, w, h) => { station(c, k, w, h, S.t); k.stamp(c, 'CLOSED', w * 0.62, h * 0.55, 60, 1, -0.2, '#c4371f'); }, { tone: 'sepia', label: 'CORBIN, KY · 1956' });
       } },
+      { at: 'business', trans: 'strobe', draw(ctx, u, S) { // his business, lost
+        const { k, W, v } = S;
+        v.board(ctx, 'grid');
+        v.clipping(ctx, W / 2, 760, 740, 500, { kind: 'ledger', headline: 'SANDERS CAFÉ', headSize: 54, textSize: 32, lines: ['restaurant .... SOLD', 'motel ......... SOLD', 'customers ..... 0'], rot: -0.03, at: 0, enter: 'slap' });
+        k.stamp(ctx, 'LOST', 760, 980, 80, tween(u, 0.2, 0.5), -0.18, v.VP.red);
+      } },
       { at: 'living', trans: 'whipup', draw(ctx, u, S) { // the check
         const { k, W, v } = S;
         const desk = c => { v.board(c, 'cream'); v.cutout(c, W / 2, 760, { w: 860, h: 380, border: 10, rot: -0.03 }, cc => { cc.translate(-410, -170); check(cc, k, 820, 340); }); };
