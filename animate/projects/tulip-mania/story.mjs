@@ -29,6 +29,9 @@ const DUTCH = [
   { robe: '#2f4a6b', inner: '#f8f2e2', sash: '#c4371f', hat: 'cap', hatColor: '#1d1a17', beard: 'short', beardColor: '#8a5a2b' },
 ];
 
+// where "tülbend" sits on the dictionary clipping (the magnifying glass looks there)
+const LENS = [440, 735];
+
 // ---- props drawn for this story ----
 // The Ottoman tulip (lale): slender almond petals. flamed = the red-and-white
 // "broken" Semper Augustus. Base of the stem at (0,0), about 520·s tall.
@@ -101,33 +104,93 @@ function bulb(c, k, s = 1) {
 }
 
 export const scenes = [
-  { // 0.00 "This flower was named after a turban."
+  { // 0.00 "This flower was named after a turban." — the hook: a B-roll montage,
+    // a new picture on every key word (retention: 84% swiped away from one held shot)
     start: 0, title: 'Tulips',
-    draw(ctx, u, S) {
-      const { k, P, W, H, v } = S, tb = S.at('turban');
-      v.board(ctx, 'kraft');
-      S.cam(lerp(1.06, 1.0, tween(u, 0, 2.55)), W / 2, 760);
-      v.cutout(ctx, 300, 1170, { w: 380, h: 720, ox: 190, oy: 680, at: -0.12, enter: 'slap', border: 12, rot: -0.04 }, c => bigTulip(c, k, 1.0, { color: P.verm }));
-      v.cutout(ctx, 730, 1010, { w: 420, h: 460, ox: 210, oy: 380, at: tb - 0.15, enter: 'drop', border: 12, rot: 0.06 }, c => turban(c, k, 1.05));
-      v.headline(ctx, '=', 515, 770, 140, { at: tb + 0.15, font: v.FONT.block, color: v.VP.red });
-      v.arrow(ctx, 330, 560, 620, 700, tween(u, tb + 0.25, tb + 0.7), v.VP.red, 9, -0.35);
-    },
+    shots: [
+      { // 0.00 "This flower" — the subject BIG on frame 0
+        draw(ctx, u, S) {
+          const { k, P, W, v } = S;
+          v.board(ctx, 'kraft');
+          S.cam(lerp(1.12, 1.04, tween(u, 0, 0.4, ease.outCubic)), W / 2, 700);
+          v.cutout(ctx, W / 2, 1120, { w: 420, h: 760, ox: 210, oy: 720, at: -0.12, enter: 'slap', border: 12, rot: -0.04 }, c => bigTulip(c, k, 1.12, { color: P.verm }));
+          S.fx.impact(ctx, u, 0, W / 2, 610, { r: 260, color: v.VP.ink });
+        } },
+      { at: 'flower', trans: 'flashcut', // 0.34 archive film: the Sultan's tulip garden
+        draw(ctx, u, S) {
+          const { k, P, W, H, v } = S;
+          v.film(ctx, (c, w, h) => {
+            land(c, { ...S, W: w, H: h }, { horizon: 380, seed: 21, clouds: 2 });
+            k.dome(c, w * 0.62, 420, 110); k.cypress(c, 90, 430, 300, S.t, 4); k.cypress(c, w - 60, 430, 330, S.t, 5);
+            c.save(); c.translate(w / 2, h / 2 + 80); const z = lerp(1.0, 1.12, u / 0.6); c.scale(z, z); c.translate(-w / 2, -(h / 2 + 80));
+            for (let r = 0; r < 4; r++) for (let i = 0; i < 7; i++) k.tulip(c, 40 + i * 125 + (r % 2) * 60, 640 + r * 120, 1.5 + r * 0.45, [P.verm, P.rose, P.ochre][(i + r) % 3], 0, S.t + i);
+            c.restore();
+          }, { tone: 'color', label: 'ISTANBUL · 1500s' });
+        } },
+      { at: 'named', trans: 'slam', source: 'Merriam-Webster', // 0.92 the dictionary, under a magnifying glass
+        draw(ctx, u, S) {
+          const { W, H, v } = S;
+          const page = c => {
+            v.board(c, 'grid');
+            v.clipping(c, W / 2, 760, 820, 520, { kind: 'news', headline: 'tulip  (n.)', headSize: 70, textSize: 36,
+              lines: ['From New Latin tulipa,', 'from Turkish tülbend,', '"turban".'], hiLine: 1, hiK: tween(u, 0.15, 0.4), rot: -0.02, tape: false });
+          };
+          page(ctx);
+          v.lens(ctx, 650, 880, 170, 1.8, page, { k: tween(u, 0.05, 0.3), sx: LENS[0], sy: LENS[1], angle: 0.7 });
+        } },
+      { at: 'after', trans: 'whipup', // 1.28 split: the flower… the hat
+        draw(ctx, u, S) {
+          const { k, P, v } = S;
+          v.board(ctx, 'cork');
+          v.split(ctx, [ // side by side, below the hook card
+            { at: 0, label: 'TULIP', draw: (c, w, h) => { v.board(c, 'cream'); c.translate(w / 2, h - 10); bigTulip(c, k, 0.95, { color: P.verm }); } },
+            { at: 0.3, label: 'TURBAN', draw: (c, w, h) => { v.board(c, 'lapis'); c.translate(w / 2, h * 0.78); turban(c, k, 0.95); } },
+          ], { cols: true, gap: 22, area: [0, 430, S.W, 630] });
+        } },
+      { at: 'turban', trans: 'seal', // 1.86 the payoff: tulip = turban
+        draw(ctx, u, S) {
+          const { k, P, W, v } = S;
+          v.board(ctx, 'kraft');
+          S.fx.punch(ctx, u, 0.05, 0.06, 0.4, W / 2, 760);
+          v.cutout(ctx, 290, 1150, { w: 380, h: 720, ox: 190, oy: 680, border: 12, rot: -0.04 }, c => bigTulip(c, k, 1.0, { color: P.verm }));
+          v.cutout(ctx, 730, 1010, { w: 420, h: 460, ox: 210, oy: 380, at: 0, enter: 'slap', border: 12, rot: 0.06 }, c => turban(c, k, 1.05));
+          v.headline(ctx, '=', 515, 770, 140, { at: 0.12, font: v.FONT.block, color: v.VP.red });
+          v.arrow(ctx, 330, 560, 620, 700, tween(u, 0.3, 0.6), v.VP.red, 9, -0.35);
+          S.fx.burst(ctx, u, 0.08, 730, 820, { kind: 'petals', n: 16 });
+        } },
+    ],
   },
   { // 2.88 "The tulip was the Ottomans' flower."
-    start: 2.55, title: "The Sultan's Flower", trans: 'push',
-    draw(ctx, u, S) {
-      const { k, P, W, H, v } = S, ot = S.at('Ottomans');
-      v.board(ctx, 'lapis');
-      S.cam(lerp(1.0, 1.08, tween(u, 0, 2.3)), W / 2, 600);
-      // an İznik tile panel printed like an archive plate
-      v.photo(ctx, W / 2, 540, 740, 760, { rot: 0.025, at: 0.0, enter: 'drop', caption: 'İznik tile, 16th century', print: { mode: 'color', cell: 7 } }, (c, w, h) => {
-        c.fillStyle = k.pattern(c, 'tiles', P.white, P.lapisLight, 74); c.fillRect(0, 0, w, h);
-        c.fillStyle = P.white; c.fillRect(110, 80, w - 220, h - 160); k.rect(c, 110, 80, w - 220, h - 160, null, P.lapis, 10);
-        c.translate(w / 2, h - 110); bigTulip(c, k, 1.05, { color: P.verm });
-        c.translate(-170, 10); k.tulip(c, 0, 0, 2.2, P.verm); c.translate(340, 0); k.tulip(c, 0, 0, 2.2, P.verm);
-      });
-      v.label(ctx, 'LALE = TULIP', 760, 1040, 590, 760, tween(u, ot - 0.1, ot + 0.6), { color: P.verm, mono: true, size: 32 });
-    },
+    start: 2.55, title: "The Sultan's Flower", trans: 'leak',
+    shots: [
+      { // 2.55 a film strip of Ottoman B-roll racing past
+        draw(ctx, u, S) {
+          const { k, P, W, H, v } = S;
+          v.board(ctx, 'lapis');
+          const frames = [
+            (c, w, h) => { k.goldSky(c, 0, 0, w, h); c.translate(w / 2, h + 30); bigTulip(c, k, 0.62, { color: P.verm }); },
+            (c, w, h) => { land(c, { ...S, W: w, H: h }, { horizon: 120, seed: 3, clouds: 1 }); k.dome(c, w / 2, h - 40, 110); k.dome(c, w / 2 - 140, h - 30, 50); k.dome(c, w / 2 + 140, h - 30, 50); },
+            (c, w, h) => { c.fillStyle = k.pattern(c, 'tiles', P.white, P.lapisLight, 60); c.fillRect(0, 0, w, h); k.tulip(c, w / 2, h - 40, 3.2, P.verm); },
+            (c, w, h) => { k.goldSky(c, 0, 0, w, h); k.figure(c, w / 2, h + 210, { ...SULTAN, s: 1.25, look: 0.3 }); },
+            (c, w, h) => { c.fillStyle = P.lapisDeep; c.fillRect(0, 0, w, h); k.waves(c, 0, h - 90, w, 90, S.t); k.galley(c, w / 2, h - 80, 0.55, S.t); },
+          ];
+          v.filmstrip(ctx, frames, { y: 330, h: 300, speed: 420, rot: -0.07, label: 'OTTOMAN EMPIRE · 16TH C.' });
+          v.filmstrip(ctx, [...frames].reverse(), { y: 790, h: 300, speed: -380, rot: -0.07, at: 0.1 });
+        } },
+      { at: 'Ottomans', lead: 0.12, trans: 'stack', // 3.60 an İznik tile panel printed like an archive plate
+        draw(ctx, u, S) {
+          const { k, P, W, v } = S;
+          v.board(ctx, 'lapis');
+          S.cam(lerp(1.0, 1.08, tween(u, 0, 1.4)), W / 2, 600);
+          v.photo(ctx, W / 2, 540, 740, 760, { rot: 0.025, caption: 'İznik tile, 16th century', print: { mode: 'color', cell: 7 } }, (c, w, h) => {
+            c.fillStyle = k.pattern(c, 'tiles', P.white, P.lapisLight, 74); c.fillRect(0, 0, w, h);
+            c.fillStyle = P.white; c.fillRect(110, 80, w - 220, h - 160); k.rect(c, 110, 80, w - 220, h - 160, null, P.lapis, 10);
+            c.translate(w / 2, h - 110); bigTulip(c, k, 1.05, { color: P.verm });
+            c.translate(-170, 10); k.tulip(c, 0, 0, 2.2, P.verm); c.translate(340, 0); k.tulip(c, 0, 0, 2.2, P.verm);
+          });
+          v.label(ctx, 'LALE = TULIP', 760, 1040, 590, 760, tween(u, 0.1, 0.7), { color: P.verm, mono: true, size: 32 });
+        } },
+    ],
   },
   { // 5.14 "Sultans filled palace gardens with it and wore it on their turbans."
     start: 5.0, title: 'Palace Gardens', trans: 'slide', source: 'Ottoman court miniatures, 16th c.',
@@ -320,8 +383,11 @@ export const scenes = [
 ];
 
 export const sfx = [
-  { t: 0.02, type: 'slam', gain: 0.4 }, { t: 1.85, type: 'swish', gain: 0.5 }, { t: 2.15, type: 'marker', gain: 0.45 },
-  { t: 3.5, type: 'pin', gain: 0.5 }, { t: 3.75, type: 'pop', gain: 0.35 },
+  // the hook montage: each cut brings its own sound (flashcut → snap, slam → slam,
+  // whipup → whoosh, seal → stamp, leak → whoosh, stack → swish) + the hook's
+  // automatic reverse swell and hit on 2.55 (styles/ottomanvox autoSfx)
+  { t: 0.02, type: 'slam', gain: 0.4 }, { t: 1.58, type: 'pop', gain: 0.3 },
+  { t: 2.18, type: 'marker', gain: 0.45 }, { t: 4.05, type: 'pop', gain: 0.35 },
   { t: 5.75, type: 'swish', gain: 0.35 }, { t: 7.25, type: 'zoom', gain: 0.4 }, { t: 7.8, type: 'marker', gain: 0.5 },
   { t: 9.1, type: 'counter', gain: 0.45 }, { t: 9.05, type: 'scan', gain: 0.35 }, { t: 10.95, type: 'pop', gain: 0.35 },
   { t: 12.4, type: 'marker', gain: 0.35 }, { t: 13.2, type: 'pin', gain: 0.6 },

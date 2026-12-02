@@ -65,3 +65,34 @@ export function autoSfx(meta, scenes, sfx = [], styleSfx = {}, def = 'cut') {
   for (const f of meta.freezes || []) if (!near(f.t, 0.1, 0.1)) out.push({ t: f.t, type: 'scratch', gain: 0.7, auto: true });
   return out;
 }
+
+// B-roll shots inside one beat. A scene may hold quick inserts:
+//   { start: 0, title: 'Tulips', shots: [
+//       { draw },                                   // shot 1 at the scene start
+//       { at: 'named', trans: 'flashcut', draw },   // cut ~0.08 s before "named" is spoken
+//       { at: 1.4, trans: 'slam', draw } ] }        // or seconds into the scene
+// Each shot becomes its own scene (same title, chapter number and source), so
+// transitions, automatic sounds, the contact sheet and the retention check
+// all see every cut. In a shot's draw, u and S.at() count from the shot.
+export function expandShots(scenes, words = []) {
+  const out = [];
+  for (const sc of scenes) {
+    if (!sc.shots || !sc.shots.length) { out.push(sc); continue; }
+    const { shots, ...base } = sc;
+    shots.forEach((sh, j) => {
+      let at = sh.at ?? 0;
+      if (typeof at === 'string' || at instanceof RegExp) {
+        const re = at instanceof RegExp ? at : new RegExp('^' + at, 'i');
+        const w = words.find(x => x.start >= sc.start - 0.05 && re.test(x.w));
+        if (!w) throw new Error(`scene "${sc.title}": shot ${j} cuts on "${sh.at}", but that word is not spoken after ${sc.start} s`);
+        at = Math.max(0.05, w.start - sc.start - (sh.lead ?? 0.08));
+      }
+      const s = { ...base, ...sh, start: +(sc.start + (j ? at : 0)).toFixed(3), shot: j, shots: shots.length };
+      if (j) s.trans = sh.trans ?? sc.shotTrans; // shot 1 enters with the scene's own transition
+      if (!s.draw) throw new Error(`scene "${sc.title}": shot ${j} has no draw()`);
+      delete s.at; delete s.lead;
+      out.push(s);
+    });
+  }
+  return out;
+}

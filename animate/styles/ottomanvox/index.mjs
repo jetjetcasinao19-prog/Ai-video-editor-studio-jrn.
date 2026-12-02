@@ -12,6 +12,7 @@ import { TAU, clamp, ease, lerp, rng } from '../../lib/core.mjs';
 import * as kit from '../ottoman/kit.mjs';
 import { registerFonts as registerOttomanFonts } from '../ottoman/index.mjs';
 import * as vox from './vox.mjs';
+import * as broll from './broll.mjs';
 import { VP, FONT } from './vox.mjs';
 import { LAYOUT, staticPage, crumple, headerTag, captions, groupLines, progress, outroText, sourceTag } from './page.mjs';
 import { hookCard, hookUntil } from '../../lib/retention.mjs';
@@ -64,6 +65,73 @@ export const OWN_TRANSITIONS = {
     ctx.globalAlpha = 0.35; ctx.strokeStyle = VP.hiDeep; ctx.lineWidth = 6; for (const f of [-0.35, 0.3]) { ctx.beginPath(); ctx.moveTo(bw * f, -H); ctx.lineTo(bw * f, H); ctx.stroke(); }
     ctx.restore();
   } },
+  // ---- fast hook cuts (0.2–0.4 s): for B-roll montages, a new picture every 0.5–0.8 s ----
+  // the next shot slams in from close up with a zoom blur, the old one is knocked back
+  slam: { dur: 0.26, draw(ctx, A, B, e, W, H) {
+    const k = ease.outCubic(e), s = lerp(1.6, 1, k);
+    ctx.drawImage(A, 0, 0); ctx.save(); ctx.globalAlpha = 0.35 * k; ctx.fillStyle = VP.ink; ctx.fillRect(0, 0, W, H); ctx.restore();
+    ctx.save(); ctx.globalAlpha = clamp(e * 4);
+    for (let i = 3; i >= 0; i--) { ctx.save(); ctx.globalAlpha *= i ? 0.16 * (1 - k) : 1; const z = s * (1 + i * 0.06 * (1 - k)); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2); ctx.drawImage(B, 0, 0); ctx.restore(); }
+    ctx.restore();
+    ctx.save(); ctx.globalAlpha = Math.max(0, 1 - Math.abs(e - 0.8) * 6) * 0.5; ctx.fillStyle = '#fff6d0'; ctx.fillRect(0, 0, W, H); ctx.restore();
+  } },
+  // a hard cut hidden in a gold-white flash frame and a burst of warm light
+  flashcut: { dur: 0.22, draw(ctx, A, B, e, W, H) {
+    ctx.drawImage(e < 0.4 ? A : B, 0, 0);
+    const f = e < 0.4 ? ease.inCubic(e / 0.4) : 1 - ease.outCubic((e - 0.4) / 0.6);
+    broll.leak(ctx, W, H, e, 0, { dur: 1, from: 'right', strength: 0.9 });
+    ctx.save(); ctx.globalAlpha = f * 0.92; ctx.fillStyle = '#fff6d0'; ctx.fillRect(0, 0, W, H); ctx.restore();
+  } },
+  // the next picture is tossed onto the pile like a print, then the camera pushes into it
+  stack: { dur: 0.34, draw(ctx, A, B, e, W, H) {
+    const k = ease.outBack(clamp(e / 0.75)), push = ease.inOut(clamp((e - 0.6) / 0.4)), s = lerp(0.84, 1, push);
+    ctx.drawImage(A, 0, 0);
+    ctx.save(); ctx.globalAlpha = 0.25 * clamp(e * 2); ctx.fillStyle = VP.ink; ctx.fillRect(0, 0, W, H); ctx.restore();
+    ctx.save(); ctx.translate(W / 2 + (1 - k) * W * 0.7, H / 2 + (1 - k) * H * 0.5); ctx.rotate((1 - k) * 0.5 + (1 - push) * 0.035); ctx.scale(s, s);
+    ctx.shadowColor = 'rgba(30,18,6,0.55)'; ctx.shadowBlur = 34; ctx.shadowOffsetY = 18;
+    ctx.fillStyle = VP.cream; ctx.fillRect(-W / 2 - 16, -H / 2 - 16, W + 32, H + 32); ctx.shadowColor = 'transparent';
+    ctx.drawImage(B, -W / 2, -H / 2); ctx.restore();
+  } },
+  // a warm film light-leak washes across; the next shot is under it when it clears
+  leak: { dur: 0.42, draw(ctx, A, B, e, W, H) {
+    ctx.drawImage(A, 0, 0);
+    ctx.save(); ctx.globalAlpha = ease.inOut(clamp((e - 0.3) / 0.4)); ctx.drawImage(B, 0, 0); ctx.restore();
+    broll.leak(ctx, W, H, e, 0, { dur: 1, from: 'left', strength: 1.0 });
+  } },
+  // the two shots flicker against each other three times (a nervous cut)
+  strobe: { dur: 0.3, draw(ctx, A, B, e, W, H) {
+    const step = Math.floor(e * 7), showB = step % 2 === 1 || e > 0.8;
+    ctx.drawImage(showB ? B : A, (step % 3 - 1) * 10 * (1 - e), 0);
+    if (step % 2 === 0 && e < 0.8) { ctx.save(); ctx.globalAlpha = 0.35; ctx.fillStyle = '#fff6d0'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+  } },
+  // the projector slips: the picture rolls up the gate, a black frame line, the next frame
+  filmroll: { dur: 0.34, draw(ctx, A, B, e, W, H) {
+    const k = ease.inOut(e), bar = 46, y = -k * (H + bar), side = 70;
+    ctx.fillStyle = '#16120e'; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.filter = 'sepia(0.5) contrast(1.1)';
+    for (const [img, yy] of [[A, y], [B, y + H + bar]]) { ctx.drawImage(img, 0, yy); ctx.globalAlpha = 0.25 * Math.sin(Math.PI * e); ctx.drawImage(img, 0, yy - 40); ctx.drawImage(img, 0, yy + 40); ctx.globalAlpha = 1; }
+    ctx.restore();
+    ctx.fillStyle = '#16120e'; ctx.fillRect(0, 0, side * Math.sin(Math.PI * e), H); ctx.fillRect(W - side * Math.sin(Math.PI * e), 0, side, H);
+  } },
+  // a vertical whip pan: the board flies up and the next picture comes from below
+  whipup: { dur: 0.3, draw(ctx, A, B, e, W, H) {
+    const k = ease.inOut(e), blur = Math.sin(Math.PI * e) * 240;
+    for (const [img, y0] of [[A, -k * H], [B, (1 - k) * H]]) {
+      ctx.drawImage(img, 0, y0);
+      ctx.save(); for (let i = 0; i < 6; i++) { ctx.globalAlpha = 0.15; ctx.drawImage(img, 0, y0 + (i / 5 - 0.5) * blur); } ctx.restore();
+    }
+  } },
+  // a gold Ottoman seal stamps the plate; the next picture opens out of it
+  seal: { dur: 0.42, draw(ctx, A, B, e, W, H) {
+    const cx = W / 2, cy = H * 0.62, land = ease.outBack(clamp(e / 0.35)), open = ease.inCubic(clamp((e - 0.4) / 0.6));
+    ctx.drawImage(A, 0, 0);
+    const r = lerp(150, Math.hypot(W, H) * 0.62, open);
+    ctx.save(); lobedCircle(ctx, cx, cy, r, 12); ctx.clip(); ctx.drawImage(B, 0, 0); ctx.restore();
+    ctx.save(); ctx.translate(cx, cy); const s = lerp(1.8, 1, land) * (1 + open * 6); ctx.scale(s, s); ctx.globalAlpha = 1 - open;
+    lobedCircle(ctx, 0, 0, 150, 12); ctx.lineWidth = 16; ctx.strokeStyle = kit.P.gold; ctx.stroke(); ctx.lineWidth = 4; ctx.strokeStyle = VP.ink; ctx.stroke();
+    if (open < 0.05) { ctx.globalAlpha = clamp(e / 0.2); kit.seal(ctx, 0, 0, 120, '• '.repeat(12), '', 1, kit.P.verm); }
+    ctx.restore();
+  } },
 };
 const OTTOMAN_OWN = ['iris', 'wipe', 'unroll', 'flash'];
 const TRANS = 0.42;
@@ -71,7 +139,37 @@ export const DEFAULT_TRANS = 'slide';
 export const TRANS_SFX = {
   slide: { type: 'swish', gain: 0.45 }, push: { type: 'whoosh', gain: 0.4, lead: 0.05 }, swipe: { type: 'marker', gain: 0.4 },
   iris: { type: 'whoosh', gain: 0.3, lead: 0.1, pitch: 0.7 }, wipe: { type: 'slide', gain: 0.4 }, unroll: { type: 'paper', gain: 0.5 }, flash: { type: 'sparkle', gain: 0.5 },
+  slam: { type: 'slam', gain: 0.38, lead: 0.02 }, flashcut: { type: 'snap', gain: 0.4 }, stack: { type: 'swish', gain: 0.45, pitch: 1.15 },
+  leak: { type: 'whoosh', gain: 0.32, lead: 0.08, pitch: 1.25 }, strobe: { type: 'static', gain: 0.25 }, filmroll: { type: 'clack', gain: 0.4 },
+  whipup: { type: 'whoosh', gain: 0.42, lead: 0.06, pitch: 1.1 }, seal: { type: 'stamp', gain: 0.42, lead: -0.08 },
 };
+
+// ---- the hook's energy layer (meta.hookFx, on by default in this style) ----
+// For the first seconds — the hook card, then the first beats — the plate
+// never sits still: a small zoom punch on every spoken word, a colour-split
+// kick and a warm light-leak on every cut. Turn it off with meta.hookFx = false,
+// or tune it: meta.hookFx = { until: 4, punch: 0.035, split: 12, leak: 0.55 }.
+export function hookWindow(meta, words) {
+  if (meta.hookFx === false) return 0;
+  const o = meta.hookFx || {};
+  if (o.until) return o.until;
+  const end = meta.hook ? hookUntil(meta.hook, words) : 1.8;
+  return clamp(end + 1.4, 3, 5);
+}
+// The hook's sounds, added by themselves: a reverse swell into the first cut
+// after the hook card and a soft trailer hit on it (unless the story has its
+// own sound there). Called by the engine (style.autoSfx).
+export function autoSfx(project, own = []) {
+  const { meta, story, words } = project;
+  if (meta.hookFx === false || meta.autoSfx === false || !meta.hook) return [];
+  const end = hookUntil(meta.hook, words), cut = story.scenes.find(s => s.start >= end - 0.4 && s.start > 0.8);
+  if (!cut) return [];
+  const busy = (a, b) => own.some(x => x.t >= a && x.t <= b && x.type !== 'marker');
+  const out = [];
+  if (!busy(cut.start - 0.15, cut.start + 0.15)) out.push({ t: cut.start, type: 'hit', gain: 0.38, auto: true });
+  if (!busy(cut.start - 1.1, cut.start - 0.3) && cut.start > 1) out.push({ t: cut.start - 0.95, type: 'reverse', gain: 0.24, auto: true });
+  return out;
+}
 
 function lobedCircle(ctx, cx, cy, r, lobes = 12) {
   ctx.beginPath();
@@ -89,6 +187,31 @@ function palaceDoor(ctx, x, y, w, h, side) {
   kit.circle(ctx, kx, y + h * 0.49, 22, null, kit.P.gold, 6);
 }
 
+// A quick zoom punch on every spoken word in the hook (alternating a little
+// left / right of centre), like an editor cutting on the beat.
+function beatPunch(ctx, t, beats, amt, W, H) {
+  let z = 1, cx = W / 2;
+  beats.forEach((b, i) => { const p = (t - b) / 0.24; if (p >= 0 && p < 1) { z += amt * (1 - ease.outCubic(p)); cx = W / 2 + (i % 2 ? 40 : -40); } });
+  if (z === 1) return;
+  ctx.translate(cx, H * 0.45); ctx.scale(z, z); ctx.translate(-cx, -H * 0.45);
+}
+// On every cut in the hook: a red/blue colour split that snaps back in 0.16 s
+// and a warm light-leak over the new shot.
+function cutKick(ctx, cv, tmp, t, cuts, o, W, H) {
+  for (const [i, c] of cuts.entries()) {
+    const p = t - c;
+    if (o.split && p >= 0 && p < 0.16) {
+      const amt = o.split * (1 - p / 0.16), tx = tmp.getContext('2d');
+      for (const [col, dx] of [['rgb(255,60,60)', amt], ['rgb(60,200,255)', -amt]]) {
+        tx.globalCompositeOperation = 'copy'; tx.drawImage(cv, 0, 0);
+        tx.globalCompositeOperation = 'multiply'; tx.fillStyle = col; tx.fillRect(0, 0, W, H); tx.globalCompositeOperation = 'source-over';
+        ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = 0.42; ctx.drawImage(tmp, dx, 0); ctx.restore();
+      }
+    }
+    if (o.leak && p >= 0 && p < 0.5) broll.leak(ctx, W, H, p, 0, { dur: 0.5, from: i % 2 ? 'left' : 'right', strength: o.leak });
+  }
+}
+
 // The Vox kit bound to one scene + frame, handed to storyboards as S.v.
 function bindVox(S) {
   const seedOf = (x, y) => Math.round(Math.abs(x) * 3 + Math.abs(y) * 7) + 1;
@@ -103,6 +226,14 @@ function bindVox(S) {
     dolly: (ctx, layers, cam) => vox.dolly(ctx, S.u, S.W, S.H, layers, cam),
     chapter: (ctx, num, title, k) => vox.chapter(ctx, S.W, S.H, num, title, k),
     jitter: (seed = 1, amt = 1) => vox.jitter(S.t, seed, amt),
+    // B-roll devices (broll.mjs)
+    film: (ctx, draw, o = {}) => broll.film(ctx, S.W, S.H, S.t, draw, o),
+    lens: (ctx, x, y, r, zoom, draw, o = {}) => broll.lens(ctx, x, y, r, zoom, draw, o, S.W, S.H),
+    split: (ctx, panels, o = {}) => broll.split(ctx, S.W, S.H, S.u, panels, o),
+    scan: (ctx, k, draw, o = {}) => broll.scan(ctx, S.W, S.H, k, draw, o),
+    leak: (ctx, at, o = {}) => broll.leak(ctx, S.W, S.H, S.u, at, o),
+    focus: (ctx, k, draw) => broll.focus(ctx, S.W, S.H, k, draw),
+    filmstrip: (ctx, frames, o = {}) => broll.filmstrip(ctx, S.W, S.H, S.u, frames, o),
   };
 }
 
@@ -126,6 +257,12 @@ export async function createRenderer(project) {
   const bufA = createCanvas(PA.w, PA.h), bufB = createCanvas(PA.w, PA.h);
   const fx = makeFx({ ink: VP.ink, paper: VP.cream, accent: VP.red, gold: kit.P.gold, light: '#fff3c4', colors: [VP.hi, VP.red, kit.P.lapis, kit.P.gold, kit.P.turq, VP.cream] }, PA.w, PA.h);
   const shakes = impacts(meta, story.sfx);
+  // hook energy layer: word beats + cuts inside the hook window
+  const hookFx = { punch: 0.035, split: 12, leak: 0.55, ...(meta.hookFx || {}) };
+  const hookEnd2 = hookWindow(meta, words);
+  const beats = hookEnd2 ? words.filter((w, i) => i && w.start < hookEnd2).map(w => w.start) : [];
+  const cuts = hookEnd2 ? scenes.filter((s, i) => i && s.start < hookEnd2).map(s => s.start) : [];
+  const chromaCv = createCanvas(PA.w, PA.h);
   const TO = { ink: VP.ink, paper: VP.cream, accent: VP.red, gold: kit.P.gold, colors: [kit.P.lapis, VP.hi, VP.red, kit.P.gold, VP.cream, kit.P.turq], doorFill: palaceDoor, tileBack: 'rgba(29,26,23,0.9)', dripColor: VP.ink, flashColor: '#fff6d0', bladeEdge: 'rgba(255,212,59,0.8)', seed: meta.seed || 11 };
 
   function drawScene(ctx, sc, t) {
@@ -152,6 +289,7 @@ export async function createRenderer(project) {
 
     const ctx = paintCv.getContext('2d'); ctx.save(); ctx.clearRect(0, 0, PA.w, PA.h);
     applyShake(ctx, shakes, t, PA.w, PA.h);
+    if (beats.length && hookFx.punch && !fz) beatPunch(ctx, t, beats, hookFx.punch, PA.w, PA.h);
     if (kTrans < 1 && prev && two) two.draw(ctx, into(bufA, prev, t), into(bufB, sc, t), clamp(kTrans), PA.w, PA.h, { ...TO, t });
     else if (kTrans < 1 && prev && type !== 'cut') {
       drawScene(ctx, prev, t);
@@ -170,6 +308,7 @@ export async function createRenderer(project) {
       ctx.restore();
     } else drawScene(ctx, sc, t);
     ctx.restore();
+    if (cuts.length && !fz) cutKick(ctx, paintCv, chromaCv, t, cuts, hookFx, PA.w, PA.h);
     if (finish) finish.painting(paintCv, fz ? fz.t : rt);
     if (creases) { ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = 0.7; ctx.drawImage(creases, 0, 0); ctx.restore(); }
     if (fz) main.filter = FREEZE_FILTER;

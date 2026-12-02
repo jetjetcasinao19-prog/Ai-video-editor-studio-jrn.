@@ -169,6 +169,7 @@ Everything lives in `animate/`:
 | `animate/styles/ottomanvox/` | **OTTOMAN VOX** — read its `STYLE.md` first: the Ottoman kit's figures on a Vox research board. `vox.mjs` = the toolkit handed to stories as `S.v` (paper cutouts, halftone archive photos, highlighter + red marker, real maps with routes from Natural Earth, counters, bar/line charts, clippings incl. an Ottoman firman, callouts, parallax dolly, timeline, chapter cards, desk boards, tape, pins), `page.mjs` (ebru desk, graph-paper board, chapter tag, highlighted captions, route progress bar with a galley, SOURCE credits), `index.mjs` (transitions `slide`, `push`, `swipe` + Ottoman's) |
 | `animate/projects/tulip-mania/` | the first OTTOMAN VOX short — **copy it as the OTTOMAN VOX template** |
 | `animate/demo/vox-ottoman/` | every OTTOMAN VOX device, captioned with its name — copy code from it |
+| `animate/demo/vox-hook/` | the OTTOMAN VOX hook kit: every B-roll device (`styles/ottomanvox/broll.mjs`) and fast hook cut, captioned with its name |
 | `animate/projects/post-it-notes/` | second short (sticky notes, alembic, choir, hymn book, bazaar stall, map of America) |
 
 Follow CLAUDE.md: never say it works until you rendered and looked at it.
@@ -366,6 +367,16 @@ is shown Vox-style. Everything in `styles/ottomanvox/STYLE.md`; in short:
   the key sentence; mark it on the spoken word with a highlighter/circle/arrow
   and a `marker` sound. Desk sounds: `marker`, `tape`, `swish`, `pin`, `counter`, `scan`.
 - Maps use real coordinates `[lon, lat]` — never invent geography.
+- **The hook is a B-roll montage** (Dec 2026: 84.2% swiped away from a held
+  opening): the first scene gets `shots: [...]` — 4–6 shots, a new picture
+  on every key word (`at: 'word'`), each under 1.3 s, mixing the B-roll
+  devices (`S.v.film`, `S.v.lens`, `S.v.split`, `S.v.scan`, `S.v.filmstrip`,
+  `S.v.focus`, `S.v.leak`) and the fast cuts (`slam`, `flashcut`, `stack`,
+  `leak`, `strobe`, `filmroll`, `whipup`, `seal`). Shot 1 = the subject BIG,
+  last hook shot = the payoff image. `meta.hookFx` (automatic) adds word
+  punches, colour-split + light-leak on cuts, and a reverse + hit after the
+  hook card. `--check` warns under 3 cuts in the first 3 s. Reel with every
+  device: `animate/demo/vox-hook/`. Full rules: STYLE.md → "The hook".
 
 ## Style menu (unique, code-drawn, viral-friendly)
 Built: **OTTOMAN** (history/origins), **OTTOMAN VOX** (history/origins as a Vox explainer), **INKBLOT** (psychology). When the owner

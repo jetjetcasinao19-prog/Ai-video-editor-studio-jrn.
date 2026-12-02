@@ -9,7 +9,7 @@ import { Worker } from 'node:worker_threads';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createCanvas } from '@napi-rs/canvas';
 import { retentionCheck } from './retention.mjs';
-import { autoSfx } from './stage.mjs';
+import { autoSfx, expandShots } from './stage.mjs';
 export { retentionCheck };
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -17,8 +17,9 @@ export const ROOT = path.resolve(HERE, '..');
 
 export async function loadProject(dir) {
   dir = path.resolve(dir);
-  const story = await import(pathToFileURL(path.join(dir, 'story.mjs')).href);
+  const mod = await import(pathToFileURL(path.join(dir, 'story.mjs')).href);
   const words = JSON.parse(fs.readFileSync(path.join(dir, 'words.json'), 'utf8')).words;
+  const story = { ...mod, scenes: expandShots(mod.scenes, words) }; // B-roll shots → one scene per cut
   const style = await import(pathToFileURL(path.join(ROOT, 'styles', story.meta.style, 'index.mjs')).href);
   applyBrandKit(story.meta);
   return { dir, story, words, style, meta: story.meta };
@@ -148,7 +149,9 @@ export async function render(dir, { out, build, workers = Math.max(1, os.cpus().
 // every transition, a record scratch on every freeze frame — lib/stage.mjs).
 export function allSfx(project) {
   const { story, meta, style } = project, own = story.sfx || [];
-  return [...own, ...autoSfx(meta, story.scenes, own, style.TRANS_SFX || {}, style.DEFAULT_TRANS || 'cut')].sort((a, b) => a.t - b.t);
+  const auto = autoSfx(meta, story.scenes, own, style.TRANS_SFX || {}, style.DEFAULT_TRANS || 'cut');
+  const extra = style.autoSfx ? style.autoSfx(project, own) : []; // e.g. OTTOMAN VOX: the hook's riser + hit
+  return [...own, ...auto, ...extra].sort((a, b) => a.t - b.t);
 }
 
 export function run(cmd, args) {

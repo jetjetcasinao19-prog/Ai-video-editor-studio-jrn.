@@ -321,3 +321,59 @@ test('ottoman vox: the device reel loads and every scene draws', async () => {
   const fd = await makeFrameDrawer(p);
   for (const sc of p.story.scenes) fd.frame(sc.start + 1.2);
 });
+
+// ---------- OTTOMAN VOX hook: B-roll montage ----------
+test('hook montage: shots become cuts on the spoken words, keeping the beat\'s title', async () => {
+  const { expandShots } = await import('../lib/stage.mjs');
+  const words = [{ w: 'This', start: 0, end: 0.4 }, { w: 'flower', start: 0.42, end: 0.7 }, { w: 'named', start: 1.0, end: 1.3 }];
+  const d = () => {};
+  const out = expandShots([{ start: 0, title: 'Tulips', source: 'X', shotTrans: 'flashcut', shots: [{ draw: d }, { at: 'flower', draw: d }, { at: 1.2, trans: 'slam', draw: d }] }, { start: 2, title: 'Next', trans: 'push', draw: d }], words);
+  assert.deepEqual(out.map(s => [s.start, s.title, s.trans, s.source]), [[0, 'Tulips', undefined, 'X'], [0.34, 'Tulips', 'flashcut', 'X'], [1.2, 'Tulips', 'slam', 'X'], [2, 'Next', 'push', undefined]]);
+  assert.throws(() => expandShots([{ start: 0, title: 'A', shots: [{ draw: d }, { at: 'zebra', draw: d }] }], words), /zebra/);
+});
+
+test('hook montage: the retention check asks OTTOMAN VOX for 3+ cuts in the first 3 s', () => {
+  const words = [{ w: 'This', start: 0, end: 0.3 }, { w: 'glue.', start: 0.3, end: 0.8 }];
+  const meta = { duration: 30, style: 'ottomanvox', hook: { text: 'This glue *FAILED*' } };
+  assert.match(retentionCheck(meta, [{ start: 0, title: 'Glue' }, { start: 2.4, title: 'B' }], words).join(), /only 1 cut in the first 3 s/);
+  assert.deepEqual(retentionCheck(meta, [{ start: 0, title: 'Glue' }, { start: 0.6, title: 'Glue' }, { start: 1.3, title: 'Glue' }, { start: 2.1, title: 'B' }, { start: 4, title: 'C' }], words), []);
+  assert.deepEqual(retentionCheck({ ...meta, style: 'ottoman' }, [{ start: 0, title: 'Glue' }, { start: 2.4, title: 'B' }], words), [], 'other styles are not asked');
+});
+
+test('hook montage: Tulip Mania opens on 5+ quick B-roll cuts, each with a sound, plus the hook hit', async () => {
+  const p = await loadProject(VOX);
+  const hook = p.story.scenes.filter(s => s.start > 0 && s.start < 3);
+  assert.ok(hook.length >= 5, 'cuts in the first 3 s: ' + hook.length);
+  for (let i = 0; i < hook.length; i++) assert.ok((hook[i + 1]?.start ?? 3) - hook[i].start <= 1.3, 'no hook shot holds over 1.3 s');
+  const { allSfx } = await import('../lib/engine.mjs');
+  const sfx = allSfx(p);
+  for (const c of hook) assert.ok(sfx.some(s => Math.abs(s.t - c.start) < 0.31), 'a sound on the cut at ' + c.start);
+  assert.ok(sfx.some(s => s.type === 'hit' && s.auto), 'the hook ends on a hit');
+  assert.deepEqual(retentionCheck(p.meta, p.story.scenes, p.words).filter(w => /first 3 s|hook shot/.test(w)), []);
+});
+
+test('hook montage: new fast cuts have sounds; B-roll devices are deterministic; the hook reel draws', async () => {
+  const ovx = await import('../styles/ottomanvox/index.mjs'), broll = await import('../styles/ottomanvox/broll.mjs');
+  for (const k of ['slam', 'flashcut', 'stack', 'leak', 'strobe', 'filmroll', 'whipup', 'seal']) {
+    assert.ok(ovx.OWN_TRANSITIONS[k] && ovx.OWN_TRANSITIONS[k].dur <= 0.45, k + ' is a fast cut');
+    assert.ok(ovx.TRANS_SFX[k], k + ' has a sound');
+  }
+  const pic = (c, w, h) => { c.fillStyle = '#c4371f'; c.fillRect(w * 0.2, h * 0.2, w * 0.6, h * 0.6); };
+  const shot = f => { const c = createCanvas(300, 340), x = c.getContext('2d'); f(x); return Buffer.from(x.getImageData(0, 0, 300, 340).data); };
+  for (const [name, f] of Object.entries({
+    film: x => broll.film(x, 300, 340, 1.3, pic, { label: 'TEST' }),
+    lens: x => { pic(x, 300, 340); broll.lens(x, 150, 170, 60, 2, pic, {}, 300, 340); },
+    split: x => broll.split(x, 300, 340, 1, [{ draw: pic }, { draw: pic }]),
+    scan: x => broll.scan(x, 300, 340, 0.5, pic),
+    strip: x => broll.filmstrip(x, 300, 340, 0.8, [pic, pic]),
+  })) {
+    const a = shot(f), b = shot(f);
+    assert.ok(a.equals(b), name + ' is deterministic');
+    assert.ok(a.some((v, i) => i % 4 === 3 && v > 0), name + ' draws something');
+  }
+  assert.notDeepEqual(shot(x => broll.film(x, 300, 340, 1.0, pic)), shot(x => broll.film(x, 300, 340, 1.1, pic)), 'film weaves in the gate over time');
+  const p = await loadProject(path.join(HERE, '..', 'demo', 'vox-hook'));
+  assert.deepEqual(checkStory(p.meta, p.story.scenes, p.words), []);
+  const fd = await makeFrameDrawer(p);
+  for (const sc of p.story.scenes) { fd.frame(sc.start + 0.1); fd.frame(sc.start + 0.9); }
+});
