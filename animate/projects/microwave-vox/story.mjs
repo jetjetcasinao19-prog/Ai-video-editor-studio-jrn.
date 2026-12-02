@@ -141,7 +141,7 @@ export const scenes = [
         const base = c => { v.board(c, 'grid'); k.magnetron(c, W / 2, 860, 240, S.t, 1); };
         base(ctx);
         v.lens(ctx, 420, 760, 220, 1.8, base, { k: tween(u, 0.05, 0.3), sx: 500, sy: 840, angle: 2.3 });
-        v.label(ctx, 'IT MAKES MICROWAVES', W / 2, 1230, W / 2, 1150, tween(u, po, po + 0.4), { mono: true, size: 30, color: v.VP.red });
+        v.label(ctx, 'IT MAKES MICROWAVES', W / 2, 1130, W / 2, 1060, tween(u, po, po + 0.4), { mono: true, size: 30, color: v.VP.red });
       } },
     ],
   },
@@ -211,7 +211,7 @@ export const scenes = [
       k.magnetron(ctx, 220, 900, 130, S.t, 1);
       k.waveRays(ctx, 320, 900, 680, 900, tween(u, wa - 0.2, wa + 0.6), S.t, 3);
       v.cutout(ctx, 820, 900, { w: 300, h: 300, at: co - 0.3, enter: 'pop', border: 10 }, c => { k.bowl(c, 0, 40, 1.4, S.t, P.white, true); });
-      v.label(ctx, 'MICROWAVES', 500, 1180, 500, 960, tween(u, wa, wa + 0.4), { mono: true, size: 32, color: v.VP.red });
+      v.label(ctx, 'MICROWAVES', 500, 1130, 500, 960, tween(u, wa, wa + 0.4), { mono: true, size: 32, color: v.VP.red });
       v.headline(ctx, 'Waves can *cook* food', W / 2, 520, 84, { at: co - 0.3 });
     },
   },
@@ -265,7 +265,7 @@ export const scenes = [
         v.board(ctx, 'grid');
         k.coin(ctx, W / 2, 900, 220 * tween(u, tw - 0.2, tw + 0.2, ease.outBack), S.t * 2, '$2');
         v.counter(ctx, W / 2, 520, 0, 2, tween(u, tw - 0.1, tw + 0.3), { size: 150, prefix: '$', comma: false });
-        v.label(ctx, 'STANDARD PATENT BONUS', W / 2, 1230, W / 2, 1140, tween(u, tw + 0.4, tw + 0.8), { mono: true, size: 28, color: v.VP.red });
+        v.label(ctx, 'STANDARD PATENT BONUS', W / 2, 1130, W / 2, 1060, tween(u, tw + 0.4, tw + 0.8), { mono: true, size: 28, color: v.VP.red });
       } },
       { at: 'every', trans: 'stack', draw(ctx, u, S) {
         const { k, W, v } = S, inv = S.at('inventor');

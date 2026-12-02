@@ -183,7 +183,7 @@ export const scenes = [
         v.board(ctx, 'grid');
         v.counter(ctx, W / 2, 560, 1886, 1906, tween(u, yr - 0.1, yr + 0.5), { size: 180, comma: false });
         v.cutout(ctx, W / 2, 1000, { w: 560, h: 340, at: co - 0.2, enter: 'slap', border: 12 }, c => { k.rect(c, -240, 0, 480, 120, '#f3efe6', k.P.ink, 3); for (let i = 0; i < 8; i++) k.rect(c, -220 + i * 58, 10, 22, 100, '#e2dac6', k.P.ink, 1.5); c.beginPath(); c.moveTo(-120, 0); c.quadraticCurveTo(-120, -130, 0, -140); c.quadraticCurveTo(120, -130, 120, 0); c.closePath(); k.fillStroke(c, '#f3efe6', k.P.ink, 3); });
-        v.label(ctx, 'CONGRESS', W / 2, 1240, W / 2, 1160, tween(u, co, co + 0.4), { mono: true, size: 30, color: v.VP.red });
+        v.label(ctx, 'CONGRESS', W / 2, 1130, W / 2, 1060, tween(u, co, co + 0.4), { mono: true, size: 30, color: v.VP.red });
       } },
       { at: 'money', trans: 'stack', draw(ctx, u, S) {
         const { k, W, v } = S, pa = S.at('paint');
@@ -225,7 +225,7 @@ export const scenes = [
       v.board(ctx, 'cream');
       v.clipping(ctx, W / 2, 840, 760, 620, { kind: 'ledger', masthead: 'Appropriation', date: '1906', headline: 'Paint the\nstatue', headSize: 70, textSize: 34, lines: [], rot: 0.02, at: 0, enter: 'slap' });
       v.cross(ctx, W / 2, 840, 320, tween(u, dr - 0.2, dr + 0.2));
-      k.stamp(ctx, 'DROPPED', W / 2, 1180, 90, tween(u, dr, dr + 0.3), -0.12, v.VP.red);
+      k.stamp(ctx, 'DROPPED', W / 2, 1100, 90, tween(u, dr, dr + 0.3), -0.12, v.VP.red);
     },
   },
   { // 37.68 "And it's a good thing. That green layer, called a patina, actually protects the copper underneath."
@@ -244,7 +244,7 @@ export const scenes = [
         k.rect(ctx, 140, 780, 800, 300, k.COPPER.new, '#5a2e14', 4);
         k.rect(ctx, 140, 780 - 60 * gk, 800, 60 * gk, k.COPPER.green, '#2e5a48', 3);
         v.label(ctx, 'PATINA', 300, 560, 300, 740, tween(u, pa - 0.2, pa + 0.2), { mono: true, size: 34, color: v.VP.red });
-        v.label(ctx, 'COPPER', 760, 1240, 700, 1000, tween(u, cu - 0.4, cu), { mono: true, size: 34 });
+        v.label(ctx, 'COPPER', 760, 1130, 700, 1000, tween(u, cu - 0.4, cu), { mono: true, size: 34 });
       } },
       { at: 'protects', trans: 'slam', draw(ctx, u, S) {
         const { k, W, v } = S, pr = S.at('protects'), un = S.at('underneath');
@@ -253,7 +253,7 @@ export const scenes = [
         k.rect(ctx, 140, 820, 800, 300, k.COPPER.new, '#5a2e14', 4);
         k.rect(ctx, 140, 760, 800, 60, k.COPPER.green, '#2e5a48', 3);
         for (let i = 0; i < 4; i++) { const q = tween(u, pr - 0.1 + i * 0.1, pr + 0.4 + i * 0.1), x = 260 + i * 180; v.arrow(ctx, x, 480, x, lerp(480, 740, q), q, '#2a2622', 8, 0); v.cross(ctx, x, 720, 50, tween(u, pr + 0.4 + i * 0.1, pr + 0.7 + i * 0.1)); }
-        v.label(ctx, 'COPPER STAYS SAFE', W / 2, 1240, W / 2, 1000, tween(u, un - 0.2, un + 0.2), { mono: true, size: 32, color: v.VP.red });
+        v.label(ctx, 'COPPER STAYS SAFE', W / 2, 1130, W / 2, 1000, tween(u, un - 0.2, un + 0.2), { mono: true, size: 32, color: v.VP.red });
         k.stamp(ctx, 'SHIELD', 760, 600, 60, tween(u, pr + 0.5, pr + 0.8), 0.1, '#2e5a48');
       } },
     ],

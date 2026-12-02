@@ -73,7 +73,7 @@ export const scenes = [
       { at: 'battle', trans: 'zoom', source: 'Natural Earth', draw(ctx, u, S) { // the place
         const { W, v } = S;
         greeceMap(ctx, S, u, { center: [23.9, 38.1], span: 1.2, cities: [{ at: MARATHON, name: 'Marathon', k: tween(u, 0.1, 0.4), dy: -60 }] });
-        v.label(ctx, 'A BATTLEFIELD', W / 2, 1200, W / 2, 1100, tween(u, 0.3, 0.6), { mono: true, size: 30, color: v.VP.red });
+        v.label(ctx, 'A BATTLEFIELD', W / 2, 1130, W / 2, 1060, tween(u, 0.3, 0.6), { mono: true, size: 30, color: v.VP.red });
       } },
       { at: 'and', trans: 'stack', draw(ctx, u, S) { // the famous story
         const { W, v } = S;

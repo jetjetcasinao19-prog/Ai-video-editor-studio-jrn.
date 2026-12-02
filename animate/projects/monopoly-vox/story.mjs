@@ -139,7 +139,7 @@ export const scenes = [
       v.board(ctx, 'cream');
       v.cutout(ctx, 330, 1260, { w: 440, h: 800, ox: 220, oy: 780, at: 0, enter: 'up', border: 12 }, c => k.figure(c, 0, 0, { ...LIZZIE, s: 2.1, armF: [2.0, 0.3] }));
       v.cutout(ctx, 790, 860, { w: 420, h: 300, at: 0.4, enter: 'pop', border: 10 }, c => k.coinStack(c, 0, 110, 90, 10));
-      v.label(ctx, 'LAND MONOPOLY', 790, 1200, 790, 1020, tween(u, 0.8, 1.2), { mono: true, size: 30 });
+      v.label(ctx, 'LAND MONOPOLY', 790, 1130, 790, 1020, tween(u, 0.8, 1.2), { mono: true, size: 30 });
       v.headline(ctx, 'See how *unfair* it is', W / 2, 520, 82, { at: un - 0.3 });
     },
   },
@@ -164,7 +164,7 @@ export const scenes = [
         const { W, v } = S;
         v.board(ctx, 'grid');
         [['BOARDWALK', '#20408f'], ['PARK PLACE', '#3d6b4f'], ['ATLANTIC AVE', '#c4371f']].forEach(([t, col], i) => v.cutout(ctx, W / 2 + (i - 1) * 40, 640 + i * 200, { w: 440, h: 130, at: i * 0.18, enter: 'slap', border: 8, rot: (i - 1) * 0.04 }, c => sign(c, t, col)));
-        v.label(ctx, 'REAL LOCAL STREETS', W / 2, 1240, W / 2, 1160, tween(u, 0.6, 1.0), { mono: true, size: 30, color: v.VP.red });
+        v.label(ctx, 'REAL LOCAL STREETS', W / 2, 1130, W / 2, 1060, tween(u, 0.6, 1.0), { mono: true, size: 30, color: v.VP.red });
       } },
     ],
   },

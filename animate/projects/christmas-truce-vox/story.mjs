@@ -125,7 +125,7 @@ export const scenes = [
       v.map(ctx, 0, 0, W, H, { style: 'vox', center: [4.6, 49.6], span: 7, detail: '50m', highlight: { France: v.VP.hi, Belgium: '#e8c97a' },
         routes: FRONT.slice(0, -1).map((p, i) => ({ from: p, to: FRONT[i + 1], k: clamp(k0 * n - i), bend: 0, color: v.VP.red })),
         cities: [{ at: YPRES, name: 'Ypres', k: tween(u, fr + 0.4, fr + 0.8), dx: 120 }] });
-      v.label(ctx, 'THE FRONT LINE', 760, 1180, 640, 1000, tween(u, fr + 0.3, fr + 0.7), { mono: true, size: 30, color: v.VP.red });
+      v.label(ctx, 'THE FRONT LINE', 760, 1130, 640, 1000, tween(u, fr + 0.3, fr + 0.7), { mono: true, size: 30, color: v.VP.red });
     },
   },
   { // 10.10 "British and German soldiers face each other from muddy, freezing trenches."
@@ -177,7 +177,7 @@ export const scenes = [
         const { k, W, v } = S, ev = S.at('Eve');
         v.board(ctx, 'slate');
         v.cutout(ctx, W / 2, 880, { w: 480, h: 540, at: 0, enter: 'drop', border: 12, rot: -0.03 }, c => k.calendarPage(c, 0, 0, 420, 'DEC', '24', 0, tween(u, ev, ev + 0.5)));
-        v.headline(ctx, 'Christmas *Eve*', W / 2, 1260, 86, { at: ev - 0.3, color: v.VP.cream, accentColor: v.VP.ink, hiBlend: 'source-over' });
+        v.headline(ctx, 'Christmas *Eve*', W / 2, 500, 86, { at: ev - 0.3, color: v.VP.cream, accentColor: v.VP.ink, hiBlend: 'source-over' });
       } },
       { at: /^British/, trans: 'whip', draw(ctx, u, S) {
         const { k, P, W, v } = S, he = S.at('hear'), si = S.at('side');
@@ -203,7 +203,7 @@ export const scenes = [
         const { k, W, v } = S, ni = S.at('night');
         v.board(ctx, 'cream');
         v.cutout(ctx, W / 2, 880, { w: 760, h: 620, at: 0, enter: 'slap', border: 12, rot: -0.02 }, c => { c.fillStyle = '#fbf7ec'; c.fillRect(-360, -290, 720, 580); for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(-320, -160 + i * 34); c.lineTo(320, -160 + i * 34); k.stroke(c, '#2a2622', 2); } c.fillStyle = '#2a2622'; c.font = 'italic 400 72px Garamond'; c.textAlign = 'center'; c.fillText('Stille Nacht', 0, 120); c.font = '400 40px Garamond'; c.fillText('Heilige Nacht', 0, 190); });
-        v.label(ctx, '"SILENT NIGHT"', W / 2, 1260, W / 2, 1180, tween(u, ni, ni + 0.4), { mono: true, size: 32, color: v.VP.red });
+        v.label(ctx, '"SILENT NIGHT"', W / 2, 1130, W / 2, 1060, tween(u, ni, ni + 0.4), { mono: true, size: 32, color: v.VP.red });
       } },
     ],
   },

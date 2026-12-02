@@ -73,7 +73,7 @@ export const scenes = [
         ctx.save(); ctx.font = '400 70px ArchivoBlack'; ctx.textAlign = 'center'; ctx.fillStyle = '#2a2622';
         R.forEach((g, i) => { const gg = g.split('').map((ch, j) => String.fromCharCode(65 + ((ch.charCodeAt(0) + Math.floor(S.t * 12) + j * 3) % 26))).join(''); ctx.fillText(gg, 300 + (i % 2) * 480, 760 + Math.floor(i / 2) * 150); });
         ctx.restore();
-        v.label(ctx, 'A SECRET CODE', W / 2, 1200, W / 2, 1120, tween(u, 0.2, 0.5), { mono: true, size: 32, color: v.VP.red });
+        v.label(ctx, 'A SECRET CODE', W / 2, 1130, W / 2, 1060, tween(u, 0.2, 0.5), { mono: true, size: 32, color: v.VP.red });
       } },
       { at: 'never', trans: 'stack', draw(ctx, u, S) { // never broken
         const { k, W, v } = S, br = S.at('broken');
@@ -128,7 +128,7 @@ export const scenes = [
         v.board(ctx, 'kraft');
         v.headline(ctx, 'A language as a *code*', W / 2, 520, 80, { at: 0.1, maxW: 900 });
         k.padlock(ctx, W / 2, 1000, 2.6, 0, '#c9a227');
-        v.label(ctx, 'SECRET', W / 2, 1240, W / 2, 1150, tween(u, se, se + 0.4), { mono: true, size: 32, color: v.VP.red });
+        v.label(ctx, 'SECRET', W / 2, 1130, W / 2, 1060, tween(u, se, se + 0.4), { mono: true, size: 32, color: v.VP.red });
       } },
       { at: /^Marines$/, trans: 'stack', draw(ctx, u, S) {
         const { k, W, v } = S, ye = S.at('yes.');
@@ -184,7 +184,7 @@ export const scenes = [
         v.board(ctx, 'slate');
         k.fieldRadio(ctx, W / 2, 900, 3.0, 1, S.t);
         for (let i = 0; i < 4; i++) { const q = ((u - me) * 0.9 + i / 4) % 1; if (u > me) { ctx.save(); ctx.globalAlpha *= 1 - q; ctx.beginPath(); ctx.arc(W / 2, 760, 80 + q * 360, -2.4, -0.7); ctx.strokeStyle = '#c9e08a'; ctx.lineWidth = 8; ctx.stroke(); ctx.restore(); } }
-        v.headline(ctx, 'Message after *message*', W / 2, 1240, 70, { at: me, color: v.VP.cream, accentColor: v.VP.ink, hiBlend: 'source-over', maxW: 920 });
+        v.headline(ctx, 'Message after *message*', W / 2, 470, 70, { at: me, color: v.VP.cream, accentColor: v.VP.ink, hiBlend: 'source-over', maxW: 920 });
       } },
     ],
   },

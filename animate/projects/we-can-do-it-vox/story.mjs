@@ -104,7 +104,7 @@ export const scenes = [
         v.board(ctx, 'grid');
         v.cutout(ctx, 340, 900, { w: 460, h: 600, at: 0, enter: 'slap', border: 12, rot: -0.04 }, c => k.wcdiPoster(c, 0, 0, 400, { k: tween(u, 0, 1.2) }));
         v.cutout(ctx, 790, 900, { w: 400, h: 160, at: we - 0.3, enter: 'pop', border: 10, rot: 0.04 }, c => { c.fillStyle = '#20408f'; c.fillRect(-180, -60, 360, 120); c.fillStyle = '#fbf7ec'; c.font = '400 34px ArchivoBlack'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('WESTINGHOUSE', 0, 4); });
-        v.label(ctx, 'FOR A COMPANY', 790, 1180, 790, 990, tween(u, we, we + 0.4), { mono: true, size: 28 });
+        v.label(ctx, 'FOR A COMPANY', 790, 1130, 790, 990, tween(u, we, we + 0.4), { mono: true, size: 28 });
       } },
     ],
   },
@@ -115,7 +115,7 @@ export const scenes = [
       v.board(ctx, 'kraft');
       for (let i = 0; i < 3; i++) v.cutout(ctx, 200 + i * 340, 1000, { w: 320, h: 300, at: fa - 0.3 + i * 0.12, enter: 'up', border: 10 }, c => k.factory(c, 0, 120, 280, 200, S.t + i, true));
       v.headline(ctx, 'Supplying the *war*', W / 2, 560, 84, { at: wa - 0.4 });
-      v.label(ctx, 'WAR PRODUCTION', W / 2, 1260, W / 2, 1160, tween(u, wa, wa + 0.4), { mono: true, size: 30, color: v.VP.red });
+      v.label(ctx, 'WAR PRODUCTION', W / 2, 1130, W / 2, 1060, tween(u, wa, wa + 0.4), { mono: true, size: 30, color: v.VP.red });
     },
   },
   { // 14.82 "The goal? Keep workers motivated."
@@ -143,14 +143,14 @@ export const scenes = [
         brickWall(ctx, k, W, H);
         v.cutout(ctx, W / 2, 860, { w: 460, h: 600, at: 0, enter: 'drop', border: 10 }, c => k.wcdiPoster(c, 0, 0, 400));
         v.pin(ctx, W / 2, 570);
-        v.label(ctx, 'A FEW FACTORIES', W / 2, 1260, W / 2, 1170, tween(u, fe, fe + 0.4), { mono: true, size: 32, color: v.VP.hi });
+        v.label(ctx, 'A FEW FACTORIES', W / 2, 1130, W / 2, 1060, tween(u, fe, fe + 0.4), { mono: true, size: 32, color: v.VP.hi });
       } },
       { at: 'For', trans: 'slam', draw(ctx, u, S) {
         const { k, W, v } = S, tw = S.at('two');
         v.board(ctx, 'cream');
         for (let i = 0; i < 14; i++) { const x = 150 + (i % 7) * 130, y = 760 + Math.floor(i / 7) * 150; k.rect(ctx, x - 55, y - 60, 110, 120, '#fbf7ec', k.P.ink, 3); ctx.fillStyle = '#2a2622'; ctx.font = '400 34px ArchivoBlack'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(i + 1), x, y); v.cross(ctx, x, y, 50, tween(u, tw - 0.4 + i * 0.07, tw - 0.2 + i * 0.07)); }
         v.counter(ctx, W / 2, 520, 0, 2, tween(u, tw - 0.2, tw + 0.3), { size: 140, suffix: ' weeks', comma: false });
-        v.label(ctx, 'FEBRUARY 1943', W / 2, 1180, W / 2, 1100, tween(u, 0.4, 0.8), { mono: true, size: 30, color: v.VP.red });
+        v.label(ctx, 'FEBRUARY 1943', W / 2, 1130, W / 2, 1060, tween(u, 0.4, 0.8), { mono: true, size: 30, color: v.VP.red });
       } },
     ],
   },
@@ -178,7 +178,7 @@ export const scenes = [
         v.headline(ctx, '"Rosie the Riveter"', W / 2, 520, 80, { at: 0.05, maxW: 900 });
         v.cutout(ctx, W / 2, 940, { w: 460, h: 600, at: 0.1, enter: 'slap', border: 12 }, c => k.wcdiPoster(c, 0, 0, 400));
         v.cross(ctx, W / 2, 940, 260, tween(u, el - 0.2, el + 0.2));
-        v.label(ctx, 'NOT THIS ONE', 860, 1180, 700, 1100, tween(u, el, el + 0.4), { mono: true, size: 30, color: v.VP.red });
+        v.label(ctx, 'NOT THIS ONE', 860, 1130, 700, 1060, tween(u, el, el + 0.4), { mono: true, size: 30, color: v.VP.red });
       } },
       { at: 'hit', trans: 'slam', draw(ctx, u, S) {
         const { k, W, v } = S;

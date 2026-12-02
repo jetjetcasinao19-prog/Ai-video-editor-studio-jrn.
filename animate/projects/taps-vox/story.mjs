@@ -114,7 +114,7 @@ export const scenes = [
         const { W, H, v } = S, wa = S.at('War.');
         S.cam(lerp(1.12, 1.0, tween(u, 0, 0.8, ease.outCubic)), W / 2, H / 2);
         v.map(ctx, 0, 0, W, H, { style: 'vox', center: [-77.4, 37.6], span: 4, detail: '10m', highlight: { 'United States of America': v.VP.hi }, cities: [{ at: LANDING, name: "Harrison's Landing", k: tween(u, 0.2, 0.5), dy: -60 }] });
-        v.label(ctx, 'THE CIVIL WAR', W / 2, 1200, W / 2, 1120, tween(u, wa - 0.4, wa), { mono: true, size: 32, color: v.VP.red });
+        v.label(ctx, 'THE CIVIL WAR', W / 2, 1130, W / 2, 1060, tween(u, wa - 0.4, wa), { mono: true, size: 32, color: v.VP.red });
       } },
     ],
   },

@@ -161,7 +161,7 @@ export const scenes = [
         v.board(ctx, 'lapis');
         v.cutout(ctx, W / 2, 880, { w: 520, h: 360, at: 0, enter: 'drop', border: 12, rot: -0.2 }, c => football(c, k, 1.2));
         v.headline(ctx, 'ARMY vs NAVY', W / 2, 520, 96, { at: 0.05, color: v.VP.cream });
-        v.label(ctx, 'PLAYED IN PHILADELPHIA', W / 2, 1220, W / 2, 1100, tween(u, ga, ga + 0.4), { mono: true, size: 30, color: v.VP.hi });
+        v.label(ctx, 'PLAYED IN PHILADELPHIA', W / 2, 1130, W / 2, 1060, tween(u, ga, ga + 0.4), { mono: true, size: 30, color: v.VP.hi });
       } },
       { at: 'weekend', trans: 'stack', draw(ctx, u, S) {
         const { k, W, v } = S, we = S.at('weekend');
@@ -210,7 +210,7 @@ export const scenes = [
         const { W, v } = S;
         v.board(ctx, 'grid');
         v.cutout(ctx, W / 2, 880, { w: 760, h: 220, at: 0, enter: 'slap', border: 10, rot: -0.03 }, c => bigSign(c, 'BLACK FRIDAY', INK, 700));
-        v.label(ctx, "POLICE SLANG", W / 2, 1180, W / 2, 1010, tween(u, 0.3, 0.7), { mono: true, size: 32, color: v.VP.red });
+        v.label(ctx, "POLICE SLANG", W / 2, 1130, W / 2, 1010, tween(u, 0.3, 0.7), { mono: true, size: 32, color: v.VP.red });
       } },
     ],
   },

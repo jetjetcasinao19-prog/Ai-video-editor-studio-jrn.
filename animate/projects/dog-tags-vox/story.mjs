@@ -124,7 +124,7 @@ export const scenes = [
         v.cutout(ctx, 330, 1280, { w: 440, h: 800, ox: 220, oy: 780, at: 0, border: 12 }, c => k.figure(c, 0, 0, { ...UNION(0), s: 2.1 }));
         v.cutout(ctx, 780, 760, { w: 420, h: 260, at: pa - 0.3, enter: 'slap', border: 10, rot: 0.05 }, c => paperNote(c, k, 380, 220, ['Name', 'Company']));
         v.arrow(ctx, 640, 860, 380, 900, tween(u, co - 0.3, co + 0.2), v.VP.red, 10, 0.3);
-        v.label(ctx, 'PINNED TO THE COAT', 780, 1180, 640, 980, tween(u, co, co + 0.4), { mono: true, size: 28, color: v.VP.red });
+        v.label(ctx, 'PINNED TO THE COAT', 780, 1130, 640, 980, tween(u, co, co + 0.4), { mono: true, size: 28, color: v.VP.red });
       } },
     ],
   },
@@ -156,7 +156,7 @@ export const scenes = [
         k.figure(ctx, 740, 1260, { robe: '#7a4a2a', robeP: 'stripes', robePc: '#9a6a4a', inner: '#f7eed6', sash: '#c9a227', hat: 'bowler', hatColor: '#2a2622', skin: '#f1d1a8', s: 1.3, face: -1, armF: [1.4, 0.3], beard: 'short' });
         for (let i = 0; i < 3; i++) { const q = tween(u, mo - 0.6 + i * 0.15, mo + i * 0.15); if (q > 0 && q < 1) k.coin(ctx, lerp(400, 680, q), 820 - Math.sin(q * Math.PI) * 120, 26, S.t * 3 + i, '$'); }
         v.label(ctx, 'A CAMP MERCHANT (SUTLER)', W / 2, 560, 740, 700, tween(u, 0.2, 0.6), { mono: true, size: 28, color: v.VP.red });
-        v.label(ctx, 'THEIR OWN MONEY', 330, 1300, 330, 1300, tween(u, mo, mo + 0.4), { mono: true, size: 26 });
+        v.label(ctx, 'THEIR OWN MONEY', 330, 1130, 330, 1060, tween(u, mo, mo + 0.4), { mono: true, size: 26 });
       } },
     ],
   },
@@ -213,7 +213,7 @@ export const scenes = [
         v.cutout(ctx, 330, 880, { w: 380, h: 380, at: 0, enter: 'slap', border: 10 }, c => disc(c, k, 160));
         v.cutout(ctx, 760, 880, { w: 380, h: 380, at: ha - 0.3, enter: 'slap', border: 10 }, c => { k.coin(c, 0, 0, 160, 0, '50¢'); });
         ctx.save(); ctx.font = '400 90px ArchivoBlack'; ctx.textAlign = 'center'; ctx.fillStyle = v.VP.red; ctx.globalAlpha *= tween(u, ha, ha + 0.3); ctx.fillText('=', 545, 910); ctx.restore();
-        v.label(ctx, 'HALF DOLLAR SIZE', W / 2, 1200, W / 2, 1100, tween(u, ha + 0.2, ha + 0.6), { mono: true, size: 32, color: v.VP.red });
+        v.label(ctx, 'HALF DOLLAR SIZE', W / 2, 1130, W / 2, 1060, tween(u, ha + 0.2, ha + 0.6), { mono: true, size: 32, color: v.VP.red });
       } },
       { at: 'stamped', trans: 'zoom', draw(ctx, u, S) {
         const { k, W, v } = S, de = S.at('details');
@@ -232,7 +232,7 @@ export const scenes = [
       v.counter(ctx, W / 2, 560, 1906, 1916, tween(u, yr - 0.1, yr + 0.5), { size: 160, comma: false });
       v.cutout(ctx, 360, 1000, { w: 340, h: 340, at: 0, border: 10 }, c => disc(c, k, 140));
       v.cutout(ctx, 720, 1000, { w: 340, h: 340, at: se - 0.3, enter: 'pop', border: 10 }, c => disc(c, k, 140));
-      v.label(ctx, '+1 TAG', 720, 1280, 720, 1180, tween(u, se, se + 0.4), { mono: true, size: 32, color: v.VP.red });
+      v.label(ctx, '+1 TAG', 720, 1130, 720, 1060, tween(u, se, se + 0.4), { mono: true, size: 32, color: v.VP.red });
     },
   },
   { // 42.60 "One stays with the soldier, one goes to the records."
