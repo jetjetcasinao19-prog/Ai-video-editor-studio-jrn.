@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { loadProject, makeFrameDrawer, checkStory, render } from '../lib/engine.mjs';
+import { loadProject, makeFrameDrawer, checkStory, render, drawRange } from '../lib/engine.mjs';
 import { mergePunctuation, applyFix, fixTimings } from '../transcribe.mjs';
 import { chunkScript } from '../voice.mjs';
 import { createCanvas } from '@napi-rs/canvas';
@@ -541,4 +541,22 @@ test('cinema 2: the reel of every tool loads and every scene draws', async () =>
   assert.deepEqual(checkStory(p.meta, p.story.scenes, p.words), []);
   const fd = await makeFrameDrawer(p);
   for (const sc of p.story.scenes) fd.frame(sc.start + 1.3);
+});
+
+test('render workers let the event loop turn after every frame, so canvas pixel buffers are freed', async () => {
+  // @napi-rs/canvas frees getImageData buffers only on a new event-loop turn; a
+  // worker whose encoder never pushes back used to pile up 10–25 MB a frame.
+  const W = 16, H = 8, c = createCanvas(W, H), drawn = [], sizes = [];
+  const fd = { ctx: c.getContext('2d'), frame: t => { drawn.push(t); fd.ctx.fillStyle = '#c84'; fd.ctx.fillRect(0, 0, W, H); } };
+  let turns = 0, stop = false;
+  const tick = () => { turns++; if (!stop) setImmediate(tick); };
+  setImmediate(tick);
+  const seen = [];
+  await drawRange(fd, { width: W, height: H, fps: 30 }, 30, 50, async buf => { sizes.push(buf.length); }, n => seen.push(n));
+  stop = true;
+  assert.equal(drawn.length, 20);
+  assert.ok(Math.abs(drawn[0] - 1) < 1e-9 && Math.abs(drawn[19] - 49 / 30) < 1e-9, 'frames a..b-1 at f / fps');
+  assert.ok(sizes.every(n => n === W * H * 4), 'each frame hands over its full RGBA pixels');
+  assert.deepEqual(seen, Array.from({ length: 20 }, (_, i) => i + 1));
+  assert.ok(turns >= 19, `the event loop turned only ${turns} times in 20 frames`);
 });

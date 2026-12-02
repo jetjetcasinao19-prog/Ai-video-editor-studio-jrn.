@@ -162,6 +162,21 @@ export function run(cmd, args) {
 }
 
 // Pipe raw RGBA frames into an x264 encoder.
+// Draws frames [a, b) one after another and hands each frame's RGBA pixels to
+// write() (a render worker's loop). The event loop turns after every frame:
+// @napi-rs/canvas frees the pixel buffers of getImageData / createImageData /
+// canvas.data() in finalizers that only run on a new loop turn. When drawing is
+// slower than ffmpeg, write() resolves at once, the loop never turns, 10–25 MB
+// a frame piles up and garbage collection slows a worker to seconds a frame.
+export async function drawRange(fd, { width, height, fps }, a, b, write, progress = () => {}) {
+  for (let f = a; f < b; f++) {
+    fd.frame(f / fps);
+    await write(Buffer.from(fd.ctx.getImageData(0, 0, width, height).data.buffer));
+    progress(f - a + 1);
+    await new Promise(r => setImmediate(r));
+  }
+}
+
 export function encoder(file, { width, height, fps }, crf = 18) {
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${width}x${height}`, '-r', String(fps), '-i', '-',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', String(crf), '-pix_fmt', 'yuv420p', '-tune', 'animation', file], { stdio: ['pipe', 'inherit', 'inherit'] });
