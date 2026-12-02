@@ -198,7 +198,7 @@ function check(name, ok, detail) {
   await page.click('[data-write="chatgpt"]');
   const wq = decodeURIComponent((await page.evaluate(() => window.__opened.slice(-1)[0])).split('?q=')[1]);
   check('writer prompt follows the style', /Style: Tagalog Drama/.test(wq) && /8-scene, 64-second/.test(wq) && /Story beats, one per scene: 1\. emotional hook/.test(wq) &&
-    /every spoken word in Tagalog/.test(wq) && /Name: line/.test(wq) && /teleserye/.test(wq) && !/How it Started/.test(wq), wq.split('\n')[1]);
+    /every spoken word in Tagalog/.test(wq) && /Name: line/.test(wq) && /teleserye/.test(wq) && !/The Origin of Things/.test(wq), wq.split('\n')[1]);
   const vp = await page.inputValue('.scene[data-i="0"] [data-f="vidPrompt"]');
   check('video prompt follows the style', /^TAGALOG DRAMA — 8-SECOND SCENE 1 OF 3/.test(vp) && /cinematic photoreal drama/.test(vp) && /lip-sync/.test(vp) &&
     /DIALOGUE — In Tagalog/.test(vp) && !/solid .* background/.test(vp), vp.split('\n').slice(0, 2).join(' | '));

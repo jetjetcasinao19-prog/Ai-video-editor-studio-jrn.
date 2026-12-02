@@ -20,7 +20,7 @@ below without asking questions you can answer yourself:
 - **Script** = the text the owner pasted, if any (use it to fix the spelling
   of names); otherwise the transcript.
 - **Channel** = the one the owner names; else INKBLOT → MindTrace
-  (`meta.brandKit: 'mindtrace'`, `brand/mindtrace/`), OTTOMAN and OTTOMAN VOX → How it Started
+  (`meta.brandKit: 'mindtrace'`, `brand/mindtrace/`), OTTOMAN and OTTOMAN VOX → The Origin of Things
   (`meta.brandKit: ''`, `brand/`). The kit supplies the logo, handle, tagline
   and outro line; never hard-code them in the story.
 - **Finish the whole job**: render → check → send the MP4 → publisher agent
@@ -28,7 +28,7 @@ below without asking questions you can answer yourself:
 
 ## Retention rules — read before writing anything
 **Why:** in November 2026 YouTube Studio showed **85.1% of viewers swiped
-away** from How it Started (only 14.9% stayed). People decide in the first
+away** from The Origin of Things (only 14.9% stayed). People decide in the first
 second. Healthy Shorts keep 70%+. Every new short follows these rules, and
 `node render.mjs <project> --check` warns when one is broken (it also runs
 before every `--sheet` and render). A warning may stay only with a reason
@@ -73,9 +73,9 @@ you can tell the owner.
     20% or the right 120 px of the frame.
 
 **The channel**
-13. One channel, one promise: origin stories → How it Started (OTTOMAN);
+13. One channel, one promise: origin stories → The Origin of Things (OTTOMAN);
     psychology / habits / the mind → MindTrace (INKBLOT). Never post a
-    psychology topic on How it Started.
+    psychology topic on The Origin of Things.
 
 ## Craft rules — hand-made, never AI slop
 **Why:** viewers swipe away from anything that looks generated: perfect
@@ -168,6 +168,8 @@ Everything lives in `animate/`:
 | `animate/projects/bubble-wrap/` | the first finished short — **copy it as the template** |
 | `animate/styles/ottomanvox/` | **OTTOMAN VOX** — read its `STYLE.md` first: the Ottoman kit's figures on a Vox research board. `vox.mjs` = the toolkit handed to stories as `S.v` (paper cutouts, halftone archive photos, highlighter + red marker, real maps with routes from Natural Earth, counters, bar/line charts, clippings incl. an Ottoman firman, callouts, parallax dolly, timeline, chapter cards, desk boards, tape, pins), `page.mjs` (ebru desk, graph-paper board, chapter tag, highlighted captions, route progress bar with a galley, SOURCE credits), `index.mjs` (transitions `slide`, `push`, `swipe` + Ottoman's) |
 | `animate/projects/tulip-mania/` | the first OTTOMAN VOX short — **copy it as the OTTOMAN VOX template** |
+| `animate/styles/ottomanvox/world3d.mjs`, `sets3d.mjs`, `cinema.mjs` | **OTTOMAN VOX CINEMA (2.5D)** — a code-drawn 3D renderer (perspective camera, lights, fog, depth of field, god rays), ready-made 3D sets (divan, street, study, maproom, landscape, harbor, camp, room) and the full-frame cinema layout; stories call `S.d3.shot(ctx, {...})`. STYLE.md → "CINEMA" |
+| `animate/projects/laconic-vox/` | the first OTTOMAN VOX CINEMA short — **copy it as the 2.5D template** |
 | `animate/demo/vox-ottoman/` | every OTTOMAN VOX device, captioned with its name — copy code from it |
 | `animate/demo/vox-hook/` | the OTTOMAN VOX hook kit: every B-roll device (`styles/ottomanvox/broll.mjs`) and fast hook cut, captioned with its name |
 | `animate/projects/post-it-notes/` | second short (sticky notes, alembic, choir, hymn book, bazaar stall, map of America) |
@@ -379,6 +381,15 @@ is shown Vox-style. Everything in `styles/ottomanvox/STYLE.md`; in short:
   (`meta.hookMontage`: archive film / close-up / print / lens cuts on their
   words), but new videos get a hand-made one. `--check` warns under 3 cuts in the first 3 s. Reel with every
   device: `animate/demo/vox-hook/`. Full rules: STYLE.md → "The hook".
+- **CINEMA (2.5D) — the default look for new OTTOMAN VOX shorts** (`meta.layout:
+  'cinema'`): the flat 2D Ottoman cast stands in real 3D sets with lights,
+  fog and depth of field, and the camera always moves (push, orbit, crane,
+  drop, track…). Build each shot with `S.d3.shot(ctx, { set, light, actors,
+  move, labels })`; characters talk (`S.talk()`) and blink (`S.blink(seed)`).
+  Mix 3D shots with the Vox devices (a map on the war-room table, a scroll on
+  the desk, labels pinned to people). Portrait frames are narrow: keep actors
+  within ±0.7 m of the target. Template: `animate/projects/laconic-vox/`.
+  Full rules: STYLE.md → "CINEMA".
 
 ## Style menu (unique, code-drawn, viral-friendly)
 Built: **OTTOMAN** (history/origins), **OTTOMAN VOX** (history/origins as a Vox explainer), **INKBLOT** (psychology). When the owner

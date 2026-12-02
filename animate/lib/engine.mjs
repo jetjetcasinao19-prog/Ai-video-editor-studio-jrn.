@@ -27,7 +27,7 @@ export async function loadProject(dir) {
 }
 
 // The owner runs two channels, each with a brand kit in the repo:
-//   brandKit: ''          → brand/            (How it Started — origins, Ottoman)
+//   brandKit: ''          → brand/            (The Origin of Things — origins, Ottoman)
 //   brandKit: 'mindtrace' → brand/mindtrace/  (MindTrace — psychology, INKBLOT)
 // The kit fills meta.brand (handle, logo, tagline, name) and the outro text,
 // unless the story sets them itself.

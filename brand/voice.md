@@ -1,4 +1,4 @@
-# Brand voice — How it Started
+# Brand voice — The Origin of Things
 
 **Every Legend Has a Beginning.** The channel tells the origin of things, in
 general: how people, businesses, inventions, places, traditions and moments in

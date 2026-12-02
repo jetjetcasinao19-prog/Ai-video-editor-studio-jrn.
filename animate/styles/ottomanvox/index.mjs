@@ -14,6 +14,9 @@ import { registerFonts as registerOttomanFonts } from '../ottoman/index.mjs';
 import * as vox from './vox.mjs';
 import * as broll from './broll.mjs';
 import { VP, FONT } from './vox.mjs';
+import * as w3 from './world3d.mjs';
+import { SETS, TEX, mosqueLamp, cypress, house, mosque, galley, table } from './sets3d.mjs';
+import * as cin from './cinema.mjs';
 import { LAYOUT, staticPage, crumple, headerTag, captions, groupLines, progress, outroText, sourceTag } from './page.mjs';
 import { hookCard, hookUntil } from '../../lib/retention.mjs';
 import { createFinish } from '../../lib/finish.mjs';
@@ -121,6 +124,31 @@ export const OWN_TRANSITIONS = {
       ctx.save(); for (let i = 0; i < 6; i++) { ctx.globalAlpha = 0.15; ctx.drawImage(img, 0, y0 + (i / 5 - 0.5) * blur); } ctx.restore();
     }
   } },
+  // ---- cinematic joins for the 2.5D world (meta.layout = 'cinema'): few hard cuts, the camera keeps moving ----
+  // a soft cross-dissolve; the new shot drifts in a touch larger
+  dissolve: { dur: 0.6, draw(ctx, A, B, e, W, H) {
+    const k = ease.inOut(e); ctx.drawImage(A, 0, 0);
+    ctx.save(); ctx.globalAlpha = k; ctx.translate(W / 2, H / 2); ctx.scale(1.04 - 0.04 * k, 1.04 - 0.04 * k); ctx.translate(-W / 2, -H / 2); ctx.drawImage(B, 0, 0); ctx.restore();
+  } },
+  // dip through a warm dark (a scene/time change)
+  dip: { dur: 0.7, draw(ctx, A, B, e, W, H) {
+    ctx.drawImage(e < 0.5 ? A : B, 0, 0);
+    ctx.save(); ctx.globalAlpha = 1 - Math.abs(e * 2 - 1); ctx.fillStyle = '#120a05'; ctx.fillRect(0, 0, W, H); ctx.restore();
+  } },
+  // a rack focus: the old shot blurs away, the new one comes into focus
+  focus: { dur: 0.6, draw(ctx, A, B, e, W, H) {
+    const k = ease.inOut(e);
+    ctx.save(); ctx.filter = `blur(${k * 18}px)`; ctx.drawImage(A, 0, 0); ctx.restore();
+    ctx.save(); ctx.globalAlpha = k; ctx.filter = `blur(${(1 - k) * 18}px)`; ctx.drawImage(B, 0, 0); ctx.restore();
+  } },
+  // a bright warm light sweeps across like the sun through a window
+  lightwipe: { dur: 0.55, draw(ctx, A, B, e, W, H) {
+    const k = ease.inOut(e); ctx.drawImage(A, 0, 0);
+    ctx.save(); ctx.globalAlpha = clamp((k - 0.35) / 0.3); ctx.drawImage(B, 0, 0); ctx.restore();
+    const x = lerp(-W * 0.6, W * 1.6, k), g = ctx.createLinearGradient(x - 360, 0, x + 360, 0);
+    g.addColorStop(0, 'rgba(255,236,190,0)'); g.addColorStop(0.5, `rgba(255,240,205,${0.85 * Math.sin(Math.PI * e)})`); g.addColorStop(1, 'rgba(255,236,190,0)');
+    ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
+  } },
   // a gold Ottoman seal stamps the plate; the next picture opens out of it
   seal: { dur: 0.42, draw(ctx, A, B, e, W, H) {
     const cx = W / 2, cy = H * 0.62, land = ease.outBack(clamp(e / 0.35)), open = ease.inCubic(clamp((e - 0.4) / 0.6));
@@ -136,12 +164,14 @@ export const OWN_TRANSITIONS = {
 const OTTOMAN_OWN = ['iris', 'wipe', 'unroll', 'flash'];
 const TRANS = 0.42;
 export const DEFAULT_TRANS = 'slide';
+const CINEMA_TRANS = 'dissolve';
 export const TRANS_SFX = {
   slide: { type: 'swish', gain: 0.45 }, push: { type: 'whoosh', gain: 0.4, lead: 0.05 }, swipe: { type: 'marker', gain: 0.4 },
   iris: { type: 'whoosh', gain: 0.3, lead: 0.1, pitch: 0.7 }, wipe: { type: 'slide', gain: 0.4 }, unroll: { type: 'paper', gain: 0.5 }, flash: { type: 'sparkle', gain: 0.5 },
   slam: { type: 'slam', gain: 0.38, lead: 0.02 }, flashcut: { type: 'snap', gain: 0.4 }, stack: { type: 'swish', gain: 0.45, pitch: 1.15 },
   leak: { type: 'whoosh', gain: 0.32, lead: 0.08, pitch: 1.25 }, strobe: { type: 'static', gain: 0.25 }, filmroll: { type: 'clack', gain: 0.4 },
   whipup: { type: 'whoosh', gain: 0.42, lead: 0.06, pitch: 1.1 }, seal: { type: 'stamp', gain: 0.42, lead: -0.08 },
+  dissolve: { type: 'whoosh', gain: 0.18, lead: 0.1, pitch: 0.8 }, dip: { type: 'reverse', gain: 0.2, lead: 0.2 }, focus: { type: 'whoosh', gain: 0.16, pitch: 0.7 }, lightwipe: { type: 'sparkle', gain: 0.3, lead: 0.05 },
 };
 
 // ---- the hook's energy layer (meta.hookFx, on by default in this style) ----
@@ -271,14 +301,52 @@ function bindVox(S) {
   };
 }
 
+// The 2.5D world bound to one scene + frame, handed to storyboards as S.d3:
+//   S.d3.shot(ctx, { set, light, actors, labels, move, cam, dof, … }) — one call: a lit 3D set,
+//     2D characters on its stage spots, a camera that moves for the whole shot, Vox labels pinned
+//     to 3D points. Returns the view: { project([x,y,z]) → [x, y, depth], spot(name) }.
+//   S.d3.world() / S.d3.move(kind, o) / S.d3.render(ctx, world, cam, o) — build a world by hand.
+// See STYLE.md → "The 2.5D world".
+function bindD3(S) {
+  const spotOf = (world, a) => (typeof a === 'string' ? world.spots[a] || [0, 0, 0] : a || [0, 0, 0]);
+  return {
+    LIGHTS: w3.LIGHTS, SETS, TEX, v3: w3.v3, pieces: { mosqueLamp, cypress, house, mosque, galley, table },
+    world: (o = {}) => w3.createWorld({ seed: 7, ...o }),
+    move: (kind, o = {}) => w3.move(kind, o, S.u, S.d),
+    texture: w3.texture, live: w3.liveTexture,
+    render: (ctx, world, cam, o = {}) => w3.renderWorld(ctx, S.W, S.H, world, cam, { t: S.t, ...o }),
+    shot(ctx, o = {}) {
+      const set = SETS[o.set] || null;
+      const world = w3.createWorld({ light: o.light || (set && set.light) || 'golden', seed: o.seed || 7, ink: o.ink });
+      const info = set ? set.build(world, o, S) || {} : {};
+      if (o.build) o.build(world, S);
+      (o.actors || []).forEach((a, i) => {
+        const at = spotOf(world, a.at || 'center'), pos = a.offset ? w3.v3.add(at, a.offset) : at;
+        world.actor(pos, (c, f) => a.draw(c, f), { h: a.h, shadow: a.shadow, tint: a.tint, outline: a.outline, lift: a.lift, width: a.width,
+          talkAmt: a.talk ? S.talk(a.talk === true ? 1 : a.talk) : 0, blinkAmt: a.blink === false ? 0 : S.blink(i + (a.seed || 0)) });
+      });
+      const cam = o.camera || w3.move(o.move || 'drift', { ...(info.cam || {}), ...(o.cam || {}) }, S.u, S.d);
+      const view = w3.renderWorld(ctx, S.W, S.H, world, cam, { t: S.t, dof: o.dof ?? 0.55, rays: o.rays === undefined ? info.rays : o.rays, dust: o.dust ?? info.dust, sun: o.sun ?? info.sun, stars: o.stars ?? info.stars, focus: o.focus, fog: o.fog, vignette: o.vignette, bloom: o.bloom, backdrop: o.backdrop, grade: o.grade });
+      view.world = world; view.spot = n => world.spots[n];
+      (o.labels || []).forEach(l => { const p = view.project(spotOf(world, l.at)); if (!p) return; vox.label(ctx, l.text, p[0] + (l.dx ?? 0), p[1] + (l.dy ?? -170), p[0], p[1], l.k ?? 1, { mono: true, size: l.size ?? 30, color: l.color }); });
+      return view;
+    },
+  };
+}
+
+// A flat, unfussy finish for the full-frame 2.5D picture (the 3D set has its own light,
+// fog and grade): no line boil on the set, smooth 30 fps camera, a little grain.
+const CINEMA_FINISH = { boil: 0, twos: false, bleed: 0.05, gold: 0.4, grain: 0.05, flicker: 0.006, breathe: 0, light: 0.05, paper: { tone: [252, 248, 240], fibres: 0.03, clouds: 5, grit: 6, foxing: 0 } };
+
 export async function createRenderer(project) {
   registerFonts();
   const { story, words, meta, dir } = project;
   const brand = meta.brand || {};
   let logo = null;
   if (brand.logo && fs.existsSync(path.resolve(dir, brand.logo))) logo = await loadImage(fs.readFileSync(path.resolve(dir, brand.logo)));
-  const page = staticPage({ seed: meta.seed || 11, handle: brand.handle, logo });
-  const PA = LAYOUT.paint;
+  const CIN = meta.layout === 'cinema';
+  const page = CIN ? null : staticPage({ seed: meta.seed || 11, handle: brand.handle, logo });
+  const PA = CIN ? cin.CINEMA.paint : LAYOUT.paint;
   const lines = groupLines(words, meta.captionChars || 18);
   const hookEnd = meta.hook ? hookUntil(meta.hook, words) : 0;
   const scenes = story.scenes.map((s, i, a) => ({ ...s, end: i + 1 < a.length ? a[i + 1].start : meta.duration }));
@@ -286,8 +354,8 @@ export async function createRenderer(project) {
   // chapter numbers: a new number each time the header title changes
   let num = 0; scenes.forEach((s, i) => { if (!i || s.title !== scenes[i - 1].title) num++; s.num = num; });
   const findWord = (re, after = 0) => { const w = words.find(x => x.start >= after - 0.05 && re.test(x.w)); return w ? w.start : null; };
-  const finish = createFinish(meta, PA.w, PA.h, meta.width, meta.height);
-  const creases = meta.crumple === false ? null : crumple(PA.w, PA.h, (meta.seed || 11) + 5, 16);
+  const finish = createFinish(CIN && meta.finish === undefined ? { ...meta, finish: CINEMA_FINISH } : meta, PA.w, PA.h, meta.width, meta.height);
+  const creases = CIN || meta.crumple === false ? null : crumple(PA.w, PA.h, (meta.seed || 11) + 5, 16);
   const paintCv = createCanvas(PA.w, PA.h);
   const bufA = createCanvas(PA.w, PA.h), bufB = createCanvas(PA.w, PA.h);
   const fx = makeFx({ ink: VP.ink, paper: VP.cream, accent: VP.red, gold: kit.P.gold, light: '#fff3c4', colors: [VP.hi, VP.red, kit.P.lapis, kit.P.gold, kit.P.turq, VP.cream] }, PA.w, PA.h);
@@ -306,7 +374,7 @@ export async function createRenderer(project) {
   // explicit transDur on a scene is kept as written. Accurate: when a scene
   // was cut on (not before) its first word, its transition gets shorter still
   // (down to 0.12 s) so the new picture is half in when that word starts.
-  const SPEED = meta.transSpeed ?? 0.55;
+  const SPEED = meta.transSpeed ?? (CIN ? 0.85 : 0.55);
   const transLen = (sc, two) => {
     if (sc._len) return sc._len;
     if (sc.transDur) return (sc._len = sc.transDur);
@@ -322,8 +390,12 @@ export async function createRenderer(project) {
       W: PA.w, H: PA.h, t, u, d: (sc.origEnd ?? sc.end) - o0, k: kit, P: kit.P, VP, logo, fx,
       at: w => { const g = findWord(w instanceof RegExp ? w : new RegExp('^' + w, 'i'), o0); return g == null ? 0 : g - o0; },
       cam(z = 1, cx = PA.w / 2, cy = PA.h / 2, rot = 0) { ctx.translate(PA.w / 2, PA.h / 2); ctx.rotate(rot); ctx.scale(z, z); ctx.translate(-cx, -cy); },
+      // the voice drives the characters: a mouth that opens on every spoken syllable, eyes that blink
+      talk(gain = 1) { const w = words.find(x => t >= x.start && t < x.end); return w ? gain * (0.3 + 0.7 * Math.abs(Math.sin((t - w.start) * 24))) : 0; },
+      blink(seed = 0) { const per = 2.7 + ((seed * 0.731) % 1) * 1.6, ph = (t + seed * 1.37) % per; return ph < 0.13 ? 1 : 0; },
     };
     S.v = bindVox(S);
+    S.d3 = bindD3(S);
     ctx.save(); if (finish && !sc.still) finish.breathe(ctx, u, S.d); sc.draw(ctx, u, S); ctx.restore();
   }
   // automatic hook montage: the scene drawn as usual, then shown as B-roll
@@ -341,12 +413,12 @@ export async function createRenderer(project) {
   const into = (buf, sc, t) => { const c = buf.getContext('2d'); c.save(); c.clearRect(0, 0, PA.w, PA.h); drawScene(c, sc, t); c.restore(); return buf; };
 
   return function frame(main, t) {
-    main.drawImage(page, 0, 0);
+    if (page) main.drawImage(page, 0, 0); else { main.fillStyle = '#120a05'; main.fillRect(0, 0, meta.width, meta.height); }
     const rt = t, fz = freezeAt(meta, t);
     t = fz ? fz.t : finish ? finish.time(t) : t;
     const i = Math.max(0, scenes.findLastIndex(s => t >= s.start));
     const sc = scenes[i], prev = scenes[i - 1];
-    const type = sc.trans || DEFAULT_TRANS;
+    const type = sc.trans || (CIN ? CINEMA_TRANS : DEFAULT_TRANS);
     const two = !OTTOMAN_OWN.includes(type) && (OWN_TRANSITIONS[type] || TRANSITIONS[type]);
     const kTrans = prev ? (t - sc.start) / transLen(sc, two) : 1;
 
@@ -376,19 +448,23 @@ export async function createRenderer(project) {
     if (creases) { ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = 0.7; ctx.drawImage(creases, 0, 0); ctx.restore(); }
     if (fz) main.filter = FREEZE_FILTER;
     main.drawImage(paintCv, PA.x, PA.y); main.filter = 'none';
-    // slim gold + ink rules, tape at the top corners (the plate is taped to the board)
-    for (const [o, c, lw] of [[-6, kit.P.gold, 4], [-1, VP.ink, 1.5]]) { main.strokeStyle = c; main.lineWidth = lw; main.strokeRect(PA.x + o, PA.y + o, PA.w - 2 * o, PA.h - 2 * o); }
-    vox.tape(main, PA.x + 30, PA.y + 4, 150, -0.7); vox.tape(main, PA.x + PA.w - 30, PA.y + 4, 150, 0.7);
+    if (CIN) cin.frameOver(main, logo);
+    else {
+      // slim gold + ink rules, tape at the top corners (the plate is taped to the board)
+      for (const [o, c, lw] of [[-6, kit.P.gold, 4], [-1, VP.ink, 1.5]]) { main.strokeStyle = c; main.lineWidth = lw; main.strokeRect(PA.x + o, PA.y + o, PA.w - 2 * o, PA.h - 2 * o); }
+      vox.tape(main, PA.x + 30, PA.y + 4, 150, -0.7); vox.tape(main, PA.x + PA.w - 30, PA.y + 4, 150, 0.7);
+    }
     if (sc.over) { main.save(); main.translate(PA.x, PA.y); sc.over(main, t - sc.start, { W: PA.w, H: PA.h, k: kit, P: kit.P, VP, v: vox }); main.restore(); }
 
     t = rt;
-    sourceTag(main, sc.source, (t - sc.start) / 0.3);
+    const L = CIN ? cin : { sourceTag, headerTag, captions, outroText, progress };
+    L.sourceTag(main, sc.source, (t - sc.start) / 0.3);
     if (fz) freezeLabel(main, PA, fz, t, HOOK_THEME);
-    headerTag(main, sc.num, sc.title, prev && prev.title !== sc.title ? (t - sc.start) / 0.5 : 1);
-    hookCard(main, meta.hook, t, hookEnd, PA, HOOK_THEME);
-    const spoke = captions(main, lines, t);
-    if (!spoke && meta.outro && t >= meta.outro.at) outroText(main, meta.outro.text, t - meta.outro.at);
-    progress(main, t / meta.duration, t);
+    L.headerTag(main, sc.num, sc.title, prev && prev.title !== sc.title ? (t - sc.start) / 0.5 : 1);
+    hookCard(main, meta.hook, t, hookEnd, CIN ? { x: 40, y: 150, w: 1000, h: 1180 } : PA, HOOK_THEME);
+    const spoke = L.captions(main, lines, t);
+    if (!spoke && meta.outro && t >= meta.outro.at) L.outroText(main, meta.outro.text, t - meta.outro.at);
+    L.progress(main, t / meta.duration, t, CIN ? brand.handle : undefined);
     if (finish) finish.frame(main, t);
   };
 }

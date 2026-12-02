@@ -36,8 +36,8 @@ first second, so every edit follows these rules:
 5. **Something new every 2–3 s**: punch zoom, B-roll, pop-up or cut.
 6. **Captions: short lines** (the brand `creator` style, word highlight),
    clear of the bottom 20% and right edge where the app's buttons are.
-7. **One channel, one promise**: origin stories → How it Started; psychology,
-   habits, the mind → MindTrace. Never post a psychology topic on How it Started.
+7. **One channel, one promise**: origin stories → The Origin of Things; psychology,
+   habits, the mind → MindTrace. Never post a psychology topic on The Origin of Things.
 
 ## 1. Find the video
 In this order:
@@ -58,13 +58,13 @@ command -v ffmpeg && node -v          # needs ffmpeg and Node 22+
 ```
 
 ## 3. Use the brand kit — pick the channel first
-The owner has two channels (see CLAUDE.md → Brand kits): **How it Started**
+The owner has two channels (see CLAUDE.md → Brand kits): **The Origin of Things**
 (`brand/`, origin stories) and **MindTrace** (`brand/mindtrace/`, psychology).
 Use the one the owner names; if they don't say, psychology/mind topics →
 MindTrace (add `--brand brand/mindtrace/brand.json` to every pipeline command
-and read `brand/mindtrace/voice.md`), everything else → How it Started. Tell
+and read `brand/mindtrace/voice.md`), everything else → The Origin of Things. Tell
 the owner which channel you used.
-The pipeline reads `brand/brand.json` (How it Started) by default: brand colours, caption
+The pipeline reads `brand/brand.json` (The Origin of Things) by default: brand colours, caption
 style, logo watermark and the outro card with the owner's @handle. Read
 `brand/voice.md` before writing any title, description or hashtag, and add
 `hashtags` from `brand.json` to every post. If `brand.json` has no `name` and

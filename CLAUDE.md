@@ -113,21 +113,21 @@ builder downloads the submodules and fails.
 ## Brand kits — the owner has TWO channels
 | Channel | Niche | Brand kit | Animated style |
 |---|---|---|---|
-| **How it Started** (@HOWITSTARTED-YT1) | origin stories | `brand/` | OTTOMAN, OTTOMAN VOX |
+| **The Origin of Things** (@THEORIGINOFTHINGS-YT) | origin stories | `brand/` | OTTOMAN, OTTOMAN VOX |
 | **MindTrace** (@MINDTRACEOFFICIAL-YT) | psychology | `brand/mindtrace/` | INKBLOT |
 
 Each kit has `brand.json` (name, @handle, colours, caption style, intro, outro,
 watermark, music volume, hashtags), `voice.md` (how posts sound), `logo.png`
 and `preview.png`; `brand/music/` (licensed songs) is shared. Pick the channel
-from what the owner says ("for MindTrace", "for How it Started"); if they don't
-say, psychology/mind topics → MindTrace, everything else → How it Started, and
+from what the owner says ("for MindTrace", "for The Origin of Things"); if they don't
+say, psychology/mind topics → MindTrace, everything else → The Origin of Things, and
 say which one you used. Never mix the two channels' handles, logos, calls to
 action or hashtags in one video or post. The pipeline uses `brand/brand.json`
 unless given `--brand brand/mindtrace/brand.json` (`--no-brand` turns it off);
 animated shorts pick the kit with `meta.brandKit` ('' or 'mindtrace').
 Preview: `node pipeline/brand-preview.mjs [--brand <kit>/brand.json]` →
 `<kit>/preview.png`. All writing must follow that channel's `voice.md`.
-The phone app's built-in brand defaults are How it Started.
+The phone app's built-in brand defaults are The Origin of Things (the channel was called How it Started, @HOWITSTARTED-YT1, until Dec 2026).
 Publishing target: **US audience** — US English, US Eastern Time posting
 schedule (with the owner's Philippine time shown next to it).
 

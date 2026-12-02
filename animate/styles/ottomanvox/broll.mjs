@@ -1,6 +1,6 @@
 // OTTOMAN VOX — B-roll devices for the hook (and any quick insert).
 //
-// Why: YouTube Studio (Dec 2026) showed 84.2% of How it Started viewers
+// Why: YouTube Studio (Dec 2026) showed 84.2% of the channel's viewers (then How it Started)
 // swiping away. The opening was one held picture for 2.5 s. Vox-style
 // explainers open on a burst of B-roll: archive film, a magnifying glass on a
 // detail, split panels, a scanner passing over a document, film strips, light

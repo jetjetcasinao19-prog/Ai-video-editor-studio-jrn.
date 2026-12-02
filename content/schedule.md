@@ -3,7 +3,7 @@
 Maintained by the `publisher` agent. Status: planned / ready / posted.
 Only the owner marks a video as posted.
 
-**Two channels:** How it Started (@HOWITSTARTED-YT1, origin stories, brand kit
+**Two channels:** The Origin of Things (@THEORIGINOFTHINGS-YT, origin stories; called How it Started, @HOWITSTARTED-YT1, before Dec 2026, brand kit
 `brand/`) and MindTrace (@MINDTRACEOFFICIAL-YT, psychology, brand kit
 `brand/mindtrace/`). The Channel column says which account to post from.
 The two channels may post at the same time; one channel never posts twice
