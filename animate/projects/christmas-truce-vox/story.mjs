@@ -160,12 +160,12 @@ export const scenes = [
         const { k, W, v } = S, tr = S.at('truce');
         v.board(ctx, 'cream');
         v.photo(ctx, 330, 880, 480, 640, { rot: -0.03, caption: 'Pope Benedict XV', print: { mode: 'duo', cell: 6 } }, (c, w, h) => { k.goldSky(c, 0, 0, w, h); k.figure(c, w / 2, h - 10, { ...POPE, s: 2.0, armF: [1.6, 0.3] }); });
-        v.clipping(ctx, 790, 880, 420, 520, { kind: 'firman', masthead: 'Appeal', date: 'ROME', headline: 'A Christmas\nTruce', headSize: 40, textSize: 22, lines: ['Let the guns', 'fall silent', 'on Christmas.'], hiLine: 0, hiK: tween(u, tr, tr + 0.5), rot: 0.04, at: 0.3, enter: 'slap' });
+        v.clipping(ctx, 790, 880, 420, 520, { kind: 'ledger', masthead: 'Appeal', date: 'ROME', headline: 'A Christmas\nTruce', headSize: 40, textSize: 22, lines: ['Let the guns', 'fall silent', 'on Christmas.'], hiLine: 0, hiK: tween(u, tr, tr + 0.5), rot: 0.04, at: 0.3, enter: 'slap' });
       } },
       { at: 'Leaders', trans: 'slam', draw(ctx, u, S) {
         const { k, W, v } = S, no = S.at('no.');
         v.board(ctx, 'grid');
-        v.clipping(ctx, W / 2, 880, 760, 620, { kind: 'firman', masthead: 'Appeal', date: 'ROME · 1914', headline: 'A Christmas\nTruce', headSize: 70, textSize: 32, lines: ['Let the guns fall silent.'], rot: -0.02, at: 0, enter: 'slap' });
+        v.clipping(ctx, W / 2, 880, 760, 620, { kind: 'ledger', masthead: 'Appeal', date: 'ROME · 1914', headline: 'A Christmas\nTruce', headSize: 70, textSize: 32, lines: ['Let the guns fall silent.'], rot: -0.02, at: 0, enter: 'slap' });
         k.stamp(ctx, 'REFUSED', W / 2, 960, 110, tween(u, no - 0.1, no + 0.2), -0.15, v.VP.red);
       } },
     ],
@@ -285,7 +285,7 @@ export const scenes = [
       { at: 'order', trans: 'stack', draw(ctx, u, S) {
         const { k, W, v } = S, ag = S.at('again.');
         v.board(ctx, 'grid');
-        v.clipping(ctx, W / 2, 880, 780, 680, { kind: 'firman', masthead: 'Headquarters', date: 'ORDER', headline: 'No more\ntruces', headSize: 76, textSize: 32, lines: ['This must never', 'happen again.'], hiLine: 0, hiK: tween(u, ag - 0.7, ag), rot: -0.02, at: 0, enter: 'slap' });
+        v.clipping(ctx, W / 2, 880, 780, 680, { kind: 'ledger', masthead: 'Headquarters', date: 'ORDER', headline: 'No more\ntruces', headSize: 76, textSize: 32, lines: ['This must never', 'happen again.'], hiLine: 0, hiK: tween(u, ag - 0.7, ag), rot: -0.02, at: 0, enter: 'slap' });
         k.stamp(ctx, 'ORDER', 800, 1060, 80, tween(u, 0.4, 0.7), -0.15, v.VP.red);
       } },
     ],

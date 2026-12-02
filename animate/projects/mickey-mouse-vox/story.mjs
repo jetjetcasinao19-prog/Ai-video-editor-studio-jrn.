@@ -153,7 +153,7 @@ export const scenes = [
       v.board(ctx, 'kraft');
       ANIM.forEach((a, i) => {
         const x = 170 + i * 250 + tween(u, le + i * 0.12, le + 1.1 + i * 0.12, ease.inCubic) * 900;
-        v.cutout(ctx, x, 1200, { w: 240, h: 560, ox: 120, oy: 540, at: an - 0.3 + i * 0.1, enter: 'up', border: 10 }, c => k.figure(c, 0, 0, { ...a, s: 1.5, face: 1, bob: Math.sin(S.t * 7 + i) * 4 }));
+        v.cutout(ctx, x, 1200, { w: 240, h: 560, ox: 120, oy: 540, at: i * 0.08, enter: 'up', border: 10 }, c => k.figure(c, 0, 0, { ...a, s: 1.5, face: 1, bob: Math.sin(S.t * 7 + i) * 4 }));
       });
       v.headline(ctx, 'His animators *leave*', W / 2, 480, 80, { at: le - 0.3 });
       v.arrow(ctx, 260, 1240, 860, 1240, tween(u, le, le + 0.6), v.VP.red, 10, 0);

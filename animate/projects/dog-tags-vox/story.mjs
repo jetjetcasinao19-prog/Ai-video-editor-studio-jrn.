@@ -172,7 +172,7 @@ export const scenes = [
       { at: 'offers', trans: 'stack', draw(ctx, u, S) {
         const { k, W, v } = S, ev = S.at('every');
         v.board(ctx, 'cream');
-        v.clipping(ctx, 380, 880, 560, 680, { kind: 'firman', masthead: 'A Proposal', date: 'NEW YORK · 1862', headline: 'ID discs', headSize: 56, textSize: 26, lines: ['A disc for every', 'soldier in the army.'], hiLine: 0, hiK: tween(u, ev - 0.2, ev + 0.4), rot: -0.03, at: 0, enter: 'slap' });
+        v.clipping(ctx, 380, 880, 560, 680, { kind: 'ledger', masthead: 'A Proposal', date: 'NEW YORK · 1862', headline: 'ID discs', headSize: 56, textSize: 26, lines: ['A disc for every', 'soldier in the army.'], hiLine: 0, hiK: tween(u, ev - 0.2, ev + 0.4), rot: -0.03, at: 0, enter: 'slap' });
         v.cutout(ctx, 820, 900, { w: 300, h: 300, at: 0.4, enter: 'pop', border: 10 }, c => disc(c, k, 120));
       } },
     ],
@@ -182,7 +182,7 @@ export const scenes = [
     draw(ctx, u, S) {
       const { k, W, v } = S, no = S.at('no.');
       v.board(ctx, 'grid');
-      v.clipping(ctx, W / 2, 880, 760, 640, { kind: 'firman', masthead: 'A Proposal', date: 'NEW YORK · 1862', headline: 'ID discs for\nevery soldier', headSize: 64, textSize: 30, lines: [], rot: 0.02, at: 0, enter: 'slap' });
+      v.clipping(ctx, W / 2, 880, 760, 640, { kind: 'ledger', masthead: 'A Proposal', date: 'NEW YORK · 1862', headline: 'ID discs for\nevery soldier', headSize: 64, textSize: 30, lines: [], rot: 0.02, at: 0, enter: 'slap' });
       k.stamp(ctx, 'REJECTED', W / 2, 960, 100, tween(u, no - 0.1, no + 0.2), -0.15, v.VP.red);
       v.label(ctx, 'THE WAR DEPARTMENT', W / 2, 500, W / 2, 560, tween(u, 0.1, 0.5), { mono: true, size: 32, color: v.VP.red });
     },
@@ -199,7 +199,7 @@ export const scenes = [
       { at: 'U.S.', trans: 'stack', source: 'General Orders No. 204, 20 Dec 1906', draw(ctx, u, S) {
         const { k, W, v } = S, al = S.at('aluminum');
         v.board(ctx, 'cream');
-        v.clipping(ctx, 400, 860, 600, 700, { kind: 'firman', masthead: 'U.S. Army', date: '20 DEC 1906', headline: 'General\nOrders\nNo. 204', headSize: 56, textSize: 26, lines: ['An aluminum disc for', 'every soldier.'], hiLine: 0, hiK: tween(u, al - 0.2, al + 0.4), rot: -0.02, at: 0, enter: 'slap' });
+        v.clipping(ctx, 400, 860, 600, 700, { kind: 'ledger', masthead: 'U.S. Army', date: '20 DEC 1906', headline: 'General\nOrders\nNo. 204', headSize: 56, textSize: 26, lines: ['An aluminum disc for', 'every soldier.'], hiLine: 0, hiK: tween(u, al - 0.2, al + 0.4), rot: -0.02, at: 0, enter: 'slap' });
         v.cutout(ctx, 830, 900, { w: 300, h: 300, at: al - 0.3, enter: 'pop', border: 10 }, c => disc(c, k, 120));
       } },
     ],

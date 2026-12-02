@@ -195,7 +195,7 @@ export const scenes = [
       const { k, W, v } = S, ce = S.at('cents'), ch = S.at('chicken');
       v.board(ctx, 'kraft');
       v.counter(ctx, W / 2, 360, 0, 4, tween(u, ce - 0.3, ce + 0.4), { size: 260, prefix: '≈', suffix: '¢', label: 'per chicken sold' });
-      v.cutout(ctx, W / 2, 900, { w: 400, h: 300, at: ch - 0.2, enter: 'pop', border: 10 }, c => { for (let i = 0; i < 3; i++) k.drumstick(c, -100 + i * 100, 0, 1.6, i * 0.4); });
+      v.cutout(ctx, W / 2, 900, { w: 400, h: 300, at: 0, enter: 'pop', border: 10 }, c => { for (let i = 0; i < 3; i++) k.drumstick(c, -100 + i * 100, 0, 1.6, i * 0.4); });
       S.fx.burst(ctx, u, ce, W / 2, 500, { kind: 'coins', n: 12 });
     },
   },

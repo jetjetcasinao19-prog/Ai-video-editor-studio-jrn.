@@ -225,7 +225,7 @@ export const scenes = [
     draw(ctx, u, S) {
       const { k, W, v } = S, wo = S.at('woman'), pe = S.at('pen');
       v.board(ctx, 'slate');
-      v.cutout(ctx, 300, 1080, { w: 420, h: 780, ox: 210, oy: 760, at: wo - 0.3, enter: 'up', border: 12 }, c => k.figure(c, 0, 0, { ...SARAH, s: 2.05, armF: [1.6, 0.4], mood: 'happy', look: 0.3 }));
+      v.cutout(ctx, 300, 1080, { w: 420, h: 780, ox: 210, oy: 760, at: 0, enter: 'up', border: 12 }, c => k.figure(c, 0, 0, { ...SARAH, s: 2.05, armF: [1.6, 0.4], mood: 'happy', look: 0.3 }));
       v.cutout(ctx, 740, 600, { w: 300, h: 480, at: pe - 0.2, enter: 'slap', border: 10, rot: 0.3 }, c => k.quill(c, 0, 0, 3.2, 0, 0.6));
       v.headline(ctx, '1 woman. 1 *pen*.', W / 2, 180, 80, { at: wo, color: v.VP.cream, accentColor: v.VP.ink, hiBlend: 'source-over' });
     },
