@@ -102,7 +102,7 @@ export async function contactSheet(dir, out, { cols = 5, scale = 0.25, times } =
 // ---------- full render ----------
 export async function render(dir, { out, build, workers = Math.max(1, os.cpus().length), from = 0, to = null, crf = 18, log = console.log } = {}) {
   const project = await loadProject(dir);
-  const { meta, story, words } = project;
+  const { meta, story, words, style } = project;
   const problems = checkStory(meta, story.scenes, words);
   if (problems.length) throw new Error('story problems:\n - ' + problems.join('\n - '));
   logRetention(project, log);
@@ -138,6 +138,7 @@ export async function render(dir, { out, build, workers = Math.max(1, os.cpus().
     voice: path.join(project.dir, meta.voice), duration: meta.duration,
     start: from, end: to ?? meta.duration,
     music: story.music || null, sfx: allSfx(project), space: story.space || meta.space || null, out: path.join(build, 'mix.wav'),
+    ambience: story.ambience || (style.ambience ? style.ambience(project) : null) || null, // the sound of each place (CINEMA 2)
   };
   fs.writeFileSync(path.join(build, 'cues.json'), JSON.stringify(cues, null, 1));
   run('python3', ['-I', path.join(HERE, 'audio.py'), path.join(build, 'cues.json')]);

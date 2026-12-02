@@ -15,6 +15,14 @@
 //   harbor    a quay at dusk, galleys on the water, a skyline of domes
 //   camp      an army camp at night: tents, a campfire
 //   room      a plain room (any era): walls, a window with light, a table
+//   lab       an old laboratory: glassware, coloured liquids, bottle shelves, a flame, steam
+//   ward      a long 1800s hospital ward: iron beds, tall bright windows
+//   theater   a surgical amphitheatre: tiers of onlookers round the table, a skylight
+//   forum     a Roman forum: temple front, colonnades, the speakers' platform
+//   battlefield two armies in ranks with spears and banners, smoke, embers
+//   workshop  an inventor's workshop: workbench, pegboard of tools, hanging lamp
+//   city      a terrace over the Bosphorus at dusk: domes, minarets, galleys
+// Each set has `amb` — the ambience bed the soundtrack lays under it.
 //
 // set(name, w, o) → { cam: suggested move options, light, rays, dust }
 import { clamp, lerp, rng, TAU } from '../../lib/core.mjs';
@@ -66,6 +74,27 @@ export const TEX = {
   books: () => texture('books', 512, 256, (c, w, h) => {
     c.fillStyle = '#3a2416'; c.fillRect(0, 0, w, h); const R = rng(9), cols = ['#8e2414', '#20408f', '#3d6b4f', '#6a4a7a', '#c9a227', '#7a4a2a', '#2a9c93'];
     for (const row of [0, 1]) { let x = 6; while (x < w - 10) { const bw = 14 + R() * 18, bh = 90 + R() * 26; c.fillStyle = cols[Math.floor(R() * cols.length)]; c.fillRect(x, row * 128 + 120 - bh, bw, bh); c.fillStyle = 'rgba(236,213,122,0.7)'; c.fillRect(x + 2, row * 128 + 120 - bh + 12, bw - 4, 3); x += bw + 2; } c.fillStyle = '#5a3a22'; c.fillRect(0, row * 128 + 120, w, 8); }
+  }),
+  bottles: () => texture('bottles', 512, 256, (c, w, h) => {
+    c.fillStyle = '#3a2416'; c.fillRect(0, 0, w, h); const R = rng(31), cols = ['#2a9c93', '#c9a227', '#8e2414', '#3d6b4f', '#20408f', '#d8cdb8', '#7a4a7a'];
+    for (const row of [0, 1]) { c.fillStyle = '#5a3a22'; c.fillRect(0, row * 128 + 118, w, 10); let x = 8; while (x < w - 20) { const bw = 16 + R() * 20, bh = 40 + R() * 56, col = cols[Math.floor(R() * cols.length)];
+      c.fillStyle = col; c.globalAlpha = 0.85; c.beginPath(); c.roundRect(x, row * 128 + 118 - bh, bw, bh, 5); c.fill(); c.fillRect(x + bw * 0.3, row * 128 + 118 - bh - 12, bw * 0.4, 14); c.globalAlpha = 1;
+      c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(x + 3, row * 128 + 118 - bh + 6, 3, bh - 14); c.fillStyle = '#efe2c0'; c.fillRect(x + 2, row * 128 + 118 - bh * 0.55, bw - 4, 10); x += bw + 6 + R() * 8; } }
+  }),
+  pegboard: () => texture('pegboard', 512, 256, (c, w, h) => {
+    c.fillStyle = '#9a7a52'; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(40,24,10,0.5)'; for (let y = 12; y < h; y += 24) for (let x = 12; x < w; x += 24) { c.beginPath(); c.arc(x, y, 2.4, 0, TAU); c.fill(); }
+    c.strokeStyle = '#2a2220'; c.lineCap = 'round';
+    for (const [x, y, l, a, lw] of [[60, 40, 120, 0.2, 9], [150, 30, 100, 1.5, 7], [240, 50, 140, 1.2, 6], [330, 40, 110, 1.57, 10], [420, 60, 120, 0.9, 8], [90, 160, 90, 1.57, 6], [200, 150, 120, 0.4, 5], [380, 170, 80, 1.57, 12]]) { c.lineWidth = lw; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l * 0.2, y + Math.sin(a) * l); c.stroke(); }
+    c.strokeStyle = '#6a6a6a'; c.lineWidth = 6; for (const [x, y, r] of [[470, 190, 30], [300, 200, 22]]) { c.beginPath(); c.arc(x, y, r, 0, TAU); c.stroke(); for (let i = 0; i < 10; i++) { const a = i / 10 * TAU; c.beginPath(); c.moveTo(x + Math.cos(a) * r, y + Math.sin(a) * r); c.lineTo(x + Math.cos(a) * (r + 8), y + Math.sin(a) * (r + 8)); c.stroke(); } }
+  }),
+  checker: () => texture('checker', 256, 256, (c, w, h) => { for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { c.fillStyle = (x + y) % 2 ? '#4a3c30' : '#cbbda4'; c.fillRect(x * 64, y * 64, 64, 64); } }),
+  paving: () => texture('paving', 256, 256, (c, w, h) => {
+    c.fillStyle = '#b8a888'; c.fillRect(0, 0, w, h); const R = rng(12);
+    for (let y = 0; y < h; y += 64) for (let x = (y / 64) % 2 ? -48 : 0; x < w; x += 96) { c.fillStyle = `rgb(${190 + R() * 25},${175 + R() * 22},${145 + R() * 20})`; c.fillRect(x + 2, y + 2, 92, 60); }
+  }),
+  brick: () => texture('brick', 256, 256, (c, w, h) => {
+    c.fillStyle = '#6a4a3a'; c.fillRect(0, 0, w, h); const R = rng(14);
+    for (let y = 0; y < h; y += 32) for (let x = (y / 32) % 2 ? -32 : 0; x < w; x += 64) { c.fillStyle = `rgb(${150 + R() * 30},${80 + R() * 20},${60 + R() * 15})`; c.fillRect(x + 2, y + 2, 60, 28); }
   }),
   canvasCloth: () => texture('cloth', 128, 128, (c, w, h) => { c.fillStyle = '#e8dcc0'; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(120,90,50,0.25)'; for (let i = 0; i < w; i += 6) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i, h); c.stroke(); } }),
 };
@@ -123,8 +152,23 @@ export function table(w, x, z, wid, dep, h = 0.92, o = {}) {
 }
 
 // ---------- the sets ----------
+// a flask / bottle of coloured liquid (glows a little)
+export function flask(w, x, y, z, color = '#2a9c93', s = 1) {
+  w.cyl([x, y, z], 0.07 * s, 0.14 * s, color, { n: 8, emit: 0.35, ink: 0.3 });
+  w.cone([x, y + 0.14 * s, z], 0.07 * s, 0.12 * s, '#d8e8e8', { n: 8, ink: 0.3 });
+  w.cyl([x, y + 0.24 * s, z], 0.02 * s, 0.08 * s, '#d8e8e8', { n: 6, ink: 0.3 });
+}
+// a hospital bed (iron frame, white sheet, pillow): x, z, facing +x (head at -x)
+export function bed(w, x, z, o = {}) {
+  const hd = o.flip ? 1 : -1; // the head end: -1 = left (−x), 1 = right (+x)
+  w.box([x, 0, z], [2.0, 0.5, 0.95], '#2a2a2a', { ink: 0.4 });
+  w.box([x, 0.5, z], [1.95, 0.14, 0.92], o.sheet || '#efeae0', { ink: 0.3, top: '#f6f2ea' });
+  w.box([x + hd * 0.75, 0.64, z], [0.4, 0.12, 0.6], '#fbf8f2', { ink: 0.3 });
+  w.box([x + hd * 1.0, 0, z], [0.05, 1.0, 0.95], '#2a2a2a', { ink: 0.3 });
+}
+
 export const SETS = {
-  divan: { light: 'interior', build(w, o = {}, S) {
+  divan: { amb: 'palace', light: 'interior', build(w, o = {}, S) {
     w.ground(-7, -6, 7, 8, '#e8e0d0', { tiles: 10, tex: TEX.marble() });
     w.card([0, 0.012, 0.6], [3.2, 4.6], TEX.carpet(), { pitch: Math.PI / 2, ink: 0.25, color: '#8e2414' });
     // back wall: tiled dado, plaster above, three arches with bright windows behind
@@ -148,7 +192,7 @@ export const SETS = {
     w.spot('center', [0, 0, 0.6]).spot('left', [-0.7, 0, 0.8]).spot('right', [0.7, 0, 0.8]).spot('throne', [0, 0.42, -2.9]).spot('back', [0, 0, -2.2]).spot('front', [0, 0, 2.2]);
     return { cam: { target: [0, 1.3, 0], dist: 6.5, height: 0.4, fov: 40 }, rays: { from: [0, 3, -5.6], strength: 0.55 }, dust: 0.8 };
   } },
-  street: { light: 'dusk', build(w, o = {}, S) {
+  street: { amb: 'street', light: 'dusk', build(w, o = {}, S) {
     const t = S ? S.t : 0, lit = o.lit ?? 0.6;
     w.ground(-4, -40, 4, 10, '#7a6a5a', { tiles: 6, tex: TEX.cobble() });
     w.ground(-30, -60, -4, 10, '#6a5a4a', { tiles: 4 }); w.ground(4, -60, 30, 10, '#6a5a4a', { tiles: 4 });
@@ -163,7 +207,7 @@ export const SETS = {
     w.spot('center', [0, 0, 0]).spot('left', [-0.7, 0, 0.3]).spot('right', [0.7, 0, 0.1]).spot('far', [0, 0, -8]);
     return { cam: { target: [0, 1.4, -2], dist: 7, height: 0.3, fov: 42 }, rays: false, dust: 0.3 };
   } },
-  study: { light: 'interior', build(w, o = {}, S) {
+  study: { amb: 'room', light: 'interior', build(w, o = {}, S) {
     w.ground(-6, -5, 6, 6, '#6e4224', { tiles: 8, tex: TEX.planks() });
     w.box([0, 0, -3.6], [12, 5, 0.3], '#d9c7a4', { frontTex: TEX.plaster(), ink: 0.2 });
     // shelves of books on the back wall
@@ -180,7 +224,7 @@ export const SETS = {
     w.spot('desk', [0, h, 0]).spot('behind', [0, 0, -1.3]).spot('left', [-0.9, 0, 1.2]).spot('right', [0.9, 0, 1.2]);
     return { cam: { target: [0, h + 0.1, 0], dist: 3.2, height: 1.4, fov: 40 }, rays: { from: [0, 3.2, -3.6], strength: 0.45 }, dust: 0.9 };
   } },
-  maproom: { light: 'candle', build(w, o = {}, S) {
+  maproom: { amb: 'candle', light: 'candle', build(w, o = {}, S) {
     w.ground(-6, -6, 6, 6, '#3a2416', { tiles: 8, tex: TEX.planks() });
     const h = table(w, 0, 0, 4.2, 3.0, 0.95, { color: '#5a3420' });
     if (o.mapTex) w.card([0, h + 0.006, 0], [4.0, 2.8], o.mapTex, { pitch: Math.PI / 2, ink: 0.2 });
@@ -191,7 +235,7 @@ export const SETS = {
     w.spot('north', [0, 0, -2.2]).spot('south', [0, 0, 2.2]).spot('west', [-2.8, 0, 0]).spot('east', [2.8, 0, 0]);
     return { cam: { target: [0, h, 0], dist: 4.2, height: 2.6, fov: 40 }, rays: false, dust: 0.5 };
   } },
-  landscape: { light: 'golden', build(w, o = {}, S) {
+  landscape: { amb: 'country', light: 'golden', build(w, o = {}, S) {
     const R = rng(o.seed || 21), hf = (x, z) => { const far = clamp((-z - 6) / 40), flat = clamp((Math.hypot(x, z) - 4) / 8); return (Math.sin(x * 0.18 + 1) * 1.2 + Math.sin(z * 0.23) * 0.9 + Math.sin((x + z) * 0.11) * 1.4) * (0.25 + far * 1.6) * (o.hills ?? 1) * flat; }; // the stage (≈4 m round the centre) stays flat
     const river = o.river ? (x, z) => Math.abs(x - Math.sin(z * 0.12) * 3 - (o.riverX ?? 4)) < 0.9 : () => false;
     w.terrain(-36, -60, 36, 14, o.n ?? 26, (x, z) => (river(x, z) ? -0.15 : Math.max(0, hf(x, z))), (x, z, y) => (river(x, z) ? [70, 110, 140] : y > 2.5 ? [150, 150, 110] : ((Math.floor(x / 6) + Math.floor(z / 6)) % 2 ? [156, 180, 108] : [196, 176, 98])), { ink: 0 });
@@ -201,7 +245,7 @@ export const SETS = {
     w.height = (x, z) => Math.max(0, hf(x, z));
     return { cam: { target: [0, 1.4, -2], dist: 9, height: 1.2, fov: 42 }, rays: false, dust: 0.2, sun: true };
   } },
-  harbor: { light: 'dusk', build(w, o = {}, S) {
+  harbor: { amb: 'sea', light: 'dusk', build(w, o = {}, S) {
     const t = S ? S.t : 0;
     w.ground(-30, -6, 30, 8, '#8a7a62', { tiles: 6 });
     for (let i = 0; i < 14; i++) for (let j = 0; j < 4; j++) { const z0 = -6 - j * 12, z1 = z0 - 12, x0 = -42 + i * 6; const sh = Math.sin(t * 1.3 + i * 0.7 + j) * 0.5 + 0.5; w.poly([[x0, -0.2, z0], [x0 + 6, -0.2, z0], [x0 + 6, -0.2, z1], [x0, -0.2, z1]], [60 + sh * 18, 92 + sh * 18, 120 + sh * 20], { ground: true, ink: 0 }); }
@@ -213,7 +257,7 @@ export const SETS = {
     w.spot('center', [0, 0, -3]).spot('left', [-0.7, 0, -2.8]).spot('right', [0.7, 0, -2.8]);
     return { cam: { target: [0, 1.4, -6], dist: 8, height: 0.6, fov: 42 }, rays: false, dust: 0.15 };
   } },
-  camp: { light: 'night', build(w, o = {}, S) {
+  camp: { amb: 'night', light: 'night', build(w, o = {}, S) {
     w.ground(-30, -40, 30, 12, '#3e4a34', { tiles: 8 });
     const R = rng(o.seed || 13);
     for (let i = 0; i < 10; i++) { const x = [-7, -3.6, 3.6, 7][i % 4] + (R() - 0.5) * 1.5, z = -6.5 - Math.floor(i / 4) * 6 - (R() * 2); w.cone([x, 0, z], 1.5, 2.3, i % 2 ? '#d8cdb0' : '#c8b890', { n: 6, ink: 0.3 }); }
@@ -223,7 +267,121 @@ export const SETS = {
     w.spot('fireL', [-0.65, 0, -0.35]).spot('fireR', [0.65, 0, -0.35]).spot('fire', [0, 0, 0]).spot('back', [0, 0, -1.8]);
     return { cam: { target: [0, 1.0, 0], dist: 5.5, height: 0.5, fov: 40 }, rays: false, dust: 0.4, stars: true };
   } },
-  room: { light: 'interior', build(w, o = {}, S) {
+  // ---- CINEMA 2 sets ----
+  // lab: an old laboratory — benches of glassware with coloured liquids, shelves of bottles, a flame, steam
+  lab: { light: 'interior', amb: 'lab', build(w, o = {}, S) {
+    w.ground(-6, -5, 6, 6, '#4a3a2e', { tiles: 8, tex: TEX.checker() });
+    w.box([0, 0, -3.6], [12, 5, 0.3], '#c8b08a', { frontTex: TEX.plaster(), ink: 0.2 });
+    for (const sx of [-2.4, 2.4]) w.box([sx, 0.4, -3.3], [2.8, 2.8, 0.45], '#3a2416', { frontTex: TEX.bottles(), ink: 0.4 });
+    w.poly([[-0.7, 1.7, -3.43], [0.7, 1.7, -3.43], [0.7, 3.5, -3.43], [0, 3.95, -3.43], [-0.7, 3.5, -3.43]], '#e8f0ff', { emit: 1, ink: 0.5 });
+    const h = table(w, 0, -0.2, 3.0, 1.2, 0.95, { color: '#5a3420' });
+    const R = rng(o.seed || 17), cols = ['#2a9c93', '#c9a227', '#8e2414', '#3d6b4f', '#7a4a7a'];
+    for (let i = 0; i < 7; i++) flask(w, -1.3 + i * 0.42 + (R() - 0.5) * 0.08, h, -0.45 + (R() - 0.5) * 0.3, cols[i % 5], 0.9 + R() * 0.5);
+    // a microscope and a flame
+    w.box([0.95, h, 0.1], [0.18, 0.04, 0.22], '#2a2a2a', { ink: 0.4 }); w.cyl([0.95, h + 0.04, 0.05], 0.03, 0.32, '#3a3a3a', { n: 6 }); w.cyl([0.95, h + 0.3, 0.1], 0.045, 0.12, '#c9a227', { n: 6 });
+    w.cyl([-0.9, h, 0.15], 0.05, 0.08, '#6a6a6a', { n: 6 }); w.lamp([-0.9, h + 0.16, 0.15], '#6ab0ff', { i: 0.9, r: 2.2, size: 0.3, bodySize: 0.035, flame: true });
+    w.smoke([-0.4, h + 0.35, -0.45], { color: '#e8e0d8', size: 0.25, rise: 1.4, alpha: 0.25, rate: 0.25 });
+    w.lamp([0, 3.4, 0.4], '#ffcf8a', { i: 1.2, r: 4, size: 0.5, bodySize: 0.07 });
+    w.spot('bench', [0, h, -0.2]).spot('behind', [0, 0, -1.4]).spot('center', [0, 0, 0.9]).spot('left', [-0.75, 0, 0.9]).spot('right', [0.75, 0, 0.9]);
+    return { cam: { target: [0, 1.25, 0.2], dist: 4.6, height: 0.5, fov: 40 }, rays: { from: [0, 3.3, -3.6], strength: 0.4 }, dust: 0.7, flare: 0.6 };
+  } },
+  // ward: a long 1800s hospital ward — two rows of iron beds, tall bright windows, a lamp
+  ward: { light: 'day', amb: 'ward', build(w, o = {}, S) {
+    w.ground(-5, -24, 5, 6, '#7a6a56', { tiles: 6, tex: TEX.planks() });
+    for (const sx of [-1, 1]) {
+      w.box([sx * 3.3, 0, -9], [0.3, 5, 30], '#a9b09a', { ink: 0.2 });
+      for (let i = 0; i < 7; i++) {
+        const z = 3 - i * 3.4; bed(w, sx * 2.1, z, { flip: sx > 0, sheet: i % 3 === 1 ? '#e8e2d2' : undefined });
+        w.poly([[-sx * 3.13, 1.5, z + 0.7 * sx], [-sx * 3.13, 1.5, z - 0.7 * sx], [-sx * 3.13, 4.0, z - 0.7 * sx], [-sx * 3.13, 4.0, z + 0.7 * sx]].map(p => [-p[0], p[1], p[2]]), '#f4f8ff', { emit: 1, ink: 0.4, double: true });
+        if (sx < 0) w.lamp([-2.6, 2.7, z], '#eef4ff', { i: 0.45, r: 3, glow: true, size: 0.8, body: false, flick: 0 });
+      }
+    }
+    w.box([0, 4.9, -9], [6.9, 0.2, 30], '#9a9a88', { ink: 0.1 });
+    w.lamp([0, 3.8, 1], '#ffd08a', { i: 0.8, r: 3.5, size: 0.4, bodySize: 0.06 });
+    w.spot('center', [0, 0, 0.5]).spot('left', [-0.7, 0, 0.6]).spot('right', [0.7, 0, 0.6]).spot('bedL', [-2.1, 0.64, -0.4]).spot('bedR', [2.1, 0.64, -0.4]).spot('far', [0, 0, -8]);
+    return { cam: { target: [0, 1.3, -1.5], dist: 6.5, height: 0.4, fov: 42 }, rays: { from: [-4.2, 3.5, -2], strength: 0.5 }, dust: 0.6 };
+  } },
+  // theater: a surgical amphitheatre under a skylight dome — tiers of benches rising round the operating table
+  theater: { light: 'interior', amb: 'theater', build(w, o = {}, S) {
+    w.ground(-9, -9, 9, 6, '#7a6a5a', { tiles: 8, tex: TEX.planks() });
+    const tiers = o.tiers ?? 5;
+    for (let j = 0; j < tiers; j++) {
+      const r = 3.4 + j * 0.9, y = j * 0.5, n = 11;
+      for (let i = 0; i < n; i++) { const a0 = Math.PI * (1 + i / n), a1 = Math.PI * (1 + (i + 1) / n), am = (a0 + a1) / 2; w.box([Math.cos(am) * r, 0, Math.sin(am) * r - 0.5], [r * Math.PI / n + 0.05, y + 0.45, 0.85], j % 2 ? '#7a4a2a' : '#6a4024', { rotY: -am - Math.PI / 2, ink: 0.3, top: '#8a5a36' }); }
+    }
+    w.cyl([0, 0, -0.6], 0.25, 0.75, '#5a3420', { n: 8 }); w.box([0, 0.75, -0.6], [2.0, 0.12, 0.8], '#8a5a36', { ink: 0.4, top: '#efe6d6' });
+    w.cyl([0, 7.2, -1.5], 3.0, 0.1, '#fff4dc', { n: 16, emit: 1 }); w.lamp([0, 6.6, -1.2], '#fff0d0', { i: 1.6, r: 7, size: 1.6, body: false, flick: 0 });
+    if (o.audience !== false) {
+      const R = rng(o.seed || 9);
+      w.crowd({ n: o.audience ?? 14, seed: 11, center: [0, -5.2], size: [7.5, 1.2], h: 1.7, draw: (c, f) => kit.figure(c, 0, 0, { robe: ['#2a2a2a', '#3a3a4a', '#4a3a2a'][f.i % 3], inner: '#efe6d6', hat: ['shorthair', 'bald', 'stovepipe'][f.i % 3], hatColor: '#2a2420', beard: f.i % 3 ? 'none' : 'short', s: 1, look: Math.sin(f.phase) * 0.3, blink: f.blink }), height: (x, z) => clamp((Math.hypot(x, z + 0.5) - 3.4) / 0.9, 0, tiers - 1) * 0.5 + 0.45 });
+    }
+    w.spot('center', [0, 0, 0.7]).spot('table', [0, 0.87, -0.6]).spot('surgeon', [0, 0, -1.3]).spot('left', [-0.8, 0, 0.4]).spot('right', [0.8, 0, 0.4]);
+    return { cam: { target: [0, 1.4, -0.6], dist: 6.2, height: 0.9, fov: 44 }, rays: { from: [0, 7, -1.5], strength: 0.6 }, dust: 0.8 };
+  } },
+  // forum: a Roman forum — a temple front with columns and a pediment, colonnades, a speaker's platform
+  forum: { light: 'golden', amb: 'street', build(w, o = {}, S) {
+    w.ground(-14, -22, 14, 8, '#c8b898', { tiles: 8, tex: TEX.paving() });
+    const tz = -11, cw = '#e8dcc4';
+    for (let i = 0; i < 4; i++) w.box([0, i * 0.3, tz + 2.4 - i * 0.5], [10 - i * 0.3, 0.3, 4], '#d8ccb4', { ink: 0.2 });
+    for (let i = 0; i < 6; i++) w.cyl([-4 + i * 1.6, 1.2, tz + 1.0], 0.32, 5.6, cw, { n: 12 });
+    w.box([0, 6.8, tz + 0.4], [10.2, 0.8, 2.6], '#e2d6be', { ink: 0.25 });
+    w.poly([[-5.1, 7.6, tz + 1.72], [5.1, 7.6, tz + 1.72], [0, 9.6, tz + 1.72]], '#ddd0b6', { ink: 0.4 });
+    w.box([0, 1.2, tz - 0.8], [9.6, 5.6, 0.4], '#cdbd9f', { ink: 0.2 });
+    for (const sx of [-1, 1]) for (let i = 0; i < 5; i++) w.cyl([sx * 6.5, 0, -6 + i * 2.6], 0.26, 4.6, cw, { n: 10 });
+    for (const sx of [-1, 1]) w.box([sx * 6.5, 4.6, 0], [0.9, 0.5, 13.5], '#e2d6be', { ink: 0.2 });
+    w.box([0, 0, -2.6], [3.2, 0.6, 1.6], '#cdbd9f', { ink: 0.3, top: '#ddd0b6' }); // the rostra
+    w.box([3.6, 0, -4.2], [0.9, 1.4, 0.9], '#d8ccb4', { ink: 0.3 }); // a statue plinth
+    w.spot('center', [0, 0, 0.4]).spot('left', [-0.7, 0, 0.5]).spot('right', [0.7, 0, 0.5]).spot('rostra', [0, 0.6, -2.6]).spot('plinth', [3.6, 1.4, -4.2]);
+    return { cam: { target: [0, 1.5, -1], dist: 7.5, height: 0.6, fov: 42 }, rays: false, dust: 0.3, sun: true, flare: 0.5 };
+  } },
+  // battlefield: an open field with two armies in ranks, banners, smoke drifting, embers
+  battlefield: { light: 'dusk', amb: 'battle', build(w, o = {}, S) {
+    const hf = (x, z) => Math.max(0, (Math.sin(x * 0.15) * 0.8 + Math.sin(z * 0.2 + 1) * 0.6) * clamp((Math.hypot(x, z) - 6) / 10));
+    w.terrain(-40, -60, 40, 12, 22, hf, (x, z, y) => (y > 1.2 ? [120, 116, 84] : [104, 112, 70]), { ink: 0 });
+    for (let i = 0; i < 8; i++) { const a = -0.8 + i * 0.23; w.cone([Math.sin(a) * 80, -2, -Math.cos(a) * 80], 16, 18, '#7a7488', { n: 6, ink: 0.05 }); }
+    const armies = o.armies ?? [{ center: [-4.5, -9], size: [5, 3], n: 24, robe: '#9a2a1e', hat: 'greekhelm', crest: '#c4371f' }, { center: [4.5, -11], size: [5, 3], n: 24, robe: '#20408f', hat: 'helmet', hatColor: '#5e6a44' }];
+    const t = S ? S.t : 0, mu = S ? S.u ?? 0 : 0; // the banners wave on the clock; the ranks march from the shot's start
+    armies.forEach((A, ai) => {
+      w.crowd({ grid: true, seed: 30 + ai, n: A.n, center: A.center, size: A.size, h: 1.7, height: hf, move: A.march ? (i, x, z) => [x + A.march[0] * mu, z + A.march[1] * mu] : null,
+        draw: (c, f) => kit.figure(c, 0, 0, { robe: A.robe, inner: '#b8a070', sash: '#5a3a1a', hat: A.hat, hatColor: A.hatColor || '#9a9a8a', crest: A.crest, face: A.face ?? (ai ? -1 : 1), walk: A.march ? t * 8 + f.phase : null, armF: [0.3, 0.2], blink: f.blink,
+          hold: (h) => { h.save(); h.rotate(-0.15); h.fillStyle = '#4a2a18'; h.fillRect(-2, -120, 4, 170); h.fillStyle = '#9a9a9a'; h.beginPath(); h.moveTo(-6, -120); h.lineTo(0, -142); h.lineTo(6, -120); h.fill(); h.restore(); } }) });
+      for (const bx of [-1.6, 1.6]) { const x = A.center[0] + bx, z = A.center[1] - A.size[1] / 2 - 0.5; w.cyl([x, hf(x, z), z], 0.03, 3.4, '#3a2416', { n: 5 }); w.card([x + (ai ? -0.35 : 0.35), hf(x, z) + 3.0, z], [0.7, 0.5], null, { color: A.robe, ink: 0.4, yaw: Math.sin(t * 3 + bx) * 0.3 }); }
+    });
+    if (o.smoke !== false) for (const [x, z] of [[-9, -16], [1, -20], [8, -14], [-2, -26]]) w.smoke([x, hf(x, z), z], { color: '#5a524a', size: 2.2, rise: 6, alpha: 0.35, n: 8, rate: 0.12, drift: [0.6, 0] });
+    w.spot('center', [0, 0, 0.5]).spot('left', [-0.7, 0, 0.6]).spot('right', [0.7, 0, 0.6]).spot('far', [0, 0, -8]);
+    w.height = hf;
+    return { cam: { target: [0, 1.4, -2], dist: 7.5, height: 0.8, fov: 44 }, rays: false, dust: 0.2, sun: true, weather: o.weather ?? { kind: 'embers', amount: 0.4, from: [0, 0.4, -6] } };
+  } },
+  // workshop: an inventor's workshop — a workbench, a pegboard of tools, gears, a hanging lamp
+  workshop: { light: 'interior', amb: 'workshop', build(w, o = {}, S) {
+    w.ground(-6, -5, 6, 6, '#5a4a3a', { tiles: 8, tex: TEX.planks() });
+    w.box([0, 0, -3.6], [12, 5, 0.3], '#8a6a52', { frontTex: TEX.brick(), ink: 0.2 });
+    w.box([0, 1.2, -3.42], [4.4, 1.8, 0.05], '#9a7a52', { frontTex: TEX.pegboard(), ink: 0.4 });
+    w.poly([[2.8, 1.6, -3.43], [4.4, 1.6, -3.43], [4.4, 3.4, -3.43], [2.8, 3.4, -3.43]], '#fff1c8', { emit: 1, ink: 0.5 });
+    const h = table(w, 0, -1.6, 4.0, 1.1, 0.95, { color: '#6a4424' });
+    w.box([-1.2, h, -1.6], [0.5, 0.25, 0.35], '#3a3a3a', { ink: 0.4 }); // a vice
+    w.cyl([1.1, h, -1.7], 0.18, 0.06, '#8a8a8a', { n: 12 }); w.cyl([1.45, h, -1.5], 0.12, 0.05, '#c9a227', { n: 10 });
+    w.cyl([0, 3.2, -0.4], 0.01, 1.4, '#2a2a2a', { n: 4 }); w.cone([0, 2.95, -0.4], 0.3, 0.25, '#2a4a3a', { n: 10, ink: 0.3 });
+    w.lamp([0, 2.9, -0.4], '#ffcf7a', { i: 1.8, r: 3.4, size: 0.45, bodySize: 0.06 });
+    w.spot('bench', [0, h, -1.6]).spot('behind', [0, 0, -2.55]).spot('center', [0, 0, 0.4]).spot('left', [-0.7, 0, 0.5]).spot('right', [0.7, 0, 0.5]);
+    return { cam: { target: [0, 1.3, -0.6], dist: 5.0, height: 0.4, fov: 40 }, rays: { from: [3.6, 3.2, -3.6], strength: 0.45 }, dust: 0.9 };
+  } },
+  // city: a terrace above the Bosphorus at dusk — a balustrade, the sea, a skyline of domes and minarets
+  city: { light: 'dusk', amb: 'city', build(w, o = {}, S) {
+    const t = S ? S.t : 0;
+    w.ground(-6, -2.2, 6, 4, '#a89878', { tiles: 6, tex: TEX.paving() });
+    for (let i = 0; i < 11; i++) w.cyl([-5 + i, 0, -2.0], 0.07, 0.9, '#d8ccb4', { n: 6 });
+    w.box([0, 0.9, -2.0], [11, 0.12, 0.3], '#e2d6be', { ink: 0.3 });
+    for (let i = 0; i < 16; i++) for (let j = 0; j < 5; j++) { const z0 = -2.2 - j * 14, x0 = -56 + i * 7; const sh = Math.sin(t * 1.1 + i * 0.9 + j * 1.3) * 0.5 + 0.5; w.poly([[x0, -1.2, z0], [x0 + 7, -1.2, z0], [x0 + 7, -1.2, z0 - 14], [x0, -1.2, z0 - 14]], [50 + sh * 20, 70 + sh * 20, 110 + sh * 30], { ink: 0, ground: true }); }
+    mosque(w, -14, -80, 1.6); mosque(w, 12, -92, 1.3); mosque(w, 34, -84, 1.0, { dome: '#7a8a96' });
+    const R = rng(5); for (let i = 0; i < 26; i++) { const x = -60 + i * 4.8, z = -74 - R() * 10; w.box([x, -1.2, z], [3.6, 2 + R() * 5, 3], ['#c98a4a', '#b8644a', '#d6b06a', '#9a8a7a'][i % 4], { ink: 0.05 }); if (R() < 0.5) w.lamp([x, 1 + R() * 3, z + 1.6], '#ffc46a', { i: 0.2, r: 2, size: 0.35, body: false }); }
+    galley(w, -8, -30, 1.4, t, {}); galley(w, 9, -44, 1.2, t, { sail: '#e0c89a' });
+    cypress(w, -4.6, -1.4, 3.6, 3); cypress(w, 4.8, -1.2, 3.2, 4);
+    w.lamp([-3.2, 1.9, -1.8], '#ffb24a', { i: 0.9, r: 3, size: 0.45 }); w.cyl([-3.2, 0, -1.8], 0.05, 1.85, '#2a1c12', { n: 5 });
+    w.spot('center', [0, 0, 0.4]).spot('left', [-0.7, 0, 0.5]).spot('right', [0.7, 0, 0.5]).spot('rail', [0, 0, -1.5]);
+    return { cam: { target: [0, 1.4, -1], dist: 5.5, height: 0.5, fov: 42 }, rays: false, dust: 0.2, sun: true, flare: 0.8 };
+  } },
+  room: { amb: 'room', light: 'interior', build(w, o = {}, S) {
     const wall = o.wall || '#d9c7a4';
     w.ground(-6, -5, 6, 6, o.floor || '#8a6a4a', { tiles: 8, tex: o.floorTex === false ? undefined : TEX.planks() });
     w.box([0, 0, -3.6], [12, 4.4, 0.3], wall, { frontTex: TEX.plaster(), ink: 0.2 });

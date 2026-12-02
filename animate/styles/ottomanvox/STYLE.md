@@ -244,3 +244,110 @@ S.d3.shot(ctx, {
   night/candle sets with one warm source look best.
 - All the Vox and retention rules still apply: B-roll hook with ≥ 3 cuts in
   the first 3 s, a new shot every 2–3 s, mark the key word, cite facts.
+
+## CINEMA 2 (Dec 2026) — characters that act, a camera director, sound of the place
+Everything in CINEMA still works; CINEMA 2 adds the tools that turn "stickers
+in a set" into a directed film. Reel with every tool, each one named on screen:
+`animate/demo/cinema-kit/`. Showcase short (the same voice as laconic-vox, re-made
+with these tools — compare the two): `animate/projects/laconic-cinema2/`
+(**copy it as the CINEMA 2 template**).
+
+### Actors that act: `who` + `perf` (`actor.mjs`)
+```js
+actors: [{ at: 'throne', who: PHILIP, h: 1.9, talk: true, perf: {
+  pose: 'hips', mood: 'angry',                                   // resting pose + face
+  gestures: [{ at: 'invade', pose: 'point', hold: 0.9 }, { at: 'will', pose: 'fist', shake: 1 }],
+  react: [{ at: 'If', kind: 'jump' }],                           // jump | pop | shake | nod | tremble | flinch | lean
+  walk: { to: 'center', at: 0.2, dur: 1.4 }, turn: [{ at: 'Sparta', face: -1 }],
+  enter: 'pop', enterAt: 'Alexander', look: 0.2, gaze: 0.3, hold: ctx => drawScroll(ctx),
+} }]
+```
+- `who` = the kit figure's options (robe, hat, beard…); `draw(c, f)` still works for custom figures.
+- **Times** everywhere: seconds from the shot start, a word (`'invade'`, prefix match), a RegExp, or `{ word, delay }`.
+- **Poses** (`S.d3.POSES`): idle, point, pointUp, pointBack, raise, fist, cheer, shrug, think, facepalm,
+  fold, hips, present, halt, wave, beg, hold, write, bow, kneel, cower, march, salute.
+  Gestures come in with a small overshoot, hold, and ease back to the resting pose.
+- **Faces** (`mood`): angry, determined, surprised, scared, sad, worried, smug, happy — brows, eye size,
+  pupils (`gaze`), resting mouth.
+- **Lip-sync**: `talk: true` (or `{ from, to }`) moves the mouth through real mouth shapes (open / wide /
+  round, teeth, tongue) letter by letter from the word timings — not a flapping jaw.
+- Every character breathes, shifts its weight and blinks on its own.
+- **Name cards**: `cards: [{ at: 'throne', name: 'Philip II', sub: 'King of Macedon', from: 'Philip', dur: 1.6 }]`
+  — the "this is…" beat: a taped cream tag, the name on highlighter, a red-pen arrow to the head.
+- **Crowds and armies**: `crowds: [{ center: [x, z], size: [w, d], n, who: i => ({…}), march: [dx, dz] }]`;
+  the battlefield set takes `armies: [{ center, size, n, robe, hat, face, march }]` (spears, banners).
+
+### The camera director (`move: 'kind'` or `move: { kind, … }`)
+| move | use it for |
+|---|---|
+| `whip` (`to: [x,y,z]`, `mid`) | swing from one character to another — a reaction, a reply |
+| `snap` (`snapAt`) | a punch-in on the word that matters |
+| `dollyzoom` | dread, a realisation — the world stretches behind the subject |
+| `arc` (`dutch: 0.1`) | tension, a plot; `dutch` tilts any move |
+| `fly` (`span`, `lift`) | the opening shot: fly in over the set to the subject |
+| `rise`, `crane`, `drop` | reveals: an army, a city, a map |
+| `parallax`, `track` | walking, travelling, a long row of things |
+| `handheld` (`shake`) | chaos, a chase, a messenger running |
+| `path` (`keys: [{ u, pos, target, fov }]`) | a designed camera path through the set (spline) |
+Plus `hits: ['word', 1.2]` (an impact jolt on the camera) and `flash: [{ at, amt, color }]`
+(lightning, cannon, a revelation). Fast moves get real **motion blur** automatically.
+
+### Sets (`sets3d.mjs`) — 15
+divan, street, study, maproom, landscape, harbor, camp, room, and new: **lab** (glassware, bottle shelves,
+blue flame, steam; spots `bench` = on the bench, `behind` = the person at it), **ward** (two rows of iron
+beds, bright windows), **theater** (surgical amphitheatre with an audience, `surgeon` spot behind the
+table), **forum** (temple, colonnades, `rostra`), **battlefield** (terrain, two armies, banners, smoke,
+embers), **workshop** (brick, pegboard, vice, gears, `behind` the bench), **city** (a terrace over the
+Bosphorus at dusk: mosques, galleys, cypresses, `rail`). Spots on a table or bench are for props — stand
+people at `behind`/`surgeon`.
+
+### Weather, lens, looks
+- `weather: 'rain' | 'snow' | 'ash' | 'embers' | 'sparks' | 'petals' | 'leaves' | 'fireflies'` or
+  `{ kind, amount, wind, from }` — rain darkens and pairs with `flash` for lightning.
+- `flare: 0..1.5` — anamorphic streaks and ghosts on the nearest lamps (and the sun when it is in frame).
+- `look: 'warm' | 'cold' | 'noir' | 'sepia' | 'bleach' | 'teal' | 'blood' | 'dream'` — a grade per shot:
+  teal for threats, blood for violence, sepia/noir for the past, dream for legends.
+- `bars: 0..1` — cinemascope letterbox for the big moment.
+- `smoke` in `build`: `w.smoke(pos, { color, size, rise })` (chimneys, cannon, incense).
+
+### 3D B-roll (in `build: w => …`)
+`w.title3d('1453', pos, { size, font, yaw })` a gilded plaque standing in the set ·
+`w.bars3d(base, values, { k, maxH })` a bar chart rising off a table · `w.route3d(pts, { k, color })` a
+glowing route growing across the ground or the map table — `S.d3.mapXZ([lon, lat], { center, span })`
+turns a place on the maproom's map into table coordinates · `w.frame(c, tex, { size })` a framed
+picture · `w.crowd(...)`.
+
+### Transitions — every one is a camera or a material
+`whippan` (horizontal whip with blur) · `zoomthrough` (fly into the old shot, out of the new) ·
+`archiris` (the next shot opens in an Ottoman pointed arch) · `cloudwipe` (Ottoman cloud bands roll
+across) · `inkwash` (an ink drop spreads into the next shot) · `smoke` (a gust of smoke) · `curtain`
+(palace curtains) · `flare` (a lens flare whites out the cut) — each with its own sound. Material ones
+(curtain, cloud, smoke, arch) keep a minimum length so they read even with fast cuts.
+
+### Sound: the place, the punches, the new effects
+- **Ambience** (automatic in the cinema layout): each set has a bed — palace hall, street, room clock,
+  candle, birds in the country, waves and gulls, crickets and fire at night, a bubbling lab, a ward, a
+  murmuring theatre, a battle, a workshop, a city — cross-faded between shots and dipped under the
+  voice. `scene.amb` overrides, `meta.ambience: false` turns it off, `meta.ambienceGain` (0.5).
+- **Punches**: `meta.punch: ['one', 'destroy', { word: 'if.', after: 25 }]` — a zoom kick on the
+  picture and a light hit under each punched word (the number, the name, the twist).
+- **New sfx**: `braam` (trailer brass), `subdrop`, `drumroll`, `drone` (dread), `horn` (herald / war horn),
+  `clash` (blades), `march` (an army), `gasp`, `cheer` (crowds), `gulls`, `birds`, `crackle` (fire),
+  `cloth`, `gust`, `airy`, `shimmer`.
+
+### The playbook: how a CINEMA 2 short beats the 2.5D history channels
+1. **Hook in 3 s, five shots**: fly-in → snap zoom on the antagonist → the object (letter, map) → the
+   setting → the punch word. Every shot a different move.
+2. **One action per line of the voice-over**: whenever a character is named they DO something on
+   that word (raise, point, present, bow). No character stands still for more than a second.
+3. **Name every person once** with a name card on the word their name is said.
+4. **Cut every 1.5–2.5 s**, but let the material transitions (arch, clouds, curtain) mark the chapter
+   turns; whip pans for "meanwhile / reply", zoom-through for "and then".
+5. **The camera tells the emotion**: dutch + teal for a threat, dolly zoom for dread, handheld for chaos,
+   rise for scale, snap for the punch.
+6. **Sound design in three layers**: the place (ambience), the actions (footsteps, cloth, clash, horn),
+   the drama (drone → drumroll → braam/subdrop on the payoff). Punch the payoff word.
+7. **Write the voice-over for it**: short sentences, one fact each, the twist held back to the last
+   2–3 s before the outro; read it with pauses where the picture needs a beat.
+8. **Keep it true**: illustration is fine (an army that "would" march), but say so in the story's
+   comment and never caption a guess as fact.

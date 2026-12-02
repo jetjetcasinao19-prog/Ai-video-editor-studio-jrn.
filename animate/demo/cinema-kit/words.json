@@ -1,0 +1,449 @@
+{
+ "words": [
+  {
+   "w": "Acting:",
+   "start": 0.05,
+   "end": 0.33
+  },
+  {
+   "w": "poses",
+   "start": 0.35,
+   "end": 0.63
+  },
+  {
+   "w": "and",
+   "start": 0.65,
+   "end": 0.93
+  },
+  {
+   "w": "gestures.",
+   "start": 0.95,
+   "end": 1.95
+  },
+  {
+   "w": "Faces:",
+   "start": 2.85,
+   "end": 3.13
+  },
+  {
+   "w": "eight",
+   "start": 3.15,
+   "end": 3.43
+  },
+  {
+   "w": "emotions.",
+   "start": 3.45,
+   "end": 4.75
+  },
+  {
+   "w": "Lip-sync",
+   "start": 5.45,
+   "end": 5.73
+  },
+  {
+   "w": "on",
+   "start": 5.75,
+   "end": 6.03
+  },
+  {
+   "w": "every",
+   "start": 6.05,
+   "end": 6.33
+  },
+  {
+   "w": "word.",
+   "start": 6.35,
+   "end": 7.35
+  },
+  {
+   "w": "Walk,",
+   "start": 8.05,
+   "end": 8.33
+  },
+  {
+   "w": "turn",
+   "start": 8.35,
+   "end": 8.63
+  },
+  {
+   "w": "and",
+   "start": 8.65,
+   "end": 8.93
+  },
+  {
+   "w": "react.",
+   "start": 8.95,
+   "end": 9.95
+  },
+  {
+   "w": "Name",
+   "start": 10.65,
+   "end": 10.93
+  },
+  {
+   "w": "card.",
+   "start": 10.95,
+   "end": 12.55
+  },
+  {
+   "w": "Camera:",
+   "start": 13.25,
+   "end": 13.53
+  },
+  {
+   "w": "whip",
+   "start": 13.55,
+   "end": 13.83
+  },
+  {
+   "w": "pan.",
+   "start": 13.85,
+   "end": 15.15
+  },
+  {
+   "w": "Camera:",
+   "start": 15.85,
+   "end": 16.13
+  },
+  {
+   "w": "dolly",
+   "start": 16.15,
+   "end": 16.43
+  },
+  {
+   "w": "zoom.",
+   "start": 16.45,
+   "end": 17.75
+  },
+  {
+   "w": "Camera:",
+   "start": 18.45,
+   "end": 18.73
+  },
+  {
+   "w": "snap",
+   "start": 18.75,
+   "end": 19.03
+  },
+  {
+   "w": "zoom.",
+   "start": 19.05,
+   "end": 20.35
+  },
+  {
+   "w": "Camera:",
+   "start": 21.05,
+   "end": 21.33
+  },
+  {
+   "w": "arc,",
+   "start": 21.35,
+   "end": 21.63
+  },
+  {
+   "w": "dutch",
+   "start": 21.65,
+   "end": 21.93
+  },
+  {
+   "w": "angle.",
+   "start": 21.95,
+   "end": 22.95
+  },
+  {
+   "w": "Camera:",
+   "start": 23.65,
+   "end": 23.93
+  },
+  {
+   "w": "fly-through.",
+   "start": 23.95,
+   "end": 25.55
+  },
+  {
+   "w": "Camera:",
+   "start": 26.25,
+   "end": 26.53
+  },
+  {
+   "w": "handheld.",
+   "start": 26.55,
+   "end": 28.15
+  },
+  {
+   "w": "Camera:",
+   "start": 28.85,
+   "end": 29.13
+  },
+  {
+   "w": "spline",
+   "start": 29.15,
+   "end": 29.43
+  },
+  {
+   "w": "path.",
+   "start": 29.45,
+   "end": 30.75
+  },
+  {
+   "w": "Set:",
+   "start": 31.45,
+   "end": 31.73
+  },
+  {
+   "w": "the",
+   "start": 31.75,
+   "end": 32.03
+  },
+  {
+   "w": "lab.",
+   "start": 32.05,
+   "end": 33.35
+  },
+  {
+   "w": "Set:",
+   "start": 34.05,
+   "end": 34.33
+  },
+  {
+   "w": "the",
+   "start": 34.35,
+   "end": 34.63
+  },
+  {
+   "w": "hospital",
+   "start": 34.65,
+   "end": 34.93
+  },
+  {
+   "w": "ward.",
+   "start": 34.95,
+   "end": 35.95
+  },
+  {
+   "w": "Set:",
+   "start": 36.65,
+   "end": 36.93
+  },
+  {
+   "w": "the",
+   "start": 36.95,
+   "end": 37.23
+  },
+  {
+   "w": "operating",
+   "start": 37.25,
+   "end": 37.53
+  },
+  {
+   "w": "theater.",
+   "start": 37.55,
+   "end": 38.55
+  },
+  {
+   "w": "Set:",
+   "start": 39.25,
+   "end": 39.53
+  },
+  {
+   "w": "the",
+   "start": 39.55,
+   "end": 39.83
+  },
+  {
+   "w": "Roman",
+   "start": 39.85,
+   "end": 40.13
+  },
+  {
+   "w": "forum.",
+   "start": 40.15,
+   "end": 41.15
+  },
+  {
+   "w": "Set:",
+   "start": 41.85,
+   "end": 42.13
+  },
+  {
+   "w": "the",
+   "start": 42.15,
+   "end": 42.43
+  },
+  {
+   "w": "battlefield.",
+   "start": 42.45,
+   "end": 43.75
+  },
+  {
+   "w": "Set:",
+   "start": 44.45,
+   "end": 44.73
+  },
+  {
+   "w": "the",
+   "start": 44.75,
+   "end": 45.03
+  },
+  {
+   "w": "workshop.",
+   "start": 45.05,
+   "end": 46.35
+  },
+  {
+   "w": "Set:",
+   "start": 47.05,
+   "end": 47.33
+  },
+  {
+   "w": "the",
+   "start": 47.35,
+   "end": 47.63
+  },
+  {
+   "w": "city",
+   "start": 47.65,
+   "end": 47.93
+  },
+  {
+   "w": "terrace.",
+   "start": 47.95,
+   "end": 48.95
+  },
+  {
+   "w": "Weather:",
+   "start": 49.65,
+   "end": 49.93
+  },
+  {
+   "w": "rain",
+   "start": 49.95,
+   "end": 50.23
+  },
+  {
+   "w": "and",
+   "start": 50.25,
+   "end": 50.53
+  },
+  {
+   "w": "lightning.",
+   "start": 50.55,
+   "end": 51.55
+  },
+  {
+   "w": "Weather:",
+   "start": 52.25,
+   "end": 52.53
+  },
+  {
+   "w": "snow.",
+   "start": 52.55,
+   "end": 54.15
+  },
+  {
+   "w": "Weather:",
+   "start": 54.85,
+   "end": 55.13
+  },
+  {
+   "w": "petals,",
+   "start": 55.15,
+   "end": 55.43
+  },
+  {
+   "w": "fireflies.",
+   "start": 55.45,
+   "end": 56.75
+  },
+  {
+   "w": "Looks:",
+   "start": 57.45,
+   "end": 57.73
+  },
+  {
+   "w": "noir,",
+   "start": 57.75,
+   "end": 58.03
+  },
+  {
+   "w": "sepia,",
+   "start": 58.05,
+   "end": 58.33
+  },
+  {
+   "w": "teal,",
+   "start": 58.35,
+   "end": 58.63
+  },
+  {
+   "w": "blood.",
+   "start": 58.65,
+   "end": 59.35
+  },
+  {
+   "w": "3D",
+   "start": 60.05,
+   "end": 60.33
+  },
+  {
+   "w": "title",
+   "start": 60.35,
+   "end": 60.63
+  },
+  {
+   "w": "plaque.",
+   "start": 60.65,
+   "end": 61.95
+  },
+  {
+   "w": "3D",
+   "start": 62.65,
+   "end": 62.93
+  },
+  {
+   "w": "bar",
+   "start": 62.95,
+   "end": 63.23
+  },
+  {
+   "w": "chart.",
+   "start": 63.25,
+   "end": 64.55
+  },
+  {
+   "w": "3D",
+   "start": 65.25,
+   "end": 65.53
+  },
+  {
+   "w": "route",
+   "start": 65.55,
+   "end": 65.83
+  },
+  {
+   "w": "map.",
+   "start": 65.85,
+   "end": 67.15
+  },
+  {
+   "w": "Lens",
+   "start": 67.85,
+   "end": 68.13
+  },
+  {
+   "w": "flare",
+   "start": 68.15,
+   "end": 68.43
+  },
+  {
+   "w": "and",
+   "start": 68.45,
+   "end": 68.73
+  },
+  {
+   "w": "letterbox.",
+   "start": 68.75,
+   "end": 69.75
+  }
+ ]
+}
