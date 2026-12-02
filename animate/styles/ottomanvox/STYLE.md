@@ -34,6 +34,67 @@ spoken word, and the progress bar is a dashed route with a galley sailing to
 the seal. The finish (`lib/finish.mjs` → `ottomanvox`): lighter line boil (a
 print, not traced ink), on twos, gold-leaf sheen, paper creases, film grain.
 
+## The hook: a B-roll montage (retention fix, Dec 2026)
+**Why:** YouTube Studio showed **84.2% of How it Started viewers swiping
+away** (15.8% stayed). The old opening was one picture held for 2.5 s. Now the
+first 3–4 s are a burst of B-roll — a new picture on every key word — and the
+rest of the video keeps the normal Vox pace.
+
+**Rules for every OTTOMAN VOX short**
+1. The hook sentence is a **montage of 4–6 shots** (`shots: [...]` on the first
+   scene, often the second too): a new picture every 0.5–0.8 s, never longer
+   than 1.3 s. `node render.mjs <project> --check` warns otherwise.
+2. **Shot 1 = the subject BIG** (frame 0, under the hook card). The last hook
+   shot = the payoff image of the hook (e.g. tulip = turban).
+3. **Cut on the spoken words**: `at: 'named'` cuts ~0.08 s before "named".
+4. **Mix the B-roll kinds**: archive film → lens on a detail → split panels →
+   the payoff. Never two of the same device in a row.
+5. **Mix the cuts** (the fast ones below), and keep pictures **below the hook
+   card** (painting y > 430) until it slides away.
+6. Each cut brings its own sound; don't put your own sound within 0.25 s
+   before / 0.3 s after a hook cut, or the cut's sound is dropped.
+
+```js
+{ start: 0, title: 'Tulips', shots: [
+  { draw(ctx, u, S) { /* the subject BIG */ } },
+  { at: 'flower', trans: 'flashcut', draw(ctx, u, S) { S.v.film(ctx, (c, w, h) => { /* archive B-roll */ }, { label: 'ISTANBUL · 1500s' }); } },
+  { at: 'named', trans: 'slam', draw: … },      // S.v.lens on the key word
+  { at: 'after', trans: 'whipup', draw: … },    // S.v.split, cols, area: [0, 430, S.W, 630]
+  { at: 'turban', trans: 'seal', draw: … },     // the payoff
+] }
+```
+Shots share the scene's title, chapter number and `source`; inside a shot, `u`
+and `S.at()` count from the shot. `shotTrans` on the scene = the default cut
+between its shots.
+
+**B-roll devices** (`broll.mjs`, on `S.v`; `draw` = `(c, w, h) => …`):
+
+| Device | What it shows | Pair it with |
+|---|---|---|
+| `S.v.film(ctx, draw, { tone: 'sepia'/'bw'/'color', label })` | archive newsreel footage: gate weave, sprockets, scratches, dust | `flashcut`, `filmroll` |
+| `S.v.lens(ctx, x, y, r, zoom, draw, { k, sx, sy, angle })` | a brass magnifying glass enlarging the key word/detail (`draw` = the same picture) | `marker` sound |
+| `S.v.split(ctx, panels, { cols, area, gap })` | 2–3 panels slapping in (compare, before/after) | `pop` |
+| `S.v.scan(ctx, k, draw)` | a scanner bar reveals a document | `scan` sound |
+| `S.v.leak(ctx, at, { dur, from })` | a warm film light-leak over the plate | `whoosh` |
+| `S.v.focus(ctx, k, draw)` | focus pull, blurred → sharp | `reverse` → `pop` |
+| `S.v.filmstrip(ctx, frames, { y, h, speed, rot, at, label })` | a strip of B-roll frames racing past (two in opposite directions = energy) | `clack` |
+
+**Fast hook cuts** (`trans:`, 0.22–0.42 s, sound added by itself):
+`slam` (zooms in hard → slam), `flashcut` (gold-white flash + light → snap),
+`stack` (tossed onto the pile like a print → swish), `leak` (light-leak wash
+→ whoosh), `strobe` (flickers 3× → static), `filmroll` (the projector slips →
+clack), `whipup` (vertical whip pan → whoosh), `seal` (a gold Ottoman seal
+stamps, the next shot opens out of it → stamp).
+
+**Hook energy, automatic** (`meta.hookFx`, on by default): until ~1.4 s after
+the hook card leaves, every spoken word gives a small zoom punch, every cut a
+colour-split kick and a warm light-leak, and the first cut after the hook card
+gets a reverse swell + a trailer `hit`. Tune with
+`meta.hookFx = { until, punch: 0.035, split: 12, leak: 0.55 }`, off with `false`.
+
+See every device and cut by name: `animate/demo/vox-hook/`
+(`node render.mjs demo/vox-hook`).
+
 ## Fonts and data (installed by `npm install` / `bash setup.sh`)
 Libre Franklin (captions, headlines — the newsy Vox grotesque), IBM Plex Mono
 (sources, labels, data), Archivo Black (big numbers), Caveat (handwriting on
@@ -98,4 +159,5 @@ plus every sound in the skill.
 6. **Real geography only.** Use `S.v.map` with real coordinates
    (lon, lat), never an invented coastline.
 7. The Ottoman retention and craft rules in the skill still apply (hook card,
-   subject big on frame 0, something new every 2–3 s, ≤ 4.5 s per plate).
+   subject big on frame 0, something new every 2–3 s, ≤ 4.5 s per plate) —
+   and the hook is a B-roll montage (see "The hook" above).

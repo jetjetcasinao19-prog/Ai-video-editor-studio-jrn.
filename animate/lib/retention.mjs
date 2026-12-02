@@ -128,6 +128,14 @@ export function retentionCheck(meta, scenes, words) {
   const all = scenes.map((s, i) => ({ ...s, end: i + 1 < scenes.length ? scenes[i + 1].start : meta.duration }));
   if (all[0] && all[0].end - all[0].start > 2.6) warn.push(`the first shot holds ${(all[0].end - all[0].start).toFixed(1)} s — cut to something new within 2.5 s`);
   all.slice(0, -1).forEach((s, i) => { const d = s.end - s.start; if (d > 4.5) warn.push(`scene ${i} "${s.title}" holds ${d.toFixed(1)} s — split it or add a new move every 2–3 s`); });
+  // OTTOMAN VOX hook pace: the first 3 s are a B-roll montage — a new picture
+  // every 0.5–0.8 s (scene shots: [...]) instead of one held shot.
+  if (meta.style === 'ottomanvox' && meta.hookFx !== false) {
+    const cuts = all.filter(s => s.start > 0 && s.start <= 3).length;
+    if (cuts < 3) warn.push(`only ${cuts} cut${cuts === 1 ? '' : 's'} in the first 3 s — make the hook a B-roll montage (shots: [...] on the first scenes, a new picture every 0.5–0.8 s, cut on the spoken words)`);
+    const slow = all.find(s => s.start < 3 && Math.min(s.end, 3) - s.start > 1.3);
+    if (slow && cuts >= 3) warn.push(`a hook shot at ${slow.start.toFixed(2)} s holds ${(Math.min(slow.end, 3) - slow.start).toFixed(1)} s of the first 3 s — keep each hook shot under 1.3 s`);
+  }
   const t0 = all[0]?.title || '';
   if (/\d{3,4}|·/.test(t0)) warn.push(`first header "${t0}" is a date/name — open on the thing itself (e.g. "POST-IT NOTES")`);
   if ((meta.captionChars || 18) > 22) warn.push(`captionChars ${meta.captionChars} — use 14–20 so each caption is one big line`);
