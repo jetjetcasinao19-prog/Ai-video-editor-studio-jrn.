@@ -560,3 +560,24 @@ test('render workers let the event loop turn after every frame, so canvas pixel 
   assert.deepEqual(seen, Array.from({ length: 20 }, (_, i) => i + 1));
   assert.ok(turns >= 19, `the event loop turned only ${turns} times in 20 frames`);
 });
+
+test('cinema speed: a fast camera move smears one render of the world; crowds and filters stay cheap', async () => {
+  const w3 = await import('../styles/ottomanvox/world3d.mjs');
+  const { SETS } = await import('../styles/ottomanvox/sets3d.mjs');
+  // fitAffine recovers a known 2D transform (canvas order a, b, c, d, e, f)
+  const T = [1.08, 0.04, -0.03, 0.95, 14, -9], P = [[0, 0], [200, 0], [0, 300], [200, 300], [90, 40]];
+  w3.fitAffine(P, P.map(([x, y]) => [T[0] * x + T[2] * y + T[4], T[1] * x + T[3] * y + T[5]])).forEach((v, i) => assert.ok(Math.abs(v - T[i]) < 1e-6, 'affine ' + i));
+  // projector lands points exactly where renderWorld draws them
+  const world = w3.createWorld({ light: 'dusk' }), info = SETS.street.build(world, {}, { t: 0, u: 0 });
+  const cam = w3.move('arc', { ...info.cam, dutch: 0.1 }, 1, 3), view = w3.renderWorld(createCanvas(90, 160).getContext('2d'), 90, 160, world, cam, { dof: 0 }), pr = w3.projector(cam, 90, 160);
+  for (const p of [cam.target, [0.5, 1, -1], [-1, 0.2, 0]]) { const a = view.project(p), b = pr(p); assert.ok(a && b && Math.abs(a[0] - b[0]) < 1e-6 && Math.abs(a[1] - b[1]) < 1e-6, 'projector ' + p); }
+  // the reel's operating theater: a crane move over a 22-strong audience. It used to draw the
+  // world 5 times with full-frame filters per figure (17 s a frame); now one smeared render.
+  const project = await loadProject(path.join(HERE, '..', 'demo', 'cinema-kit')), views = [];
+  project.story.scenes.forEach(sc => { const d = sc.draw; sc.draw = (ctx, u, S) => { const shot = S.d3.shot; S.d3.shot = (c2, o) => { const v = shot(c2, o); views.push(v); return v; }; return d(ctx, u, S); }; });
+  const fd = await makeFrameDrawer(project), t0 = performance.now();
+  fd.frame(37.7); fd.ctx.getImageData(0, 0, 1, 1);
+  const ms = performance.now() - t0, v = views.at(-1);
+  assert.ok(v && v.blurred > 1 && v.smeared, 'the fast move is motion-blurred from a single render');
+  assert.ok(ms < 8000, `the crowd frame took ${ms.toFixed(0)} ms`);
+});

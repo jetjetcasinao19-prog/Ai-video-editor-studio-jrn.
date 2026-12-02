@@ -498,9 +498,32 @@ function bindD3(S) {
         const c2 = shotCam(o, info, S.u + 1 / 30), Fpx = (S.H / 2) / Math.tan((cam.fov || 38) * Math.PI / 360);
         const f1 = w3.v3.norm(w3.v3.sub(c2.target, c2.pos)), ang = Math.acos(clamp(w3.v3.dot(cb, f1), -1, 1));
         const px = ang * Fpx + Math.abs((c2.fov || 38) - (cam.fov || 38)) / (cam.fov || 38) * S.H * 0.5 + w3.v3.len(w3.v3.sub(c2.pos, cam.pos)) * Fpx / Math.max(1, w3.v3.len(w3.v3.sub(cam.target, cam.pos)));
-        n = px > 14 ? Math.min(5, Math.ceil(px / 14)) : 1;
+        n = px > 14 ? Math.min(7, Math.ceil(px / 12)) : 1;
       }
+      // The world is drawn once and smeared: each sub-frame camera moves a grid of
+      // points around the focus by a 2D affine (pan → shift, zoom/dolly → scale,
+      // roll → turn), and copies of the picture are blended along those. Drawing the
+      // world n times instead cost seconds a frame on busy sets (crowds, theaters).
+      let smeared = false;
       if (n > 1) {
+        const tmp = blurBuf(S.W, S.H), tc = tmp.getContext('2d');
+        tc.setTransform(1, 0, 0, 1, 0, 0); tc.clearRect(0, 0, S.W, S.H);
+        const { r: cr, u: cu } = w3.cameraBasis(cam), sp = 0.3 * w3.v3.len(w3.v3.sub(cam.target, cam.pos));
+        const grid = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]].map(([a, b]) => w3.v3.add(cam.target, w3.v3.add(w3.v3.mul(cr, a * sp), w3.v3.mul(cu, b * sp))));
+        const P = grid.map(w3.projector(cam, S.W, S.H)), mats = [];
+        for (let j = 0; j < n && P.every(Boolean); j++) {
+          const Q = grid.map(w3.projector(shotCam(o, info, S.u + (j / (n - 1) - 0.5) * (0.8 / 30)), S.W, S.H));
+          if (!Q.every(Boolean)) { mats.length = 0; break; }
+          mats.push(w3.fitAffine(P, Q));
+        }
+        if (mats.length === n) {
+          view = w3.renderWorld(tc, S.W, S.H, world, cam, ro);
+          ctx.drawImage(tmp, 0, 0); // the sharp picture underneath fills any edge a shifted copy leaves open
+          mats.forEach((m, j) => { ctx.save(); ctx.globalAlpha = 1 / (j + 2); ctx.transform(...m); ctx.drawImage(tmp, 0, 0); ctx.restore(); });
+          smeared = true;
+        }
+      }
+      if (n > 1 && !smeared) { // a camera point behind the lens: draw every sub-frame
         const tmp = blurBuf(S.W, S.H), tc = tmp.getContext('2d');
         for (let j = 0; j < n; j++) {
           const uu = S.u + (j / (n - 1) - 0.5) * (0.8 / 30), cj = shotCam(o, info, uu);
@@ -509,7 +532,7 @@ function bindD3(S) {
           ctx.save(); ctx.globalAlpha = 1 / (j + 1); ctx.drawImage(tmp, 0, 0); ctx.restore();
         }
       } else view = w3.renderWorld(ctx, S.W, S.H, world, cam, ro);
-      view.world = world; view.spot = n2 => world.spots[n2]; view.blurred = n;
+      view.world = world; view.spot = n2 => world.spots[n2]; view.blurred = n; view.smeared = smeared;
       (o.labels || []).forEach(l => { const p = view.project(spotOf(world, l.at)); if (!p) return; vox.label(ctx, l.text, p[0] + (l.dx ?? 0), p[1] + (l.dy ?? -170), p[0], p[1], l.k ?? 1, { mono: true, size: l.size ?? 30, color: l.color }); });
       // name cards pinned to a character: o.cards [{ at (spot | xyz | actor index), name, sub, from (word | s), dur }]
       (o.cards || []).forEach(cd => {

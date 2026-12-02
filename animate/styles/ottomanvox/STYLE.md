@@ -290,7 +290,7 @@ actors: [{ at: 'throne', who: PHILIP, h: 1.9, talk: true, perf: {
 | `handheld` (`shake`) | chaos, a chase, a messenger running |
 | `path` (`keys: [{ u, pos, target, fov }]`) | a designed camera path through the set (spline) |
 Plus `hits: ['word', 1.2]` (an impact jolt on the camera) and `flash: [{ at, amt, color }]`
-(lightning, cannon, a revelation). Fast moves get real **motion blur** automatically.
+(lightning, cannon, a revelation). Fast moves get real **motion blur** automatically (one render smeared along the camera's motion, so it costs almost nothing; `blur: false` on a shot turns it off).
 
 ### Sets (`sets3d.mjs`) — 15
 divan, street, study, maproom, landscape, harbor, camp, room, and new: **lab** (glassware, bottle shelves,

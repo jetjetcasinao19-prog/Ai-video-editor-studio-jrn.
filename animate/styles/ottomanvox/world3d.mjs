@@ -57,12 +57,35 @@ export const LIGHTS = {
 
 // ---------- the camera ----------
 // cam: { pos:[x,y,z], target:[x,y,z], fov (vertical, degrees), roll }
-function cameraBasis(cam) {
+export function cameraBasis(cam) {
   const f = norm(sub(cam.target, cam.pos));
   let r = norm(cross(f, [0, 1, 0])); if (!isFinite(r[0])) r = [1, 0, 0];
   let u = cross(r, f);
   if (cam.roll) { const c = Math.cos(cam.roll), s = Math.sin(cam.roll); const r2 = add(mul(r, c), mul(u, s)), u2 = add(mul(u, c), mul(r, -s)); r = r2; u = u2; }
   return { f, r, u };
+}
+
+// Where world points land on a W×H screen for a camera, without drawing anything
+// (the same maths as renderWorld): p → [x, y] or null behind the camera.
+export function projector(cam, W, H) {
+  const { f, r, u } = cameraBasis(cam), Fpx = (H / 2) / Math.tan((cam.fov || 38) * Math.PI / 360);
+  return p => { const d = sub(p, cam.pos), z = dot(d, f); return z > 0.12 ? [W / 2 + dot(d, r) * Fpx / z, H / 2 - dot(d, u) * Fpx / z] : null; };
+}
+
+// The 2D affine [a, b, c, d, e, f] (canvas transform order) that best maps the
+// points P onto Q (least squares): x' = a·x + c·y + e, y' = b·x + d·y + f.
+export function fitAffine(P, Q) {
+  let sxx = 0, sxy = 0, syy = 0, sx = 0, sy = 0, n = P.length;
+  P.forEach(([x, y]) => { sxx += x * x; sxy += x * y; syy += y * y; sx += x; sy += y; });
+  const M = [[sxx, sxy, sx], [sxy, syy, sy], [sx, sy, n]];
+  const solve = k => { // normal equations for one output coordinate
+    const v = [0, 0, 0]; P.forEach(([x, y], i) => { const q = Q[i][k]; v[0] += x * q; v[1] += y * q; v[2] += q; });
+    const A = M.map((row, i) => [...row, v[i]]);
+    for (let c = 0; c < 3; c++) { let piv = c; for (let r2 = c + 1; r2 < 3; r2++) if (Math.abs(A[r2][c]) > Math.abs(A[piv][c])) piv = r2; [A[c], A[piv]] = [A[piv], A[c]]; for (let r2 = 0; r2 < 3; r2++) if (r2 !== c) { const m = A[r2][c] / A[c][c]; for (let k2 = c; k2 < 4; k2++) A[r2][k2] -= m * A[c][k2]; } }
+    return [A[0][3] / A[0][0], A[1][3] / A[1][1], A[2][3] / A[2][2]];
+  };
+  const [a, c, e] = solve(0), [b, d, f] = solve(1);
+  return [a, b, c, d, e, f];
 }
 
 // Cinematic moves. Every scene moves: never a locked-off shot.
@@ -437,7 +460,15 @@ export function renderWorld(ctx, W, H, world, cam, o = {}) {
   };
 
   // a sprite (2D character) drawn as a lit cut-out with contact + cast shadow
-  const SBW = 1200, SBH = 1500, spriteBuf = buf('sprite', SBW, SBH);
+  // Each figure is painted into the smallest of a few buffer sizes: re-using one
+  // big 1200×1500 buffer made the canvas copy all of it (7 MB) for every figure.
+  const SBW = 1200, SBH = 1500, TIERW = [64, 128, 256, 512, SBW], TIERH = [96, 192, 384, 768, SBH];
+  const spriteBufFor = (w, h) => { const tw = TIERW.find(v => v >= w + 2) || SBW, th = TIERH.find(v => v >= h + 2) || SBH; return buf('sprite', tw, th); };
+  // A canvas filter (blur, brightness) runs over the whole clip area, not just
+  // what is drawn: 10–30 ms per filtered draw on a full-frame layer, which made a
+  // crowd of 100 figures cost 10–17 s a frame. Clipping each filtered draw to its
+  // own box keeps it under 0.1 ms.
+  const clipBox = (c2, x0, y0, x1, y1) => { c2.beginPath(); c2.rect(Math.floor(x0), Math.floor(y0), Math.ceil(x1 - x0) + 1, Math.ceil(y1 - y0) + 1); c2.clip(); };
   const drawSprite = (ctx2, it, shadowOnly = false) => {
     const { sp, c } = it, z = c[2], ppm = Fpx / z, k = ppm * sp.h / 300; // px per kit unit
     const feet = proj(c);
@@ -445,14 +476,14 @@ export function renderWorld(ctx, W, H, world, cam, o = {}) {
       if (!sp.shadow) return;
       // contact shadow: a soft ellipse on the floor
       const rw = 0.42 * sp.width, pts = Array.from({ length: 16 }, (_, i) => { const a = i / 16 * TAU; return project(add(sp.at, [Math.cos(a) * rw, 0.01, Math.sin(a) * rw * 0.7])); });
-      if (pts.every(Boolean)) { ctx2.save(); ctx2.beginPath(); pts.forEach(([x, y], i) => (i ? ctx2.lineTo(x, y) : ctx2.moveTo(x, y))); ctx2.closePath(); ctx2.fillStyle = 'rgba(20,12,6,0.42)'; ctx2.filter = `blur(${Math.max(1, 6 * k)}px)`; ctx2.fill(); ctx2.restore(); }
+      if (pts.every(Boolean)) { const bl = Math.max(1, 6 * k), xs = pts.map(q => q[0]), ys = pts.map(q => q[1]); ctx2.save(); clipBox(ctx2, Math.min(...xs) - 3 * bl, Math.min(...ys) - 3 * bl, Math.max(...xs) + 3 * bl, Math.max(...ys) + 3 * bl); ctx2.beginPath(); pts.forEach(([x, y], i) => (i ? ctx2.lineTo(x, y) : ctx2.moveTo(x, y))); ctx2.closePath(); ctx2.fillStyle = 'rgba(20,12,6,0.42)'; ctx2.filter = `blur(${bl}px)`; ctx2.fill(); ctx2.restore(); }
       return;
     }
     const kk = Math.min(k, SBW / (340 * sp.width), SBH / 400), up = k / kk; // render at kk, blit ×up
     const sw = Math.ceil(340 * kk * sp.width), shh = Math.ceil(400 * kk);
     if (sw < 4 || shh < 4) return;
     const sx = sc => sc.getContext('2d');
-    const o2 = sx(spriteBuf); o2.setTransform(1, 0, 0, 1, 0, 0); o2.clearRect(0, 0, sw + 2, shh + 2);
+    const spriteBuf = spriteBufFor(sw, shh), o2 = sx(spriteBuf); o2.setTransform(1, 0, 0, 1, 0, 0); o2.clearRect(0, 0, sw + 2, shh + 2);
     o2.save(); o2.translate(sw / 2, shh - 6 * kk); o2.scale(kk, kk);
     sp.draw(o2, { talk: sp.talkAmt || 0, blink: sp.blinkAmt || 0 });
     o2.restore();
@@ -477,18 +508,21 @@ export function renderWorld(ctx, W, H, world, cam, o = {}) {
       if (A && B && Cc) {
         // map sprite (feet-centre, head-centre, feet-right) → floor points
         const fx = sw / 2, fy = shh - 6 * kk, hy = fy - 300 * kk, rx = fx + 150 * kk;
-        ctx2.save(); ctx2.globalAlpha = 0.28; ctx2.filter = `brightness(0) blur(${Math.max(1, 3 * k)}px)`;
-        const den = (fy - hy);
+        const den = (fy - hy), bl = Math.max(1, 3 * k);
         // affine: (x, y) → A + (x - fx)/(rx - fx)·(C - A) + (fy - y)/den·(B - A)
         const ax = (Cc[0] - A[0]) / (rx - fx), ay = (Cc[1] - A[1]) / (rx - fx), bx = -(B[0] - A[0]) / den, by = -(B[1] - A[1]) / den;
-        ctx2.transform(ax, ay, bx, by, A[0] - ax * fx - bx * fy, A[1] - ay * fx - by * fy);
+        const ex = A[0] - ax * fx - bx * fy, ey = A[1] - ay * fx - by * fy;
+        const cx = [0, sw, 0, sw].map((u, i) => ax * u + bx * (i < 2 ? 0 : shh) + ex), cy = [0, sw, 0, sw].map((u, i) => ay * u + by * (i < 2 ? 0 : shh) + ey);
+        ctx2.save(); clipBox(ctx2, Math.min(...cx) - 3 * bl, Math.min(...cy) - 3 * bl, Math.max(...cx) + 3 * bl, Math.max(...cy) + 3 * bl);
+        ctx2.globalAlpha = 0.28; ctx2.filter = `brightness(0) blur(${bl}px)`;
+        ctx2.transform(ax, ay, bx, by, ex, ey);
         ctx2.drawImage(spriteBuf, 0, 0, sw, shh, 0, 0, sw, shh);
         ctx2.restore();
       }
     }
     const DW = sw * up, DH = shh * up, dx0 = feet[0] - DW / 2, dy0 = feet[1] - (shh - 6 * kk) * up - sp.lift * ppm, ow = sp.outline ?? clamp(2.2 * k, 1.2, 6);
     const np = sp.crowd && k < 0.3 ? 4 : 8;
-    if (ow > 0.5) { ctx2.save(); ctx2.filter = 'brightness(0)'; ctx2.globalAlpha = 0.9; for (let i = 0; i < np; i++) { const a = i / np * TAU; ctx2.drawImage(spriteBuf, 0, 0, sw, shh, dx0 + Math.cos(a) * ow, dy0 + Math.sin(a) * ow, DW, DH); } ctx2.restore(); }
+    if (ow > 0.5) { ctx2.save(); clipBox(ctx2, dx0 - ow - 1, dy0 - ow - 1, dx0 + DW + ow + 1, dy0 + DH + ow + 1); ctx2.filter = 'brightness(0)'; ctx2.globalAlpha = 0.9; for (let i = 0; i < np; i++) { const a = i / np * TAU; ctx2.drawImage(spriteBuf, 0, 0, sw, shh, dx0 + Math.cos(a) * ow, dy0 + Math.sin(a) * ow, DW, DH); } ctx2.restore(); }
     ctx2.drawImage(spriteBuf, 0, 0, sw, shh, dx0, dy0, DW, DH);
   };
 
