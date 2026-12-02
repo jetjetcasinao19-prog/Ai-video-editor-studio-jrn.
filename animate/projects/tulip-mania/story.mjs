@@ -15,7 +15,7 @@ export const meta = {
   seed: 37,
   captionChars: 18,
   hook: { text: 'Named after a *TURBAN*', label: 'TULIPS' },
-  brandKit: '', // How it Started (brand/): logo, handle, tagline, outro text
+  brandKit: '', // The Origin of Things (brand/): logo, handle, tagline, outro text
   outro: { at: 39.4 },
 };
 
@@ -366,8 +366,8 @@ export const scenes = [
       }
     },
   },
-  { // 38.45 outro: the How it Started card
-    start: 39.25, title: 'How It Started', trans: 'swipe', still: true,
+  { // 38.45 outro: the The Origin of Things card
+    start: 39.25, title: 'The Origin of Things', trans: 'swipe', still: true,
     draw(ctx, u, S) {
       const { k, P, W, H, v } = S;
       v.board(ctx, 'kraft');

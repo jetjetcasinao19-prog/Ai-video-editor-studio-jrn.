@@ -216,7 +216,7 @@ export const scenes = [
     ],
   },
   { // 33.20 outro
-    start: 32.9, title: 'How It Started', trans: 'dissolve', still: true,
+    start: 32.9, title: 'The Origin of Things', trans: 'dissolve', still: true,
     draw(ctx, u, S) {
       S.d3.shot(ctx, { set: 'study', papers: [{ tex: outroSeal(S), at: [0, 0.05], size: [0.8, 0.8], yaw: 0 }, { tex: scrapTex(S), at: [0.75, 0.2], size: [0.4, 0.28], yaw: -0.3 }], move: 'push', cam: { target: [0, 0.95, 0.05], dist: 1.9, height: 1.5, amount: 0.6 }, dof: 0.5 });
       S.v.headline(ctx, 'Every legend has a *beginning*', S.W / 2, 330, 74, { at: 0.4, maxW: 900, color: S.VP.cream, accentColor: S.VP.ink, hiBlend: 'source-over' });

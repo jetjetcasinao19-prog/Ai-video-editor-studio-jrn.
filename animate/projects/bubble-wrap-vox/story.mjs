@@ -23,7 +23,7 @@ export const meta = {
   seed: 23,
   captionChars: 18,
   hook: { text: 'This was meant for your *WALLS*', label: 'BUBBLE WRAP' },
-  brandKit: '', // How it Started (brand/): logo, handle, tagline, outro text
+  brandKit: '', // The Origin of Things (brand/): logo, handle, tagline, outro text
   outro: { at: 56.75 },
 };
 
@@ -315,7 +315,7 @@ export const scenes = [
     ],
   },
   { // 54.52 outro: "Every legend has a beginning." — the How it Started card
-    start: 54.4, title: 'How It Started', trans: 'swipe', still: true,
+    start: 54.4, title: 'The Origin of Things', trans: 'swipe', still: true,
     draw(ctx, u, S) {
       const { k, P, W, v } = S;
       v.board(ctx, 'kraft');

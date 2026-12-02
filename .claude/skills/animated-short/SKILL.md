@@ -20,7 +20,7 @@ below without asking questions you can answer yourself:
 - **Script** = the text the owner pasted, if any (use it to fix the spelling
   of names); otherwise the transcript.
 - **Channel** = the one the owner names; else INKBLOT → MindTrace
-  (`meta.brandKit: 'mindtrace'`, `brand/mindtrace/`), OTTOMAN and OTTOMAN VOX → How it Started
+  (`meta.brandKit: 'mindtrace'`, `brand/mindtrace/`), OTTOMAN and OTTOMAN VOX → The Origin of Things
   (`meta.brandKit: ''`, `brand/`). The kit supplies the logo, handle, tagline
   and outro line; never hard-code them in the story.
 - **Finish the whole job**: render → check → send the MP4 → publisher agent
@@ -28,7 +28,7 @@ below without asking questions you can answer yourself:
 
 ## Retention rules — read before writing anything
 **Why:** in November 2026 YouTube Studio showed **85.1% of viewers swiped
-away** from How it Started (only 14.9% stayed). People decide in the first
+away** from The Origin of Things (only 14.9% stayed). People decide in the first
 second. Healthy Shorts keep 70%+. Every new short follows these rules, and
 `node render.mjs <project> --check` warns when one is broken (it also runs
 before every `--sheet` and render). A warning may stay only with a reason
@@ -73,9 +73,9 @@ you can tell the owner.
     20% or the right 120 px of the frame.
 
 **The channel**
-13. One channel, one promise: origin stories → How it Started (OTTOMAN);
+13. One channel, one promise: origin stories → The Origin of Things (OTTOMAN);
     psychology / habits / the mind → MindTrace (INKBLOT). Never post a
-    psychology topic on How it Started.
+    psychology topic on The Origin of Things.
 
 ## Craft rules — hand-made, never AI slop
 **Why:** viewers swipe away from anything that looks generated: perfect

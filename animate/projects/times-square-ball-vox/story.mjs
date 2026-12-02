@@ -261,7 +261,7 @@ export const scenes = [
     ],
   },
   { // 54.42 outro
-    start: 54.2, title: 'How It Started', trans: 'swipe', still: true,
+    start: 54.2, title: 'The Origin of Things', trans: 'swipe', still: true,
     draw(ctx, u, S) {
       const { k, P, W, v } = S;
       v.board(ctx, 'kraft');

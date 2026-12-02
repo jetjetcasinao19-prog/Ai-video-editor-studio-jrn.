@@ -1,7 +1,7 @@
 # OTTOMAN VOX — Ottoman miniatures, explained like a Vox video
 
 Trigger: **"edit this in 2D(OTTOMAN VOX)"** (also `2D(OTTOMANVOX)`, `2D(OTTOMAN-VOX)`,
-`2D(VOX)`). Channel: **How it Started** (`meta.brandKit: ''`). Example:
+`2D(VOX)`). Channel: **The Origin of Things** (`meta.brandKit: ''`). Example:
 `animate/projects/tulip-mania/` (copy it as the template). Every device on its
 own, with its name as the caption: `animate/demo/vox-ottoman/`.
 
@@ -35,7 +35,7 @@ the seal. The finish (`lib/finish.mjs` → `ottomanvox`): lighter line boil (a
 print, not traced ink), on twos, gold-leaf sheen, paper creases, film grain.
 
 ## The hook: a B-roll montage (retention fix, Dec 2026)
-**Why:** YouTube Studio showed **84.2% of How it Started viewers swiping
+**Why:** YouTube Studio showed **84.2% of the channel's viewers (then called How it Started) swiping
 away** (15.8% stayed). The old opening was one picture held for 2.5 s. Now the
 first 3–4 s are a burst of B-roll — a new picture on every key word — and the
 rest of the video keeps the normal Vox pace.

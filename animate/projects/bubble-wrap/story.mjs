@@ -13,7 +13,7 @@ export const meta = {
   voice: 'voice.mp3',
   seed: 23,
   captionChars: 30,
-  brandKit: '', // How it Started (brand/): logo, handle, tagline, outro text
+  brandKit: '', // The Origin of Things (brand/): logo, handle, tagline, outro text
   outro: { at: 56.75 },
 };
 

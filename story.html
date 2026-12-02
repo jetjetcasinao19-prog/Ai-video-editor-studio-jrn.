@@ -342,7 +342,7 @@ function writerPrompt(o){
  const st=styleOf(o.niche), lang=o.lang==="English"?"US English":o.lang, beats=beatsFor(st,o.count);
  const brand=st.id==="how-it-started";
  return [
-  brand?"You are the scriptwriter for \"How it Started\", a YouTube Shorts channel about the origin of things (people, brands, inventions, history, ideas).":
+  brand?"You are the scriptwriter for \"The Origin of Things\", a YouTube Shorts channel about the origin of things (people, brands, inventions, history, ideas).":
    "You write viral short vertical videos for TikTok, Reels and YouTube Shorts.",
   "Style: "+st.name+" — "+st.blurb,
   "Write a "+o.count+"-scene, "+(o.count*o.sec)+"-second "+st.name.toLowerCase()+" video about: "+(o.topic||st.topic||"(choose a great topic for this style)")+".",

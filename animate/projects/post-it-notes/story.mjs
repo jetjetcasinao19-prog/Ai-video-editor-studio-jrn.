@@ -14,7 +14,7 @@ export const meta = {
   captionChars: 18, // one big caption line at a time
   // hook card: big words on frame 0 (what people see before they decide to swipe)
   hook: { text: 'This glue was a *FAILURE*' },
-  brandKit: '', // How it Started (brand/): logo, handle, tagline, outro text
+  brandKit: '', // The Origin of Things (brand/): logo, handle, tagline, outro text
   outro: { at: 52.1 },
 };
 
