@@ -21,6 +21,7 @@ export async function loadProject(dir) {
   const words = JSON.parse(fs.readFileSync(path.join(dir, 'words.json'), 'utf8')).words;
   const story = { ...mod, scenes: expandShots(mod.scenes, words) }; // B-roll shots → one scene per cut
   const style = await import(pathToFileURL(path.join(ROOT, 'styles', story.meta.style, 'index.mjs')).href);
+  if (style.prepare) story.scenes = style.prepare(story.scenes, words, story.meta); // e.g. OTTOMAN VOX: automatic hook montage
   applyBrandKit(story.meta);
   return { dir, story, words, style, meta: story.meta };
 }

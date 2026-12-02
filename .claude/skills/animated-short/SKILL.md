@@ -375,7 +375,9 @@ is shown Vox-style. Everything in `styles/ottomanvox/STYLE.md`; in short:
   `leak`, `strobe`, `filmroll`, `whipup`, `seal`). Shot 1 = the subject BIG,
   last hook shot = the payoff image. `meta.hookFx` (automatic) adds word
   punches, colour-split + light-leak on cuts, and a reverse + hit after the
-  hook card. `--check` warns under 3 cuts in the first 3 s. Reel with every
+  hook card. Older stories without `shots` get an automatic montage
+  (`meta.hookMontage`: archive film / close-up / print / lens cuts on their
+  words), but new videos get a hand-made one. `--check` warns under 3 cuts in the first 3 s. Reel with every
   device: `animate/demo/vox-hook/`. Full rules: STYLE.md → "The hook".
 
 ## Style menu (unique, code-drawn, viral-friendly)

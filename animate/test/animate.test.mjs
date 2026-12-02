@@ -377,3 +377,18 @@ test('hook montage: new fast cuts have sounds; B-roll devices are deterministic;
   const fd = await makeFrameDrawer(p);
   for (const sc of p.story.scenes) { fd.frame(sc.start + 0.1); fd.frame(sc.start + 0.9); }
 });
+
+test('hook montage: older OTTOMAN VOX stories get automatic B-roll cuts on their words; hand-made ones are left alone', async () => {
+  const { prepare } = await import('../styles/ottomanvox/index.mjs');
+  const d = () => {};
+  const words = 'What if I told you Cleopatra lived closer to the Moon'.split(' ').map((w, i) => ({ w, start: +(i * 0.3).toFixed(2), end: +(i * 0.3 + 0.28).toFixed(2) }));
+  const meta = { style: 'ottomanvox', duration: 20, hook: { text: 'Cleopatra vs *THE MOON*' } };
+  const out = prepare([{ start: 0, title: 'Cleopatra', draw: d }, { start: 2.45, title: 'Moon', trans: 'whip', draw: d }], words, meta);
+  const hook = out.filter(s => s.start > 0 && s.start <= 3);
+  assert.ok(hook.length >= 4, 'cuts in the first 3 s: ' + hook.length);
+  assert.ok(out.filter(s => s.auto).every(s => s.origin === 0 && s.title === 'Cleopatra' && s.treat && s.trans), 'auto cuts keep the scene, its clock and get a B-roll look + a fast cut');
+  assert.ok(out.filter(s => s.auto).every(s => words.some(w => Math.abs(w.start - 0.08 - s.start) < 0.001)), 'cut on spoken words');
+  const p = await loadProject(VOX);
+  assert.ok(!p.story.scenes.some(s => s.auto), 'Tulip Mania keeps its hand-made montage');
+  assert.equal(prepare([{ start: 0, draw: d }], words, { ...meta, hookMontage: false }).length, 1, 'meta.hookMontage = false turns it off');
+});
