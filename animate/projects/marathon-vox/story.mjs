@@ -221,7 +221,7 @@ export const scenes = [
       { at: 'Rejoice', trans: 'seal', draw(ctx, u, S) {
         const { W, v } = S, co = S.at('conquer');
         v.board(ctx, 'slate');
-        v.headline(ctx, '"Rejoice, we *conquer*!"', W / 2, 880, 96, { at: co - 0.6, color: v.VP.cream, accentColor: v.VP.ink, hiBlend: 'source-over', maxW: 900 });
+        v.headline(ctx, '"Rejoice, we *conquer*!"', W / 2, 880, 96, { at: 0.05, color: v.VP.cream, accentColor: v.VP.ink, hiBlend: 'source-over', maxW: 900 });
       } },
     ],
   },

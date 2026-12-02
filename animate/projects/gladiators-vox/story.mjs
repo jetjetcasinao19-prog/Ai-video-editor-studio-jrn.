@@ -146,8 +146,8 @@ export const scenes = [
       { trans: 'whip', draw(ctx, u, S) {
         const { k, W, v } = S, so = S.at('sons');
         v.board(ctx, 'kraft');
-        v.cutout(ctx, 330, 1290, { w: 380, h: 760, ox: 190, oy: 740, at: so - 0.3, enter: 'up', border: 10 }, c => k.figure(c, 0, 0, { ...TOGA(0), s: 2.0 }));
-        v.cutout(ctx, 750, 1290, { w: 380, h: 760, ox: 190, oy: 740, at: so - 0.15, enter: 'up', border: 10 }, c => k.figure(c, 0, 0, { ...TOGA(2), s: 2.0, face: -1 }));
+        v.cutout(ctx, 330, 1290, { w: 380, h: 760, ox: 190, oy: 740, at: 0, enter: 'up', border: 10 }, c => k.figure(c, 0, 0, { ...TOGA(0), s: 2.0 }));
+        v.cutout(ctx, 750, 1290, { w: 380, h: 760, ox: 190, oy: 740, at: 0.12, enter: 'up', border: 10 }, c => k.figure(c, 0, 0, { ...TOGA(2), s: 2.0, face: -1 }));
         v.headline(ctx, 'His *sons*', W / 2, 520, 96, { at: so - 0.3 });
       } },
       { at: 'something', trans: 'stack', draw(ctx, u, S) {
