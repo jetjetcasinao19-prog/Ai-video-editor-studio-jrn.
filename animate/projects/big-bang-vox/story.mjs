@@ -70,7 +70,7 @@ export const scenes = [
       { at: 'Big', trans: 'slam', draw(ctx, u, S) { // BIG BANG
         const { k, W, H, v } = S;
         universe(ctx, k, W, H, 0.7 + u * 0.3, S.t);
-        v.headline(ctx, '*BIG BANG*', W / 2, 780, 150, { at: 0.05, font: v.FONT.block, color: v.VP.cream, accentColor: v.VP.ink, hiBlend: 'source-over' });
+        v.headline(ctx, 'BIG BANG', W / 2, 780, 150, { at: 0.05, font: v.FONT.block, color: '#ffd43b' });
         S.fx.impact(ctx, u, 0.05, W / 2, 760, { r: 380, color: '#ffd43b' });
       } },
       { at: 'didn', trans: 'whipup', draw(ctx, u, S) { // the man who named it didn't believe it
