@@ -300,6 +300,21 @@ export async function createRenderer(project) {
   const chromaCv = createCanvas(PA.w, PA.h);
   const TO = { ink: VP.ink, paper: VP.cream, accent: VP.red, gold: kit.P.gold, colors: [kit.P.lapis, VP.hi, VP.red, kit.P.gold, VP.cream, kit.P.turq], doorFill: palaceDoor, tileBack: 'rgba(29,26,23,0.9)', dripColor: VP.ink, flashColor: '#fff6d0', bladeEdge: 'rgba(255,212,59,0.8)', seed: meta.seed || 11 };
 
+  // Fast cuts (meta.transSpeed, default 0.55): every transition runs at about
+  // half its catalogue length, 0.14–0.32 s, so the new picture is in by the
+  // time its word is spoken (scenes start ~0.1 s before their word). An
+  // explicit transDur on a scene is kept as written. Accurate: when a scene
+  // was cut on (not before) its first word, its transition gets shorter still
+  // (down to 0.12 s) so the new picture is half in when that word starts.
+  const SPEED = meta.transSpeed ?? 0.55;
+  const transLen = (sc, two) => {
+    if (sc._len) return sc._len;
+    if (sc.transDur) return (sc._len = sc.transDur);
+    let len = SPEED === 1 ? (two ? two.dur : TRANS) : clamp((two ? two.dur : TRANS) * SPEED, 0.14, 0.32);
+    const w = words.find(x => x.start >= sc.start - 0.02);
+    if (SPEED !== 1 && w && w.start - sc.start < 1 && w.start - sc.start < len / 2) len = clamp(2 * (w.start - sc.start) + 0.04, 0.12, len);
+    return (sc._len = len);
+  };
   function drawScene(ctx, sc, t) {
     if (sc.treat && sc.treat !== 'none') return treated(ctx, sc, t);
     const o0 = sc.origin ?? sc.start, u = t - o0;
@@ -333,7 +348,7 @@ export async function createRenderer(project) {
     const sc = scenes[i], prev = scenes[i - 1];
     const type = sc.trans || DEFAULT_TRANS;
     const two = !OTTOMAN_OWN.includes(type) && (OWN_TRANSITIONS[type] || TRANSITIONS[type]);
-    const kTrans = prev ? (t - sc.start) / (sc.transDur || (two ? two.dur : TRANS)) : 1;
+    const kTrans = prev ? (t - sc.start) / transLen(sc, two) : 1;
 
     const ctx = paintCv.getContext('2d'); ctx.save(); ctx.clearRect(0, 0, PA.w, PA.h);
     applyShake(ctx, shakes, t, PA.w, PA.h);
