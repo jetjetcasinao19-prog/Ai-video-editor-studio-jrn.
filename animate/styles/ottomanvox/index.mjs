@@ -448,7 +448,7 @@ export async function createRenderer(project) {
     if (creases) { ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = 0.7; ctx.drawImage(creases, 0, 0); ctx.restore(); }
     if (fz) main.filter = FREEZE_FILTER;
     main.drawImage(paintCv, PA.x, PA.y); main.filter = 'none';
-    if (CIN) cin.frameOver(main);
+    if (CIN) cin.frameOver(main, logo);
     else {
       // slim gold + ink rules, tape at the top corners (the plate is taped to the board)
       for (const [o, c, lw] of [[-6, kit.P.gold, 4], [-1, VP.ink, 1.5]]) { main.strokeStyle = c; main.lineWidth = lw; main.strokeRect(PA.x + o, PA.y + o, PA.w - 2 * o, PA.h - 2 * o); }

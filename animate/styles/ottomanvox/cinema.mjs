@@ -30,7 +30,7 @@ function corner(ctx, x, y, sx, sy) {
   ctx.restore();
 }
 // the frame drawn over the picture every frame (cheap)
-export function frameOver(ctx) {
+export function frameOver(ctx, logo = null) {
   const { W, H } = CINEMA;
   // soft top + bottom shading so the titles and captions read on any picture
   const gt = ctx.createLinearGradient(0, 0, 0, 260); gt.addColorStop(0, 'rgba(12,8,4,0.55)'); gt.addColorStop(1, 'rgba(12,8,4,0)');
@@ -39,6 +39,18 @@ export function frameOver(ctx) {
   ctx.fillStyle = gb; ctx.fillRect(0, H - 640, W, 640);
   for (const [o, c, lw] of [[16, kit.P.gold, 3], [22, 'rgba(29,22,16,0.8)', 1.2]]) { ctx.strokeStyle = c; ctx.lineWidth = lw; ctx.strokeRect(o, o, W - 2 * o, H - 2 * o); }
   corner(ctx, 26, 26, 1, 1); corner(ctx, W - 26, 26, -1, 1); corner(ctx, 26, H - 26, 1, -1); corner(ctx, W - 26, H - 26, -1, -1);
+  if (logo) channelSeal(ctx, logo);
+}
+// the channel logo top-right, a round seal with a gold ring (like the board layout's seal)
+export const SEAL = { x: CINEMA.W - 112, y: 112, r: 64 };
+export function channelSeal(ctx, logo) {
+  const { x, y, r } = SEAL;
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 5;
+  ctx.fillStyle = kit.P.goldDark || kit.P.gold; ctx.beginPath(); ctx.arc(x, y, r + 5, 0, TAU); ctx.fill(); ctx.shadowColor = 'transparent';
+  ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.clip(); ctx.drawImage(logo, x - r, y - r, 2 * r, 2 * r); ctx.restore();
+  ctx.strokeStyle = kit.P.goldLight || kit.P.gold; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x, y, r + 3, 0, TAU); ctx.stroke();
+  ctx.restore();
 }
 
 // chapter tag, top-left, smaller than the board layout's
