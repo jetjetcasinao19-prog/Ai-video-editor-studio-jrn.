@@ -168,8 +168,10 @@ Everything lives in `animate/`:
 | `animate/projects/bubble-wrap/` | the first finished short — **copy it as the template** |
 | `animate/styles/ottomanvox/` | **OTTOMAN VOX** — read its `STYLE.md` first: the Ottoman kit's figures on a Vox research board. `vox.mjs` = the toolkit handed to stories as `S.v` (paper cutouts, halftone archive photos, highlighter + red marker, real maps with routes from Natural Earth, counters, bar/line charts, clippings incl. an Ottoman firman, callouts, parallax dolly, timeline, chapter cards, desk boards, tape, pins), `page.mjs` (ebru desk, graph-paper board, chapter tag, highlighted captions, route progress bar with a galley, SOURCE credits), `index.mjs` (transitions `slide`, `push`, `swipe` + Ottoman's) |
 | `animate/projects/tulip-mania/` | the first OTTOMAN VOX short — **copy it as the OTTOMAN VOX template** |
-| `animate/styles/ottomanvox/world3d.mjs`, `sets3d.mjs`, `cinema.mjs` | **OTTOMAN VOX CINEMA (2.5D)** — a code-drawn 3D renderer (perspective camera, lights, fog, depth of field, god rays), ready-made 3D sets (divan, street, study, maproom, landscape, harbor, camp, room) and the full-frame cinema layout; stories call `S.d3.shot(ctx, {...})`. STYLE.md → "CINEMA" |
+| `animate/styles/ottomanvox/world3d.mjs`, `sets3d.mjs`, `cinema.mjs` | **OTTOMAN VOX CINEMA (2.5D)** — a code-drawn 3D renderer (perspective camera, lights, fog, depth of field, god rays), ready-made 3D sets (divan, street, study, maproom, landscape, harbor, camp, room, lab, ward, theater, forum, battlefield, workshop, city) and the full-frame cinema layout; stories call `S.d3.shot(ctx, {...})`. STYLE.md → "CINEMA" |
 | `animate/projects/laconic-vox/` | the first OTTOMAN VOX CINEMA short — **copy it as the 2.5D template** |
+| `animate/styles/ottomanvox/actor.mjs` | **CINEMA 2 acting rig** — poses, gestures, moods, lip-sync, walks, reactions for the 2D cast (`who` + `perf`) |
+| `animate/projects/laconic-cinema2/`, `animate/demo/cinema-kit/` | the CINEMA 2 showcase short (**copy it as the CINEMA 2 template**) and the reel of every CINEMA 2 tool |
 | `animate/demo/vox-ottoman/` | every OTTOMAN VOX device, captioned with its name — copy code from it |
 | `animate/demo/vox-hook/` | the OTTOMAN VOX hook kit: every B-roll device (`styles/ottomanvox/broll.mjs`) and fast hook cut, captioned with its name |
 | `animate/projects/post-it-notes/` | second short (sticky notes, alembic, choir, hymn book, bazaar stall, map of America) |
@@ -390,6 +392,22 @@ is shown Vox-style. Everything in `styles/ottomanvox/STYLE.md`; in short:
   the desk, labels pinned to people). Portrait frames are narrow: keep actors
   within ±0.7 m of the target. Template: `animate/projects/laconic-vox/`.
   Full rules: STYLE.md → "CINEMA".
+- **CINEMA 2 — use it for every new cinema short**: characters ACT (`who` +
+  `perf`: 23 poses, gestures on their words, 8 moods, real mouth shapes from
+  the word timings, walks, turns, reactions, held props), name cards on the
+  word a name is said, crowds and armies; a camera director (`whip`, `snap`,
+  `dollyzoom`, `arc` + `dutch`, `fly`, `rise`, `parallax`, `handheld`,
+  spline `path`, impact `hits`, `flash`, automatic motion blur); 7 more sets
+  (lab, ward, theater, forum, battlefield, workshop, city); weather, lens
+  flares, film looks, letterbox (`bars`); 3D B-roll (`title3d`, `bars3d`, `route3d` +
+  `S.d3.mapXZ`, `frame`, `smoke`); 8 new transitions (whippan, zoomthrough,
+  archiris, cloudwipe, inkwash, smoke, curtain, flare); automatic ambience
+  per set; `meta.punch` words (zoom kick + hit); new sfx (braam, subdrop,
+  drumroll, drone, horn, clash, march, gasp, cheer, gulls, birds, crackle,
+  cloth, gust, airy, shimmer). Template: `animate/projects/laconic-cinema2/`;
+  reel of every tool: `animate/demo/cinema-kit/`. Follow the playbook in
+  STYLE.md → "CINEMA 2" (hook = five shots with five moves, one action per
+  line, cut every 1.5–2.5 s, three layers of sound, punch the payoff).
 
 ## Style menu (unique, code-drawn, viral-friendly)
 Built: **OTTOMAN** (history/origins), **OTTOMAN VOX** (history/origins as a Vox explainer), **INKBLOT** (psychology). When the owner

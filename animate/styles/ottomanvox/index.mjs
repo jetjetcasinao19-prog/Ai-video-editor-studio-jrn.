@@ -15,7 +15,8 @@ import * as vox from './vox.mjs';
 import * as broll from './broll.mjs';
 import { VP, FONT } from './vox.mjs';
 import * as w3 from './world3d.mjs';
-import { SETS, TEX, mosqueLamp, cypress, house, mosque, galley, table } from './sets3d.mjs';
+import { SETS, TEX, mosqueLamp, cypress, house, mosque, galley, table, flask, bed } from './sets3d.mjs';
+import { perform, POSES } from './actor.mjs';
 import * as cin from './cinema.mjs';
 import { LAYOUT, staticPage, crumple, headerTag, captions, groupLines, progress, outroText, sourceTag } from './page.mjs';
 import { hookCard, hookUntil } from '../../lib/retention.mjs';
@@ -160,6 +161,76 @@ export const OWN_TRANSITIONS = {
     if (open < 0.05) { ctx.globalAlpha = clamp(e / 0.2); kit.seal(ctx, 0, 0, 120, '• '.repeat(12), '', 1, kit.P.verm); }
     ctx.restore();
   } },
+  // ---- CINEMA 2 transitions: every one of them is a camera or a material, never a plain wipe ----
+  // a horizontal whip pan with heavy motion blur: the world streaks past and lands on the next shot
+  whippan: { dur: 0.32, draw(ctx, A, B, e, W, H) {
+    const k = ease.inOut(e), blur = Math.sin(Math.PI * e) * 420;
+    for (const [img, x0] of [[A, -k * W], [B, (1 - k) * W]]) {
+      ctx.drawImage(img, x0, 0);
+      ctx.save(); for (let i = 0; i < 8; i++) { ctx.globalAlpha = 0.13; ctx.drawImage(img, x0 + (i / 7 - 0.5) * blur, 0); } ctx.restore();
+    }
+  } },
+  // the camera flies INTO the middle of the old shot and out of the new one
+  zoomthrough: { dur: 0.45, draw(ctx, A, B, e, W, H) {
+    const out = e < 0.5, k = out ? ease.inCubic(e * 2) : ease.outCubic((e - 0.5) * 2), img = out ? A : B, z = out ? 1 + k * 2.4 : 3.4 - k * 2.4;
+    for (let i = 4; i >= 0; i--) { ctx.save(); ctx.globalAlpha = i ? 0.14 * Math.sin(Math.PI * e) : 1; const zz = z * (1 + i * 0.05 * Math.sin(Math.PI * e)); ctx.translate(W / 2, H * 0.45); ctx.scale(zz, zz); ctx.translate(-W / 2, -H * 0.45); ctx.drawImage(img, 0, 0); ctx.restore(); }
+    ctx.save(); ctx.globalAlpha = Math.max(0, 1 - Math.abs(e - 0.5) * 5) * 0.6; ctx.fillStyle = '#fff6d0'; ctx.fillRect(0, 0, W, H); ctx.restore();
+  } },
+  // the next shot opens inside an Ottoman pointed arch (an ogee doorway) that grows to fill the frame
+  archiris: { keep: 0.42, dur: 0.55, draw(ctx, A, B, e, W, H) {
+    const k = ease.inOut(e), s = lerp(0.02, 2.4, k), cx = W / 2, by = H * 0.78;
+    ctx.drawImage(A, 0, 0);
+    const arch = c => { const w2 = 260 * s, h = 700 * s; c.beginPath(); c.moveTo(cx - w2, by + 400 * s); c.lineTo(cx - w2, by - h * 0.55); c.bezierCurveTo(cx - w2, by - h * 0.9, cx - w2 * 0.3, by - h * 0.92, cx, by - h * 1.12); c.bezierCurveTo(cx + w2 * 0.3, by - h * 0.92, cx + w2, by - h * 0.9, cx + w2, by - h * 0.55); c.lineTo(cx + w2, by + 400 * s); c.closePath(); };
+    ctx.save(); arch(ctx); ctx.clip(); ctx.drawImage(B, 0, 0); ctx.restore();
+    ctx.save(); arch(ctx); ctx.lineWidth = 18 * Math.min(1, s); ctx.strokeStyle = kit.P.gold; ctx.stroke(); ctx.lineWidth = 5 * Math.min(1, s); ctx.strokeStyle = VP.ink; ctx.stroke(); ctx.restore();
+  } },
+  // Ottoman cloud bands (the miniature painters' "cintamani" clouds) roll across and carry the next shot in
+  cloudwipe: { keep: 0.5, dur: 0.6, draw(ctx, A, B, e, W, H) {
+    const k = ease.inOut(e), x = lerp(-W * 0.9, W * 1.9, k);
+    ctx.drawImage(A, 0, 0);
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, Math.max(0, x - W * 0.35), H); ctx.clip(); ctx.drawImage(B, 0, 0); ctx.restore();
+    const R = rng(7);
+    for (let i = 0; i < 14; i++) { const cx = x - W * 0.35 + (R() - 0.3) * W * 0.7, cy = R() * H, sc = 2.6 + R() * 2.4; kit.cloud(ctx, cx, cy, sc, i, '#fbf3dc', kit.P.lapis); }
+  } },
+  // an ink drop lands and spreads; the next shot is inside the blot
+  inkwash: { dur: 0.55, draw(ctx, A, B, e, W, H) {
+    const k = ease.inCubic(e), r = lerp(10, Math.hypot(W, H) * 0.75, k), cx = W * 0.5, cy = H * 0.46;
+    ctx.drawImage(A, 0, 0);
+    const blot = (c, rr) => { c.beginPath(); for (let i = 0; i <= 40; i++) { const a = i / 40 * TAU, wob = 1 + 0.12 * Math.sin(a * 5 + 1) + 0.08 * Math.sin(a * 9 + 2) + 0.05 * Math.sin(a * 17); const px = cx + Math.cos(a) * rr * wob, py = cy + Math.sin(a) * rr * wob; i ? c.lineTo(px, py) : c.moveTo(px, py); } c.closePath(); };
+    ctx.save(); blot(ctx, r * 1.06); ctx.fillStyle = '#1d1610'; ctx.fill(); ctx.restore();
+    ctx.save(); blot(ctx, r); ctx.clip(); ctx.drawImage(B, 0, 0); ctx.restore();
+  } },
+  // a gust of smoke (cannon, fire, a battlefield) fills the frame and clears on the next shot
+  smoke: { keep: 0.5, dur: 0.7, draw(ctx, A, B, e, W, H) {
+    ctx.drawImage(e < 0.5 ? A : B, 0, 0);
+    const dens = Math.sin(Math.PI * e), R = rng(19);
+    ctx.save();
+    for (let i = 0; i < 26; i++) { const x = R() * W, y = R() * H, rr = (160 + R() * 260) * (0.6 + dens * 0.8), g = ctx.createRadialGradient(x, y, 0, x, y, rr), c = 90 + Math.round(R() * 60);
+      g.addColorStop(0, `rgba(${c},${c - 6},${c - 12},${0.85 * dens})`); g.addColorStop(1, `rgba(${c},${c - 6},${c - 12},0)`); ctx.fillStyle = g; ctx.fillRect(x - rr + (e - 0.5) * 120, y - rr - e * 80, rr * 2, rr * 2); }
+    ctx.restore();
+  } },
+  // palace curtains swing shut on the old shot and open on the new one
+  curtain: { keep: 0.6, dur: 0.75, draw(ctx, A, B, e, W, H) {
+    ctx.drawImage(e < 0.5 ? A : B, 0, 0);
+    const k = e < 0.5 ? ease.inOut(e * 2) : 1 - ease.inOut((e - 0.5) * 2), cw = W / 2 * k + 20;
+    for (const side of [-1, 1]) {
+      ctx.save(); const x0 = side < 0 ? 0 : W - cw;
+      const g = ctx.createLinearGradient(x0, 0, x0 + cw, 0); for (let i = 0; i <= 8; i++) g.addColorStop(i / 8, i % 2 ? '#6e1a10' : '#a8301c');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x0, 0); ctx.lineTo(x0 + cw, 0); for (let y = 0; y <= H; y += 60) ctx.lineTo((side < 0 ? x0 + cw : x0) + Math.sin(y * 0.02 + e * 6) * 14 * side, y); ctx.lineTo(side < 0 ? x0 : x0 + cw, H); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = kit.P.gold; ctx.fillRect(side < 0 ? x0 + cw - 16 : x0, 0, 16, H); ctx.restore();
+    }
+    ctx.fillStyle = kit.P.goldDark; ctx.fillRect(0, 0, W, 46);
+  } },
+  // an anamorphic lens flare sweeps through and whites out the cut
+  flare: { dur: 0.45, draw(ctx, A, B, e, W, H) {
+    ctx.drawImage(e < 0.5 ? A : B, 0, 0);
+    const k = Math.sin(Math.PI * e), y = H * lerp(0.35, 0.5, e), x = lerp(-W * 0.2, W * 1.2, e);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const g = ctx.createLinearGradient(0, 0, W, 0); g.addColorStop(0, 'rgba(255,180,100,0)'); g.addColorStop(clamp(x / W, 0.01, 0.99), `rgba(255,230,190,${k})`); g.addColorStop(1, 'rgba(255,180,100,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, y - 6 - 40 * k, W, 12 + 80 * k);
+    const r = ctx.createRadialGradient(x, y, 0, x, y, 500 * k + 1); r.addColorStop(0, `rgba(255,240,210,${0.9 * k})`); r.addColorStop(1, 'rgba(255,200,140,0)'); ctx.fillStyle = r; ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  } },
 };
 const OTTOMAN_OWN = ['iris', 'wipe', 'unroll', 'flash'];
 const TRANS = 0.42;
@@ -172,6 +243,9 @@ export const TRANS_SFX = {
   leak: { type: 'whoosh', gain: 0.32, lead: 0.08, pitch: 1.25 }, strobe: { type: 'static', gain: 0.25 }, filmroll: { type: 'clack', gain: 0.4 },
   whipup: { type: 'whoosh', gain: 0.42, lead: 0.06, pitch: 1.1 }, seal: { type: 'stamp', gain: 0.42, lead: -0.08 },
   dissolve: { type: 'whoosh', gain: 0.18, lead: 0.1, pitch: 0.8 }, dip: { type: 'reverse', gain: 0.2, lead: 0.2 }, focus: { type: 'whoosh', gain: 0.16, pitch: 0.7 }, lightwipe: { type: 'sparkle', gain: 0.3, lead: 0.05 },
+  whippan: { type: 'whoosh', gain: 0.5, lead: 0.08, pitch: 1.25 }, zoomthrough: { type: 'zoom', gain: 0.45, lead: 0.1 }, archiris: { type: 'chime', gain: 0.3, lead: 0.05 },
+  cloudwipe: { type: 'airy', gain: 0.4, lead: 0.15 }, inkwash: { type: 'drip', gain: 0.45, lead: 0.02 }, smoke: { type: 'gust', gain: 0.45, lead: 0.2 },
+  curtain: { type: 'cloth', gain: 0.5, lead: 0.1 }, flare: { type: 'shimmer', gain: 0.35, lead: 0.1 },
 };
 
 // ---- the hook's energy layer (meta.hookFx, on by default in this style) ----
@@ -225,14 +299,64 @@ export function prepare(scenes, words, meta) {
 // own sound there). Called by the engine (style.autoSfx).
 export function autoSfx(project, own = []) {
   const { meta, story, words } = project;
-  if (meta.hookFx === false || meta.autoSfx === false || !meta.hook) return [];
-  const end = hookUntil(meta.hook, words), cut = story.scenes.find(s => s.start >= end - 0.4 && s.start > 0.8);
-  if (!cut) return [];
+  if (meta.autoSfx === false) return [];
   const busy = (a, b) => own.some(x => x.t >= a && x.t <= b && x.type !== 'marker');
   const out = [];
+  // CINEMA 2 word punches: a light trailer hit under each punched word
+  for (const t of punchTimes(meta, words)) if (!busy(t - 0.12, t + 0.12)) out.push({ t, type: 'hit', gain: meta.punchGain ?? 0.22, auto: true });
+  if (meta.hookFx === false || !meta.hook) return out;
+  const end = hookUntil(meta.hook, words), cut = story.scenes.find(s => s.start >= end - 0.4 && s.start > 0.8);
+  if (!cut) return out;
   if (!busy(cut.start - 0.15, cut.start + 0.15)) out.push({ t: cut.start, type: 'hit', gain: 0.38, auto: true });
   if (!busy(cut.start - 1.1, cut.start - 0.3) && cut.start > 1) out.push({ t: cut.start - 0.95, type: 'reverse', gain: 0.24, auto: true });
   return out;
+}
+
+// meta.punch: the words that land hardest (a number, a name, the twist) — each gets a quick zoom kick on
+// the picture and a light hit underneath. Entries: 'word' (every time it is said, punctuation ignored),
+// a RegExp, a time in seconds, or { word, after } (the first time it is said after `after` seconds).
+export function punchTimes(meta, words = []) {
+  const norm = w => String(w).toLowerCase().replace(/[^\p{L}\p{N}']/gu, '');
+  const out = [];
+  for (const p of [].concat(meta.punch || [])) {
+    if (typeof p === 'number') out.push(p);
+    else if (p instanceof RegExp) words.forEach(w => p.test(w.w) && out.push(w.start));
+    else if (p && typeof p === 'object') { const w = words.find(x => x.start >= (p.after ?? 0) && norm(x.w) === norm(p.word)); if (w) out.push(w.start); }
+    else if (p) words.forEach(w => norm(w.w) === norm(p) && out.push(w.start));
+  }
+  return [...new Set(out)].sort((a, b) => a - b);
+}
+
+// CINEMA 2 ambience: the sound of each place under the voice — a palace hall, a street, the sea, a battle.
+// Every 3D set names its bed (SETS[name].amb); a probe pass finds which set each scene films. A scene's
+// own `amb` wins; meta.ambience = false turns it off, or give the beds yourself ([{ from, to, type, gain }]).
+export function ambience(project) {
+  const { story, meta, words } = project;
+  if (meta.ambience === false || (meta.layout !== 'cinema' && !meta.ambience)) return [];
+  if (Array.isArray(meta.ambience)) return meta.ambience;
+  const sc = story.scenes, tiny = createCanvas(8, 8), c = tiny.getContext('2d');
+  const noop = new Proxy(function () {}, { get: (_, k) => (k === Symbol.toPrimitive ? () => 0 : k === 'then' ? undefined : noop), apply: () => noop });
+  const beds = [];
+  sc.forEach((s, i) => {
+    const end = i + 1 < sc.length ? sc[i + 1].start : meta.duration;
+    let amb = s.amb;
+    if (amb == null) {
+      const o0 = s.origin ?? s.start, t = (s.start + end) / 2, sets = [];
+      const S = { W: 1080, H: 1920, t, u: t - o0, d: end - o0, k: kit, P: kit.P, VP, logo: null, fx: noop, words, at: () => 0, cam() {}, talk: () => 0, blink: () => 0 };
+      S.v = noop;
+      S.d3 = new Proxy({ SETS, TEX, POSES, LIGHTS: w3.LIGHTS, LOOKS: w3.LOOKS, v3: w3.v3, texture: () => tiny, live: () => tiny, mapXZ: () => [0, 0],
+        shot(ctx, o = {}) { sets.push(o.amb || (SETS[o.set] && SETS[o.set].amb)); return { project: () => null, world: { spots: {}, sprites: [] }, spot: () => [0, 0, 0] }; } },
+      { get: (o, k) => (k in o ? o[k] : noop) });
+      try { s.draw(c, S.u, S); } catch { /* a probe only: drawing code that needs the real renderer just stops here */ }
+      amb = sets.find(Boolean) || null;
+    }
+    if (!amb) return;
+    const last = beds[beds.length - 1];
+    if (last && last.type === amb && Math.abs(last.to - s.start) < 0.05) last.to = end;
+    else beds.push({ from: s.start, to: end, type: amb, gain: meta.ambienceGain ?? 0.5 });
+  });
+  // a short overlap so neighbouring places cross-fade instead of cutting
+  return beds.map((b, i) => ({ ...b, from: Math.max(0, b.from - (i ? 0.25 : 0)), to: Math.min(meta.duration, b.to + 0.25) }));
 }
 
 function lobedCircle(ctx, cx, cy, r, lobes = 12) {
@@ -309,29 +433,140 @@ function bindVox(S) {
 // See STYLE.md → "The 2.5D world".
 function bindD3(S) {
   const spotOf = (world, a) => (typeof a === 'string' ? world.spots[a] || [0, 0, 0] : a || [0, 0, 0]);
+  const tOf = at => (at == null ? 0 : typeof at === 'number' ? at : typeof at === 'object' && !(at instanceof RegExp) ? tOf(at.word) + (at.delay || 0) : S.at(at));
+  // the camera of a shot at time uu: a move (string or { kind, …options }), the set's suggestion, o.cam overrides,
+  // plus impact jolts on o.hits ([word | seconds | { at, amt }])
+  const shotCam = (o, info, uu) => {
+    if (o.camera) return typeof o.camera === 'function' ? o.camera(uu) : o.camera;
+    const mv = typeof o.move === 'object' && o.move ? o.move : { kind: o.move || 'drift' };
+    let cam = w3.move(mv.kind || 'drift', { ...(info.cam || {}), ...(o.cam || {}), ...mv }, uu, S.d);
+    for (const h of o.hits || []) {
+      const at = tOf(h && h.at != null ? h.at : h), amt = (h && h.amt) ?? 1, d = uu - at; if (d < 0 || d > 0.7) continue;
+      const e = Math.exp(-d * 8) * amt * 0.07, n = k => Math.sin(d * 52 + k) + 0.5 * Math.sin(d * 91 + k * 2);
+      cam = { ...cam, pos: [cam.pos[0] + n(1) * e, cam.pos[1] + n(2.3) * e, cam.pos[2] + n(4.1) * e * 0.5], target: [cam.target[0] + n(3.7) * e * 1.6, cam.target[1] + n(5.2) * e * 1.6, cam.target[2]], roll: (cam.roll || 0) + n(6.6) * e * 0.25 };
+    }
+    return cam;
+  };
+  // lightning / muzzle flashes / explosions: o.flash [word | seconds | { at, amt, color }]
+  const flashOf = o => {
+    let v = 0, col = null;
+    for (const f of [].concat(o.flash || [])) {
+      const d = S.u - tOf(f && f.at != null ? f.at : f), amt = (f && f.amt) ?? 1; if (d < 0 || d > 0.8) continue;
+      const k = (d < 0.05 ? 1 : d < 0.1 ? 0.25 : d < 0.16 ? 0.85 : 0.35) * Math.exp(-d * 5) * amt; if (k > v) { v = k; col = f && f.color; }
+    }
+    return { v, col };
+  };
+  const figureActor = (a, st) => (c, f) => {
+    c.save(); c.globalAlpha *= st.xf.alpha; c.rotate(st.xf.rot * Math.sign(st.face || 1)); c.scale(st.xf.sx, st.xf.sy);
+    const fig = { ...st.fig, blink: st.fig.blink || f.blink };
+    if (a.who) kit.figure(c, 0, 0, { ...a.who, ...fig, s: 1 });
+    else a.draw(c, { ...f, ...fig, fig });
+    c.restore();
+  };
   return {
-    LIGHTS: w3.LIGHTS, SETS, TEX, v3: w3.v3, pieces: { mosqueLamp, cypress, house, mosque, galley, table },
+    LIGHTS: w3.LIGHTS, LOOKS: w3.LOOKS, SETS, TEX, v3: w3.v3, POSES, pieces: { mosqueLamp, cypress, house, mosque, galley, table, flask, bed },
     world: (o = {}) => w3.createWorld({ seed: 7, ...o }),
     move: (kind, o = {}) => w3.move(kind, o, S.u, S.d),
     texture: w3.texture, live: w3.liveTexture,
     render: (ctx, world, cam, o = {}) => w3.renderWorld(ctx, S.W, S.H, world, cam, { t: S.t, ...o }),
+    // a character's name card (the "this is Philip" beat): a highlighted name with a red-pen arrow to them
+    nameCard: (ctx, x, y, name, sub, k = 1) => nameCard(ctx, S.W, x, y, name, sub, k),
+    // a [lon, lat] on the maproom's map table → [x, z] in the world (for route3d, tokens, labels):
+    // o = the same { center, span } given to S.v.map for the table's texture (1200 × 840 by default)
+    mapXZ: (ll, o = {}) => { const tw = o.tw ?? 1200, th = o.th ?? 840, [px, py] = vox.projection(0, 0, tw, th, o.center, o.span)(ll); return [(px / tw - 0.5) * (o.w ?? 4.0), (py / th - 0.5) * (o.d ?? 2.8)]; },
     shot(ctx, o = {}) {
       const set = SETS[o.set] || null;
       const world = w3.createWorld({ light: o.light || (set && set.light) || 'golden', seed: o.seed || 7, ink: o.ink });
       const info = set ? set.build(world, o, S) || {} : {};
       if (o.build) o.build(world, S);
+      // crowds of the kit's figures: o.crowds [{ center, size, n, grid, march:[dx, dz] m/s, who: opts | (i) => opts }]
+      (o.crowds || []).forEach((cr, ci) => world.crowd({ seed: 50 + ci, ...cr, height: cr.height || world.height,
+        move: cr.march ? (i, x, z) => [x + cr.march[0] * S.u, z + cr.march[1] * S.u] : cr.move,
+        draw: (c, f) => kit.figure(c, 0, 0, { ...(typeof cr.who === 'function' ? cr.who(f.i) : cr.who || {}), blink: f.blink, walk: cr.march ? S.u * 8 + f.phase : null, bob: Math.sin(S.t * 2 + f.phase) * 1.5 }) }));
+      const cam = shotCam(o, info, S.u), cb = w3.v3.norm(w3.v3.sub(cam.target, cam.pos)), camRight = w3.v3.norm([-cb[2], 0, cb[0]]);
       (o.actors || []).forEach((a, i) => {
-        const at = spotOf(world, a.at || 'center'), pos = a.offset ? w3.v3.add(at, a.offset) : at;
-        world.actor(pos, (c, f) => a.draw(c, f), { h: a.h, shadow: a.shadow, tint: a.tint, outline: a.outline, lift: a.lift, width: a.width,
-          talkAmt: a.talk ? S.talk(a.talk === true ? 1 : a.talk) : 0, blinkAmt: a.blink === false ? 0 : S.blink(i + (a.seed || 0)) });
+        const st = perform(S, { ...a, i, perf: { face: a.who && a.who.face, ...(a.perf || {}) } }, n => spotOf(world, n), camRight);
+        world.actor(st.pos, figureActor(a, st), { h: a.h, shadow: a.shadow, tint: a.tint, outline: a.outline, lift: st.lift, width: a.width,
+          talkAmt: a.talk ? S.talk(a.talk === true || typeof a.talk === 'object' ? 1 : a.talk) : 0, blinkAmt: st.fig.blink });
       });
-      const cam = o.camera || w3.move(o.move || 'drift', { ...(info.cam || {}), ...(o.cam || {}) }, S.u, S.d);
-      const view = w3.renderWorld(ctx, S.W, S.H, world, cam, { t: S.t, dof: o.dof ?? 0.55, rays: o.rays === undefined ? info.rays : o.rays, dust: o.dust ?? info.dust, sun: o.sun ?? info.sun, stars: o.stars ?? info.stars, focus: o.focus, fog: o.fog, vignette: o.vignette, bloom: o.bloom, backdrop: o.backdrop, grade: o.grade });
-      view.world = world; view.spot = n => world.spots[n];
+      const fl = flashOf(o);
+      const ro = { t: S.t, dof: o.dof ?? 0.55, rays: o.rays === undefined ? info.rays : o.rays, dust: o.dust ?? info.dust, sun: o.sun ?? info.sun, stars: o.stars ?? info.stars, focus: o.focus, fog: o.fog, vignette: o.vignette, bloom: o.bloom, backdrop: o.backdrop, grade: o.grade,
+        weather: o.weather === undefined ? info.weather : o.weather, flare: o.flare ?? info.flare ?? 0.5, look: o.look, flash: fl.v, flashColor: fl.col };
+      // motion blur: when the camera moves fast (a whip, a snap, a hit), several sub-frames are blended
+      let view, n = 1;
+      if (o.blur !== false) {
+        const c2 = shotCam(o, info, S.u + 1 / 30), Fpx = (S.H / 2) / Math.tan((cam.fov || 38) * Math.PI / 360);
+        const f1 = w3.v3.norm(w3.v3.sub(c2.target, c2.pos)), ang = Math.acos(clamp(w3.v3.dot(cb, f1), -1, 1));
+        const px = ang * Fpx + Math.abs((c2.fov || 38) - (cam.fov || 38)) / (cam.fov || 38) * S.H * 0.5 + w3.v3.len(w3.v3.sub(c2.pos, cam.pos)) * Fpx / Math.max(1, w3.v3.len(w3.v3.sub(cam.target, cam.pos)));
+        n = px > 14 ? Math.min(7, Math.ceil(px / 12)) : 1;
+      }
+      // The world is drawn once and smeared: each sub-frame camera moves a grid of
+      // points around the focus by a 2D affine (pan → shift, zoom/dolly → scale,
+      // roll → turn), and copies of the picture are blended along those. Drawing the
+      // world n times instead cost seconds a frame on busy sets (crowds, theaters).
+      let smeared = false;
+      if (n > 1) {
+        const tmp = blurBuf(S.W, S.H), tc = tmp.getContext('2d');
+        tc.setTransform(1, 0, 0, 1, 0, 0); tc.clearRect(0, 0, S.W, S.H);
+        const { r: cr, u: cu } = w3.cameraBasis(cam), sp = 0.3 * w3.v3.len(w3.v3.sub(cam.target, cam.pos));
+        const grid = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]].map(([a, b]) => w3.v3.add(cam.target, w3.v3.add(w3.v3.mul(cr, a * sp), w3.v3.mul(cu, b * sp))));
+        const P = grid.map(w3.projector(cam, S.W, S.H)), mats = [];
+        for (let j = 0; j < n && P.every(Boolean); j++) {
+          const Q = grid.map(w3.projector(shotCam(o, info, S.u + (j / (n - 1) - 0.5) * (0.8 / 30)), S.W, S.H));
+          if (!Q.every(Boolean)) { mats.length = 0; break; }
+          mats.push(w3.fitAffine(P, Q));
+        }
+        if (mats.length === n) {
+          view = w3.renderWorld(tc, S.W, S.H, world, cam, ro);
+          ctx.drawImage(tmp, 0, 0); // the sharp picture underneath fills any edge a shifted copy leaves open
+          mats.forEach((m, j) => { ctx.save(); ctx.globalAlpha = 1 / (j + 2); ctx.transform(...m); ctx.drawImage(tmp, 0, 0); ctx.restore(); });
+          smeared = true;
+        }
+      }
+      if (n > 1 && !smeared) { // a camera point behind the lens: draw every sub-frame
+        const tmp = blurBuf(S.W, S.H), tc = tmp.getContext('2d');
+        for (let j = 0; j < n; j++) {
+          const uu = S.u + (j / (n - 1) - 0.5) * (0.8 / 30), cj = shotCam(o, info, uu);
+          tc.setTransform(1, 0, 0, 1, 0, 0); tc.clearRect(0, 0, S.W, S.H);
+          const v = w3.renderWorld(tc, S.W, S.H, world, cj, ro); if (j === Math.floor(n / 2)) view = v;
+          ctx.save(); ctx.globalAlpha = 1 / (j + 1); ctx.drawImage(tmp, 0, 0); ctx.restore();
+        }
+      } else view = w3.renderWorld(ctx, S.W, S.H, world, cam, ro);
+      view.world = world; view.spot = n2 => world.spots[n2]; view.blurred = n; view.smeared = smeared;
       (o.labels || []).forEach(l => { const p = view.project(spotOf(world, l.at)); if (!p) return; vox.label(ctx, l.text, p[0] + (l.dx ?? 0), p[1] + (l.dy ?? -170), p[0], p[1], l.k ?? 1, { mono: true, size: l.size ?? 30, color: l.color }); });
+      // name cards pinned to a character: o.cards [{ at (spot | xyz | actor index), name, sub, from (word | s), dur }]
+      (o.cards || []).forEach(cd => {
+        const t0 = tOf(cd.from ?? 0), k = clamp((S.u - t0) / 0.35) * (1 - clamp((S.u - t0 - (cd.dur ?? 2.2)) / 0.3)); if (k <= 0) return;
+        const at = typeof cd.at === 'number' ? world.sprites[cd.at]?.at : spotOf(world, cd.at), p = at && view.project(w3.v3.add(at, [0, cd.y ?? 1.9, 0]));
+        if (p) nameCard(ctx, S.W, p[0], p[1], cd.name, cd.sub, k);
+      });
+      // cinemascope bars for the big moments: o.bars 0..1 (or true)
+      const bars = o.bars === true ? 1 : o.bars || 0;
+      if (bars > 0) { const bh = S.H * 0.1 * ease.inOut(clamp(bars)); ctx.save(); ctx.fillStyle = '#050302'; ctx.fillRect(0, 0, S.W, bh); ctx.fillRect(0, S.H - bh, S.W, bh); ctx.restore(); }
       return view;
     },
   };
+}
+const BLUR = new Map();
+function blurBuf(W, H) { const k = W + 'x' + H; if (!BLUR.has(k)) BLUR.set(k, createCanvas(W, H)); return BLUR.get(k); }
+// "This is Philip." — a cream tag with the name on a yellow highlighter, a thin subtitle, a red-pen arrow down to the head
+function nameCard(ctx, W, x, y, name, sub, k) {
+  const e = ease.outBack(clamp(k)), up = 150, tx = clamp(x, 220, W - 220), ty = Math.max(150, y - up);
+  ctx.save(); ctx.globalAlpha *= clamp(k * 2);
+  // the red-pen arrow
+  ctx.strokeStyle = '#c4371f'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+  const ak = clamp(k * 1.6), ex = lerp(tx, x, ak), ey = lerp(ty + 40, y - 18, ak);
+  ctx.beginPath(); ctx.moveTo(tx, ty + 40); ctx.quadraticCurveTo(tx + (x - tx) * 0.2 + 30, (ty + 40 + y) / 2, ex, ey); ctx.stroke();
+  if (ak > 0.95) { const a = Math.atan2(y - 18 - ty, x - tx); ctx.beginPath(); ctx.moveTo(x - Math.cos(a - 0.5) * 22, y - 18 - Math.sin(a - 0.5) * 22); ctx.lineTo(x, y - 18); ctx.lineTo(x - Math.cos(a + 0.5) * 22, y - 18 - Math.sin(a + 0.5) * 22); ctx.stroke(); }
+  ctx.translate(tx, ty); ctx.scale(e, e); ctx.rotate(-0.03);
+  ctx.font = FONT.head(52); const nw = ctx.measureText(name.toUpperCase()).width; ctx.font = FONT.mono(24); const sw = sub ? ctx.measureText(sub.toUpperCase()).width : 0;
+  const bw = Math.max(nw, sw) + 56, bh = sub ? 124 : 84;
+  ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 6; ctx.fillStyle = VP.cream; ctx.fillRect(-bw / 2, -bh / 2, bw, bh); ctx.shadowColor = 'transparent';
+  vox.highlight(ctx, -nw / 2 - 10, -bh / 2 + 14, nw + 20, 56, clamp(k * 1.4), VP.hi, name.length, 'source-over');
+  ctx.fillStyle = VP.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = FONT.head(52); ctx.fillText(name.toUpperCase(), 0, -bh / 2 + 44);
+  if (sub) { ctx.font = FONT.mono(24); ctx.fillStyle = VP.inkSoft; ctx.fillText(sub.toUpperCase(), 0, bh / 2 - 26); }
+  vox.tape(ctx, -bw / 2 + 10, -bh / 2, 70, -0.6);
+  ctx.restore();
 }
 
 // A flat, unfussy finish for the full-frame 2.5D picture (the 3D set has its own light,
@@ -365,6 +600,7 @@ export async function createRenderer(project) {
   const hookEnd2 = hookWindow(meta, words);
   const beats = hookEnd2 ? words.filter((w, i) => i && w.start < hookEnd2).map(w => w.start) : [];
   const cuts = hookEnd2 ? scenes.filter((s, i) => i && s.start < hookEnd2).map(s => s.start) : [];
+  const punches = punchTimes(meta, words);
   const chromaCv = createCanvas(PA.w, PA.h);
   const TO = { ink: VP.ink, paper: VP.cream, accent: VP.red, gold: kit.P.gold, colors: [kit.P.lapis, VP.hi, VP.red, kit.P.gold, VP.cream, kit.P.turq], doorFill: palaceDoor, tileBack: 'rgba(29,26,23,0.9)', dripColor: VP.ink, flashColor: '#fff6d0', bladeEdge: 'rgba(255,212,59,0.8)', seed: meta.seed || 11 };
 
@@ -379,6 +615,7 @@ export async function createRenderer(project) {
     if (sc._len) return sc._len;
     if (sc.transDur) return (sc._len = sc.transDur);
     let len = SPEED === 1 ? (two ? two.dur : TRANS) : clamp((two ? two.dur : TRANS) * SPEED, 0.14, 0.32);
+    if (two && two.keep) len = Math.max(len, two.keep); // a material transition (curtains, clouds, smoke) needs time to read
     const w = words.find(x => x.start >= sc.start - 0.02);
     if (SPEED !== 1 && w && w.start - sc.start < 1 && w.start - sc.start < len / 2) len = clamp(2 * (w.start - sc.start) + 0.04, 0.12, len);
     return (sc._len = len);
@@ -387,7 +624,7 @@ export async function createRenderer(project) {
     if (sc.treat && sc.treat !== 'none') return treated(ctx, sc, t);
     const o0 = sc.origin ?? sc.start, u = t - o0;
     const S = {
-      W: PA.w, H: PA.h, t, u, d: (sc.origEnd ?? sc.end) - o0, k: kit, P: kit.P, VP, logo, fx,
+      W: PA.w, H: PA.h, t, u, d: (sc.origEnd ?? sc.end) - o0, k: kit, P: kit.P, VP, logo, fx, words,
       at: w => { const g = findWord(w instanceof RegExp ? w : new RegExp('^' + w, 'i'), o0); return g == null ? 0 : g - o0; },
       cam(z = 1, cx = PA.w / 2, cy = PA.h / 2, rot = 0) { ctx.translate(PA.w / 2, PA.h / 2); ctx.rotate(rot); ctx.scale(z, z); ctx.translate(-cx, -cy); },
       // the voice drives the characters: a mouth that opens on every spoken syllable, eyes that blink
@@ -425,6 +662,7 @@ export async function createRenderer(project) {
     const ctx = paintCv.getContext('2d'); ctx.save(); ctx.clearRect(0, 0, PA.w, PA.h);
     applyShake(ctx, shakes, t, PA.w, PA.h);
     if (beats.length && hookFx.punch && !fz) beatPunch(ctx, t, beats, hookFx.punch, PA.w, PA.h);
+    if (punches.length && !fz) beatPunch(ctx, t, punches, meta.punchAmt ?? 0.07, PA.w, PA.h); // meta.punch: the words that land
     if (kTrans < 1 && prev && two) two.draw(ctx, into(bufA, prev, t), into(bufB, sc, t), clamp(kTrans), PA.w, PA.h, { ...TO, t });
     else if (kTrans < 1 && prev && type !== 'cut') {
       drawScene(ctx, prev, t);

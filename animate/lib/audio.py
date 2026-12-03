@@ -46,6 +46,16 @@ def env_adsr(n, a=0.005, d=0.1, s=0.0, r=0.1):
     return e
 
 
+def boxavg(x, w):
+    """np.convolve(x, np.ones(w) / w, mode='same'), from a running sum: O(n)
+    instead of O(n*w). A 0.25 s window over a 70 s track took minutes."""
+    x = np.asarray(x, dtype=np.float64); n = len(x); w = max(1, int(w))
+    if w > n: return np.convolve(x, np.ones(w) / w, mode='same')
+    c = np.concatenate(([0.0], np.cumsum(x)))
+    m = np.arange(n) + (w - 1) // 2  # 'same' keeps the centre of the full convolution
+    return (c[np.minimum(m, n - 1) + 1] - c[np.maximum(m - w + 1, 0)]) / w
+
+
 def lowpass(x, cutoff):
     a = np.exp(-2 * np.pi * cutoff / SR)
     y = np.empty_like(x); acc = 0.0
@@ -734,7 +744,126 @@ def sfx_signal(kind, pitch=1.0):
         tt = t(0.9); hum = np.sin(2 * np.pi * 120 * tt) * 0.15 + np.sin(2 * np.pi * 240 * tt) * 0.08
         sweep = bandnoise(len(tt), 800, 5000) * (0.3 + 0.7 * tt / tt[-1]) * 0.3
         return (hum + sweep) * np.sin(np.pi * tt / tt[-1])
+    # --- CINEMA 2: transition sounds, trailer hits, battle, nature, crowds ---
+    if kind == 'airy':  # a soft breathy swell (cloud wipes, dissolves)
+        tt = t(0.8); return bandnoise(len(tt), 300 * pitch, 3200 * pitch) * np.sin(np.pi * tt / tt[-1]) ** 2 * 0.4
+    if kind == 'gust':  # a gust of wind / a cloud of smoke rolling past
+        tt = t(1.1); body = bandnoise(len(tt), 120, 900) * 0.7 + bandnoise(len(tt), 900, 4000) * 0.25
+        return body * np.sin(np.pi * tt / tt[-1]) ** 1.5 * (0.75 + 0.25 * np.sin(2 * np.pi * 3.3 * tt)) * 0.6
+    if kind == 'cloth':  # fabric snapping and swishing (a curtain, a cape, a banner)
+        tt = t(0.55); flutter = 0.55 + 0.45 * np.sign(np.sin(2 * np.pi * 17 * tt))
+        snap = np.zeros(len(tt)); k = int(0.04 * SR); snap[:k] = bandnoise(k, 600, 5000) * np.exp(-np.arange(k) / SR * 90)
+        return (bandnoise(len(tt), 500, 4500) * flutter * np.sin(np.pi * tt / tt[-1]) * 0.45 + snap * 0.8)
+    if kind == 'shimmer':  # a bright, glassy shimmer (a lens flare, a reveal)
+        tt = t(1.1); g = np.random.default_rng(53); s = 0
+        for i in range(7):
+            f = g.uniform(2200, 5200) * pitch; s = s + np.sin(2 * np.pi * f * tt + g.uniform(0, 6)) * (0.5 + 0.5 * np.sin(2 * np.pi * g.uniform(5, 11) * tt))
+        return (s / 7 + bandnoise(len(tt), 6000, 14000) * 0.15) * np.sin(np.pi * tt / tt[-1]) * 0.45
+    if kind == 'braam':  # the big brass trailer "BRAAAM": detuned low saws, opening up
+        tt = t(2.0); f0 = 55 * pitch; s = 0
+        for det in (0.995, 1.0, 1.006, 2.0, 1.498):
+            ph = (f0 * det * tt) % 1.0; s = s + (2 * ph - 1) * (0.5 if det > 1.4 else 1)
+        spec = np.fft.rfft(s); fr = np.fft.rfftfreq(len(s), 1 / SR); spec *= 1 / (1 + (fr / 700) ** 4); s = np.fft.irfft(spec, len(s))
+        s = np.tanh(s * 1.6) * np.clip(tt / 0.06, 0, 1) * np.exp(-tt * 0.9)
+        return s * 0.55 + sfx_signal('boom')[:len(tt)] * 0.25
+    if kind == 'subdrop':  # a sub-bass drop under a reveal
+        tt = t(1.4); f = 30 + 110 * np.exp(-tt * 3.5); return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 1.6) * np.clip(tt / 0.01, 0, 1) * 0.9
+    if kind == 'clash':  # two blades meeting: a bright metal ring and a scrape
+        tt = t(0.9); ring = sum(g * np.sin(2 * np.pi * f * pitch * tt) for f, g in ((2350, 1), (3720, 0.7), (5210, 0.5), (6890, 0.3))) * np.exp(-tt * 6)
+        return ring * 0.3 + bandnoise(len(tt), 2500, 11000) * np.exp(-tt * 25) * 0.6 + drum_dum(0.9)[:len(tt)] * 0.25
+    if kind == 'gasp':  # a crowd gasping
+        tt = t(0.7); out = np.zeros(len(tt)); g = np.random.default_rng(59)
+        for i in range(10):
+            f1 = g.uniform(500, 900); f2 = g.uniform(1200, 2600)
+            out += bandnoise(len(tt), f1 * 0.85, f1 * 1.15) + bandnoise(len(tt), f2 * 0.9, f2 * 1.1) * 0.5
+        return out / 10 * np.clip(tt / 0.12, 0, 1) * np.exp(-np.clip(tt - 0.15, 0, None) * 6) * 1.2
+    if kind == 'cheer':  # a crowd cheering
+        tt = t(2.4); out = np.zeros(len(tt)); g = np.random.default_rng(61)
+        for i in range(16):
+            f1 = g.uniform(600, 1000); f2 = g.uniform(1400, 3000); rate = g.uniform(3, 7)
+            out += (bandnoise(len(tt), f1 * 0.85, f1 * 1.15) + bandnoise(len(tt), f2 * 0.9, f2 * 1.1) * 0.6) * (0.6 + 0.4 * np.sin(2 * np.pi * rate * tt + g.uniform(0, 6)))
+        out = out / 16 * np.clip(tt / 0.2, 0, 1) * np.clip((2.4 - tt) / 0.9, 0, 1) * 1.3
+        a = sfx_signal('applause'); out[:len(a)] += a[:len(out)] * 0.5
+        return out
+    if kind == 'gulls':  # seagulls calling over the water
+        out = np.zeros(int(1.8 * SR)); g = np.random.default_rng(67)
+        for i in range(3):
+            j = int((i * 0.45 + g.uniform(0, 0.12)) * SR); d = g.uniform(0.25, 0.4); tt = t(d)
+            f = (1900 + 500 * np.sin(np.pi * tt / d)) * g.uniform(0.85, 1.15) * pitch
+            k = (np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.3 + np.sin(2 * np.pi * np.cumsum(f * 2) / SR) * 0.2) * np.sin(np.pi * tt / d) ** 0.7
+            out[j:j + len(k)] += k[:len(out) - j] * g.uniform(0.4, 0.8)
+        return out * 0.5
+    if kind == 'birds':  # songbirds in the trees
+        out = np.zeros(int(1.8 * SR)); g = np.random.default_rng(71)
+        for i in range(9):
+            j = int(g.uniform(0, 1.6) * SR); d = g.uniform(0.05, 0.14); tt = t(d)
+            f = g.uniform(2800, 5200) * pitch * (1 + 0.25 * np.sin(2 * np.pi * g.uniform(20, 40) * tt))
+            k = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * tt / d)
+            out[j:j + len(k)] += k[:len(out) - j] * g.uniform(0.15, 0.35)
+        return out
+    if kind == 'crackle':  # a fire crackling
+        tt = t(1.6); g = np.random.default_rng(73); cr = (g.random(len(tt)) < 0.003) * g.uniform(-1, 1, len(tt))
+        cr = np.convolve(cr, np.exp(-np.arange(60) / 7), mode='same') * 1.2
+        return (cr + bandnoise(len(tt), 200, 900) * 0.12) * np.sin(np.pi * tt / tt[-1]) ** 0.3 * 0.7
+    if kind == 'march':  # an army marching: boots in step and the jingle of kit
+        out = np.zeros(int(2.4 * SR)); g = np.random.default_rng(79)
+        for i in range(6):
+            j = int(i * 0.4 * SR)
+            for v in range(6):
+                jj = j + int(g.uniform(0, 0.025) * SR); n = int(0.1 * SR); tt = np.arange(n) / SR
+                out[jj:jj + n] += (bandnoise(n, 120, 1600) * 0.5 + np.sin(2 * np.pi * 70 * tt) * 0.4) * np.exp(-tt * 38)[:n] * g.uniform(0.15, 0.3)
+            n = int(0.08 * SR); jing = bandnoise(n, 5000, 12000) * np.exp(-np.arange(n) / SR * 40) * 0.25; jj = j + int(0.05 * SR)
+            out[jj:jj + n] += jing[:len(out) - jj]
+        return out * 0.9
+    if kind == 'drumroll':  # a snare roll swelling into a hit
+        tt = t(1.6); roll = bandnoise(len(tt), 300, 6000) * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 22 * tt))) * (0.2 + 0.8 * (tt / tt[-1]) ** 2) * 0.5
+        hit = drum_dum(0.5) * 1.2 + bandnoise(int(0.5 * SR), 300, 7000) * np.exp(-np.arange(int(0.5 * SR)) / SR * 12) * 0.6
+        out = np.concatenate([roll, np.zeros(len(hit))]); out[len(roll) - 200:len(roll) - 200 + len(hit)] += hit
+        return out
+    if kind == 'horn':  # a war horn / herald's horn
+        tt = t(1.8); f = 196 * pitch * (1 + 0.006 * np.sin(2 * np.pi * 5.5 * tt)) * (1 - 0.04 * np.exp(-tt * 12))
+        ph = np.cumsum(f) / SR; s = sum(g * np.sin(2 * np.pi * k * ph) for k, g in ((1, 1), (2, 0.7), (3, 0.5), (4, 0.3), (5, 0.18)))
+        return np.tanh(s * 0.8) * np.clip(tt / 0.12, 0, 1) * np.clip((1.8 - tt) / 0.35, 0, 1) * 0.4
+    if kind == 'drone':  # a low dread drone (holds tension under a line)
+        tt = t(3.0); f0 = 55 * pitch
+        s = np.sin(2 * np.pi * f0 * tt) + np.sin(2 * np.pi * f0 * 1.007 * tt) * 0.8 + np.sin(2 * np.pi * f0 * 1.5 * tt) * 0.4 + bandnoise(len(tt), 80, 400) * 0.3
+        return s * np.sin(np.pi * tt / tt[-1]) ** 0.6 * 0.35
     raise ValueError('unknown sfx ' + kind)
+
+
+# ---------- ambience: the sound of the place, under the whole scene ----------
+AMBIENCES = ('palace', 'street', 'room', 'candle', 'country', 'sea', 'night', 'lab', 'ward', 'theater', 'battle', 'workshop', 'city')
+
+
+def _sprinkle(n, kind, every, g, gain=1.0, pitch=(0.9, 1.1)):
+    """Drop a sound effect at random times through a bed (birds in a field, gulls at a harbour)."""
+    out = np.zeros(n); t = g.uniform(0.2, every)
+    while t * SR < n:
+        k = sfx_signal(kind, g.uniform(*pitch)) * gain * g.uniform(0.5, 1.0); i = int(t * SR); m = min(len(k), n - i)
+        out[i:i + m] += k[:m]; t += every * g.uniform(0.6, 1.4)
+    return out
+
+
+def amb_signal(kind, n, seed=3):
+    """A loopless bed for a place: noise bands shaped for the room plus sounds dropped in now and then."""
+    g = np.random.default_rng(seed); tt = np.arange(n) / SR
+    slow = lambda hz, ph=0.0: 0.5 + 0.5 * np.sin(2 * np.pi * hz * tt + ph)
+    room = bandnoise(n, 50, 300) * 0.5
+    if kind == 'palace': out = room + bandnoise(n, 300, 1400) * 0.12 * slow(0.11) + _sprinkle(n, 'zil', 9.0, g, 0.08)
+    elif kind == 'street': out = room * 0.6 + bandnoise(n, 400, 2500) * 0.25 * (0.6 + 0.4 * slow(0.3)) + _sprinkle(n, 'footsteps', 4.0, g, 0.18) + _sprinkle(n, 'crowd', 3.0, g, 0.25)
+    elif kind == 'room': out = room + _sprinkle(n, 'tick', 1.0, g, 0.05)
+    elif kind == 'candle': out = room + _sprinkle(n, 'crackle', 1.5, g, 0.25)
+    elif kind == 'country': out = bandnoise(n, 150, 1100) * 0.3 * (0.5 + 0.5 * slow(0.09)) + _sprinkle(n, 'birds', 2.0, g, 0.5)
+    elif kind == 'sea': out = bandnoise(n, 80, 900) * 0.6 * (0.35 + 0.65 * slow(0.12) ** 2) + bandnoise(n, 1200, 6000) * 0.12 * slow(0.12, 0.6) + _sprinkle(n, 'gulls', 5.0, g, 0.35)
+    elif kind == 'night': out = bandnoise(n, 120, 700) * 0.2 * slow(0.07) + _sprinkle(n, 'crickets', 1.2, g, 0.25) + _sprinkle(n, 'crackle', 1.5, g, 0.3)
+    elif kind == 'lab': out = room + np.sin(2 * np.pi * 60 * tt) * 0.06 + _sprinkle(n, 'bubble', 1.6, g, 0.3) + _sprinkle(n, 'clank', 7.0, g, 0.06)
+    elif kind == 'ward': out = room * 0.8 + bandnoise(n, 300, 1500) * 0.05 + _sprinkle(n, 'tick', 1.0, g, 0.04) + _sprinkle(n, 'footsteps', 6.0, g, 0.1)
+    elif kind == 'theater': out = room + _sprinkle(n, 'crowd', 2.5, g, 0.18)
+    elif kind == 'battle': out = bandnoise(n, 40, 200) * 0.5 * slow(0.2) + _sprinkle(n, 'clash', 1.1, g, 0.18, (0.8, 1.3)) + _sprinkle(n, 'crowd', 2.2, g, 0.35) + _sprinkle(n, 'cannon', 5.0, g, 0.12) + _sprinkle(n, 'march', 2.4, g, 0.2)
+    elif kind == 'workshop': out = room + _sprinkle(n, 'tick', 0.5, g, 0.05, (1.2, 1.4)) + _sprinkle(n, 'clank', 3.0, g, 0.12)
+    elif kind == 'city': out = bandnoise(n, 150, 1000) * 0.3 * slow(0.08) + _sprinkle(n, 'gulls', 4.5, g, 0.25) + _sprinkle(n, 'crowd', 3.5, g, 0.12)
+    else: raise ValueError('unknown ambience ' + kind)
+    return out / (np.sqrt(np.mean(out ** 2)) + 1e-9) * 0.1  # every bed at the same loudness
 
 
 # ---------- space: stereo reverb, a room bed, voice polish ----------
@@ -788,10 +917,10 @@ def polish_voice(v):
     spec *= np.clip((f - 40) / 40, 0, 1)
     v = np.fft.irfft(spec, n)
     win = int(0.03 * SR)
-    rms = np.sqrt(np.convolve(v ** 2, np.ones(win) / win, mode='same') + 1e-12)
+    rms = np.sqrt(np.maximum(boxavg(v ** 2, win), 0) + 1e-12)
     thr = np.percentile(rms[rms > 1e-4], 60) if np.any(rms > 1e-4) else 0.05
     gain = np.where(rms > thr, (thr / rms) ** (1 - 1 / 2.5), 1.0)
-    gain = np.convolve(gain, np.ones(int(0.01 * SR)) / int(0.01 * SR), mode='same')
+    gain = boxavg(gain, int(0.01 * SR))
     return v * gain
 
 
@@ -812,7 +941,7 @@ def main(path):
         ml, mr = reverb(ml, mr, space.get('reverb', 1.5 if mind else 1.7 if vox else 2.3), space.get('wet', 0.28 if mind else 0.24 if vox else 0.33), 0.55 if mind else 0.4, 21)
         # duck the score under the voice
         win = int(0.02 * SR)
-        rms = np.sqrt(np.convolve(voice ** 2, np.ones(win) / win, mode='same'))
+        rms = np.sqrt(np.maximum(boxavg(voice ** 2, win), 0))
         env = np.zeros_like(rms); acc = 0.0
         for i in range(0, len(rms), 64):  # attack 10 ms, release 300 ms (per 64-sample block)
             x = rms[i:i + 64].max()
@@ -831,6 +960,19 @@ def main(path):
         pan = RNG.uniform(-0.25, 0.25)
         SL[i:i + k] += sig[:k] * (1 - max(0, pan)); SR_[i:i + k] += sig[:k] * (1 + min(0, pan))
     if cue.get('sfx'): SL, SR_ = reverb(SL, SR_, 1.2 if mind else 1.6, space.get('sfxWet', 0.16), 0.6, 31)
+    # the place's own sound (CINEMA 2): beds that cross-fade between scenes and dip under the voice
+    if cue.get('ambience'):
+        win = int(0.02 * SR); rms = np.sqrt(np.maximum(boxavg(voice ** 2, win), 0))
+        env = boxavg(np.clip(rms / 0.05, 0, 1), int(0.25 * SR))
+        duck = 1 - 0.45 * env
+        for k, a in enumerate(cue['ambience']):
+            i, j = int(max(0, a['from']) * SR), int(min(dur, a['to']) * SR)
+            if j - i < SR * 0.2: continue
+            fi, fo = int(a.get('fadeIn', 0.4) * SR), int(a.get('fadeOut', 0.4) * SR)
+            bl = amb_signal(a['type'], j - i + fo, 3 + k); br = np.roll(amb_signal(a['type'], j - i + fo, 103 + k), int(0.013 * SR))
+            m = min(len(bl), n - i); fade = np.ones(m); fade[:min(fi, m)] = np.linspace(0, 1, min(fi, m)); fade[max(0, m - fo):] *= np.linspace(1, 0, m - max(0, m - fo))
+            gn = a.get('gain', 0.5)
+            L[i:i + m] += bl[:m] * fade * duck[i:i + m] * gn; R[i:i + m] += br[:m] * fade * duck[i:i + m] * gn
     L = L + SL + voice; R = R + SR_ + voice
     if space.get('bed', True):
         bl, br = room_bed(n, 'mind' if mind else 'ottoman'), room_bed(n, 'mind' if mind else 'ottoman')[::-1]

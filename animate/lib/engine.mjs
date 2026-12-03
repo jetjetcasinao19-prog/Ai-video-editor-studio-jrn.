@@ -102,7 +102,7 @@ export async function contactSheet(dir, out, { cols = 5, scale = 0.25, times } =
 // ---------- full render ----------
 export async function render(dir, { out, build, workers = Math.max(1, os.cpus().length), from = 0, to = null, crf = 18, log = console.log } = {}) {
   const project = await loadProject(dir);
-  const { meta, story, words } = project;
+  const { meta, story, words, style } = project;
   const problems = checkStory(meta, story.scenes, words);
   if (problems.length) throw new Error('story problems:\n - ' + problems.join('\n - '));
   logRetention(project, log);
@@ -138,6 +138,7 @@ export async function render(dir, { out, build, workers = Math.max(1, os.cpus().
     voice: path.join(project.dir, meta.voice), duration: meta.duration,
     start: from, end: to ?? meta.duration,
     music: story.music || null, sfx: allSfx(project), space: story.space || meta.space || null, out: path.join(build, 'mix.wav'),
+    ambience: story.ambience || (style.ambience ? style.ambience(project) : null) || null, // the sound of each place (CINEMA 2)
   };
   fs.writeFileSync(path.join(build, 'cues.json'), JSON.stringify(cues, null, 1));
   run('python3', ['-I', path.join(HERE, 'audio.py'), path.join(build, 'cues.json')]);
@@ -161,6 +162,21 @@ export function run(cmd, args) {
 }
 
 // Pipe raw RGBA frames into an x264 encoder.
+// Draws frames [a, b) one after another and hands each frame's RGBA pixels to
+// write() (a render worker's loop). The event loop turns after every frame:
+// @napi-rs/canvas frees the pixel buffers of getImageData / createImageData /
+// canvas.data() in finalizers that only run on a new loop turn. When drawing is
+// slower than ffmpeg, write() resolves at once, the loop never turns, 10–25 MB
+// a frame piles up and garbage collection slows a worker to seconds a frame.
+export async function drawRange(fd, { width, height, fps }, a, b, write, progress = () => {}) {
+  for (let f = a; f < b; f++) {
+    fd.frame(f / fps);
+    await write(Buffer.from(fd.ctx.getImageData(0, 0, width, height).data.buffer));
+    progress(f - a + 1);
+    await new Promise(r => setImmediate(r));
+  }
+}
+
 export function encoder(file, { width, height, fps }, crf = 18) {
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${width}x${height}`, '-r', String(fps), '-i', '-',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', String(crf), '-pix_fmt', 'yuv420p', '-tune', 'animation', file], { stdio: ['pipe', 'inherit', 'inherit'] });

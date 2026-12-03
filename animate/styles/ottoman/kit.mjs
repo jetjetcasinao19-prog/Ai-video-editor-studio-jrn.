@@ -480,6 +480,11 @@ function arm(ctx, sx, sy, [a1, a2], robe, robeP, s, hold, kneel) {
   ctx.restore();
   if (hold) { ctx.save(); ctx.translate(hx, hy); hold(ctx, a1 + a2); ctx.restore(); }
 }
+const EMOTIONS = {
+  angry: { tilt: -1.3, brow: -0.3, mood: 'angry' }, determined: { tilt: -0.7, mood: 'determined' },
+  surprised: { brow: 1.4, eye: 1.3, mood: 'wow' }, scared: { tilt: 1.3, brow: 0.7, eye: 1.25, mood: 'scared' },
+  sad: { tilt: 1.1, mood: 'sad' }, worried: { tilt: 1, brow: 0.2 }, smug: { raise: 1.3, mood: 'smug' }, happy: { brow: 0.4, mood: 'happy' },
+};
 function head(ctx, x, y, o) {
   ctx.save(); ctx.translate(x, y); ctx.scale(1.35, 1.35);
   const look = o.look || 0; // -1..1 head tilt
@@ -504,19 +509,39 @@ function head(ctx, x, y, o) {
   if (o.stringTie) { ctx.beginPath(); ctx.moveTo(-6, 24); ctx.lineTo(0, 21); ctx.lineTo(6, 24); ctx.lineTo(6, 18); ctx.lineTo(0, 21); ctx.lineTo(-6, 18); ctx.closePath(); fillStroke(ctx, P.ink, P.ink, 1); ctx.beginPath(); ctx.moveTo(-2, 22); ctx.lineTo(-4, 34); ctx.moveTo(2, 22); ctx.lineTo(4, 34); stroke(ctx, P.ink, 1.5); }
   // almond eyes + arched brows
   // o.blink 0..1 closes the eyes (a blink), o.look shifts the pupils
+  // o.emotion: 'angry' | 'surprised' | 'scared' | 'sad' | 'worried' | 'smug' | 'happy' | 'determined'
+  // (brows tilt, eyes widen, the resting mouth follows); o.browTilt > 0 = inner ends up (worried), < 0 = angry
+  const em = EMOTIONS[o.emotion] || {}, brow = (o.brow || 0) + (em.brow || 0), tilt = (o.browTilt || 0) + (em.tilt || 0), eyeS = em.eye || 1;
   for (const ex of [-3, 9]) {
     if ((o.blink || 0) > 0.5) { ctx.beginPath(); ctx.moveTo(ex - 4.5, -3); ctx.quadraticCurveTo(ex, -1.2, ex + 4.5, -3); stroke(ctx, P.ink, 1.3); }
     else {
+      ctx.save(); ctx.translate(ex, -3); ctx.scale(eyeS, eyeS); ctx.translate(-ex, 3);
       ctx.beginPath(); ctx.moveTo(ex - 4.5, -3); ctx.quadraticCurveTo(ex, -6.5, ex + 4.5, -3); ctx.quadraticCurveTo(ex, -0.5, ex - 4.5, -3); fillStroke(ctx, P.white, P.ink, 0.9);
-      circle(ctx, ex + 1.2, -3.2, 1.9, P.ink, null);
+      circle(ctx, ex + 1.2 + (o.gaze || 0) * 1.4, -3.2, eyeS > 1.1 ? 1.4 : 1.9, P.ink, null);
+      ctx.restore();
     }
-    ctx.beginPath(); ctx.moveTo(ex - 5, -8 - (o.brow || 0) * 2); ctx.quadraticCurveTo(ex, -11 - (o.brow || 0) * 3, ex + 5, -8 - (o.brow || 0) * 2); stroke(ctx, P.ink, 1.2);
+    const by = -8 - brow * 2 - (ex === 9 ? (em.raise || 0) * 3 : 0), innerR = ex < 3; // the inner end of each brow faces the nose
+    const yi = by - tilt * 2.6, yo = by + tilt * 0.7;
+    ctx.beginPath(); ctx.moveTo(ex - 5, innerR ? yo : yi); ctx.quadraticCurveTo(ex, (yi + yo) / 2 - 3 - Math.max(0, brow), ex + 5, innerR ? yi : yo); stroke(ctx, P.ink, tilt || em.raise ? 1.9 : 1.2);
   }
   // nose (towards the facing side) + mouth
   ctx.beginPath(); ctx.moveTo(4, -2); ctx.quadraticCurveTo(10, 6, 5, 7); stroke(ctx, P.ink, 1.1);
-  const mood = o.mood || 'calm';
+  const mood = o.mood || em.mood || 'calm';
   ctx.beginPath();
-  if ((o.talk || 0) > 0.06) { ctx.ellipse(4, 12, 3.4, 0.8 + o.talk * 3.4, 0, 0, TAU); ctx.fillStyle = '#5a1a10'; ctx.fill(); } // speaking: the mouth opens with the voice
+  if (o.mouth && o.mouth.open > 0.04) { // lip-sync: a mouth shape (viseme) from the letter being spoken
+    const m = o.mouth, rx = 3.7 * (1 + (m.wide || 0) * 0.45 - (m.round || 0) * 0.42), ry = 0.7 + m.open * 4.4;
+    ctx.ellipse(4, 12, rx, ry, 0, 0, TAU); ctx.fillStyle = '#5a1a10'; ctx.fill();
+    ctx.save(); ctx.clip();
+    if ((m.wide || 0) > 0.45) { ctx.fillStyle = '#fbf6ea'; ctx.fillRect(4 - rx, 12 - ry, rx * 2, Math.min(ry * 0.7, 2.2)); } // teeth on wide shapes
+    if (m.open > 0.5) { ctx.fillStyle = '#c4504a'; ctx.beginPath(); ctx.ellipse(4, 12 + ry * 0.75, rx * 0.6, ry * 0.45, 0, 0, TAU); ctx.fill(); } // tongue
+    ctx.restore();
+    ctx.beginPath(); ctx.ellipse(4, 12, rx, ry, 0, 0, TAU); stroke(ctx, P.ink, 1); ctx.beginPath();
+  } else if (o.mouth) { ctx.moveTo(0.5, 12); ctx.quadraticCurveTo(4, 12.8, 7.5, 12); } // closed lips (m, b, p and pauses)
+  else if ((o.talk || 0) > 0.06) { ctx.ellipse(4, 12, 3.4, 0.8 + o.talk * 3.4, 0, 0, TAU); ctx.fillStyle = '#5a1a10'; ctx.fill(); } // speaking: the mouth opens with the voice
+  else if (mood === 'angry') { ctx.moveTo(0, 14); ctx.quadraticCurveTo(4, 10.5, 8, 14); }
+  else if (mood === 'smug') { ctx.moveTo(0, 12.5); ctx.quadraticCurveTo(5, 13, 9, 9.5); }
+  else if (mood === 'scared') { ctx.moveTo(0, 13); ctx.quadraticCurveTo(2, 11, 4, 13); ctx.quadraticCurveTo(6, 15, 8, 12.5); }
+  else if (mood === 'determined') { ctx.moveTo(0.5, 12.5); ctx.lineTo(7.5, 12); }
   else if (mood === 'wow') { ctx.ellipse(4, 12, 2.6, 3.6, 0, 0, TAU); ctx.fillStyle = P.ink; ctx.fill(); } else if (mood === 'happy') ctx.arc(4, 9, 4, 0.1 * Math.PI, 0.9 * Math.PI); else if (mood === 'sad') ctx.arc(4, 15, 4, 1.15 * Math.PI, 1.85 * Math.PI); else { ctx.moveTo(1, 12); ctx.lineTo(7, 12); }
   stroke(ctx, P.vermDark, 1.6);
   if (o.mustache) { ctx.beginPath(); ctx.moveTo(-3, 9); ctx.quadraticCurveTo(4, 6, 11, 9); stroke(ctx, o.mustacheColor || '#3a2a20', 2.5); }

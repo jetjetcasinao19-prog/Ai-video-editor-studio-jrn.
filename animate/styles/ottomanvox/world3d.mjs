@@ -57,12 +57,35 @@ export const LIGHTS = {
 
 // ---------- the camera ----------
 // cam: { pos:[x,y,z], target:[x,y,z], fov (vertical, degrees), roll }
-function cameraBasis(cam) {
+export function cameraBasis(cam) {
   const f = norm(sub(cam.target, cam.pos));
   let r = norm(cross(f, [0, 1, 0])); if (!isFinite(r[0])) r = [1, 0, 0];
   let u = cross(r, f);
   if (cam.roll) { const c = Math.cos(cam.roll), s = Math.sin(cam.roll); const r2 = add(mul(r, c), mul(u, s)), u2 = add(mul(u, c), mul(r, -s)); r = r2; u = u2; }
   return { f, r, u };
+}
+
+// Where world points land on a W×H screen for a camera, without drawing anything
+// (the same maths as renderWorld): p → [x, y] or null behind the camera.
+export function projector(cam, W, H) {
+  const { f, r, u } = cameraBasis(cam), Fpx = (H / 2) / Math.tan((cam.fov || 38) * Math.PI / 360);
+  return p => { const d = sub(p, cam.pos), z = dot(d, f); return z > 0.12 ? [W / 2 + dot(d, r) * Fpx / z, H / 2 - dot(d, u) * Fpx / z] : null; };
+}
+
+// The 2D affine [a, b, c, d, e, f] (canvas transform order) that best maps the
+// points P onto Q (least squares): x' = a·x + c·y + e, y' = b·x + d·y + f.
+export function fitAffine(P, Q) {
+  let sxx = 0, sxy = 0, syy = 0, sx = 0, sy = 0, n = P.length;
+  P.forEach(([x, y]) => { sxx += x * x; sxy += x * y; syy += y * y; sx += x; sy += y; });
+  const M = [[sxx, sxy, sx], [sxy, syy, sy], [sx, sy, n]];
+  const solve = k => { // normal equations for one output coordinate
+    const v = [0, 0, 0]; P.forEach(([x, y], i) => { const q = Q[i][k]; v[0] += x * q; v[1] += y * q; v[2] += q; });
+    const A = M.map((row, i) => [...row, v[i]]);
+    for (let c = 0; c < 3; c++) { let piv = c; for (let r2 = c + 1; r2 < 3; r2++) if (Math.abs(A[r2][c]) > Math.abs(A[piv][c])) piv = r2; [A[c], A[piv]] = [A[piv], A[c]]; for (let r2 = 0; r2 < 3; r2++) if (r2 !== c) { const m = A[r2][c] / A[c][c]; for (let k2 = c; k2 < 4; k2++) A[r2][k2] -= m * A[c][k2]; } }
+    return [A[0][3] / A[0][0], A[1][3] / A[1][1], A[2][3] / A[2][2]];
+  };
+  const [a, c, e] = solve(0), [b, d, f] = solve(1);
+  return [a, b, c, d, e, f];
 }
 
 // Cinematic moves. Every scene moves: never a locked-off shot.
@@ -73,7 +96,7 @@ function cameraBasis(cam) {
 export function move(kind = 'drift', o = {}, u = 0, d = 4) {
   const T = o.target || [0, 1.2, 0], dist = o.dist ?? 6, h = o.height ?? 0.6, yaw0 = o.yaw ?? 0, fov = o.fov ?? 38, amt = o.amount ?? 1;
   const k = ease.inOut(clamp(u / Math.max(0.5, d))), lin = clamp(u / Math.max(0.5, d));
-  let D = dist, H = h, yaw = yaw0, side = 0, F = fov;
+  let D = dist, H = h, yaw = yaw0, side = 0, F = fov, whipK = null;
   if (kind === 'push') { D = lerp(dist * (1 + 0.35 * amt), dist, k); yaw = yaw0 + 0.06 * amt * (k - 0.5); }
   else if (kind === 'pull') { D = lerp(dist, dist * (1 + 0.4 * amt), k); }
   else if (kind === 'orbit') { yaw = yaw0 + (o.arc ?? 0.6) * amt * (k - 0.5); D = dist * (1 - 0.06 * Math.sin(Math.PI * k)); }
@@ -82,20 +105,46 @@ export function move(kind = 'drift', o = {}, u = 0, d = 4) {
   else if (kind === 'track') { side = lerp(-1, 1, k) * (o.span ?? dist * 0.35) * amt; }
   else if (kind === 'reveal') { D = lerp(dist * 0.55, dist, k); H = lerp(h * 0.6, h + dist * 0.25 * amt, k); }
   else if (kind === 'zoom') { F = lerp(fov * 1.25, fov * 0.8, k); }
+  // ---- director's moves (CINEMA 2) ----
+  else if (kind === 'whip') { // a whip pan: holds, then snaps round to the next subject in ~0.25 s
+    const mid = o.mid ?? 0.5, sharp = o.sharp ?? 16, s0 = 1 / (1 + Math.exp(sharp * mid)), s1 = 1 / (1 + Math.exp(-sharp * (1 - mid)));
+    const w = (1 / (1 + Math.exp(-sharp * (lin - mid))) - s0) / (s1 - s0); if (o.to) whipK = w; else { yaw = yaw0 + (o.arc ?? 1.1) * amt * w; D = dist * (1 - 0.04 * Math.sin(Math.PI * w)); }
+  }
+  else if (kind === 'dollyzoom') { // the "vertigo" move: dolly out while zooming in — the subject stays, the world stretches
+    D = lerp(dist, dist * (1 + 1.3 * amt), k); F = 2 * Math.atan(Math.tan(fov * Math.PI / 360) * dist / D) * 180 / Math.PI;
+  }
+  else if (kind === 'snap') { // drifts, then a fast snap-zoom punch at o.snapAt (seconds)
+    const sk = ease.outCubic(clamp((u - (o.snapAt ?? d * 0.35)) / 0.14)); F = lerp(fov, fov * (1 - 0.38 * amt), sk); D = lerp(dist * 1.08, dist, lin);
+  }
+  else if (kind === 'arc') { yaw = yaw0 + (o.arc ?? 0.8) * amt * (k - 0.5); H = lerp(h - 0.3 * amt, h + 0.8 * amt, k); D = dist * (1 - 0.08 * k); }
+  else if (kind === 'parallax') { side = lerp(-1, 1, k) * (o.span ?? dist * 0.3) * amt; } // slides sideways, keeps the subject centred
+  else if (kind === 'fly') { const span = o.span ?? dist * 1.6; D = dist + span * (1 - k); H = h + (o.lift ?? 0.4) * (1 - k); } // a fly-through towards the subject
+  else if (kind === 'rise') { H = lerp(h - 0.5, h + dist * 0.45 * amt, k); }
+  else if (kind === 'handheld') { D = dist * (1 - 0.03 * lin); }
+  else if (kind === 'path') { // keyframes: o.keys [{ u: 0..1, pos, target, fov }] — a Catmull-Rom spline through them
+    const keys = o.keys, q = (o.ease === false ? lin : k);
+    let i = 0; while (i < keys.length - 2 && q > keys[i + 1].u) i++;
+    const a = keys[Math.max(0, i - 1)], b = keys[i], c = keys[i + 1], e2 = keys[Math.min(keys.length - 1, i + 2)], tt = clamp((q - b.u) / Math.max(1e-4, c.u - b.u));
+    const cr = (p0, p1, p2, p3) => p1.map((_, j) => 0.5 * (2 * p1[j] + (-p0[j] + p2[j]) * tt + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * tt * tt + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * tt * tt * tt));
+    let pos = cr(a.pos, b.pos, c.pos, e2.pos), target = cr(a.target || T, b.target || T, c.target || T, e2.target || T);
+    const sh2 = o.shake ?? 0.25; if (sh2) { const t2 = u * 1.7, n = (x, y) => Math.sin(t2 * x + y) * 0.6 + Math.sin(t2 * x * 2.3 + y * 1.7) * 0.4; pos = add(pos, mul([n(1.1, 0.3), n(0.9, 1.2), n(0.7, 2.1)], 0.02 * sh2)); }
+    return { pos, target, fov: lerp(b.fov ?? fov, c.fov ?? fov, tt), roll: lerp(b.roll ?? 0, c.roll ?? 0, tt) };
+  }
   else if (kind !== 'static') { D = lerp(dist * 1.1, dist, lin); yaw = yaw0 + 0.12 * amt * (lin - 0.5); } // drift
   const dir = [Math.sin(yaw), 0, Math.cos(yaw)], right = [Math.cos(yaw), 0, -Math.sin(yaw)];
   let pos = add(add(T, mul(dir, D)), [0, H, 0]);
   pos = add(pos, mul(right, side));
-  let target = add(T, mul(right, side * 0.6));
-  const sh = o.shake ?? 0.25;
+  let target = add(T, mul(right, kind === 'parallax' ? 0 : side * 0.6));
+  if (whipK != null) target = v3.lerp(target, o.to, whipK); // a whip pan: the camera stays, the view swings to o.to
+  const sh = o.shake ?? (kind === 'handheld' ? 1.2 : 0.25);
   if (sh) { const t = u * 1.7; const n = (a, b) => Math.sin(t * a + b) * 0.6 + Math.sin(t * a * 2.3 + b * 1.7) * 0.4; pos = add(pos, mul([n(1.1, 0.3), n(0.9, 1.2), n(0.7, 2.1)], 0.025 * sh * dist / 5)); target = add(target, mul([n(0.8, 4.2), n(1.3, 0.7), 0], 0.02 * sh * dist / 5)); }
-  return { pos, target, fov: F, roll: o.roll ?? (kind === 'orbit' ? 0.01 * Math.sin(u) : 0) };
+  return { pos, target, fov: F, roll: o.roll ?? (o.dutch ? o.dutch * (0.7 + 0.3 * k) : kind === 'orbit' ? 0.01 * Math.sin(u) : 0) };
 }
 
 // ---------- the world: a list of faces, sprites and lights ----------
 export function createWorld(o = {}) {
   const w = {
-    faces: [], sprites: [], lights: [], glows: [], emitters: [], spots: {},
+    faces: [], sprites: [], lights: [], glows: [], emitters: [], smokes: [], spots: {},
     light: LIGHTS[o.light || 'golden'] || LIGHTS.golden, ink: o.ink ?? 0.35, seed: o.seed || 7,
     // --- primitives ---
     // a flat polygon (≥3 points, counter-clockwise seen from its front side)
@@ -214,7 +263,71 @@ export function createWorld(o = {}) {
     },
     // a 2D character standing in the set: draw(ctx, { talk, blink }) paints it with its feet at (0, 0)
     // at the kit's s = 1 scale (a figure is ~300 px tall at s = 1 → `h` metres).
-    actor(at, draw, o = {}) { w.sprites.push({ at, draw, h: o.h ?? 1.75, shadow: o.shadow ?? true, tint: o.tint ?? 1, talk: o.talk, id: o.id, lift: o.lift || 0, width: o.width ?? 1, outline: o.outline, talkAmt: o.talkAmt || 0, blinkAmt: o.blinkAmt || 0 }); return w; },
+    actor(at, draw, o = {}) { w.sprites.push({ at, draw, h: o.h ?? 1.75, shadow: o.shadow ?? true, tint: o.tint ?? 1, talk: o.talk, id: o.id, lift: o.lift || 0, width: o.width ?? 1, outline: o.outline, talkAmt: o.talkAmt || 0, blinkAmt: o.blinkAmt || 0, crowd: !!o.crowd }); return w; },
+    // ---- CINEMA 2: crowds and armies, 3D titles, charts, routes, framed pictures, smoke ----
+    // a crowd / an army of 2D figures: o { center:[x,z], size:[w,d], n, grid (ranks and files), cols, h, seed,
+    //   height(x,z) (terrain), move(i, x, z) → [x, z] (marching), draw(c, f) — f.i = the member, f.phase = its own clock }
+    crowd(o = {}) {
+      const R = rng(o.seed || 5), n = o.n ?? 20, [cx, cz] = o.center || [0, -4], [sw, sd] = o.size || [6, 3];
+      const cols = o.cols ?? Math.max(1, Math.round(Math.sqrt(n * sw / Math.max(0.1, sd)))), rows = Math.ceil(n / cols);
+      for (let i = 0; i < n; i++) {
+        let x, z;
+        if (o.grid) { const r = Math.floor(i / cols), c = i % cols; x = cx + (cols > 1 ? (c / (cols - 1) - 0.5) * sw : 0) + (R() - 0.5) * 0.1; z = cz + (rows > 1 ? (r / (rows - 1) - 0.5) * sd : 0) + (R() - 0.5) * 0.1; }
+        else { x = cx + (R() - 0.5) * sw; z = cz + (R() - 0.5) * sd; }
+        if (o.move) [x, z] = o.move(i, x, z);
+        const phase = R() * TAU, hh = (o.h ?? 1.7) * (0.93 + R() * 0.12);
+        w.actor([x, o.height ? o.height(x, z) : 0, z], (c, f) => o.draw(c, { ...f, i, phase }), { h: hh, shadow: o.shadow ?? true, outline: o.outline, tint: o.tint ?? 1, crowd: true });
+      }
+      return w;
+    },
+    // a gilded plaque with words on it, standing in the set (a year, a name, a number): pos = bottom centre
+    title3d(text, pos, o = {}) {
+      const font = o.font || 'bold 140px serif', m = createCanvas(8, 8).getContext('2d'); m.font = font;
+      const tw = Math.ceil(m.measureText(text).width) + 150, th = 230, ink = o.ink || '#1d1610', plate = o.plate || '#fbf3dc';
+      const tex = texture('t3d|' + text + '|' + font + ink + plate, tw, th, (c, W, H) => {
+        const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#f2d98a'); g.addColorStop(0.5, '#c9a227'); g.addColorStop(1, '#8f6c14');
+        c.fillStyle = g; c.fillRect(0, 0, W, H); c.fillStyle = plate; c.fillRect(22, 22, W - 44, H - 44);
+        c.strokeStyle = '#8f6c14'; c.lineWidth = 4; c.strokeRect(34, 34, W - 68, H - 68);
+        for (const [x, y] of [[34, 34], [W - 34, 34], [34, H - 34], [W - 34, H - 34]]) { c.fillStyle = '#c9a227'; c.beginPath(); c.arc(x, y, 11, 0, TAU); c.fill(); }
+        c.fillStyle = ink; c.font = font; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, W / 2, H / 2 + 6);
+      });
+      const hM = o.size ?? 0.5, wM = hM * tw / th;
+      return w.box(pos, [wM, hM, o.depth ?? 0.12], '#b8901e', { frontTex: tex, rotY: o.yaw || 0, ink: 0.35, emit: o.emit ?? 0.12, top: '#e0bc54' });
+    },
+    // a 3D bar chart rising out of the floor/table: base = left-front corner [x, y, z]; o { w, gap, maxH, k (0..1 grow), colors }
+    bars3d(base, values, o = {}) {
+      const bw = o.w ?? 0.34, gap = o.gap ?? 0.16, maxH = o.maxH ?? 1.6, mx = Math.max(...values, 1e-6), cols = o.colors || ['#c4371f', '#20408f', '#c9a227', '#2a9c93'];
+      values.forEach((v, i) => {
+        const k = ease.outBack(clamp(((o.k ?? 1) - i * 0.12) / 0.6)), hgt = Math.max(0.01, v / mx * maxH * k);
+        w.box([base[0] + i * (bw + gap) + bw / 2, base[1], base[2]], [bw, hgt, bw], cols[i % cols.length], { ink: 0.4, top: mixc(rgbOf(cols[i % cols.length]), [255, 255, 255], 0.25) });
+      });
+      return w;
+    },
+    // a route drawn across the ground/map as a red ribbon that grows (k 0..1), with a glowing head:
+    // pts [[x, z], …]; o { color, width, y (or height(x,z)), k }
+    route3d(pts, o = {}) {
+      const col = o.color || '#c4371f', wd = (o.width ?? 0.12) / 2, Y = (x, z) => (o.height ? o.height(x, z) : o.y ?? 0) + 0.03;
+      const segs = []; let total = 0;
+      for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segs.push(l); total += l; }
+      let left = total * clamp(o.k ?? 1), head = pts[0];
+      for (let i = 1; i < pts.length && left > 0; i++) {
+        const a = pts[i - 1], l = segs[i - 1], f = Math.min(1, left / l), b = [lerp(a[0], pts[i][0], f), lerp(a[1], pts[i][1], f)];
+        const dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz) || 1, nx = -dz / L * wd, nz = dx / L * wd;
+        w.faces.push({ pts: [[a[0] - nx, Y(a[0], a[1]), a[1] - nz], [b[0] - nx, Y(b[0], b[1]), b[1] - nz], [b[0] + nx, Y(b[0], b[1]), b[1] + nz], [a[0] + nx, Y(a[0], a[1]), a[1] + nz]], color: rgbOf(col), double: true, ink: 0.3, emit: 0.35, bias: -0.4 });
+        left -= l; head = b;
+      }
+      if (o.pin !== false && (o.k ?? 1) > 0) { w.cyl([head[0], Y(head[0], head[1]), head[1]], 0.07, 0.16, col, { n: 8, emit: 0.5, bias: -0.4 }); w.glows.push({ pos: [head[0], Y(head[0], head[1]) + 0.12, head[1]], color: rgbOf(col), size: 0.45, flick: 0.4 }); }
+      return w;
+    },
+    // a picture in a gilded frame (on a wall, an easel or in the air): centre c, o { size:[w,h], yaw, pitch }
+    frame(c, tex, o = {}) {
+      const [fw, fh] = o.size || [1.2, 0.9], yaw = o.yaw || 0, back = v3.rotY([0, 0, -0.03], yaw);
+      w.card(add(c, back), [fw + 0.16, fh + 0.16], null, { yaw, pitch: o.pitch, color: '#b8901e', ink: 0.4, emit: 0.1 });
+      w.card(c, [fw, fh], tex, { yaw, pitch: o.pitch, ink: 0.3 });
+      return w;
+    },
+    // a smoke plume (chimney, fire, cannon, incense): puffs that rise, drift and fade
+    smoke(pos, o = {}) { w.smokes.push({ pos, color: rgbOf(o.color || '#6a625a'), size: o.size ?? 0.6, rise: o.rise ?? 2.2, drift: o.drift ?? [0.4, 0], n: o.n ?? 9, rate: o.rate ?? 0.35, alpha: o.alpha ?? 0.45 }); return w; },
     spot(name, at) { w.spots[name] = at; return w; },
   };
   return w;
@@ -347,7 +460,15 @@ export function renderWorld(ctx, W, H, world, cam, o = {}) {
   };
 
   // a sprite (2D character) drawn as a lit cut-out with contact + cast shadow
-  const SBW = 1200, SBH = 1500, spriteBuf = buf('sprite', SBW, SBH);
+  // Each figure is painted into the smallest of a few buffer sizes: re-using one
+  // big 1200×1500 buffer made the canvas copy all of it (7 MB) for every figure.
+  const SBW = 1200, SBH = 1500, TIERW = [64, 128, 256, 512, SBW], TIERH = [96, 192, 384, 768, SBH];
+  const spriteBufFor = (w, h) => { const tw = TIERW.find(v => v >= w + 2) || SBW, th = TIERH.find(v => v >= h + 2) || SBH; return buf('sprite', tw, th); };
+  // A canvas filter (blur, brightness) runs over the whole clip area, not just
+  // what is drawn: 10–30 ms per filtered draw on a full-frame layer, which made a
+  // crowd of 100 figures cost 10–17 s a frame. Clipping each filtered draw to its
+  // own box keeps it under 0.1 ms.
+  const clipBox = (c2, x0, y0, x1, y1) => { c2.beginPath(); c2.rect(Math.floor(x0), Math.floor(y0), Math.ceil(x1 - x0) + 1, Math.ceil(y1 - y0) + 1); c2.clip(); };
   const drawSprite = (ctx2, it, shadowOnly = false) => {
     const { sp, c } = it, z = c[2], ppm = Fpx / z, k = ppm * sp.h / 300; // px per kit unit
     const feet = proj(c);
@@ -355,14 +476,14 @@ export function renderWorld(ctx, W, H, world, cam, o = {}) {
       if (!sp.shadow) return;
       // contact shadow: a soft ellipse on the floor
       const rw = 0.42 * sp.width, pts = Array.from({ length: 16 }, (_, i) => { const a = i / 16 * TAU; return project(add(sp.at, [Math.cos(a) * rw, 0.01, Math.sin(a) * rw * 0.7])); });
-      if (pts.every(Boolean)) { ctx2.save(); ctx2.beginPath(); pts.forEach(([x, y], i) => (i ? ctx2.lineTo(x, y) : ctx2.moveTo(x, y))); ctx2.closePath(); ctx2.fillStyle = 'rgba(20,12,6,0.42)'; ctx2.filter = `blur(${Math.max(1, 6 * k)}px)`; ctx2.fill(); ctx2.restore(); }
+      if (pts.every(Boolean)) { const bl = Math.max(1, 6 * k), xs = pts.map(q => q[0]), ys = pts.map(q => q[1]); ctx2.save(); clipBox(ctx2, Math.min(...xs) - 3 * bl, Math.min(...ys) - 3 * bl, Math.max(...xs) + 3 * bl, Math.max(...ys) + 3 * bl); ctx2.beginPath(); pts.forEach(([x, y], i) => (i ? ctx2.lineTo(x, y) : ctx2.moveTo(x, y))); ctx2.closePath(); ctx2.fillStyle = 'rgba(20,12,6,0.42)'; ctx2.filter = `blur(${bl}px)`; ctx2.fill(); ctx2.restore(); }
       return;
     }
     const kk = Math.min(k, SBW / (340 * sp.width), SBH / 400), up = k / kk; // render at kk, blit ×up
     const sw = Math.ceil(340 * kk * sp.width), shh = Math.ceil(400 * kk);
     if (sw < 4 || shh < 4) return;
     const sx = sc => sc.getContext('2d');
-    const o2 = sx(spriteBuf); o2.setTransform(1, 0, 0, 1, 0, 0); o2.clearRect(0, 0, sw + 2, shh + 2);
+    const spriteBuf = spriteBufFor(sw, shh), o2 = sx(spriteBuf); o2.setTransform(1, 0, 0, 1, 0, 0); o2.clearRect(0, 0, sw + 2, shh + 2);
     o2.save(); o2.translate(sw / 2, shh - 6 * kk); o2.scale(kk, kk);
     sp.draw(o2, { talk: sp.talkAmt || 0, blink: sp.blinkAmt || 0 });
     o2.restore();
@@ -387,17 +508,21 @@ export function renderWorld(ctx, W, H, world, cam, o = {}) {
       if (A && B && Cc) {
         // map sprite (feet-centre, head-centre, feet-right) → floor points
         const fx = sw / 2, fy = shh - 6 * kk, hy = fy - 300 * kk, rx = fx + 150 * kk;
-        ctx2.save(); ctx2.globalAlpha = 0.28; ctx2.filter = `brightness(0) blur(${Math.max(1, 3 * k)}px)`;
-        const den = (fy - hy);
+        const den = (fy - hy), bl = Math.max(1, 3 * k);
         // affine: (x, y) → A + (x - fx)/(rx - fx)·(C - A) + (fy - y)/den·(B - A)
         const ax = (Cc[0] - A[0]) / (rx - fx), ay = (Cc[1] - A[1]) / (rx - fx), bx = -(B[0] - A[0]) / den, by = -(B[1] - A[1]) / den;
-        ctx2.transform(ax, ay, bx, by, A[0] - ax * fx - bx * fy, A[1] - ay * fx - by * fy);
+        const ex = A[0] - ax * fx - bx * fy, ey = A[1] - ay * fx - by * fy;
+        const cx = [0, sw, 0, sw].map((u, i) => ax * u + bx * (i < 2 ? 0 : shh) + ex), cy = [0, sw, 0, sw].map((u, i) => ay * u + by * (i < 2 ? 0 : shh) + ey);
+        ctx2.save(); clipBox(ctx2, Math.min(...cx) - 3 * bl, Math.min(...cy) - 3 * bl, Math.max(...cx) + 3 * bl, Math.max(...cy) + 3 * bl);
+        ctx2.globalAlpha = 0.28; ctx2.filter = `brightness(0) blur(${bl}px)`;
+        ctx2.transform(ax, ay, bx, by, ex, ey);
         ctx2.drawImage(spriteBuf, 0, 0, sw, shh, 0, 0, sw, shh);
         ctx2.restore();
       }
     }
     const DW = sw * up, DH = shh * up, dx0 = feet[0] - DW / 2, dy0 = feet[1] - (shh - 6 * kk) * up - sp.lift * ppm, ow = sp.outline ?? clamp(2.2 * k, 1.2, 6);
-    if (ow > 0.5) { ctx2.save(); ctx2.filter = 'brightness(0)'; ctx2.globalAlpha = 0.9; for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; ctx2.drawImage(spriteBuf, 0, 0, sw, shh, dx0 + Math.cos(a) * ow, dy0 + Math.sin(a) * ow, DW, DH); } ctx2.restore(); }
+    const np = sp.crowd && k < 0.3 ? 4 : 8;
+    if (ow > 0.5) { ctx2.save(); clipBox(ctx2, dx0 - ow - 1, dy0 - ow - 1, dx0 + DW + ow + 1, dy0 + DH + ow + 1); ctx2.filter = 'brightness(0)'; ctx2.globalAlpha = 0.9; for (let i = 0; i < np; i++) { const a = i / np * TAU; ctx2.drawImage(spriteBuf, 0, 0, sw, shh, dx0 + Math.cos(a) * ow, dy0 + Math.sin(a) * ow, DW, DH); } ctx2.restore(); }
     ctx2.drawImage(spriteBuf, 0, 0, sw, shh, dx0, dy0, DW, DH);
   };
 
@@ -414,6 +539,18 @@ export function renderWorld(ctx, W, H, world, cam, o = {}) {
   ctx.filter = 'none';
   ctx.restore();
 
+  // smoke plumes: soft puffs that rise, swell, drift and thin out
+  world.smokes.forEach((sm, si) => {
+    for (let j = 0; j < sm.n; j++) {
+      const a = (t * sm.rate + j / sm.n + si * 0.37) % 1, wob = Math.sin(t * 1.3 + j * 2.1) * 0.15;
+      const p = project([sm.pos[0] + sm.drift[0] * a * sm.rise + wob, sm.pos[1] + a * sm.rise, sm.pos[2] + sm.drift[1] * a * sm.rise]);
+      if (!p) continue;
+      const R = (sm.size * (0.4 + a * 1.4)) * Fpx / p[2], al = sm.alpha * Math.min(1, a * 6) * (1 - a);
+      const fg = 1 - Math.exp(-fogD * Math.max(0, p[2] - 1.5)), c = mixc(sm.color, fogC, clamp(fg, 0, 0.8));
+      const g = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], R); g.addColorStop(0, css(c, al)); g.addColorStop(0.6, css(c, al * 0.55)); g.addColorStop(1, css(c, 0));
+      ctx.fillStyle = g; ctx.fillRect(p[0] - R, p[1] - R, R * 2, R * 2);
+    }
+  });
   // lamp bodies + bloom halos
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
   world.glows.forEach((g, i) => {
@@ -461,13 +598,88 @@ export function renderWorld(ctx, W, H, world, cam, o = {}) {
     }
     ctx.restore();
   }
+  // weather: rain, snow, embers, ash, petals (tulip petals — our signature), leaves, fireflies
+  if (o.weather) {
+    const wx = typeof o.weather === 'string' ? { kind: o.weather } : o.weather, kind = wx.kind, amt = wx.amount ?? 1, R = rng(world.seed + 41);
+    const n = Math.round((kind === 'rain' ? 260 : kind === 'fireflies' ? 40 : 140) * amt), wind = wx.wind ?? 0.3, c0 = cam.target;
+    ctx.save(); if (kind === 'embers' || kind === 'fireflies' || kind === 'sparks') ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < n; i++) {
+      const bx = c0[0] + (R() - 0.5) * 10, bz = c0[2] + (R() - 0.5) * 10, ph = R(), sp = 0.6 + R() * 0.8;
+      if (kind === 'rain') {
+        const y = 6 - ((t * 9 * sp + ph * 6) % 6), p0 = project([bx + wind * y * 0.1, y, bz]), p1 = project([bx + wind * (y + 0.35) * 0.1, y + 0.35, bz]);
+        if (!p0 || !p1) continue; ctx.strokeStyle = `rgba(200,215,235,${0.22 + 0.25 * R()})`; ctx.lineWidth = clamp(0.02 * Fpx / p0[2], 0.6, 2.4);
+        ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+      } else if (kind === 'snow' || kind === 'ash') {
+        const y = 5 - ((t * 0.6 * sp + ph * 5) % 5), p = project([bx + Math.sin(t * 1.4 + i) * 0.25 + wind * (5 - y) * 0.2, y, bz]); if (!p) continue;
+        ctx.fillStyle = kind === 'snow' ? `rgba(255,255,255,${0.55 + 0.4 * R()})` : `rgba(90,84,78,${0.45 + 0.3 * R()})`;
+        ctx.beginPath(); ctx.arc(p[0], p[1], clamp(0.025 * Fpx / p[2], 0.8, 7), 0, TAU); ctx.fill();
+      } else if (kind === 'embers' || kind === 'sparks') {
+        const src = wx.from || [c0[0], 0.2, c0[2]], life = (t * (kind === 'sparks' ? 1.6 : 0.45) * sp + ph) % 1;
+        const p = project([src[0] + (R() - 0.5) * (kind === 'sparks' ? 3 : 2.5) * life + Math.sin(t * 2 + i) * 0.2, src[1] + life * (kind === 'sparks' ? 1.5 : 3.2), src[2] + (R() - 0.5) * 2 * life]); if (!p) continue;
+        const a = (1 - life) * (0.6 + 0.4 * Math.sin(t * 20 + i)), r = clamp(0.02 * Fpx / p[2], 0.8, 5);
+        ctx.fillStyle = `rgba(255,${150 + Math.round(R() * 80)},60,${a})`; ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, TAU); ctx.fill();
+      } else if (kind === 'petals' || kind === 'leaves') {
+        const y = 5 - ((t * 0.5 * sp + ph * 5) % 5), p = project([bx + Math.sin(t * 0.9 + i) * 0.5 + wind * (5 - y) * 0.4, y, bz]); if (!p) continue;
+        const r = clamp(0.05 * Fpx / p[2], 1.5, 16), rot = t * (1 + R()) + i;
+        ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(rot); ctx.scale(1, Math.abs(Math.sin(t * 2.3 + i)) * 0.8 + 0.2);
+        ctx.fillStyle = kind === 'petals' ? ['#e0405a', '#f07a8a', '#c4371f', '#f3d36a'][i % 4] : ['#b8742a', '#8a5a1e', '#c99a3a'][i % 3];
+        ctx.beginPath(); ctx.ellipse(0, 0, r, r * 0.55, 0, 0, TAU); ctx.fill(); ctx.restore();
+      } else if (kind === 'fireflies') {
+        const p = project([bx + Math.sin(t * 0.5 + i) * 0.6, 0.5 + R() * 2 + Math.sin(t * 0.8 + i * 3) * 0.3, bz]); if (!p) continue;
+        const a = Math.max(0, Math.sin(t * 2.2 + i * 1.7)), r = clamp(0.035 * Fpx / p[2], 1, 6);
+        const g = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], r * 3); g.addColorStop(0, `rgba(230,255,140,${a})`); g.addColorStop(1, 'rgba(230,255,140,0)'); ctx.fillStyle = g; ctx.fillRect(p[0] - r * 3, p[1] - r * 3, r * 6, r * 6);
+      }
+    }
+    ctx.restore();
+    if (kind === 'rain') { ctx.save(); ctx.fillStyle = 'rgba(40,50,70,0.12)'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+  }
+  // anamorphic lens flares on the brightest lamps: a long thin horizontal streak + a few ghosts
+  if (o.flare) {
+    const st = o.flare === true ? 1 : o.flare;
+    const lit = world.glows.map(g => ({ g, p: project(g.pos) })).filter(x => x.p && x.p[0] > -50 && x.p[0] < W + 50 && x.p[1] > -50 && x.p[1] < H + 50).sort((a, b) => a.p[2] - b.p[2]).slice(0, 3);
+    if (o.sun) { const sp = project(add(cam.pos, mul(norm(L.key.dir), 400))); if (sp && sp[0] > -W * 0.3 && sp[0] < W * 1.3 && sp[1] > -H * 0.2 && sp[1] < H) lit.unshift({ g: { size: 3 }, p: [sp[0], sp[1], 12] }); } // the sun flares too
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (const { g, p } of lit) {
+      const I = clamp(g.size * 4 / p[2], 0.15, 1) * st * (1 + 0.08 * Math.sin(t * 9)), len = W * 0.9 * I;
+      const gr = ctx.createLinearGradient(p[0] - len, 0, p[0] + len, 0); gr.addColorStop(0, 'rgba(255,190,120,0)'); gr.addColorStop(0.5, `rgba(255,220,170,${0.55 * I})`); gr.addColorStop(1, 'rgba(255,190,120,0)');
+      ctx.fillStyle = gr; ctx.fillRect(p[0] - len, p[1] - 2.5, len * 2, 5);
+      // the soft body of the streak and a halo round the source
+      ctx.save(); ctx.translate(p[0], p[1]); ctx.scale(len / 40, (6 + 16 * I) * (W / 1080) / 40);
+      const sg = ctx.createRadialGradient(0, 0, 0, 0, 0, 40); sg.addColorStop(0, `rgba(255,214,160,${0.55 * I})`); sg.addColorStop(0.3, `rgba(255,180,120,${0.18 * I})`); sg.addColorStop(1, 'rgba(255,160,100,0)');
+      ctx.fillStyle = sg; ctx.fillRect(-40, -40, 80, 80); ctx.restore();
+      const hr = 110 * I * (W / 1080), hg = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], hr); hg.addColorStop(0, `rgba(255,236,200,${0.45 * I})`); hg.addColorStop(1, 'rgba(255,200,140,0)'); ctx.fillStyle = hg; ctx.fillRect(p[0] - hr, p[1] - hr, hr * 2, hr * 2);
+      ctx.fillStyle = `rgba(140,190,255,${0.12 * I})`; ctx.fillRect(p[0] - len * 0.6, p[1] - 0.8, len * 1.2, 1.6);
+      for (const [f, r0, c] of [[0.45, 26, '255,170,90'], [0.75, 14, '140,200,255'], [1.25, 40, '255,210,140']]) {
+        const gx = lerp(p[0], W / 2, f * 2), gy = lerp(p[1], H / 2, f * 2), rr = r0 * I * (W / 1080);
+        const gg = ctx.createRadialGradient(gx, gy, 0, gx, gy, rr); gg.addColorStop(0, `rgba(${c},${0.16 * I})`); gg.addColorStop(1, `rgba(${c},0)`); ctx.fillStyle = gg; ctx.fillRect(gx - rr, gy - rr, rr * 2, rr * 2);
+      }
+    }
+    ctx.restore();
+  }
+  // lightning / a muzzle flash / an explosion lighting the frame (o.flash 0..1)
+  if (o.flash > 0.01) { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = `rgba(${o.flashColor || '210,225,255'},${clamp(o.flash) * 0.75})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
   // colour grade + vignette (cinematic)
   if (o.grade !== false && L.grade) { ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = L.grade[1] * 2.2; ctx.fillStyle = L.grade[0]; ctx.fillRect(0, 0, W, H); ctx.restore(); }
   const vg = o.vignette ?? 0.5;
   if (vg) { const g = ctx.createRadialGradient(W / 2, H * 0.48, Math.min(W, H) * 0.35, W / 2, H / 2, Math.hypot(W, H) * 0.62); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(12,6,2,${0.55 * vg})`); ctx.save(); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore(); }
 
+  // film looks (o.look): warm | cold | noir | sepia | bleach | teal | blood | dream
+  if (o.look && LOOKS[o.look]) LOOKS[o.look](ctx, W, H);
   return { project, cam, focus, Fpx };
 }
+
+// ---------- film looks: cheap whole-frame grades (composite ops only, no pixel loops) ----------
+const fillOp = (ctx, W, H, op, color, a) => { ctx.save(); ctx.globalCompositeOperation = op; ctx.globalAlpha = a; ctx.fillStyle = color; ctx.fillRect(0, 0, W, H); ctx.restore(); };
+export const LOOKS = {
+  warm: (c, W, H) => { fillOp(c, W, H, 'soft-light', '#ff9a40', 0.5); fillOp(c, W, H, 'multiply', '#ffe2c0', 0.35); },
+  cold: (c, W, H) => { fillOp(c, W, H, 'saturation', '#808080', 0.3); fillOp(c, W, H, 'multiply', '#b4ccf0', 0.55); },
+  noir: (c, W, H) => { fillOp(c, W, H, 'saturation', '#808080', 1); fillOp(c, W, H, 'overlay', '#404040', 0.4); },
+  sepia: (c, W, H) => { fillOp(c, W, H, 'saturation', '#808080', 0.9); fillOp(c, W, H, 'multiply', '#e8c494', 0.6); fillOp(c, W, H, 'soft-light', '#b8782a', 0.4); },
+  bleach: (c, W, H) => { fillOp(c, W, H, 'saturation', '#808080', 0.6); fillOp(c, W, H, 'overlay', '#9a9a9a', 0.35); },
+  teal: (c, W, H) => { fillOp(c, W, H, 'multiply', '#7cbede', 0.6); fillOp(c, W, H, 'soft-light', '#ff9a50', 0.3); },     // teal shadows, orange skin
+  blood: (c, W, H) => { fillOp(c, W, H, 'saturation', '#808080', 0.55); fillOp(c, W, H, 'multiply', '#ff9a88', 0.6); },
+  dream: (c, W, H) => { fillOp(c, W, H, 'screen', '#f0d8ff', 0.16); fillOp(c, W, H, 'soft-light', '#e0a0d0', 0.35); },
+};
 
 // ---------- textures (drawn once, cached) ----------
 const TEX = new Map();

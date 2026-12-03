@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { loadProject, makeFrameDrawer, checkStory, render } from '../lib/engine.mjs';
+import { loadProject, makeFrameDrawer, checkStory, render, drawRange } from '../lib/engine.mjs';
 import { mergePunctuation, applyFix, fixTimings } from '../transcribe.mjs';
 import { chunkScript } from '../voice.mjs';
 import { createCanvas } from '@napi-rs/canvas';
@@ -429,4 +429,173 @@ test('2.5D world: projection, every set builds and renders lit (not blank), a ch
   assert.deepEqual(cin.CINEMA.paint, { x: 0, y: 0, w: 1080, h: 1920 }, 'cinema picture fills the frame');
   const p = await loadProject(path.join(HERE, '..', 'projects', 'laconic-vox'));
   assert.equal(p.meta.layout, 'cinema');
+});
+
+// ---------- CINEMA 2: acting rig, camera director, sets, weather, looks, transitions, sound ----------
+test('cinema 2 acting rig: gestures land on their words, walks move, mouths make real shapes, every pose draws', async () => {
+  const { perform, POSES, viseme } = await import('../styles/ottomanvox/actor.mjs');
+  const kit = await import('../styles/ottoman/kit.mjs');
+  const words = [{ w: 'If', start: 1.0, end: 1.2 }, { w: 'invade', start: 1.4, end: 1.9 }, { w: 'you', start: 2.2, end: 2.5 }];
+  const S = u => ({ u, t: u, d: 4, words, at: w => (words.find(x => new RegExp('^' + w, 'i').test(x.w)) || { start: 0 }).start, blink: () => 0 });
+  const spot = n => (typeof n === 'string' ? { center: [0, 0, 0], left: [-1, 0, 0] }[n] : n);
+  const a = { who: {}, talk: true, perf: { pose: 'idle', gestures: [{ at: 'invade', pose: 'pointUp', hold: 0.8 }], walk: { to: 'center', from: 'left', at: 0, dur: 1 }, react: [{ at: 'If', kind: 'jump' }] } };
+  const before = perform(S(1.3), a, spot, [1, 0, 0]), during = perform(S(1.75), a, spot, [1, 0, 0]);
+  assert.ok(during.fig.armF[0] > before.fig.armF[0] + 1.5, 'the arm goes up on "invade"');
+  assert.ok(perform(S(0.5), a, spot, [1, 0, 0]).pos[0] < -0.2 && perform(S(1.5), a, spot, [1, 0, 0]).pos[0] > -0.05, 'walks from left to centre');
+  assert.ok(perform(S(1.2), a, spot, [1, 0, 0]).lift > 0.1, 'jumps on "If"');
+  const m1 = viseme(words, 1.05), m2 = viseme(words, 1.45), m0 = viseme(words, 2.0);
+  assert.ok(m1 && m1.open > 0.2 && m2 && (m2.wide > 0 || m2.round > 0), 'mouth shapes while speaking');
+  assert.ok(!m0 || m0.open < 0.2, 'mouth (nearly) closed between words');
+  const c = createCanvas(300, 420), g = c.getContext('2d');
+  for (const [name, p] of Object.entries(POSES)) {
+    for (const mood of ['angry', 'surprised', 'sad', 'smug', null]) {
+      g.save(); g.translate(150, 400); kit.figure(g, 0, 0, { armF: p.armF, armB: p.armB, emotion: mood, mouth: { open: 0.6, wide: 0.5 }, kneel: p.kneel }); g.restore();
+    }
+    assert.ok(p.armF.every(Number.isFinite), name);
+  }
+  assert.ok(Object.keys(POSES).length >= 20, 'a full pose library');
+});
+
+test('cinema 2 camera director: every move gives a camera; the dolly zoom keeps the subject the same size', async () => {
+  const w3 = await import('../styles/ottomanvox/world3d.mjs');
+  const base = { target: [0, 1.4, 0], dist: 4, fov: 40 };
+  for (const kind of ['whip', 'dollyzoom', 'snap', 'arc', 'parallax', 'fly', 'rise', 'handheld']) for (const u of [0, 1, 2.5]) {
+    const cam = w3.move(kind, { ...base, to: [2, 1.4, -1], dutch: 0.1 }, u, 3);
+    assert.ok(cam.pos.every(Number.isFinite) && cam.target.every(Number.isFinite) && Number.isFinite(cam.fov), kind + ' @' + u);
+  }
+  const path = w3.move('path', { keys: [{ u: 0, pos: [0, 2, 5], target: [0, 1, 0] }, { u: 1, pos: [3, 1.5, 3], target: [0, 1.4, 0], fov: 30 }] }, 3, 3);
+  assert.ok(Math.abs(path.pos[0] - 3) < 0.2 && Math.abs(path.fov - 30) < 1, 'spline path ends on its last key');
+  const size = cam => Math.tan(cam.fov * Math.PI / 360) * Math.hypot(...cam.pos.map((p, i) => p - cam.target[i]));
+  const z0 = w3.move('dollyzoom', { ...base, shake: 0 }, 0, 3), z1 = w3.move('dollyzoom', { ...base, shake: 0 }, 3, 3);
+  assert.ok(Math.abs(size(z0) - size(z1)) / size(z0) < 0.03 && z1.fov < z0.fov - 5, 'dolly out + zoom in');
+  const wp = w3.move('whip', { ...base, to: [3, 1.4, 0], shake: 0 }, 3, 3);
+  assert.ok(Math.abs(wp.target[0] - 3) < 0.05, 'the whip lands on its new subject');
+});
+
+test('cinema 2 world: weather, flares, looks, crowds and 3D B-roll render without breaking the picture', async () => {
+  const w3 = await import('../styles/ottomanvox/world3d.mjs');
+  const { SETS } = await import('../styles/ottomanvox/sets3d.mjs');
+  const W = 180, H = 320, mean = g => { const d = g.getImageData(0, 0, W, H).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += d[i] + d[i + 1] + d[i + 2]; return s / (d.length / 4); };
+  const shot = (o = {}) => {
+    const world = w3.createWorld({ light: 'dusk' }); const info = SETS.city.build(world, {}, { t: 1, u: 1 });
+    world.lamp([0.4, 1.8, -1], '#ffb24a', { size: 0.6 });
+    world.crowd({ n: 6, center: [0, -1], size: [2, 1], draw: () => {} });
+    world.title3d('1453', [0, 0.5, -1], { size: 0.3 }); world.bars3d([-0.5, 0, 0], [1, 2, 3], { k: 1 }); world.route3d([[-1, 0], [0, 0.5], [1, 0]], { k: 0.6 }); world.smoke([0, 0, -2]);
+    const c = createCanvas(W, H), g = c.getContext('2d');
+    w3.renderWorld(g, W, H, world, w3.move('push', info.cam, 1, 3), { t: 1, dof: 0.3, ...o });
+    return { g, world };
+  };
+  const plain = mean(shot().g);
+  assert.ok(plain > 20, 'the set renders');
+  for (const kind of ['rain', 'snow', 'ash', 'embers', 'sparks', 'petals', 'leaves', 'fireflies']) assert.ok(Number.isFinite(mean(shot({ weather: kind }).g)), kind);
+  const lit = shot({ flare: 1.5 });
+  assert.ok(mean(lit.g) > plain, 'a lens flare brightens the frame');
+  assert.equal(lit.world.sprites.filter(s => s.crowd).length, 6, 'a crowd is a set of sprites');
+  const px = g => g.getImageData(0, 0, W, H).data, base = px(shot().g);
+  const diff = g => { const d = px(g); let s = 0; for (let i = 0; i < d.length; i += 4) s += Math.abs(d[i] - base[i]) + Math.abs(d[i + 1] - base[i + 1]) + Math.abs(d[i + 2] - base[i + 2]); return s / (d.length / 4); };
+  for (const look of Object.keys(w3.LOOKS)) assert.ok(diff(shot({ look }).g) > 6, look + ' changes the picture');
+  assert.ok(mean(shot({ flash: 1 }).g) > plain + 40, 'a flash lights the frame');
+});
+
+test('cinema 2 transitions: the eight new ones draw between two pictures, each with a sound', async () => {
+  const ovx = await import('../styles/ottomanvox/index.mjs');
+  const W = 270, H = 480, A = createCanvas(W, H), B = createCanvas(W, H);
+  A.getContext('2d').fillStyle = '#c4371f'; A.getContext('2d').fillRect(0, 0, W, H); B.getContext('2d').fillStyle = '#20408f'; B.getContext('2d').fillRect(0, 0, W, H);
+  for (const name of ['whippan', 'zoomthrough', 'archiris', 'cloudwipe', 'inkwash', 'smoke', 'curtain', 'flare']) {
+    const tr = ovx.OWN_TRANSITIONS[name]; assert.ok(tr && ovx.TRANS_SFX[name], name);
+    const px = e => { const c = createCanvas(W, H), g = c.getContext('2d'); tr.draw(g, A, B, e, W, H); const d = g.getImageData(0, 0, W, H).data; let r = 0, b = 0; for (let i = 0; i < d.length; i += 4) { r += d[i]; b += d[i + 2]; } return [r, b]; };
+    const [r0] = px(0.02), [, b1] = px(0.98);
+    assert.ok(r0 > b1 * 0 && px(0.02)[0] > px(0.02)[1], name + ' starts on the old shot');
+    assert.ok(px(0.98)[1] > px(0.98)[0], name + ' ends on the new shot');
+  }
+});
+
+test('cinema 2 sound: new effects and every ambience bed are synthesised; scenes get the bed of their set; punched words', async () => {
+  const r = spawnSync('python3', ['-I', '-c', `
+import sys; sys.path.insert(0, ${JSON.stringify(path.join(HERE, '..', 'lib'))})
+import audio, numpy as np
+for k in 'airy gust cloth shimmer braam subdrop clash gasp cheer gulls birds crackle march drumroll horn drone'.split():
+    s = audio.sfx_signal(k); assert len(s) > 100 and np.abs(s).max() > 0.01 and not np.isnan(s).any(), k
+for a in audio.AMBIENCES:
+    s = audio.amb_signal(a, audio.SR * 3); assert np.isfinite(s).all() and 0.05 < np.sqrt(np.mean(s ** 2)) < 0.2, a
+print(','.join(audio.AMBIENCES))
+`], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  const beds = new Set(r.stdout.trim().split(','));
+  const { SETS } = await import('../styles/ottomanvox/sets3d.mjs');
+  for (const [name, set] of Object.entries(SETS)) assert.ok(beds.has(set.amb), name + ' has an ambience bed: ' + set.amb);
+  const p = await loadProject(path.join(HERE, '..', 'projects', 'laconic-cinema2'));
+  const amb = p.style.ambience(p);
+  assert.ok(amb.length >= 5 && amb.every(a => beds.has(a.type) && a.to > a.from), 'ambience beds follow the sets');
+  assert.ok(amb.some(a => a.type === 'battle') && amb.some(a => a.type === 'palace'), 'the battle and the palace sound like themselves');
+  assert.deepEqual(p.style.ambience({ ...p, meta: { ...p.meta, ambience: false } }), [], 'meta.ambience = false turns it off');
+  const punches = p.style.punchTimes(p.meta, p.words);
+  assert.ok(punches.includes(20.98) && punches.includes(26.18) && !punches.includes(24.54 + 100), 'punched words resolve to their times');
+  const bare = p.style.autoSfx(p, []), busy = p.style.autoSfx(p, [{ t: 20.98, type: 'boom' }]);
+  assert.ok(punches.every(t => bare.some(s => s.type === 'hit' && s.t === t)), 'every punched word gets a hit');
+  assert.ok(!busy.some(s => s.type === 'hit' && s.t === 20.98), '…unless the story already has a sound there');
+});
+
+test('cinema 2: the reel of every tool loads and every scene draws', async () => {
+  const p = await loadProject(path.join(HERE, '..', 'demo', 'cinema-kit'));
+  assert.deepEqual(checkStory(p.meta, p.story.scenes, p.words), []);
+  const fd = await makeFrameDrawer(p);
+  for (const sc of p.story.scenes) fd.frame(sc.start + 1.3);
+});
+
+test('render workers let the event loop turn after every frame, so canvas pixel buffers are freed', async () => {
+  // @napi-rs/canvas frees getImageData buffers only on a new event-loop turn; a
+  // worker whose encoder never pushes back used to pile up 10–25 MB a frame.
+  const W = 16, H = 8, c = createCanvas(W, H), drawn = [], sizes = [];
+  const fd = { ctx: c.getContext('2d'), frame: t => { drawn.push(t); fd.ctx.fillStyle = '#c84'; fd.ctx.fillRect(0, 0, W, H); } };
+  let turns = 0, stop = false;
+  const tick = () => { turns++; if (!stop) setImmediate(tick); };
+  setImmediate(tick);
+  const seen = [];
+  await drawRange(fd, { width: W, height: H, fps: 30 }, 30, 50, async buf => { sizes.push(buf.length); }, n => seen.push(n));
+  stop = true;
+  assert.equal(drawn.length, 20);
+  assert.ok(Math.abs(drawn[0] - 1) < 1e-9 && Math.abs(drawn[19] - 49 / 30) < 1e-9, 'frames a..b-1 at f / fps');
+  assert.ok(sizes.every(n => n === W * H * 4), 'each frame hands over its full RGBA pixels');
+  assert.deepEqual(seen, Array.from({ length: 20 }, (_, i) => i + 1));
+  assert.ok(turns >= 19, `the event loop turned only ${turns} times in 20 frames`);
+});
+
+test('cinema speed: a fast camera move smears one render of the world; crowds and filters stay cheap', async () => {
+  const w3 = await import('../styles/ottomanvox/world3d.mjs');
+  const { SETS } = await import('../styles/ottomanvox/sets3d.mjs');
+  // fitAffine recovers a known 2D transform (canvas order a, b, c, d, e, f)
+  const T = [1.08, 0.04, -0.03, 0.95, 14, -9], P = [[0, 0], [200, 0], [0, 300], [200, 300], [90, 40]];
+  w3.fitAffine(P, P.map(([x, y]) => [T[0] * x + T[2] * y + T[4], T[1] * x + T[3] * y + T[5]])).forEach((v, i) => assert.ok(Math.abs(v - T[i]) < 1e-6, 'affine ' + i));
+  // projector lands points exactly where renderWorld draws them
+  const world = w3.createWorld({ light: 'dusk' }), info = SETS.street.build(world, {}, { t: 0, u: 0 });
+  const cam = w3.move('arc', { ...info.cam, dutch: 0.1 }, 1, 3), view = w3.renderWorld(createCanvas(90, 160).getContext('2d'), 90, 160, world, cam, { dof: 0 }), pr = w3.projector(cam, 90, 160);
+  for (const p of [cam.target, [0.5, 1, -1], [-1, 0.2, 0]]) { const a = view.project(p), b = pr(p); assert.ok(a && b && Math.abs(a[0] - b[0]) < 1e-6 && Math.abs(a[1] - b[1]) < 1e-6, 'projector ' + p); }
+  // the reel's operating theater: a crane move over a 22-strong audience. It used to draw the
+  // world 5 times with full-frame filters per figure (17 s a frame); now one smeared render.
+  const project = await loadProject(path.join(HERE, '..', 'demo', 'cinema-kit')), views = [];
+  project.story.scenes.forEach(sc => { const d = sc.draw; sc.draw = (ctx, u, S) => { const shot = S.d3.shot; S.d3.shot = (c2, o) => { const v = shot(c2, o); views.push(v); return v; }; return d(ctx, u, S); }; });
+  const fd = await makeFrameDrawer(project), t0 = performance.now();
+  fd.frame(37.7); fd.ctx.getImageData(0, 0, 1, 1);
+  const ms = performance.now() - t0, v = views.at(-1);
+  assert.ok(v && v.blurred > 1 && v.smeared, 'the fast move is motion-blurred from a single render');
+  assert.ok(ms < 8000, `the crowd frame took ${ms.toFixed(0)} ms`);
+});
+
+test('soundtrack speed: the voice ducking averages match np.convolve and take a fraction of a second on a long track', () => {
+  // The ambience duck averaged over a 0.25 s window with np.convolve: minutes on a 70 s track.
+  const r = spawnSync('python3', ['-I', '-c', `
+import sys, time; sys.path.insert(0, ${JSON.stringify(path.join(HERE, '..', 'lib'))})
+import audio, numpy as np
+rng = np.random.default_rng(5)
+for n, w in ((1000, 1), (1000, 7), (1000, 8), (4410, 441), (300, 300), (50, 80)):
+    x = rng.standard_normal(n)
+    assert np.abs(audio.boxavg(x, w) - np.convolve(x, np.ones(w) / w, mode='same')).max() < 1e-9, (n, w)
+x = rng.standard_normal(int(70 * audio.SR)) ** 2
+t = time.time(); y = audio.boxavg(x, int(0.25 * audio.SR)); dt = time.time() - t
+assert len(y) == len(x) and np.isfinite(y).all() and dt < 3, dt
+v = audio.polish_voice(rng.standard_normal(audio.SR * 2) * 0.1); assert np.isfinite(v).all() and len(v) == audio.SR * 2
+print(round(dt, 3))
+`], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
 });
