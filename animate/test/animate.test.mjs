@@ -581,3 +581,21 @@ test('cinema speed: a fast camera move smears one render of the world; crowds an
   assert.ok(v && v.blurred > 1 && v.smeared, 'the fast move is motion-blurred from a single render');
   assert.ok(ms < 8000, `the crowd frame took ${ms.toFixed(0)} ms`);
 });
+
+test('soundtrack speed: the voice ducking averages match np.convolve and take a fraction of a second on a long track', () => {
+  // The ambience duck averaged over a 0.25 s window with np.convolve: minutes on a 70 s track.
+  const r = spawnSync('python3', ['-I', '-c', `
+import sys, time; sys.path.insert(0, ${JSON.stringify(path.join(HERE, '..', 'lib'))})
+import audio, numpy as np
+rng = np.random.default_rng(5)
+for n, w in ((1000, 1), (1000, 7), (1000, 8), (4410, 441), (300, 300), (50, 80)):
+    x = rng.standard_normal(n)
+    assert np.abs(audio.boxavg(x, w) - np.convolve(x, np.ones(w) / w, mode='same')).max() < 1e-9, (n, w)
+x = rng.standard_normal(int(70 * audio.SR)) ** 2
+t = time.time(); y = audio.boxavg(x, int(0.25 * audio.SR)); dt = time.time() - t
+assert len(y) == len(x) and np.isfinite(y).all() and dt < 3, dt
+v = audio.polish_voice(rng.standard_normal(audio.SR * 2) * 0.1); assert np.isfinite(v).all() and len(v) == audio.SR * 2
+print(round(dt, 3))
+`], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+});

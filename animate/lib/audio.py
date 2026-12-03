@@ -46,6 +46,16 @@ def env_adsr(n, a=0.005, d=0.1, s=0.0, r=0.1):
     return e
 
 
+def boxavg(x, w):
+    """np.convolve(x, np.ones(w) / w, mode='same'), from a running sum: O(n)
+    instead of O(n*w). A 0.25 s window over a 70 s track took minutes."""
+    x = np.asarray(x, dtype=np.float64); n = len(x); w = max(1, int(w))
+    if w > n: return np.convolve(x, np.ones(w) / w, mode='same')
+    c = np.concatenate(([0.0], np.cumsum(x)))
+    m = np.arange(n) + (w - 1) // 2  # 'same' keeps the centre of the full convolution
+    return (c[np.minimum(m, n - 1) + 1] - c[np.maximum(m - w + 1, 0)]) / w
+
+
 def lowpass(x, cutoff):
     a = np.exp(-2 * np.pi * cutoff / SR)
     y = np.empty_like(x); acc = 0.0
@@ -907,10 +917,10 @@ def polish_voice(v):
     spec *= np.clip((f - 40) / 40, 0, 1)
     v = np.fft.irfft(spec, n)
     win = int(0.03 * SR)
-    rms = np.sqrt(np.convolve(v ** 2, np.ones(win) / win, mode='same') + 1e-12)
+    rms = np.sqrt(np.maximum(boxavg(v ** 2, win), 0) + 1e-12)
     thr = np.percentile(rms[rms > 1e-4], 60) if np.any(rms > 1e-4) else 0.05
     gain = np.where(rms > thr, (thr / rms) ** (1 - 1 / 2.5), 1.0)
-    gain = np.convolve(gain, np.ones(int(0.01 * SR)) / int(0.01 * SR), mode='same')
+    gain = boxavg(gain, int(0.01 * SR))
     return v * gain
 
 
@@ -931,7 +941,7 @@ def main(path):
         ml, mr = reverb(ml, mr, space.get('reverb', 1.5 if mind else 1.7 if vox else 2.3), space.get('wet', 0.28 if mind else 0.24 if vox else 0.33), 0.55 if mind else 0.4, 21)
         # duck the score under the voice
         win = int(0.02 * SR)
-        rms = np.sqrt(np.convolve(voice ** 2, np.ones(win) / win, mode='same'))
+        rms = np.sqrt(np.maximum(boxavg(voice ** 2, win), 0))
         env = np.zeros_like(rms); acc = 0.0
         for i in range(0, len(rms), 64):  # attack 10 ms, release 300 ms (per 64-sample block)
             x = rms[i:i + 64].max()
@@ -952,8 +962,8 @@ def main(path):
     if cue.get('sfx'): SL, SR_ = reverb(SL, SR_, 1.2 if mind else 1.6, space.get('sfxWet', 0.16), 0.6, 31)
     # the place's own sound (CINEMA 2): beds that cross-fade between scenes and dip under the voice
     if cue.get('ambience'):
-        win = int(0.02 * SR); rms = np.sqrt(np.convolve(voice ** 2, np.ones(win) / win, mode='same'))
-        env = np.convolve(np.clip(rms / 0.05, 0, 1), np.ones(int(0.25 * SR)) / int(0.25 * SR), mode='same')
+        win = int(0.02 * SR); rms = np.sqrt(np.maximum(boxavg(voice ** 2, win), 0))
+        env = boxavg(np.clip(rms / 0.05, 0, 1), int(0.25 * SR))
         duck = 1 - 0.45 * env
         for k, a in enumerate(cue['ambience']):
             i, j = int(max(0, a['from']) * SR), int(min(dur, a['to']) * SR)
