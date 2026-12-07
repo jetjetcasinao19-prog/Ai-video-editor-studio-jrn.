@@ -236,7 +236,7 @@ export const scenes = [
 ];
 
 export const sfx = [
-  { t: 0.05, type: 'boing', gain: 0.35 }, { t: 1.4, type: 'boom', gain: 0.55 }, { t: 1.45, type: 'crash', gain: 0.4 }, { t: 2.0, type: 'whoosh', gain: 0.3 }, { t: 3.3, type: 'buzzer', gain: 0.35 }, { t: 3.35, type: 'slam', gain: 0.4 },
+  { t: 0.05, type: 'boing', gain: 0.35 }, { t: 1.4, type: 'boom', gain: 0.55 }, { t: 1.45, type: 'clank', gain: 0.4 }, { t: 2.0, type: 'whoosh', gain: 0.3 }, { t: 3.3, type: 'buzzer', gain: 0.35 }, { t: 3.35, type: 'slam', gain: 0.4 },
   { t: 5.15, type: 'boom', gain: 0.35 }, { t: 5.3, type: 'counter', gain: 0.3 }, { t: 6.5, type: 'pop', gain: 0.3 },
   { t: 8.1, type: 'whoosh', gain: 0.3 }, { t: 8.4, type: 'ding', gain: 0.3 }, { t: 11.6, type: 'pop', gain: 0.3 }, { t: 11.65, type: 'boing', gain: 0.35 }, { t: 11.7, type: 'ding', gain: 0.4 },
   { t: 13.3, type: 'boom', gain: 0.35 }, { t: 13.6, type: 'whoosh', gain: 0.35 }, { t: 14.8, type: 'sparkle', gain: 0.3 }, { t: 16.3, type: 'slidedown', gain: 0.35 }, { t: 17.6, type: 'zip', gain: 0.3 }, { t: 18.1, type: 'pop', gain: 0.4 },

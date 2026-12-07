@@ -304,20 +304,20 @@ export const scenes = [
 ];
 
 export const sfx = [
-  { t: 0.05, type: 'boing', gain: 0.35 }, { t: 1.95, type: 'whoosh', gain: 0.3 }, { t: 2.1, type: 'crash', gain: 0.4 }, { t: 2.3, type: 'slam', gain: 0.4 }, { t: 2.95, type: 'pop', gain: 0.3 }, { t: 3.2, type: 'zip', gain: 0.3 },
+  { t: 0.05, type: 'boing', gain: 0.35 }, { t: 1.95, type: 'whoosh', gain: 0.3 }, { t: 2.1, type: 'clank', gain: 0.4 }, { t: 2.3, type: 'slam', gain: 0.4 }, { t: 2.95, type: 'pop', gain: 0.3 }, { t: 3.2, type: 'zip', gain: 0.3 },
   { t: 5.35, type: 'boom', gain: 0.35 }, { t: 5.45, type: 'counter', gain: 0.3 }, { t: 7.2, type: 'pop', gain: 0.3 },
   { t: 9.0, type: 'whoosh', gain: 0.3 }, { t: 9.3, type: 'ding', gain: 0.3 }, { t: 11.85, type: 'boom', gain: 0.35 }, { t: 12.0, type: 'zip', gain: 0.35 }, { t: 12.8, type: 'sparkle', gain: 0.4 },
   { t: 14.45, type: 'pop', gain: 0.3 }, { t: 15.0, type: 'boing', gain: 0.35 }, { t: 15.35, type: 'ding', gain: 0.4 }, { t: 16.15, type: 'whoosh', gain: 0.35 }, { t: 16.4, type: 'slam', gain: 0.45 },
-  { t: 18.55, type: 'boing', gain: 0.35 }, { t: 20.45, type: 'flash', gain: 0.4 }, { t: 20.6, type: 'counter', gain: 0.35 }, { t: 21.0, type: 'sparkle', gain: 0.4 },
+  { t: 18.55, type: 'boing', gain: 0.35 }, { t: 20.45, type: 'shutter', gain: 0.4 }, { t: 20.6, type: 'counter', gain: 0.35 }, { t: 21.0, type: 'sparkle', gain: 0.4 },
   { t: 22.05, type: 'whoosh', gain: 0.3 }, { t: 22.2, type: 'counter', gain: 0.3 }, { t: 22.45, type: 'slam', gain: 0.45 },
-  { t: 24.65, type: 'boom', gain: 0.35 }, { t: 25.2, type: 'creak', gain: 0.4 }, { t: 25.75, type: 'slam', gain: 0.4 }, { t: 26.0, type: 'crash', gain: 0.35 },
-  { t: 26.55, type: 'whoosh', gain: 0.3 }, { t: 27.6, type: 'counter', gain: 0.3 }, { t: 29.4, type: 'ding', gain: 0.3 }, { t: 30.5, type: 'pop', gain: 0.3 }, { t: 30.7, type: 'hammer', gain: 0.35 },
-  { t: 32.1, type: 'whoosh', gain: 0.3 }, { t: 33.3, type: 'slidedown', gain: 0.4 }, { t: 33.8, type: 'crash', gain: 0.4 },
+  { t: 24.65, type: 'boom', gain: 0.35 }, { t: 25.2, type: 'scratch', gain: 0.4 }, { t: 25.75, type: 'slam', gain: 0.4 }, { t: 26.0, type: 'clank', gain: 0.35 },
+  { t: 26.55, type: 'whoosh', gain: 0.3 }, { t: 27.6, type: 'counter', gain: 0.3 }, { t: 29.4, type: 'ding', gain: 0.3 }, { t: 30.5, type: 'pop', gain: 0.3 }, { t: 30.7, type: 'knock', gain: 0.35 },
+  { t: 32.1, type: 'whoosh', gain: 0.3 }, { t: 33.3, type: 'slidedown', gain: 0.4 }, { t: 33.8, type: 'clank', gain: 0.4 },
   { t: 34.95, type: 'boom', gain: 0.35 }, { t: 35.1, type: 'counter', gain: 0.3 }, { t: 36.95, type: 'slam', gain: 0.45 }, { t: 37.0, type: 'buzzer', gain: 0.3 },
   { t: 37.95, type: 'pop', gain: 0.3 }, { t: 38.6, type: 'sparkle', gain: 0.45 }, { t: 38.7, type: 'cheer', gain: 0.4 },
   { t: 40.35, type: 'whoosh', gain: 0.3 }, { t: 40.9, type: 'ding', gain: 0.35 }, { t: 41.9, type: 'pop', gain: 0.35 }, { t: 42.1, type: 'sparkle', gain: 0.35 },
   { t: 43.25, type: 'boom', gain: 0.35 }, { t: 44.2, type: 'boing', gain: 0.35 }, { t: 45.5, type: 'slam', gain: 0.45 }, { t: 45.8, type: 'cheer', gain: 0.4 },
-  { t: 46.55, type: 'whoosh', gain: 0.3 }, { t: 46.7, type: 'counter', gain: 0.35 }, { t: 47.1, type: 'crash', gain: 0.35 }, { t: 48.15, type: 'boom', gain: 0.45 }, { t: 48.4, type: 'zip', gain: 0.35 }, { t: 49.5, type: 'sparkle', gain: 0.4 }, { t: 49.7, type: 'cheer', gain: 0.5 },
+  { t: 46.55, type: 'whoosh', gain: 0.3 }, { t: 46.7, type: 'counter', gain: 0.35 }, { t: 47.1, type: 'clank', gain: 0.35 }, { t: 48.15, type: 'boom', gain: 0.45 }, { t: 48.4, type: 'zip', gain: 0.35 }, { t: 49.5, type: 'sparkle', gain: 0.4 }, { t: 49.7, type: 'cheer', gain: 0.5 },
   { t: 50.45, type: 'whoosh', gain: 0.3 }, { t: 52.35, type: 'boom', gain: 0.4 }, { t: 52.9, type: 'snap', gain: 0.35 }, { t: 54.0, type: 'cheer', gain: 0.45 },
   { t: 55.8, type: 'pop', gain: 0.3 }, { t: 56.3, type: 'boing', gain: 0.3 },
 ];

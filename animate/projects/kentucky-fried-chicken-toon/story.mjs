@@ -269,7 +269,7 @@ export const sfx = [
   { t: 10.8, type: 'whoosh', gain: 0.3 }, { t: 11.2, type: 'ding', gain: 0.3 }, { t: 12.45, type: 'pop', gain: 0.35 }, { t: 12.6, type: 'sizzle', gain: 0.4 }, { t: 14.35, type: 'whoosh', gain: 0.3 }, { t: 14.6, type: 'zip', gain: 0.3 },
   { t: 16.25, type: 'boom', gain: 0.35 }, { t: 16.9, type: 'counter', gain: 0.3 }, { t: 19.2, type: 'crack', gain: 0.3 }, { t: 20.05, type: 'pop', gain: 0.3 }, { t: 20.1, type: 'zip', gain: 0.35 }, { t: 20.9, type: 'slam', gain: 0.45 },
   { t: 22.65, type: 'whoosh', gain: 0.3 }, { t: 23.1, type: 'slidedown', gain: 0.4 }, { t: 23.2, type: 'slam', gain: 0.4 },
-  { t: 24.35, type: 'pop', gain: 0.3 }, { t: 24.9, type: 'hammer', gain: 0.45 }, { t: 25.0, type: 'slam', gain: 0.45 },
+  { t: 24.35, type: 'pop', gain: 0.3 }, { t: 24.9, type: 'knock', gain: 0.45 }, { t: 25.0, type: 'slam', gain: 0.45 },
   { t: 26.15, type: 'whoosh', gain: 0.3 }, { t: 26.9, type: 'flop', gain: 0.3 },
   { t: 27.8, type: 'boom', gain: 0.35 }, { t: 29.2, type: 'boing', gain: 0.35 }, { t: 29.6, type: 'whoosh', gain: 0.4 }, { t: 29.8, type: 'zip', gain: 0.35 },
   { t: 31.35, type: 'whoosh', gain: 0.3 }, { t: 31.6, type: 'pop', gain: 0.3 }, { t: 32.15, type: 'pop', gain: 0.3 }, { t: 32.7, type: 'pop', gain: 0.3 }, { t: 33.8, type: 'sizzle', gain: 0.4 }, { t: 34.4, type: 'cheer', gain: 0.35 },
