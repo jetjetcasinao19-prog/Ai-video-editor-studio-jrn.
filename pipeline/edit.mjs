@@ -401,7 +401,7 @@ export async function editVideo(opts) {
   // No outro on vertical Shorts/Reels (Rick's Clips ends ~0.3 s after the last word); --outro forces it.
   const outroOn = useBrand && brand.outro.enabled && !!(brand.handle || brand.name) && (W >= H || !!opts.outro);
   step('brand', useBrand ? { file: path.relative(process.cwd(), opts.brand), name: brand.name || '(not set)', handle: brand.handle || '(not set)',
-    captions: opts.captions, watermark: logo ? (logo.generated ? 'initials logo' : path.basename(logo.file)) : 'off', outro: outroOn ? 'on' : 'off (needs a name or handle)' } : { file: 'none' });
+    captions: opts.captions, watermark: logo ? (logo.generated ? 'initials logo' : path.basename(logo.file)) : 'off', outro: outroOn ? 'on' : !(brand.handle || brand.name) ? 'off (needs a name or handle)' : 'off (vertical Short: --outro adds it)' } : { file: 'none' });
 
   // 1. probe
   const src = probe(input);

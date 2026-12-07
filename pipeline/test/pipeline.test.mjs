@@ -134,7 +134,7 @@ try {
     colors: { background: '#1a0b2e', accent: '#ff4d8d', captionHighlight: '#ff4d8d' }, outro: { text: 'Follow for daily tips' } }));
   const wordsFile = path.join(tmp, 'words.json');
   fs.writeFileSync(wordsFile, JSON.stringify({ words: 'Welcome back to my channel today I will show you three easy tips'.split(' ').map((w, k) => ({ w, start: 1.6 + k * 0.4, end: 1.9 + k * 0.4 })) }));
-  const rep = edit([VIDEO, '--out', path.join(tmp, 'branded'), '--brand', path.join(bdir, 'brand.json'), '--words', wordsFile, '--music', 'auto', '--title', 'Brand test']);
+  const rep = edit([VIDEO, '--out', path.join(tmp, 'branded'), '--brand', path.join(bdir, 'brand.json'), '--words', wordsFile, '--music', 'auto', '--title', 'Brand test', '--outro']); // Shorts have no outro unless --outro
   const fin = path.join(tmp, 'branded', 'final.mp4');
   const info = probe(fin);
   const b = rep.steps.find(s => s.step === 'brand'), cut = rep.steps.find(s => s.step === 'cut');
