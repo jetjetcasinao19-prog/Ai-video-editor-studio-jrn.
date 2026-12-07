@@ -11,3 +11,6 @@ animate/.voice/
 animate/.voice-tmp-*/
 animate/projects/*/voice.tmp.wav
 animate/study/.cache/
+animate/build3d-cache/
+animate/projects/*/build3d/
+animate/.venv-blender/

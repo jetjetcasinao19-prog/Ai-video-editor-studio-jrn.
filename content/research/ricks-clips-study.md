@@ -13,8 +13,10 @@ Studied 2026-12-07 with `animate/study/study.py` (the new video-study tool) for 
   downloaded file or on your own computer:
   `python3 study/study.py video <file>` gives the shot list, cuts a minute, camera
   moves, palette, loudness, sound hits and the voice-over's words a minute and hook.
-- The pacing and voice notes below come from public write-ups (sources at the end),
-  not from frame-by-frame measurements.
+- The pacing and voice notes under "The format" come from public write-ups. **Update,
+  Dec 7, 2026:** the owner uploaded three of the top videos as files, so they were
+  measured frame by frame — see "Frame-level study" below. Where the two disagree,
+  the measurements win.
 
 ## The numbers
 
@@ -93,6 +95,74 @@ orange #be5621, blue #548bc5.
   (Groq needs the model's terms accepted once at console.groq.com).
 - **Measuring it:** a screen recording of one of his shorts, sent as a file, can be run
   through `python3 animate/study/study.py video <file>` for words a minute and pauses.
+
+## Frame-level study of the three biggest videos (Dec 7, 2026)
+
+The owner uploaded *The Ancient Jar That Warned an Empire* (36M), *Why Perfect
+Railroads Don't Work* (33M) and *The Job Nobody Wants in Japan* (19M). Each was run
+through `python3 animate/study/study.py video <file>` and looked at frame by frame.
+The files themselves are not kept in the repository (they are the creator's work).
+
+### Numbers
+
+| | Jar | Railroads | Japan |
+|---|---|---|---|
+| length | 64.9 s | 65.3 s | 60.6 s |
+| shots | 25 | 21 | 25 |
+| cuts a minute | 22.2 | 18.4 | 23.8 |
+| average / median shot | 2.6 / 2.5 s | 3.1 / 2.3 s | 2.4 / 2.4 s |
+| longest shot | 6.6 s | 11.4 s | 6.5 s |
+| shots where the camera moves | 100% | 100% | 100% |
+| words · words a minute | 235 · 217 | 222 · 204 | 213 · 211 |
+| pauses over 0.3 s | 0 | 0 | 0 |
+| loudness · sound hits a second | −14 LUFS · 3.1 | −14 LUFS · 3.0 | −14 LUFS · 2.9 |
+| brightness · contrast · saturation | 0.43 · 0.21 · 0.41 | 0.51 · 0.24 · 0.49 | 0.47 · 0.22 · 0.45 |
+
+All three are 720×1280 at 30 fps.
+
+### What that means
+
+- **Longer and denser than the write-ups said:** 60–65 s, ~220 words at ~210 words a
+  minute, no pauses at all. The voice runs from the first frame to the last.
+- **The hook is a story already moving**, one sentence of 10–19 words:
+  "He sawed gaps into a railroad every 39 feet." / "It's impossible to get fired in
+  Japan, but companies found something way worse."
+- **No loop endings.** All three end on the payoff line (the reveal), not on a line that
+  leads back to the start.
+- **Every shot moves**, smoothly: push-ins, pull-outs, tilts, slow drifts, drone-like
+  fly-throughs. No punch-zooms or shakes. Cuts are hard cuts, whip pans with motion
+  blur, and the odd cross-dissolve for a time jump.
+- **Camera angles:** a worm's-eye low angle on a character, top-down bird's-eye, a
+  dutch tilt, over-the-shoulder with a blurred head in the foreground, framed through
+  a door or window, macro close-ups of the key object (a dragon head, a rail joint),
+  deep vanishing-point wides, a cut-away cross-section (earth layers).
+- **Light does the mood:** a strong sun with long cast shadows, golden hour, moonlit
+  blue, firelight, sunbeams through windows; shallow depth of field on close-ups.
+- **On screen there is almost nothing but the picture:** 1–2 word captions in a plain
+  bold white sans (not a cartoon font), about 5–6% of the frame width, at ~70% of the
+  height, with a dark outline. No title card, no headline banners, no stamps,
+  counters, logo badge or progress bar.
+- **Information is diegetic:** it is written on things in the world — a station sign
+  ("FIRST LINE IN GETS IT ALL!"), a wall calendar, a newspaper front page, a phone's
+  inbox.
+- **Characters:** a white sphere head with soft real 3D shading and a thick black
+  outline; dot eyes, short heavy brows, a mouth that is a line, a smirk or a
+  "teeth grid" (grin or grimace); sweat drops, steam puffs, a face that turns purple
+  with rage, sunglasses. A bean body with painted-on clothes (vest, tie, buttons), hats,
+  long thin black legs, thick black arms and round white hands. They cast shadows and
+  act in the space: walk, lean, hold props.
+- **Sets are real 3D and detailed:** painted-texture canyon walls with strata,
+  scattered ballast between the ties, telegraph poles, palaces, offices. Effects carry
+  the story (rails glowing with heat, smoke, dust).
+
+### The gap to our 2.5D STICKMAN CARTOON
+
+Our canvas renderer draws a 2.5D world. Next to these videos the gap is the real 3D
+(light, shadows, depth of field), the busy overlays (headlines, stamps, counters,
+sunbursts, hook card, big cartoon captions) and the punch-zoom camera. So a real-3D
+renderer was added: `animate/blender/` (Blender's Cycles on the CPU, no GPU needed),
+with stickmen built to this genre's rules but drawn our own way, painted 3D sets,
+smooth camera moves, whip pans and small plain captions.
 
 ## How the new style uses this, and what makes it ours
 

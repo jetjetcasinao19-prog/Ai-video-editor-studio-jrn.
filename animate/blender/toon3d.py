@@ -1,0 +1,1033 @@
+"""toon3d — real-3D cartoon stickmen for Blender (bpy), in the genre of the
+big 3D-explainer shorts: white sphere heads with painted 2D faces, a thick ink
+outline, bean bodies with painted outfits, thick black stick limbs, round
+white hands; lit by a real sun with cast shadows and depth of field, in
+painterly 3D sets.
+
+Units: metres. A character is ~2.3 m tall (head included); it faces -Y.
+Time: seconds on the project timeline (FPS frames per second).
+"""
+import math
+import os
+import random
+import sys
+
+import bpy  # noqa: I001 (bpy first: it makes bmesh importable)
+import bmesh
+from mathutils import Matrix, Vector
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import paint2d  # noqa: E402
+
+FPS = 30
+HEAD_R = 0.42
+CAST = []  # every Toon made for the current shot (render.py finishes their faces)
+
+
+def F(t):
+    """Seconds → frame number (frame 1 is t = 0)."""
+    return int(round(t * FPS)) + 1
+
+
+# --------------------------------------------------------------------------
+# scene
+# --------------------------------------------------------------------------
+
+def reset(res=(720, 1280), samples=16):
+    global _INK, _BLACK
+    _INK = _BLACK = None  # the old scene's materials are gone
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    sc = bpy.context.scene
+    sc.render.engine = 'CYCLES'
+    sc.cycles.device = 'CPU'
+    sc.cycles.samples = samples
+    sc.cycles.use_adaptive_sampling = True
+    sc.cycles.adaptive_threshold = 0.03
+    sc.cycles.use_denoising = True
+    try:
+        sc.cycles.denoiser = 'OPENIMAGEDENOISE'
+    except TypeError:
+        pass
+    sc.cycles.max_bounces = 4
+    sc.cycles.diffuse_bounces = 2
+    sc.cycles.glossy_bounces = 1
+    sc.cycles.transmission_bounces = 2
+    sc.cycles.transparent_max_bounces = 12
+    sc.cycles.caustics_reflective = False
+    sc.cycles.caustics_refractive = False
+    sc.render.resolution_x, sc.render.resolution_y = res
+    sc.render.resolution_percentage = 100
+    sc.render.fps = FPS
+    sc.render.use_persistent_data = True
+    sc.render.image_settings.file_format = 'PNG'
+    sc.render.image_settings.color_mode = 'RGB'
+    sc.render.use_overwrite = False
+    sc.render.use_placeholder = True
+    sc.view_settings.view_transform = 'Standard'
+    sc.view_settings.exposure = 0.0
+    random.seed(7)
+    return sc
+
+
+def interp(kind):
+    """Set the interpolation for keyframes inserted next ('BEZIER', 'LINEAR', 'CONSTANT')."""
+    bpy.context.preferences.edit.keyframe_new_interpolation_type = kind
+
+
+def key(owner, path, t, value=None, kind='BEZIER', index=-1):
+    interp(kind)
+    if value is not None:
+        setattr(owner, path, value)
+    owner.keyframe_insert(path, frame=F(t) if isinstance(t, float) or isinstance(t, int) else t, index=index)
+    interp('BEZIER')
+
+
+def keyf(owner, path, frame, value=None, kind='BEZIER'):
+    interp(kind)
+    if value is not None:
+        setattr(owner, path, value)
+    owner.keyframe_insert(path, frame=frame)
+    interp('BEZIER')
+
+
+# --------------------------------------------------------------------------
+# meshes
+# --------------------------------------------------------------------------
+
+def _link(ob, parent=None):
+    bpy.context.scene.collection.objects.link(ob)
+    if parent is not None:
+        ob.parent = parent
+    return ob
+
+
+def mesh(name, build, mat=None, loc=(0, 0, 0), rot=(0, 0, 0), parent=None, smooth=True):
+    me = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    build(bm)
+    bm.to_mesh(me)
+    bm.free()
+    if smooth:
+        for p in me.polygons:
+            p.use_smooth = True
+    ob = bpy.data.objects.new(name, me)
+    ob.location = loc
+    ob.rotation_euler = rot
+    if mat:
+        me.materials.append(mat)
+    return _link(ob, parent)
+
+
+def _sphere(r=1.0, scale=(1, 1, 1), seg=40, rings=20, taper=0.0, off=(0, 0, 0)):
+    def b(bm):
+        bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=rings, radius=r)
+        for v in bm.verts:
+            x, y, z = v.co
+            k = 1 + taper * (-z / r)
+            v.co = Vector((x * scale[0] * k + off[0], y * scale[1] * k + off[1], z * scale[2] + off[2]))
+    return b
+
+
+def _box(size=(1, 1, 1), off=(0, 0, 0), bevel=0.0):
+    def b(bm):
+        bmesh.ops.create_cube(bm, size=1)
+        for v in bm.verts:
+            v.co = Vector((v.co.x * size[0] + off[0], v.co.y * size[1] + off[1], v.co.z * size[2] + off[2]))
+        if bevel:
+            bmesh.ops.bevel(bm, geom=bm.edges[:] + bm.verts[:], offset=bevel, segments=2, affect='EDGES')
+    return b
+
+
+def _cyl(r=0.5, depth=1.0, seg=24, r2=None, off=(0, 0, 0), axis='Z'):
+    def b(bm):
+        bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=seg, radius1=r, radius2=r if r2 is None else r2, depth=depth)
+        for v in bm.verts:
+            x, y, z = v.co
+            if axis == 'X':
+                x, y, z = z, y, -x
+            elif axis == 'Y':
+                x, y, z = x, z, -y
+            v.co = Vector((x + off[0], y + off[1], z + off[2]))
+    return b
+
+
+def _ico(r=1.0, sub=1, jitter=0.0, scale=(1, 1, 1), seed=0):
+    def b(bm):
+        bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=r)
+        rnd = random.Random(seed)
+        for v in bm.verts:
+            j = 1 + rnd.uniform(-jitter, jitter)
+            v.co = Vector((v.co.x * scale[0] * j, v.co.y * scale[1] * j, v.co.z * scale[2] * j))
+    return b
+
+
+def _plane(w=1, h=1, off=(0, 0, 0), vertical=False, cuts=0):
+    def b(bm):
+        bmesh.ops.create_grid(bm, x_segments=1 + cuts, y_segments=1 + cuts, size=0.5)
+        for v in bm.verts:
+            x, y = v.co.x * w, v.co.y * h
+            v.co = Vector((x + off[0], off[1], y + off[2])) if vertical else Vector((x + off[0], y + off[1], off[2]))
+        uv = bm.loops.layers.uv.new()
+        for f in bm.faces:
+            for l in f.loops:
+                co = l.vert.co
+                l[uv].uv = ((co.x - off[0]) / w + 0.5, ((co.z - off[2]) if vertical else (co.y - off[1])) / h + 0.5)
+    return b
+
+
+# --------------------------------------------------------------------------
+# materials
+# --------------------------------------------------------------------------
+
+def _nodes(name):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new('ShaderNodeOutputMaterial')
+    return m, nt, out
+
+
+def _rgba(c):
+    c = tuple(c)
+    if max(c[:3]) > 1.0:  # 0-255 → 0-1
+        c = tuple(v / 255 for v in c[:3])
+    return (*[srgb(v) for v in c[:3]], 1.0)
+
+
+def srgb(v):
+    """sRGB 0-1 → linear (so colours given like a painter's match the screen)."""
+    return v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4
+
+
+def paint(name, color, rough=0.75, tex=None, color2=None, scale=4.0, spec=0.25, sheen=0.0):
+    """A painted surface. tex: None, 'noise' (mottled), 'strata' (rock bands, color2 = list of band colours),
+    'wood' (planks along X), 'brush' (stretched painterly strokes)."""
+    m, nt, out = _nodes(name)
+    bs = nt.nodes.new('ShaderNodeBsdfPrincipled')
+    bs.inputs['Roughness'].default_value = rough
+    try:
+        bs.inputs['Specular IOR Level'].default_value = spec
+    except KeyError:
+        pass
+    L = nt.links
+    L.new(bs.outputs[0], out.inputs[0])
+    if tex is None:
+        bs.inputs['Base Color'].default_value = _rgba(color)
+        return m
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    mp = nt.nodes.new('ShaderNodeMapping')
+    L.new(tc.outputs['Object'], mp.inputs[0])
+    ramp = nt.nodes.new('ShaderNodeValToRGB')
+    cols = color2 if isinstance(color2, list) else [color, color2 or tuple(max(0, c * 0.75) for c in color)]
+    el = ramp.color_ramp.elements
+    el[0].color = _rgba(cols[0])
+    el[1].color = _rgba(cols[-1])
+    for i, c in enumerate(cols[1:-1]):
+        e = el.new((i + 1) / (len(cols) - 1))
+        e.color = _rgba(c)
+    if tex == 'strata':
+        ramp.color_ramp.interpolation = 'CONSTANT'
+        wv = nt.nodes.new('ShaderNodeTexWave')
+        wv.wave_type = 'BANDS'
+        wv.bands_direction = 'Z'
+        wv.inputs['Scale'].default_value = scale
+        wv.inputs['Distortion'].default_value = 6
+        wv.inputs['Detail'].default_value = 3
+        wv.inputs['Detail Scale'].default_value = 1.5
+        L.new(mp.outputs[0], wv.inputs[0])
+        L.new(wv.outputs['Fac'], ramp.inputs[0])
+        nz = nt.nodes.new('ShaderNodeTexNoise')
+        nz.inputs['Scale'].default_value = scale * 6
+        bump = nt.nodes.new('ShaderNodeBump')
+        bump.inputs['Strength'].default_value = 0.35
+        L.new(mp.outputs[0], nz.inputs[0])
+        L.new(nz.outputs['Fac'], bump.inputs['Height'])
+        L.new(bump.outputs[0], bs.inputs['Normal'])
+    elif tex == 'wood':
+        wv = nt.nodes.new('ShaderNodeTexWave')
+        wv.wave_type = 'BANDS'
+        wv.bands_direction = 'X'
+        wv.inputs['Scale'].default_value = scale
+        wv.inputs['Distortion'].default_value = 4
+        mp.inputs['Scale'].default_value = (1, 6, 1)
+        L.new(mp.outputs[0], wv.inputs[0])
+        L.new(wv.outputs['Fac'], ramp.inputs[0])
+    else:  # noise / brush
+        nz = nt.nodes.new('ShaderNodeTexNoise')
+        nz.inputs['Scale'].default_value = scale
+        nz.inputs['Detail'].default_value = 6
+        nz.inputs['Distortion'].default_value = 1.5 if tex == 'brush' else 0.4
+        if tex == 'brush':
+            mp.inputs['Scale'].default_value = (1, 1, 5)
+        L.new(mp.outputs[0], nz.inputs[0])
+        L.new(nz.outputs['Fac'], ramp.inputs[0])
+        ramp.color_ramp.elements[0].position = 0.35
+        ramp.color_ramp.elements[-1].position = 0.65
+    L.new(ramp.outputs[0], bs.inputs['Base Color'])
+    return m
+
+
+def flat(name, color, strength=1.0):
+    m, nt, out = _nodes(name)
+    e = nt.nodes.new('ShaderNodeEmission')
+    e.inputs[0].default_value = _rgba(color)
+    e.inputs[1].default_value = strength
+    nt.links.new(e.outputs[0], out.inputs[0])
+    return m
+
+
+def image_mat(name, path, rough=0.7, emit=0.0, alpha=False):
+    """A surface painted with an image (UV mapped)."""
+    m, nt, out = _nodes(name)
+    bs = nt.nodes.new('ShaderNodeBsdfPrincipled')
+    bs.inputs['Roughness'].default_value = rough
+    im = nt.nodes.new('ShaderNodeTexImage')
+    im.image = bpy.data.images.load(path, check_existing=True)
+    im.interpolation = 'Cubic'
+    L = nt.links
+    L.new(im.outputs['Color'], bs.inputs['Base Color'])
+    if emit:
+        L.new(im.outputs['Color'], bs.inputs['Emission Color'])
+        bs.inputs['Emission Strength'].default_value = emit
+    if alpha:
+        L.new(im.outputs['Alpha'], bs.inputs['Alpha'])
+    L.new(bs.outputs[0], out.inputs[0])
+    return m
+
+
+_INK = None
+
+
+def ink():
+    """Outline shell: ink only on back faces, and only for camera rays, so light passes through."""
+    global _INK
+    if _INK is not None:
+        return _INK
+    m, nt, out = _nodes('ink')
+    n, L = nt.nodes, nt.links
+    e = n.new('ShaderNodeEmission')
+    e.inputs[0].default_value = (0.012, 0.01, 0.012, 1)
+    tr = n.new('ShaderNodeBsdfTransparent')
+    mx = n.new('ShaderNodeMixShader')
+    geo = n.new('ShaderNodeNewGeometry')
+    lp = n.new('ShaderNodeLightPath')
+    mu = n.new('ShaderNodeMath')
+    mu.operation = 'MULTIPLY'
+    L.new(geo.outputs['Backfacing'], mu.inputs[0])
+    L.new(lp.outputs['Is Camera Ray'], mu.inputs[1])
+    L.new(mu.outputs[0], mx.inputs[0])
+    L.new(tr.outputs[0], mx.inputs[1])
+    L.new(e.outputs[0], mx.inputs[2])
+    L.new(mx.outputs[0], out.inputs[0])
+    _INK = m
+    return m
+
+
+def outline(ob, t=0.028):
+    """Thick black cartoon outline around a mesh (an inflated, inside-out-looking copy)."""
+    d = bpy.data.objects.new(ob.name + '.ol', ob.data.copy())
+    d.data.materials.clear()
+    d.data.materials.append(ink())
+    for p in d.data.polygons:
+        p.use_smooth = True
+    _link(d, ob)
+    md = d.modifiers.new('ol', 'DISPLACE')
+    md.strength = 2 * t
+    md.mid_level = 0.5
+    d.visible_shadow = False
+    d.visible_diffuse = False
+    d.visible_glossy = False
+    return d
+
+
+_BLACK = None
+
+
+def black():
+    global _BLACK
+    if _BLACK is not None:
+        return _BLACK
+    _BLACK = flat('black', (0.02, 0.02, 0.025))
+    return _BLACK
+
+
+# --------------------------------------------------------------------------
+# characters
+# --------------------------------------------------------------------------
+
+def _face_mat(name, skin, atlas, rows, front_axis='-Y'):
+    """Skin with a painted face projected from the front, frame-selectable cell."""
+    m, nt, out = _nodes(name)
+    n, L = nt.nodes, nt.links
+    bs = n.new('ShaderNodeBsdfPrincipled')
+    bs.inputs['Roughness'].default_value = 0.55
+    try:
+        bs.inputs['Specular IOR Level'].default_value = 0.3
+        bs.inputs['Subsurface Weight'].default_value = 0.0
+    except KeyError:
+        pass
+    tc = n.new('ShaderNodeTexCoord')
+    sep = n.new('ShaderNodeSeparateXYZ')
+    L.new(tc.outputs['Object'], sep.inputs[0])
+    comb = n.new('ShaderNodeCombineXYZ')
+    L.new(sep.outputs['X'], comb.inputs['X'])
+    L.new(sep.outputs['Z'], comb.inputs['Y'])
+    mp = n.new('ShaderNodeMapping')
+    mp.name = 'cell'
+    k = 1 / (2 * HEAD_R)
+    mp.inputs['Scale'].default_value = (k / paint2d.COLS, k / len(rows), 1)
+    mp.inputs['Location'].default_value = (0.5 / paint2d.COLS, 0.5 / len(rows), 0)
+    L.new(comb.outputs[0], mp.inputs[0])
+    im = n.new('ShaderNodeTexImage')
+    im.image = bpy.data.images.load(atlas, check_existing=True)
+    im.extension = 'CLIP'
+    im.interpolation = 'Cubic'
+    L.new(mp.outputs[0], im.inputs[0])
+    # only on the front half of the head
+    front = n.new('ShaderNodeMath')
+    front.operation = 'MULTIPLY'
+    front.inputs[1].default_value = -6.0 / HEAD_R
+    L.new(sep.outputs['Y'], front.inputs[0])
+    clamp = n.new('ShaderNodeClamp')
+    L.new(front.outputs[0], clamp.inputs[0])
+    a = n.new('ShaderNodeMath')
+    a.operation = 'MULTIPLY'
+    L.new(im.outputs['Alpha'], a.inputs[0])
+    L.new(clamp.outputs[0], a.inputs[1])
+    sk = n.new('ShaderNodeRGB')
+    sk.name = 'skin'
+    sk.outputs[0].default_value = _rgba(skin)
+    mix = n.new('ShaderNodeMix')
+    mix.data_type = 'RGBA'
+    L.new(a.outputs[0], mix.inputs[0])
+    L.new(sk.outputs[0], mix.inputs[6])
+    L.new(im.outputs['Color'], mix.inputs[7])
+    L.new(mix.outputs[2], bs.inputs['Base Color'])
+    # ink lines don't shine
+    rough = n.new('ShaderNodeMath')
+    rough.operation = 'MAXIMUM'
+    rough.inputs[1].default_value = 0.55
+    L.new(a.outputs[0], rough.inputs[0])
+    L.new(rough.outputs[0], bs.inputs['Roughness'])
+    L.new(bs.outputs[0], out.inputs[0])
+    return m
+
+
+def _decal_mat(name, base, path, half_w, half_h, rough=0.7, back=None):
+    """Base colour with a front-projected decal (outfits)."""
+    m, nt, out = _nodes(name)
+    n, L = nt.nodes, nt.links
+    bs = n.new('ShaderNodeBsdfPrincipled')
+    bs.inputs['Roughness'].default_value = rough
+    tc = n.new('ShaderNodeTexCoord')
+    sep = n.new('ShaderNodeSeparateXYZ')
+    L.new(tc.outputs['Object'], sep.inputs[0])
+    comb = n.new('ShaderNodeCombineXYZ')
+    L.new(sep.outputs['X'], comb.inputs['X'])
+    L.new(sep.outputs['Z'], comb.inputs['Y'])
+    mp = n.new('ShaderNodeMapping')
+    mp.inputs['Scale'].default_value = (1 / (2 * half_w), 1 / (2 * half_h), 1)
+    mp.inputs['Location'].default_value = (0.5, 0.5, 0)
+    L.new(comb.outputs[0], mp.inputs[0])
+    im = n.new('ShaderNodeTexImage')
+    im.image = bpy.data.images.load(path, check_existing=True)
+    im.extension = 'CLIP'
+    L.new(mp.outputs[0], im.inputs[0])
+    front = n.new('ShaderNodeMath')
+    front.operation = 'LESS_THAN'
+    front.inputs[1].default_value = 0.0
+    L.new(sep.outputs['Y'], front.inputs[0])
+    a = n.new('ShaderNodeMath')
+    a.operation = 'MULTIPLY'
+    L.new(im.outputs['Alpha'], a.inputs[0])
+    L.new(front.outputs[0], a.inputs[1])
+    mix = n.new('ShaderNodeMix')
+    mix.data_type = 'RGBA'
+    mix.inputs[6].default_value = _rgba(base)
+    L.new(a.outputs[0], mix.inputs[0])
+    L.new(im.outputs['Color'], mix.inputs[7])
+    L.new(mix.outputs[2], bs.inputs['Base Color'])
+    L.new(bs.outputs[0], out.inputs[0])
+    return m
+
+
+def _nurbs(name, pts, r, mat, parent):
+    cu = bpy.data.curves.new(name, 'CURVE')
+    cu.dimensions = '3D'
+    cu.bevel_depth = r
+    cu.bevel_resolution = 4
+    cu.use_fill_caps = True
+    cu.resolution_u = 12
+    sp = cu.splines.new('NURBS')
+    sp.points.add(len(pts) - 1)
+    for p, co in zip(sp.points, pts):
+        p.co = (*co, 1)
+    sp.order_u = 3
+    sp.use_endpoint_u = True
+    cu.materials.append(mat)
+    ob = bpy.data.objects.new(name, cu)
+    return _link(ob, parent)
+
+
+# poses: shoulder-relative (elbow, hand) for the screen-left arm 'L' (-X) and screen-right arm 'R' (+X);
+# coordinates in the character's own space (feet at 0, front is -Y). Mirrored when only one is given.
+POSES = {
+    'idle': {'R': ((0.40, 0.02, 1.16), (0.42, -0.04, 0.92))},
+    'hips': {'R': ((0.56, 0.08, 1.2), (0.30, -0.06, 1.0))},
+    'point': {'R': ((0.62, -0.25, 1.48), (0.95, -0.55, 1.62)), 'L': ((-0.40, 0.02, 1.16), (-0.42, -0.04, 0.92))},
+    'pointup': {'R': ((0.55, -0.15, 1.72), (0.62, -0.25, 2.25)), 'L': ((-0.40, 0.02, 1.16), (-0.42, -0.04, 0.92))},
+    'present': {'R': ((0.6, -0.2, 1.2), (0.85, -0.45, 1.3))},
+    'shrug': {'R': ((0.52, 0.0, 1.18), (0.62, -0.22, 1.5))},
+    'cheer': {'R': ((0.55, 0.0, 1.8), (0.62, -0.1, 2.35))},
+    'think': {'R': ((0.42, -0.35, 1.12), (0.12, -0.52, 1.52)), 'L': ((-0.32, -0.3, 1.05), (0.1, -0.45, 1.12))},
+    'hold': {'R': ((0.45, -0.25, 1.1), (0.2, -0.55, 1.22))},
+    'holdwide': {'R': ((0.48, -0.28, 1.1), (0.33, -0.58, 1.22))},
+    'holdup': {'R': ((0.48, -0.3, 1.3), (0.2, -0.62, 1.62))},
+    'carry': {'R': ((0.42, -0.3, 1.02), (0.26, -0.6, 1.1))},
+    'fist': {'R': ((0.5, -0.2, 1.08), (0.26, -0.45, 1.36))},
+    'facepalm': {'R': ((0.4, -0.45, 1.25), (0.05, -0.62, 1.82)), 'L': ((-0.40, 0.02, 1.16), (-0.42, -0.04, 0.92))},
+    'wave': {'R': ((0.62, -0.05, 1.5), (0.68, -0.12, 2.05)), 'L': ((-0.40, 0.02, 1.16), (-0.42, -0.04, 0.92))},
+    'reach': {'R': ((0.55, -0.45, 1.35), (0.7, -0.95, 1.45)), 'L': ((-0.40, 0.02, 1.16), (-0.42, -0.04, 0.92))},
+    'work': {'R': ((0.45, -0.3, 1.0), (0.22, -0.62, 1.0))},
+    'headhold': {'R': ((0.62, -0.1, 1.75), (0.36, -0.2, 2.05))},
+    'stop': {'R': ((0.55, -0.4, 1.4), (0.55, -0.8, 1.55)), 'L': ((-0.40, 0.02, 1.16), (-0.42, -0.04, 0.92))},
+    'count': {'R': ((0.45, -0.35, 1.2), (0.28, -0.6, 1.48)), 'L': ((-0.45, -0.35, 1.2), (-0.15, -0.6, 1.45))},
+}
+LEGS = {
+    'stand': {'R': ((0.13, -0.02, 0.42), (0.14, 0.0, 0.07))},
+    'wide': {'R': ((0.22, -0.02, 0.42), (0.3, 0.0, 0.07))},
+    'sit': {'R': ((0.15, -0.5, 0.62), (0.16, -0.6, 0.07))},
+    'crouch': {'R': ((0.3, -0.42, 0.5), (0.22, -0.05, 0.07))},
+}
+SHOULDER = (0.24, 0.0, 1.36)
+HIP = (0.1, 0.0, 0.8)
+
+
+def _mirror(p):
+    return (-p[0], p[1], p[2])
+
+
+def _side(table, name, side):
+    p = table[name]
+    if side in p:
+        return p[side]
+    o = p['R' if side == 'L' else 'L']
+    return (_mirror(o[0]), _mirror(o[1]))
+
+
+class Toon:
+    """A cartoon person. cast keys: skin, coat, pants, outfit ('suit', 'vest', 'jacket', 'shirt', 'apron',
+    'overalls', 'plain'), shirt, tie, bowtie, buttons, vest, hat ('cap', 'bowler', 'top', 'hard', 'chef',
+    'cowboy', 'conductor', None), hatColor, hair (colour or None), hairStyle ('short', 'side', 'bald',
+    'swoop'), goatee, mustache, beardColor, glasses, blush, s (scale)."""
+
+    def __init__(self, name, cast, at=(0, 0, 0), yaw=0.0):
+        self.name, self.cast = name, cast
+        self.finished = False
+        CAST.append(self)
+        s = cast.get('s', 1.0)
+        self.root = _link(bpy.data.objects.new(name, None))
+        self.root.location = at
+        self.root.rotation_euler = (0, 0, yaw)
+        self.root.scale = (s, s, s)
+        self.body = _link(bpy.data.objects.new(name + '.body', None), self.root)
+        coat = cast.get('coat', (90, 120, 160))
+        # torso: a bean, wider at the hips
+        atex = paint2d.outfit(cast)
+        tm = _decal_mat(name + '.coat', coat, atex, 0.34, 0.47, rough=0.8)
+        self.torso = mesh(name + '.torso', _sphere(1, (0.31, 0.26, 0.44), taper=0.1), tm, loc=(0, 0, 1.12), parent=self.body)
+        outline(self.torso, 0.024)
+        # head on a neck pivot
+        self.neck = _link(bpy.data.objects.new(name + '.neck', None), self.body)
+        self.neck.location = (0, 0, 1.48)
+        atlas, rows = paint2d.face_atlas(cast)
+        self.rows = rows
+        self.face = _face_mat(name + '.face', cast.get('skin', (247, 244, 238)), atlas, rows)
+        self.head = mesh(name + '.head', _sphere(HEAD_R, seg=48, rings=24), self.face, loc=(0, 0, 0.38), parent=self.neck)
+        outline(self.head, 0.026)
+        self._hair()
+        self._hat()
+        # limbs
+        lw = 0.042
+        self.arms, self.hands, self.legs, self.feet = {}, {}, {}, {}
+        hand_m = paint('hand', cast.get('handColor', (250, 250, 248)), rough=0.5)
+        shoe_m = paint('shoe', cast.get('shoes', (30, 28, 30)), rough=0.4)
+        for side, sx in (('L', -1), ('R', 1)):
+            sh = (SHOULDER[0] * sx, SHOULDER[1], SHOULDER[2])
+            el, ha = _side(POSES, 'idle', side)
+            self.arms[side] = _nurbs(f'{name}.arm{side}', [sh, el, ha], lw, black(), self.body)
+            h = mesh(f'{name}.hand{side}', _sphere(0.062, seg=20, rings=12), hand_m, loc=ha, parent=self.body)
+            outline(h, 0.014)
+            self.hands[side] = h
+            hp = (HIP[0] * sx, HIP[1], HIP[2])
+            kn, ft = _side(LEGS, 'stand', side)
+            self.legs[side] = _nurbs(f'{name}.leg{side}', [hp, kn, ft], lw, black(), self.root)
+            self.feet[side] = mesh(f'{name}.foot{side}', _sphere(1, (0.07, 0.11, 0.05), off=(0, -0.04, 0)), shoe_m, loc=ft, parent=self.root)
+        self._legs_now = {'L': _side(LEGS, 'stand', 'L'), 'R': _side(LEGS, 'stand', 'R')}
+        self.blinks = []
+        self.expr_keys = []
+
+    # -- looks --------------------------------------------------------------
+    def _hair(self):
+        """Painted hair: a shell just outside the head, transparent below a smooth hairline,
+        with an ink line along the hairline (no jagged mesh edge)."""
+        c = self.cast.get('hair')
+        if not c:
+            return
+        style = self.cast.get('hairStyle', 'short')
+        base, front, back, side, wave = {
+            'short': (0.38, 0.55, 0.95, 0.0, 0.05),
+            'side': (0.36, 0.55, 0.95, 0.16, 0.03),
+            'swoop': (0.22, 0.6, 0.9, 0.1, 0.07),
+            'long': (0.4, 0.55, 1.6, 0.0, 0.03),
+            'curly': (0.3, 0.5, 1.0, 0.0, 0.1),
+        }.get(style, (0.38, 0.55, 0.95, 0.0, 0.05))
+        R = HEAD_R * 1.03
+        m, nt, out = _nodes(self.name + '.hair')
+        n, L = nt.nodes, nt.links
+
+        def M(op, a, b=None, clamp=False):
+            nd = n.new('ShaderNodeMath')
+            nd.operation = op
+            nd.use_clamp = clamp
+            for i, v in enumerate((a, b)):
+                if v is None:
+                    continue
+                if isinstance(v, (int, float)):
+                    nd.inputs[i].default_value = v
+                else:
+                    L.new(v, nd.inputs[i])
+            return nd.outputs[0]
+        tc = n.new('ShaderNodeTexCoord')
+        sep = n.new('ShaderNodeSeparateXYZ')
+        L.new(tc.outputs['Object'], sep.inputs[0])
+        x = M('DIVIDE', sep.outputs['X'], R)
+        y = M('DIVIDE', sep.outputs['Y'], R)
+        z = M('DIVIDE', sep.outputs['Z'], R)
+        # hairline height: higher at the front (-Y), lower at the back, tilted for a parting, wavy
+        line = M('ADD', base, M('MULTIPLY', M('MAXIMUM', M('MULTIPLY', y, -1.0), 0.0), front))
+        line = M('SUBTRACT', line, M('MULTIPLY', M('MAXIMUM', y, 0.0), back))
+        line = M('ADD', line, M('MULTIPLY', x, side))
+        line = M('ADD', line, M('MULTIPLY', M('SINE', M('MULTIPLY', x, 9.0)), wave))
+        d = M('SUBTRACT', z, line)
+        hair = M('GREATER_THAN', d, 0.0)
+        band = M('MULTIPLY', hair, M('LESS_THAN', d, 0.05))
+        col = n.new('ShaderNodeBsdfPrincipled')
+        col.inputs['Roughness'].default_value = 0.75
+        nz = n.new('ShaderNodeTexNoise')
+        nz.inputs['Scale'].default_value = 18
+        nz.inputs['Distortion'].default_value = 2
+        L.new(tc.outputs['Object'], nz.inputs[0])
+        ramp = n.new('ShaderNodeValToRGB')
+        ramp.color_ramp.elements[0].color = _rgba(tuple(v * 0.82 for v in c[:3]))
+        ramp.color_ramp.elements[1].color = _rgba(c)
+        L.new(nz.outputs['Fac'], ramp.inputs[0])
+        L.new(ramp.outputs[0], col.inputs['Base Color'])
+        inkm = n.new('ShaderNodeEmission')
+        inkm.inputs[0].default_value = (0.012, 0.01, 0.012, 1)
+        tr = n.new('ShaderNodeBsdfTransparent')
+        m1 = n.new('ShaderNodeMixShader')
+        L.new(hair, m1.inputs[0])
+        L.new(tr.outputs[0], m1.inputs[1])
+        L.new(col.outputs[0], m1.inputs[2])
+        m2 = n.new('ShaderNodeMixShader')
+        L.new(band, m2.inputs[0])
+        L.new(m1.outputs[0], m2.inputs[1])
+        L.new(inkm.outputs[0], m2.inputs[2])
+        L.new(m2.outputs[0], out.inputs[0])
+        mesh(self.name + '.hairm', _sphere(R, seg=64, rings=32), m, parent=self.head)
+
+    def _hat(self):
+        kind = self.cast.get('hat')
+        if not kind:
+            return
+        col = self.cast.get('hatColor', {'hard': (240, 190, 40), 'chef': (250, 250, 250), 'cowboy': (150, 100, 60)}.get(kind, (40, 40, 45)))
+        m = paint(self.name + '.hatm', col, rough=0.6, tex='noise', color2=tuple(v * 0.85 for v in col[:3]), scale=25)
+        R = HEAD_R
+        parts = []
+        if kind == 'bowler':
+            parts.append(mesh(self.name + '.crown', _sphere(1, (R * 0.86, R * 0.86, R * 0.62), off=(0, 0, R * 0.55)), m, parent=self.head))
+            parts.append(mesh(self.name + '.brim', _cyl(R * 1.04, 0.04, 40, off=(0, 0, R * 0.62)), m, parent=self.head))
+        elif kind == 'top':
+            parts.append(mesh(self.name + '.crown', _cyl(R * 0.72, R * 1.3, 40, r2=R * 0.78, off=(0, 0, R * 1.25)), m, parent=self.head))
+            parts.append(mesh(self.name + '.brim', _cyl(R * 1.15, 0.04, 40, off=(0, 0, R * 0.62)), m, parent=self.head))
+        elif kind in ('cap', 'conductor'):
+            parts.append(mesh(self.name + '.crown', _sphere(1, (R * 1.04, R * 1.04, R * 0.5), off=(0, 0, R * 0.62)), m, parent=self.head))
+            parts.append(mesh(self.name + '.brim', _cyl(R * 0.55, 0.035, 32, off=(0, -R * 0.95, R * 0.6)), m, rot=(math.radians(-10), 0, 0), parent=self.head))
+            if kind == 'conductor':
+                parts.append(mesh(self.name + '.band', _cyl(R * 1.0, R * 0.25, 40, off=(0, 0, R * 0.72)), m, parent=self.head))
+        elif kind == 'hard':
+            parts.append(mesh(self.name + '.crown', _sphere(1, (R * 1.05, R * 1.08, R * 0.75), off=(0, 0, R * 0.42)), m, parent=self.head))
+            parts.append(mesh(self.name + '.brim', _cyl(R * 1.18, 0.04, 40, off=(0, -0.02, R * 0.42)), m, parent=self.head))
+        elif kind == 'chef':
+            parts.append(mesh(self.name + '.crown', _sphere(1, (R * 0.95, R * 0.95, R * 0.75), off=(0, 0, R * 1.35)), m, parent=self.head))
+            parts.append(mesh(self.name + '.band', _cyl(R * 0.85, R * 0.6, 40, off=(0, 0, R * 0.85)), m, parent=self.head))
+        elif kind == 'cowboy':
+            parts.append(mesh(self.name + '.crown', _sphere(1, (R * 0.8, R * 0.9, R * 0.6), off=(0, 0, R * 0.75)), m, parent=self.head))
+            parts.append(mesh(self.name + '.brim', _sphere(1, (R * 1.6, R * 1.5, 0.05), off=(0, 0, R * 0.6)), m, parent=self.head))
+        for p in parts:
+            outline(p, 0.018)
+
+    # -- acting -------------------------------------------------------------
+    def at(self, t, loc=None, yaw=None, kind='BEZIER'):
+        """Key the character's place/facing at time t."""
+        if loc is not None:
+            key(self.root, 'location', t, Vector(loc), kind)
+        if yaw is not None:
+            key(self.root, 'rotation_euler', t, (0, 0, yaw), kind)
+        return self
+
+    def pose(self, t, name='idle', hold=None, ease=0.2):
+        """Arms into a pose by time t (blending from the previous key over `ease` seconds)."""
+        for side in ('L', 'R'):
+            el, ha = _side(POSES, name, side)
+            sx = -1 if side == 'L' else 1
+            sh = (SHOULDER[0] * sx, SHOULDER[1], SHOULDER[2])
+            pts = self.arms[side].data.splines[0].points
+            for p, co in zip(pts, (sh, el, ha)):
+                p.co = (*co, 1)
+                interp('BEZIER')
+                p.keyframe_insert('co', frame=F(t))
+            key(self.hands[side], 'location', t, Vector(ha))
+        if hold:
+            self.pose(t + hold, name)
+        return self
+
+    def stance(self, t, name='stand'):
+        for side in ('L', 'R'):
+            kn, ft = _side(LEGS, name, side)
+            self._leg(F(t), side, kn, ft)
+        return self
+
+    def _leg(self, frame, side, kn, ft):
+        sx = -1 if side == 'L' else 1
+        hp = (HIP[0] * sx, HIP[1], HIP[2])
+        pts = self.legs[side].data.splines[0].points
+        for p, co in zip(pts, (hp, kn, ft)):
+            p.co = (*co, 1)
+            interp('BEZIER')
+            p.keyframe_insert('co', frame=frame)
+        keyf(self.feet[side], 'location', frame, Vector(ft))
+
+    def walk(self, t0, t1, path, step=0.42, stride=0.2, swing=True):
+        """Walk along a list of points (world space) from t0 to t1 with a stepping cycle."""
+        pts = [Vector(p) for p in path]
+        seg = [(pts[i + 1] - pts[i]).length for i in range(len(pts) - 1)]
+        total = sum(seg) or 1
+        f0, f1 = F(t0), F(t1)
+        for f in range(f0, f1 + 1, 2):
+            u = (f - f0) / max(1, f1 - f0)
+            d = u * total
+            i = 0
+            while i < len(seg) - 1 and d > seg[i]:
+                d -= seg[i]
+                i += 1
+            a, b = pts[i], pts[i + 1]
+            p = a + (b - a) * (d / (seg[i] or 1))
+            ph = 2 * math.pi * ((f - f0) / FPS) / (2 * step)
+            bob = 0.035 * abs(math.sin(ph))
+            keyf(self.root, 'location', f, Vector((p.x, p.y, p.z + bob)), 'LINEAR')
+            dirv = b - a
+            if dirv.length > 1e-4:
+                keyf(self.root, 'rotation_euler', f, (0, 0, math.atan2(dirv.x, -dirv.y)), 'LINEAR')
+            for side, sgn in (('L', 1), ('R', -1)):
+                k = math.sin(ph) * sgn
+                lift = max(0, math.cos(ph) * sgn) * 0.12
+                sx = -1 if side == 'L' else 1
+                ft = (0.13 * sx, -stride * k, 0.07 + lift)
+                kn = (0.13 * sx, -stride * k * 0.5 - 0.12, 0.44 + lift * 0.8)
+                self._leg(f, side, kn, ft)
+                if swing:
+                    sh = (SHOULDER[0] * sx, SHOULDER[1], SHOULDER[2])
+                    ha = (0.4 * sx, 0.22 * k, 0.95)
+                    el = (0.39 * sx, 0.1 * k, 1.16)
+                    apts = self.arms[side].data.splines[0].points
+                    for pp, co in zip(apts, (sh, el, ha)):
+                        pp.co = (*co, 1)
+                        pp.keyframe_insert('co', frame=f)
+                    keyf(self.hands[side], 'location', f, Vector(ha))
+        self.stance(t1 + 0.12, 'stand')
+        return self
+
+    def expr(self, t, name='neutral'):
+        """Change the face (one of paint2d.EXPRESSIONS) at time t (an instant switch, like a cartoon)."""
+        self.expr_keys.append((t, name))
+        return self
+
+    def colour(self, t, rgb, ease=0.25):
+        """Skin colour change (e.g. purple with rage) by time t."""
+        sk = self.face.node_tree.nodes['skin'].outputs[0]
+        if not getattr(self, '_skin_keyed', False):
+            interp('BEZIER')
+            sk.keyframe_insert('default_value', frame=max(1, F(t - ease)))
+            self._skin_keyed = True
+        sk.default_value = _rgba(rgb)
+        sk.keyframe_insert('default_value', frame=F(t))
+        return self
+
+    def lean(self, t, fwd=0.0, side=0.0):
+        key(self.body, 'rotation_euler', t, (math.radians(fwd), math.radians(side), 0))
+        return self
+
+    def look(self, t, yaw=0.0, tilt=0.0, roll=0.0):
+        """Turn the head (degrees): yaw left/right, tilt down(+)/up(-), roll."""
+        key(self.neck, 'rotation_euler', t, (math.radians(tilt), math.radians(roll), math.radians(yaw)))
+        return self
+
+    def nod(self, t, n=2, amp=8):
+        for i in range(n * 2 + 1):
+            key(self.neck, 'rotation_euler', t + i * 0.12, (math.radians(amp if i % 2 else 0), 0, 0))
+        return self
+
+    def hop(self, t, h=0.35, dur=0.4):
+        p = Vector(self.root.location)
+        key(self.body, 'location', t, (0, 0, 0))
+        key(self.body, 'location', t + dur / 2, (0, 0, h))
+        key(self.body, 'location', t + dur, (0, 0, 0))
+        return self
+
+    def alive(self, t0, t1, amount=1.0, seed=None):
+        """Small continuous motion: breathing, head sway (the characters never freeze)."""
+        rnd = random.Random(seed if seed is not None else hash(self.name) & 0xffff)
+        t = t0
+        while t <= t1:
+            key(self.body, 'location', t, (0, 0, 0.012 * amount * math.sin(t * 2.4)))
+            t += 0.7
+        return self
+
+    def finish(self, t0, t1, talk=(), seed=None):
+        """Write the face keys: expressions, lip-sync on talk word spans [(s, e)], blinks."""
+        self.finished = True
+        rnd = random.Random(seed if seed is not None else hash(self.name) & 0xffff)
+        mp = self.face.node_tree.nodes['cell']
+        rows = self.rows
+        keys = sorted(self.expr_keys) or [(t0, 'neutral')]
+
+        def expr_at(t):
+            e = keys[0][1]
+            for kt, kn in keys:
+                if kt <= t + 1e-6:
+                    e = kn
+            return e
+        events = {}
+        f0, f1 = F(t0), F(t1)
+        for f in range(f0, f1 + 1):
+            events[f] = 0
+        for s, e in talk:
+            a, b = F(s), F(s + max(0.08, 0.62 * (e - s)))
+            for f in range(a, b):
+                if f in events:
+                    events[f] = 1
+        t = t0 + rnd.uniform(0.8, 2.5)
+        while t < t1:
+            for f in range(F(t), F(t) + 3):
+                if f in events and events[f] == 0:
+                    events[f] = 2
+            t += rnd.uniform(2.2, 4.0)
+        last = None
+        for f in range(f0, f1 + 1):
+            e = expr_at((f - 1) / FPS)
+            col = events[f]
+            if e in ('happy', 'grin') and col == 2:
+                col = 0
+            state = (rows.index(e) if e in rows else 0, col)
+            if state != last:
+                r, c = state
+                mp.inputs['Location'].default_value = ((0.5 + c) / paint2d.COLS, (0.5 + r) / len(rows), 0)
+                interp('CONSTANT')
+                mp.inputs['Location'].keyframe_insert('default_value', frame=f)
+                last = state
+        interp('BEZIER')
+        return self
+
+
+# --------------------------------------------------------------------------
+# props
+# --------------------------------------------------------------------------
+
+def prop(name, build, color, loc=(0, 0, 0), rot=(0, 0, 0), parent=None, ol=0.02, tex=None, color2=None, rough=0.7, scale=4.0, mat=None):
+    m = mat or paint(name, color, rough=rough, tex=tex, color2=color2, scale=scale)
+    ob = mesh(name, build, m, loc=loc, rot=rot, parent=parent)
+    if ol:
+        outline(ob, ol)
+    return ob
+
+
+def picture(name, path, w, h, loc=(0, 0, 0), rot=(0, 0, 0), parent=None, emit=0.0, frame=None, thick=0.03, rough=0.7):
+    """A flat painted board (sign, poster, check, newspaper) facing -Y; optional frame colour."""
+    m = image_mat(name, path, rough=rough, emit=emit)
+    ob = mesh(name, _plane(w, h, vertical=True), m, loc=loc, rot=rot, parent=parent, smooth=False)
+    if frame:
+        fm = paint(name + '.fr', frame, rough=0.8, tex='wood', scale=3)
+        mesh(name + '.back', _box((w + thick * 2, thick, h + thick * 2), off=(0, thick / 2 + 0.002, 0)), fm, parent=ob)
+    return ob
+
+
+def scatter(name, n, area, rmin, rmax, colors, seed=1, z=0.0, ol=0.008, flat=0.55, avoid=None):
+    """Scatter n pebbles/rocks over area (x0, x1, y0, y1)."""
+    rnd = random.Random(seed)
+    mats = [paint(f'{name}.m{i}', c, rough=0.85, tex='noise', color2=tuple(v * 0.8 for v in c[:3]), scale=12) for i, c in enumerate(colors)]
+    obs = []
+    # one mesh per material: join pebbles to keep the scene light
+    for mi, m in enumerate(mats):
+        def build(bm, mi=mi):
+            for i in range(n // len(mats)):
+                x, y = rnd.uniform(area[0], area[1]), rnd.uniform(area[2], area[3])
+                if avoid and avoid(x, y):
+                    continue
+                r = rnd.uniform(rmin, rmax)
+                g = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r)
+                rot = Matrix.Rotation(rnd.uniform(0, 6.3), 4, 'Z')
+                for v in g['verts']:
+                    j = 1 + rnd.uniform(-0.25, 0.25)
+                    co = rot @ Vector((v.co.x * j, v.co.y * j * rnd.uniform(0.8, 1.2), v.co.z * flat * j))
+                    v.co = co + Vector((x, y, z + r * flat * 0.4))
+        ob = mesh(f'{name}{mi}', build, m, smooth=False)
+        if ol:
+            outline(ob, ol)
+        obs.append(ob)
+    return obs
+
+
+# --------------------------------------------------------------------------
+# light & world
+# --------------------------------------------------------------------------
+
+def sky(zenith=(120, 170, 230), horizon=(250, 220, 180), strength=1.0, ambient=None):
+    """A painted gradient sky; lights the scene with `ambient` (defaults to a mix)."""
+    w = bpy.data.worlds.new('sky')
+    bpy.context.scene.world = w
+    w.use_nodes = True
+    nt = w.node_tree
+    nt.nodes.clear()
+    n, L = nt.nodes, nt.links
+    out = n.new('ShaderNodeOutputWorld')
+    geo = n.new('ShaderNodeNewGeometry')
+    sep = n.new('ShaderNodeSeparateXYZ')
+    L.new(geo.outputs['Incoming'], sep.inputs[0])
+    neg = n.new('ShaderNodeMath')
+    neg.operation = 'MULTIPLY'
+    neg.inputs[1].default_value = -1.6
+    L.new(sep.outputs['Z'], neg.inputs[0])
+    ramp = n.new('ShaderNodeValToRGB')
+    ramp.color_ramp.elements[0].color = _rgba(horizon)
+    ramp.color_ramp.elements[1].color = _rgba(zenith)
+    L.new(neg.outputs[0], ramp.inputs[0])
+    bg_cam = n.new('ShaderNodeBackground')
+    bg_cam.inputs[1].default_value = strength
+    L.new(ramp.outputs[0], bg_cam.inputs[0])
+    amb = ambient or tuple((a + b) / 2 for a, b in zip(zenith, horizon))
+    bg_light = n.new('ShaderNodeBackground')
+    bg_light.inputs[0].default_value = _rgba(amb)
+    bg_light.inputs[1].default_value = strength * 0.9
+    lp = n.new('ShaderNodeLightPath')
+    mx = n.new('ShaderNodeMixShader')
+    L.new(lp.outputs['Is Camera Ray'], mx.inputs[0])
+    L.new(bg_light.outputs[0], mx.inputs[1])
+    L.new(bg_cam.outputs[0], mx.inputs[2])
+    L.new(mx.outputs[0], out.inputs[0])
+    return w
+
+
+def sun(elev=40, azim=-35, energy=4.0, color=(255, 240, 220), angle=2.0):
+    """Sun light: elev = degrees above the horizon, azim = degrees (0 = shining toward +Y from behind the camera)."""
+    d = bpy.data.lights.new('sun', 'SUN')
+    d.energy = energy
+    d.color = _rgba(color)[:3]
+    d.angle = math.radians(angle)
+    ob = _link(bpy.data.objects.new('sun', d))
+    ob.rotation_euler = (math.radians(90 - elev), 0, math.radians(azim))
+    return ob
+
+
+def lamp(loc, energy=200, color=(255, 210, 150), size=0.3, kind='POINT'):
+    d = bpy.data.lights.new('lamp', kind)
+    d.energy = energy
+    d.color = _rgba(color)[:3]
+    if kind == 'POINT':
+        d.shadow_soft_size = size
+    elif kind == 'AREA':
+        d.size = size
+    ob = _link(bpy.data.objects.new('lamp', d))
+    ob.location = loc
+    return ob
+
+
+# --------------------------------------------------------------------------
+# camera
+# --------------------------------------------------------------------------
+
+class Cam:
+    """A camera that looks at a (moving) target. Keys: (t, eye, target, lens, roll)."""
+
+    def __init__(self, lens=28, fstop=2.8, dof=True):
+        cd = bpy.data.cameras.new('cam')
+        cd.lens = lens
+        cd.sensor_width = 36
+        cd.clip_start = 0.05
+        cd.clip_end = 600
+        self.ob = _link(bpy.data.objects.new('cam', cd))
+        self.tgt = _link(bpy.data.objects.new('cam.tgt', None))
+        tr = self.ob.constraints.new('TRACK_TO')
+        tr.target = self.tgt
+        tr.track_axis = 'TRACK_NEGATIVE_Z'
+        tr.up_axis = 'UP_Y'
+        cd.dof.use_dof = dof
+        cd.dof.focus_object = self.tgt
+        cd.dof.aperture_fstop = fstop
+        self.roller = None
+        bpy.context.scene.camera = self.ob
+
+    def key(self, t, eye, target, lens=None, roll=None, kind='BEZIER'):
+        key(self.ob, 'location', t, Vector(eye), kind)
+        key(self.tgt, 'location', t, Vector(target), kind)
+        if lens is not None:
+            self.ob.data.lens = lens
+            interp(kind)
+            self.ob.data.keyframe_insert('lens', frame=F(t))
+            interp('BEZIER')
+        if roll is not None:
+            # roll: rotate the camera's up axis via a second constraint-free child is complex; use the
+            # TRACK_TO up axis plus a tiny delta: simplest is a LIMIT-free rotation offset in local Z.
+            self.ob.delta_rotation_euler = (0, 0, 0)
+            key(self.ob, 'delta_rotation_euler', t, (0, 0, math.radians(roll)), kind)
+        return self
+
+    def fstop(self, f):
+        self.ob.data.dof.aperture_fstop = f
+        return self
+
+    def shake(self, amount=0.01, t0=None, t1=None, freq=1.3):
+        """Hand-held drift: noise on the camera position."""
+        ad = self.ob.animation_data
+        if not ad or not ad.action:
+            return self
+        try:
+            curves = ad.action.fcurves
+        except AttributeError:
+            curves = []
+            for layer in ad.action.layers:
+                for strip in layer.strips:
+                    for cb in strip.channelbags:
+                        curves.extend(cb.fcurves)
+        for fc in curves:
+            if fc.data_path == 'location':
+                md = fc.modifiers.new('NOISE')
+                md.scale = FPS / freq
+                md.strength = amount
+                md.phase = random.uniform(0, 100)
+        return self
+
+
+def shot_range(t0, t1, handle_after=0):
+    sc = bpy.context.scene
+    sc.frame_start = F(t0)
+    sc.frame_end = F(t1) - 1 + handle_after
+    return sc.frame_start, sc.frame_end
+
+
+def ground(size=80, color=(200, 120, 70), color2=None, tex='noise', scale=1.5, z=0.0, name='ground'):
+    m = paint(name, color, rough=0.9, tex=tex, color2=color2, scale=scale)
+    return mesh(name, _plane(size, size, off=(0, 0, z)), m, smooth=False)
