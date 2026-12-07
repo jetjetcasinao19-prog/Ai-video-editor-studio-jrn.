@@ -472,3 +472,66 @@ def board_2d(sprite, text, sub=''):
         y += 240
     im.save(path)
     return path
+
+
+def view(kind='hills', seed=1, w=1000, h=700):
+    """A painted view for windows and framed pictures: 'hills' (green country, clouds, trees, a fence),
+    'sunset' (the same at golden hour) or 'city' (a 1960s skyline). Returns its path."""
+    import random
+    key = _key([kind, seed, w, h, 'view1'])
+    os.makedirs(CACHE, exist_ok=True)
+    path = os.path.join(CACHE, f'view-{key}.png')
+    if os.path.exists(path):
+        return path
+    rnd = random.Random(seed)
+    W, H = w * SS, h * SS
+    im = Image.new('RGBA', (W, H))
+    d = ImageDraw.Draw(im)
+    top, low = ((120, 170, 230), (235, 240, 240)) if kind != 'sunset' else ((110, 120, 190), (255, 185, 120))
+    for y in range(H):
+        k = y / H
+        d.line([(0, y), (W, y)], fill=tuple(int(top[i] + (low[i] - top[i]) * k) for i in range(3)) + (255,))
+    for _ in range(4):  # clouds
+        cx, cy, s = rnd.uniform(0, W), rnd.uniform(H * 0.08, H * 0.35), rnd.uniform(0.05, 0.09) * W
+        for j in range(5):
+            r = s * rnd.uniform(0.5, 0.9)
+            x = cx + (j - 2) * s * 0.7
+            d.ellipse([x - r, cy - r * 0.7, x + r, cy + r * 0.5], fill=(255, 250, 245, 255) if kind != 'sunset' else (255, 215, 200, 255))
+    if kind == 'city':
+        for layer, col, base in ((0, (150, 165, 190), 0.55), (1, (95, 110, 135), 0.68)):
+            x = -20
+            while x < W:
+                bw = rnd.uniform(0.06, 0.13) * W
+                bh = rnd.uniform(0.12, 0.42) * H * (1.2 if layer == 0 else 1.0)
+                y0 = H * base - bh
+                d.rectangle([x, y0, x + bw, H], fill=col + (255,))
+                for wy in range(int(y0 + 12 * SS), int(H * 0.95), int(22 * SS)):
+                    for wx in range(int(x + 8 * SS), int(x + bw - 8 * SS), int(18 * SS)):
+                        if rnd.random() < 0.55:
+                            d.rectangle([wx, wy, wx + 7 * SS, wy + 10 * SS], fill=(240, 230, 180, 255) if rnd.random() < 0.3 else tuple(int(c * 1.15) for c in col) + (255,))
+                x += bw + rnd.uniform(2, 10) * SS
+        d.rectangle([0, H * 0.86, W, H], fill=(80, 85, 90, 255))
+    else:
+        g = (0.0 if kind != 'sunset' else 0.25)
+        layers = [((150, 175, 170), 0.52), ((110, 160, 95), 0.62), ((90, 145, 70), 0.75)]
+        for li, (col, base) in enumerate(layers):
+            col = tuple(int(c * (1 - g) + 255 * g * (0.9 if i == 0 else 0.6 if i == 1 else 0.4)) for i, c in enumerate(col))
+            ph = rnd.uniform(0, 6)
+            pts = [(0, H)]
+            for i in range(41):
+                x = W * i / 40
+                pts.append((x, H * base - H * 0.07 * (math.sin(i / 40 * 6 + ph) + 0.5 * math.sin(i / 40 * 15 + ph * 2))))
+            pts.append((W, H))
+            d.polygon(pts, fill=col + (255,))
+            if li >= 1:
+                for _ in range(5 if li == 1 else 3):  # round trees
+                    tx, ty = rnd.uniform(0, W), H * base + rnd.uniform(-0.02, 0.06) * H
+                    r = (0.025 if li == 1 else 0.05) * W
+                    d.rectangle([tx - r * 0.12, ty, tx + r * 0.12, ty + r * 1.2], fill=(100, 70, 45, 255))
+                    d.ellipse([tx - r, ty - r * 1.5, tx + r, ty + r * 0.3], fill=tuple(int(c * 0.75) for c in col) + (255,), outline=INK, width=2 * SS)
+        for i in range(0, W, int(38 * SS)):  # a fence along the bottom
+            d.rectangle([i, H * 0.86, i + 6 * SS, H], fill=(245, 240, 225, 255))
+        d.rectangle([0, H * 0.89, W, H * 0.9], fill=(245, 240, 225, 255))
+    im = im.resize((w, h), Image.LANCZOS)
+    im.save(path)
+    return path

@@ -129,6 +129,7 @@ def main(argv):
         sc.frame_start, sc.frame_end = f0, f1
         if T.ACTORS:
             sprites(dirp, meta, p['i'], f0, f1, [T.F(x) for x in mine] if stills else None, preview)
+        T.apply_haze()
         d = os.path.join(out, f's{p["i"]:02d}')
         os.makedirs(d, exist_ok=True)
         sc.render.filepath = os.path.join(d, '')

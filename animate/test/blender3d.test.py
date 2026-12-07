@@ -98,5 +98,39 @@ if shutil.which('node'):
 else:
     print('skip sprites.mjs (no node)')
 
+# painted window views (windows and framed pictures in the 3D rooms)
+vh, vc = paint2d.view('hills', seed=1, w=200, h=140), paint2d.view('city', seed=1, w=200, h=140)
+check('a window view is painted at the asked size', Image.open(vh).size == (200, 140))
+check('hills and city views differ', Image.open(vh).tobytes() != Image.open(vc).tobytes())
+check('a view is opaque (it fills the window)', Image.open(vh).convert('RGBA').getextrema()[3][0] == 255)
+
+# the scenery kit (haze, clouds, grass, lot ground, ridges) — only where Blender's Python module is installed
+try:
+    import bpy  # noqa: F401,E402
+except ImportError:
+    bpy = None
+if bpy:
+    import sets3d as K  # noqa: E402
+    import toon3d as T  # noqa: E402
+    T.reset((64, 96), samples=1)
+    T.sky((105, 160, 230), (250, 222, 180))
+    T.sun(40, -30)
+    cl = T.clouds(4, 1)
+    tf = T.tufts('t', 50, (-5, 5, -5, 5), seed=1)
+    gr, grassy = T.lot_ground(40, center=(0, 0), r0=3, r1=5)
+    K.ridge(100, 20, 30, (90, 128, 100), seed=1, steps=24)
+    K.pole_line([(0, 0), (10, 0)])
+    check('clouds are built and cast no shadow', len(cl.data.polygons) > 100 and not cl.visible_shadow)
+    check('tufts are one mesh of blades', len(tf.data.polygons) >= 100)
+    check('lot ground: grass far out, dirt in the middle', grassy(0, 20) and not grassy(0, 1))
+    T.haze(10, 200, 0.7)
+    n = T.apply_haze()
+    m = bpy.data.materials['ground']
+    check('haze reaches the materials', n > 3 and any(x.type == 'CAMERA' for x in m.node_tree.nodes))
+    check('clouds are left out of the haze', not any(x.type == 'CAMERA' for x in cl.data.materials[0].node_tree.nodes))
+    check('haze is applied once', T.apply_haze() == 0)
+else:
+    print('skip the Blender scenery kit (no bpy: bash setup.sh --blender)')
+
 print('\n' + ('all passed' if not fails else f'{fails} failed'))
 sys.exit(1 if fails else 0)

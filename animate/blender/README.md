@@ -87,6 +87,32 @@ Props in the hand: check, recipe, recipeup, pan, leg, gavel, pen, cane, paper, s
 sword, mug, bag, torch. `wear(t, glasses='shades')`, `turn(t, -1)`. A billboard or
 poster of a character: `paint2d.board_2d(T.portrait(who, 'happy'), 'TEXT')`.
 
+## Sets with depth (no flat backgrounds)
+
+A set reads as a real place when it has layers: something close, the set, then
+hills, ridges and sky, each fading a little more into the distance.
+
+```python
+T.sky(...); T.sun(...)
+T.clouds(20, seed=3, color=(255, 214, 196), glow=0.55)   # puffy lit clouds in a ring around the set
+T.haze(16, 300, 0.7)                                     # aerial perspective: far things fade to the horizon colour
+ground, grassy = T.lot_ground(160, center=(0, 1), r0=9.5, r1=14.5)   # a dirt lot with a ragged edge into grass
+T.tufts('tufts', 2600, (-38, 38, -24, 38), keep=grassy)  # grass tufts (one light mesh), dark root → light tip
+T.flowers('flowers', 300, (-38, 38, -24, 38), keep=grassy)
+K.ridge(230, 30, 70, (90, 128, 100), seed=1)             # far ridgelines; stack 2 at growing radius, each bluer
+K.pole_line([(-12.5, -6), (-12.5, 12), (-12.5, 30)])     # telephone poles with sagging wires
+K.water_tower((-22, 40, 0), text='CORBIN'); K.barn((24, 30, 0)); K.windmill((20, 15, 0), 0, 60)
+K.bush, K.barrel, K.crate, K.bench, K.lamp_post, K.round_sign('GAS'), K.sidewalk
+```
+
+Ground textures for `T.paint` / `T.ground`: `'ground'` (big patches + a fine grain
+that catches the sun), `'checker'` (floor tiles), `'stripes'` (wallpaper).
+Interiors: `K.wainscot` (panelling + chair rail round the walls), `K.shelf` (jars or
+books), `K.pendant` (hanging lamp with its light), `K.window` (a painted view —
+`paint2d.view('hills' | 'sunset' | 'city')` — that glows a little), `K.framed`,
+`K.plant`, `K.desk_lamp`, `K.cash_register`. Example: the `day`, `far`, `meadow`,
+`cafe_lot`, `interior` and `office` helpers in `projects/kentucky-fried-chicken-25d/story3d.py`.
+
 Rules that keep the look: every shot moves the camera; no overlays (put words on
 signs and papers); light sets the mood (evening sun, lamps); one idea per shot,
 2–3 s a shot; vary the angle (low, top-down, over the shoulder, macro).

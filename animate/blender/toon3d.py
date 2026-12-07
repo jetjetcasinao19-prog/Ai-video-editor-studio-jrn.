@@ -25,6 +25,8 @@ HEAD_R = 0.42
 CAST = []  # every Toon made for the current shot (render.py finishes their faces)
 ACTORS = []  # every 2D cut-out Actor in the current shot (render.py draws their frames)
 SUNS = []  # the yaw of each sun in the current shot (cut-outs throw their shadow card toward it)
+SKY = {}  # the current sky's colours (haze fades distant things to its horizon)
+HAZE = {}  # aerial-perspective settings for the current shot (render.py applies them last)
 
 
 def F(t):
@@ -41,6 +43,8 @@ def reset(res=(720, 1280), samples=16):
     _INK = _BLACK = None  # the old scene's materials are gone
     ACTORS.clear()
     SUNS.clear()
+    SKY.clear()
+    HAZE.clear()
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     sc.render.engine = 'CYCLES'
@@ -231,6 +235,29 @@ def paint(name, color, rough=0.75, tex=None, color2=None, scale=4.0, spec=0.25, 
     for i, c in enumerate(cols[1:-1]):
         e = el.new((i + 1) / (len(cols) - 1))
         e.color = _rgba(c)
+    if tex == 'checker':  # floor tiles: color / color2 squares, `scale` = squares per 2 m
+        ck = nt.nodes.new('ShaderNodeTexChecker')
+        ck.inputs['Color1'].default_value = _rgba(cols[0])
+        ck.inputs['Color2'].default_value = _rgba(cols[-1])
+        ck.inputs['Scale'].default_value = scale
+        L.new(mp.outputs[0], ck.inputs['Vector'])
+        L.new(ck.outputs['Color'], bs.inputs['Base Color'])
+        return m
+    if tex == 'stripes':  # wallpaper: thin color2 stripes on color, on walls facing any way
+        mp.inputs['Rotation'].default_value = (0, 0, math.radians(45))
+        ramp.color_ramp.interpolation = 'CONSTANT'
+        el[1].position = 0.78
+        wv = nt.nodes.new('ShaderNodeTexWave')
+        wv.wave_type = 'BANDS'
+        wv.bands_direction = 'X'
+        wv.inputs['Scale'].default_value = scale
+        L.new(mp.outputs[0], wv.inputs[0])
+        L.new(wv.outputs['Fac'], ramp.inputs[0])
+        L.new(ramp.outputs[0], bs.inputs['Base Color'])
+        return m
+    if tex == 'ground':  # big soft patches + a fine grain that catches the sun
+        _ground_color(nt, mp.outputs[0], ramp, scale, bs)
+        return m
     if tex == 'strata':
         ramp.color_ramp.interpolation = 'CONSTANT'
         wv = nt.nodes.new('ShaderNodeTexWave')
@@ -271,6 +298,38 @@ def paint(name, color, rough=0.75, tex=None, color2=None, scale=4.0, spec=0.25, 
         ramp.color_ramp.elements[-1].position = 0.65
     L.new(ramp.outputs[0], bs.inputs['Base Color'])
     return m
+
+
+def _ground_color(nt, vec, ramp, scale, bs, out_socket=None):
+    """Patches (ramp over a big noise) with a fine overlay grain and a soft bump; links into bs or out_socket."""
+    L = nt.links
+    big = nt.nodes.new('ShaderNodeTexNoise')
+    big.inputs['Scale'].default_value = scale
+    big.inputs['Detail'].default_value = 5
+    big.inputs['Roughness'].default_value = 0.6
+    L.new(vec, big.inputs[0])
+    L.new(big.outputs['Fac'], ramp.inputs[0])
+    ramp.color_ramp.elements[0].position = 0.36
+    ramp.color_ramp.elements[-1].position = 0.64
+    fine = nt.nodes.new('ShaderNodeTexNoise')
+    fine.inputs['Scale'].default_value = scale * 40
+    fine.inputs['Detail'].default_value = 3
+    L.new(vec, fine.inputs[0])
+    mx = nt.nodes.new('ShaderNodeMix')
+    mx.data_type = 'RGBA'
+    mx.blend_type = 'OVERLAY'
+    mx.inputs[0].default_value = 0.5
+    L.new(ramp.outputs[0], mx.inputs[6])
+    L.new(fine.outputs['Fac'], mx.inputs[7])
+    bump = nt.nodes.new('ShaderNodeBump')
+    bump.inputs['Strength'].default_value = 0.25
+    L.new(fine.outputs['Fac'], bump.inputs['Height'])
+    L.new(bump.outputs[0], bs.inputs['Normal'])
+    if out_socket is not None:
+        L.new(mx.outputs[2], out_socket)
+    else:
+        L.new(mx.outputs[2], bs.inputs['Base Color'])
+    return mx
 
 
 def flat(name, color, strength=1.0):
@@ -954,6 +1013,7 @@ def scatter(name, n, area, rmin, rmax, colors, seed=1, z=0.0, ol=0.008, flat=0.5
 
 def sky(zenith=(120, 170, 230), horizon=(250, 220, 180), strength=1.0, ambient=None):
     """A painted gradient sky; lights the scene with `ambient` (defaults to a mix)."""
+    SKY.update(zenith=zenith, horizon=horizon, strength=strength)
     w = bpy.data.worlds.new('sky')
     bpy.context.scene.world = w
     w.use_nodes = True
@@ -1011,6 +1071,243 @@ def lamp(loc, energy=200, color=(255, 210, 150), size=0.3, kind='POINT'):
     ob = _link(bpy.data.objects.new('lamp', d))
     ob.location = loc
     return ob
+
+
+def haze(start=16.0, end=280.0, amount=0.72, color=None):
+    """Aerial perspective: things fade toward the horizon colour the further they are from the camera,
+    so far hills, ridges and trees fall back in layers (applied to every material when the shot renders)."""
+    HAZE.update(start=start, end=end, amount=amount, color=color or SKY.get('horizon', (235, 225, 205)),
+                strength=SKY.get('strength', 1.0))
+
+
+def apply_haze():
+    """Insert the haze into every material of the scene (render.py calls this once the shot is built)."""
+    if not HAZE:
+        return 0
+    n = 0
+    col = _rgba(HAZE['color'])
+    for m in list(bpy.data.materials):
+        if not m.use_nodes or m.get('nohaze') or m.get('hazed'):
+            continue
+        nt = m.node_tree
+        N, L = nt.nodes, nt.links
+        out = next((x for x in N if x.type == 'OUTPUT_MATERIAL'), None)
+        if out is None or not out.inputs['Surface'].links:
+            continue
+        cd = N.new('ShaderNodeCameraData')
+        mr = N.new('ShaderNodeMapRange')
+        mr.inputs['From Min'].default_value = HAZE['start']
+        mr.inputs['From Max'].default_value = HAZE['end']
+        mr.inputs['To Max'].default_value = HAZE['amount']
+        L.new(cd.outputs['View Distance'], mr.inputs['Value'])
+        m['hazed'] = 1
+        n += 1
+        if m.name.startswith('ink'):  # outlines: fade the ink colour itself (their front faces stay see-through)
+            em = next(x for x in N if x.type == 'EMISSION')
+            mx = N.new('ShaderNodeMix')
+            mx.data_type = 'RGBA'
+            mx.inputs[6].default_value = em.inputs[0].default_value
+            mx.inputs[7].default_value = col
+            L.new(mr.outputs['Result'], mx.inputs[0])
+            L.new(mx.outputs[2], em.inputs[0])
+            continue
+        if any(x.type == 'BSDF_TRANSPARENT' for x in N):  # cut-outs (the 2D actors) stay as they are
+            continue
+        src = out.inputs['Surface'].links[0].from_socket
+        lp = N.new('ShaderNodeLightPath')
+        mu = N.new('ShaderNodeMath')
+        mu.operation = 'MULTIPLY'
+        L.new(mr.outputs['Result'], mu.inputs[0])
+        L.new(lp.outputs['Is Camera Ray'], mu.inputs[1])
+        em = N.new('ShaderNodeEmission')
+        em.inputs[0].default_value = col
+        em.inputs[1].default_value = HAZE['strength']
+        mx = N.new('ShaderNodeMixShader')
+        L.new(mu.outputs[0], mx.inputs[0])
+        L.new(src, mx.inputs[1])
+        L.new(em.outputs[0], mx.inputs[2])
+        L.new(mx.outputs[0], out.inputs['Surface'])
+    return n
+
+
+def clouds(n=18, seed=3, color=(255, 255, 255), glow=0.4, radius=(70, 160), z=(14, 42), size=(6, 14), arc=(-180, 180)):
+    """Puffy cartoon clouds in a ring around the set: rows of round puffs with flat bottoms, lit by the sun
+    (they throw no shadow). arc: degrees around the set, 0 = straight ahead (+Y)."""
+    rnd = random.Random(seed)
+    m, nt, out = _nodes('clouds')
+    bs = nt.nodes.new('ShaderNodeBsdfPrincipled')
+    bs.inputs['Base Color'].default_value = _rgba(color)
+    bs.inputs['Roughness'].default_value = 1.0
+    try:
+        bs.inputs['Specular IOR Level'].default_value = 0.0
+        bs.inputs['Emission Color'].default_value = _rgba(color)
+        bs.inputs['Emission Strength'].default_value = glow
+    except KeyError:
+        pass
+    nt.links.new(bs.outputs[0], out.inputs[0])
+    m['nohaze'] = 1
+
+    def build(bm):
+        for i in range(n):
+            a = math.radians(arc[0] + (arc[1] - arc[0]) * (i + rnd.uniform(0.1, 0.9)) / n)
+            r, h, s = rnd.uniform(*radius), rnd.uniform(*z), rnd.uniform(*size)
+            c = Vector((r * math.sin(a), r * math.cos(a), h))
+            tang = Vector((math.cos(a), -math.sin(a), 0))
+            rad = Vector((math.sin(a), math.cos(a), 0))
+            k = rnd.randint(5, 8)
+            for j in range(k):
+                u = j / (k - 1) * 2 - 1
+                pr = s * (0.62 - 0.32 * abs(u)) * rnd.uniform(0.8, 1.15)
+                o = tang * u * s * 0.95 + rad * rnd.uniform(-0.25, 0.25) * s + Vector((0, 0, pr * 0.25 + rnd.uniform(0, 0.12) * s))
+                g = bmesh.ops.create_icosphere(bm, subdivisions=2, radius=pr)
+                for v in g['verts']:
+                    co = v.co.copy()
+                    co.z = max(co.z, -pr * 0.25) * 0.85
+                    v.co = c + o + co
+    ob = mesh('clouds', build, m, smooth=True)
+    ob.visible_shadow = False
+    return ob
+
+
+def _grass_mat(name, color, color2, tall=0.35):
+    """Blades dark at the root, light at the tip, with patches of yellower green."""
+    m, nt, out = _nodes(name)
+    N, L = nt.nodes, nt.links
+    bs = N.new('ShaderNodeBsdfPrincipled')
+    bs.inputs['Roughness'].default_value = 0.8
+    tc = N.new('ShaderNodeTexCoord')
+    sep = N.new('ShaderNodeSeparateXYZ')
+    L.new(tc.outputs['Object'], sep.inputs[0])
+    k = N.new('ShaderNodeMath')
+    k.operation = 'MULTIPLY'
+    k.inputs[1].default_value = 1.0 / tall
+    L.new(sep.outputs['Z'], k.inputs[0])
+    ramp = N.new('ShaderNodeValToRGB')
+    ramp.color_ramp.elements[0].color = _rgba(color2)
+    ramp.color_ramp.elements[1].color = _rgba(color)
+    L.new(k.outputs[0], ramp.inputs[0])
+    nz = N.new('ShaderNodeTexNoise')
+    nz.inputs['Scale'].default_value = 0.12
+    L.new(tc.outputs['Object'], nz.inputs[0])
+    tint = N.new('ShaderNodeValToRGB')
+    tint.color_ramp.elements[0].position = 0.4
+    tint.color_ramp.elements[0].color = (1, 1, 1, 1)
+    tint.color_ramp.elements[1].position = 0.65
+    tint.color_ramp.elements[1].color = (1.25, 1.12, 0.55, 1)
+    L.new(nz.outputs['Fac'], tint.inputs[0])
+    mx = N.new('ShaderNodeMix')
+    mx.data_type = 'RGBA'
+    mx.blend_type = 'MULTIPLY'
+    mx.inputs[0].default_value = 1.0
+    L.new(ramp.outputs[0], mx.inputs[6])
+    L.new(tint.outputs[0], mx.inputs[7])
+    L.new(mx.outputs[2], bs.inputs['Base Color'])
+    L.new(bs.outputs[0], out.inputs[0])
+    return m
+
+
+def tufts(name, n, area, color=(130, 175, 70), color2=(55, 95, 40), h=(0.14, 0.34), seed=1, avoid=None, blades=6, z=0.0,
+          spread=0.09, keep=None):
+    """n grass tufts (a few leaning blades each) over area (x0, x1, y0, y1), as one light mesh.
+    avoid(x, y) → True skips a spot; keep(x, y) → False skips it."""
+    rnd = random.Random(seed)
+    m = _grass_mat(name, color, color2, tall=h[1])
+
+    def build(bm):
+        for i in range(n):
+            x, y = rnd.uniform(area[0], area[1]), rnd.uniform(area[2], area[3])
+            if (avoid and avoid(x, y)) or (keep and not keep(x, y)):
+                continue
+            hh = rnd.uniform(*h)
+            for b in range(blades):
+                a = rnd.uniform(0, math.tau)
+                lean = rnd.uniform(0.15, 0.55) * hh
+                bx, by = x + rnd.uniform(-spread, spread), y + rnd.uniform(-spread, spread)
+                w = hh * rnd.uniform(0.07, 0.11)
+                px, py = math.cos(a + math.pi / 2) * w, math.sin(a + math.pi / 2) * w
+                v1 = bm.verts.new((bx - px, by - py, z))
+                v2 = bm.verts.new((bx + px, by + py, z))
+                v3 = bm.verts.new((bx + math.cos(a) * lean, by + math.sin(a) * lean, z + hh * rnd.uniform(0.75, 1.1)))
+                bm.faces.new((v1, v2, v3))
+    return mesh(name, build, m, smooth=False)
+
+
+def flowers(name, n, area, colors=((255, 245, 235), (250, 210, 60), (240, 120, 150)), seed=2, avoid=None, keep=None, z=0.0, r=(0.03, 0.05)):
+    """Little round flower heads on the grass (one mesh per colour)."""
+    rnd = random.Random(seed)
+    obs = []
+    for ci, c in enumerate(colors):
+        def build(bm, ci=ci):
+            for i in range(n // len(colors)):
+                x, y = rnd.uniform(area[0], area[1]), rnd.uniform(area[2], area[3])
+                if (avoid and avoid(x, y)) or (keep and not keep(x, y)):
+                    continue
+                rr = rnd.uniform(*r)
+                g = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=rr)
+                hh = rnd.uniform(0.1, 0.26)
+                for v in g['verts']:
+                    v.co = Vector((v.co.x + x, v.co.y + y, v.co.z * 0.6 + z + hh))
+        obs.append(mesh(f'{name}{ci}', build, paint(f'{name}.m{ci}', c, rough=0.6), smooth=True))
+    return obs
+
+
+def lot_ground(size=160, dirt=(176, 150, 112), dirt2=(140, 115, 85), grass=(118, 160, 72), grass2=(86, 128, 52), center=(0, 1.5),
+               r0=9.0, r1=14.0, scale=0.3, name='ground'):
+    """A dirt lot that turns to grass with a ragged edge between r0 and r1 metres from `center`.
+    Returns (ground, grassy(x, y)) — grassy tells tufts and flowers where the grass is."""
+    m, nt, out = _nodes(name)
+    N, L = nt.nodes, nt.links
+    bs = N.new('ShaderNodeBsdfPrincipled')
+    bs.inputs['Roughness'].default_value = 0.92
+    try:
+        bs.inputs['Specular IOR Level'].default_value = 0.15
+    except KeyError:
+        pass
+    L.new(bs.outputs[0], out.inputs[0])
+    tc = N.new('ShaderNodeTexCoord')
+    vec = tc.outputs['Object']
+    sub = N.new('ShaderNodeVectorMath')
+    sub.operation = 'SUBTRACT'
+    sub.inputs[1].default_value = (center[0], center[1], 0)
+    L.new(vec, sub.inputs[0])
+    ln = N.new('ShaderNodeVectorMath')
+    ln.operation = 'LENGTH'
+    L.new(sub.outputs[0], ln.inputs[0])
+    wob = N.new('ShaderNodeTexNoise')
+    wob.inputs['Scale'].default_value = 0.35
+    wob.inputs['Detail'].default_value = 4
+    L.new(vec, wob.inputs[0])
+    wm = N.new('ShaderNodeMath')
+    wm.operation = 'MULTIPLY_ADD'
+    wm.inputs[1].default_value = (r1 - r0) * 1.4
+    wm.inputs[2].default_value = -(r1 - r0) * 0.7
+    L.new(wob.outputs['Fac'], wm.inputs[0])
+    d = N.new('ShaderNodeMath')
+    d.operation = 'ADD'
+    L.new(ln.outputs['Value'], d.inputs[0])
+    L.new(wm.outputs[0], d.inputs[1])
+    mr = N.new('ShaderNodeMapRange')
+    mr.interpolation_type = 'SMOOTHSTEP'
+    mr.inputs['From Min'].default_value = r0
+    mr.inputs['From Max'].default_value = r1
+    L.new(d.outputs[0], mr.inputs['Value'])
+    rd = N.new('ShaderNodeValToRGB')
+    rd.color_ramp.elements[0].color = _rgba(dirt)
+    rd.color_ramp.elements[1].color = _rgba(dirt2)
+    rg = N.new('ShaderNodeValToRGB')
+    rg.color_ramp.elements[0].color = _rgba(grass)
+    rg.color_ramp.elements[1].color = _rgba(grass2)
+    mix = N.new('ShaderNodeMix')
+    mix.data_type = 'RGBA'
+    L.new(mr.outputs['Result'], mix.inputs[0])
+    gd = _ground_color(nt, vec, rd, scale, bs, out_socket=mix.inputs[6])
+    gg = _ground_color(nt, vec, rg, scale * 1.3, bs, out_socket=mix.inputs[7])
+    L.new(mix.outputs[2], bs.inputs['Base Color'])
+    ob = mesh(name, _plane(size, size), m, smooth=False)
+
+    def grassy(x, y, margin=1.5):
+        return math.hypot(x - center[0], y - center[1]) > r1 + margin
+    return ob, grassy
 
 
 # --------------------------------------------------------------------------
