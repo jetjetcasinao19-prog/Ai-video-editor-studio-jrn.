@@ -70,7 +70,8 @@ test('two channels: Ottoman shorts use The Origin of Things, INKBLOT shorts use 
     assert.equal(p.meta.brandKit, want.kit, path.basename(PROJ) + ' brand kit');
     assert.equal(p.meta.brand.handle, want.handle, path.basename(PROJ) + ' handle');
     assert.ok(fs.existsSync(p.meta.brand.logo), path.basename(PROJ) + ' logo exists');
-    assert.ok(p.meta.outro.text, path.basename(PROJ) + ' has an outro line');
+    const sc = p.story.scenes, loops = sc.length > 1 && sc.at(-1).title === sc[0].title; // the owner's loop ending (Dec 2026) replaces the outro card
+    assert.ok(loops || (p.meta.outro && p.meta.outro.text), path.basename(PROJ) + ' ends on a loop or has an outro line');
   }
 });
 
@@ -598,4 +599,127 @@ v = audio.polish_voice(rng.standard_normal(audio.SR * 2) * 0.1); assert np.isfin
 print(round(dt, 3))
 `], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
+});
+
+test('study tool: a video is cut into its shots, with its pacing, camera, colours and sound measured', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'study-'));
+  const vid = path.join(tmp, 'three-shots.mp4');
+  // three 1-second shots (red, a moving test card, blue) with a tone: cuts at 1.0 s and 2.0 s
+  const mk = spawnSync('ffmpeg', ['-v', 'error', '-y',
+    '-f', 'lavfi', '-i', 'color=c=0xc4371f:s=180x320:d=1:r=30', '-f', 'lavfi', '-i', 'testsrc2=s=180x320:d=1:r=30', '-f', 'lavfi', '-i', 'color=c=0x20408f:s=180x320:d=1:r=30',
+    '-f', 'lavfi', '-i', 'sine=f=440:d=3',
+    '-filter_complex', '[0:v][1:v][2:v]concat=n=3:v=1:a=0[v]', '-map', '[v]', '-map', '3:a', '-pix_fmt', 'yuv420p', '-shortest', vid]);
+  assert.equal(mk.status, 0, String(mk.stderr));
+  const out = path.join(tmp, 'rep');
+  const r = spawnSync('python3', [path.join(HERE, '..', 'study', 'study.py'), 'video', vid, '--out', out, '--no-voice'], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  const rep = JSON.parse(fs.readFileSync(path.join(out, 'report.json'), 'utf8'));
+  assert.equal(rep.cuts.length, 2, 'two cuts: ' + JSON.stringify(rep.cuts));
+  assert.ok(Math.abs(rep.cuts[0] - 1) <= 0.2 && Math.abs(rep.cuts[1] - 2) <= 0.2, JSON.stringify(rep.cuts));
+  assert.equal(rep.shots.length, 3);
+  assert.equal(rep.shots[0].move, 'still', 'a flat colour does not move');
+  assert.ok(rep.look.colors.some(c => c.hex.startsWith('#c') || c.hex.startsWith('#b')), 'the red is in the palette');
+  assert.ok(rep.audio.lufs < -5 && rep.audio.lufs > -40, 'loudness measured');
+  for (const f of ['report.md', 'sheet.png', 'strip.png']) assert.ok(fs.existsSync(path.join(out, f)), f);
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+// ---------- 2.5D STICKMAN CARTOON (styles/toon) ----------
+test('toon: the skill trigger "edit this in 2.5D stickman cartoon" points at styles/toon, the default for The Origin of Things', () => {
+  const root = path.join(HERE, '..', '..');
+  const skill = fs.readFileSync(path.join(root, '.claude', 'skills', 'animated-short', 'SKILL.md'), 'utf8');
+  const desc = skill.split('\n').find(l => l.startsWith('description:'));
+  assert.match(desc, /edit this in 2\.5D stickman cartoon/i);
+  assert.match(skill, /"2\.5D stickman cartoon"[\s\S]{0,200}meta\.style: 'toon'/);
+  assert.match(skill, /No style named →[\s\S]{0,140}2\.5D STICKMAN CARTOON for everything else/);
+  assert.ok(fs.existsSync(path.join(HERE, '..', 'styles', 'toon', 'index.mjs')) && fs.existsSync(path.join(HERE, '..', 'styles', 'toon', 'STYLE.md')));
+});
+
+test('toon: every hat, hair style, outfit and emotion draws; old Ottoman casts still draw; the host wears the logo\'s red jacket', async () => {
+  const { toon, WARDROBE, HOST, fromOttoman } = await import('../styles/toon/character.mjs');
+  const W = 200, H = 380;
+  const ink = o => { const c = createCanvas(W, H), g = c.getContext('2d'); g.fillStyle = '#7fb8e0'; g.fillRect(0, 0, W, H); toon(g, W / 2, H - 20, o); const d = g.getImageData(0, 0, W, H).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] < 120) n++; return n; };
+  const base = ink({});
+  assert.ok(base > 400, 'a figure is drawn in ink: ' + base);
+  for (const hat of WARDROBE.hats) assert.ok(ink({ hat }) > base * 0.9, 'hat ' + hat);
+  for (const hair of WARDROBE.hair) assert.ok(ink({ hair }) > 300, 'hair ' + hair);
+  for (const outfit of WARDROBE.outfits) assert.ok(ink({ outfit }) > 300, 'outfit ' + outfit);
+  for (const emotion of WARDROBE.emotions) assert.ok(ink({ emotion }) > 300, 'emotion ' + emotion);
+  assert.ok(WARDROBE.hats.length >= 36 && WARDROBE.hair.length >= 13 && WARDROBE.outfits.length >= 13 && WARDROBE.emotions.length >= 16);
+  assert.equal(HOST.outfit, 'jacket'); assert.equal(HOST.glasses, 'round'); assert.equal(HOST.hair, 'messy'); assert.match(HOST.coat, /^#[a-f]/i);
+  const m = fromOttoman({ robe: '#c4371f', inner: '#eeeeee', sash: '#c9a227', hat: 'turban', skin: '#e0a070' });
+  assert.equal(m.coat, '#c4371f'); assert.equal(m.shirt, '#eeeeee'); assert.equal(m.belt, '#c9a227');
+  assert.ok(!m.skin, 'old Ottoman casts get the classic white head');
+  assert.ok(ink({ robe: '#c4371f', hat: 'turban' }) > 300, 'an Ottoman cast entry draws as a toon');
+});
+
+test('toon: captions are one or two big words a beat, broken on pauses and punctuation', async () => {
+  const { beatLines } = await import('../styles/toon/overlays.mjs');
+  const W = (w, start, end) => ({ w, start, end });
+  const words = [W('This', 0, 0.2), W('was', 0.26, 0.38), W('supposed', 0.4, 0.62), W('Hawthorne,', 2.64, 3.2), W('New', 3.34, 3.48), W('Jersey.', 3.5, 4.0), W('Tiny', 13.2, 13.4), W('bubbles.', 13.46, 13.9), W('Extraordinarily', 14, 14.8)];
+  const lines = beatLines(words).map(l => l.map(w => w.w).join(' '));
+  assert.deepEqual(lines, ['This was', 'supposed', 'Hawthorne,', 'New Jersey.', 'Tiny bubbles.', 'Extraordinarily']);
+  assert.ok(beatLines(words).every(l => l.length <= 2));
+});
+
+test('toon: the toon render is bright cel colour with ink edges and a cartoon sky; the town skyline has no domes', async () => {
+  const w3 = await import('../styles/ottomanvox/world3d.mjs');
+  const { SETS } = await import('../styles/ottomanvox/sets3d.mjs');
+  const W = 180, H = 320;
+  const shoot = (o, opts) => { const world = w3.createWorld({ seed: 3, light: 'day' }), info = SETS.street.build(world, o, { t: 0, u: 0 }) || {}; const c = createCanvas(W, H), g = c.getContext('2d'); w3.renderWorld(g, W, H, world, w3.move('static', info.cam, 0, 3), { dof: 0, t: 0, ...opts }); return { d: g.getImageData(0, 0, W, H).data, faces: world.faces.length }; };
+  const sat = d => { let s = 0; for (let i = 0; i < d.length; i += 4) s += Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]); return s / (d.length / 4); };
+  const plain = shoot({}, {}), cel = shoot({ skyline: 'town' }, { toon: true });
+  assert.ok(sat(cel.d) > sat(plain.d), 'the toon picture is more colourful: ' + sat(cel.d).toFixed(1) + ' vs ' + sat(plain.d).toFixed(1));
+  let skyBlue = 0; for (let x = 0; x < W; x += 4) { const i = (4 * W + x) * 4; if (cel.d[i + 2] > cel.d[i] + 20) skyBlue++; }
+  assert.ok(skyBlue > W / 8, 'a blue cartoon sky at the top');
+  assert.ok(shoot({ skyline: 'none' }, {}).faces < shoot({ skyline: 'ottoman' }, {}).faces, 'skyline: none drops the Ottoman horizon');
+  assert.ok(shoot({ skyline: 'town' }, {}).faces !== shoot({ skyline: 'ottoman' }, {}).faces, 'the town skyline is a different horizon');
+});
+
+test('toon: the cartoon transitions draw from the old shot to the new one, each with its own sound', async () => {
+  const toon = await import('../styles/toon/index.mjs');
+  const W = 270, H = 480, A = createCanvas(W, H), B = createCanvas(W, H);
+  A.getContext('2d').fillStyle = '#c4371f'; A.getContext('2d').fillRect(0, 0, W, H); B.getContext('2d').fillStyle = '#20408f'; B.getContext('2d').fillRect(0, 0, W, H);
+  for (const name of ['pop', 'boom', 'circle', 'smack', 'spin', 'scribble']) {
+    const tr = toon.TOON_TRANSITIONS[name]; assert.ok(tr && tr.dur > 0 && toon.TRANS_SFX[name], name);
+    const px = e => { const c = createCanvas(W, H), g = c.getContext('2d'); tr.draw(g, A, B, e, W, H); const d = g.getImageData(0, 0, W, H).data; let r = 0, b = 0; for (let i = 0; i < d.length; i += 4) { r += d[i]; b += d[i + 2]; } return [r, b]; };
+    assert.ok(px(0.02)[0] > px(0.02)[1], name + ' starts on the old shot');
+    assert.ok(px(0.995)[1] > px(0.995)[0], name + ' ends on the new shot');
+  }
+  assert.equal(toon.DEFAULT_TRANS, 'pop');
+});
+
+test('toon: the bouncy score and the cartoon sound effects are synthesised', () => {
+  const r = spawnSync('python3', ['-I', '-c', `
+import sys; sys.path.insert(0, ${JSON.stringify(path.join(HERE, '..', 'lib'))})
+import audio, numpy as np
+for k in ('boing', 'slideup', 'slidedown', 'honk', 'squeak', 'zip', 'pop'):
+    x = audio.sfx_signal(k); assert len(x) > 100 and np.abs(x).max() > 0.05 and np.isfinite(x).all(), k
+for mood in ('intro', 'groove', 'sad', 'tense', 'drive', 'triumph', 'end'):
+    l, r = audio.score_toon({'bpm': 118, 'root': 'F', 'sections': [{'from': 0, 'to': 3, 'mood': mood}]}, 3.0)
+    assert len(l) == 3 * audio.SR and np.isfinite(l).all() and np.abs(l).max() > 0.01 and np.abs(r).max() > 0.01, mood
+print('ok')
+`], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+});
+
+test('toon: every toon short is 30–59 s, opens on its hook, has no outro card and ends on its opening shot (a loop)', async () => {
+  const toons = [];
+  for (const dir of PROJECTS) { const src = fs.readFileSync(path.join(dir, 'story.mjs'), 'utf8'); if (/style:\s*'toon'/.test(src)) toons.push(dir); }
+  assert.ok(toons.some(d => d.endsWith('bubble-wrap-toon')), 'the template exists');
+  for (const dir of toons) {
+    const p = await loadProject(dir), dur = p.meta.duration, n = p.words.length;
+    assert.ok(dur >= 30 && dur < 60, path.basename(dir) + ' runs ' + dur + ' s');
+    assert.ok(n >= 80 && n <= 150, path.basename(dir) + ' has ' + n + ' words');
+    assert.ok(p.words[0].start < 1, 'the voice starts at once');
+    assert.ok(p.meta.hook && p.meta.hook.text, 'a hook card');
+    assert.ok(!p.meta.outro, 'no outro card: the video loops');
+    const sc = p.story.scenes, last = sc[sc.length - 1];
+    assert.equal(last.title, sc[0].title, path.basename(dir) + ': the last scene returns to the first');
+  }
+  // the template renders a still in the toon look (round logo badge top right, captions in the lower third)
+  const fd = await makeFrameDrawer(await loadProject(path.join(HERE, '..', 'projects', 'bubble-wrap-toon')));
+  fd.frame(16.5); const d = fd.ctx.getImageData(0, 0, 1080, 1920).data;
+  let bright = 0; for (let i = 0; i < d.length; i += 64) if (d[i] + d[i + 1] + d[i + 2] > 600) bright++;
+  assert.ok(bright > d.length / 64 * 0.05, 'a bright cartoon frame');
 });

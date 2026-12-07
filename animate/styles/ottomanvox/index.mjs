@@ -23,7 +23,7 @@ import { hookCard, hookUntil } from '../../lib/retention.mjs';
 import { createFinish } from '../../lib/finish.mjs';
 import { TRANSITIONS } from '../../lib/transitions.mjs';
 import { makeFx } from '../../lib/fx.mjs';
-import { freezeAt, impacts, applyShake, freezeLabel, FREEZE_FILTER } from '../../lib/stage.mjs';
+import { freezeAt, impacts, applyShake, freezeLabel, FREEZE_FILTER, expandShots } from '../../lib/stage.mjs';
 
 // Hook card: the Vox look — cream words on an ink band, the accent word in
 // highlighter yellow, a gold edge (Ottoman).
@@ -408,7 +408,7 @@ function bindVox(S) {
     cutout: (ctx, x, y, o, draw) => vox.cutout(ctx, x, y, { u: S.u, t: S.t, seed: seedOf(x, y), ...o }, draw),
     photo: (ctx, x, y, w, h, o, draw) => vox.photo(ctx, x, y, w, h, { u: S.u, t: S.t, seed: seedOf(x, y), ...o }, draw),
     clipping: (ctx, x, y, w, h, o = {}) => vox.clipping(ctx, x, y, w, h, { u: S.u, t: S.t, ...o }),
-    headline: (ctx, text, x, y, size, o = {}) => vox.headline(ctx, text, x, y, size, { u: S.u, ...o }),
+    headline: (ctx, text, x, y, size, o = {}) => vox.headline(ctx, text, x, y, size, { u: S.u, ...o, ...((S.skin && S.skin.headline) || {}) }),
     map: (ctx, x, y, w, h, o = {}) => vox.map(ctx, x, y, w, h, { t: S.t, ...o }),
     board: (ctx, kind) => vox.board(ctx, S.W, S.H, kind),
     dolly: (ctx, layers, cam) => vox.dolly(ctx, S.u, S.W, S.H, layers, cam),
@@ -459,7 +459,7 @@ function bindD3(S) {
   const figureActor = (a, st) => (c, f) => {
     c.save(); c.globalAlpha *= st.xf.alpha; c.rotate(st.xf.rot * Math.sign(st.face || 1)); c.scale(st.xf.sx, st.xf.sy);
     const fig = { ...st.fig, blink: st.fig.blink || f.blink };
-    if (a.who) kit.figure(c, 0, 0, { ...a.who, ...fig, s: 1 });
+    if (a.who) (S.figure || kit.figure)(c, 0, 0, { ...a.who, ...fig, s: 1 });
     else a.draw(c, { ...f, ...fig, fig });
     c.restore();
   };
@@ -468,13 +468,37 @@ function bindD3(S) {
     world: (o = {}) => w3.createWorld({ seed: 7, ...o }),
     move: (kind, o = {}) => w3.move(kind, o, S.u, S.d),
     texture: w3.texture, live: w3.liveTexture,
-    render: (ctx, world, cam, o = {}) => w3.renderWorld(ctx, S.W, S.H, world, cam, { t: S.t, ...o }),
+    render: (ctx, world, cam, o = {}) => w3.renderWorld(ctx, S.W, S.H, world, cam, { ...(S.renderOpts || {}), t: S.t, ...o }),
     // a character's name card (the "this is Philip" beat): a highlighted name with a red-pen arrow to them
-    nameCard: (ctx, x, y, name, sub, k = 1) => nameCard(ctx, S.W, x, y, name, sub, k),
+    nameCard: (ctx, x, y, name, sub, k = 1) => (S.nameCard || nameCard)(ctx, S.W, x, y, name, sub, k),
     // a [lon, lat] on the maproom's map table → [x, z] in the world (for route3d, tokens, labels):
     // o = the same { center, span } given to S.v.map for the table's texture (1200 × 840 by default)
     mapXZ: (ll, o = {}) => { const tw = o.tw ?? 1200, th = o.th ?? 840, [px, py] = vox.projection(0, 0, tw, th, o.center, o.span)(ll); return [(px / tw - 0.5) * (o.w ?? 4.0), (py / th - 0.5) * (o.d ?? 2.8)]; },
+    // An OTTOMAN VOX storyboard (another story's scenes, drawn for the 940 × 1060 plate) painted
+    // into a live texture, to hang in the 3D world as 2D B-roll — on a frame, an easel, the desk.
+    // Remakes of a VOX short on the same voice show the old short's own pictures this way:
+    //   const tex = S.d3.vox(OLD.scenes, { key: 'wall' })            // the old picture at this moment
+    //   S.d3.vox(OLD.scenes, { t: 12.4 })                            // …or at any time of the old short
+    // o { t (absolute, default now), key, w, h (default 940 × 1060) }
+    vox(scenes, o = {}) {
+      const W = o.w ?? 940, H = o.h ?? 1060, t = o.t ?? S.t;
+      let list = VOXCACHE.get(scenes);
+      if (!list) { const ex = expandShots(scenes, S.words); list = ex.map((s, i) => ({ ...s, end: i + 1 < ex.length ? ex[i + 1].start : Infinity })); VOXCACHE.set(scenes, list); }
+      const sc = list[Math.max(0, list.findLastIndex(s => t >= s.start))];
+      return w3.liveTexture('vox-' + (o.key || 'plate'), W, H, c => {
+        const o0 = sc.origin ?? sc.start, u = t - o0;
+        const findWord = re => { const w = S.words.find(x => x.start >= o0 - 0.05 && re.test(x.w)); return w ? w.start : null; };
+        const P = { ...S, W, H, t, u, d: Math.min(sc.end, 1e4) - o0,
+          fx: voxFx(W, H),
+          at: w => { const g = findWord(w instanceof RegExp ? w : new RegExp('^' + w, 'i')); return g == null ? 0 : g - o0; },
+          cam(z = 1, cx = W / 2, cy = H / 2, rot = 0) { c.translate(W / 2, H / 2); c.rotate(rot); c.scale(z, z); c.translate(-cx, -cy); } };
+        P.v = bindVox(P);
+        c.fillStyle = VP.cream; c.fillRect(0, 0, W, H);
+        c.save(); sc.draw(c, u, P); c.restore();
+      });
+    },
     shot(ctx, o = {}) {
+      if (S.shotDefaults) o = { ...S.shotDefaults, ...o };
       const set = SETS[o.set] || null;
       const world = w3.createWorld({ light: o.light || (set && set.light) || 'golden', seed: o.seed || 7, ink: o.ink });
       const info = set ? set.build(world, o, S) || {} : {};
@@ -482,7 +506,7 @@ function bindD3(S) {
       // crowds of the kit's figures: o.crowds [{ center, size, n, grid, march:[dx, dz] m/s, who: opts | (i) => opts }]
       (o.crowds || []).forEach((cr, ci) => world.crowd({ seed: 50 + ci, ...cr, height: cr.height || world.height,
         move: cr.march ? (i, x, z) => [x + cr.march[0] * S.u, z + cr.march[1] * S.u] : cr.move,
-        draw: (c, f) => kit.figure(c, 0, 0, { ...(typeof cr.who === 'function' ? cr.who(f.i) : cr.who || {}), blink: f.blink, walk: cr.march ? S.u * 8 + f.phase : null, bob: Math.sin(S.t * 2 + f.phase) * 1.5 }) }));
+        draw: (c, f) => (S.figure || kit.figure)(c, 0, 0, { ...(typeof cr.who === 'function' ? cr.who(f.i) : cr.who || {}), blink: f.blink, walk: cr.march ? S.u * 8 + f.phase : null, bob: Math.sin(S.t * 2 + f.phase) * 1.5 }) }));
       const cam = shotCam(o, info, S.u), cb = w3.v3.norm(w3.v3.sub(cam.target, cam.pos)), camRight = w3.v3.norm([-cb[2], 0, cb[0]]);
       (o.actors || []).forEach((a, i) => {
         const st = perform(S, { ...a, i, perf: { face: a.who && a.who.face, ...(a.perf || {}) } }, n => spotOf(world, n), camRight);
@@ -490,7 +514,7 @@ function bindD3(S) {
           talkAmt: a.talk ? S.talk(a.talk === true || typeof a.talk === 'object' ? 1 : a.talk) : 0, blinkAmt: st.fig.blink });
       });
       const fl = flashOf(o);
-      const ro = { t: S.t, dof: o.dof ?? 0.55, rays: o.rays === undefined ? info.rays : o.rays, dust: o.dust ?? info.dust, sun: o.sun ?? info.sun, stars: o.stars ?? info.stars, focus: o.focus, fog: o.fog, vignette: o.vignette, bloom: o.bloom, backdrop: o.backdrop, grade: o.grade,
+      const ro = { ...(S.renderOpts || {}), t: S.t, dof: o.dof ?? 0.55, rays: o.rays === undefined ? info.rays : o.rays, dust: o.dust ?? info.dust, sun: o.sun ?? info.sun, stars: o.stars ?? info.stars, focus: o.focus, fog: o.fog, vignette: o.vignette, bloom: o.bloom, backdrop: o.backdrop, grade: o.grade,
         weather: o.weather === undefined ? info.weather : o.weather, flare: o.flare ?? info.flare ?? 0.5, look: o.look, flash: fl.v, flashColor: fl.col };
       // motion blur: when the camera moves fast (a whip, a snap, a hit), several sub-frames are blended
       let view, n = 1;
@@ -538,7 +562,7 @@ function bindD3(S) {
       (o.cards || []).forEach(cd => {
         const t0 = tOf(cd.from ?? 0), k = clamp((S.u - t0) / 0.35) * (1 - clamp((S.u - t0 - (cd.dur ?? 2.2)) / 0.3)); if (k <= 0) return;
         const at = typeof cd.at === 'number' ? world.sprites[cd.at]?.at : spotOf(world, cd.at), p = at && view.project(w3.v3.add(at, [0, cd.y ?? 1.9, 0]));
-        if (p) nameCard(ctx, S.W, p[0], p[1], cd.name, cd.sub, k);
+        if (p) (S.nameCard || nameCard)(ctx, S.W, p[0], p[1], cd.name, cd.sub, k);
       });
       // cinemascope bars for the big moments: o.bars 0..1 (or true)
       const bars = o.bars === true ? 1 : o.bars || 0;
@@ -547,6 +571,8 @@ function bindD3(S) {
     },
   };
 }
+const VOXCACHE = new WeakMap(), VOXFX = new Map();
+function voxFx(W, H) { const k = W + 'x' + H; if (!VOXFX.has(k)) VOXFX.set(k, makeFx({ ink: VP.ink, paper: VP.cream, accent: VP.red, gold: kit.P.gold, light: '#fff3c4', colors: [VP.hi, VP.red, kit.P.lapis, kit.P.gold, kit.P.turq, VP.cream] }, W, H)); return VOXFX.get(k); }
 const BLUR = new Map();
 function blurBuf(W, H) { const k = W + 'x' + H; if (!BLUR.has(k)) BLUR.set(k, createCanvas(W, H)); return BLUR.get(k); }
 // "This is Philip." — a cream tag with the name on a yellow highlighter, a thin subtitle, a red-pen arrow down to the head
@@ -573,8 +599,12 @@ function nameCard(ctx, W, x, y, name, sub, k) {
 // fog and grade): no line boil on the set, smooth 30 fps camera, a little grain.
 const CINEMA_FINISH = { boil: 0, twos: false, bleed: 0.05, gold: 0.4, grain: 0.05, flicker: 0.006, breathe: 0, light: 0.05, paper: { tone: [252, 248, 240], fibres: 0.03, clouds: 5, grit: 6, foxing: 0 } };
 
-export async function createRenderer(project) {
-  registerFonts();
+// A skin re-dresses this renderer for another style on the same engine (styles/toon: the 2.5D STICKMAN
+// CARTOON): { figure (the cast), kit (S.k for 2D storyboards), render (world render options, e.g. { toon }),
+// layout (frameOver, sourceTag, headerTag, captions, outroText, progress), lines(words, meta), hookTheme,
+// hookBox, finish, trans (the default transition), nameCard, fonts() }.
+export async function createRenderer(project, skin = null) {
+  registerFonts(); if (skin && skin.fonts) skin.fonts();
   const { story, words, meta, dir } = project;
   const brand = meta.brand || {};
   let logo = null;
@@ -582,14 +612,15 @@ export async function createRenderer(project) {
   const CIN = meta.layout === 'cinema';
   const page = CIN ? null : staticPage({ seed: meta.seed || 11, handle: brand.handle, logo });
   const PA = CIN ? cin.CINEMA.paint : LAYOUT.paint;
-  const lines = groupLines(words, meta.captionChars || 18);
+  const lines = skin && skin.lines ? skin.lines(words, meta) : groupLines(words, meta.captionChars || 18);
+  const HT = (skin && skin.hookTheme) || HOOK_THEME, SKIT = skin && (skin.kit || (skin.figure && { ...kit, figure: skin.figure }));
   const hookEnd = meta.hook ? hookUntil(meta.hook, words) : 0;
   const scenes = story.scenes.map((s, i, a) => ({ ...s, end: i + 1 < a.length ? a[i + 1].start : meta.duration }));
   for (const s of scenes) if (s.origin != null) s.origEnd = Math.max(...scenes.filter(x => x.origin === s.origin && x.title === s.title).map(x => x.end));
   // chapter numbers: a new number each time the header title changes
   let num = 0; scenes.forEach((s, i) => { if (!i || s.title !== scenes[i - 1].title) num++; s.num = num; });
   const findWord = (re, after = 0) => { const w = words.find(x => x.start >= after - 0.05 && re.test(x.w)); return w ? w.start : null; };
-  const finish = createFinish(CIN && meta.finish === undefined ? { ...meta, finish: CINEMA_FINISH } : meta, PA.w, PA.h, meta.width, meta.height);
+  const finish = createFinish(CIN && meta.finish === undefined ? { ...meta, finish: (skin && skin.finish) || CINEMA_FINISH } : meta, PA.w, PA.h, meta.width, meta.height);
   const creases = CIN || meta.crumple === false ? null : crumple(PA.w, PA.h, (meta.seed || 11) + 5, 16);
   const paintCv = createCanvas(PA.w, PA.h);
   const bufA = createCanvas(PA.w, PA.h), bufB = createCanvas(PA.w, PA.h);
@@ -624,7 +655,8 @@ export async function createRenderer(project) {
     if (sc.treat && sc.treat !== 'none') return treated(ctx, sc, t);
     const o0 = sc.origin ?? sc.start, u = t - o0;
     const S = {
-      W: PA.w, H: PA.h, t, u, d: (sc.origEnd ?? sc.end) - o0, k: kit, P: kit.P, VP, logo, fx, words,
+      W: PA.w, H: PA.h, t, u, d: (sc.origEnd ?? sc.end) - o0, k: SKIT || kit, P: kit.P, VP, logo, fx, words,
+      figure: skin && skin.figure, renderOpts: skin && skin.render, nameCard: skin && skin.nameCard, shotDefaults: skin && skin.shot, skin,
       at: w => { const g = findWord(w instanceof RegExp ? w : new RegExp('^' + w, 'i'), o0); return g == null ? 0 : g - o0; },
       cam(z = 1, cx = PA.w / 2, cy = PA.h / 2, rot = 0) { ctx.translate(PA.w / 2, PA.h / 2); ctx.rotate(rot); ctx.scale(z, z); ctx.translate(-cx, -cy); },
       // the voice drives the characters: a mouth that opens on every spoken syllable, eyes that blink
@@ -655,8 +687,8 @@ export async function createRenderer(project) {
     t = fz ? fz.t : finish ? finish.time(t) : t;
     const i = Math.max(0, scenes.findLastIndex(s => t >= s.start));
     const sc = scenes[i], prev = scenes[i - 1];
-    const type = sc.trans || (CIN ? CINEMA_TRANS : DEFAULT_TRANS);
-    const two = !OTTOMAN_OWN.includes(type) && (OWN_TRANSITIONS[type] || TRANSITIONS[type]);
+    const type = sc.trans || (CIN ? (skin && skin.trans) || CINEMA_TRANS : DEFAULT_TRANS);
+    const two = !OTTOMAN_OWN.includes(type) && ((skin && skin.transitions && skin.transitions[type]) || OWN_TRANSITIONS[type] || TRANSITIONS[type]);
     const kTrans = prev ? (t - sc.start) / transLen(sc, two) : 1;
 
     const ctx = paintCv.getContext('2d'); ctx.save(); ctx.clearRect(0, 0, PA.w, PA.h);
@@ -686,7 +718,7 @@ export async function createRenderer(project) {
     if (creases) { ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = 0.7; ctx.drawImage(creases, 0, 0); ctx.restore(); }
     if (fz) main.filter = FREEZE_FILTER;
     main.drawImage(paintCv, PA.x, PA.y); main.filter = 'none';
-    if (CIN) cin.frameOver(main, logo);
+    if (CIN) ((skin && skin.layout && skin.layout.frameOver) || cin.frameOver)(main, logo, t);
     else {
       // slim gold + ink rules, tape at the top corners (the plate is taped to the board)
       for (const [o, c, lw] of [[-6, kit.P.gold, 4], [-1, VP.ink, 1.5]]) { main.strokeStyle = c; main.lineWidth = lw; main.strokeRect(PA.x + o, PA.y + o, PA.w - 2 * o, PA.h - 2 * o); }
@@ -695,11 +727,11 @@ export async function createRenderer(project) {
     if (sc.over) { main.save(); main.translate(PA.x, PA.y); sc.over(main, t - sc.start, { W: PA.w, H: PA.h, k: kit, P: kit.P, VP, v: vox }); main.restore(); }
 
     t = rt;
-    const L = CIN ? cin : { sourceTag, headerTag, captions, outroText, progress };
+    const L = { ...(CIN ? cin : { sourceTag, headerTag, captions, outroText, progress }), ...((skin && skin.layout) || {}) };
     L.sourceTag(main, sc.source, (t - sc.start) / 0.3);
-    if (fz) freezeLabel(main, PA, fz, t, HOOK_THEME);
+    if (fz) freezeLabel(main, PA, fz, t, HT);
     L.headerTag(main, sc.num, sc.title, prev && prev.title !== sc.title ? (t - sc.start) / 0.5 : 1);
-    hookCard(main, meta.hook, t, hookEnd, CIN ? { x: 40, y: 150, w: 1000, h: 1180 } : PA, HOOK_THEME);
+    hookCard(main, meta.hook, t, hookEnd, (skin && skin.hookBox) || (CIN ? { x: 40, y: 150, w: 1000, h: 1180 } : PA), HT);
     const spoke = L.captions(main, lines, t);
     if (!spoke && meta.outro && t >= meta.outro.at) L.outroText(main, meta.outro.text, t - meta.outro.at);
     L.progress(main, t / meta.duration, t, CIN ? brand.handle : undefined);

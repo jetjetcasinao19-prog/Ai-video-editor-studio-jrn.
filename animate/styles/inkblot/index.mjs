@@ -61,10 +61,11 @@ export async function createRenderer(project) {
   const TO = { ink: kit.P.ink, paper: kit.P.card, accent: kit.P.red, gold: kit.P.ochre, colors: [kit.P.ink, kit.P.red, kit.P.card, kit.P.redDark, kit.P.paperDark], seed: meta.seed || 9 };
 
   function drawScene(ctx, sc, t) {
-    const u = t - sc.start;
+    // sc.origin: a cut-in (a new framing of the same moment) keeps its scene's clock
+    const o0 = sc.origin ?? sc.start, u = t - o0;
     const S = {
-      W: PA.w, H: PA.h, t, u, d: sc.end - sc.start, k: kit, P: kit.P, logo, i: sc.i, fx,
-      at: w => { const g = findWord(w instanceof RegExp ? w : new RegExp('^' + w, 'i'), sc.start); return g == null ? 0 : g - sc.start; },
+      W: PA.w, H: PA.h, t, u, d: sc.end - o0, k: kit, P: kit.P, logo, i: sc.i, fx,
+      at: w => { const g = findWord(w instanceof RegExp ? w : new RegExp('^' + w, 'i'), o0); return g == null ? 0 : g - o0; },
       cam(z = 1, cx = PA.w / 2, cy = PA.h / 2, rot = 0) { ctx.translate(PA.w / 2, PA.h / 2); ctx.rotate(rot); ctx.scale(z, z); ctx.translate(-cx, -cy); },
     };
     ctx.save();

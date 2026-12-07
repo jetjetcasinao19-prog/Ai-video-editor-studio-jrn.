@@ -9,7 +9,9 @@ cues.json (written by lib/engine.mjs):
   sfx       [{t, type, gain, pitch}]
   out       output .wav (voice + score + effects, ducked and loudness-normalised)
 
-Scores: music.kit = 'ottoman' (default), 'mind' (INKBLOT: music box, felt
+Scores: music.kit = 'toon' (2.5D STICKMAN CARTOON: tuba oom-pah, pizzicato,
+marimba, woodblock, whistle; music.scale = major | mixolydian | minor | dorian),
+'ottoman' (default), 'mind' (INKBLOT: music box, felt
 piano, low strings, ticking clock, heartbeat; music.scale = minor | dorian |
 harmonic | major | lydian) or 'vox' (OTTOMAN VOX: an explainer pulse — kick,
 sub bass, ticking clicks, felt piano — played with kanun, oud and ney in a maqam).
@@ -430,9 +432,139 @@ def score_vox(cfg, dur):
     return left[:L], right[:L]
 
 
+
+# ---------- 'toon' kit (2.5D STICKMAN CARTOON style): a bouncy cartoon score.
+# Tuba "oom" on 1 and 3, a pizzicato "pah" chord on 2 and 4, a marimba line in
+# 8ths, a woodblock tick, a whistled tune in the light parts, a shaker in the
+# fast ones; sad = slow pizzicato and a low clarinet-ish reed, tense = a sneaky
+# staccato bass walk. Major key by default (music.scale = major | mixolydian |
+# minor | dorian). Moods: intro, groove, sad, tense, drive, triumph, end.
+# Select with music.kit = 'toon'. ----------
+TOON_PROG = [0, 3, 4, 0, 0, 5, 3, 4]  # I – IV – V – I, I – vi – IV – V
+
+
+def marimba(freq, dur=0.5):
+    t = np.arange(int(dur * SR)) / SR
+    s = np.sin(2 * np.pi * freq * t) * np.exp(-t * 9) + 0.35 * np.sin(2 * np.pi * freq * 3.98 * t) * np.exp(-t * 28)
+    return s * np.clip(t / 0.002, 0, 1) * 0.6
+
+
+def tuba(freq, dur=0.32):
+    t = np.arange(int(dur * SR)) / SR
+    s = np.sin(2 * np.pi * freq * t) + 0.5 * np.sin(4 * np.pi * freq * t) + 0.22 * np.sin(6 * np.pi * freq * t)
+    return s * np.clip(t / 0.02, 0, 1) * np.exp(-t * 5) * np.clip((dur - t) / 0.04, 0, 1) * 0.42
+
+
+def whistle(freq, dur=0.4):
+    t = np.arange(int(dur * SR)) / SR
+    vib = 1 + 0.012 * np.sin(2 * np.pi * 5.5 * t) * np.clip(t / 0.15, 0, 1)
+    s = np.sin(2 * np.pi * np.cumsum(freq * vib) / SR) + bandnoise(len(t), freq * 0.9, freq * 1.2) * 0.05
+    return s * np.clip(t / 0.03, 0, 1) * np.clip((dur - t) / 0.06, 0, 1) * 0.3
+
+
+def woodblock(high=True):
+    t = np.arange(int(0.08 * SR)) / SR
+    f = 1250 if high else 880
+    return (np.sin(2 * np.pi * f * t) + 0.4 * np.sin(2 * np.pi * f * 2.7 * t)) * np.exp(-t * 70) * 0.6
+
+
+def shaker():
+    n = int(0.07 * SR); t = np.arange(n) / SR
+    return bandnoise(n, 5000, 12000) * np.sin(np.pi * t / t[-1]) ** 2 * 0.35
+
+
+def reed(freq, dur):
+    t = np.arange(int(dur * SR)) / SR
+    s = sum(np.sin(2 * np.pi * freq * k * t) / k for k in (1, 3, 5, 7))
+    return s * np.clip(t / 0.06, 0, 1) * np.clip((dur - t) / 0.12, 0, 1) * 0.22
+
+
+TOON_TUNE = [0, 2, 4, None, 4, 5, 4, 2, 0, None, 2, 4, 2, 0, -1, None]  # 8ths over two bars
+
+
+def score_toon(cfg, dur):
+    L = int(dur * SR)
+    left = np.zeros(L + SR * 4); right = np.zeros(L + SR * 4)
+    root = NOTE.get(cfg.get('root', 'F'), 349.23) / 2  # F3
+    scale = SCALES.get(cfg.get('scale', 'major'), SCALES['major'])
+    beat = 60 / cfg.get('bpm', 118); e8 = beat / 2
+    cache = {}
+
+    def add(sig, t, g=1.0, pan=0.0):
+        t = t + HUM.normal(0, 0.003); g = g * (1 + HUM.normal(0, 0.07))
+        i = int(t * SR)
+        if i < 0 or i >= len(left): return
+        s = sig[:len(left) - i] * g
+        left[i:i + len(s)] += s * (1 - max(0, pan)); right[i:i + len(s)] += s * (1 + min(0, pan))
+
+    def get(name, f, d=None):
+        k = (name, round(f, 2), d)
+        if k not in cache:
+            cache[k] = {'pizz': lambda: ks_string(f, d or 0.35, 0.7, 0.985), 'marimba': lambda: marimba(f, d or 0.5), 'tuba': lambda: tuba(f, d or 0.32),
+                        'whistle': lambda: whistle(f, d or 0.4), 'reed': lambda: reed(f, d or 1.0), 'piano': lambda: piano(f, d or 1.2)}[name]()
+        return cache[k]
+
+    F = lambda deg, octv=0: degree_freq(root, scale, deg, octv)
+    wb, wl, sh, kk = woodblock(True), woodblock(False), shaker(), kick(0.25)
+    for sec in cfg.get('sections', []):
+        a, b, mood = sec['from'], sec['to'], sec['mood']
+        bar = int(a / (beat * 4)); t = bar * beat * 4
+        while t < b:
+            ch = TOON_PROG[bar % len(TOON_PROG)]
+            for k8 in range(8):
+                tt = t + k8 * e8
+                if tt < a or tt >= b: continue
+                on = k8 % 2 == 0; bt = k8 // 2
+                if mood in ('groove', 'drive', 'triumph', 'intro'):
+                    if on and bt in (0, 2): add(get('tuba', F(ch if bt == 0 else ch + 4, -1)), tt, 0.7 if mood != 'intro' else 0.45, -0.1)
+                    if on and bt in (1, 3):
+                        for j, dg in enumerate((ch, ch + 2, ch + 4)): add(get('pizz', F(dg, 0), 0.3), tt + j * 0.006, 0.26, (j - 1) * 0.4)
+                    if mood != 'intro': add(get('marimba', F(ch + (0, 2, 4, 2, 4, 7, 4, 2)[k8], 1)), tt, 0.24 if mood == 'groove' else 0.28, 0.35 if k8 % 2 else -0.2)
+                    add(wb if on else wl, tt, 0.12 if mood == 'groove' else 0.16, 0.5)
+                    if mood in ('drive', 'triumph'):
+                        add(sh, tt + e8 / 2, 0.18, -0.45)
+                        if on and bt in (0, 2): add(kk, tt, 0.45)
+                    if mood in ('groove', 'triumph') and (bar % 4) in (0, 1):
+                        n = TOON_TUNE[(bar % 2) * 8 + k8]
+                        if n is not None: add(get('whistle', F(n, 2), round(e8 * 0.95, 3)), tt, 0.2, 0.15)
+                elif mood == 'sad':
+                    if on and bt in (0, 2): add(get('pizz', F(ch, -1), 0.6), tt, 0.3)
+                    if k8 == 0: add(get('reed', F(ch + 2, 0), round(beat * 3.6, 3)), tt, 0.32, 0.1)
+                    if k8 in (3, 7): add(get('marimba', F(ch + 4, 1), 0.8), tt, 0.14, 0.3)
+                elif mood == 'tense':  # tiptoe: a staccato walking bass and woodblock ticks
+                    walk = (0, 1, 2, 3, 4, 3, 2, 1)[k8]
+                    add(get('pizz', F(ch + walk, -1), 0.18), tt, 0.38, -0.2)
+                    if on: add(wl, tt, 0.14, 0.45)
+            t += beat * 4; bar += 1
+        if mood == 'end':  # the button: a rising marimba run into a big pizzicato + tuba chord
+            for j, dg in enumerate((0, 2, 4, 7)): add(get('marimba', F(dg, 1)), a + j * 0.07, 0.3, (j - 1.5) * 0.3)
+            for j, dg in enumerate((0, 2, 4, 7)): add(get('pizz', F(dg, 0), 0.8), a + 0.3 + j * 0.008, 0.32, (j - 1.5) * 0.3)
+            add(get('tuba', F(0, -1), 0.8), a + 0.3, 0.8)
+            add(kk, a + 0.3, 0.7)
+    return left[:L], right[:L]
+
 # ---------- sound effects ----------
 def sfx_signal(kind, pitch=1.0):
     t = lambda d: np.arange(int(d * SR)) / SR
+    # --- cartoon kit (2.5D STICKMAN CARTOON) ---
+    if kind == 'boing':  # a spring: a twangy tone whose pitch wobbles and settles
+        tt = t(0.7); f = 180 * pitch * (1 + 0.45 * np.sin(2 * np.pi * 9 * tt) * np.exp(-tt * 5)) * (1 + 0.6 * np.exp(-tt * 12))
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        return (np.sin(ph) + 0.35 * np.sin(2 * ph) + 0.15 * np.sin(3 * ph)) * np.exp(-tt * 4.5) * 0.55
+    if kind in ('slideup', 'slidedown'):  # a slide whistle
+        tt = t(0.55); k = tt / tt[-1]; k = k if kind == 'slideup' else 1 - k
+        f = (500 + 1300 * k ** 1.3) * pitch * (1 + 0.012 * np.sin(2 * np.pi * 6 * tt))
+        return (np.sin(2 * np.pi * np.cumsum(f) / SR) + bandnoise(len(tt), 1500, 4000) * 0.04) * np.sin(np.pi * tt / tt[-1]) ** 0.6 * 0.4
+    if kind == 'honk':  # a bicycle horn
+        tt = t(0.28); f = 420 * pitch
+        sq = np.sign(np.sin(2 * np.pi * f * tt)) * 0.5 + np.sin(2 * np.pi * f * 2.01 * tt) * 0.3
+        return lowpass(sq, 2600) * np.clip(tt / 0.01, 0, 1) * np.clip((tt[-1] - tt) / 0.05, 0, 1) * 0.6
+    if kind == 'squeak':  # a rubber squeak (bubble wrap, a toy)
+        tt = t(0.16); f = (1400 + 900 * np.sin(np.pi * tt / tt[-1])) * pitch
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * tt / tt[-1]) * 0.35
+    if kind == 'zip':  # a fast cartoon zip-past
+        tt = t(0.22); f = (2400 - 1800 * tt / tt[-1]) * pitch
+        return (np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.3 + bandnoise(len(tt), 2000, 8000) * 0.4) * np.sin(np.pi * tt / tt[-1])
     if kind == 'pop':
         tt = t(0.09); f = 900 * pitch * np.exp(-tt * 25) + 300
         return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 60) + bandnoise(len(tt), 2000, 9000) * np.exp(-tt * 120) * 0.6
@@ -931,14 +1063,15 @@ def main(path):
     voice = load_voice(cue['voice'], dur)
     mind = (cue.get('music') or {}).get('kit') == 'mind'
     vox = (cue.get('music') or {}).get('kit') == 'vox'
+    toonk = (cue.get('music') or {}).get('kit') == 'toon'
     space = cue.get('space') or {}  # optional: {reverb: seconds, wet, sfxWet, bed}
     if space.get('polish', True): voice = polish_voice(voice)
     n = int(dur * SR)
     L = np.zeros(n); R = np.zeros(n)
     if cue.get('music'):
-        ml, mr = (score_mind if mind else score_vox if vox else score)(cue['music'], dur)
+        ml, mr = (score_mind if mind else score_vox if vox else score_toon if toonk else score)(cue['music'], dur)
         # the score lives in a room: an intimate one for the mind kit, a hall for Ottoman
-        ml, mr = reverb(ml, mr, space.get('reverb', 1.5 if mind else 1.7 if vox else 2.3), space.get('wet', 0.28 if mind else 0.24 if vox else 0.33), 0.55 if mind else 0.4, 21)
+        ml, mr = reverb(ml, mr, space.get('reverb', 1.5 if mind else 1.1 if toonk else 1.7 if vox else 2.3), space.get('wet', 0.28 if mind else 0.16 if toonk else 0.24 if vox else 0.33), 0.55 if mind else 0.4, 21)
         # duck the score under the voice
         win = int(0.02 * SR)
         rms = np.sqrt(np.maximum(boxavg(voice ** 2, win), 0))

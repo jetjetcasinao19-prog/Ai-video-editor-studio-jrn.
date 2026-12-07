@@ -321,7 +321,9 @@ export function headline(ctx, text, x, y, size, o = {}) {
         if (tk.accent) highlight(ctx, xx - 8, yy - size * 0.42, tk.ww + 16, size * 0.86, clamp((u - at - n * st - 0.12) / 0.22), o.hi || VP.hi, n, o.hiBlend);
         const e = ease.outBack(p);
         ctx.save(); ctx.translate(xx + tk.ww / 2, yy + (1 - e) * size * 0.35); ctx.scale(lerp(0.7, 1, e), lerp(0.7, 1, e)); ctx.globalAlpha *= clamp(p * 2.5);
-        ctx.textAlign = 'center'; ctx.fillStyle = tk.accent && o.accentColor ? o.accentColor : (o.color || VP.ink); ctx.fillText(tk.w, 0, 0);
+        ctx.textAlign = 'center';
+        if (o.stroke) { ctx.lineJoin = 'round'; ctx.lineWidth = size * (o.strokeW ?? 0.16); ctx.strokeStyle = o.stroke; ctx.strokeText(tk.w, 0, 0); }
+        ctx.fillStyle = tk.accent && o.accentColor ? o.accentColor : (o.color || VP.ink); ctx.fillText(tk.w, 0, 0);
         ctx.restore();
       }
       xx += tk.ww + space;

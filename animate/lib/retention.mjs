@@ -77,7 +77,8 @@ export function hookCard(ctx, hook, t, until, area, theme) {
   if (hook.label) {
     ctx.font = theme.font(46);
     const lw = ctx.measureText(hook.label).width + 60;
-    ctx.fillStyle = theme.bandEdge; ctx.beginPath(); ctx.roundRect(-lw / 2, -bandH / 2 - 44, lw, 64, 32); ctx.fill();
+    ctx.fillStyle = theme.chip || theme.bandEdge; ctx.beginPath(); ctx.roundRect(-lw / 2, -bandH / 2 - 44, lw, 64, 32); ctx.fill();
+    if (theme.chipEdge) { ctx.lineWidth = 5; ctx.strokeStyle = theme.chipEdge; ctx.stroke(); }
     ctx.fillStyle = theme.label || theme.band; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(hook.label, 0, -bandH / 2 - 10);
   }
@@ -89,7 +90,7 @@ export function hookCard(ctx, hook, t, until, area, theme) {
     let x = -total / 2;
     for (const tk of line) {
       const ww = ctx.measureText(tk.w).width;
-      if (theme.stroke) { ctx.lineWidth = size * 0.12; ctx.strokeStyle = theme.stroke; ctx.strokeText(tk.w, x, y); }
+      if (theme.stroke) { ctx.lineWidth = size * (theme.strokeW ?? 0.12); ctx.strokeStyle = theme.stroke; ctx.strokeText(tk.w, x, y); }
       ctx.fillStyle = tk.accent ? theme.accent : theme.fill; ctx.fillText(tk.w, x, y);
       x += ww + space;
     }

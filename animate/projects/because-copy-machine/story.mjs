@@ -9,7 +9,7 @@ export const meta = {
   slug: 'because-copy-machine-inkblot',
   style: 'inkblot',
   width: 1080, height: 1920, fps: 30,
-  duration: 63.8,
+  duration: 46.4, // 30–59 s rule: cut from 63.8 s (Dec 2026) — tighter pauses, two lines dropped, a loop ending
   voice: 'voice.mp3',
   seed: 33,
   captionChars: 18, // one big caption line at a time
@@ -17,7 +17,6 @@ export const meta = {
   hook: { text: "One word makes people say *YES*" },
   caseLine: 'THE MIND FILES  ·  CASE No. 1978  ·  CONFIDENTIAL',
   brandKit: 'mindtrace', // MindTrace (brand/mindtrace/): logo, handle, tagline, outro text
-  outro: { at: 61.3 },
 };
 
 // ---- the cast ----
@@ -64,7 +63,7 @@ function threeBars(ctx, S, u, k3, labels = true) {
 }
 
 export const scenes = [
-  { // 0.0 "One word makes people say yes, and it's not please."
+  { // 0 "One word makes people say yes, and it's not please."
     start: 0, title: 'One Word',
     draw(ctx, u, S) {
       const { k, P, W, H } = S, yes = S.at('yes'), pl = S.at('please');
@@ -90,8 +89,8 @@ export const scenes = [
       }
     },
   },
-  { // 5.3 "In 1978, psychologist Ellen Langer tested it at a busy copy machine."
-    start: 5.2, title: 'The Copy Machine', trans: 'bleed',
+  { // 4.49 "In 1978, psychologist Ellen Langer tested it at a busy copy machine."
+    start: 4.39, title: 'The Copy Machine', trans: 'bleed',
     draw(ctx, u, S) {
       const { k, P, W } = S, yr = S.at('1978'), el = S.at('Ellen'), cm = S.at('copy');
       S.cam(lerp(1.0, 1.1, tween(u, 0, 4.8)), W / 2, 620);
@@ -107,24 +106,8 @@ export const scenes = [
       k.penCircle(ctx, 560, 680, 230, 170, tween(u, cm, cm + 0.5), P.red, 6);
     },
   },
-  { // 11.0 "Strangers asked to cut in line, three different ways."
-    start: 10.92, title: 'Cutting in Line',
-    draw(ctx, u, S) {
-      const { k, P, W } = S, cut = S.at('cut'), th = S.at('three');
-      S.cam(1.04, W / 2, 620);
-      queueScene(ctx, S, u, { mood: u > cut ? ['worry', 'worry', 'calm', 'calm'] : null, lookBack: u > cut });
-      const walk = tween(u, 0.1, cut + 0.3);
-      k.figure(ctx, lerp(-80, 165, walk), 1050, { ...STRANGER, s: 1.05, face: 1, walk: walk < 1 ? u * 1.6 : 0, look: [1, 0], mood: 'smile', armR: [0.6, 1.3], holdR: c => k.pages(c, 0, 10, 4, 0.5) });
-      ['I', 'II', 'III'].forEach((r, i) => {
-        const p = pop(u, th + i * 0.18, 0.3); if (!p) return;
-        ctx.save(); ctx.translate(250 + i * 220, 260); ctx.scale(p, p);
-        k.rect(ctx, -80, -90, 160, 180, P.ink, null, 0, 8); k.text(ctx, r, 0, 6, 90, { font: 'display', color: P.paperLight });
-        ctx.restore();
-      });
-    },
-  },
-  { // 15.4 "First, I have five pages, may I use the copy machine?"
-    start: 15.28, title: 'I: No Reason', trans: 'cut',
+  { // 9.92 "First, I have five pages, may I use the copy machine?"
+    start: 9.8, title: 'I: No Reason', trans: 'cut',
     draw(ctx, u, S) {
       const { k, P, W } = S, fv = S.at('five'), may = S.at('may');
       S.cam(1.12, 440, 640);
@@ -133,8 +116,8 @@ export const scenes = [
       says(ctx, k, P, 470, 300, 620, 170, null, 'May I use the copy machine?', tween(u, may - 0.4, may + 0.6, ease.linear), -230);
     },
   },
-  { // 19.6 "60% said yes."
-    start: 19.5, title: '60% Said Yes', trans: 'fold',
+  { // 13.43 "60% said yes."
+    start: 13.33, title: '60% Said Yes', trans: 'fold',
     draw(ctx, u, S) {
       const { k, P, W } = S, n = S.at('60');
       plate(ctx, S, { alpha: 0.06, seed: 60 });
@@ -145,8 +128,8 @@ export const scenes = [
       k.text(ctx, 'said yes', W / 2, 990, 44, {});
     },
   },
-  { // 21.9 "Second, because I'm in a rush?"
-    start: 21.8, title: 'II: A Real Reason', trans: 'cut',
+  { // 15.33 "Second, because I'm in a rush?"
+    start: 15.23, title: 'II: A Real Reason', trans: 'cut',
     draw(ctx, u, S) {
       const { k, P, W } = S, bc = S.at('because'), rs = S.at('rush');
       S.cam(1.12, 440, 640 + shake(u, rs, 4, 0.4));
@@ -158,8 +141,8 @@ export const scenes = [
       says(ctx, k, P, 470, 290, 600, 190, '…BECAUSE', "I'm in a rush?", tween(u, bc - 0.3, rs + 0.3, ease.linear), -250);
     },
   },
-  { // 24.9 "94% said yes."
-    start: 24.8, title: '94% Said Yes', trans: 'fold',
+  { // 17.64 "94% said yes."
+    start: 17.54, title: '94% Said Yes', trans: 'fold',
     draw(ctx, u, S) {
       const { k, P, W } = S, n = S.at('94');
       plate(ctx, S, { alpha: 0.06, seed: 61 });
@@ -170,8 +153,8 @@ export const scenes = [
       k.text(ctx, 'said yes', W / 2, 990, 44, {});
     },
   },
-  { // 27.5 "Third, because I have to make copies?"
-    start: 27.42, title: 'III: A Fake Reason', trans: 'cut',
+  { // 19.83 "Third, because I have to make copies?"
+    start: 19.75, title: 'III: A Fake Reason', trans: 'cut',
     draw(ctx, u, S) {
       const { k, P, W } = S, bc = S.at('because'), cp = S.at('copies');
       S.cam(1.12, 440, 640);
@@ -181,8 +164,8 @@ export const scenes = [
       k.stamp(ctx, 'FAKE REASON', 680, 500, 50, tween(u, cp + 0.3, cp + 0.5), 0.12);
     },
   },
-  { // 30.8 "Of course you do. It's a copy machine."
-    start: 30.66, title: 'Of Course You Do', trans: 'blink',
+  { // 22.43 "Of course you do. It's a copy machine."
+    start: 22.29, title: 'Of Course You Do', trans: 'blink',
     draw(ctx, u, S) {
       const { k, P, W } = S, oc = S.at('course'), cm = S.at('copy');
       office(ctx, S);
@@ -194,8 +177,8 @@ export const scenes = [
       k.scrawl(ctx, '…', 760, 360, 90, tween(u, oc + 0.2, oc + 0.5));
     },
   },
-  { // 34.4 "Still, 93% said yes."
-    start: 33.32, title: 'Still, 93% Said Yes', trans: 'fold',
+  { // 25.54 "Still, 93% said yes."
+    start: 24.66, title: 'Still, 93% Said Yes', trans: 'fold',
     draw(ctx, u, S) {
       const { k, P, W } = S, st = S.at('Still'), n = S.at('93');
       plate(ctx, S, { alpha: 0.05, seed: 70 });
@@ -205,8 +188,8 @@ export const scenes = [
       k.scrawl(ctx, 'the same!', 640, 170, 70, tween(u, n + 0.6, n + 1.1), { rot: -0.06 });
     },
   },
-  { // 37.06 "Here's the trick. Your brain runs on autopilot."
-    start: 36.96, title: 'Autopilot', trans: 'bleed',
+  { // 27.5 "Your brain runs on autopilot."
+    start: 27.5, title: 'Autopilot', trans: 'bleed',
     draw(ctx, u, S) {
       const { k, P, W } = S, ap = S.at('autopilot');
       plate(ctx, S, { alpha: 0.12, seed: 81, w: 900, h: 760, y: 420 });
@@ -215,11 +198,10 @@ export const scenes = [
       // a little plane circles the head, towing AUTOPILOT: ON
       const a = S.t * 0.9, show = tween(u, ap - 0.6, ap);
       if (show > 0) { ctx.save(); ctx.globalAlpha = show; k.plane(ctx, 640 + Math.cos(a) * 50, 190 + Math.sin(a * 2) * 26, 1.35, S.t, 'AUTOPILOT: ON'); ctx.restore(); }
-      k.stamp(ctx, 'THE TRICK', 220, 470, 40, tween(u, 0.1, 0.3), -0.1);
     },
   },
-  { // 41.2 "It hears because and assumes a good reason is coming, so it stops checking."
-    start: 41.1, title: 'It Hears "Because"', trans: 'fold',
+  { // 30.23 "It hears because and assumes a good reason is coming, so it stops checking."
+    start: 30.13, title: 'It Hears "Because"', trans: 'fold',
     draw(ctx, u, S) {
       const { k, P, W } = S, bc = S.at('because'), as = S.at('assumes'), sc = S.at('stops');
       study(ctx, S, { desk: false });
@@ -240,8 +222,8 @@ export const scenes = [
       for (let i = 0; i < 3; i++) { const z = tween(u, sc + 0.3 + i * 0.25, sc + 0.9 + i * 0.25); if (z > 0) k.text(ctx, 'z', 740 + i * 40, 420 - i * 50 - z * 20, 40 + i * 14, { font: 'hand', color: P.red }); }
     },
   },
-  { // 46.9 "But there's a catch."
-    start: 46.82, title: 'The Catch', trans: 'cut',
+  { // 35.43 "But there's a catch."
+    start: 35.35, title: 'The Catch', trans: 'cut',
     draw(ctx, u, S) {
       const { k, P, W } = S, ct = S.at('catch');
       plate(ctx, S, { alpha: 0.08, seed: 90 });
@@ -250,8 +232,8 @@ export const scenes = [
       k.mousetrap(ctx, W / 2, 760, 1.6, tween(u, ct, ct + 0.25), c => { c.save(); c.translate(70, -46); c.rotate(-0.08); k.rect(c, -66, -26, 132, 52, P.paperLight, P.ink, 3, 4); k.text(c, 'BECAUSE', 0, 2, 26, { font: 'serif', color: P.red }); c.restore(); });
     },
   },
-  { // 48.4 "For 20 pages, the empty because did nothing."
-    start: 48.3, title: 'For 20 Pages', trans: 'fold',
+  { // 36.64 "For 20 pages, the empty because did nothing."
+    start: 36.54, title: 'For 20 Pages', trans: 'fold',
     draw(ctx, u, S) {
       const { k, P, W } = S, tw = S.at('20'), nt = S.at('nothing');
       plate(ctx, S, { alpha: 0.06, seed: 92 });
@@ -264,8 +246,8 @@ export const scenes = [
       k.penLine(ctx, [[380 + 80 - 50, 700], [380 + 400 + 50, 700]], tween(u, nt + 0.2, nt + 0.6), P.red, 6);
     },
   },
-  { // 53.0 "Small favor? Say because."
-    start: 52.9, title: 'Small Favor?', trans: 'blink',
+  { // 40.75 "Small favor? Say because."
+    start: 40.65, title: 'Small Favor?', trans: 'blink',
     draw(ctx, u, S) {
       const { k, P, W } = S, sm = S.at('Small'), bc = S.at('because');
       plate(ctx, S, { alpha: 0.1, seed: 95 });
@@ -276,8 +258,8 @@ export const scenes = [
       k.stamp(ctx, 'YES', 720, 330, 80, tween(u, bc + 0.5, bc + 0.7), 0.12);
     },
   },
-  { // 56.0 "Big favor? Bring a real reason."
-    start: 55.85, title: 'Big Favor?', trans: 'cut',
+  { // 43.24 "Big favor? Bring a real reason."
+    start: 43.09, title: 'Big Favor?', trans: 'cut',
     draw(ctx, u, S) {
       const { k, P, W } = S, rr = S.at('real'), re = S.at('reason');
       plate(ctx, S, { alpha: 0.1, seed: 97 });
@@ -288,93 +270,91 @@ export const scenes = [
       k.scrawl(ctx, 'real reason', 520, 300, 64, tween(u, re, re + 0.4));
     },
   },
-  { // 59.1 "Follow for more mind tricks."  → the case-file cover
-    start: 58.95, title: 'More Mind Tricks', trans: 'cut',
-    draw(ctx, u, S) {
-      const { k, P, W } = S;
-      ctx.save();
-      plate(ctx, S, { alpha: 0.1, seed: 97 });
-      k.pages(ctx, 170, 980, 30, 1.0, { gap: 16 });
-      k.padlock(ctx, 620, 720, 1.9, 1);
-      ctx.restore();
-      inkReveal(ctx, S, tween(u, 0.05, 0.75, ease.linear), c => caseCover(c, S, u - 0.05, { handle: meta.brand.handle, caseNo: '1978', tagline: meta.brand.tagline }));
-    },
-  },
+  // 45.4 — the loop: the case file closes on its opening picture, so the replay runs straight on
+  // ("…Bring a real reason." → "One word makes people say yes…")
+  { start: 45.42, title: 'One Word', trans: 'fold', draw(ctx, u, S) { const S0 = Object.create(S); S0.at = () => 1e9; scenes[0].draw(ctx, 0, S0); } },
 ];
+
+// Fast pacing (a new picture every 1.5–2.5 s): cut-ins — the same moment framed closer, on a
+// word. A cut-in keeps its scene's clock (`origin`), so everything in the scene stays in sync.
+function cutIn(title, at, cam) {
+  const sc = scenes.find(s => s.title === title);
+  return { start: at, origin: sc.start, title, trans: 'cut', draw(ctx, u, S) { const S2 = Object.create(S); S2.cam = () => S.cam(...cam); sc.draw(ctx, u, S2); } };
+}
+scenes.push(
+  cutIn('One Word', 1.78, [1.35, 640, 620]),            // "yes" — the YES stamp
+  cutIn('One Word', 2.95, [1.55, 300, 560]),            // "please" — typed, crossed out
+  cutIn('The Copy Machine', 6.45, [1.45, 260, 640]),    // "Ellen Langer"
+  cutIn('The Copy Machine', 8.55, [1.35, 560, 760]),    // "copy machine"
+  cutIn('It Hears "Because"', 31.85, [1.4, 330, 560]),  // "assumes" — APPROVED
+  cutIn('It Hears "Because"', 34.3, [1.45, 690, 640]),  // "stops checking" — the guard dozes off
+);
+scenes.sort((a, b) => a.start - b.start);
 
 export const sfx = [
   { t: 0.05, type: 'typewriter', gain: 0.4 },
   { t: 0.3, type: 'stamp', gain: 0.4 },
   { t: 1.9, type: 'stamp', gain: 0.9 },
-  { t: 3.3, type: 'typewriter', gain: 0.4 },
-  { t: 3.9, type: 'pen', gain: 0.55 },
-  { t: 5.2, type: 'splat', gain: 0.7 },
-  { t: 5.5, type: 'tick', gain: 0.3 },
-  { t: 5.45, type: 'stamp', gain: 0.75 },
-  { t: 7.4, type: 'pen', gain: 0.45 },
-  { t: 9.5, type: 'pen', gain: 0.45 },
-  { t: 10.92, type: 'fold', gain: 0.45 },
-  { t: 12.2, type: 'slide', gain: 0.4 },
-  { t: 12.9, type: 'pop', gain: 0.5, pitch: 1.0 },
-  { t: 13.1, type: 'pop', gain: 0.5, pitch: 1.2 },
-  { t: 13.25, type: 'pop', gain: 0.5, pitch: 1.4 },
-  { t: 15.28, type: 'whoosh', gain: 0.4 },
-  { t: 17.8, type: 'typewriter', gain: 0.4 },
-  { t: 19.5, type: 'fold', gain: 0.45 },
-  { t: 19.7, type: 'riser', gain: 0.35 },
-  { t: 20.4, type: 'chime', gain: 0.4 },
-  { t: 21.8, type: 'whoosh', gain: 0.45 },
-  { t: 22.0, type: 'heartbeat', gain: 0.4 },
-  { t: 22.9, type: 'typewriter', gain: 0.4 },
-  { t: 24.8, type: 'fold', gain: 0.45 },
-  { t: 25.0, type: 'riser', gain: 0.35 },
-  { t: 25.7, type: 'chime', gain: 0.45, pitch: 1.2 },
-  { t: 27.42, type: 'whoosh', gain: 0.4 },
-  { t: 28.3, type: 'typewriter', gain: 0.4 },
-  { t: 30.2, type: 'stamp', gain: 0.6 },
-  { t: 30.66, type: 'blink', gain: 0.5 },
-  { t: 31.0, type: 'slide', gain: 0.35 },
-  { t: 32.2, type: 'pen', gain: 0.4 },
-  { t: 33.32, type: 'fold', gain: 0.45 },
-  { t: 34.4, type: 'riser', gain: 0.35 },
-  { t: 35.0, type: 'gong', gain: 0.4 },
-  { t: 35.4, type: 'pen', gain: 0.5 },
-  { t: 36.96, type: 'splat', gain: 0.65 },
-  { t: 37.1, type: 'stamp', gain: 0.4 },
-  { t: 39.3, type: 'wind', gain: 0.35 },
-  { t: 41.1, type: 'fold', gain: 0.45 },
-  { t: 41.5, type: 'slide', gain: 0.45 },
-  { t: 43.3, type: 'stamp', gain: 0.75 },
-  { t: 45.6, type: 'flop', gain: 0.4 },
-  { t: 46.82, type: 'typewriter', gain: 0.45 },
-  { t: 47.35, type: 'snap', gain: 0.9 },
-  { t: 48.3, type: 'fold', gain: 0.45 },
-  { t: 48.6, type: 'paper', gain: 0.45 },
-  { t: 51.5, type: 'pen', gain: 0.5 },
-  { t: 51.7, type: 'flop', gain: 0.45 },
-  { t: 52.9, type: 'blink', gain: 0.45 },
-  { t: 54.7, type: 'typewriter', gain: 0.35 },
-  { t: 55.15, type: 'stamp', gain: 0.8 },
-  { t: 55.85, type: 'whoosh', gain: 0.4 },
-  { t: 57.4, type: 'slide', gain: 0.4 },
-  { t: 57.8, type: 'clank', gain: 0.7 },
-  { t: 58.0, type: 'bell', gain: 0.35 },
-  { t: 59.0, type: 'splat', gain: 0.8 },
-  { t: 59.4, type: 'fold', gain: 0.4 },
-  { t: 60.3, type: 'stamp', gain: 0.8 },
-  { t: 61.2, type: 'moth', gain: 0.35 },
-  { t: 62.6, type: 'bell', gain: 0.3 },
+  { t: 3.03, type: 'typewriter', gain: 0.4 },
+  { t: 3.63, type: 'pen', gain: 0.55 },
+  { t: 4.39, type: 'splat', gain: 0.7 },
+  { t: 4.69, type: 'tick', gain: 0.3 },
+  { t: 4.64, type: 'stamp', gain: 0.75 },
+  { t: 6.59, type: 'pen', gain: 0.45 },
+  { t: 8.69, type: 'pen', gain: 0.45 },
+  { t: 9.8, type: 'whoosh', gain: 0.4 },
+  { t: 12.03, type: 'typewriter', gain: 0.4 },
+  { t: 13.33, type: 'fold', gain: 0.45 },
+  { t: 13.53, type: 'riser', gain: 0.35 },
+  { t: 14.23, type: 'chime', gain: 0.4 },
+  { t: 15.23, type: 'whoosh', gain: 0.45 },
+  { t: 15.43, type: 'heartbeat', gain: 0.4 },
+  { t: 16, type: 'typewriter', gain: 0.4 },
+  { t: 17.54, type: 'fold', gain: 0.45 },
+  { t: 17.74, type: 'riser', gain: 0.35 },
+  { t: 18.44, type: 'chime', gain: 0.45, pitch: 1.2 },
+  { t: 19.75, type: 'whoosh', gain: 0.4 },
+  { t: 20.34, type: 'typewriter', gain: 0.4 },
+  { t: 22.21, type: 'stamp', gain: 0.6 },
+  { t: 22.29, type: 'blink', gain: 0.5 },
+  { t: 22.63, type: 'slide', gain: 0.35 },
+  { t: 23.83, type: 'pen', gain: 0.4 },
+  { t: 24.66, type: 'fold', gain: 0.45 },
+  { t: 25.54, type: 'riser', gain: 0.35 },
+  { t: 26.14, type: 'gong', gain: 0.4 },
+  { t: 26.54, type: 'pen', gain: 0.5 },
+  { t: 27.5, type: 'splat', gain: 0.65 },
+  { t: 28.57, type: 'wind', gain: 0.35 },
+  { t: 30.13, type: 'fold', gain: 0.45 },
+  { t: 30.53, type: 'slide', gain: 0.45 },
+  { t: 32.33, type: 'stamp', gain: 0.75 },
+  { t: 34.51, type: 'flop', gain: 0.4 },
+  { t: 35.35, type: 'typewriter', gain: 0.45 },
+  { t: 35.88, type: 'snap', gain: 0.9 },
+  { t: 36.54, type: 'fold', gain: 0.45 },
+  { t: 36.84, type: 'paper', gain: 0.45 },
+  { t: 39.74, type: 'pen', gain: 0.5 },
+  { t: 39.94, type: 'flop', gain: 0.45 },
+  { t: 40.65, type: 'blink', gain: 0.45 },
+  { t: 42.28, type: 'typewriter', gain: 0.35 },
+  { t: 42.73, type: 'stamp', gain: 0.8 },
+  { t: 43.09, type: 'whoosh', gain: 0.4 },
+  { t: 44.43, type: 'slide', gain: 0.4 },
+  { t: 44.83, type: 'clank', gain: 0.7 },
+  { t: 45.03, type: 'bell', gain: 0.35 },
 ];
+
+sfx.push({ t: 45.45, type: 'fold', gain: 0.4 }, { t: 45.6, type: 'typewriter', gain: 0.3 });
 
 export const music = {
   kit: 'mind', bpm: 100, root: 'D', scale: 'dorian', gain: 0.3,
   sections: [
-    { from: 0, to: 5.2, mood: 'intro' },
-    { from: 5.2, to: 15.3, mood: 'groove' },
-    { from: 15.3, to: 36.9, mood: 'drive' },
-    { from: 36.9, to: 48.3, mood: 'tense' },
-    { from: 48.3, to: 52.9, mood: 'sad' },
-    { from: 52.9, to: 58.95, mood: 'triumph' },
-    { from: 58.95, to: 63.8, mood: 'end' },
+    { from: 0, to: 4.39, mood: 'intro' },
+    { from: 4.39, to: 9.82, mood: 'groove' },
+    { from: 9.82, to: 27.5, mood: 'drive' },
+    { from: 27.5, to: 36.54, mood: 'tense' },
+    { from: 36.54, to: 40.65, mood: 'sad' },
+    { from: 40.65, to: 45.42, mood: 'triumph' },
+    { from: 45.42, to: 46.4, mood: 'intro' }, // the loop: back to the opening
   ],
 };

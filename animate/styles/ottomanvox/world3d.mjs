@@ -55,6 +55,36 @@ export const LIGHTS = {
   interior: { sky: ['#2a1e16', '#3a2a1e', '#4a3424'], ambient: [0.24, 0.2, 0.19], key: { dir: [-0.6, 0.55, 0.5], color: [0.82, 0.66, 0.48] }, fog: '#3a2818', fogD: 0.035, grade: ['#ffaa55', 0.1], tint: ['#ffb070', 0.14] },
 };
 
+// the cartoon skies of the toon mode (o.toon): bright painted gradients, cloud cover 0..1
+export const TOON_SKY = {
+  golden: { sky: ['#5f9fe0', '#f4c98e', '#f6a65e'], fog: '#f2c08a', clouds: 0.7 },
+  day: { sky: ['#3f9be8', '#93cdf4', '#e4f3fb'], fog: '#cfe7f5', clouds: 1 },
+  dusk: { sky: ['#463f92', '#e2766a', '#f8b874'], fog: '#c8807a', clouds: 0.55 },
+  night: { sky: ['#101a46', '#22337a', '#3a4c92'], fog: '#26346a', clouds: 0.35 },
+  candle: { sky: ['#2a1a10', '#3a2416', '#4a2e1a'], fog: '#3a2414' },
+  interior: { sky: ['#4a3424', '#5e4230', '#6e4e38'], fog: '#5a3e2a' },
+};
+// puffy cartoon clouds: a union of circles with an ink outline and a flat shaded belly; they sit on
+// the sky by the camera's heading, so they slide when the camera pans
+function toonClouds(c, W, H, hz, f, Fpx, t, seed, cover) {
+  const R = rng(seed + 77), yaw = Math.atan2(f[0], f[2]), n = Math.round(7 * cover), night = cover < 0.4;
+  for (let i = 0; i < n; i++) {
+    const ang = (R() - 0.5) * 2.4 + t * 0.004 * (1 + i % 3), wx = W / 2 + (ang - yaw) * Fpx * 0.9;
+    const span = 2.4 * Fpx, x = ((wx % span) + span * 1.5) % span - span * 0.25;
+    const y = hz - (0.18 + R() * 0.55) * H * 0.55, s = (0.6 + R() * 0.8) * W * 0.11;
+    if (y < -s || x < -s * 3 || x > W + s * 3) { R(); R(); R(); continue; }
+    const puffs = []; const m = 4 + Math.floor(R() * 3);
+    for (let j = 0; j < m; j++) { const px = (j - (m - 1) / 2) * s * 0.62, py = -Math.sin((j + 0.5) / m * Math.PI) * s * (0.35 + R() * 0.3); puffs.push([x + px, y + py, s * (0.42 + 0.22 * Math.sin((j + 0.5) / m * Math.PI))]); }
+    puffs.push([x, y + s * 0.12, s * 0.5]);
+    c.save();
+    c.fillStyle = '#1d1610'; for (const [a, b, r] of puffs) { c.beginPath(); c.arc(a, b, r + 3.5, 0, TAU); c.fill(); }
+    c.fillStyle = night ? '#55649a' : '#ffffff'; for (const [a, b, r] of puffs) { c.beginPath(); c.arc(a, b, r, 0, TAU); c.fill(); }
+    c.beginPath(); for (const [a, b, r] of puffs) { c.moveTo(a + r, b); c.arc(a, b, r, 0, TAU); } c.clip();
+    c.fillStyle = night ? 'rgba(20,28,70,0.35)' : 'rgba(150,180,215,0.45)'; for (const [a, b, r] of puffs) { c.beginPath(); c.arc(a + r * 0.12, b + r * 0.42, r, 0, TAU); c.fill(); }
+    c.restore();
+  }
+}
+
 // ---------- the camera ----------
 // cam: { pos:[x,y,z], target:[x,y,z], fov (vertical, degrees), roll }
 export function cameraBasis(cam) {
@@ -377,7 +407,14 @@ export function renderWorld(ctx, W, H, world, cam, o = {}) {
   const project = p => { const c = toCam(p); return c[2] > near ? [...proj(c), c[2]] : null; };
   const focus = o.focus ?? v3.len(sub(cam.target, cam.pos));
   const dof = o.dof ?? 0.6;
-  const keyDir = norm(L.key.dir), keyCol = L.key.color, amb = L.ambient, fogC = rgbOf(L.fog), fogD = o.fog ?? L.fogD;
+  // o.toon: the 2.5D STICKMAN CARTOON look (styles/toon) — flat cel-banded light, brighter shadows,
+  // saturated colours, thick ink edges, a painted cartoon sky with puffy outlined clouds, half the fog
+  const TOON = o.toon ? (o.toon === true ? {} : o.toon) : null, lname = TOON ? Object.keys(LIGHTS).find(k => LIGHTS[k] === L) : null;
+  const keyDir = norm(L.key.dir), fogC = rgbOf(TOON && TOON_SKY[lname] ? TOON_SKY[lname].fog : L.fog);
+  // toon light is cleaner: the key and fill keep only half their colour cast (no amber soup indoors)
+  const neutral = c => { const m = (c[0] + c[1] + c[2]) / 3; return c.map(x => lerp(x, m, 0.55)); };
+  const keyCol = TOON ? neutral(L.key.color).map(x => Math.max(x, 0.85)) : L.key.color;
+  const amb = TOON ? neutral(L.ambient).map(x => x * 1.35 + 0.12) : L.ambient, fogD = (o.fog ?? L.fogD) * (TOON ? 0.45 : 1);
   const flick = i => 1 + 0.06 * Math.sin(t * 13 + i * 2.1) + 0.04 * Math.sin(t * 29 + i);
 
   // layers for depth of field
@@ -389,10 +426,11 @@ export function renderWorld(ctx, W, H, world, cam, o = {}) {
   // sky (screen space, into the far layer): horizon from the camera's pitch
   const hz = H / 2 - Math.tan(Math.asin(clamp(f[1], -0.99, 0.99))) * Fpx;
   if (o.sky !== false) {
-    const [s0, s1, s2] = L.sky.map(rgbOf);
+    const [s0, s1, s2] = (TOON && TOON_SKY[lname] ? TOON_SKY[lname].sky : L.sky).map(rgbOf);
     const g = fc.createLinearGradient(0, hz - H * 0.9, 0, hz + 40);
     g.addColorStop(0, css(s0)); g.addColorStop(0.75, css(s1)); g.addColorStop(1, css(s2));
     fc.fillStyle = g; fc.fillRect(0, 0, W, H);
+    if (TOON && TOON.clouds !== false && TOON_SKY[lname] && TOON_SKY[lname].clouds) toonClouds(fc, W, H, hz, f, Fpx, t, world.seed, TOON_SKY[lname].clouds);
     if (o.stars || L === LIGHTS.night) { const R = rng(world.seed + 3); fc.fillStyle = '#fff'; for (let i = 0; i < 160; i++) { fc.globalAlpha = (0.3 + R() * 0.6) * (0.75 + 0.25 * Math.sin(t * 2 + i)); fc.fillRect(R() * W, R() * Math.max(10, hz), 2, 2); } fc.globalAlpha = 1; }
     if (o.sun) { const sp = project(add(cam.pos, mul(norm(L.key.dir), 400))); if (sp) { const sg = fc.createRadialGradient(sp[0], sp[1], 0, sp[0], sp[1], 320); sg.addColorStop(0, 'rgba(255,246,214,0.95)'); sg.addColorStop(0.12, 'rgba(255,230,170,0.75)'); sg.addColorStop(1, 'rgba(255,200,120,0)'); fc.fillStyle = sg; fc.fillRect(0, 0, W, H); } }
   }
@@ -401,7 +439,8 @@ export function renderWorld(ctx, W, H, world, cam, o = {}) {
   // shade a face colour
   const shadeOf = (fa, n, ctr, z) => {
     let lr = amb[0], lg = amb[1], lb = amb[2];
-    const nd = Math.max(0, dot(n, keyDir)) * (fa.ground ? 0.9 : 1);
+    let nd = Math.max(0, dot(n, keyDir)) * (fa.ground ? 0.9 : 1);
+    if (TOON) nd = nd > 0.42 ? 0.95 : nd > 0.12 ? 0.62 : 0.3; // three flat bands: lit, half, shadow
     lr += keyCol[0] * nd; lg += keyCol[1] * nd; lb += keyCol[2] * nd;
     world.lights.forEach((l, i) => {
       const v = sub(l.pos, ctr), dist = v3.len(v) || 1, ndl = fa.double ? Math.abs(dot(n, v)) / dist : Math.max(0, dot(n, v) / dist);
@@ -412,6 +451,7 @@ export function renderWorld(ctx, W, H, world, cam, o = {}) {
     let c = [fa.color[0] * lerp(lr, 1, e), fa.color[1] * lerp(lg, 1, e), fa.color[2] * lerp(lb, 1, e)];
     // soft tone map (keeps lamp-lit pools from blowing out)
     c = c.map(x => 255 * (1 - Math.exp(-x / 255 * 1.25)) / (1 - Math.exp(-1.25)));
+    if (TOON) { const m = (c[0] + c[1] + c[2]) / 3, k = TOON.sat ?? 1.3; c = c.map(x => m + (x - m) * k); }
     const fg = 1 - Math.exp(-fogD * Math.max(0, z - 1.5));
     return { c: mixc(c, fogC, clamp(fg * (1 - e * 0.5), 0, 0.92)), light: [lr, lg, lb], fog: fg };
   };
@@ -448,14 +488,15 @@ export function renderWorld(ctx, W, H, world, cam, o = {}) {
       ctx2.globalCompositeOperation = 'multiply'; ctx2.fillStyle = css(lc.map(x => Math.min(1, x) * 255)); ctx2.fill();
       ctx2.globalCompositeOperation = 'lighter'; const over = lc.map(x => Math.max(0, x - 1) * 120); if (over.some(x => x > 2)) { ctx2.fillStyle = css(over, 0.5); ctx2.fill(); }
       ctx2.globalCompositeOperation = 'source-over'; if (sh.fog > 0.02) { ctx2.fillStyle = css(fogC, clamp(sh.fog, 0, 0.9)); ctx2.fill(); }
-      if (fa.ink ?? world.ink) { ctx2.strokeStyle = `rgba(29,22,16,${(fa.ink ?? world.ink) * (1 - sh.fog)})`; ctx2.lineWidth = 1.4; ctx2.stroke(); }
+      const ti = TOON ? Math.max(fa.ink ?? world.ink, 0.85) : fa.ink ?? world.ink;
+      if (ti) { ctx2.strokeStyle = `rgba(29,22,16,${ti * (1 - sh.fog)})`; ctx2.lineWidth = TOON ? 2.6 : 1.4; ctx2.lineJoin = 'round'; ctx2.stroke(); }
       ctx2.restore();
       return;
     }
     ctx2.beginPath(); sc.forEach(([x, y], i) => (i ? ctx2.lineTo(x, y) : ctx2.moveTo(x, y))); ctx2.closePath();
     ctx2.fillStyle = css(sh.c); ctx2.fill();
-    const ink = fa.ink ?? world.ink;
-    if (ink > 0) { ctx2.strokeStyle = `rgba(29,22,16,${ink * (1 - sh.fog) * 0.9})`; ctx2.lineWidth = 1.3; ctx2.lineJoin = 'round'; ctx2.stroke(); }
+    const ink = TOON && !fa.ground ? Math.max(fa.ink ?? world.ink, 0.8) : fa.ink ?? world.ink;
+    if (ink > 0) { ctx2.strokeStyle = `rgba(29,22,16,${ink * (1 - sh.fog) * 0.9})`; ctx2.lineWidth = TOON ? 2.4 : 1.3; ctx2.lineJoin = 'round'; ctx2.stroke(); }
     else { ctx2.strokeStyle = css(sh.c); ctx2.lineWidth = 0.8; ctx2.stroke(); } // hide seams between tiles
   };
 
@@ -490,13 +531,13 @@ export function renderWorld(ctx, W, H, world, cam, o = {}) {
     // light the cut-out: a wash of the set's light colour + a rim from the key side
     if (sp.tint) {
       o2.save(); o2.globalCompositeOperation = 'source-atop';
-      const [tc, ta] = L.tint; o2.globalAlpha = ta * sp.tint; o2.fillStyle = tc; o2.fillRect(0, 0, sw, shh);
+      const [tc, ta] = L.tint; o2.globalAlpha = ta * sp.tint * (TOON ? 0.2 : 1); o2.fillStyle = tc; o2.fillRect(0, 0, sw, shh);
       const kx = dot(keyDir, r) > 0 ? 1 : -1, rim = o2.createLinearGradient(kx > 0 ? sw : 0, 0, kx > 0 ? sw * 0.55 : sw * 0.45, 0);
       rim.addColorStop(0, css(L.key.color.map(x => Math.min(255, x * 230)), 0.38)); rim.addColorStop(1, 'rgba(255,255,255,0)');
-      o2.globalAlpha = sp.tint; o2.fillStyle = rim; o2.fillRect(0, 0, sw, shh);
+      o2.globalAlpha = sp.tint * (TOON ? 0.5 : 1); o2.fillStyle = rim; o2.fillRect(0, 0, sw, shh);
       // practical lights nearby warm the figure
       let warm = 0; world.lights.forEach(l => { warm += l.i / (1 + (v3.len(sub(l.pos, add(sp.at, [0, 1, 0]))) / l.r) ** 2); });
-      if (warm > 0.05) { o2.globalAlpha = clamp(warm * 0.22, 0, 0.35) * sp.tint; o2.fillStyle = '#ffb45a'; o2.fillRect(0, 0, sw, shh); }
+      if (warm > 0.05) { o2.globalAlpha = clamp(warm * 0.22, 0, 0.35) * sp.tint * (TOON ? 0.35 : 1); o2.fillStyle = '#ffb45a'; o2.fillRect(0, 0, sw, shh); }
       // fog
       const fg = 1 - Math.exp(-fogD * Math.max(0, z - 1.5)); if (fg > 0.02) { o2.globalAlpha = clamp(fg, 0, 0.85); o2.fillStyle = css(fogC); o2.fillRect(0, 0, sw, shh); }
       o2.restore();
@@ -520,7 +561,7 @@ export function renderWorld(ctx, W, H, world, cam, o = {}) {
         ctx2.restore();
       }
     }
-    const DW = sw * up, DH = shh * up, dx0 = feet[0] - DW / 2, dy0 = feet[1] - (shh - 6 * kk) * up - sp.lift * ppm, ow = sp.outline ?? clamp(2.2 * k, 1.2, 6);
+    const DW = sw * up, DH = shh * up, dx0 = feet[0] - DW / 2, dy0 = feet[1] - (shh - 6 * kk) * up - sp.lift * ppm, ow = sp.outline ?? clamp((TOON ? 3.2 : 2.2) * k, 1.2, TOON ? 9 : 6);
     const np = sp.crowd && k < 0.3 ? 4 : 8;
     if (ow > 0.5) { ctx2.save(); clipBox(ctx2, dx0 - ow - 1, dy0 - ow - 1, dx0 + DW + ow + 1, dy0 + DH + ow + 1); ctx2.filter = 'brightness(0)'; ctx2.globalAlpha = 0.9; for (let i = 0; i < np; i++) { const a = i / np * TAU; ctx2.drawImage(spriteBuf, 0, 0, sw, shh, dx0 + Math.cos(a) * ow, dy0 + Math.sin(a) * ow, DW, DH); } ctx2.restore(); }
     ctx2.drawImage(spriteBuf, 0, 0, sw, shh, dx0, dy0, DW, DH);
@@ -598,7 +639,7 @@ export function renderWorld(ctx, W, H, world, cam, o = {}) {
     }
     ctx.restore();
   }
-  // weather: rain, snow, embers, ash, petals (tulip petals — our signature), leaves, fireflies
+  // weather: rain, snow, embers, ash, petals (tulip petals — our signature; o.weather.colors recolours them: confetti, sticky notes), leaves, fireflies
   if (o.weather) {
     const wx = typeof o.weather === 'string' ? { kind: o.weather } : o.weather, kind = wx.kind, amt = wx.amount ?? 1, R = rng(world.seed + 41);
     const n = Math.round((kind === 'rain' ? 260 : kind === 'fireflies' ? 40 : 140) * amt), wind = wx.wind ?? 0.3, c0 = cam.target;
@@ -622,7 +663,7 @@ export function renderWorld(ctx, W, H, world, cam, o = {}) {
         const y = 5 - ((t * 0.5 * sp + ph * 5) % 5), p = project([bx + Math.sin(t * 0.9 + i) * 0.5 + wind * (5 - y) * 0.4, y, bz]); if (!p) continue;
         const r = clamp(0.05 * Fpx / p[2], 1.5, 16), rot = t * (1 + R()) + i;
         ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(rot); ctx.scale(1, Math.abs(Math.sin(t * 2.3 + i)) * 0.8 + 0.2);
-        ctx.fillStyle = kind === 'petals' ? ['#e0405a', '#f07a8a', '#c4371f', '#f3d36a'][i % 4] : ['#b8742a', '#8a5a1e', '#c99a3a'][i % 3];
+        ctx.fillStyle = wx.colors ? wx.colors[i % wx.colors.length] : kind === 'petals' ? ['#e0405a', '#f07a8a', '#c4371f', '#f3d36a'][i % 4] : ['#b8742a', '#8a5a1e', '#c99a3a'][i % 3];
         ctx.beginPath(); ctx.ellipse(0, 0, r, r * 0.55, 0, 0, TAU); ctx.fill(); ctx.restore();
       } else if (kind === 'fireflies') {
         const p = project([bx + Math.sin(t * 0.5 + i) * 0.6, 0.5 + R() * 2 + Math.sin(t * 0.8 + i * 3) * 0.3, bz]); if (!p) continue;
@@ -659,7 +700,7 @@ export function renderWorld(ctx, W, H, world, cam, o = {}) {
   // lightning / a muzzle flash / an explosion lighting the frame (o.flash 0..1)
   if (o.flash > 0.01) { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = `rgba(${o.flashColor || '210,225,255'},${clamp(o.flash) * 0.75})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
   // colour grade + vignette (cinematic)
-  if (o.grade !== false && L.grade) { ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = L.grade[1] * 2.2; ctx.fillStyle = L.grade[0]; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+  if (o.grade !== false && L.grade) { ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = L.grade[1] * (TOON ? 1.1 : 2.2); ctx.fillStyle = L.grade[0]; ctx.fillRect(0, 0, W, H); ctx.restore(); }
   const vg = o.vignette ?? 0.5;
   if (vg) { const g = ctx.createRadialGradient(W / 2, H * 0.48, Math.min(W, H) * 0.35, W / 2, H / 2, Math.hypot(W, H) * 0.62); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(12,6,2,${0.55 * vg})`); ctx.save(); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore(); }
 
