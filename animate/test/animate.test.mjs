@@ -723,3 +723,18 @@ test('toon: every toon short is 30–59 s, opens on its hook, has no outro card 
   let bright = 0; for (let i = 0; i < d.length; i += 64) if (d[i] + d[i + 1] + d[i + 2] > 600) bright++;
   assert.ok(bright > d.length / 64 * 0.05, 'a bright cartoon frame');
 });
+
+test('toon: the zoom rhythm snaps in or out on caption beats, lands every cut zoomed in, and can be turned off', async () => {
+  const { zoomPlan } = await import('../styles/toon/zoom.mjs');
+  const words = Array.from({ length: 20 }, (_, i) => ({ w: 'w' + i + (i % 3 === 2 ? '.' : ''), start: i * 0.4, end: i * 0.4 + 0.35 }));
+  assert.equal(zoomPlan({ zoomBeat: false }, words, [3]), null, 'meta.zoomBeat = false turns it off');
+  const z = zoomPlan({}, words, [3], 1080, 1920);
+  assert.ok(z(0).z > 1.05 && z(3).z > 1.05, 'every shot lands zoomed in');
+  assert.ok(z(0.5).z < 1.03, 'then settles');
+  const zs = [0.5, 0.9, 1.3, 1.7, 2.1].map(t => z(t).z);
+  assert.ok(new Set(zs.map(v => v.toFixed(2))).size >= 4, 'each beat is a new zoom: ' + zs.map(v => v.toFixed(3)));
+  for (let t = 0; t < 8; t += 0.05) { const { z: v, cx } = z(t); assert.ok(v >= 0.99 && v < 1.35 && Math.abs(cx - 540) < 60, 'never wild at ' + t.toFixed(2)); }
+  for (let t = 0.6; t < 2.8; t += 1 / 30) assert.ok(Math.abs(z(t + 1 / 30).z - z(t).z) < 0.1, 'no jump bigger than one snap inside a shot at ' + t.toFixed(2));
+  const fd = await makeFrameDrawer(await loadProject(path.join(HERE, '..', 'projects', 'bubble-wrap-toon')));
+  assert.equal(typeof fd.frame, 'function');
+});

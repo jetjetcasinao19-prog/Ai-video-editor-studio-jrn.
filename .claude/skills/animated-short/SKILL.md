@@ -385,6 +385,9 @@ Everything is in `styles/toon/STYLE.md`; in short:
   lower third), a round logo badge, a progress bar with a running stickman.
 - The host from the logo (red jacket, round glasses, messy hair) narrates on camera and
   opens and closes every video.
+- The zoom rhythm (always on): the picture snaps in or out on every caption beat, pushes in
+  between beats, and lands every cut zoomed in; captions stay still (`styles/toon/zoom.mjs`;
+  tune with `meta.zoomBeat = { levels, snap, push, … }`, off with `meta.zoomBeat = false`).
 - Transitions: pop, boom, circle, smack, spin, scribble.
 - Cartoon sfx: boing, slideup, slidedown, honk, squeak, zip, pop.
 - B-roll: `T.insert` (sunburst pop-up picture) and `T.screen` (the host's wall TV), both

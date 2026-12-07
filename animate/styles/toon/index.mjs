@@ -9,6 +9,8 @@
 //     painted cartoon skies with puffy outlined clouds (world3d → o.toon)
 //   - the overlays: one or two big outlined words a beat, yellow punch words, a round logo
 //     badge, a progress bar with a running stickman (styles/toon/overlays.mjs)
+//   - the zoom rhythm: the picture snaps in or out on every caption beat and keeps pushing in
+//     between (styles/toon/zoom.mjs; meta.zoomBeat = false turns it off)
 //   - cartoon transitions (pop, boom, circle, smack, spin, scribble) and a bouncy score
 //     (lib/audio.py → music.kit = 'toon')
 // Stories use exactly the CINEMA 2 storyboard API: meta.layout = 'cinema' is implied.
@@ -18,8 +20,9 @@ import * as kit from '../ottoman/kit.mjs';
 import { toon, HOST, WARDROBE, fromOttoman } from './character.mjs';
 import { makeLayout, beatLines, nameCard, HOOK_THEME, registerFonts as toonFonts } from './overlays.mjs';
 import { TOON_TRANSITIONS, TOON_TRANS_SFX } from './transitions.mjs';
+import { zoomPlan, applyZoom, ZOOM_DEFAULTS } from './zoom.mjs';
 
-export { toon, HOST, WARDROBE, fromOttoman, HOOK_THEME, TOON_TRANSITIONS };
+export { toon, HOST, WARDROBE, fromOttoman, HOOK_THEME, TOON_TRANSITIONS, zoomPlan, ZOOM_DEFAULTS };
 export const DEFAULT_TRANS = 'pop';
 export const TRANS_SFX = { ...OV.TRANS_SFX, ...TOON_TRANS_SFX };
 
@@ -43,6 +46,8 @@ const TOON_FINISH = { boil: 0, twos: false, bleed: 0, gold: 0, grain: 0.025, fli
 export function skinFor(project) {
   const { meta, words } = project;
   const toonKit = { ...kit, figure: toon };
+  const cuts = ((project.story && project.story.scenes) || []).map(sc => sc.start).filter(x => x > 0);
+  const zoomAt = zoomPlan(meta, words, cuts, meta.width || 1080, meta.height || 1920);
   return {
     figure: toon, kit: toonKit, fonts: toonFonts,
     render: { toon: meta.toon ?? true },
@@ -52,6 +57,7 @@ export function skinFor(project) {
     layout: makeLayout(meta, words),
     lines: (w, m) => beatLines(w, m),
     hookTheme: HOOK_THEME, hookBox: { x: 40, y: 180, w: 1000, h: 1180 },
+    camFx: zoomAt ? (ctx, t) => applyZoom(ctx, zoomAt, t) : null, // the zoom rhythm: a snap in or out on every caption beat (styles/toon/zoom.mjs)
     finish: TOON_FINISH, trans: DEFAULT_TRANS, transitions: TOON_TRANSITIONS, nameCard,
     // S.v.headline in the cartoon look: capitals, white with a thick ink outline, the *accent* word yellow
     headline: { font: s => `${Math.round(s * 1.05)}px Luckiest`, upper: true, color: '#ffffff', accentColor: '#ffd43b', stroke: '#1b1612', strokeW: 0.2, hi: 'rgba(0,0,0,0)' },
