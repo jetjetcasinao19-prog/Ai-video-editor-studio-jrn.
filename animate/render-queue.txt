@@ -1,0 +1,7 @@
+# Cloud render queue for the real-3D shorts (animate/blender).
+# Each line is a project folder in animate/projects/. When this file changes in a push,
+# GitHub Actions renders every listed project on up to 20 machines at once
+# (.github/workflows/render-3d.yml) and puts the finished MP4 in the draft release
+# "Rendered videos" (Releases page; only you can see drafts).
+# Lines starting with # are skipped. Change the number below to start a new render of the same list.
+# run 1

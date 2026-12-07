@@ -20,7 +20,7 @@ META = dict(
            'sections': [{'from': 0, 'to': 7.6, 'mood': 'sad'}, {'from': 7.6, 'to': 16.2, 'mood': 'groove'},
                         {'from': 16.2, 'to': 27.75, 'mood': 'tense'}, {'from': 27.75, 'to': 38.7, 'mood': 'drive'},
                         {'from': 38.7, 'to': 54.6, 'mood': 'triumph'}, {'from': 54.6, 'to': 57.4, 'mood': 'sad'}]},
-    samples=10,
+    samples=6,
 )
 
 # ---- the cast: the same people as the 2D version (character.mjs options) ----

@@ -1,6 +1,9 @@
 """Render a 3D cartoon project with Blender (bpy).
 
-    <blender-python> animate/blender/render.py <project-dir> [--preview] [--shots 1,3] [--still SECONDS]
+    <blender-python> animate/blender/render.py <project-dir> [--preview] [--shots 1,3] [--still SECONDS] [--part K/N]
+
+--part K/N renders only this machine's share of the shots (1-based K of N machines), balanced
+by frame count, so N machines (e.g. a GitHub Actions matrix) can render one video together.
 
 The project folder holds story3d.py:
 
@@ -89,6 +92,32 @@ def load(dirp):
     return mod
 
 
+def frames_of(p):
+    """First and last frame of a planned shot (with its dissolve handle)."""
+    return T.F(p['t0']), T.F(p['t1']) - 1 + p['handle']
+
+
+def split(plan, n):
+    """Share the frames among n machines: shots longer than a machine's share are cut into
+    frame ranges, then each piece (longest first) goes to the least-loaded machine.
+    Returns n dicts {shot index: [(first frame, last frame), ...]}."""
+    total = sum(b - a + 1 for a, b in map(frames_of, plan))
+    size = max(24, -(-total // n))
+    pieces = []
+    for p in plan:
+        a, b = frames_of(p)
+        k = -(-(b - a + 1) // size)
+        step = -(-(b - a + 1) // k)
+        pieces += [(p['i'], x, min(b, x + step - 1)) for x in range(a, b + 1, step)]
+    load = [0] * n
+    parts = [{} for _ in range(n)]
+    for i, a, b in sorted(pieces, key=lambda q: q[1] - q[2]):
+        k = load.index(min(load))
+        parts[k].setdefault(i, []).append((a, b))
+        load[k] += b - a + 1
+    return parts
+
+
 def main(argv):
     dirp = os.path.abspath(argv[0])
     preview = '--preview' in argv
@@ -107,6 +136,12 @@ def main(argv):
         t1 = shots[i + 1]['t0'] if i + 1 < len(shots) else meta.get('until', meta['duration'])
         nxt = shots[i + 1]['trans'] if i + 1 < len(shots) else 'cut'
         plan.append(dict(i=i, t0=s['t0'], t1=t1, trans=s['trans'], handle=TRANS_FRAMES.get(nxt, 0) if nxt == 'dissolve' else 0, sfx=s['sfx']))
+    ranges = {}  # shot → frame ranges this machine renders (all of it when not split)
+    if '--part' in argv:
+        k, n = (int(x) for x in argv[argv.index('--part') + 1].split('/'))
+        ranges = split(plan, n)[k - 1]
+        only = set(ranges) if only is None else only & set(ranges)
+        print(f'part {k}/{n}: ' + ', '.join(f'shot {i} frames {a}-{b}' for i in sorted(ranges) for a, b in ranges[i]), flush=True)
     out = os.path.join(dirp, 'build3d', 'preview' if preview else 'frames')
     os.makedirs(out, exist_ok=True)
     json.dump(dict(meta=meta, shots=plan, fps=T.FPS, preview=preview), open(os.path.join(dirp, 'build3d', 'plan.json' if not preview else 'plan-preview.json'), 'w'), indent=1)
@@ -116,19 +151,21 @@ def main(argv):
         mine = [x for x in stills if p['t0'] <= x < p['t1']]
         if stills and not mine:
             continue
-        if only and p['i'] not in only:
+        if only is not None and p['i'] not in only:
             continue
         T.CAST.clear()
-        sc = T.reset(res, samples=(6 if preview else (s['samples'] or meta.get('samples', 16))))
+        sc = T.reset(res, samples=(6 if preview else (s['samples'] or meta.get('samples', 6))))
         S = Shot(p['i'], p['t0'], p['t1'] + p['handle'] / T.FPS, words)
         s['build'](T, S)
         for c in T.CAST:
             if not c.finished:
                 c.finish(S.t0, S.t1)
-        f0, f1 = T.F(p['t0']), T.F(p['t1']) - 1 + p['handle']
+        f0, f1 = frames_of(p)
         sc.frame_start, sc.frame_end = f0, f1
+        todo = ranges.get(p['i'], [(f0, f1)])
         if T.ACTORS:
-            sprites(dirp, meta, p['i'], f0, f1, [T.F(x) for x in mine] if stills else None, preview)
+            want = [T.F(x) for x in mine] if stills else ([f for a, b in todo for f in range(a, b + 1)] if p['i'] in ranges else None)
+            sprites(dirp, meta, p['i'], f0, f1, want, preview)
         T.apply_haze()
         d = os.path.join(out, f's{p["i"]:02d}')
         os.makedirs(d, exist_ok=True)
@@ -142,8 +179,10 @@ def main(argv):
                 print(f'still {x:.2f} s → {sc.render.filepath} ({time.time() - t:.1f} s)', flush=True)
                 t = time.time()
         else:
-            bpy.ops.render.render(animation=True)
-            n = f1 - f0 + 1
+            for a, b in todo:
+                sc.frame_start, sc.frame_end = a, b
+                bpy.ops.render.render(animation=True)
+            n = sum(b - a + 1 for a, b in todo)
             print(f'shot {p["i"]}: {n} frames in {time.time() - t:.0f} s ({(time.time() - t) / max(1, n):.1f} s/frame)', flush=True)
     print(f'all shots in {time.time() - total:.0f} s', flush=True)
 
