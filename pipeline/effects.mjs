@@ -11,8 +11,33 @@ const r3 = n => Math.round(n * 1000) / 1000;
 //  punch: alternate 1.0 / 1.15 at each cut and about every 4 s at sentence
 //         ends inside long parts (smooth 0.25 s move).
 //  slow:  gentle push-in 1.0 → 1.08 over each part (Ken Burns style).
+//  flight: Rick's Clips camera rhythm (measured on 19 of his shorts, content/research/
+//         ricks-clips-style-spec.md): never parked, a fast eased move (0.45 s) about every
+//         2 s, mostly pushing in and about 1 in 5 pulling back, a slow drift in between. Every
+//         cut lands a step in. Pair it with flightRoll() for the slowly rolling horizon.
+export const FLIGHT_LEVELS = [1.06, 1.12, 1.16, 1.07, 1.11, 1.15, 1.06, 1.13];
 export function zoomPlan(style, cuts, total, words = [], { level = 1.15, every = 4, ease = 0.25 } = {}) {
   if (style === 'none' || !style) return [];
+  if (style === 'flight') {
+    const keys = [], move = 0.45, gap = 2.0, drift = 0.012, L = FLIGHT_LEVELS.length;
+    const points = [];
+    const bounds = [0, ...cuts.filter(c => c > 0.3 && c < total - 0.3), total];
+    for (let i = 0; i < bounds.length - 1; i++) {
+      if (i) points.push({ t: bounds[i], cut: true });
+      for (let t = bounds[i] + gap; t < bounds[i + 1] - 0.8; t += gap) points.push({ t });
+    }
+    let n = 0, z = FLIGHT_LEVELS[0], last = 0;
+    keys.push({ t: 0, z });
+    for (const p of points) {
+      const zd = r3(z * (1 + drift * (p.t - last)));                // where the drift has got to
+      const nz = FLIGHT_LEVELS[++n % L];
+      keys.push({ t: r3(p.t), z: zd });
+      keys.push({ t: r3(Math.min(p.t + move, total)), z: nz, flight: true, cut: !!p.cut, i: n });
+      z = nz; last = p.t + move;
+    }
+    keys.push({ t: r3(total), z: r3(z * (1 + drift * Math.max(0, total - last))) });
+    return keys;
+  }
   const bounds = [0, ...cuts.filter(c => c > 0.3 && c < total - 0.3), total];
   const keys = [];
   if (style === 'slow') {
@@ -56,14 +81,24 @@ export function zoomExpr(keys) {
   return `if(lt(t,${r3(keys[0].t)}),${keys[0].z},${expr})`;
 }
 
-export function zoomFilter(keys, W, H) {
+export function zoomFilter(keys, W, H, roll = 0) {
   if (!keys.length) return '';
   const e = zoomExpr(keys).replace(/,/g, '\\,');
-  return `,scale=w='trunc(${W}*(${e})/2)*2':h='trunc(${H}*(${e})/2)*2':eval=frame,crop=${W}:${H}`;
+  const rot = roll ? `,rotate=a='${flightRoll(roll)}':c=black` : '';
+  return `,scale=w='trunc(${W}*(${e})/2)*2':h='trunc(${H}*(${e})/2)*2':eval=frame,crop=${W}:${H}` + rot;
+}
+
+// The rolling horizon of the flight rhythm: ±deg degrees, a slow sway (~5.3 s) that breathes.
+// The flight zoom never drops below 1.06, which hides the corners up to about ±1.6°.
+export function flightRoll(deg = 1.2) {
+  const a = (deg * Math.PI / 180).toFixed(4);
+  return `${a}*sin(2*PI*t/5.3+0.7)*(0.6+0.4*sin(0.37*t))`;
 }
 
 // Times where the zoom level changes (for whoosh sound effects).
+// For the flight rhythm only every third move gets one (Rick's Clips: ~1 in 3 changes carry a hit).
 export function zoomMoments(keys) {
+  if (keys.some(k => k.flight)) return keys.filter(k => k.flight && k.i % 3 === 1).map(k => r3(k.t - 0.45));
   const out = [];
   for (let i = 1; i < keys.length; i++) if (keys[i].z !== keys[i - 1].z && !keys[i].jump) out.push(keys[i - 1].t);
   return out;

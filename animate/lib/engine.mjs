@@ -10,6 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createCanvas } from '@napi-rs/canvas';
 import { retentionCheck } from './retention.mjs';
 import { autoSfx, expandShots } from './stage.mjs';
+import { thinSfx } from './rick.mjs';
 export { retentionCheck };
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -153,7 +154,8 @@ export function allSfx(project) {
   const { story, meta, style } = project, own = story.sfx || [];
   const auto = autoSfx(meta, story.scenes, own, style.TRANS_SFX || {}, style.DEFAULT_TRANS || 'cut');
   const extra = style.autoSfx ? style.autoSfx(project, own) : []; // e.g. OTTOMAN VOX: the hook's riser + hit
-  return [...own, ...auto, ...extra].sort((a, b) => a.t - b.t);
+  const all = [...own, ...auto, ...extra].sort((a, b) => a.t - b.t);
+  return (style.thinSfx || thinSfx)(project, all); // Rick's Clips sound density (lib/rick.mjs; INKBLOT and meta.rick = false keep all)
 }
 
 export function run(cmd, args) {

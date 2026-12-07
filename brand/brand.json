@@ -27,13 +27,13 @@
     "opacity": 0.9
   },
   "effects": {
-    "zoom": "punch",
+    "zoom": "flight",
     "sfx": true,
     "progressBar": true
   },
   "logo": "logo.png",
   "music": {
-    "volume": 0.2
+    "volume": 0.1
   },
   "hashtags": [
     "#TheOriginOfThings",

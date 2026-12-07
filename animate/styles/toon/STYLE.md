@@ -25,8 +25,8 @@ are copied. What makes this channel's look its own:
 | `index.mjs` | the style: the OTTOMAN VOX CINEMA engine re-dressed by a **skin** (`OV.createRenderer(project, skin)`) |
 | `character.mjs` | the cast: `toon(ctx, x, y, o)`, `HOST`, `WARDROBE` (36 hats, 13 hair styles, 13 outfits), 16 emotions |
 | `overlays.mjs` | captions (1–2 words a beat, Luckiest Guy, ink outline, yellow punch words, lower third), round logo badge, progress bar with a running stickman, name cards, the hook look |
-| `zoom.mjs` | the zoom rhythm: the picture snaps in or out on every caption beat, pushes in between beats, and lands every cut zoomed in (captions, badge and bar stay still) |
-| `transitions.mjs` | pop, boom (comic starburst), circle (iris), smack (speed lines), spin, scribble |
+| `zoom.mjs` | the camera rhythm: Rick's flight (fast move ~every 2 s, drift, rolling horizon) by default, or the older beat-snap zoom (captions, badge and bar stay still) |
+| `transitions.mjs` | glide (moving dissolve, default), whipblur (speed whip), pop, boom (comic starburst), circle (iris), smack (speed lines), spin, scribble |
 | `remake.mjs` | the toolkit stories import as `T`: the stock cast, `T.shot`, `T.act`, `T.say`, `T.count`, `T.sign`, `T.screen`, `T.insert`, `T.loop`, hand props |
 | `../ottomanvox/world3d.mjs` | the toon render (`render.toon`): flat cel-banded light, saturated colour, thick ink edges, a cartoon sky with puffy clouds |
 
@@ -40,13 +40,20 @@ Template: `animate/projects/bubble-wrap-toon/` (the first short in this style). 
    (`shots` on its words). The hook card (`meta.hook`) is all capitals with one `*accent*` word.
 3. **Fast pacing:** a new picture every 1.5–2.5 s: a new shot on the key word (`at: 'word'`),
    a camera move in every shot, a reaction (`react`) or gesture on the punch words.
-4. **The zoom rhythm is always on** (from the owner's reference short, Dec 2026): on every
-   caption beat the picture snaps to a new zoom (1 → 1.10 → 1.03 → 1.17 → 1.06 → 1.13 in turn,
-   0.11 s each), keeps pushing in ~2 %/s between beats, and every cut lands 7 % zoomed in and
-   settles in 0.3 s. Tune it with `meta.zoomBeat = { levels, snap, push, landing, landDur, cy,
-   sway, minGap }` (`styles/toon/zoom.mjs`), or turn it off with `meta.zoomBeat = false`. It adds
-   to each shot's own camera move, so keep `snap` shots ≤ 0.5 and leave a little room around
-   heads at the frame's edge.
+4. **Rick's Clips camera rhythm is always on** (measured on 19 of his shorts, Dec 2026:
+   `content/research/ricks-clips-style-spec.md`; the owner chose it over the beat-snap zoom).
+   The camera never parks and is **not** pulsed on words: about every 2 s a fast eased move
+   (0.45 s), mostly pushing in and about 1 in 5 pulling back, then a slow drift; the horizon
+   rolls ±1.5° and a 1–2 px handheld wobble runs underneath. Tune with `meta.zoomFlight =
+   { every, move, levels, drift, roll, rollPeriod, shake }`. `meta.zoomBeat = 'beat'` brings back
+   the earlier snap-on-every-caption-beat zoom; `meta.zoomBeat = false` turns both off.
+   **Scene changes are camera moves:** `glide` (a 0.3 s moving dissolve, the default) and
+   `whipblur` (a speed whip). In Rick mode a story's pop/circle/spin/scribble become glides,
+   every third smack a whipblur, and only the first two booms stay (`meta.rick = false` keeps
+   the story's own). **Sound:** the score sits ~19 dB under the voice (`music.under`), only every
+   third scene change keeps its whoosh and automatic hits are capped at 9 per 10 s. **Ending:**
+   the video stops 0.3 s after the last word. Check every render with
+   `python3 study/qa_motion.py <video>` (still frames ≤ 4.5 %, longest still ≤ 0.7 s).
 5. **A loop ending:** no outro card. The last scene is
    `T.loop({ shots: [shot(…)] }, { start })`, a shot that lands exactly on the opening frame,
    and the last line leads back into the first ("…has a beginning." → "This was supposed to…").
@@ -121,7 +128,7 @@ from the start of **that shot**.
 
 - **Music:** `kit: 'toon'` with moods intro, groove, sad, tense, drive, triumph, end. Follow the
   story's turns (the flop = `sad`, the comeback = `drive`, the payoff = `triumph`).
-- **Sfx:** one on most cuts:
+- **Sfx:** tie them to actions (a thud when someone falls, a ding on a reveal); only every third cut keeps its transition sound (Rick mode thins them):
   - boing, pop, squeak, zip, honk, slideup, slidedown for comedy
   - flop, buzzer, glass, crack for failures
   - ding, sparkle, cheer, coins for wins

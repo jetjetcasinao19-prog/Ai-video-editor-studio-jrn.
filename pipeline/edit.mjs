@@ -23,7 +23,7 @@
 //   --music auto         use the first song in brand/music/
 //   --brand FILE / --no-brand   brand kit (default: brand/brand.json): colours,
 //                        caption style, logo watermark, outro card with @handle
-//   --zoom punch|slow|none   punch-in zooms at cuts and sentences, or a slow
+//   --zoom flight|punch|slow|none   flight = Rick's Clips camera rhythm (fast move ~every 2 s, drift, rolling horizon);   punch-in zooms at cuts and sentences, or a slow
 //                        push-in (default: brand effects.zoom, else none)
 //   --plan FILE.json     B-roll and text pop-ups on the output timeline:
 //                        {"broll":[{"at":3,"duration":2.5,"query":"Model T 1914"} (Wikimedia
@@ -67,6 +67,7 @@ function parseArgs(argv) {
     else if (a === '--music') o.music = next();
     else if (a === '--music-volume') o.musicVolume = Number(next());
     else if (a === '--title') o.title = next();
+    else if (a === '--outro') o.outro = true;
     else if (a === '--brand') o.brand = next();
     else if (a === '--no-brand') o.brand = null;
     else if (a === '--words') o.wordsFile = next(); // ready-made word timings (used by the brand preview)
@@ -90,7 +91,7 @@ function parseArgs(argv) {
   if (!o.input) throw new Error('Usage: node pipeline/edit.mjs <video> [options]');
   if (!SIZES[o.format]) throw new Error('--format must be 9:16, 16:9 or 1:1');
   if (o.captions !== undefined && !['creator', 'box', 'classic', 'none'].includes(o.captions)) throw new Error('--captions must be creator, box, classic or none');
-  if (o.zoom !== undefined && !['punch', 'slow', 'none'].includes(o.zoom)) throw new Error('--zoom must be punch, slow or none');
+  if (o.zoom !== undefined && !['flight', 'punch', 'slow', 'none'].includes(o.zoom)) throw new Error('--zoom must be flight, punch, slow or none');
   if (!['auto', 'omniroute', 'groq', 'local', 'none'].includes(o.transcriber)) throw new Error('--transcriber must be auto, omniroute, groq, local or none');
   return o;
 }
@@ -397,7 +398,8 @@ export async function editVideo(opts) {
     if (!opts.music) step('music', { note: 'no song found in brand/music/, continuing without music' });
   }
   const logo = useBrand && brand.watermark.enabled ? brandLogo(brand, path.join(out, '.brand-cache'), FONTS) : null;
-  const outroOn = useBrand && brand.outro.enabled && !!(brand.handle || brand.name);
+  // No outro on vertical Shorts/Reels (Rick's Clips ends ~0.3 s after the last word); --outro forces it.
+  const outroOn = useBrand && brand.outro.enabled && !!(brand.handle || brand.name) && (W >= H || !!opts.outro);
   step('brand', useBrand ? { file: path.relative(process.cwd(), opts.brand), name: brand.name || '(not set)', handle: brand.handle || '(not set)',
     captions: opts.captions, watermark: logo ? (logo.generated ? 'initials logo' : path.basename(logo.file)) : 'off', outro: outroOn ? 'on' : 'off (needs a name or handle)' } : { file: 'none' });
 
@@ -497,7 +499,7 @@ export async function editVideo(opts) {
   const vf = [`[0:v]select='${sel}',setpts=N/FRAME_RATE/TB,fps=30,split[a][b]`,
     `[a]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},boxblur=30:3,eq=brightness=-0.08[bg]`,
     `[b]scale=${W}:${H}:force_original_aspect_ratio=decrease[fg]`,
-    `[bg][fg]overlay=(W-w)/2:(H-h)/2` + zoomFilter(zkeys, W, H) + '[c0]'];
+    `[bg][fg]overlay=(W-w)/2:(H-h)/2` + zoomFilter(zkeys, W, H, opts.zoom === 'flight' ? 1.2 : 0) + '[c0]'];
   const args = ['-y', '-i', input];
   let nextInput = 1, cur = 'c0', n = 0;
   const label = () => 'c' + (++n);

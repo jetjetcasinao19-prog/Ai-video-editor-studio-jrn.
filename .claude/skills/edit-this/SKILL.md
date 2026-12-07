@@ -33,7 +33,9 @@ first second, so every edit follows these rules:
 3. **Name the thing in the first 2 s** (the product, person or idea).
 4. **25–45 s for Shorts/Reels** while the channel is growing
    (`--max-length 45`); TikTok up to 60.
-5. **Something new every 2–3 s**: punch zoom, B-roll, pop-up or cut.
+5. **Something new every 2 s** (Rick's Clips, measured: a new picture every 2.1 s, the camera
+   never parked): the `flight` zoom does this by itself; add B-roll, pop-ups or cuts on top.
+   Style numbers: `content/research/ricks-clips-style-spec.md`.
 6. **Captions: short lines** (the brand `creator` style, word highlight),
    clear of the bottom 20% and right edge where the app's buttons are.
 7. **One channel, one promise**: origin stories → The Origin of Things; psychology,
@@ -116,9 +118,12 @@ after cuts — the same timeline the plan uses) and write
               {"at": 21.0, "duration": 3, "file": "inbox/broll/factory.mp4"} ],
   "popups": [ {"at": 10.8, "text": "2-minute rule"}, {"at": 40.1, "text": "Dopamine"} ] }
 ```
-- **Zoom** (`--zoom`): `punch` for talking heads and live footage (zooms at
-  cuts and sentence ends); `slow` for animation, slides or screen recordings
-  (punch zooms crop drawings at the edges); `none` if the owner asks.
+- **Zoom** (`--zoom`): `flight` [brand default since Dec 2026] is the Rick's Clips camera
+  rhythm: a fast eased move (0.45 s) about every 2 s, mostly pushing in and about 1 in 5
+  pulling back, a slow drift between, and a horizon that rolls ±1.2°. Only every third move
+  gets a whoosh. `punch` is the older rhythm (zooms at cuts and sentence ends ≥ 4 s apart);
+  `slow` for slides or screen recordings (flight and punch crop drawings at the edges);
+  `none` if the owner asks.
 - **B-roll**: 3–6 moments for a 60 s video, 2.5–3.5 s each, at least ~6 s apart,
   never in the first 2 s (the hook) or over an on-screen reveal. Each one must
   match what is said at that moment. Sources, in this order:
@@ -139,8 +144,8 @@ after cuts — the same timeline the plan uses) and write
 - **Text pop-ups**: the hook at `0.05` s (retention rule 2), then 3–6 key
   words or numbers (max ~20 characters) placed 0.1–0.3 s before the word is spoken. They appear at the top, in the brand
   accent colour, with a pop sound.
-- **Sound effects** (`--sfx` / `--no-sfx`): whoosh on zoom moves and B-roll,
-  pop on pop-ups. Made by the pipeline itself (no licence needed).
+- **Sound effects** (`--sfx` / `--no-sfx`): whoosh on every third zoom move and on
+  B-roll, pop on pop-ups. Aim for 7–9 hits per 10 s in all (Rick's Clips). Made by the pipeline itself (no licence needed).
 - **Progress bar** (`--progress-bar` / `--no-progress-bar`): thin accent bar at the top.
 - **Credits are required** for CC BY / CC BY-SA images: copy every entry of
   `credits` in `output/<slug>/report.json` into the post file and into the
@@ -148,6 +153,9 @@ after cuts — the same timeline the plan uses) and write
   Commons"). Pexels credits are optional but nice.
 
 ## 8. Final pass with the HyperFrames intro card (and brand outro)
+Vertical Shorts/Reels/TikToks get **no outro card**: Rick's Clips ends ~0.3 s after the
+last word, and an outro is where viewers swipe. Add `--outro` only if the owner asks.
+Background music sits at volume 0.1 (about 20 dB under the voice, like his).
 ```bash
 node pipeline/edit.mjs "<video>" --out output/<slug> --format 9:16 --max-length 45 \
   --fix "wrong=right" --plan output/<slug>/plan.json --zoom punch
