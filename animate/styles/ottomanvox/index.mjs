@@ -695,6 +695,7 @@ export async function createRenderer(project, skin = null) {
     applyShake(ctx, shakes, t, PA.w, PA.h);
     if (beats.length && hookFx.punch && !fz) beatPunch(ctx, t, beats, hookFx.punch, PA.w, PA.h);
     if (punches.length && !fz) beatPunch(ctx, t, punches, meta.punchAmt ?? 0.07, PA.w, PA.h); // meta.punch: the words that land
+    if (skin && skin.camFx && !fz) skin.camFx(ctx, t, PA.w, PA.h); // a skin's own camera on top (the toon zoom rhythm)
     if (kTrans < 1 && prev && two) two.draw(ctx, into(bufA, prev, t), into(bufB, sc, t), clamp(kTrans), PA.w, PA.h, { ...TO, t });
     else if (kTrans < 1 && prev && type !== 'cut') {
       drawScene(ctx, prev, t);
