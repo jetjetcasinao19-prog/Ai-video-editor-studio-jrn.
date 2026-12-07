@@ -444,3 +444,31 @@ def portrait_board(cast, text, sub=''):
         d.text((1430, y + 10), sub, font=_fit(d, sub, FONT_BOLD, 1000, 70), fill=(255, 220, 90, 255), anchor='mm')
     im.save(path)
     return path
+
+
+def board_2d(sprite, text, sub=''):
+    """A billboard with a 2D character's head and shoulders (a sprite PNG from toon3d.portrait) + big text."""
+    key = _key([sprite, text, sub, 'b2d'])
+    os.makedirs(CACHE, exist_ok=True)
+    path = os.path.join(CACHE, f'board2d-{key}.png')
+    if os.path.exists(path):
+        return path
+    W, H = 2000, 1000
+    im = Image.new('RGBA', (W, H), (190, 35, 30, 255))
+    d = ImageDraw.Draw(im)
+    for i in range(0, W, 120):
+        d.rectangle([i, 0, i + 60, H], fill=(205, 45, 38, 255))
+    sp = Image.open(sprite).convert('RGBA')
+    bb = sp.getbbox()
+    head = sp.crop((bb[0], bb[1], bb[2], bb[1] + int((bb[3] - bb[1]) * 0.62)))
+    k = 900 / head.height
+    head = head.resize((int(head.width * k), 900), Image.LANCZOS)
+    d.ellipse([90, 70, 870, 850], fill=(255, 214, 80, 255), outline=(30, 20, 15, 255), width=16)
+    im.alpha_composite(head, (480 - head.width // 2, 60))
+    y = 330
+    for ln in text.split('\n'):
+        f = _fit(d, ln, FONT_SIGN, 1050, 240)
+        d.text((1430, y), ln, font=f, fill=(255, 250, 235, 255), anchor='mm', stroke_width=8, stroke_fill=(40, 20, 15, 255))
+        y += 240
+    im.save(path)
+    return path

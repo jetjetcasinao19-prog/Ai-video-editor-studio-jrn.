@@ -60,6 +60,33 @@ holdwide, holdup, carry, fist, facepalm, wave, reach, work, headhold, stop, coun
 determined, grumpy), `colour` (skin, e.g. purple with rage), `sweat`, `steam`, `shades`.
 Faces blink by themselves; `finish(t0, t1, talk=S.span())` lip-syncs a speaker.
 
+## 2.5D: the channel's own 2D characters in the 3D sets (`T.Actor`)
+
+The default for The Origin of Things since Dec 7, 2026: the characters keep the
+channel's 2D character sheet (`styles/toon/character.mjs` — white heads, ink lines,
+stick limbs, hats), drawn frame by frame by `sprites.mjs`, and stand in the lit
+Blender sets on a card that always turns to the camera. A second card, seen only
+by shadow rays, turns to the sun, so each figure throws its whole silhouette on
+the ground. Example: `projects/kentucky-fried-chicken-25d/story3d.py`.
+
+```python
+SANDERS = dict(outfit='suit', coat='#f4f4f0', hair='side', hairColor='#eeeae0', glasses='square', mustache='thick')
+a = T.Actor('sanders', SANDERS, at=(0, 0.6, 0), h=2.2, res=1.5)   # res: sharper sprites for close-ups
+a.pose(S.t0, 'hold').hold(S.t0, 'check').mood(S.t0, 'sad').talk(S.span())
+a.pose(S.at('check'), 'shrug').mood(S.at('check'), 'scared').react(S.at('check'), 'pop')
+a.walk(S.t0, S.t1, [(0, 3), (0.8, 0.2)])          # the legs scissor; it faces the way it walks on screen
+cam.focus(S.u(0.7), (0.9, 1.9, 1.7))              # rack focus from a prop to a face
+```
+
+Poses: the 2D sheet's (idle, point, pointUp, pointBack, raise, fist, cheer, shrug,
+think, facepalm, fold, hips, present, halt, wave, beg, hold, write, bow, kneel, cower,
+march, salute) or a dict `{'armF': [a, b], 'armB': [a, b]}`. Moods: neutral, deadpan,
+smug, happy, laugh, angry, furious, determined, surprised, wow, scared, worried, sad,
+tired, confused, think. Reactions: jump, pop, shake, nod, tremble, flinch, lean, fist.
+Props in the hand: check, recipe, recipeup, pan, leg, gavel, pen, cane, paper, scroll,
+sword, mug, bag, torch. `wear(t, glasses='shades')`, `turn(t, -1)`. A billboard or
+poster of a character: `paint2d.board_2d(T.portrait(who, 'happy'), 'TEXT')`.
+
 Rules that keep the look: every shot moves the camera; no overlays (put words on
 signs and papers); light sets the mood (evening sun, lamps); one idea per shot,
 2–3 s a shot; vary the angle (low, top-down, over the shoulder, macro).

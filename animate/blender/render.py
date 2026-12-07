@@ -15,6 +15,7 @@ finish.py (any Python with numpy + Pillow) to cut, caption and mix the sound.
 import importlib.util
 import json
 import os
+import subprocess
 import sys
 import time
 
@@ -52,6 +53,28 @@ class Shot:
     def u(self, x):
         """Fraction 0..1 → time in the shot."""
         return self.t0 + (self.t1 - self.t0) * x
+
+
+def sprites(dirp, meta, i, f0, f1, only, preview):
+    """Draw this shot's 2D actors with sprites.mjs, then put the frames on their cards."""
+    sc = bpy.context.scene
+    cam = sc.camera
+    for a in T.ACTORS:
+        a.resolve(cam)
+    seq = os.path.join(dirp, 'build3d', 'sprites-preview' if preview else 'sprites', f's{i:02d}')
+    job = dict(fps=T.FPS, scale=1.1 if preview else 2.2, words=os.path.join(dirp, meta.get('words', 'words.json')), out=seq,
+               actors=[a.job(f0, f1) for a in T.ACTORS], force=True)
+    if only:
+        job['only'] = sorted(set(only) | {f0})
+    os.makedirs(seq, exist_ok=True)
+    jp = os.path.join(seq, 'job.json')
+    json.dump(job, open(jp, 'w'), indent=1)
+    t = time.time()
+    subprocess.run(['node', os.path.join(HERE, 'sprites.mjs'), jp], check=True, cwd=os.path.dirname(HERE))
+    print(f'shot {i}: sprites drawn in {time.time() - t:.1f} s', flush=True)
+    for a in T.ACTORS:
+        a.bind(seq, f0, f1, cam)
+    sc.frame_set(f0)
 
 
 def shot(t0, build, trans='cut', sfx=None, samples=None):
@@ -104,6 +127,8 @@ def main(argv):
                 c.finish(S.t0, S.t1)
         f0, f1 = T.F(p['t0']), T.F(p['t1']) - 1 + p['handle']
         sc.frame_start, sc.frame_end = f0, f1
+        if T.ACTORS:
+            sprites(dirp, meta, p['i'], f0, f1, [T.F(x) for x in mine] if stills else None, preview)
         d = os.path.join(out, f's{p["i"]:02d}')
         os.makedirs(d, exist_ok=True)
         sc.render.filepath = os.path.join(d, '')

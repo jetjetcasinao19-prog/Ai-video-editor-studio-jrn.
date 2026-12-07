@@ -68,5 +68,35 @@ check('whip starts on A and ends on B', finish.whip(A, B, 0.0, 90).getpixel((45,
 check('zoom-through keeps the frame size', finish.zoomthrough(A, B, 0.3).size == (90, 160))
 check('grade keeps the frame size', finish.grade(A).size == (90, 160))
 
+# 2D cut-out actors: sprites.mjs draws the character sheet frame by frame (needs node)
+import json  # noqa: E402
+import shutil  # noqa: E402
+import subprocess  # noqa: E402
+
+if shutil.which('node'):
+    out = tempfile.mkdtemp()
+    who = {'outfit': 'suit', 'coat': '#f4f4f0', 'hair': 'side', 'glasses': 'square', 'mustache': 'thick'}
+    words = os.path.join(out, 'words.json')
+    json.dump({'words': [{'w': 'hello', 'start': 0.0, 'end': 0.5}]}, open(words, 'w'))
+    job = {'fps': 30, 'scale': 1.0, 'words': words, 'out': out, 'force': True, 'only': [1, 5, 20],
+           'actors': [{'name': 'a', 'who': who, 'frames': [1, 30], 'poses': [[0, 'idle'], [0.5, 'cheer']], 'talk': [[0, 0.5]], 'holds': [[0, 'check']]}]}
+    jp = os.path.join(out, 'job.json')
+    json.dump(job, open(jp, 'w'))
+    r = subprocess.run(['node', os.path.join(os.path.dirname(HERE), 'blender', 'sprites.mjs'), jp], capture_output=True, text=True,
+                       cwd=os.path.dirname(HERE))
+    check('sprites.mjs runs', r.returncode == 0)
+    files = sorted(os.listdir(os.path.join(out, 'a'))) if r.returncode == 0 else []
+    check('only the asked frames are drawn', files == ['0001.png', '0005.png', '0020.png'])
+    if files:
+        f1, f5, f20 = (Image.open(os.path.join(out, 'a', f)) for f in files)
+        check('sprite canvas is 480 x 460 units', f1.size == (480, 460))
+        check('sprite background is transparent', f1.split()[3].getpixel((2, 2)) == 0)
+        check('the figure is drawn', f1.split()[3].getbbox() is not None)
+        check('the feet stand on the foot line', abs(f1.split()[3].getbbox()[3] - 424) < 12)
+        check('lip-sync changes the face while talking', f1.tobytes() != f5.tobytes())
+        check('a new pose changes the figure', f5.split()[3].getbbox() != f20.split()[3].getbbox())
+else:
+    print('skip sprites.mjs (no node)')
+
 print('\n' + ('all passed' if not fails else f'{fails} failed'))
 sys.exit(1 if fails else 0)

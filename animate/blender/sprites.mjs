@@ -1,0 +1,162 @@
+// Draw the 2D cast (styles/toon/character.mjs — the channel's own character sheet) frame by frame
+// as transparent PNG cut-outs, for the real-3D renderer to stand in its lit sets.
+//
+//   node blender/sprites.mjs <job.json>
+//
+// job = { fps, scale, words: 'path/words.json', out: 'dir', only: [frame…]?,
+//         actors: [{ name, who: {cast}, frames: [g0, g1], seed, face,
+//                    poses: [[t, 'hips']], moods: [[t, 'smug']], looks: [[t, -0.3]],
+//                    reacts: [[t, 'jump', amt]], walks: [[t0, t1, face]], turns: [[t, face]],
+//                    talk: [[a, b]], holds: [[t, 'check' | null]], wear: [[t, {glasses: 'shades'}]] }] }
+// Times are seconds on the voice's clock. Frame g is drawn at t = (g - 1) / fps and saved as
+// <out>/<name>/<gggg>.png. The canvas is UNITS (480 × 460 figure units, feet at (240, 420)) × scale.
+import fs from 'node:fs';
+import path from 'node:path';
+import { createCanvas } from '@napi-rs/canvas';
+import { clamp, lerp, ease, TAU } from '../lib/core.mjs';
+import { toon, INK } from '../styles/toon/character.mjs';
+import { props as P } from '../styles/toon/remake.mjs';
+import { registerFonts } from '../styles/toon/overlays.mjs';
+import { POSES, viseme } from '../styles/ottomanvox/actor.mjs';
+
+export const UNITS = { w: 480, h: 460, footX: 240, footY: 420, height: 282 };  // height: feet → top of a bare head
+
+// ---- props for the hands (on top of the kit's paper, scroll, sword, mug, bag, …) ----
+const RED = '#c4371f';
+function drumstick(c, s = 1, rot = 0) {
+  c.save(); c.rotate(rot); c.scale(s, s); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 8;
+  c.fillStyle = '#f4efe4'; c.beginPath(); c.roundRect(40, -14, 110, 28, 14); c.fill(); c.stroke(); for (const y of [-20, 20]) { c.beginPath(); c.arc(150, y, 20, 0, TAU); c.fill(); c.stroke(); }
+  c.fillStyle = '#d88a2a'; c.beginPath(); for (let i = 0; i <= 18; i++) { const a = i / 18 * TAU, r = (i % 2 ? 78 : 88) * (1 + 0.25 * Math.cos(a)); c.lineTo(-20 + Math.cos(a) * r * 1.1, Math.sin(a) * r * 0.85); } c.closePath(); c.fill(); c.stroke();
+  c.fillStyle = '#f2b04a'; for (let i = 0; i < 6; i++) { c.beginPath(); c.arc(-60 + (i % 3) * 40, -24 + Math.floor(i / 3) * 40, 10, 0, TAU); c.fill(); }
+  c.restore();
+}
+function check(c, amount = '$105.00', from = 'SOCIAL SECURITY') {
+  c.save(); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 9; c.fillStyle = '#dff0d8'; c.beginPath(); c.roundRect(-360, -165, 720, 330, 18); c.fill(); c.stroke();
+  c.strokeStyle = 'rgba(42,106,58,0.35)'; c.lineWidth = 3; for (let i = 0; i < 9; i++) { c.beginPath(); c.moveTo(-340, -140 + i * 34); c.lineTo(340, -140 + i * 34); c.stroke(); }
+  c.fillStyle = '#2a6a3a'; c.font = '40px Luckiest'; c.textAlign = 'left'; c.fillText(from, -320, -100); c.font = '30px Luckiest'; c.fillText('PAY TO: H. SANDERS', -320, 0);
+  c.fillStyle = INK; c.font = '86px Luckiest'; c.textAlign = 'right'; c.fillText(amount, 320, 110); c.restore();
+}
+const mirrored = c => { const m = c.getTransform(); return m.a * m.d - m.b * m.c < 0; };
+const unmirror = (c, cx) => { if (mirrored(c)) { c.translate(cx, 0); c.scale(-1, 1); c.translate(-cx, 0); } };
+export const PROPS = {
+  ...P,
+  check: (c, a) => { c.save(); c.rotate(-a + 0.15 + Math.PI / 2); unmirror(c, 50); c.translate(55, -40); c.scale(0.16, 0.16); check(c); c.restore(); },
+  leg: (c) => { c.save(); c.translate(20, -20); drumstick(c, 0.28, -0.8); c.restore(); },
+  recipe: (c, a) => { c.save(); c.rotate(-a + 0.15 + Math.PI / 2); unmirror(c, 40); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; c.fillStyle = '#efe6cf'; c.fillRect(-6, -110, 96, 110); c.strokeRect(-6, -110, 96, 110);
+    c.fillStyle = RED; c.font = '16px Luckiest'; c.textAlign = 'center'; c.fillText('SECRET', 42, -88); c.fillText('RECIPE', 42, -70); c.fillStyle = 'rgba(27,22,18,0.5)'; for (let i = 0; i < 4; i++) c.fillRect(6, -54 + i * 12, 70, 4); c.restore(); },
+  pan: (c, a) => { c.save(); c.rotate(-a + Math.PI / 2 + 0.2); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; c.fillStyle = '#3a3a40'; c.fillRect(-4, -8, 60, 12); c.strokeRect(-4, -8, 60, 12);
+    c.beginPath(); c.ellipse(100, -2, 46, 16, 0, 0, TAU); c.fill(); c.stroke(); c.save(); c.translate(100, -16); drumstick(c, 0.16, 0.3); c.restore(); c.restore(); },
+  gavel: (c, a) => { c.save(); c.rotate(-a + Math.PI); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; c.fillStyle = '#8a5a32'; c.fillRect(-4, 0, 8, 80); c.strokeRect(-4, 0, 8, 80); c.fillRect(-22, 72, 44, 26); c.strokeRect(-22, 72, 44, 26); c.restore(); },
+  recipeup: (c) => { c.save(); unmirror(c, 0); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; c.fillStyle = '#efe6cf'; c.fillRect(-48, -122, 96, 112); c.strokeRect(-48, -122, 96, 112);
+    c.fillStyle = RED; c.font = '18px Luckiest'; c.textAlign = 'center'; c.fillText('SECRET', 0, -98); c.fillText('RECIPE', 0, -78); c.fillStyle = 'rgba(27,22,18,0.5)'; for (let i = 0; i < 4; i++) c.fillRect(-34, -62 + i * 12, 68, 4); c.restore(); },
+  cane: (c) => { c.save(); c.lineCap = 'round'; c.strokeStyle = INK; c.lineWidth = 9; c.beginPath(); c.moveTo(0, -4); c.lineTo(0, 92); c.stroke(); c.strokeStyle = '#8a5a32'; c.lineWidth = 5; c.beginPath(); c.moveTo(0, -4); c.lineTo(0, 92); c.stroke();
+    c.strokeStyle = INK; c.lineWidth = 9; c.beginPath(); c.arc(-9, -4, 9, 0, Math.PI, true); c.stroke(); c.strokeStyle = '#8a5a32'; c.lineWidth = 5; c.beginPath(); c.arc(-9, -4, 9, 0, Math.PI, true); c.stroke(); c.restore(); },
+  pen: (c, a) => { c.save(); c.rotate(-a + Math.PI * 0.85); c.fillStyle = '#26221e'; c.fillRect(-3, 0, 6, 46); c.fillStyle = '#e8c34a'; c.fillRect(-3, 40, 6, 6); c.restore(); },
+};
+
+// ---- the acting: what a timeline says at time t ----
+const last = (list, t, d) => { let v = d; for (const [at, x] of list || []) if (at <= t + 1e-6) v = x; return v; };
+const poseOf = p => (typeof p === 'string' ? POSES[p] || POSES.idle : { ...POSES.idle, ...(p || {}) });
+const lerpArm = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
+
+export function blink(t, seed = 0) { const per = 2.7 + ((seed * 0.731) % 1) * 1.6, ph = (t + seed * 1.37) % per; return ph < 0.13 ? 1 : 0; }
+
+// the figure options + the 2D transform for one actor at time t
+export function stateAt(a, t, words) {
+  const seed = a.seed ?? 1;
+  // pose: each change swings in over 0.22 s with a little overshoot
+  const poses = a.poses?.length ? a.poses : [[-1e9, 'idle']];
+  let i = -1; for (let k = 0; k < poses.length; k++) if (poses[k][0] <= t + 1e-6) i = k;
+  let pose;
+  if (i < 0) pose = poseOf(poses[0][1]);
+  else {
+    const to = poseOf(poses[i][1]), from = poseOf(i > 0 ? poses[i - 1][1] : poses[i][1]);
+    const k = clamp(ease.outBack(clamp((t - poses[i][0]) / 0.22)), 0, 1.12);
+    pose = { armF: lerpArm(from.armF, to.armF, k), armB: lerpArm(from.armB, to.armB, k), lean: lerp(from.lean || 0, to.lean || 0, k), wave: k > 0.5 ? to.wave : from.wave, kneel: k > 0.5 ? to.kneel : from.kneel };
+  }
+  const breathe = Math.sin(t * 2.1 + seed) * 0.03, sway = Math.sin(t * 0.7 + seed * 2) * 0.04;
+  const armF = [...pose.armF], armB = [...pose.armB];
+  armF[0] += breathe + (pose.wave ? Math.sin(t * 14) * 0.35 * pose.wave : 0);
+  armB[0] -= breathe;
+  // facing: walks face the way they go, turns flip through a squash
+  let face = a.face ?? 1, walk = null, squash = 1;
+  for (const [t0, f] of a.turns || []) if (t >= t0) { const k = clamp((t - t0) / 0.18); face = k < 0.5 ? face : f; squash = Math.min(squash, Math.abs(Math.cos(k * Math.PI))); }
+  for (const [t0, t1, f] of a.walks || []) if (t >= t0 && t < t1) { walk = (t - t0) * 9; if (f) face = f; }
+  // look: tween between keys
+  const looks = a.looks || [];
+  let look = 0;
+  if (looks.length) {
+    let j = 0; while (j + 1 < looks.length && looks[j + 1][0] <= t) j++;
+    if (t <= looks[0][0]) look = looks[0][1];
+    else if (j + 1 < looks.length) look = lerp(looks[j][1], looks[j + 1][1], ease.inOut(clamp((t - looks[j][0]) / Math.max(0.15, looks[j + 1][0] - looks[j][0]))));
+    else look = looks[j][1];
+  }
+  // reactions
+  let sx = 1, sy = 1, rot = (pose.lean || 0) + sway * 0.25, lift = 0, bob = 0, shake = 0;
+  for (const [t0, kind, amt0] of a.reacts || []) {
+    const d = t - t0, amt = amt0 ?? 1; if (d < 0 || d > 1.2) continue;
+    if (kind === 'jump') { const k = clamp(d / 0.5); lift += Math.sin(Math.PI * k) * 60 * amt; sy *= 1 + (k < 0.1 ? -0.12 : k > 0.9 ? -0.1 : 0.06) * amt; }
+    else if (kind === 'pop') { const k = clamp(d / 0.35); const s = 1 + Math.sin(Math.PI * k) * 0.12 * amt * (1 - k); sx /= s; sy *= s; }
+    else if (kind === 'shake') look += Math.sin(d * 28) * 0.5 * amt * (1 - clamp(d / 0.7));
+    else if (kind === 'nod') look += Math.sin(d * 16) * 0.35 * amt * (1 - clamp(d / 0.8));
+    else if (kind === 'tremble') { bob += Math.sin(d * 60) * 2 * amt * (1 - clamp(d / 1.2)); rot += Math.sin(d * 47) * 0.015 * amt; }
+    else if (kind === 'flinch') { const k = clamp(d / 0.4); rot -= Math.sin(Math.PI * k) * 0.12 * amt; sy *= 1 - Math.sin(Math.PI * k) * 0.06; }
+    else if (kind === 'lean') rot += ease.outBack(clamp(d / 0.3)) * 0.12 * amt;
+    else if (kind === 'fist') shake = Math.max(shake, amt * (1 - clamp(d / 1.0)));
+  }
+  if (shake) armF[0] += Math.sin(t * 30) * 0.12 * shake;
+  // face: mood, blink, lip-sync, things worn
+  const talking = (a.talk || []).some(([x, y]) => t >= x - 0.02 && t < y + 0.03);
+  const wear = {}; for (const [at, w] of a.wear || []) if (at <= t) Object.assign(wear, w);
+  const holdName = last(a.holds, t, null);
+  const fig = {
+    ...a.who, ...wear, armF, armB, look, gaze: a.gaze ?? 0, emotion: last(a.moods, t, a.who.emotion || 'neutral'), kneel: pose.kneel,
+    walk, bob, face: face * squash || 0.02, blink: a.blink === false ? 0 : blink(t, seed + 1),
+    mouth: talking ? viseme(words, t, 1) : null,
+  };
+  if (holdName && PROPS[holdName]) fig.hold = PROPS[holdName];
+  for (const k of Object.keys(fig)) if (fig[k] === undefined || fig[k] === null) delete fig[k];
+  return { fig, xf: { sx, sy, rot, lift } };
+}
+
+export function drawActor(ctx, a, t, words, scale) {
+  const { fig, xf } = stateAt(a, t, words);
+  ctx.save();
+  ctx.scale(scale, scale);
+  ctx.translate(UNITS.footX, UNITS.footY - xf.lift);
+  ctx.rotate(xf.rot);
+  ctx.scale(xf.sx, xf.sy);
+  toon(ctx, 0, 0, fig);
+  ctx.restore();
+}
+
+export function run(job) {
+  registerFonts();
+  const words = job.words ? JSON.parse(fs.readFileSync(job.words, 'utf8')).words : [];
+  const fps = job.fps || 30;
+  let n = 0;
+  for (const a of job.actors) {
+    const scale = (job.scale || 2.2) * (a.res || 1);   // a.res: sharper for close-ups
+    const W = Math.round(UNITS.w * scale), H = Math.round(UNITS.h * scale);
+    const canvas = createCanvas(W, H), ctx = canvas.getContext('2d');
+    const dir = path.join(job.out, a.name);
+    fs.mkdirSync(dir, { recursive: true });
+    const frames = job.only ? job.only.filter(g => g >= a.frames[0] && g <= a.frames[1]) : null;
+    for (let g = a.frames[0]; g <= a.frames[1]; g++) {
+      if (frames && !frames.includes(g)) continue;
+      const file = path.join(dir, String(g).padStart(4, '0') + '.png');
+      if (!job.force && fs.existsSync(file)) continue;
+      ctx.clearRect(0, 0, W, H);
+      drawActor(ctx, a, (g - 1) / fps, words, scale);
+      fs.writeFileSync(file, canvas.toBuffer('image/png'));
+      n++;
+    }
+  }
+  return n;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
+  const job = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+  const n = run(job);
+  console.log(`sprites: ${n} frames`);
+}

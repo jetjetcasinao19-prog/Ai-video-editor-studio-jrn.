@@ -23,6 +23,8 @@ import paint2d  # noqa: E402
 FPS = 30
 HEAD_R = 0.42
 CAST = []  # every Toon made for the current shot (render.py finishes their faces)
+ACTORS = []  # every 2D cut-out Actor in the current shot (render.py draws their frames)
+SUNS = []  # the yaw of each sun in the current shot (cut-outs throw their shadow card toward it)
 
 
 def F(t):
@@ -37,6 +39,8 @@ def F(t):
 def reset(res=(720, 1280), samples=16):
     global _INK, _BLACK
     _INK = _BLACK = None  # the old scene's materials are gone
+    ACTORS.clear()
+    SUNS.clear()
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     sc.render.engine = 'CYCLES'
@@ -992,6 +996,7 @@ def sun(elev=40, azim=-35, energy=4.0, color=(255, 240, 220), angle=2.0):
     d.angle = math.radians(angle)
     ob = _link(bpy.data.objects.new('sun', d))
     ob.rotation_euler = (math.radians(90 - elev), 0, math.radians(azim))
+    SUNS.append(math.radians(azim))
     return ob
 
 
@@ -1052,6 +1057,14 @@ class Cam:
         self.ob.data.dof.aperture_fstop = f
         return self
 
+    def focus(self, t, point, kind='BEZIER'):
+        """Rack focus: keep the framing, move the sharp plane to `point` (call again to pull focus)."""
+        if not hasattr(self, 'foc'):
+            self.foc = _link(bpy.data.objects.new('cam.focus', None))
+            self.ob.data.dof.focus_object = self.foc
+        key(self.foc, 'location', t, Vector(point), kind)
+        return self
+
     def shake(self, amount=0.01, freq=1.3):
         """Hand-held drift: noise on the camera position (call after the keys)."""
         ad = self.rig.animation_data
@@ -1084,3 +1097,184 @@ def shot_range(t0, t1, handle_after=0):
 def ground(size=80, color=(200, 120, 70), color2=None, tex='noise', scale=1.5, z=0.0, name='ground'):
     m = paint(name, color, rough=0.9, tex=tex, color2=color2, scale=scale)
     return mesh(name, _plane(size, size, off=(0, 0, z)), m, smooth=False)
+
+
+# --------------------------------------------------------------------------
+# 2D cut-out actors: the channel's own character sheet (styles/toon/character.mjs), drawn
+# frame by frame by sprites.mjs and stood in the 3D set on a card that always turns to the
+# camera. The card takes the set's light; a second card, seen only by shadow rays, turns to
+# the sun so the figure throws its full silhouette on the ground.
+# --------------------------------------------------------------------------
+
+SPRITE_UNITS = dict(w=480, h=460, footX=240, footY=420, height=282)
+# the 3D rig's names → the 2D sheet's names (either kind works in a story)
+POSE2D = {'pointup': 'pointUp', 'holdwide': 'beg', 'holdup': 'raise', 'carry': 'hold', 'reach': 'point',
+          'work': 'write', 'headhold': 'cower', 'stop': 'halt', 'count': 'pointUp'}
+MOOD2D = {'grin': 'laugh', 'shock': 'surprised', 'grumpy': 'angry'}
+
+
+class Actor:
+    """A 2D character from the sheet in the 3D world.
+
+        a = T.Actor('sanders', SANDERS, at=(0, 0, 0), h=1.75)      # who: character.mjs options
+        a.pose(t, 'hips').mood(t, 'smug').look(t, 0.3).hold(t, 'check').talk(S.span())
+        a.react(t, 'jump')  # jump | pop | shake | nod | tremble | flinch | lean | fist
+        a.walk(t0, t1, [(x, y), (x2, y2)])  # moves the card; the legs scissor, it faces the way it goes
+    Times are seconds on the voice's clock. h = height (feet to the top of the head) in metres."""
+
+    def __init__(self, name, who, at=(0, 0, 0), h=2.2, face=None, seed=None, res=1.0):
+        self.name, self.who, self.h, self.res = name, dict(who), h, res
+        self.finished = True
+        self.seed = seed if seed is not None else (len(ACTORS) + 1) * 1.618
+        self.face = face
+        self.tl = dict(poses=[], moods=[], looks=[], reacts=[], walks=[], turns=[], talk=[], holds=[], wear=[])
+        self._walks = []
+        k = h / SPRITE_UNITS['height']
+        self.W, self.H = SPRITE_UNITS['w'] * k, SPRITE_UNITS['h'] * k
+        foot_v = (SPRITE_UNITS['h'] - SPRITE_UNITS['footY']) / SPRITE_UNITS['h']
+        off = (0, 0, self.H * (0.5 - foot_v))
+        self.root = _link(bpy.data.objects.new(name, None))
+        self.root.location = at
+        self.card = mesh(name + '.card', _plane(self.W, self.H, off=off, vertical=True), None, parent=self.root, smooth=False)
+        self.shadow = mesh(name + '.shadow', _plane(self.W, self.H, off=off, vertical=True), None, parent=self.root, smooth=False)
+        for v in ('visible_camera', 'visible_diffuse', 'visible_glossy', 'visible_transmission', 'visible_volume_scatter'):
+            setattr(self.shadow, v, False)
+        ACTORS.append(self)
+
+    # ---- acting ----
+    def pose(self, t, name):
+        self.tl['poses'].append([t, POSE2D.get(name, name) if isinstance(name, str) else name])
+        return self
+
+    def mood(self, t, name):
+        self.tl['moods'].append([t, MOOD2D.get(name, name) if isinstance(name, str) else name])
+        return self
+
+    expr = mood
+
+    def look(self, t, v):
+        self.tl['looks'].append([t, v])
+        return self
+
+    def react(self, t, kind='pop', amt=1.0):
+        self.tl['reacts'].append([t, kind, amt])
+        return self
+
+    def hop(self, t, amt=1.0):
+        return self.react(t, 'jump', amt)
+
+    def nod(self, t, amt=1.0):
+        return self.react(t, 'nod', amt)
+
+    def turn(self, t, face):
+        self.tl['turns'].append([t, face])
+        return self
+
+    def hold(self, t, prop):
+        self.tl['holds'].append([t, prop])
+        return self
+
+    def wear(self, t, **kw):
+        self.tl['wear'].append([t, kw])
+        return self
+
+    def shades(self, t):
+        return self.wear(t, glasses='shades')
+
+    def talk(self, spans):
+        self.tl['talk'].extend([list(x) for x in spans])
+        return self
+
+    def finish(self, t0=None, t1=None, talk=(), seed=None):  # the 3D Toon's call, for old stories
+        return self.talk(talk)
+
+    def at(self, t, loc, kind='BEZIER'):
+        key(self.root, 'location', t, Vector(loc), kind)
+        return self
+
+    def walk(self, t0, t1, path, face=None):
+        """Walk through path [(x, y[, z])…] between t0 and t1 (keys the card; the legs scissor)."""
+        pts = [Vector((p[0], p[1], p[2] if len(p) > 2 else self.root.location.z)) for p in path]
+        n = len(pts) - 1
+        for i, p in enumerate(pts):
+            key(self.root, 'location', t0 + (t1 - t0) * i / max(1, n), p, 'LINEAR' if 0 < i < n else 'BEZIER')
+        self._walks.append([t0, t1, face, pts[0], pts[-1]])
+        return self
+
+    # ---- render.py calls these ----
+    def resolve(self, cam_ob):
+        """Face the way each walk goes on screen; face the camera's left/right otherwise."""
+        sc = bpy.context.scene
+        for t0, t1, face, a, b in self._walks:
+            if face is None:
+                sc.frame_set(F((t0 + t1) / 2))
+                right = cam_ob.matrix_world.to_3x3() @ Vector((1, 0, 0))
+                face = 1 if (b - a).dot(right) >= 0 else -1
+            self.tl['walks'].append([t0, t1, face])
+        if self.face is None:
+            self.face = 1
+
+    def job(self, f0, f1):
+        return dict(name=self.name, who=self.who, frames=[f0, f1], seed=self.seed, face=self.face, res=self.res,
+                    **{k: sorted(v, key=lambda x: x[0]) for k, v in self.tl.items()})
+
+    def bind(self, seq_dir, f0, f1, cam_ob, emit=0.72):
+        first = os.path.join(seq_dir, self.name, f'{f0:04d}.png')
+        img = bpy.data.images.load(first)
+        img.source = 'SEQUENCE'
+        img.alpha_mode = 'STRAIGHT'
+        m, nt, out = _nodes(self.name + '.sprite')
+        tex = nt.nodes.new('ShaderNodeTexImage')
+        tex.image = img
+        tex.interpolation = 'Linear'
+        tex.extension = 'CLIP'
+        iu = tex.image_user
+        iu.frame_start = f0
+        iu.frame_offset = f0 - 1
+        iu.frame_duration = f1 - f0 + 1
+        iu.use_auto_refresh = True
+        iu.use_cyclic = False
+        L = nt.links
+        dif = nt.nodes.new('ShaderNodeBsdfDiffuse')
+        em = nt.nodes.new('ShaderNodeEmission')
+        mix = nt.nodes.new('ShaderNodeMixShader')
+        mix.inputs[0].default_value = emit
+        tr = nt.nodes.new('ShaderNodeBsdfTransparent')
+        cut = nt.nodes.new('ShaderNodeMixShader')
+        L.new(tex.outputs['Color'], dif.inputs['Color'])
+        L.new(tex.outputs['Color'], em.inputs['Color'])
+        L.new(dif.outputs[0], mix.inputs[1])
+        L.new(em.outputs[0], mix.inputs[2])
+        L.new(tex.outputs['Alpha'], cut.inputs[0])
+        L.new(tr.outputs[0], cut.inputs[1])
+        L.new(mix.outputs[0], cut.inputs[2])
+        L.new(cut.outputs[0], out.inputs[0])
+        self.card.data.materials.append(m)
+        self.shadow.data.materials.append(m)
+        c = self.card.constraints.new('LOCKED_TRACK')
+        c.target = cam_ob
+        c.track_axis = 'TRACK_NEGATIVE_Y'
+        c.lock_axis = 'LOCK_Z'
+        if SUNS:
+            self.card.visible_shadow = False
+            self.shadow.rotation_euler = (0, 0, SUNS[0])
+        else:
+            self.shadow.hide_render = True
+
+
+def portrait(who, mood='happy', pose='idle', scale=5.0, look=0.0):
+    """One still of a 2D character (a PNG path), e.g. for a billboard or a poster."""
+    import hashlib
+    import json
+    import subprocess
+    key = hashlib.md5(json.dumps([who, mood, pose, scale, look], sort_keys=True).encode()).hexdigest()[:12]
+    out = os.path.join(paint2d.CACHE, 'portrait-' + key)
+    png = os.path.join(out, 'p', '0001.png')
+    if not os.path.exists(png):
+        os.makedirs(out, exist_ok=True)
+        job = dict(fps=FPS, scale=scale, out=out, force=True, actors=[dict(name='p', who=who, frames=[1, 1], seed=0, blink=False,
+                   poses=[[0, POSE2D.get(pose, pose)]], moods=[[0, MOOD2D.get(mood, mood)]], looks=[[0, look]])])
+        jp = os.path.join(out, 'job.json')
+        json.dump(job, open(jp, 'w'))
+        subprocess.run(['node', os.path.join(HERE, 'sprites.mjs'), jp], check=True, cwd=os.path.dirname(HERE), stdout=subprocess.DEVNULL)
+    return png
