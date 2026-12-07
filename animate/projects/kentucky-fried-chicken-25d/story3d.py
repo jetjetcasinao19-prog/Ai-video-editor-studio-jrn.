@@ -152,9 +152,13 @@ def lot_props(T, seed=1):
 def interior(T, lamp=True, pendants=True):
     T.sky((120, 170, 230), (250, 225, 190), 0.7)
     T.sun(35, -120, 3.0, (255, 235, 200))
-    K.room(12, 9, 3.6, wall=(244, 228, 192), wall2=None, floor=(186, 52, 44), floor_tex='checker')
-    _restyle_room(T, 12, 9, 3.6, wall=(244, 228, 192), stripe=(232, 206, 165), floor=((186, 52, 44), (242, 234, 216)), tiles=1.7)
-    K.wainscot(12, 9, color=(150, 70, 50))
+    # 13 m deep from y = -5 (the cameras stay inside it); the back wall stays at y = 8
+    K.room(12, 13, 3.6, wall=(244, 228, 192), wall2=None, floor=(186, 52, 44), floor_tex='checker', at=(0, -4, 0))
+    _restyle_room(T, 12, 13, 3.6, wall=(244, 228, 192), stripe=(232, 206, 165), floor=((186, 52, 44), (242, 234, 216)), tiles=1.7)
+    K.wainscot(12, 13, at=(0, -4, 0), color=(150, 70, 50))
+    K.beams(12, 13, 3.6, at=(0, -4, 0))
+    K.ceiling_fan((-2.6, 4.2, 3.46))
+    K.ceiling_fan((2.6, 4.2, 3.46), t0=0.3)
     if lamp:
         T.lamp((0, 2.0, 3.45), 220, (255, 215, 160), 2.0, kind='AREA')
     T.lamp((-3.5, 0, 2.6), 140, (255, 225, 180), 1.0, kind='AREA')
@@ -195,9 +199,10 @@ def _restyle_room(T, w, d, h, wall, stripe, floor, tiles):
 def office(T):
     T.sky((120, 170, 230), (250, 225, 190), 0.7)
     T.sun(30, -140, 3.0, (255, 230, 200))
-    K.room(10, 8, 3.4, wall=(200, 215, 205), wall2=None, floor=(120, 80, 50), floor_tex='wood')
-    _restyle_room(T, 10, 8, 3.4, wall=(206, 220, 208), stripe=(186, 204, 190), floor=None, tiles=0)
-    K.wainscot(10, 8, color=(110, 70, 45))
+    K.room(10, 11, 3.4, wall=(200, 215, 205), wall2=None, floor=(120, 80, 50), floor_tex='wood', at=(0, -3, 0))  # back wall at y = 7
+    _restyle_room(T, 10, 11, 3.4, wall=(206, 220, 208), stripe=(186, 204, 190), floor=None, tiles=0)
+    K.wainscot(10, 11, at=(0, -3, 0), color=(110, 70, 45))
+    K.beams(10, 11, 3.4, at=(0, -3, 0), color=(95, 62, 40))
     T.lamp((0, 2.0, 3.25), 200, (255, 225, 180), 2.0, kind='AREA')
     T.lamp((0, -2.5, 1.8), 80, (255, 235, 210), 3.0, kind='AREA')
     K.desk((0, 1.6, 0), w=2.8)

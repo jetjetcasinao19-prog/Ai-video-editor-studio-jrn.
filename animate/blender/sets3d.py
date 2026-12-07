@@ -640,3 +640,25 @@ def cash_register(loc, yaw=0.0, color=(205, 170, 80)):
 def sidewalk(x0, x1, y0, y1, color=(200, 196, 188)):
     T.prop('sidewalk', T._box((x1 - x0, y1 - y0, 0.14), off=((x0 + x1) / 2, (y0 + y1) / 2, 0.07)), color, ol=0.01, tex='noise', scale=1.5)
     T.prop('curb', T._box((x1 - x0, 0.15, 0.16), off=((x0 + x1) / 2, y0, 0.08)), tuple(v * 0.9 for v in color), ol=0.006)
+
+
+def beams(w, d, h, at=(0, 0, 0), every=2.0, color=(120, 80, 50)):
+    """Wooden ceiling beams across a room() of the same size."""
+    y = 0.5
+    while y < d - 1.2:
+        T.prop('beam', T._box((w - 0.3, 0.22, 0.24), off=(0, 0, 0)), color, loc=(at[0], at[1] + y, at[2] + h - 0.14), ol=0.01, tex='wood', scale=4)
+        y += every
+
+
+def ceiling_fan(loc, rpm=50, t0=0.0, t1=60.0, color=(235, 230, 220), blades=(140, 95, 60)):
+    """A turning ceiling fan hanging from loc (the ceiling point)."""
+    x, y, z = loc
+    T.mesh('fanrod', T._cyl(0.025, 0.45, 8, off=(0, 0, -0.22)), T.black(), loc=loc)
+    hub = T._link(bpy.data.objects.new('fanhub', None))
+    hub.location = (x, y, z - 0.5)
+    T.prop('fanmotor', T._cyl(0.14, 0.16, 20), color, parent=hub, ol=0.008, rough=0.4)
+    for i in range(4):
+        T.prop('fanblade', T._box((0.62, 0.15, 0.015), off=(0.42, 0, -0.04)), blades, parent=hub, rot=(0, 0, i * math.pi / 2), ol=0.005, tex='wood', scale=8)
+    T.key(hub, 'rotation_euler', t0, (0, 0, 0), 'LINEAR')
+    T.key(hub, 'rotation_euler', t1, (0, 0, rpm / 60 * (t1 - t0) * math.tau), 'LINEAR')
+    return hub

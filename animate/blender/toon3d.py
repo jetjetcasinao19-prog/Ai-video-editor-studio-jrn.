@@ -332,12 +332,16 @@ def _ground_color(nt, vec, ramp, scale, bs, out_socket=None):
     return mx
 
 
-def flat(name, color, strength=1.0):
+def flat(name, color, strength=1.0, light=False):
+    """Unlit paint (glows at `strength`). light=True also lets it light the set; by default it doesn't,
+    which keeps it out of Cycles' light sampling (much faster — use a real lamp() for light)."""
     m, nt, out = _nodes(name)
     e = nt.nodes.new('ShaderNodeEmission')
     e.inputs[0].default_value = _rgba(color)
     e.inputs[1].default_value = strength
     nt.links.new(e.outputs[0], out.inputs[0])
+    if not light:
+        m.cycles.emission_sampling = 'NONE'
     return m
 
 
@@ -351,9 +355,10 @@ def image_mat(name, path, rough=0.7, emit=0.0, alpha=False):
     im.interpolation = 'Cubic'
     L = nt.links
     L.new(im.outputs['Color'], bs.inputs['Base Color'])
-    if emit:
+    if emit:  # a glowing picture (window, neon sign): seen bright, but not sampled as a light
         L.new(im.outputs['Color'], bs.inputs['Emission Color'])
         bs.inputs['Emission Strength'].default_value = emit
+        m.cycles.emission_sampling = 'NONE'
     if alpha:
         L.new(im.outputs['Alpha'], bs.inputs['Alpha'])
     L.new(bs.outputs[0], out.inputs[0])
@@ -384,6 +389,7 @@ def ink():
     L.new(tr.outputs[0], mx.inputs[1])
     L.new(e.outputs[0], mx.inputs[2])
     L.new(mx.outputs[0], out.inputs[0])
+    m.cycles.emission_sampling = 'NONE'  # near-black ink is not a light: keep it out of the light tree
     _INK = m
     return m
 
@@ -1127,6 +1133,8 @@ def apply_haze():
         L.new(src, mx.inputs[1])
         L.new(em.outputs[0], mx.inputs[2])
         L.new(mx.outputs[0], out.inputs['Surface'])
+        if not m.get('light'):  # the haze glow is for the camera only: don't make every surface a mesh light
+            m.cycles.emission_sampling = 'NONE'
     return n
 
 
@@ -1146,6 +1154,7 @@ def clouds(n=18, seed=3, color=(255, 255, 255), glow=0.4, radius=(70, 160), z=(1
         pass
     nt.links.new(bs.outputs[0], out.inputs[0])
     m['nohaze'] = 1
+    m.cycles.emission_sampling = 'NONE'  # their glow is for looks; the sun lights the set
 
     def build(bm):
         for i in range(n):
