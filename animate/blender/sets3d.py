@@ -223,3 +223,120 @@ def signpost(loc, text, yaw=0.0, color=(30, 90, 50), fg=(250, 250, 240)):
     p = paint2d.sign(text, 1000, 420, bg=color, fg=fg, border=fg, font='bold')
     T.picture('signboard', p, 1.9, 0.8, loc=(0, -0.05, 2.25), parent=root, frame=(240, 240, 235), thick=0.03)
     return root
+
+
+def calendar(loc, month, day, year=None, rot=(0, 0, 0), parent=None):
+    """A wall calendar page (diegetic date)."""
+    text = f'{month}\n{day}' if not year else f'{year}'
+    p = paint2d.sign(text, 600, 760, bg=(250, 248, 240), fg=(30, 30, 35), border=(200, 40, 35), font='sign', sub=None if not year else month)
+    return T.picture('calendar', p, 0.6, 0.76, loc=loc, rot=rot, parent=parent, frame=(200, 40, 35), thick=0.02)
+
+
+def rocking_chair(loc, yaw=0.0, color=(150, 95, 55)):
+    root = T._link(bpy.data.objects.new('rocker', None))
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    for x in (-0.3, 0.3):
+        T.prop('runner', T._cyl(0.6, 0.06, 32, axis='X', off=(x, 0, 0.6)), color, parent=root, ol=0.008)
+        T.prop('leg', T._box((0.06, 0.06, 0.5), off=(x, -0.25, 0.3)), color, parent=root, ol=0.006)
+        T.prop('legb', T._box((0.06, 0.06, 1.2), off=(x, 0.25, 0.65)), color, parent=root, ol=0.006)
+    T.prop('seat', T._box((0.7, 0.6, 0.06), off=(0, 0, 0.55)), color, parent=root, ol=0.01)
+    T.prop('backrest', T._box((0.7, 0.06, 0.6), off=(0, 0.27, 1.0)), color, parent=root, ol=0.01, tex='wood', scale=6)
+    return root
+
+
+def briefcase(loc, open_t=None, yaw=0.0, cash=True):
+    """A briefcase; with open_t the lid swings open to show stacks of cash."""
+    root = T._link(bpy.data.objects.new('case', None))
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    brown = (110, 70, 40)
+    T.prop('casebase', T._box((0.9, 0.6, 0.18), off=(0, 0, 0.09), bevel=0.02), brown, parent=root, ol=0.012, rough=0.5)
+    hinge = T._link(bpy.data.objects.new('hinge', None), root)
+    hinge.location = (0, 0.3, 0.18)
+    T.prop('caselid', T._box((0.9, 0.6, 0.12), off=(0, -0.3, 0.06), bevel=0.02), brown, parent=hinge, ol=0.012, rough=0.5)
+    if cash:
+        green = T.paint('cash', (120, 170, 110), rough=0.8, tex='noise', color2=(90, 140, 85), scale=30)
+        for i in range(4):
+            for j in range(2):
+                T.mesh('stack', T._box((0.19, 0.26, 0.12), off=(-0.32 + i * 0.21, -0.14 + j * 0.28, 0.2)), green, parent=root, smooth=False)
+                T.mesh('band', T._box((0.05, 0.265, 0.125), off=(-0.32 + i * 0.21, -0.14 + j * 0.28, 0.2)), T.paint('bandm', (240, 235, 220)), parent=root, smooth=False)
+    if open_t is not None:
+        T.key(hinge, 'rotation_euler', open_t - 0.01, (0, 0, 0), 'CONSTANT')
+        T.key(hinge, 'rotation_euler', open_t + 0.35, (math.radians(-120), 0, 0))
+    return root
+
+
+def desk(loc, w=2.4, yaw=0.0, color=(120, 75, 45)):
+    root = T._link(bpy.data.objects.new('desk', None))
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    T.prop('desktop', T._box((w, 1.1, 0.1), off=(0, 0, 1.0)), color, parent=root, ol=0.015, tex='wood', scale=4)
+    for x in (-w / 2 + 0.35, w / 2 - 0.35):
+        T.prop('pedestal', T._box((0.6, 1.0, 0.95), off=(x, 0, 0.48)), color, parent=root, ol=0.012, tex='wood', scale=4)
+    return root
+
+
+def billboard(loc, path, w=8, h=4, yaw=0.0, legs=True):
+    root = T._link(bpy.data.objects.new('billboard', None))
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    if legs:
+        for x in (-w / 3, w / 3):
+            T.prop('bbleg', T._box((0.25, 0.25, 3.0), off=(x, 0.2, 1.5)), (110, 80, 55), parent=root, ol=0.012)
+    T.picture('bbface', path, w, h, loc=(0, 0, 3.0 + h / 2), parent=root, frame=(240, 240, 235), thick=0.1)
+    return root
+
+
+def pot(loc, parent=None, color=(190, 190, 195)):
+    """A pressure cooker."""
+    root = T._link(bpy.data.objects.new('pot', None), parent)
+    root.location = loc
+    T.prop('potbody', T._cyl(0.22, 0.3, 32, off=(0, 0, 0.15)), color, parent=root, ol=0.01, rough=0.25)
+    T.prop('potlid', T._sphere(1, (0.23, 0.23, 0.07), off=(0, 0, 0.3)), color, parent=root, ol=0.01, rough=0.25)
+    T.prop('pothandle', T._box((0.45, 0.05, 0.04), off=(0.3, 0, 0.3)), (30, 30, 30), parent=root, ol=0.006)
+    T.prop('potvalve', T._cyl(0.03, 0.08, 12, off=(0, 0, 0.38)), (30, 30, 30), parent=root, ol=0.005)
+    return root
+
+
+def coins(t0, t1, at, every=0.12, parent=None, seed=4):
+    """Coins dropping into a pile at `at` between t0 and t1."""
+    gold = T.paint('gold', (240, 200, 70), rough=0.25, spec=0.9)
+    rnd = random.Random(seed)
+    t = t0
+    i = 0
+    while t < t1:
+        x, y = at[0] + rnd.uniform(-0.12, 0.12), at[1] + rnd.uniform(-0.12, 0.12)
+        c = T.mesh(f'coin{i}', T._cyl(0.06, 0.012, 20), gold, loc=(x, y, at[2] + 1.2), rot=(rnd.uniform(-1, 1), rnd.uniform(-1, 1), 0), parent=parent)
+        T.outline(c, 0.004)
+        T.key(c, 'location', t, (x, y, at[2] + 1.2), 'LINEAR')
+        T.key(c, 'location', t + 0.28, (x, y, at[2] + 0.02 + 0.012 * (i % 6)), 'LINEAR')
+        T.key(c, 'rotation_euler', t + 0.28, (0, 0, rnd.uniform(0, 6)), 'CONSTANT')
+        t += every
+        i += 1
+
+
+def tumbleweed(t0, t1, a, b, s=0.5):
+    m = T.paint('weed', (170, 130, 80), rough=0.9)
+    ob = T.mesh('tumbleweed', T._ico(s, 2, 0.3, seed=9), m)
+    w = ob.modifiers.new('wire', 'WIREFRAME')
+    w.thickness = 0.03
+    T.key(ob, 'location', t0, (a[0], a[1], s), 'LINEAR')
+    T.key(ob, 'location', t1, (b[0], b[1], s), 'LINEAR')
+    T.key(ob, 'rotation_euler', t0, (0, 0, 0), 'LINEAR')
+    T.key(ob, 'rotation_euler', t1, (0, 9 * (t1 - t0), 0), 'LINEAR')
+    return ob
+
+
+def wall_clock(loc, parent=None, t0=None, t1=None):
+    root = T._link(bpy.data.objects.new('clock', None), parent)
+    root.location = loc
+    T.prop('clockface', T._cyl(0.35, 0.06, 40, axis='Y'), (250, 248, 240), parent=root, ol=0.012)
+    T.prop('clockrim', T._cyl(0.38, 0.05, 40, axis='Y', off=(0, 0.02, 0)), (60, 40, 30), parent=root, ol=0.0)
+    hand = T._link(bpy.data.objects.new('hand', None), root)
+    T.mesh('minute', T._box((0.025, 0.02, 0.28), off=(0, -0.05, 0.12)), T.black(), parent=hand, smooth=False)
+    T.mesh('hour', T._box((0.03, 0.02, 0.18), off=(0.07, -0.05, 0.0)), T.black(), parent=root, rot=(0, math.radians(70), 0), smooth=False)
+    if t0 is not None:
+        T.key(hand, 'rotation_euler', t0, (0, 0, 0), 'LINEAR')
+        T.key(hand, 'rotation_euler', t1, (0, -math.radians(360 * (t1 - t0) / 2), 0), 'LINEAR')
+    return root

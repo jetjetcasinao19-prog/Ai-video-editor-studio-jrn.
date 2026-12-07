@@ -408,3 +408,39 @@ if __name__ == '__main__':
     print(outfit({'outfit': 'suit', 'coat': (240, 240, 235), 'tie': (30, 30, 30), 'bowtie': True}))
     print(sign('SANDERS CAFE', sub='GOOD FOOD'))
     print(check('HARLAND SANDERS', '$105.00'))
+
+
+def portrait_board(cast, text, sub=''):
+    """A billboard: a painted smiling portrait of a character + big text (generic, no logo)."""
+    key = _key([cast, text, sub, 2])
+    os.makedirs(CACHE, exist_ok=True)
+    path = os.path.join(CACHE, f'board-{key}.png')
+    if os.path.exists(path):
+        return path
+    W, H = 2000, 1000
+    im = Image.new('RGBA', (W, H), (190, 35, 30, 255))
+    d = ImageDraw.Draw(im)
+    for i in range(0, W, 120):  # stripes
+        d.rectangle([i, 0, i + 60, H], fill=(205, 45, 38, 255))
+    # the portrait: a white head with the 'happy' face painted on, white hair
+    atlas, rows = face_atlas(cast)
+    a = Image.open(atlas)
+    r = rows.index('happy')
+    cell = a.crop((0, (len(rows) - 1 - r) * CELL, CELL, (len(rows) - r) * CELL)).resize((620, 620), Image.LANCZOS)
+    cx, cy, R = 470, 520, 330
+    d.ellipse([cx - R - 18, cy - R - 18, cx + R + 18, cy + R + 18], fill=(20, 18, 22, 255))
+    d.ellipse([cx - R, cy - R, cx + R, cy + R], fill=(250, 246, 240, 255))
+    hair = cast.get('hair')
+    if hair:
+        d.chord([cx - R, cy - R, cx + R, cy + R], 200, 340, fill=tuple(hair) + (255,))
+    im.alpha_composite(cell, (cx - 310, cy - 310))
+    f = _fit(d, text.split('\n')[0], FONT_SIGN, 1050, 260)
+    y = 330
+    for ln in text.split('\n'):
+        f = _fit(d, ln, FONT_SIGN, 1050, 240)
+        d.text((1430, y), ln, font=f, fill=(255, 250, 235, 255), anchor='mm', stroke_width=8, stroke_fill=(40, 20, 15, 255))
+        y += 240
+    if sub:
+        d.text((1430, y + 10), sub, font=_fit(d, sub, FONT_BOLD, 1000, 70), fill=(255, 220, 90, 255), anchor='mm')
+    im.save(path)
+    return path

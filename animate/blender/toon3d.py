@@ -788,6 +788,59 @@ class Toon:
         key(self.body, 'location', t + dur, (0, 0, 0))
         return self
 
+    # -- cartoon effects --------------------------------------------------------
+    def _pop(self, ob, t, dur, s=1.0, ease=0.12):
+        ob.scale = (0, 0, 0)
+        key(ob, 'scale', max(0.0, t - 0.01), (0, 0, 0), 'CONSTANT')
+        key(ob, 'scale', t + ease, (s, s, s))
+        key(ob, 'scale', t + dur - ease, (s, s, s))
+        key(ob, 'scale', t + dur, (0, 0, 0))
+
+    def sweat(self, t, dur=1.2, side=1):
+        """A blue sweat drop that appears by the head and slides down."""
+        m = paint('sweat', (120, 190, 240), rough=0.15, spec=0.8)
+
+        def drop(bm):
+            bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=12, radius=0.06)
+            for v in bm.verts:
+                if v.co.z > 0:
+                    k = 1 - v.co.z / 0.06
+                    v.co.x *= k
+                    v.co.y *= k
+                    v.co.z *= 2.2
+        d = mesh(self.name + '.sweat', drop, m, loc=(0.36 * side, -0.25, 0.22), parent=self.head)
+        outline(d, 0.008)
+        self._pop(d, t, dur)
+        key(d, 'location', t, (0.36 * side, -0.25, 0.22))
+        key(d, 'location', t + dur, (0.38 * side, -0.25, 0.02))
+        return self
+
+    def steam(self, t, n=3, dur=0.7):
+        """Angry steam puffs from both sides of the head."""
+        m = paint('steam', (250, 250, 250), rough=0.9)
+        for i in range(n):
+            for sx in (-1, 1):
+                p = mesh(f'{self.name}.steam{i}{sx}', _ico(0.09, 2, 0.15, seed=i), m, loc=(0.42 * sx, 0, 0.25), parent=self.head)
+                outline(p, 0.01)
+                t0 = t + i * dur * 0.6
+                self._pop(p, t0, dur, 1.0 + 0.3 * i, 0.15)
+                key(p, 'location', t0, (0.42 * sx, 0, 0.25))
+                key(p, 'location', t0 + dur, (0.7 * sx, 0, 0.55))
+        return self
+
+    def shades(self, t):
+        """Sunglasses drop onto the face."""
+        m = paint('shades', (15, 15, 20), rough=0.1, spec=1.0)
+        g = _link(bpy.data.objects.new(self.name + '.shades', None), self.head)
+        for sx in (-1, 1):
+            mesh(f'{self.name}.lens{sx}', _cyl(0.12, 0.03, 24, axis='Y', off=(0.15 * sx, -0.4, 0.06)), m, rot=(0, 0, math.radians(-10 * sx)), parent=g)
+        mesh(self.name + '.bridge', _box((0.1, 0.03, 0.03), off=(0, -0.42, 0.1)), m, parent=g)
+        key(g, 'location', t - 0.25, (0, 0, 0.9), 'CONSTANT')
+        key(g, 'location', t - 0.24, (0, 0, 0.9))
+        key(g, 'location', t, (0, 0, 0))
+        g.scale = (1, 1, 1)
+        return self
+
     def alive(self, t0, t1, amount=1.0, seed=None):
         """Small continuous motion: breathing, head sway (the characters never freeze)."""
         rnd = random.Random(seed if seed is not None else hash(self.name) & 0xffff)
@@ -960,28 +1013,31 @@ def lamp(loc, energy=200, color=(255, 210, 150), size=0.3, kind='POINT'):
 # --------------------------------------------------------------------------
 
 class Cam:
-    """A camera that looks at a (moving) target. Keys: (t, eye, target, lens, roll)."""
+    """A camera on a rig that looks at a (moving) target. Keys: (t, eye, target, lens, roll°).
+
+    The rig empty tracks the target; the camera is its child, so `roll` (a dutch angle)
+    turns the picture around the view axis."""
 
     def __init__(self, lens=28, fstop=2.8, dof=True):
         cd = bpy.data.cameras.new('cam')
         cd.lens = lens
         cd.sensor_width = 36
         cd.clip_start = 0.05
-        cd.clip_end = 600
-        self.ob = _link(bpy.data.objects.new('cam', cd))
+        cd.clip_end = 900
+        self.rig = _link(bpy.data.objects.new('cam.rig', None))
+        self.ob = _link(bpy.data.objects.new('cam', cd), self.rig)
         self.tgt = _link(bpy.data.objects.new('cam.tgt', None))
-        tr = self.ob.constraints.new('TRACK_TO')
+        tr = self.rig.constraints.new('TRACK_TO')
         tr.target = self.tgt
         tr.track_axis = 'TRACK_NEGATIVE_Z'
         tr.up_axis = 'UP_Y'
         cd.dof.use_dof = dof
         cd.dof.focus_object = self.tgt
         cd.dof.aperture_fstop = fstop
-        self.roller = None
         bpy.context.scene.camera = self.ob
 
     def key(self, t, eye, target, lens=None, roll=None, kind='BEZIER'):
-        key(self.ob, 'location', t, Vector(eye), kind)
+        key(self.rig, 'location', t, Vector(eye), kind)
         key(self.tgt, 'location', t, Vector(target), kind)
         if lens is not None:
             self.ob.data.lens = lens
@@ -989,25 +1045,22 @@ class Cam:
             self.ob.data.keyframe_insert('lens', frame=F(t))
             interp('BEZIER')
         if roll is not None:
-            # roll: rotate the camera's up axis via a second constraint-free child is complex; use the
-            # TRACK_TO up axis plus a tiny delta: simplest is a LIMIT-free rotation offset in local Z.
-            self.ob.delta_rotation_euler = (0, 0, 0)
-            key(self.ob, 'delta_rotation_euler', t, (0, 0, math.radians(roll)), kind)
+            key(self.ob, 'rotation_euler', t, (0, 0, math.radians(roll)), kind)
         return self
 
     def fstop(self, f):
         self.ob.data.dof.aperture_fstop = f
         return self
 
-    def shake(self, amount=0.01, t0=None, t1=None, freq=1.3):
-        """Hand-held drift: noise on the camera position."""
-        ad = self.ob.animation_data
+    def shake(self, amount=0.01, freq=1.3):
+        """Hand-held drift: noise on the camera position (call after the keys)."""
+        ad = self.rig.animation_data
         if not ad or not ad.action:
             return self
+        curves = []
         try:
-            curves = ad.action.fcurves
+            curves = list(ad.action.fcurves)
         except AttributeError:
-            curves = []
             for layer in ad.action.layers:
                 for strip in layer.strips:
                     for cb in strip.channelbags:
