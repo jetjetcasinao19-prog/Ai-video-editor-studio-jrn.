@@ -30,7 +30,7 @@ export const meta = {
 // ---- props drawn for this story ----
 const HAWTHORNE = [-74.15, 40.95];
 // a living-room wall papered with bubbles (the 1957 "textured wallpaper")
-function bubbleWall(c, k, w, h, t, o = {}) {
+export function bubbleWall(c, k, w, h, t, o = {}) {
   const P = k.P;
   c.fillStyle = '#e9e2cf'; c.fillRect(0, 0, w, h);
   k.bubbleSheet(c, 0, 0, w, h * 0.8, 15, { tint: 'rgba(210,232,240,0.6)' });
@@ -42,7 +42,7 @@ function bubbleWall(c, k, w, h, t, o = {}) {
   if (o.sofa !== false) { k.rect(c, w * 0.12, h * 0.62, w * 0.76, h * 0.18, P.verm, P.ink, 3); k.rect(c, w * 0.1, h * 0.56, w * 0.12, h * 0.24, P.vermDark, P.ink, 3); k.rect(c, w * 0.78, h * 0.56, w * 0.12, h * 0.24, P.vermDark, P.ink, 3); }
 }
 // a glass greenhouse wrapped in bubble insulation (base at 0,0, ~460 wide)
-function greenhouse(c, k, wrap = 1, slide = 0) {
+export function greenhouse(c, k, wrap = 1, slide = 0) {
   const P = k.P;
   k.rect(c, -230, -260, 460, 260, 'rgba(200,235,240,0.7)', P.ink, 3);
   for (let i = 1; i < 6; i++) { c.beginPath(); c.moveTo(-230 + i * 460 / 6, -260); c.lineTo(-230 + i * 460 / 6, 0); k.stroke(c, P.goldDark, 3); }
@@ -55,7 +55,7 @@ function greenhouse(c, k, wrap = 1, slide = 0) {
   }
 }
 // a cardboard box with a bubble-wrapped IBM 1401 inside it
-function packedBox(c, k, wrapK, t) {
+export function packedBox(c, k, wrapK, t) {
   const P = k.P;
   k.ibm1401(c, 0, 0, 0.62, t, 0);
   if (wrapK > 0) { c.save(); c.globalAlpha *= clamp(wrapK * 2); k.bubbleSheet(c, -190, -205 * clamp(wrapK), 380, 220 * clamp(wrapK), 13, { tint: 'rgba(210,235,245,0.55)' }); c.restore(); }

@@ -10,3 +10,4 @@ __pycache__/
 animate/.voice/
 animate/.voice-tmp-*/
 animate/projects/*/voice.tmp.wav
+animate/study/.cache/

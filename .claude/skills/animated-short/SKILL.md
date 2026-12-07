@@ -1,17 +1,22 @@
 ---
 name: animated-short
-description: Turn a voice-over (or just a script) into a 2D animated short drawn entirely in code (no stock footage, no AI images) — every frame painted on a canvas, synced word-by-word to the voice, with a generated soundtrack, sound effects, post copy and a schedule row. ALWAYS use when the owner says "edit this in 2D(OTTOMAN)", "edit this in 2D(OTTOMAN VOX)", "edit this in 2D(INKBLOT)" or "edit this in 2D (<style>)" (any spacing or capitals, e.g. "edit this in 2d inkblot"), and when the owner sends a voice-over (mp3/wav) or a script and asks for an animated video, a cartoon, a "2D animated short", a psychology explainer, or a video "written from code". Styles: OTTOMAN (Ottoman miniature painting — history/origins), OTTOMAN VOX (the same 2D Ottoman figures shown as a Vox explainer — paper cutouts, maps, charts, highlighter), INKBLOT (Rorschach case file — psychology).
+description: Turn a voice-over (or just a script) into a 2D animated short drawn entirely in code (no stock footage, no AI images) — every frame painted on a canvas, synced word-by-word to the voice, with a generated soundtrack, sound effects, post copy and a schedule row. ALWAYS use when the owner says "edit this in 2.5D stickman cartoon" (any spacing or capitals: "2.5D stick man Cartoon", "2.5d stickman", "stickman cartoon"), "edit this in 2D(OTTOMAN)", "edit this in 2D(OTTOMAN VOX)", "edit this in 2D(INKBLOT)" or "edit this in 2D (<style>)" (any spacing or capitals, e.g. "edit this in 2d inkblot"), and when the owner sends a voice-over (mp3/wav) or a script and asks for an animated video, a cartoon, a "2D animated short", a psychology explainer, or a video "written from code". Styles: 2.5D STICKMAN CARTOON (the default for The Origin of Things since Dec 2026 — big-headed 2D stickmen in cel-shaded 3D sets, a host who narrates, loop endings), OTTOMAN (Ottoman miniature painting — history/origins), OTTOMAN VOX (the same 2D Ottoman figures shown as a Vox explainer — paper cutouts, maps, charts, highlighter), INKBLOT (Rorschach case file — psychology).
 ---
 
-## Trigger: "edit this in 2D(STYLE)"
-This is the owner's one-command phrase for this skill (the plain "edit this"
-skill is for real footage; anything with "in 2D" comes here). Do every step
+## Trigger: "edit this in 2.5D stickman cartoon" / "edit this in 2D(STYLE)"
+These are the owner's one-command phrases for this skill (the plain "edit this"
+skill is for real footage; anything with "in 2D" / "in 2.5D" comes here). Do every step
 below without asking questions you can answer yourself:
+- **"2.5D stickman cartoon"** (any spacing or capitals: "2.5D stick man Cartoon",
+  "2.5d stickman", "stickman cartoon", "2D(STICKMAN)", "2D(TOON)") → `meta.style: 'toon'`,
+  `animate/styles/toon/`. Read `styles/toon/STYLE.md` first and copy
+  `animate/projects/bubble-wrap-toon/`. **This is the default style for The Origin of Things**
+  (the owner changed the channel's look from OTTOMAN VOX to it in Dec 2026).
 - **Style** = the words in brackets, lower-cased, spaces and hyphens dropped
   → `animate/styles/<style>/` (`OTTOMAN` → `styles/ottoman`, `INKBLOT` →
   `styles/inkblot`, `OTTOMAN VOX` / `OTTOMAN-VOX` / `OTTOMANVOX` / `VOX` /
-  "Vox style" → `styles/ottomanvox` — read its `STYLE.md` first). No brackets →
-  INKBLOT for psychology / mind / behaviour topics, Ottoman for everything else. A style that does
+  "Vox style" → `styles/ottomanvox` — read its `STYLE.md` first). No style named →
+  INKBLOT for psychology / mind / behaviour topics, 2.5D STICKMAN CARTOON for everything else. A style that does
   not exist yet: say so in one line and offer to build it as a new style
   (see the end of this file) or to use Ottoman now.
 - **Voice-over** = the audio file attached in this conversation; else the
@@ -20,7 +25,7 @@ below without asking questions you can answer yourself:
 - **Script** = the text the owner pasted, if any (use it to fix the spelling
   of names); otherwise the transcript.
 - **Channel** = the one the owner names; else INKBLOT → MindTrace
-  (`meta.brandKit: 'mindtrace'`, `brand/mindtrace/`), OTTOMAN and OTTOMAN VOX → The Origin of Things
+  (`meta.brandKit: 'mindtrace'`, `brand/mindtrace/`), 2.5D STICKMAN CARTOON, OTTOMAN and OTTOMAN VOX → The Origin of Things
   (`meta.brandKit: ''`, `brand/`). The kit supplies the logo, handle, tagline
   and outro line; never hard-code them in the story.
 - **Finish the whole job**: render → check → send the MP4 → publisher agent
@@ -174,6 +179,9 @@ Everything lives in `animate/`:
 | `animate/projects/laconic-cinema2/`, `animate/demo/cinema-kit/` | the CINEMA 2 showcase short (**copy it as the CINEMA 2 template**) and the reel of every CINEMA 2 tool |
 | `animate/demo/vox-ottoman/` | every OTTOMAN VOX device, captioned with its name — copy code from it |
 | `animate/demo/vox-hook/` | the OTTOMAN VOX hook kit: every B-roll device (`styles/ottomanvox/broll.mjs`) and fast hook cut, captioned with its name |
+| `animate/styles/toon/` | **2.5D STICKMAN CARTOON — the channel default** — read its `STYLE.md` first: `character.mjs` (the toon cast + the host from the logo), `overlays.mjs` (captions, badge, progress bar), `transitions.mjs`, `remake.mjs` (the `T` toolkit: cast, one-line shots, headlines, counters, signs, pop-up B-roll, wall TV, loop) |
+| `animate/projects/bubble-wrap-toon/` | the first 2.5D STICKMAN CARTOON short — **copy it as the toon template** |
+| `animate/study/study.py` | the video-study tool: downloads a public video (or reads a local one) and cuts it into shots, frames, colours, captions and a transcript (`animate/study/README.md`) |
 | `animate/projects/post-it-notes/` | second short (sticky notes, alembic, choir, hymn book, bazaar stall, map of America) |
 
 Follow CLAUDE.md: never say it works until you rendered and looked at it.
@@ -358,6 +366,32 @@ You cannot hear the audio — say so, and ask the owner to listen.
 **Never post anything without the owner's explicit yes**, and never mark a
 row `posted` unless the owner says they posted it.
 
+## Length, hook and loop (the owner's rules, all styles, Dec 2026)
+- **30–59 s and 80–150 words.** Never 60 s or more: a longer script is rewritten and
+  re-voiced (`node animate/voice.mjs`) before it is animated. `--check` warns.
+- **Hook in the first 1–2 s**, with 2–3 cuts inside it.
+- **Fast pacing**: a new picture every 1.5–2.5 s.
+- **Loop ending**: no outro card. The last shot returns to the first shot's framing, and the
+  last line leads back into the first, so a replay runs on without a seam.
+
+## 2.5D STICKMAN CARTOON (the default for The Origin of Things)
+Everything is in `styles/toon/STYLE.md`; in short:
+- `meta.style: 'toon'`, `brandKit: ''`, `music: { kit: 'toon', bpm: 120, root: 'F', … }`.
+- Stories `import * as T from '../../styles/toon/remake.mjs'` and write each shot in one line:
+  `{ at: 'word', trans: 'pop', ...T.shot({ set, light: 'day', actors: [T.act(at, T.CAST.host,
+  { pose, mood, talk: true })], move, cam }) }`.
+- The look: big round white heads with deadpan faces, stick limbs, 36 hats, cel-shaded
+  3D sets, cartoon skies, Luckiest Guy captions (1–2 words a beat, yellow punch words,
+  lower third), a round logo badge, a progress bar with a running stickman.
+- The host from the logo (red jacket, round glasses, messy hair) narrates on camera and
+  opens and closes every video.
+- Transitions: pop, boom, circle, smack, spin, scribble.
+- Cartoon sfx: boing, slideup, slidedown, honk, squeak, zip, pop.
+- B-roll: `T.insert` (sunburst pop-up picture) and `T.screen` (the host's wall TV), both
+  able to show an old OTTOMAN VOX storyboard live.
+- Framing: two-shot `cam: { target: [0, 1.2, z], dist: 4.3 }` with actors at ±0.45 m;
+  close-up `{ target: [x, 1.3, z], dist: 1.95 }`.
+
 ## OTTOMAN VOX (2D Ottoman, Vox explainer)
 Use it when a story needs **explaining** — a route, a price, a date, a word's
 origin, a rise and fall: the Ottoman cast stays 2D miniature, the evidence
@@ -410,7 +444,7 @@ is shown Vox-style. Everything in `styles/ottomanvox/STYLE.md`; in short:
   line, cut every 1.5–2.5 s, three layers of sound, punch the payoff).
 
 ## Style menu (unique, code-drawn, viral-friendly)
-Built: **OTTOMAN** (history/origins), **OTTOMAN VOX** (history/origins as a Vox explainer), **INKBLOT** (psychology). When the owner
+Built: **2.5D STICKMAN CARTOON** (the channel default), **OTTOMAN** (history/origins), **OTTOMAN VOX** (history/origins as a Vox explainer), **INKBLOT** (psychology). When the owner
 asks for a new look, offer these (each is a new `styles/<name>/`):
 - **ANATOMY** — 1800s anatomical engraving: cross-hatched brains and nerves,
   Latin labels, sepia plates (neuroscience, body facts).

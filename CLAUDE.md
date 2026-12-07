@@ -69,17 +69,24 @@ OmniRoute gateway if `OMNIROUTE_URL` is set, else Groq Whisper or local Whisper
 explicit yes in the conversation. Guide: `docs/AI-WORKFLOW.md`.
 
 ## Animated shorts from code (server side)
-When the owner says **"edit this in 2D(OTTOMAN)"**, **"edit this in 2D(OTTOMAN VOX)"**, **"edit this in 2D(INKBLOT)"**
+When the owner says **"edit this in 2.5D stickman cartoon"** (any spacing/capitals, e.g. "2.5D stick man Cartoon"),
+**"edit this in 2D(OTTOMAN)"**, **"edit this in 2D(OTTOMAN VOX)"**, **"edit this in 2D(INKBLOT)"**
 (or "edit this in 2D(<style>)"), or sends a voice-over or script and asks for an
 animated short / cartoon "written from code", use the `animated-short` skill
 (`.claude/skills/animated-short/SKILL.md`). It lives in `animate/`
 (Node canvas frames → FFmpeg, Python-generated score and sound effects).
-Styles: OTTOMAN (Ottoman miniature painting), OTTOMAN VOX (the same 2D Ottoman
+Styles: **2.5D STICKMAN CARTOON** (`meta.style: 'toon'` — the default for The Origin of Things
+since Dec 2026: big-headed 2D stickmen acting in cel-shaded 3D sets, the host from the logo
+narrating on camera, 1–2 word captions, cartoon transitions and sound, loop endings — guide
+`animate/styles/toon/STYLE.md`, template `animate/projects/bubble-wrap-toon/`), OTTOMAN (Ottoman miniature painting), OTTOMAN VOX (the same 2D Ottoman
 figures explained Vox-style: paper cutouts, halftone archive prints, highlighter,
 real maps with routes, counters, charts, parallax — guide
 `animate/styles/ottomanvox/STYLE.md`, example `animate/projects/tulip-mania/`) and INKBLOT (Rorschach psychology
 case file: living mirror-symmetric ink blots, red-pen notes — for psychology
-topics; guide `animate/styles/inkblot/STYLE.md`). Script only, no recording:
+topics; guide `animate/styles/inkblot/STYLE.md`). Every short: 30–59 s (80–150 words), the hook in the first 1–2 s, a new picture
+every 1.5–2.5 s, and a loop ending (the last shot returns to the first). Study a reference
+video: `python3 animate/study/study.py video <file|url>` (YouTube may block cloud downloads; never
+work around its bot check). Script only, no recording:
 `node animate/voice.mjs` (Groq Orpheus or local Kokoro TTS).
 Setup: `bash animate/setup.sh` (`--voice` also installs Kokoro).
 Test: `cd animate && npm test`. Examples: `animate/projects/bubble-wrap/`
@@ -113,7 +120,7 @@ builder downloads the submodules and fails.
 ## Brand kits — the owner has TWO channels
 | Channel | Niche | Brand kit | Animated style |
 |---|---|---|---|
-| **The Origin of Things** (@THEORIGINOFTHINGS-YT) | origin stories | `brand/` | OTTOMAN, OTTOMAN VOX |
+| **The Origin of Things** (@THEORIGINOFTHINGS-YT) | origin stories | `brand/` | 2.5D STICKMAN CARTOON (default), OTTOMAN, OTTOMAN VOX |
 | **MindTrace** (@MINDTRACEOFFICIAL-YT) | psychology | `brand/mindtrace/` | INKBLOT |
 
 Each kit has `brand.json` (name, @handle, colours, caption style, intro, outro,

@@ -87,6 +87,10 @@ export const TEX = {
     for (const [x, y, l, a, lw] of [[60, 40, 120, 0.2, 9], [150, 30, 100, 1.5, 7], [240, 50, 140, 1.2, 6], [330, 40, 110, 1.57, 10], [420, 60, 120, 0.9, 8], [90, 160, 90, 1.57, 6], [200, 150, 120, 0.4, 5], [380, 170, 80, 1.57, 12]]) { c.lineWidth = lw; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l * 0.2, y + Math.sin(a) * l); c.stroke(); }
     c.strokeStyle = '#6a6a6a'; c.lineWidth = 6; for (const [x, y, r] of [[470, 190, 30], [300, 200, 22]]) { c.beginPath(); c.arc(x, y, r, 0, TAU); c.stroke(); for (let i = 0; i < 10; i++) { const a = i / 10 * TAU; c.beginPath(); c.moveTo(x + Math.cos(a) * r, y + Math.sin(a) * r); c.lineTo(x + Math.cos(a) * (r + 8), y + Math.sin(a) * (r + 8)); c.stroke(); } }
   }),
+  windows: (lit = 0.35) => texture('windows' + lit, 256, 512, (c, w, h) => {
+    const R = rng(9); c.fillStyle = '#d8e2ea'; c.fillRect(0, 0, w, h);
+    for (let y = 18; y < h - 20; y += 38) for (let x = 16; x < w - 20; x += 40) { c.fillStyle = R() < lit ? '#ffe9a8' : '#5a7aa0'; c.fillRect(x, y, 26, 26); c.strokeStyle = '#1b1612'; c.lineWidth = 3; c.strokeRect(x, y, 26, 26); }
+  }),
   checker: () => texture('checker', 256, 256, (c, w, h) => { for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { c.fillStyle = (x + y) % 2 ? '#4a3c30' : '#cbbda4'; c.fillRect(x * 64, y * 64, 64, 64); } }),
   paving: () => texture('paving', 256, 256, (c, w, h) => {
     c.fillStyle = '#b8a888'; c.fillRect(0, 0, w, h); const R = rng(12);
@@ -139,6 +143,37 @@ export function mosque(w, x, z, s = 1, o = {}) {
     w.cone([x + mx * s, 12 * s, z + mz * s], 0.5 * s, 3 * s, o.dome || '#8a9aa6', { n: 10 });
   }
 }
+// What stands on the horizon of the street, harbor and city sets: o.skyline =
+//   'ottoman' (domes and minarets — the default), 'modern' (towers with lit windows), 'town' (houses,
+//   a church spire, a water tower), 'none', or a function (w) => { … } that builds your own.
+function horizon(w, o, z, ottoman) {
+  const k = o.skyline ?? 'ottoman';
+  if (typeof k === 'function') return k(w, z);
+  if (k === 'ottoman') return ottoman();
+  const R = rng(17);
+  if (k === 'modern') {
+    for (let i = 0; i < 22; i++) { const x = -70 + i * 6.6 + R() * 2, zz = z - R() * 14, h = 8 + R() * 22, wd = 4 + R() * 3; w.box([x, 0, zz], [wd, h, 4], ['#9ab0c4', '#b8c4cc', '#8a9aac', '#c4b8a8'][i % 4], { ink: 0.3, frontTex: TEX.windows(0.25 + R() * 0.3) }); }
+    w.cyl([8, 0, z - 6], 0.8, 30, '#c4ccd4', { n: 8 }); w.cone([8, 30, z - 6], 0.8, 8, '#c4ccd4', { n: 8 });
+  } else if (k === 'town') {
+    for (let i = 0; i < 16; i++) { const x = -48 + i * 6.2 + R() * 2, zz = z + R() * 6, h = 3 + R() * 2.5, wd = 4 + R() * 1.5;
+      w.box([x, 0, zz], [wd, h, 4], ['#e8d8b8', '#c98a6a', '#a8c4d8', '#e8c46a', '#f0efe8'][i % 5], { ink: 0.4 });
+      w.poly([[x - wd / 2 - 0.3, h, zz + 2.1], [x + wd / 2 + 0.3, h, zz + 2.1], [x, h + 2, zz + 2.1]], ['#a8382a', '#5a4a6a', '#3a5a7a'][i % 3], { ink: 0.6 }); }
+    w.box([-12, 0, z - 4], [3, 10, 3], '#f0efe8', { ink: 0.5 }); w.cone([-12, 10, z - 4], 2.2, 7, '#5a4a6a', { n: 4, ink: 0.5 }); // the church spire
+    for (const [dx, dz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) w.cyl([22 + dx * 1.6, 0, z - 6 + dz * 1.6], 0.15, 9, '#7a7a7a', { n: 4 });
+    w.cyl([22, 9, z - 6], 2.6, 3.2, '#c4ccd4', { n: 12, ink: 0.5 }); w.cone([22, 12.2, z - 6], 2.8, 1.6, '#8a9aa6', { n: 12, ink: 0.5 }); // the water tower
+  }
+}
+// a steamship (o.ships = 'steamer' on the harbor and city sets)
+export function steamer(w, x, z, s = 1, t = 0, o = {}) {
+  const bob = Math.sin(t * 1.4 + x) * 0.04;
+  w.box([x, -0.35 + bob, z], [2.2 * s, 1.1 * s, 8 * s], o.hull || '#2a2a34', { ink: 0.5, top: '#b8a888' });
+  w.box([x, 0.75 * s + bob, z + 0.6 * s], [1.8 * s, 1.0 * s, 3.2 * s], '#f4f0e6', { ink: 0.5 });
+  w.cyl([x, 1.75 * s + bob, z + 0.2 * s], 0.32 * s, 1.6 * s, o.funnel || '#c4371f', { n: 8, ink: 0.5 });
+  w.cyl([x, 3.2 * s + bob, z + 0.2 * s], 0.34 * s, 0.25 * s, '#1b1612', { n: 8 });
+  if (w.smoke && o.smoke !== false) w.smoke([x, 3.5 * s + bob, z + 0.2 * s], { color: '#8a8a8a', size: 0.7 * s, rise: 4, alpha: 0.35, n: 6 });
+}
+const ships = (w, o, list, t) => { const k = o.ships ?? 'galley'; if (k === 'none' || k === false) return; for (const [x, z, sc, so] of list) (k === 'steamer' ? steamer : galley)(w, x, z, sc, t, so || {}); };
+
 export function galley(w, x, z, s = 1, t = 0, o = {}) {
   const bob = Math.sin(t * 1.5 + x) * 0.05;
   w.box([x, -0.3 + bob, z], [1.6 * s, 0.7 * s, 7 * s], o.hull || '#5a3a22', { ink: 0.4, top: '#7a5a3a' });
@@ -203,7 +238,7 @@ export const SETS = {
       house(w, 6, z - 2.2, { face: -1, color: cols[(i + 3) % 6], upper: cols[(i + 5) % 6], seed: i + 11, lit, w: 4.4 });
     }
     for (let i = 0; i < 4; i++) { const z = 2 - i * 8, sx = i % 2 ? 3.3 : -3.3; w.cyl([sx, 0, z], 0.06, 3, '#2a1c12', { n: 5 }); w.lamp([sx, 3.05, z], '#ffb24a', { i: 1.0, r: 4, size: 0.5 }); }
-    mosque(w, 0, -52, 1.3);
+    horizon(w, o, -52, () => mosque(w, 0, -52, 1.3));
     w.spot('center', [0, 0, 0]).spot('left', [-0.7, 0, 0.3]).spot('right', [0.7, 0, 0.1]).spot('far', [0, 0, -8]);
     return { cam: { target: [0, 1.4, -2], dist: 7, height: 0.3, fov: 42 }, rays: false, dust: 0.3 };
   } },
@@ -237,9 +272,10 @@ export const SETS = {
   } },
   landscape: { amb: 'country', light: 'golden', build(w, o = {}, S) {
     const R = rng(o.seed || 21), hf = (x, z) => { const far = clamp((-z - 6) / 40), flat = clamp((Math.hypot(x, z) - 4) / 8); return (Math.sin(x * 0.18 + 1) * 1.2 + Math.sin(z * 0.23) * 0.9 + Math.sin((x + z) * 0.11) * 1.4) * (0.25 + far * 1.6) * (o.hills ?? 1) * flat; }; // the stage (≈4 m round the centre) stays flat
+    const G = o.grass; // o.grass: three [r,g,b] field colours (the toon skin's green meadows); o.peaks: two colours for the far mountains
     const river = o.river ? (x, z) => Math.abs(x - Math.sin(z * 0.12) * 3 - (o.riverX ?? 4)) < 0.9 : () => false;
-    w.terrain(-36, -60, 36, 14, o.n ?? 26, (x, z) => (river(x, z) ? -0.15 : Math.max(0, hf(x, z))), (x, z, y) => (river(x, z) ? [70, 110, 140] : y > 2.5 ? [150, 150, 110] : ((Math.floor(x / 6) + Math.floor(z / 6)) % 2 ? [156, 180, 108] : [196, 176, 98])), { ink: 0 });
-    for (let i = 0; i < 9; i++) { const a = -0.9 + i * 0.22; w.cone([Math.sin(a) * 90, -2, -Math.cos(a) * 90], 18 + R() * 10, 22 + R() * 16, i % 2 ? '#8a8aa0' : '#9a9ab0', { n: 6, ink: 0.05 }); }
+    w.terrain(-36, -60, 36, 14, o.n ?? 26, (x, z) => (river(x, z) ? -0.15 : Math.max(0, hf(x, z))), (x, z, y) => (river(x, z) ? [70, 110, 140] : y > 2.5 ? (G ? G[2] : [150, 150, 110]) : ((Math.floor(x / 6) + Math.floor(z / 6)) % 2 ? (G ? G[0] : [156, 180, 108]) : (G ? G[1] : [196, 176, 98]))), { ink: 0 });
+    for (let i = 0; i < 9; i++) { const a = -0.9 + i * 0.22; w.cone([Math.sin(a) * 90, -2, -Math.cos(a) * 90], 18 + R() * 10, 22 + R() * 16, o.peaks ? o.peaks[i % 2] : i % 2 ? '#8a8aa0' : '#9a9ab0', { n: 6, ink: 0.05 }); }
     for (let i = 0; i < (o.trees ?? 10); i++) { const x = (R() - 0.5) * 30, z = -R() * 30; cypress(w, x, z, 3 + R() * 2, i); }
     w.spot('center', [0, Math.max(0, hf(0, 0)), 0]).spot('hill', [6, Math.max(0, hf(6, -10)), -10]);
     w.height = (x, z) => Math.max(0, hf(x, z));
@@ -250,8 +286,8 @@ export const SETS = {
     w.ground(-30, -6, 30, 8, '#8a7a62', { tiles: 6 });
     for (let i = 0; i < 14; i++) for (let j = 0; j < 4; j++) { const z0 = -6 - j * 12, z1 = z0 - 12, x0 = -42 + i * 6; const sh = Math.sin(t * 1.3 + i * 0.7 + j) * 0.5 + 0.5; w.poly([[x0, -0.2, z0], [x0 + 6, -0.2, z0], [x0 + 6, -0.2, z1], [x0, -0.2, z1]], [60 + sh * 18, 92 + sh * 18, 120 + sh * 20], { ground: true, ink: 0 }); }
     w.box([0, -0.2, -6.4], [60, 0.4, 0.8], '#9a8a72', { ink: 0.2 });
-    galley(w, -6, -14, 1, t, {}); galley(w, 5, -20, 1.1, t, { sail: '#e0c89a' });
-    mosque(w, -10, -70, 1.4); mosque(w, 18, -78, 1.1);
+    ships(w, o, [[-6, -14, 1], [5, -20, 1.1, { sail: '#e0c89a' }]], t);
+    horizon(w, o, -70, () => { mosque(w, -10, -70, 1.4); mosque(w, 18, -78, 1.1); });
     for (let i = 0; i < 12; i++) w.box([-40 + i * 7, 0, -60], [5, 3 + (i % 3) * 2, 4], ['#c98a4a', '#b8644a', '#d6b06a'][i % 3], { ink: 0.1 });
     for (const lx of [-8, 0, 8]) { w.cyl([lx, 0, -5.6], 0.06, 2.6, '#2a1c12', { n: 5 }); w.lamp([lx, 2.65, -5.6], '#ffb24a', { i: 0.9, r: 3.5, size: 0.5 }); }
     w.spot('center', [0, 0, -3]).spot('left', [-0.7, 0, -2.8]).spot('right', [0.7, 0, -2.8]);
@@ -313,7 +349,7 @@ export const SETS = {
     w.cyl([0, 7.2, -1.5], 3.0, 0.1, '#fff4dc', { n: 16, emit: 1 }); w.lamp([0, 6.6, -1.2], '#fff0d0', { i: 1.6, r: 7, size: 1.6, body: false, flick: 0 });
     if (o.audience !== false) {
       const R = rng(o.seed || 9);
-      w.crowd({ n: o.audience ?? 14, seed: 11, center: [0, -5.2], size: [7.5, 1.2], h: 1.7, draw: (c, f) => kit.figure(c, 0, 0, { robe: ['#2a2a2a', '#3a3a4a', '#4a3a2a'][f.i % 3], inner: '#efe6d6', hat: ['shorthair', 'bald', 'stovepipe'][f.i % 3], hatColor: '#2a2420', beard: f.i % 3 ? 'none' : 'short', s: 1, look: Math.sin(f.phase) * 0.3, blink: f.blink }), height: (x, z) => clamp((Math.hypot(x, z + 0.5) - 3.4) / 0.9, 0, tiers - 1) * 0.5 + 0.45 });
+      w.crowd({ n: o.audience ?? 14, seed: 11, center: [0, -5.2], size: [7.5, 1.2], h: 1.7, draw: (c, f) => ((S && S.figure) || kit.figure)(c, 0, 0, { robe: ['#2a2a2a', '#3a3a4a', '#4a3a2a'][f.i % 3], inner: '#efe6d6', hat: ['shorthair', 'bald', 'stovepipe'][f.i % 3], hatColor: '#2a2420', beard: f.i % 3 ? 'none' : 'short', s: 1, look: Math.sin(f.phase) * 0.3, blink: f.blink }), height: (x, z) => clamp((Math.hypot(x, z + 0.5) - 3.4) / 0.9, 0, tiers - 1) * 0.5 + 0.45 });
     }
     w.spot('center', [0, 0, 0.7]).spot('table', [0, 0.87, -0.6]).spot('surgeon', [0, 0, -1.3]).spot('left', [-0.8, 0, 0.4]).spot('right', [0.8, 0, 0.4]);
     return { cam: { target: [0, 1.4, -0.6], dist: 6.2, height: 0.9, fov: 44 }, rays: { from: [0, 7, -1.5], strength: 0.6 }, dust: 0.8 };
@@ -343,7 +379,7 @@ export const SETS = {
     const t = S ? S.t : 0, mu = S ? S.u ?? 0 : 0; // the banners wave on the clock; the ranks march from the shot's start
     armies.forEach((A, ai) => {
       w.crowd({ grid: true, seed: 30 + ai, n: A.n, center: A.center, size: A.size, h: 1.7, height: hf, move: A.march ? (i, x, z) => [x + A.march[0] * mu, z + A.march[1] * mu] : null,
-        draw: (c, f) => kit.figure(c, 0, 0, { robe: A.robe, inner: '#b8a070', sash: '#5a3a1a', hat: A.hat, hatColor: A.hatColor || '#9a9a8a', crest: A.crest, face: A.face ?? (ai ? -1 : 1), walk: A.march ? t * 8 + f.phase : null, armF: [0.3, 0.2], blink: f.blink,
+        draw: (c, f) => ((S && S.figure) || kit.figure)(c, 0, 0, { robe: A.robe, inner: '#b8a070', sash: '#5a3a1a', hat: A.hat, hatColor: A.hatColor || '#9a9a8a', crest: A.crest, face: A.face ?? (ai ? -1 : 1), walk: A.march ? t * 8 + f.phase : null, armF: [0.3, 0.2], blink: f.blink,
           hold: (h) => { h.save(); h.rotate(-0.15); h.fillStyle = '#4a2a18'; h.fillRect(-2, -120, 4, 170); h.fillStyle = '#9a9a9a'; h.beginPath(); h.moveTo(-6, -120); h.lineTo(0, -142); h.lineTo(6, -120); h.fill(); h.restore(); } }) });
       for (const bx of [-1.6, 1.6]) { const x = A.center[0] + bx, z = A.center[1] - A.size[1] / 2 - 0.5; w.cyl([x, hf(x, z), z], 0.03, 3.4, '#3a2416', { n: 5 }); w.card([x + (ai ? -0.35 : 0.35), hf(x, z) + 3.0, z], [0.7, 0.5], null, { color: A.robe, ink: 0.4, yaw: Math.sin(t * 3 + bx) * 0.3 }); }
     });
@@ -373,9 +409,9 @@ export const SETS = {
     for (let i = 0; i < 11; i++) w.cyl([-5 + i, 0, -2.0], 0.07, 0.9, '#d8ccb4', { n: 6 });
     w.box([0, 0.9, -2.0], [11, 0.12, 0.3], '#e2d6be', { ink: 0.3 });
     for (let i = 0; i < 16; i++) for (let j = 0; j < 5; j++) { const z0 = -2.2 - j * 14, x0 = -56 + i * 7; const sh = Math.sin(t * 1.1 + i * 0.9 + j * 1.3) * 0.5 + 0.5; w.poly([[x0, -1.2, z0], [x0 + 7, -1.2, z0], [x0 + 7, -1.2, z0 - 14], [x0, -1.2, z0 - 14]], [50 + sh * 20, 70 + sh * 20, 110 + sh * 30], { ink: 0, ground: true }); }
-    mosque(w, -14, -80, 1.6); mosque(w, 12, -92, 1.3); mosque(w, 34, -84, 1.0, { dome: '#7a8a96' });
+    horizon(w, o, -82, () => { mosque(w, -14, -80, 1.6); mosque(w, 12, -92, 1.3); mosque(w, 34, -84, 1.0, { dome: '#7a8a96' }); });
     const R = rng(5); for (let i = 0; i < 26; i++) { const x = -60 + i * 4.8, z = -74 - R() * 10; w.box([x, -1.2, z], [3.6, 2 + R() * 5, 3], ['#c98a4a', '#b8644a', '#d6b06a', '#9a8a7a'][i % 4], { ink: 0.05 }); if (R() < 0.5) w.lamp([x, 1 + R() * 3, z + 1.6], '#ffc46a', { i: 0.2, r: 2, size: 0.35, body: false }); }
-    galley(w, -8, -30, 1.4, t, {}); galley(w, 9, -44, 1.2, t, { sail: '#e0c89a' });
+    ships(w, o, [[-8, -30, 1.4], [9, -44, 1.2, { sail: '#e0c89a' }]], t);
     cypress(w, -4.6, -1.4, 3.6, 3); cypress(w, 4.8, -1.2, 3.2, 4);
     w.lamp([-3.2, 1.9, -1.8], '#ffb24a', { i: 0.9, r: 3, size: 0.45 }); w.cyl([-3.2, 0, -1.8], 0.05, 1.85, '#2a1c12', { n: 5 });
     w.spot('center', [0, 0, 0.4]).spot('left', [-0.7, 0, 0.5]).spot('right', [0.7, 0, 0.5]).spot('rail', [0, 0, -1.5]);
