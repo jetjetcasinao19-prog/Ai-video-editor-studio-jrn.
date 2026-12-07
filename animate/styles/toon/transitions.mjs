@@ -58,7 +58,27 @@ export const TOON_TRANSITIONS = {
   } },
 };
 
+// ---- Rick's Clips scene changes (measured: content/research/ricks-clips-style-spec.md) ----
+// He almost never hard-cuts. His most common change is a short moving dissolve: both pictures
+// slide the same way while they cross, so it reads as one camera flight. `glide` is that
+// (0.3 s ≈ 9 frames). `whipblur` is his speed whip: a sideways rush with motion blur.
+const smear = (ctx, img, x, n, step, a) => { // a cheap horizontal motion blur: n faint copies
+  for (let i = 0; i < n; i++) { ctx.globalAlpha = a / n * (i ? 1 : 1.6); ctx.drawImage(img, x - i * step, 0); }
+};
+TOON_TRANSITIONS.glide = { dur: 0.3, draw(ctx, A, B, e, W, H) {
+  const k = ease.inOut(e), d = W * 0.06;
+  ctx.save(); ctx.drawImage(A, -k * d, 0);
+  ctx.globalAlpha = k; ctx.translate(W / 2, H * 0.45); const z = 1.04 - 0.04 * k; ctx.scale(z, z); ctx.translate(-W / 2, -H * 0.45);
+  ctx.drawImage(B, (1 - k) * d, 0); ctx.restore();
+} };
+TOON_TRANSITIONS.whipblur = { dur: 0.34, draw(ctx, A, B, e, W, H) {
+  const k = ease.inOut(e), x = -k * W, blur = Math.sin(Math.PI * e) * 90;
+  ctx.save(); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+  smear(ctx, A, x, 6, -blur / 6, 1); smear(ctx, B, x + W, 6, -blur / 6, 1); ctx.restore();
+} };
+
 export const TOON_TRANS_SFX = {
+  glide: { type: 'whoosh', gain: 0.16, lead: 0.08, pitch: 0.85 }, whipblur: { type: 'swish', gain: 0.38, pitch: 1.1 },
   pop: { type: 'pop', gain: 0.42, pitch: 1.1 }, boom: { type: 'boom', gain: 0.4, lead: 0.02 }, circle: { type: 'whoosh', gain: 0.3, lead: 0.1, pitch: 0.75 },
   smack: { type: 'slam', gain: 0.42, lead: 0.02 }, spin: { type: 'swish', gain: 0.5, pitch: 1.3 }, scribble: { type: 'scratch', gain: 0.4, lead: 0.05 },
 };

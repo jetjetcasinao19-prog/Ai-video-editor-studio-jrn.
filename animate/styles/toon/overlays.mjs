@@ -14,7 +14,7 @@ import { TAU, clamp, ease } from '../../lib/core.mjs';
 export const W = 1080, H = 1920;
 export const INK = '#1b1612', YELLOW = '#ffd43b', WHITE = '#ffffff';
 export const FONT = { cap: s => `${s}px Luckiest`, round: (s, w = 700) => `${w} ${s}px Fredoka` };
-const CAP_Y = 1430, CAP_W = 900; // the lower third: heads in a mid shot sit above it
+const CAP_Y = 1430, CAP_W = 900; // the lower third: heads in a mid shot sit above it. Rick sets his words higher (y 1250–1350), but his heads are small; ours fill close-ups, so ours stay lower (meta.captionY moves them)
 
 const require = createRequire(import.meta.url);
 let fontsDone = false;

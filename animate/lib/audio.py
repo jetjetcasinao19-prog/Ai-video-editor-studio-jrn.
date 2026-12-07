@@ -1082,6 +1082,16 @@ def main(path):
             env[i:i + 64] = acc
         duck = 1 - 0.6 * np.clip(env / 0.05, 0, 1)
         g = cue['music'].get('gain', 0.3)
+        # Rick's Clips (measured, content/research/ricks-clips-style-spec.md): the bed sits ~20 dB
+        # under the voice. Every kit but the mind kit (INKBLOT) sets its level from the voice
+        # instead of a fixed gain: music.under = dB under the voice (default 19; None keeps the plain gain).
+        under = cue['music'].get('under', None if mind else 19)
+        if under is not None:
+            act = env > 0.01                      # where the voice is speaking
+            if act.any():
+                vr = np.sqrt(np.mean(voice[act] ** 2)); mm = (ml + mr) * 0.5 * duck
+                mrms = np.sqrt(np.mean(mm[act] ** 2)) + 1e-9
+                g = float(vr / mrms * 10 ** (-under / 20))
         L = ml * duck * g; R = mr * duck * g
     # sound effects get their own lighter room, so they sit in the same space
     SL = np.zeros(n); SR_ = np.zeros(n)

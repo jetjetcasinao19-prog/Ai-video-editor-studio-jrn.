@@ -42,6 +42,10 @@ const zf = t => Function('t', 'const lt=(a,b)=>a<b?1:0,pow=Math.pow; const iff=(
 check('zoomExpr: 1.0 before, smooth move, 1.15 after', zf(5) === 1 && zf(5.325) > 1.05 && zf(5.325) < 1.1 && Math.abs(zf(6) - 1.15) < 1e-9 && zf(8) === 1, [zf(5), zf(5.325).toFixed(3), zf(6), zf(8)].join(', '));
 check('zoomPlan slow: push-in per part', JSON.stringify(zoomPlan('slow', [5], 10).map(k => k.z)) === '[1,1.08,1,1.08]');
 check('zoomPlan none: no zoom', zoomPlan('none', [5], 10).length === 0);
+const fk = zoomPlan('flight', [5.2], 12);
+const fz = t => Function('t', 'const lt=(a,b)=>a<b?1:0,pow=Math.pow; const iff=(c,a,b)=>c?a:b; return ' + zoomExpr(fk).replace(/if\(/g, 'iff('))(t);
+check('zoomPlan flight: a fast move about every 2 s and at cuts, never below 1.06', fk.filter(k => k.flight).length >= 4 && [0, 1, 2.2, 5.3, 9, 11.9].every(t => fz(t) >= 1.06 && fz(t) < 1.25), fk.map(k => k.t + ':' + k.z).join(' '));
+check('zoomMoments flight: a whoosh on every third move only', zoomMoments(fk).length >= 1 && zoomMoments(fk).length < fk.filter(k => k.flight).length, JSON.stringify(zoomMoments(fk)));
 check('buildSrt: valid timestamps', /00:00:00,000 --> 00:00:0\d,\d{3}/.test(buildSrt([{ w: 'Hi', start: 0, end: 0.5 }])));
 
 // ---------- test media ----------
@@ -130,7 +134,7 @@ try {
     colors: { background: '#1a0b2e', accent: '#ff4d8d', captionHighlight: '#ff4d8d' }, outro: { text: 'Follow for daily tips' } }));
   const wordsFile = path.join(tmp, 'words.json');
   fs.writeFileSync(wordsFile, JSON.stringify({ words: 'Welcome back to my channel today I will show you three easy tips'.split(' ').map((w, k) => ({ w, start: 1.6 + k * 0.4, end: 1.9 + k * 0.4 })) }));
-  const rep = edit([VIDEO, '--out', path.join(tmp, 'branded'), '--brand', path.join(bdir, 'brand.json'), '--words', wordsFile, '--music', 'auto', '--title', 'Brand test']);
+  const rep = edit([VIDEO, '--out', path.join(tmp, 'branded'), '--brand', path.join(bdir, 'brand.json'), '--words', wordsFile, '--music', 'auto', '--title', 'Brand test', '--outro']); // Shorts have no outro unless --outro
   const fin = path.join(tmp, 'branded', 'final.mp4');
   const info = probe(fin);
   const b = rep.steps.find(s => s.step === 'brand'), cut = rep.steps.find(s => s.step === 'cut');
@@ -218,7 +222,7 @@ try {
     for (let i = a; i < b; i++) s2 += pcm[i] * pcm[i]; return Math.sqrt(s2 / (b - a)); };
   check('whoosh sound effect at the B-roll start (clearly audible)', hiss(fin) > hiss(ref) * 1.5 + 0.001, hiss(fin).toFixed(4) + ' vs ' + hiss(ref).toFixed(4));
   const bad = spawnSync(process.execPath, [EDIT, VIDEO, '--zoom', 'spin'], { encoding: 'utf8' });
-  check('a wrong --zoom value gives a clear message', bad.status === 1 && /--zoom must be punch, slow or none/.test(bad.stderr));
+  check('a wrong --zoom value gives a clear message', bad.status === 1 && /--zoom must be flight, punch, slow or none/.test(bad.stderr));
 } catch (e) { check('effects run', false, e.message); }
 
 // Pexels stock B-roll, tested against a local stand-in for the Pexels API.

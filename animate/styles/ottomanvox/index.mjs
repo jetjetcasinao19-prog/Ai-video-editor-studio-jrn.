@@ -22,6 +22,7 @@ import { LAYOUT, staticPage, crumple, headerTag, captions, groupLines, progress,
 import { hookCard, hookUntil } from '../../lib/retention.mjs';
 import { createFinish } from '../../lib/finish.mjs';
 import { TRANSITIONS } from '../../lib/transitions.mjs';
+import { flightPlan, applyZoom } from '../toon/zoom.mjs';
 import { makeFx } from '../../lib/fx.mjs';
 import { freezeAt, impacts, applyShake, freezeLabel, FREEZE_FILTER, expandShots } from '../../lib/stage.mjs';
 
@@ -616,6 +617,10 @@ export async function createRenderer(project, skin = null) {
   const HT = (skin && skin.hookTheme) || HOOK_THEME, SKIT = skin && (skin.kit || (skin.figure && { ...kit, figure: skin.figure }));
   const hookEnd = meta.hook ? hookUntil(meta.hook, words) : 0;
   const scenes = story.scenes.map((s, i, a) => ({ ...s, end: i + 1 < a.length ? a[i + 1].start : meta.duration }));
+  // Rick's Clips camera rhythm for OTTOMAN VOX too (a skin brings its own): a fast move about every 2 s,
+  // a slow drift, a gentle rolling horizon. Softer than the stickman's: paper and maps stay readable.
+  const rickCam = !(skin && skin.camFx) && meta.rick !== false && meta.zoomBeat !== false
+    ? flightPlan({ ...meta, zoomFlight: { levels: [1.04, 1.08, 1.11, 1.05, 1.09, 1.12, 1.04, 1.08], roll: 0.8, shake: 1, ...(meta.zoomFlight || {}) } }, scenes.slice(1).map(s => s.start), PA.w, PA.h) : null;
   for (const s of scenes) if (s.origin != null) s.origEnd = Math.max(...scenes.filter(x => x.origin === s.origin && x.title === s.title).map(x => x.end));
   // chapter numbers: a new number each time the header title changes
   let num = 0; scenes.forEach((s, i) => { if (!i || s.title !== scenes[i - 1].title) num++; s.num = num; });
@@ -696,6 +701,7 @@ export async function createRenderer(project, skin = null) {
     if (beats.length && hookFx.punch && !fz) beatPunch(ctx, t, beats, hookFx.punch, PA.w, PA.h);
     if (punches.length && !fz) beatPunch(ctx, t, punches, meta.punchAmt ?? 0.07, PA.w, PA.h); // meta.punch: the words that land
     if (skin && skin.camFx && !fz) skin.camFx(ctx, t, PA.w, PA.h); // a skin's own camera on top (the toon zoom rhythm)
+    else if (rickCam && !fz) applyZoom(ctx, rickCam, t);             // Rick's Clips camera rhythm
     if (kTrans < 1 && prev && two) two.draw(ctx, into(bufA, prev, t), into(bufB, sc, t), clamp(kTrans), PA.w, PA.h, { ...TO, t });
     else if (kTrans < 1 && prev && type !== 'cut') {
       drawScene(ctx, prev, t);
