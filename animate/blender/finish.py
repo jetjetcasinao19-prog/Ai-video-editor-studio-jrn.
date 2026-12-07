@@ -9,6 +9,7 @@ mixes voice + score + sound effects with lib/audio.py, and writes
 out/<slug>-3d.mp4.
 """
 import json
+import multiprocessing as mp
 import os
 import subprocess
 import sys
@@ -117,6 +118,61 @@ def zoomthrough(a, b, u):
     return im.crop((x, y, x + W, y + H)).filter(ImageFilter.GaussianBlur(5 * (1 - u)))
 
 
+_JOB = {}  # the cut being built (set by main, read by the frame workers)
+
+
+def _src(i, g):
+    p = os.path.join(_JOB['frames'], f's{i:02d}', f'{g:04d}.png')
+    return p if os.path.exists(p) and os.path.getsize(p) > 0 else None
+
+
+def _frame(i, g):
+    p = _src(i, g)
+    return load(p, _JOB['size']) if p else None
+
+
+def _shot_of(g):
+    return max(i for i, st in enumerate(_JOB['starts']) if st <= g)
+
+
+def _compose(g):
+    """Global frame g of the cut at render size: its shot's frame with the transition into that shot."""
+    shots, starts, size = _JOB['shots'], _JOB['starts'], _JOB['size']
+    k = _shot_of(g)
+    im = _frame(k, g)
+    tr = shots[k]['trans'] if k > 0 else 'cut'
+    n = TRANS_FRAMES.get(tr, 0)
+    st = starts[k]
+    if k > 0 and n:
+        if tr == 'dissolve' and g < st + n:
+            a = _frame(k - 1, g)
+            if a is not None:
+                im = Image.blend(a, im, (g - st + 1) / (n + 1))
+        elif tr in ('whip', 'zoom') and st - n // 2 <= g < st + n // 2:
+            u = (g - (st - n // 2) + 0.5) / n
+            a = _frame(k - 1, min(g, st - 1)) or im
+            b = _frame(k, max(g, st)) or im
+            im = whip(a, b, u, size[0]) if tr == 'whip' else zoomthrough(a, b, u)
+        elif tr == 'flash' and g < st + n:
+            w = 1 - (g - st) / n
+            im = Image.blend(im, Image.new('RGB', size, (255, 255, 255)), 0.85 * w)
+    return im
+
+
+def _final(g):
+    """Frame g as it goes to the encoder: upsized, with its caption (raw RGB bytes)."""
+    h = _JOB['held'][g]
+    im = _compose(h) if h else Image.new('RGB', _JOB['size'], (0, 0, 0))
+    if im.size != _JOB['outsize']:
+        im = im.resize(_JOB['outsize'], Image.LANCZOS)
+    t = (g - 1) / _JOB['fps']
+    for s, e, txt in _JOB['caps']:
+        if s <= t < e:
+            im = caption(im.copy(), txt, 1)
+            break
+    return im.tobytes()
+
+
 def main(argv):
     dirp = os.path.abspath(argv[0])
     preview = '--preview' in argv
@@ -135,47 +191,20 @@ def main(argv):
     ff = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{outsize[0]}x{outsize[1]}', '-r', str(fps), '-i', '-',
                            '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', video], stdin=subprocess.PIPE)
 
-    def frame_of(i, g):
-        p = os.path.join(frames, f's{i:02d}', f'{g:04d}.png')
-        if not os.path.exists(p) or os.path.getsize(p) == 0:
-            return None
-        return load(p, size)
-
     starts = [int(round(s['t0'] * fps)) + 1 for s in shots]
-    missing = 0
-    last = Image.new('RGB', size, (0, 0, 0))
-    for g in range(1, N + 1):
-        k = max(i for i, st in enumerate(starts) if st <= g)
-        im = frame_of(k, g)
-        if im is None:
+    _JOB.clear()
+    _JOB.update(frames=frames, size=size, outsize=outsize, shots=shots, starts=starts, caps=caps, fps=fps, held={})
+    held, missing = None, 0
+    for g in range(1, N + 1):  # a frame that is not rendered yet holds the last one that is
+        if _src(_shot_of(g), g):
+            held = g
+        else:
             missing += 1
-            im = last
-        # transition into shot k
-        tr = shots[k]['trans'] if k > 0 else 'cut'
-        n = TRANS_FRAMES.get(tr, 0)
-        st = starts[k]
-        if k > 0 and n:
-            if tr == 'dissolve' and g < st + n:
-                a = frame_of(k - 1, g)
-                if a is not None:
-                    im = Image.blend(a, im, (g - st + 1) / (n + 1))
-            elif tr in ('whip', 'zoom') and st - n // 2 <= g < st + n // 2:
-                u = (g - (st - n // 2) + 0.5) / n
-                a = frame_of(k - 1, min(g, st - 1)) or last
-                b = frame_of(k, max(g, st)) or im
-                im = whip(a, b, u, size[0]) if tr == 'whip' else zoomthrough(a, b, u)
-            elif tr == 'flash' and g < st + n:
-                w = 1 - (g - st) / n
-                im = Image.blend(im, Image.new('RGB', size, (255, 255, 255)), 0.85 * w)
-        last = im if frame_of(k, g) is not None else last
-        if im.size != outsize:
-            im = im.resize(outsize, Image.LANCZOS)
-        t = (g - 1) / fps
-        for s, e, txt in caps:
-            if s <= t < e:
-                im = caption(im.copy(), txt, 1)
-                break
-        ff.stdin.write(im.tobytes())
+        _JOB['held'][g] = held
+    # every frame is built on its own, so all the cores build them (in order) while ffmpeg encodes
+    with mp.get_context('fork').Pool(os.cpu_count() or 1) as pool:
+        for buf in pool.imap(_final, range(1, N + 1), chunksize=4):
+            ff.stdin.write(buf)
     ff.stdin.close()
     ff.wait()
     if missing:

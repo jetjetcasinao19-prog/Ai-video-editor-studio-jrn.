@@ -34,9 +34,12 @@ The fast way is many machines: `render.py --part K/N` renders machine K's share 
 N (shots longer than a share are cut into frame ranges, so every machine gets about
 the same number of frames), and `.github/workflows/render-3d.yml` cuts the video into
 60 pieces and runs them on GitHub Actions, 20 machines at a time — free for a public
-repository. GitHub's machines are not equally fast (the first cloud render measured the
-same shot at 6.2 s a frame on one and 15.1 s on another), so small pieces matter: a
-machine that finishes early takes the next piece. Setting up a machine takes under a
+repository. GitHub's machines are not equally fast — it depends on the CPU it hands out
+(measured on the KFC short, s a frame): Intel Xeon 6975P/6973P 4–8, AMD EPYC 9V45 7–10,
+Intel Xeon 8573C 10–14, AMD EPYC 9V74 12–20, AMD EPYC 7763 15–23 — so small pieces matter:
+a machine that finishes early takes the next piece. The denoiser runs once a frame (its
+guide-pass prefilter is off: the picture is the same, and the two extra passes are slow on
+CPUs without Intel's AMX), and the finisher builds the frames on every core. Setting up a machine takes under a
 minute. Then the workflow finishes the video, checks its length and looks for black
 gaps, and keeps the MP4 with the run for 30 days: Actions tab → Render 3D shorts → the run
 → **Artifacts** → `video--<project>` (a zip with the MP4). A 57 s short takes about 20–25 minutes. Start it by adding the project folder name to

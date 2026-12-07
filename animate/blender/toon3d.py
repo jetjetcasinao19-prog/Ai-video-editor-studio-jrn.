@@ -59,6 +59,11 @@ def reset(res=(720, 1280), samples=6):
         sc.cycles.denoiser = 'OPENIMAGEDENOISE'
     except TypeError:
         pass
+    # one denoiser pass instead of three: the toon materials' albedo/normal guide passes are clean, so
+    # prefiltering them changed nothing measurable (mean pixel difference 0.08-0.18) but costs two
+    # extra network runs — slow on CPUs without AMX (most of GitHub's AMD runners)
+    sc.cycles.denoising_prefilter = 'NONE'
+    sc.cycles.denoising_quality = 'HIGH'
     sc.cycles.max_bounces = 4
     sc.cycles.diffuse_bounces = 2
     sc.cycles.glossy_bounces = 1

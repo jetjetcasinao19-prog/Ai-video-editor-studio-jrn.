@@ -69,6 +69,62 @@ check('whip starts on A and ends on B', finish.whip(A, B, 0.0, 90).getpixel((45,
 check('zoom-through keeps the frame size', finish.zoomthrough(A, B, 0.3).size == (90, 160))
 check('grade keeps the frame size', finish.grade(A).size == (90, 160))
 
+# finish: frames are built on all cores; the encoder gets exactly what building them one by one gives
+import hashlib  # noqa: E402
+import json  # noqa: E402
+
+proj = tempfile.mkdtemp()
+fps, res = 30, (60, 108)
+plan_shots = [dict(i=0, t0=0.0, t1=0.5, trans='cut', handle=0, sfx=[]), dict(i=1, t0=0.5, t1=1.0, trans='whip', handle=10, sfx=[]),
+              dict(i=2, t0=1.0, t1=1.5, trans='dissolve', handle=0, sfx=[]), dict(i=3, t0=1.5, t1=2.0, trans='flash', handle=0, sfx=[])]
+for s_ in plan_shots:
+    d = os.path.join(proj, 'build3d', 'frames', f's{s_["i"]:02d}')
+    os.makedirs(d)
+    for g in range(int(round(s_['t0'] * fps)) + 1, int(round(s_['t1'] * fps)) + s_['handle'] + 1):
+        if g not in (50, 51):  # two frames not rendered: the last one is held
+            Image.new('RGB', res, ((g * 9) % 255, s_['i'] * 60, 120)).save(os.path.join(d, f'{g:04d}.png'))
+json.dump(dict(meta=dict(duration=2.0, res=list(res), out=[90, 160], voice='v.mp3', words='words.json', slug='t'), shots=plan_shots, fps=fps),
+          open(os.path.join(proj, 'build3d', 'plan.json'), 'w'))
+json.dump({'words': [{'w': w, 'start': i * 0.3, 'end': i * 0.3 + 0.25} for i, w in enumerate('one two three. four five six'.split())]},
+          open(os.path.join(proj, 'words.json'), 'w'))
+sent = []
+
+
+class _Enc:
+    def __init__(self, *a, **k):
+        self.stdin = self
+
+    def write(self, b):
+        sent.append(b)
+
+    def close(self):
+        pass
+
+    def wait(self):
+        pass
+
+
+class _Stop(Exception):
+    pass
+
+
+def _no_audio(*a, **k):
+    raise _Stop()
+
+
+_popen, _run = finish.subprocess.Popen, finish.subprocess.run
+finish.subprocess.Popen, finish.subprocess.run = _Enc, _no_audio
+try:
+    finish.main([proj])
+except _Stop:
+    pass
+finish.subprocess.Popen, finish.subprocess.run = _popen, _run
+one_by_one = [finish._final(g) for g in range(1, 61)]
+check('finish sends every frame in order', len(sent) == 60 and all(len(b) == 90 * 160 * 3 for b in sent))
+check('building frames on all cores gives the same video as one by one',
+      hashlib.sha256(b''.join(sent)).digest() == hashlib.sha256(b''.join(one_by_one)).digest())
+check('a frame not rendered yet holds the last rendered one', finish._JOB['held'][51] == 49 and sent[50] == finish._final(51))
+
 # 2D cut-out actors: sprites.mjs draws the character sheet frame by frame (needs node)
 import json  # noqa: E402
 import shutil  # noqa: E402
@@ -134,6 +190,7 @@ if bpy:
     # faster renders: light tree off, Fast GI after 2 bounces, few samples + denoiser
     sc = T.reset((64, 96), samples=6)
     check('reset turns on the fast render settings', sc.cycles.use_fast_gi and not sc.cycles.use_light_tree and sc.cycles.ao_bounces_render == 2 and sc.cycles.samples == 6)
+    check('the denoiser runs once a frame (no guide-pass prefilter)', sc.cycles.use_denoising and sc.cycles.denoising_prefilter == 'NONE')
     check('reset forgets the last shot\'s hills', T.TERRAIN == [] and K.ground_z(50, 50) == 0.0)
 
     # small details: pattern paints, looping life
