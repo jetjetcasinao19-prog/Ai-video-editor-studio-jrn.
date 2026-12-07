@@ -535,3 +535,37 @@ def view(kind='hills', seed=1, w=1000, h=700):
     im = im.resize((w, h), Image.LANCZOS)
     im.save(path)
     return path
+
+
+def rug(seed=1, w=900, h=600, colors=((150, 40, 38), (235, 205, 140), (40, 60, 100))):
+    """A patterned rug (border bands, a centre medallion, small diamonds) for floors. Returns its path."""
+    import random
+    key = _key(['rug', seed, w, h, colors])
+    os.makedirs(CACHE, exist_ok=True)
+    path = os.path.join(CACHE, f'rug-{key}.png')
+    if os.path.exists(path):
+        return path
+    rnd = random.Random(seed)
+    W, H = w * SS, h * SS
+    a, b, c = colors
+    im = Image.new('RGBA', (W, H), a + (255,))
+    d = ImageDraw.Draw(im)
+    for k, col in enumerate((c, b, a, b)):
+        m = int((0.03 + k * 0.035) * H)
+        d.rectangle([m, m, W - m, H - m], outline=col + (255,), width=int(0.02 * H))
+    cx, cy = W / 2, H / 2
+    for k, col in enumerate((b, c, b, a)):
+        r = (0.28 - k * 0.06) * H
+        d.polygon([(cx - r * 1.6, cy), (cx, cy - r), (cx + r * 1.6, cy), (cx, cy + r)], fill=col + (255,))
+    for _ in range(26):
+        x, y = rnd.uniform(0.2, 0.8) * W, rnd.uniform(0.25, 0.75) * H
+        if abs(x - cx) < 0.3 * W and abs(y - cy) < 0.25 * H:
+            continue
+        r = 0.025 * H
+        d.polygon([(x - r, y), (x, y - r), (x + r, y), (x, y + r)], fill=(b if rnd.random() < 0.5 else c) + (255,))
+    for x in range(0, W, 6 * SS):  # fringe
+        d.line([(x, 0), (x, int(0.02 * H))], fill=(245, 235, 215, 255), width=SS)
+        d.line([(x, H - int(0.02 * H)), (x, H)], fill=(245, 235, 215, 255), width=SS)
+    im = im.resize((w, h), Image.LANCZOS)
+    im.save(path)
+    return path

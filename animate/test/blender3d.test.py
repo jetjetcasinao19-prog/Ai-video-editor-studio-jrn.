@@ -5,6 +5,7 @@
 (The Blender side is checked by rendering: .venv-blender/bin/python blender/render.py
 <project> --still 1.0)
 """
+import math
 import os
 import sys
 import tempfile
@@ -129,6 +130,61 @@ if bpy:
     check('haze reaches the materials', n > 3 and any(x.type == 'CAMERA' for x in m.node_tree.nodes))
     check('clouds are left out of the haze', not any(x.type == 'CAMERA' for x in cl.data.materials[0].node_tree.nodes))
     check('haze is applied once', T.apply_haze() == 0)
+
+    # faster renders: light tree off, Fast GI after 2 bounces, few samples + denoiser
+    sc = T.reset((64, 96), samples=6)
+    check('reset turns on the fast render settings', sc.cycles.use_fast_gi and not sc.cycles.use_light_tree and sc.cycles.ao_bounces_render == 2 and sc.cycles.samples == 6)
+    check('reset forgets the last shot\'s hills', T.TERRAIN == [] and K.ground_z(50, 50) == 0.0)
+
+    # small details: pattern paints, looping life
+    for tex, node in (('siding', 'TEX_WAVE'), ('rows', 'TEX_WAVE'), ('brick', 'TEX_BRICK'), ('shingles', 'TEX_BRICK')):
+        m = T.paint('p_' + tex, (200, 180, 150), tex=tex, color2=(150, 120, 90))
+        check(f'paint tex={tex!r} builds its pattern', any(x.type == node for x in m.node_tree.nodes))
+    h = K.hen((0, 0, 0), seed=3)
+    piv = next(c for c in h.children if c.name.startswith('henpivot'))
+    fcs = T.fcurves(piv)
+    check('a hen is keyframed and loops forever', len(fcs) >= 3 and all(any(md.type == 'CYCLES' for md in fc.modifiers) for fc in fcs))
+    fl = K.flock((-50, 60, 30), (50, 60, 30), n=5)
+    check('a flock has its birds and flies on a loop', len(fl.children) == 5 and all(any(md.type == 'CYCLES' for md in fc.modifiers) for fc in T.fcurves(fl)))
+    sd = T.sun_disc(yaw=-18, elev=7)
+    check('the sun disc is look-only (no light sampling, no shadow)', sd.data.materials[0].cycles.emission_sampling == 'NONE' and not sd.visible_shadow)
+    check('the sun disc sits where it was asked (left of straight ahead, above the horizon)', sd.location.x > 0 and sd.location.y > 0 and sd.location.z > 0)
+
+    # big details: hills, fields draped over them, a forest that keeps out of the set
+    K.hills(size=300, flat_r=30, amp=18)
+    check('the hills are flat in the middle and rise far out', K.ground_z(0, 0) <= 0.0 and max(K.ground_z(x, 110) for x in range(-100, 101, 10)) > 1.0)
+    fs = K.fields((40, 120, 40, 120), n=4, seed=2)
+    ok = bool(fs)
+    for ob in fs:
+        mw = ob.matrix_world
+        for v in list(ob.data.vertices)[::7]:
+            p = mw @ v.co
+            ok = ok and p.z >= K.ground_z(p.x, p.y) - 0.05
+    check('fields lie on the hills (never under them)', ok)
+    hl = bpy.data.objects['hills']
+    pts = [hl.matrix_world @ v.co for v in list(hl.data.vertices)[::97]]
+    check('ground_z is the height of the drawn hills', all(abs(K.ground_z(p.x, p.y) - max(p.z, 0.0)) < 1e-4 for p in pts if abs(p.x) < 149 and abs(p.y) < 149))
+    spots = K.forest((-100, 100, -100, 100), n=60, seed=2, keep=lambda x, y: math.hypot(x, y) > 45)
+    check('a forest keeps out of the kept area', spots and all(math.hypot(x, y) > 45 for x, y, *_ in spots))
+    check('forest trees stand on the hills', all(abs(gz - (K.ground_z(x, y) - 0.1)) < 1e-6 for x, y, k, p, c, gz in spots))
+    n0 = len(bpy.data.objects)
+    K.town(yaw=20, radius=150, n=10)
+    check('a town is built on the horizon', len(bpy.data.objects) - n0 >= 10)
+
+    # many machines: --part K/N shares every frame once and evenly
+    import render  # noqa: E402
+    plan, t = [], 0.0
+    for i, d in enumerate((1.42, 5.2, 0.8, 3.1, 2.4, 6.0, 1.9)):
+        plan.append(dict(i=i, t0=t, t1=t + d, handle=10 if i == 2 else 0))
+        t += d
+    want = sorted(f for p in plan for f in range(render.frames_of(p)[0], render.frames_of(p)[1] + 1))
+    for n in (1, 3, 8, 20, 40):
+        parts = render.split(plan, n)
+        got = sorted(f for part in parts for rs in part.values() for a, b in rs for f in range(a, b + 1))
+        loads = [sum(b - a + 1 for rs in part.values() for a, b in rs) for part in parts]
+        check(f'split into {n}: every frame rendered exactly once', got == want and len(parts) == n)
+        check(f'split into {n}: no machine gets much more than its share', max(loads) <= max(24, -(-len(want) // n)) + 24)
+        check(f'split into {n}: ranges stay inside their shot', all(render.frames_of(plan[i])[0] <= a <= b <= render.frames_of(plan[i])[1] for part in parts for i, rs in part.items() for a, b in rs))
 else:
     print('skip the Blender scenery kit (no bpy: bash setup.sh --blender)')
 

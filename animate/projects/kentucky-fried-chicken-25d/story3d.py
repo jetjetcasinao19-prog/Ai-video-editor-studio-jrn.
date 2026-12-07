@@ -44,7 +44,7 @@ CROWD = [dict(outfit='tee', coat='#3f8fd8', hat='cap', hair='short', hairColor='
          dict(outfit='tee', coat='#f2c230', hair='spiky', hairColor='#2a1c14', s=0.8)]
 
 CAFE = dict(w=9, d=7, h=3.3, wall=(240, 228, 200), trim=(170, 45, 40), roof=(110, 45, 38), windows=3, sign='SANDERS CAFE',
-            sign_color=((185, 35, 30), (255, 244, 220)), porch=True)
+            sign_color=((185, 35, 30), (255, 244, 220)), porch=True, chimney=True, smoke=True, vane=True, seed=7)
 
 
 # ---- sets ----
@@ -65,14 +65,29 @@ def day(T, evening=False, seed=3, clouds=True):
     T.haze(16, 300, 0.7)
 
 
-def far(T, seed=1, evening=False):
-    """Two ridgelines behind the hills: the blue Kentucky distance."""
+def far(T, seed=1, evening=False, town_yaw=24, keep=None, woods=170):
+    """The big picture behind every outdoor set: a ring of woods on the hills, a little town with a church
+    steeple and grain silos on the horizon, and two ridgelines fading into the blue Kentucky distance."""
     if evening:
         K.ridge(230, 30, 70, (120, 120, 120), seed=seed)
         K.ridge(330, 52, 90, (150, 130, 150), seed=seed + 1)
     else:
         K.ridge(230, 30, 70, (90, 128, 100), seed=seed)
         K.ridge(330, 52, 90, (120, 148, 165), seed=seed + 1)
+    if town_yaw is not None:
+        K.town(yaw=town_yaw, radius=165, seed=seed)
+    if woods:
+        def ok(x, y):
+            r = math.hypot(x, y)
+            return 46 < r < 110 and (keep is None or keep(x, y))
+        K.forest((-110, 110, -110, 110), woods, seed=seed + 3, keep=ok, s=(1.3, 2.4))
+
+
+def yard_life(T, seed=1, hen_spots=None, flock=True, birds=6):
+    """Hens pecking around the lot and a V of birds crossing the sky now and then."""
+    K.hens(hen_spots or [(-3.6, -3.2), (-2.3, -4.6), (3.4, -2.4), (4.9, -4.6), (-6.2, -1.2), (2.6, 1.1)], seed=seed)
+    if flock:
+        K.flock((-90, 70, 30), (90, 110, 42), n=7, period=11.0, seed=seed)
 
 
 def meadow(T, keep, n=2600, area=(-38, 38, -24, 38), seed=1, evening=False, flowers=True):
@@ -84,7 +99,7 @@ def meadow(T, keep, n=2600, area=(-38, 38, -24, 38), seed=1, evening=False, flow
         T.flowers('flowers', n // 8, area, seed=seed + 1, keep=ok)
 
 
-def cafe_lot(T, closed=False, seed=3, bld=None, evening=False, dressing=True, fence=True):
+def cafe_lot(T, closed=False, seed=3, bld=None, evening=False, dressing=True, fence=True, hens=None):
     _, grassy = T.lot_ground(160, dirt=(188, 160, 120), dirt2=(126, 100, 72), center=(0, 1.0), r0=9.5, r1=14.5)
     K.building((0, 4, 0), **(bld or CAFE))
     if closed:
@@ -98,7 +113,7 @@ def cafe_lot(T, closed=False, seed=3, bld=None, evening=False, dressing=True, fe
     ruts(T, [(-14, -9.5), (-9, -6), (-6.8, -2.5), (-6.4, 0.4)])
     ruts(T, [(10, -9.5), (6, -6.5), (2.6, -3.0), (1.6, 0.6)])
     K.hills(500, 40, 22, 0.01, (120, 165, 80), (80, 125, 55), center=(0, 10))
-    far(T, seed, evening)
+    far(T, seed, evening, keep=lambda x, y: abs(y + 8) > 12)
     trees = [(-14, 14), (12, 12), (18, 20), (-20, 22), (7, 26), (-9, 30), (-26, 8), (24, 6), (-30, 30), (30, 28), (0, 34), (-18, 40), (16, 40), (-36, 16), (36, 14)]
     for i, (x, y) in enumerate(trees):
         K.tree((x, y, 0), 1.3 + 0.25 * (i % 3), kind='pine' if i % 4 == 3 else 'round', color=(85, 140, 65) if i % 2 else (105, 150, 60), seed=i)
@@ -107,10 +122,15 @@ def cafe_lot(T, closed=False, seed=3, bld=None, evening=False, dressing=True, fe
     meadow(T, lambda x, y: grassy(x, y) and not (abs(x) < 6 and 3 < y < 12), seed=seed, evening=evening)
     T.tufts('drytufts', 700, (-13, 13, -9, 3.2), color=(205, 185, 110), color2=(120, 105, 60), h=(0.1, 0.26), seed=seed + 7, blades=8,
             keep=lambda x, y: (abs(x) > 3.2 or y < -4) and noise_patch(x, y))
-    K.pole_line([(-12.5, -6), (-12.5, 12), (-12.5, 30), (-12.5, 48), (-12.5, 66)])
+    K.pole_line([(-12.5, -6), (-12.5, 12), (-12.5, 30), (-12.5, 48), (-12.5, 66)], birds=7, seed=seed)
     K.water_tower((-22, 40, 0), s=1.0, text='CORBIN')
     K.barn((24, 30, 0), yaw=math.radians(-25))
     K.windmill((20.5, 15, 0), 0, 60, s=0.9)
+    K.farmhouse((-34, 52, 0), yaw=math.radians(20), seed=seed)
+    K.fields((-90, 90, 30, 110), n=10, seed=seed, keep=lambda x, y: math.hypot(x, y - 6) > 41 and math.hypot(x + 34, y - 52) > 10
+             and abs(x + 12.5) > 2 and math.hypot(x, y) < 115)
+    for x, y, yw in ((27.5, 24, 0.3), (29.2, 25.2, 1.2), (26.0, 26.4, 2.0)):
+        K.hay_bale((x, y, 0), yaw=yw)
     for x, y, sz in ((-5.2, 3.6, 0.9), (5.2, 3.7, 0.8), (-3.6, 11.5, 1.2), (4.6, 11.8, 1.1)):
         K.bush((x, y, 0), sz, seed=int(x * 10))
     K.barrel((-4.4, 2.7, 0.15))
@@ -123,6 +143,14 @@ def cafe_lot(T, closed=False, seed=3, bld=None, evening=False, dressing=True, fe
     if fence:
         K.fence((7.5, -3, 0), (7.5, 11, 0), n=10)
     K.lamp_post((-3.2, -1.6, 0), glow=evening)
+    # the small things: a farm truck by the pumps, a mailbox by the road, cans, a spare tyre, a dog-eared hay bale
+    K.pickup((-10.2, 4.6, 0), yaw=math.radians(70), color=(120, 150, 125))
+    K.mailbox((4.6, -7.2, 0), yaw=math.radians(-10))
+    K.milk_can((5.3, 4.4, 0))
+    K.milk_can((5.75, 4.7, 0), color=(185, 185, 190))
+    K.tire((-5.2, 4.3, 0), yaw=0.3)
+    K.hay_bale((6.2, 1.8, 0), yaw=1.2, s=0.7)
+    yard_life(T, seed=seed, hen_spots=hens)
 
 
 def ruts(T, pts, gap=1.5, color=(140, 112, 82)):
@@ -179,6 +207,14 @@ def interior(T, lamp=True, pendants=True):
     K.cash_register((2.9, 1.25, 1.12))
     for x in (-5.3, 5.3):
         K.plant((x, 7.0, 0), 1.0, seed=int(x + 9))
+    K.back_kitchen(-2.9, 3.2, 7.45, steam_on=lamp)
+    K.counter_clutter(1.58, 1.12, xs=(-3.1, 1.45))
+    for x in (-4.75, 4.75):
+        K.booth((x, 3.6, 0))
+    K.jukebox((-5.3, 6.0, 0), yaw=math.radians(90))
+    K.motes((-5.6, -3.6, 2.4, 4.8, 1.0, 2.9), n=30, seed=1)
+    K.motes((3.6, 5.6, 2.4, 4.8, 1.0, 2.9), n=30, seed=2)
+    K.motes((-3.2, 3.2, 0.4, 2.2, 1.6, 2.7), n=24, seed=3)
 
 
 def _restyle_room(T, w, d, h, wall, stripe, floor, tiles):
@@ -217,6 +253,14 @@ def office(T):
     K.plant((-4.3, 6.2, 0), 1.3, seed=3)
     K.framed((-4.88, 3.4, 2.1), 1.0, 0.75, 'sunset', seed=6, yaw=math.radians(90))
     K.framed((4.88, 3.0, 2.1), 1.0, 0.75, 'hills', seed=8, yaw=math.radians(-90))
+    K.rug((0, 2.2, 0), 4.2, 3.0, seed=2)
+    K.filing_cabinet((-4.5, 4.6, 0), yaw=math.radians(90))
+    K.coat_rack((4.3, 5.3, 0))
+    K.desk_things((0, 1.6, 1.05))
+    K.radiator((-2.3, 6.72, 0), w=1.4)
+    K.blinds((-2.3, 6.88, 2.0), 2.4, 1.6, down=0.4)
+    K.wall_clock((0.5, 6.86, 2.75))
+    K.motes((-3.6, -1.0, 4.0, 6.6, 1.2, 2.8), n=30, seed=5)
 
 
 CHECK = lambda: paint2d.check('HARLAND SANDERS', '$105.00')  # noqa: E731
@@ -279,7 +323,15 @@ def s_town(T, S):
     day(T)
     cafe_lot(T, closed=False, seed=5)
     K.road([(-80, -9), (-30, -8.5), (0, -8), (30, -9), (80, -12)], width=6)
+    K.road([(14, -8.6), (16, -20), (22, -40), (20, -70)], width=4, color=(172, 146, 108), dashes=False, z=0.01)
     K.signpost((7.5, -5.0, 0), 'CORBIN, KY', yaw=math.radians(-15))
+    K.fields((-70, 70, -80, -22), n=10, seed=21, keep=lambda x, y: abs(x - 18 + (y + 8) * 0.1) > 4 and (y < -25 or abs(x) > 40) and abs(y + 8.5) > 5)
+    for i, (x, y, yw) in enumerate(((-24, -16, 0.0), (-36, -17, 0.1), (30, -17, -0.1), (42, -18.5, -0.2))):
+        K.building((x, y, 0), w=6, d=5, h=2.8, wall=[(235, 230, 215), (215, 225, 235), (240, 220, 205)][i % 3], trim=(90, 110, 80),
+                   roof=(95, 70, 60), windows=2, yaw=math.pi + yw, signs=0, seed=30 + i)
+    truck = K.pickup((40, -9.8, 0), yaw=math.radians(-90), color=(190, 70, 50))
+    T.key(truck, 'location', S.t0, (40, -9.8, 0), 'LINEAR')
+    T.key(truck, 'location', S.t1 + 0.4, (14, -9.3, 0), 'LINEAR')
     car = K.car((-40, -9.6, 0), yaw=math.radians(90), color=(60, 110, 160))
     T.key(car, 'location', S.t0, (-38, -9.4, 0), 'LINEAR')
     T.key(car, 'location', S.t1 + 0.4, (-6, -8.9, 0), 'LINEAR')
@@ -297,6 +349,8 @@ def s_cook(T, S):
     c.pose(S.t0, 'hold').hold(S.t0, 'pan').mood(S.t0, 'happy').pose(t, 'raise').react(t, 'jump', 0.6).pose(t + 0.6, 'hold').mood(t, 'laugh')
     K.chicken_plate((0.6, 1.4, 1.12))
     K.chicken_plate((-1.2, 1.3, 1.12), n=4)
+    K.steam((0.6, 1.4, 1.35), seed=11)
+    K.steam((-1.2, 1.3, 1.35), seed=12)
     cam = T.Cam(lens=24, fstop=2.8)
     cam.key(S.t0, (1.1, -0.9, 1.75), (-0.2, 2.0, 1.55)).key(S.t1, (0.2, -0.5, 1.6), (-0.2, 2.0, 1.65))
 
@@ -353,6 +407,11 @@ def s_highway(T, S):
         T.key(car, 'location', S.t0, (x0 + 40, -36 - 2.5 * (i % 2), 0), 'LINEAR')
         T.key(car, 'location', S.t1, (x0 + 110, -35 - 2.5 * (i % 2), 0), 'LINEAR')
     K.tumbleweed(S.t0, S.t1, (-12, -7), (10, -9), 0.45)
+    K.fields((-90, 90, -32, -12), n=6, seed=31, keep=lambda x, y: abs(y + 8.5) > 4.5 and abs(y + 36) > 6.5 and (abs(x) > 30 or y < -25))
+    K.fields((-110, 110, -90, -44), n=10, seed=32, keep=lambda x, y: abs(y + 36) > 6.5)
+    trk = K.pickup((-150, -34, 0), yaw=math.radians(90), color=(230, 120, 40), s=1.4)
+    T.key(trk, 'location', S.t0, (-105, -34, 0), 'LINEAR')
+    T.key(trk, 'location', S.t1, (-40, -34, 0), 'LINEAR')
     c = T.Actor('sanders', SANDERS, at=(1.5, -1.0, 0))
     c.pose(S.t0, 'facepalm').mood(S.t0, 'sad')
     cam = T.Cam(lens=22, fstop=11, dof=False)
@@ -391,9 +450,13 @@ def s_porch(T, S):
     """Most people would retire — two old men rock on a porch; a slow slide past."""
     day(T, evening=True)
     _, grassy = T.lot_ground(160, center=(0, -2.5), r0=4.0, r1=7.5)
-    K.building((0, 3, 0), w=7, d=5, h=3.0, wall=(225, 215, 195), trim=(90, 110, 80), roof=(80, 70, 60), windows=2, door=True, porch=True)
+    K.building((0, 3, 0), w=7, d=5, h=3.0, wall=(225, 215, 195), trim=(90, 110, 80), roof=(80, 70, 60), windows=2, door=True, porch=True,
+               chimney=True, smoke=True, seed=3)
     K.hills(500, 30, 22, 0.01, (120, 165, 80), (80, 125, 55), center=(0, 6))
     far(T, 2, evening=True)
+    K.hens([(-2.6, -1.4), (2.9, -2.2), (-4.6, -0.4)], seed=5)
+    K.mailbox((3.8, -3.6, 0), yaw=math.radians(-20))
+    K.flock((-80, 60, 26), (80, 90, 36), n=5, period=9.0, seed=3)
     meadow(T, lambda x, y: grassy(x, y) and not (abs(x) < 4.2 and y > -0.5), n=1800, seed=6, evening=True)
     for x, y, sz in ((-4.3, 2.4, 1.0), (4.3, 2.5, 0.9), (-6.5, 6, 1.3)):
         K.bush((x, y, 0), sz, seed=int(x * 7))
@@ -455,12 +518,19 @@ def s_road(T, S):
     K.road([(-200, 0), (200, 0)], width=11, color=(172, 146, 108), dashes=False, z=0.01)
     K.road([(-200, 0), (0, 0), (200, 0)], width=7)
     K.hills(700, 30, 26, 0.008, (120, 165, 80), (80, 125, 55), center=(0, 0))
-    far(T, 4, evening=True)
+    far(T, 4, evening=True, keep=lambda x, y: abs(y) > 14)
     for i in range(14):
         K.tree((-60 + i * 9, 12 + (i % 3) * 5, 0), 1.2 + 0.2 * (i % 3), color=(85, 140, 65), seed=i)
     T.tufts('tufts', 4200, (-70, 50, -26, 26), color=(165, 165, 80), color2=(60, 95, 40), seed=4, keep=lambda x, y: abs(y) > 5.8)
     T.flowers('flowers', 500, (-70, 50, -26, 26), seed=5, keep=lambda x, y: abs(y) > 6.2)
-    K.pole_line([(-105, -7.5), (-75, -7.5), (-45, -7.5), (-15, -7.5), (15, -7.5), (45, -7.5), (75, -7.5)])
+    K.pole_line([(-105, -7.5), (-75, -7.5), (-45, -7.5), (-15, -7.5), (15, -7.5), (45, -7.5), (75, -7.5)], birds=9, seed=14)
+    K.forest((-120, 80, 24, 80), 120, seed=14, s=(1.3, 2.3))
+    K.farmhouse((-28, 34, 0), yaw=math.radians(-8), seed=2)
+    K.barn((-12, 40, 0), yaw=math.radians(10))
+    for x, y, yw in ((-44, 14, 0.2), (-40, 17, 1.1), (-36, 13.5, 2.3), (6, 15, 0.6)):
+        K.hay_bale((x, y, 0), yaw=yw)
+    K.mailbox((-8, -6.4, 0), yaw=0.2)
+    K.flock((-70, 60, 24), (60, 70, 30), n=7, period=8.0, seed=14)
     K.fence((-60, 8.5, 0), (-20, 8.5, 0), n=16)
     K.fence((-10, 8.5, 0), (30, 8.5, 0), n=16)
     car, c = _car_with(T, SANDERS, (-30, -1.6, 0), math.radians(90))
@@ -478,12 +548,17 @@ def s_drive(T, S):
     K.road([(-200, 0), (200, 0)], width=10, color=(172, 146, 108), dashes=False, z=0.01)
     K.road([(-200, 0), (0, 0), (200, 0)], width=7)
     K.hills(700, 30, 20, 0.008, (120, 165, 80), (80, 125, 55), center=(15, 0))
-    far(T, 6)
+    far(T, 6, keep=lambda x, y: abs(y) > 14)
     T.tufts('tufts', 4500, (-40, 75, -22, 30), seed=7, keep=lambda x, y: abs(y) > 5.3 and not (y > 7.5 and y < 15 and (x + 23.5) % 14 < 7.4))
     T.flowers('flowers', 600, (-40, 75, -22, 30), seed=8, keep=lambda x, y: abs(y) > 5.6 and not (y > 7.5 and y < 15))
     T.tufts('neartufts', 3500, (-25, 65, -9.5, -5.3), seed=17, h=(0.18, 0.42))
     T.flowers('nearflowers', 450, (-25, 65, -9.5, -5.6), seed=18)
-    K.pole_line([(-33, 6.2), (-9, 6.2), (15, 6.2), (39, 6.2), (63, 6.2)])
+    K.pole_line([(-33, 6.2), (-9, 6.2), (15, 6.2), (39, 6.2), (63, 6.2)], birds=8, seed=15)
+    K.forest((-60, 110, 26, 90), 140, seed=15, s=(1.3, 2.3))
+    for i in range(3):
+        K.pickup((-13.5 + i * 28, 6.8, 0), yaw=math.radians(90), color=[(190, 70, 50), (120, 150, 125), (70, 100, 160)][i])
+        K.mailbox((-25.5 + i * 28, -6.0, 0))
+    K.flock((-40, 70, 26), (110, 60, 30), n=7, period=9.0, seed=15)
     for i in range(6):
         K.bush((-23.0 + i * 14, 8.2, 0), 0.8, seed=i)
         K.bush((-17.0 + i * 14, 8.3, 0), 0.7, seed=i + 20)
@@ -555,14 +630,18 @@ def s_signup(T, S):
     K.road([(-100, 0), (100, 0)], width=8, dashes=True)
     K.sidewalk(-30, 70, 4.05, 7.0)
     K.sidewalk(-30, 70, -7.0, -4.05)
-    far(T, 8)
+    far(T, 8, keep=lambda x, y: abs(y) > 14)
     for i in range(8):
         K.lamp_post((-14.5 + i * 9, 4.6, 0.14), h=3.8)
         K.tree((-14 + i * 9, 16 + (i % 2) * 3, 0), 1.5, color=(85, 140, 65) if i % 2 else (105, 150, 60), seed=i + 30)
     for i in range(7):
-        K.building((-10 + i * 9, 7, 0), w=8, d=5, h=3.2 + (i % 2) * 0.8, wall=[(240, 228, 200), (225, 210, 230), (210, 230, 220)][i % 3],
+        K.building((-10 + i * 9, 7, 0), w=8, d=5, h=3.2 + (i % 2) * 0.8, wall=[(240, 228, 200), (196, 120, 95), (210, 230, 220), (180, 105, 85)][i % 4],
                    trim=[(170, 45, 40), (40, 110, 170), (40, 130, 80)][i % 3], roof=(80, 60, 50), windows=3, glow=True,
-                   awning=[(200, 50, 45), (245, 200, 60), (60, 140, 90), (70, 120, 190)][i % 4])
+                   awning=[(200, 50, 45), (245, 200, 60), (60, 140, 90), (70, 120, 190)][i % 4], walls='brick' if i % 2 else 'siding',
+                   flowers=False, signs=1, seed=40 + i)
+        K.hydrant((-13.2 + i * 9, 4.5, 0.14)) if i % 2 == 0 else K.trash_can((-13.4 + i * 9, 4.6, 0.14))
+        if i % 3 == 1:
+            K.bench((-7.0 + i * 9, 6.0, 0.14), yaw=math.radians(180))
         p = paint2d.sign("SANDERS' RECIPE\nFRIED CHICKEN", 1200, 400, bg=(190, 35, 30), fg=(255, 245, 220), border=(255, 220, 90))
         sgn = T.picture(f'banner{i}', p, 3.6, 1.2, loc=(-10 + i * 9, 6.8, 4.5 + (i % 2) * 0.8), emit=2.5)
         ton = S.t0 + max(0.1, (-10 + i * 9 + 4) / 54 * (S.t1 - S.t0))
@@ -571,6 +650,10 @@ def s_signup(T, S):
         if i % 2 == 0:
             ow = T.Actor(f'owner{i}', [OWNER, CROWD[2], CROWD[1], CROWD[5]][i // 2], at=(-10 + i * 9 - 2.6, 4.2, 0), res=0.6)
             ow.pose(S.t0, 'idle').mood(S.t0, 'neutral').pose(ton, 'cheer').mood(ton, 'laugh').react(ton, 'jump')
+    for i, (x, col) in enumerate(((-2, (200, 50, 40)), (24, (60, 110, 160)), (47, (235, 235, 228)))):
+        K.car((x, 2.9, 0), yaw=math.radians(-90 if i % 2 else 90), color=col)
+    K.forest((-40, 90, 22, 70), 90, seed=16, s=(1.3, 2.2))
+    K.flock((-40, 60, 26), (90, 40, 30), n=6, period=8.0, seed=16)
     cam = T.Cam(lens=24, fstop=8)
     cam.key(S.t0, (-14, -6, 2.0), (-6, 6, 3.0), kind='LINEAR').key(S.t1, (40, -6, 2.6), (48, 6, 3.5), kind='LINEAR')
 
@@ -610,18 +693,22 @@ def s_sunset(T, S):
     T.clouds(22, 7, color=(255, 196, 176), glow=0.65, z=(10, 34))
     T.clouds(16, 57, color=(255, 205, 190), glow=0.6, radius=(50, 110), z=(36, 80), size=(7, 15))
     T.haze(16, 300, 0.72)
+    T.sun_disc(yaw=32, elev=12, size=11, color=(255, 205, 140), glow=(255, 160, 105))  # on the side the light comes from; the orbit brings it into frame
     K.hills(600, 25, 20, 0.009, (110, 140, 70), (80, 110, 50), center=(0, 0))
-    far(T, 9, evening=True)
+    far(T, 9, evening=True, town_yaw=-40, keep=lambda x, y: abs(y - 3.2) > 12)
+    K.farmhouse((22, 48, 0), yaw=math.radians(-25), seed=9)
+    K.flock((-60, 120, 30), (60, 140, 40), n=9, period=12.0, seed=9, color=(40, 30, 40))
     T.ground(120, (120, 150, 75), (90, 120, 55), 'ground', 0.08)
     K.road([(-100, 3.2), (100, 3.2)], width=9, color=(172, 146, 108), dashes=False, z=0.01)
     K.road([(-100, 3.2), (100, 3.2)], width=6)
     T.tufts('tufts', 3000, (-26, 26, -24, 24), color=(170, 160, 80), color2=(60, 90, 40), seed=9,
             keep=lambda x, y: abs(y - 3.2) > 4.6 and math.hypot(x, y) > 0.6)
     T.flowers('flowers', 520, (-26, 26, -24, 24), seed=10, keep=lambda x, y: abs(y - 3.2) > 4.8 and math.hypot(x, y) > 0.8)
-    K.tree((-7.5, 9.0, 0), 1.8, color=(95, 135, 60), seed=4)
+    K.tree((8.5, 10.5, 0), 1.8, color=(95, 135, 60), seed=4)
     K.fence((-30, 8.0, 0), (-12, 8.0, 0), n=8)
-    K.pole_line([(-60, 9.5), (-30, 9.5), (0, 9.5), (30, 9.5), (60, 9.5)])
+    K.pole_line([(-60, 9.5), (-30, 9.5), (0, 9.5), (30, 9.5), (60, 9.5)], birds=6, seed=9)
     K.car((2.6, 3.2, 0), yaw=math.radians(100), color=(235, 235, 228))
+    K.mailbox((-3.4, 6.6, 0), yaw=math.radians(170))
     c = T.Actor('sanders', SANDERS, at=(0, 0, 0), res=1.3)
     c.pose(S.t0, 'hips').mood(S.t0, 'smug').look(S.t0, -0.15).nod(S.at('over'))
     cam = T.Cam(lens=24, fstop=3)
@@ -635,10 +722,13 @@ def s_billboard(T, S):
     K.road([(-100, -4), (100, -4)], width=11, color=(172, 146, 108), dashes=False, z=0.01)
     K.road([(-100, -4), (100, -4)], width=7)
     K.hills(600, 45, 22, 0.01, (120, 165, 80), (80, 125, 55), center=(0, 10))
-    far(T, 11, evening=True)
+    far(T, 11, evening=True, keep=lambda x, y: abs(y + 4) > 14)
     T.tufts('tufts', 3200, (-30, 30, -24, 40), color=(165, 165, 80), color2=(60, 95, 40), seed=11, keep=lambda x, y: abs(y + 4) > 5.6)
     T.flowers('flowers', 500, (-30, 30, -24, 40), seed=12, keep=lambda x, y: abs(y + 4) > 6.0)
-    K.pole_line([(-75, 14), (-45, 14), (-15, 14), (15, 14), (45, 14), (75, 14)])
+    K.pole_line([(-75, 14), (-45, 14), (-15, 14), (15, 14), (45, 14), (75, 14)], birds=8, seed=11)
+    K.farmhouse((-26, 40, 0), yaw=math.radians(12), seed=11)
+    K.fields((-90, 90, 20, 90), n=8, seed=11, keep=lambda x, y: not (abs(x) < 31 and y < 41) and abs(y - 14) > 2 and math.hypot(x + 26, y - 40) > 9)
+    K.flock((-70, 70, 30), (70, 90, 44), n=7, period=10.0, seed=11)
     for i, (x, y) in enumerate([(-12, 9), (-17, 16), (13, 11), (19, 18), (-6, 24), (7, 28)]):
         K.tree((x, y, 0), 1.4 + 0.2 * (i % 3), kind='pine' if i % 3 == 2 else 'round', color=(85, 140, 65) if i % 2 else (105, 150, 60), seed=i + 40)
     board = paint2d.board_2d(T.portrait(SANDERS, 'happy', 'idle'), 'KENTUCKY\nFRIED\nCHICKEN')

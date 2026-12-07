@@ -19,8 +19,26 @@ python3 test/blender3d.test.py                            # (also run by npm tes
 ```
 
 A render stopped half-way picks up where it left off (finished frames are kept).
-Speed on 4 CPU cores at 720×1280, 10 samples: about 5–7 s a frame, so a 57 s
-short takes about 2.5–3 hours. The finisher upsizes to 1080×1920.
+The finisher upsizes to 1080×1920.
+
+## Speed: one machine, or 20 at once
+
+On one 4-core machine a frame takes about 4–6 s at 720×1280 (6 samples + the
+OpenImageDenoise denoiser, Fast GI after 2 bounces, no light tree — measured on a
+café interior: 13.0 → 5.7 s a frame with the same picture), so a 57 s short
+(~1,760 frames) takes about 2–2.5 hours. Two smaller jobs side by side are no
+faster; a GPU or the EEVEE engine is not available in the cloud container
+(EEVEE on software OpenGL took 20–30 s for an empty scene).
+
+The fast way is many machines: `render.py --part K/N` renders machine K's share of
+N (shots longer than a share are cut into frame ranges, so every machine gets about
+the same number of frames), and `.github/workflows/render-3d.yml` runs that on up to
+20 GitHub Actions runners at once — free for a public repository — then finishes
+the video and puts the MP4 in the draft release **"Rendered videos"** (Releases page;
+drafts are only visible to people with write access). A 57 s short takes about
+15–20 minutes. Start it by adding the project folder name to
+`animate/render-queue.txt` and pushing (or, once the workflow is on `main`, from the
+Actions tab → Render 3D shorts → Run workflow).
 
 ## Files
 
@@ -29,7 +47,7 @@ short takes about 2.5–3 hours. The finisher upsizes to 1080×1920.
 | `toon3d.py` | the scene kit: `reset`, materials (`paint` with noise/strata/wood/brush), ink `outline`, `Toon` characters, `Cam`, `sky`, `sun`, `lamp`, `picture`, `prop`, `scatter`, `ground` |
 | `paint2d.py` | Pillow paintings: the face atlas (10 expressions × closed/open/blink), outfits, signs, a check, a newspaper, a billboard portrait |
 | `sets3d.py` | set pieces: hills, trees, roads, storefronts, gas pumps, a 1930s car, rooms, counters, stools, plates of chicken, calendars, a rocking chair, a briefcase of cash, a desk, a billboard, a pressure cooker, coins, a tumbleweed, a wall clock |
-| `render.py` | loads `projects/<name>/story3d.py` and renders each shot in a fresh scene |
+| `render.py` | loads `projects/<name>/story3d.py` and renders each shot in a fresh scene (`--part K/N`: one machine's share) |
 | `finish.py` | joins shots (cut, whip, dissolve, flash, zoom), captions, grade, mixes the sound with `lib/audio.py` |
 
 ## A story3d.py
@@ -112,6 +130,33 @@ books), `K.pendant` (hanging lamp with its light), `K.window` (a painted view �
 `paint2d.view('hills' | 'sunset' | 'city')` — that glows a little), `K.framed`,
 `K.plant`, `K.desk_lamp`, `K.cash_register`. Example: the `day`, `far`, `meadow`,
 `cafe_lot`, `interior` and `office` helpers in `projects/kentucky-fried-chicken-25d/story3d.py`.
+
+## Details, small to big (`sets3d`)
+
+Buildings dress themselves (`K.building(..., walls='siding'|'brick'|'plain', chimney=, smoke=, vane=, signs=, flowers=)`):
+lapped wooden siding that gets dirtier toward the ground, shingle roofs, a gutter and
+downspout, window bars, curtains and valances, flower boxes, tin signs on the free
+stretches of wall (COLD DRINKS, ICE, FRESH EGGS…), a lantern by the door, porch steps,
+a brick chimney with smoke, a rooster weather vane.
+
+Life that keeps moving in every shot (keyed once and looped with `T.loop`): `K.hens(spots)`
+pecking and looking around, `K.flock(a, b)` — a V of birds crossing the sky,
+`K.pole_line(..., birds=7)` — birds sitting on the wires, `K.smoke_puffs`, `K.steam`
+(pots, coffee, hot chicken), `K.motes` (dust glinting in the light), a turning weather
+vane; clouds drift on their own.
+
+Props: `K.pickup`, `K.mailbox`, `K.hay_bale`, `K.milk_can`, `K.tire`, `K.hydrant`,
+`K.trash_can`; diner: `K.back_kitchen` (stove, steaming pots, coffee urn, pie stand,
+plates, hanging pans), `K.counter_clutter` (napkins, salt and pepper, ketchup, mustard,
+sugar), `K.booth`, `K.jukebox`; office: `K.rug`, `K.filing_cabinet`, `K.coat_rack`,
+`K.desk_things` (phone, globe, papers), `K.radiator`, `K.blinds`.
+
+The big picture: `K.forest(area, n)` (a wood in one light mesh, standing on the hills),
+`K.fields(area, n)` (patchwork crop fields draped over the hills), `K.town(yaw)` (a town
+with a church steeple and grain silos on the horizon), `K.farmhouse`, and
+`T.sun_disc(yaw, elev)` — a sun with a soft halo that sinks behind the ridges.
+`K.ground_z(x, y)` gives the height of the hills. Paint textures for these:
+`'siding'`, `'brick'`, `'shingles'`, `'rows'`.
 
 Rules that keep the look: every shot moves the camera; no overlays (put words on
 signs and papers); light sets the mood (evening sun, lamps); one idea per shot,

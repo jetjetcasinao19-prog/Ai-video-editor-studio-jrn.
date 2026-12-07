@@ -27,6 +27,7 @@ ACTORS = []  # every 2D cut-out Actor in the current shot (render.py draws their
 SUNS = []  # the yaw of each sun in the current shot (cut-outs throw their shadow card toward it)
 SKY = {}  # the current sky's colours (haze fades distant things to its horizon)
 HAZE = {}  # aerial-perspective settings for the current shot (render.py applies them last)
+TERRAIN = []  # height functions of the hills in the current shot (sets3d.ground_z reads them)
 
 
 def F(t):
@@ -45,6 +46,7 @@ def reset(res=(720, 1280), samples=6):
     SUNS.clear()
     SKY.clear()
     HAZE.clear()
+    TERRAIN.clear()
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     sc.render.engine = 'CYCLES'
@@ -104,6 +106,30 @@ def keyf(owner, path, frame, value=None, kind='BEZIER'):
         setattr(owner, path, value)
     owner.keyframe_insert(path, frame=frame)
     interp('BEZIER')
+
+
+def fcurves(ob):
+    """Every animation curve on ob (Blender 4.4+ keeps them in action layers / channel bags)."""
+    ad = getattr(ob, 'animation_data', None)
+    if not ad or not ad.action:
+        return []
+    try:
+        return list(ad.action.fcurves)
+    except AttributeError:
+        out = []
+        for layer in ad.action.layers:
+            for strip in layer.strips:
+                for cb in strip.channelbags:
+                    out.extend(cb.fcurves)
+        return out
+
+
+def loop(ob):
+    """Repeat ob's keyframed motion forever, before and after its keys (a pecking hen, a puff of smoke):
+    key one cycle anywhere on the timeline and every shot sees it running."""
+    for fc in fcurves(ob):
+        fc.modifiers.new('CYCLES')
+    return ob
 
 
 # --------------------------------------------------------------------------
@@ -218,7 +244,10 @@ def srgb(v):
 
 def paint(name, color, rough=0.75, tex=None, color2=None, scale=4.0, spec=0.25, sheen=0.0):
     """A painted surface. tex: None, 'noise' (mottled), 'strata' (rock bands, color2 = list of band colours),
-    'wood' (planks along X), 'brush' (stretched painterly strokes)."""
+    'wood' (planks along X), 'brush' (stretched painterly strokes), 'ground' (soil patches + grain),
+    'checker' (floor tiles), 'stripes' (wallpaper), and for buildings 'siding' (lapped wooden boards,
+    `scale` boards a metre), 'brick', 'shingles' (roof), 'rows' (crop rows on a field). Walls ('siding',
+    'brick') get darker toward the ground (dirt and rain splash)."""
     m, nt, out = _nodes(name)
     bs = nt.nodes.new('ShaderNodeBsdfPrincipled')
     bs.inputs['Roughness'].default_value = rough
@@ -265,6 +294,9 @@ def paint(name, color, rough=0.75, tex=None, color2=None, scale=4.0, spec=0.25, 
     if tex == 'ground':  # big soft patches + a fine grain that catches the sun
         _ground_color(nt, mp.outputs[0], ramp, scale, bs)
         return m
+    if tex in ('siding', 'brick', 'shingles', 'rows'):
+        _pattern(nt, tc, bs, tex, cols, scale)
+        return m
     if tex == 'strata':
         ramp.color_ramp.interpolation = 'CONSTANT'
         wv = nt.nodes.new('ShaderNodeTexWave')
@@ -305,6 +337,102 @@ def paint(name, color, rough=0.75, tex=None, color2=None, scale=4.0, spec=0.25, 
         ramp.color_ramp.elements[-1].position = 0.65
     L.new(ramp.outputs[0], bs.inputs['Base Color'])
     return m
+
+
+def _pattern(nt, tc, bs, tex, cols, scale):
+    """Board, brick, shingle and crop-row patterns in object space (u runs along any wall, v is height)."""
+    n, L = nt.nodes, nt.links
+    sep = n.new('ShaderNodeSeparateXYZ')
+    L.new(tc.outputs['Object'], sep.inputs[0])
+    u = n.new('ShaderNodeMath')
+    u.operation = 'ADD'
+    L.new(sep.outputs['X'], u.inputs[0])
+    L.new(sep.outputs['Y'], u.inputs[1])
+    uv = n.new('ShaderNodeCombineXYZ')
+    if tex in ('shingles', 'rows'):  # lying flat: x along, y across
+        L.new(sep.outputs['X'], uv.inputs['X'])
+        L.new(sep.outputs['Y'], uv.inputs['Y'])
+    else:
+        L.new(u.outputs[0], uv.inputs['X'])
+        L.new(sep.outputs['Z'], uv.inputs['Y'])
+    a, b = cols[0], cols[-1]
+    dark = tuple(c * 0.55 for c in a)
+    bump = n.new('ShaderNodeBump')
+    bump.inputs['Strength'].default_value = 0.45
+    bump.inputs['Distance'].default_value = 0.02
+    L.new(bump.outputs[0], bs.inputs['Normal'])
+    if tex in ('siding', 'rows'):
+        wv = n.new('ShaderNodeTexWave')
+        wv.wave_type = 'BANDS'
+        wv.bands_direction = 'Y' if tex == 'siding' else 'X'
+        wv.wave_profile = 'SAW' if tex == 'siding' else 'SIN'
+        wv.inputs['Scale'].default_value = 0.314 * scale
+        wv.inputs['Distortion'].default_value = 0.0 if tex == 'siding' else 0.6
+        L.new(uv.outputs[0], wv.inputs['Vector'])
+        rp = n.new('ShaderNodeValToRGB')
+        el = rp.color_ramp.elements
+        if tex == 'siding':  # a shadow line under each board, the board lighter toward its top edge
+            el[0].position, el[0].color = 0.0, _rgba(dark)
+            el[1].position, el[1].color = 1.0, _rgba(tuple(min(255, c * 1.05) for c in a))
+            e = el.new(0.07)
+            e.color = _rgba(a)
+        else:  # furrows (color2) between green or golden rows (color)
+            el[0].color, el[1].color = _rgba(b), _rgba(a)
+            el[0].position, el[1].position = 0.35, 0.65
+        L.new(wv.outputs['Fac'], rp.inputs[0])
+        L.new(wv.outputs['Fac'], bump.inputs['Height'])
+        col = rp.outputs[0]
+        # boards / rows are not all the same shade
+        nz = n.new('ShaderNodeTexNoise')
+        nz.inputs['Scale'].default_value = 0.6
+        nz.inputs['Detail'].default_value = 3
+        L.new(uv.outputs[0], nz.inputs[0])
+        mx = n.new('ShaderNodeMix')
+        mx.data_type = 'RGBA'
+        mx.blend_type = 'MULTIPLY'
+        mx.inputs['Factor'].default_value = 0.35
+        L.new(col, mx.inputs['A'])
+        L.new(nz.outputs['Color'], mx.inputs['B'])
+        col = mx.outputs['Result']
+    else:
+        br = n.new('ShaderNodeTexBrick')
+        br.offset = 0.5
+        br.inputs['Color1'].default_value = _rgba(a)
+        br.inputs['Color2'].default_value = _rgba(b)
+        br.inputs['Scale'].default_value = 1.0
+        if tex == 'brick':
+            br.inputs['Mortar'].default_value = _rgba((205, 200, 190))
+            br.inputs['Mortar Size'].default_value = 0.012
+            br.inputs['Brick Width'].default_value = 0.24
+            br.inputs['Row Height'].default_value = 0.08
+        else:
+            br.inputs['Mortar'].default_value = _rgba(dark)
+            br.inputs['Mortar Size'].default_value = 0.018
+            br.inputs['Brick Width'].default_value = 0.42 / max(scale / 4, 0.25)
+            br.inputs['Row Height'].default_value = 0.26 / max(scale / 4, 0.25)
+        br.inputs['Bias'].default_value = 0.0
+        L.new(uv.outputs[0], br.inputs['Vector'])
+        L.new(br.outputs['Fac'], bump.inputs['Height'])
+        bump.inputs['Strength'].default_value = 0.6
+        col = br.outputs['Color']
+    if tex in ('siding', 'brick'):  # grime: darker toward the ground
+        mr = n.new('ShaderNodeMapRange')
+        mr.inputs['From Min'].default_value = 0.0
+        mr.inputs['From Max'].default_value = 0.9
+        mr.inputs['To Min'].default_value = 0.6
+        mr.inputs['To Max'].default_value = 1.0
+        L.new(sep.outputs['Z'], mr.inputs['Value'])
+        gm = n.new('ShaderNodeMix')
+        gm.data_type = 'RGBA'
+        gm.blend_type = 'MULTIPLY'
+        gm.inputs['Factor'].default_value = 1.0
+        L.new(col, gm.inputs['A'])
+        cv = n.new('ShaderNodeCombineColor')
+        for k in ('Red', 'Green', 'Blue'):
+            L.new(mr.outputs['Result'], cv.inputs[k])
+        L.new(cv.outputs[0], gm.inputs['B'])
+        col = gm.outputs['Result']
+    L.new(col, bs.inputs['Base Color'])
 
 
 def _ground_color(nt, vec, ramp, scale, bs, out_socket=None):
@@ -1073,6 +1201,46 @@ def sun(elev=40, azim=-35, energy=4.0, color=(255, 240, 220), angle=2.0):
     return ob
 
 
+def sun_disc(yaw=0.0, elev=6.0, size=9.0, color=(255, 214, 150), glow=(255, 170, 110), dist=480.0):
+    """A visible sun low in the sky: a bright disc that melts into a soft halo of `glow` (no light, no
+    transparency). yaw: degrees from straight ahead (+Y), positive to the left; elev: degrees up.
+    It hides behind the far ridges when it is low — a real sunset."""
+    a, e = math.radians(yaw), math.radians(elev)
+    d = Vector((-math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), math.sin(e)))
+    m, nt, out = _nodes('sundisc')
+    n, L = nt.nodes, nt.links
+    tc = n.new('ShaderNodeTexCoord')
+    gr = n.new('ShaderNodeTexGradient')
+    gr.gradient_type = 'SPHERICAL'
+    mp = n.new('ShaderNodeMapping')
+    mp.inputs['Scale'].default_value = (1 / (size * 3), 1 / (size * 3), 1 / (size * 3))
+    L.new(tc.outputs['Object'], mp.inputs[0])
+    L.new(mp.outputs[0], gr.inputs[0])
+    rp = n.new('ShaderNodeValToRGB')
+    el = rp.color_ramp.elements
+    k = SKY.get('strength', 1.0)
+    hz = tuple(c * k for c in SKY.get('horizon', glow))
+    el[0].position, el[0].color = 0.0, _rgba(hz)
+    el[1].position, el[1].color = 0.72, _rgba((255, 250, 235))
+    e2 = el.new(0.5)
+    e2.color = _rgba(glow)
+    e3 = el.new(0.68)
+    e3.color = _rgba(color)
+    L.new(gr.outputs['Fac'], rp.inputs[0])
+    em = n.new('ShaderNodeEmission')
+    em.inputs['Strength'].default_value = 1.0
+    L.new(rp.outputs[0], em.inputs['Color'])
+    L.new(em.outputs[0], out.inputs[0])
+    m['nohaze'] = 1
+    m.cycles.emission_sampling = 'NONE'
+    ob = mesh('sundisc', _cyl(size * 3, 0.1, 64, axis='Y'), m, smooth=False)
+    ob.location = d * dist
+    ob.rotation_euler = (0, 0, a)
+    for v in ('visible_shadow', 'visible_diffuse', 'visible_glossy', 'visible_transmission'):
+        setattr(ob, v, False)
+    return ob
+
+
 def lamp(loc, energy=200, color=(255, 210, 150), size=0.3, kind='POINT'):
     d = bpy.data.lights.new('lamp', kind)
     d.energy = energy
@@ -1182,6 +1350,10 @@ def clouds(n=18, seed=3, color=(255, 255, 255), glow=0.4, radius=(70, 160), z=(1
                     v.co = c + o + co
     ob = mesh('clouds', build, m, smooth=True)
     ob.visible_shadow = False
+    # drift: the whole ring turns slowly, so clouds glide behind the set in every shot
+    turn = math.radians(15) * (1 if seed % 2 else -1)
+    key(ob, 'rotation_euler', 0.0, (0, 0, 0), 'LINEAR')
+    key(ob, 'rotation_euler', 60.0, (0, 0, turn), 'LINEAR')
     return ob
 
 
@@ -1380,18 +1552,7 @@ class Cam:
 
     def shake(self, amount=0.01, freq=1.3):
         """Hand-held drift: noise on the camera position (call after the keys)."""
-        ad = self.rig.animation_data
-        if not ad or not ad.action:
-            return self
-        curves = []
-        try:
-            curves = list(ad.action.fcurves)
-        except AttributeError:
-            for layer in ad.action.layers:
-                for strip in layer.strips:
-                    for cb in strip.channelbags:
-                        curves.extend(cb.fcurves)
-        for fc in curves:
+        for fc in fcurves(self.rig):
             if fc.data_path == 'location':
                 md = fc.modifiers.new('NOISE')
                 md.scale = FPS / freq
