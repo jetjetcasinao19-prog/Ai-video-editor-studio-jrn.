@@ -77,6 +77,23 @@ orange #be5621, blue #548bc5.
   4. a last line that flips the premise and leads back to the start (a loop)
 - A new caption word on every beat; cuts and camera moves on the words.
 
+## The voice (Dec 7, 2026)
+
+- **Who:** the channel describes its host as "a regular guy who loves doing voiceovers", so
+  the narration is most likely his own recorded voice, not a stock AI voice. No public
+  source names a TTS voice. Tutorials that copy the style use ElevenLabs or record their own.
+- **We don't clone it.** Copying a real person's voice without permission isn't okay, and a
+  copied voice would make our videos look like his. We use a similar *kind* of voice instead.
+- **What the kind is** (from the public write-ups; not measured, since the videos can't be
+  downloaded from the cloud): an adult US male, deadpan and dry, a calm, low and even
+  delivery, short sentences, a beat of silence before the punch line ("You see…"), never
+  shouting, the joke in the timing, not the tone.
+- **Candidates we have:** Kokoro `am_michael`, `am_onyx`, `am_fenrir`, `am_eric`, `am_puck`,
+  `bm_george`, `bm_lewis` (free, on the machine), and Groq Orpheus `daniel`, `troy`, `austin`
+  (Groq needs the model's terms accepted once at console.groq.com).
+- **Measuring it:** a screen recording of one of his shorts, sent as a file, can be run
+  through `python3 animate/study/study.py video <file>` for words a minute and pauses.
+
 ## How the new style uses this, and what makes it ours
 
 | Rick's Clips | The Origin of Things · 2.5D STICKMAN CARTOON |
