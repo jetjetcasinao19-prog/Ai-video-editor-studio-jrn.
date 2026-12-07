@@ -37,9 +37,9 @@ the same number of frames), and `.github/workflows/render-3d.yml` cuts the video
 repository. GitHub's machines are not equally fast (the first cloud render measured the
 same shot at 6.2 s a frame on one and 15.1 s on another), so small pieces matter: a
 machine that finishes early takes the next piece. Setting up a machine takes under a
-minute. Then the workflow finishes the video and puts the MP4 in the draft release
-**"Rendered videos"** (Releases page; drafts are only visible to people with write
-access). A 57 s short takes about 20–25 minutes. Start it by adding the project folder name to
+minute. Then the workflow finishes the video, checks its length and looks for black
+gaps, and keeps the MP4 with the run for 30 days: Actions tab → Render 3D shorts → the run
+→ **Artifacts** → `video--<project>` (a zip with the MP4). A 57 s short takes about 20–25 minutes. Start it by adding the project folder name to
 `animate/render-queue.txt` and pushing (or, once the workflow is on `main`, from the
 Actions tab → Render 3D shorts → Run workflow).
 

@@ -5,7 +5,8 @@
 # Free for public repositories. Start it by:
 #   - pushing a change to animate/render-queue.txt (one project folder per line), or
 #   - Actions tab → "Render 3D shorts" → Run workflow (once this file is on main).
-# The finished MP4 goes into the draft release "Rendered videos" (only the owner sees drafts).
+# The finished MP4 is kept with the run for 30 days: open the run (Actions tab → Render 3D shorts),
+# scroll to Artifacts and tap video--<project> (a zip with the MP4 in it).
 name: Render 3D shorts
 on:
   push:
@@ -19,8 +20,8 @@ on:
         description: Pieces per video (GitHub runs 20 at once and hands out the rest as machines free up)
         default: '60'
 permissions:
-  contents: write  # the draft release with the MP4
-  actions: write   # delete the frame artifacts afterwards
+  contents: read
+  actions: write  # delete the frame artifacts once the video is saved
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -123,13 +124,17 @@ jobs:
           echo "::notice::${{ matrix.project }}: $(basename "$f") ${d}s, black gaps: $b"
           echo "### ${{ matrix.project }}: $(basename "$f"), ${d} s, black gaps: $b" >> "$GITHUB_STEP_SUMMARY"
           echo "VIDEO=$f" >> "$GITHUB_ENV"
-      - name: Put the MP4 in the draft release "Rendered videos"
-        run: |
-          gh release view renders >/dev/null 2>&1 || gh release create renders --draft --title "Rendered videos" \
-            --notes "Finished renders from the Render 3D shorts workflow. A draft: only people with write access see it." --target "$GITHUB_SHA"
-          gh release upload renders "$VIDEO" --clobber
-      - name: Delete this video's frame artifacts
-        if: always()
+      - name: Keep the MP4 with this run (30 days)
+        uses: actions/upload-artifact@v4
+        with:
+          name: video--${{ matrix.project }}
+          path: ${{ env.VIDEO }}
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - run: echo "Download it from this run's page → Artifacts → video--${{ matrix.project }}" >> "$GITHUB_STEP_SUMMARY"
+      - name: Delete this video's frame artifacts (kept if finishing failed, so it can be redone)
+        if: success()
         run: |
           for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" \
               --jq '.artifacts[] | select(.name | startswith("frames--${{ matrix.project }}--")) | .id'); do
