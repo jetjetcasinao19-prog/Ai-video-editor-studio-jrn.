@@ -680,13 +680,18 @@ test('toon: the cartoon transitions draw from the old shot to the new one, each 
   const toon = await import('../styles/toon/index.mjs');
   const W = 270, H = 480, A = createCanvas(W, H), B = createCanvas(W, H);
   A.getContext('2d').fillStyle = '#c4371f'; A.getContext('2d').fillRect(0, 0, W, H); B.getContext('2d').fillStyle = '#20408f'; B.getContext('2d').fillRect(0, 0, W, H);
-  for (const name of ['pop', 'boom', 'circle', 'smack', 'spin', 'scribble']) {
+  for (const name of ['glide', 'whipblur', 'pop', 'boom', 'circle', 'smack', 'spin', 'scribble']) {
     const tr = toon.TOON_TRANSITIONS[name]; assert.ok(tr && tr.dur > 0 && toon.TRANS_SFX[name], name);
     const px = e => { const c = createCanvas(W, H), g = c.getContext('2d'); tr.draw(g, A, B, e, W, H); const d = g.getImageData(0, 0, W, H).data; let r = 0, b = 0; for (let i = 0; i < d.length; i += 4) { r += d[i]; b += d[i + 2]; } return [r, b]; };
     assert.ok(px(0.02)[0] > px(0.02)[1], name + ' starts on the old shot');
     assert.ok(px(0.995)[1] > px(0.995)[0], name + ' ends on the new shot');
   }
-  assert.equal(toon.DEFAULT_TRANS, 'pop');
+  assert.equal(toon.DEFAULT_TRANS, 'glide'); // Rick's Clips: a moving dissolve, not a cut
+  // Rick mode remaps a story's cartoon transitions; meta.rick = false keeps them
+  const sc = ['pop', 'smack', 'smack', 'smack', 'boom', 'boom', 'boom', 'circle'].map((trans, i) => ({ start: i, trans }));
+  const out = toon.rickTransitions([{ start: 0 }, ...sc], {}).slice(1).map(s => s.trans);
+  assert.deepEqual(out, ['glide', 'glide', 'glide', 'whipblur', 'boom', 'boom', 'glide', 'glide']);
+  assert.deepEqual(toon.rickTransitions([{ start: 0 }, ...sc], { rick: false }).slice(1).map(s => s.trans), sc.map(s => s.trans));
 });
 
 test('toon: the bouncy score and the cartoon sound effects are synthesised', () => {
@@ -724,11 +729,23 @@ test('toon: every toon short is 30–59 s, opens on its hook, has no outro card 
   assert.ok(bright > d.length / 64 * 0.05, 'a bright cartoon frame');
 });
 
-test('toon: the zoom rhythm snaps in or out on caption beats, lands every cut zoomed in, and can be turned off', async () => {
+test('toon: the camera flight (Rick\'s Clips) moves fast about every 2 s, drifts, rolls, never parks', async () => {
+  const { zoomPlan } = await import('../styles/toon/zoom.mjs');
+  const z = zoomPlan({ duration: 10 }, [], [5], 1080, 1920);
+  const speed = t => Math.abs(z(t + 1 / 30).z - z(t).z) * 30;
+  assert.ok(speed(2.1) > 0.05 && speed(7.1) > 0.05, 'a fast move at ~2 s into each shot');
+  assert.ok(speed(1.2) > 0 && speed(1.2) < 0.03, 'a slow drift between moves');
+  let moving = 0, rolled = 0;
+  for (let t = 0; t < 10; t += 1 / 30) { const a = z(t), b = z(t + 1 / 30); if (a.z !== b.z || a.roll !== b.roll || a.dx !== b.dx) moving++; if (Math.abs(a.roll) > 0.005) rolled++;
+    assert.ok(a.z >= 1 + Math.abs(a.roll) * 1.9 && a.z < 1.3, 'never shows the corners or crops wild at ' + t.toFixed(2)); }
+  assert.ok(moving / 300 > 0.97 && rolled / 300 > 0.35, 'the camera never parks and the horizon rolls: ' + moving + ' / ' + rolled);
+});
+
+test('toon: the beat zoom (meta.zoomBeat = \'beat\') snaps in or out on caption beats, lands every cut zoomed in, and can be turned off', async () => {
   const { zoomPlan } = await import('../styles/toon/zoom.mjs');
   const words = Array.from({ length: 20 }, (_, i) => ({ w: 'w' + i + (i % 3 === 2 ? '.' : ''), start: i * 0.4, end: i * 0.4 + 0.35 }));
   assert.equal(zoomPlan({ zoomBeat: false }, words, [3]), null, 'meta.zoomBeat = false turns it off');
-  const z = zoomPlan({}, words, [3], 1080, 1920);
+  const z = zoomPlan({ zoomBeat: 'beat' }, words, [3], 1080, 1920);
   assert.ok(z(0).z > 1.05 && z(3).z > 1.05, 'every shot lands zoomed in');
   assert.ok(z(0.5).z < 1.03, 'then settles');
   const zs = [0.5, 0.9, 1.3, 1.7, 2.1].map(t => z(t).z);
