@@ -21,7 +21,7 @@ python3 test/blender3d.test.py                            # (also run by npm tes
 A render stopped half-way picks up where it left off (finished frames are kept).
 The finisher upsizes to 1080×1920.
 
-## Speed: one machine, or 20 at once
+## Speed: one machine, or 20 at once in the cloud
 
 On one 4-core machine a frame takes about 4–6 s at 720×1280 (6 samples + the
 OpenImageDenoise denoiser, Fast GI after 2 bounces, no light tree — measured on a
@@ -32,11 +32,14 @@ faster; a GPU or the EEVEE engine is not available in the cloud container
 
 The fast way is many machines: `render.py --part K/N` renders machine K's share of
 N (shots longer than a share are cut into frame ranges, so every machine gets about
-the same number of frames), and `.github/workflows/render-3d.yml` runs that on up to
-20 GitHub Actions runners at once — free for a public repository — then finishes
-the video and puts the MP4 in the draft release **"Rendered videos"** (Releases page;
-drafts are only visible to people with write access). A 57 s short takes about
-15–20 minutes. Start it by adding the project folder name to
+the same number of frames), and `.github/workflows/render-3d.yml` cuts the video into
+60 pieces and runs them on GitHub Actions, 20 machines at a time — free for a public
+repository. GitHub's machines are not equally fast (the first cloud render measured the
+same shot at 6.2 s a frame on one and 15.1 s on another), so small pieces matter: a
+machine that finishes early takes the next piece. Setting up a machine takes under a
+minute. Then the workflow finishes the video and puts the MP4 in the draft release
+**"Rendered videos"** (Releases page; drafts are only visible to people with write
+access). A 57 s short takes about 20–25 minutes. Start it by adding the project folder name to
 `animate/render-queue.txt` and pushing (or, once the workflow is on `main`, from the
 Actions tab → Render 3D shorts → Run workflow).
 
