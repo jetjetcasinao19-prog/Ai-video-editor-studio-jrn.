@@ -153,7 +153,7 @@ def burst(T, loc, t, text='BANG!', s=1.0, name='burst', yaw=0.0):
         ob = T.mesh('burst', star(r0 * s, r1 * s, y=-0.07 * k, seed=k + 3), T.flat(f'burst{k}', col, 1.0), parent=root, smooth=False)
         T.outline(ob, 0.02)
     hh = 0.36 * s * min(1.0, 5.5 / len(text))
-    L = W.letters3d(T, text, (0, -0.26, -hh * 0.55), h=hh, depth=0.06, color=(255, 255, 255), name=name + 'txt', ol=0.012)
+    L = W.letters3d(T, text, (0, -0.26, -hh * 0.55), h=hh, depth=0.06, color=(214, 34, 28), name=name + 'txt', ol=0.012)
     L[0][1].parent.parent = root
     L[0][1].parent.location = (0, -0.26, -hh * 0.55)
     T.key(root, 'scale', t - 0.01, (0.001, 0.001, 0.001), 'CONSTANT')
@@ -314,18 +314,19 @@ def observatory(T, S, seed=6):
     # the dome: a hemisphere shell with a slit cut out along +Y
     def dome(bm):
         bmesh.ops.create_uvsphere(bm, u_segments=48, v_segments=24, radius=7.0)
-        dead = [f for f in bm.faces if f.calc_center_median().z < 0.0 or (abs(f.calc_center_median().x) < 1.3 and f.calc_center_median().y > 0)]
+        dead = [f for f in bm.faces if f.calc_center_median().z < 0.0 or (abs(f.calc_center_median().y - 1.0) < 1.3 and f.calc_center_median().x > 0)]
         bmesh.ops.delete(bm, geom=dead, context='FACES')
     T.mesh('dome', dome, wall, loc=(0, 0, 2.6))
     T.prop('domewall', T._cyl(7.0, 2.6, 48, off=(0, 0, 1.3)), (110, 116, 130), ol=0.0, tex='rows', color2=(96, 100, 114), scale=10)
     T.prop('pier', T._cyl(0.6, 1.6, 24, off=(0, 0, 0.8)), (200, 200, 204), loc=(0, 1.0, 0), ol=0.012)
     yoke = T._link(bpy.data.objects.new('tyoke', None))
     yoke.location = (0, 1.0, 1.9)
-    yoke.rotation_euler = (math.radians(50), 0, 0)
-    T.prop('tube', T._cyl(0.42, 5.0, 32, axis='Y', off=(0, 1.2, 0)), (238, 238, 240), parent=yoke, ol=0.016, rough=0.4)
-    T.prop('tubering', T._cyl(0.46, 0.2, 32, axis='Y', off=(0, 3.6, 0)), (40, 40, 44), parent=yoke, ol=0.006)
+    yoke.rotation_euler = (math.radians(40), 0, math.radians(-90))  # the tube points +X, up through the slit
+    T.prop('tube', T._cyl(0.42, 5.0, 32, axis='Y', off=(0, 1.2, 0)), (240, 236, 222), parent=yoke, ol=0.016, rough=0.25)
+    for k, yy in enumerate((-1.1, 0.2, 1.6, 3.0, 3.6)):  # dark bands give the white tube its roundness
+        T.prop('tubering', T._cyl(0.45, 0.14 if k < 4 else 0.24, 32, axis='Y', off=(0, yy, 0)), (40, 40, 44), parent=yoke, ol=0.006, rough=0.3)
     T.prop('eyepiece', T._cyl(0.07, 0.3, 12, off=(0.0, -1.2, -0.45)), (40, 40, 44), parent=yoke, ol=0.004)
-    T.prop('tubefork', T._box((1.1, 0.3, 0.6)), (190, 190, 196), loc=(0, 1.0, 1.75), ol=0.01)
+    T.prop('tubefork', T._box((0.3, 1.1, 0.6)), (190, 190, 196), loc=(0, 1.0, 1.75), ol=0.01)
     T.lamp((2.5, -3.0, 2.8), 700, (255, 120, 90), 1.0, kind='AREA')  # the red night lamp
     T.lamp((-2.5, -2.0, 4.5), 600, (150, 170, 255), 2.0, kind='AREA')
     T.lamp((-1.0, -4.0, 2.2), 400, (220, 226, 255), 1.0)  # fill from the camera side
@@ -557,11 +558,11 @@ def s_hoyle(T, S):
     """…astronomer Fred Hoyle, — inside an observatory dome at night: he straightens up from the eyepiece of a great
     white telescope and squints at us."""
     observatory(T, S)
-    h = T.Actor('hoyle', HOYLE, at=(0.5, -0.6, 0), h=2.0, face=-1)
+    h = T.Actor('hoyle', HOYLE, at=(-1.2, 0.3, 0), h=2.0, face=1)
     h.pose(S.t0, 'hips').mood(S.t0, 'neutral').mood(S.t0 + 0.6, 'smug').react(S.t0 + 0.6, 'nod')
     cam = T.Cam(lens=22, fstop=4)
-    cam.key(S.t0, (-1.6, -4.6, 1.1), (0.3, 1.0, 3.4)).key(S.t1, (-1.1, -4.0, 1.3), (0.4, 0.4, 2.2))
-    cam.focus(S.t0, (0.5, -0.6, 1.6))
+    cam.key(S.t0, (-0.6, -5.2, 1.2), (1.6, 1.0, 3.6)).key(S.t1, (-1.0, -4.2, 1.4), (0.2, 0.6, 2.4))
+    cam.focus(S.t0, (0.6, 1.0, 2.6)).focus(S.t0 + 0.8, (-1.2, 0.3, 1.6))
 
 
 def s_nobeg(T, S):
