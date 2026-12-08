@@ -4,5 +4,5 @@
 # (.github/workflows/render-3d.yml). The MP4 is kept with the run for 30 days:
 # Actions tab → Render 3D shorts → the run → Artifacts → video--<project> (a zip).
 # Lines starting with # are skipped. Change the number below to start a new render of the same list.
-# run 3
+# run 4 (Rick camera grammar + loop)
 kentucky-fried-chicken-25d
