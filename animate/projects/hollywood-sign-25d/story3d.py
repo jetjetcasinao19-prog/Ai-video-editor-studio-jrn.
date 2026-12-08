@@ -295,7 +295,7 @@ def calendar_post(T, loc, old, new, t_tear, sub_old='', sub_new='', palm=False):
     return (x, y - 0.04, z + 1.75)
 
 
-def beam_mat(T, color=(255, 246, 220), strength=0.5):
+def beam_mat(T, color=(255, 246, 220), strength=0.16):
     """A searchlight beam: see-through glow that fades along its length (object z from 0 to 1 → bright to clear)."""
     m, nt, out = T._nodes('beam')
     N, Ln = nt.nodes.new, nt.links
