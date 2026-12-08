@@ -117,6 +117,16 @@ submodules, `pipeline/` and `google-flow-mcp/` out (Settings → Pages → Sourc
 GitHub Actions). Never switch Pages back to "Deploy from a branch": the default
 builder downloads the submodules and fails.
 
+## radare2 (linked repo, reverse-engineering tool)
+`radare2/` is a git **submodule**: a link to the official
+radareorg/radare2 repository (not a fork) at a fixed commit. It is a
+command-line reverse-engineering framework (disassembler, debugger, hex
+editor) for computers, not part of the phone app, and left out of Pages.
+Fetch it with `git submodule update --init --depth 1 radare2`; build and
+install with `cd radare2 && sys/install.sh --install` (needs gcc and make),
+then run `r2 -A <file>`. Use it only on programs the owner has the right to
+inspect.
+
 ## Brand kits — the owner has TWO channels
 | Channel | Niche | Brand kit | Animated style |
 |---|---|---|---|
