@@ -124,6 +124,8 @@ check('finish sends every frame in order', len(sent) == 60 and all(len(b) == 90 
 check('building frames on all cores gives the same video as one by one',
       hashlib.sha256(b''.join(sent)).digest() == hashlib.sha256(b''.join(one_by_one)).digest())
 check('a frame not rendered yet holds the last rendered one', finish._JOB['held'][51] == 49 and sent[50] == finish._final(51))
+check('the loop seam of a frame with itself is 0', finish.loop_seam(1, 1) == 0)
+check('different frames have a seam above 0', (finish.loop_seam(1, 40) or 0) > 0)
 
 # 2D cut-out actors: sprites.mjs draws the character sheet frame by frame (needs node)
 import json  # noqa: E402
@@ -148,6 +150,15 @@ if shutil.which('node'):
         f1, f5, f20 = (Image.open(os.path.join(out, 'a', f)) for f in files)
         check('sprite canvas is 480 x 460 units', f1.size == (480, 460))
         check('sprite background is transparent', f1.split()[3].getpixel((2, 2)) == 0)
+    job['actors'] = [dict(job['actors'][0], name='front', only=None), dict(job['actors'][0], name='back', who=dict(who, back=True))]
+    job['only'] = [1]
+    json.dump(job, open(jp, 'w'))
+    r = subprocess.run(['node', os.path.join(os.path.dirname(HERE), 'blender', 'sprites.mjs'), jp], capture_output=True, text=True, cwd=os.path.dirname(HERE))
+    if r.returncode == 0:
+        fr, bk = (Image.open(os.path.join(out, n, '0001.png')).convert('RGBA') for n in ('front', 'back'))
+        head = (180, 40, 300, 160)   # the head: the face is drawn in front, the back of the head from behind
+        check('the back view hides the face (front and back heads differ)', fr.crop(head).tobytes() != bk.crop(head).tobytes())
+        check('the back view keeps the same outline (same size figure)', fr.split()[3].getbbox() == bk.split()[3].getbbox())
         check('the figure is drawn', f1.split()[3].getbbox() is not None)
         check('the feet stand on the foot line', abs(f1.split()[3].getbbox()[3] - 424) < 12)
         check('lip-sync changes the face while talking', f1.tobytes() != f5.tobytes())
@@ -169,6 +180,7 @@ except ImportError:
 if bpy:
     import sets3d as K  # noqa: E402
     import toon3d as T  # noqa: E402
+    from mathutils import Vector  # noqa: E402
     T.reset((64, 96), samples=1)
     T.sky((105, 160, 230), (250, 222, 180))
     T.sun(40, -30)
@@ -227,6 +239,40 @@ if bpy:
     n0 = len(bpy.data.objects)
     K.town(yaw=20, radius=150, n=10)
     check('a town is built on the horizon', len(bpy.data.objects) - n0 >= 10)
+
+    # Rick's Clips camera grammar: lens zooms, the dolly zoom, over-the-shoulder, shooting through a doorway
+    cam = T.Cam(lens=24)
+    cam.key(0.0, (0, -4, 1.6), (0, 0, 1.6)).zoom(0.0, 24).zoom(1.0, 48)
+    sc = bpy.context.scene
+    sc.frame_set(T.F(0.0)); l0 = cam.ob.data.lens
+    sc.frame_set(T.F(1.0)); l1 = cam.ob.data.lens
+    check('a lens zoom keys the focal length (the camera stays put)', abs(l0 - 24) < 1e-3 and abs(l1 - 48) < 1e-3)
+    v = T.Cam(lens=24)
+    v.vertigo(2.0, 3.0, (0.5, -3.0, 1.7), (0, 0.5, 1.7), 24, 48)
+    tgt, ratios = Vector((0, 0.5, 1.7)), []
+    for f in range(T.F(2.0), T.F(3.0) + 1):
+        sc.frame_set(f)
+        ratios.append((v.rig.location - tgt).length / v.ob.data.lens)
+    check('a dolly zoom keeps the subject the same size (distance / lens stays fixed)', max(ratios) - min(ratios) < 1e-3 * max(ratios))
+    check('a dolly zoom ends twice as far away at twice the lens', abs(ratios[-1] * 48 - (Vector((0.5, -3.0, 1.7)) - tgt).length * 2) < 1e-3)
+    b = T.Actor('ots', {'outfit': 'suit', 'hair': 'side'}, at=(0, -1, 0), back=True)
+    check('an actor can be seen from behind (for over-the-shoulder shots)', b.who.get('back') is True and b.job(1, 2)['who']['back'] is True)
+    door = K.frame_through((0, 2, 0), w=3.4, h=3.0, hole=(1.2, 2.1))
+    bpy.context.view_layer.update()
+    pieces = [o for o in bpy.data.objects if o.type == 'MESH' and o.parent == door]
+
+    def blocks(p):
+        for o in pieces:
+            q = o.matrix_world.inverted() @ Vector(p)
+            xs, ys, zs = zip(*(v.co[:] for v in o.data.vertices))
+            if min(xs) <= q.x <= max(xs) and min(ys) <= q.y <= max(ys) and min(zs) <= q.z <= max(zs):
+                return True
+        return False
+    check('a doorway frame is built around an opening', len(pieces) >= 5 and not blocks((0, 2, 1.0)) and blocks((1.4, 2, 1.0)) and blocks((0, 2, 2.6)))
+    win = K.frame_through((0, 6, 1.0), w=3.0, h=3.0, hole=(1.0, 1.0), sill=1.0)
+    bpy.context.view_layer.update()
+    pieces = [o for o in bpy.data.objects if o.type == 'MESH' and o.parent == win]
+    check('a window frame has a wall under the sill', not blocks((0, 6, 1.5)) and blocks((0, 6, 0.5)))
 
     # many machines: --part K/N shares every frame once and evenly
     import render  # noqa: E402

@@ -111,6 +111,38 @@ Props in the hand: check, recipe, recipeup, pan, leg, gavel, pen, cane, paper, s
 sword, mug, bag, torch. `wear(t, glasses='shades')`, `turn(t, -1)`. A billboard or
 poster of a character: `paint2d.board_2d(T.portrait(who, 'happy'), 'TEXT')`.
 
+## Rick's Clips camera grammar (every shot moves)
+
+From `content/research/ricks-clips-study.md`: 18–24 cuts a minute (a new shot every
+1.5–2.5 s), the camera always moving (push-in, pull-out, crane, arc, drift), low and
+wide lenses close to the faces, and these angles, all built into the engine:
+
+```python
+cam = T.Cam(lens=24, fstop=3)
+cam.key(S.t0, eye, target).key(S.t1, eye2, target2)          # push / pull / crane / arc
+cam.key(S.t0, eye, target, roll=-6)                          # dutch angle
+cam.key(S.t0, (0.7, -1.9, 0.45), (0, 0.2, 1.65), lens=20)    # worm's-eye; bird's-eye = eye high above
+cam.zoom(S.t0, 30).zoom(S.t1, 20)                            # lens zoom out (the camera stays put); in: 24 → 40
+cam.vertigo(t0, t1, eye, target, 24, 46)                     # dolly zoom: face stays, the room swells behind
+cam.focus(S.u(0.6), (0.9, 1.9, 1.7))                         # rack focus
+
+# over the shoulder: the foreground person seen FROM BEHIND, big and blurred on one side
+T.Actor('sanders', SANDERS, at=(-0.8, 0.45, 0), back=True)   # + fstop ~1.1 focused on the face behind
+# framed through a doorway or window (a dark foreground frame boxes the subject in)
+K.frame_through((-0.57, -2.0, 0), yaw=math.radians(-12), hole=(1.15, 2.2))           # door
+K.frame_through((0, -2.0, 1.0), hole=(1.4, 1.1), sill=1.0)                           # window
+```
+
+Transitions between shots: `cut`, `whip` (a whip pan with motion blur), `zoom`,
+`dissolve` (time jumps), `flash`, `smash`.
+
+**Loop ending:** the last shot ends on the first shot's exact opening picture, so the
+short plays on repeat without a visible jump. Share the set and the opening camera
+between the first and last shots (`kentucky-fried-chicken-25d`: `hook_set()`,
+`LOOP_EYE`, `LOOP_AT`, `LOOP_LENS`) and key the last shot's camera onto them at
+`S.t1 - 1 / 30` (the last frame). `finish.py` prints the `loop seam` (0 = the last frame
+is the first frame).
+
 ## Sets with depth (no flat backgrounds)
 
 A set reads as a real place when it has layers: something close, the set, then

@@ -1547,6 +1547,30 @@ class Cam:
         self.ob.data.dof.aperture_fstop = f
         return self
 
+    def zoom(self, t, lens, kind='BEZIER'):
+        """A lens zoom (the camera stays put): key the focal length at t. Call once to start, once to land."""
+        self.ob.data.lens = lens
+        interp(kind)
+        self.ob.data.keyframe_insert('lens', frame=F(t))
+        interp('BEZIER')
+        return self
+
+    def vertigo(self, t0, t1, eye, target, lens0, lens1, steps=10):
+        """Dolly zoom: the camera rolls along the eye→target line while the lens changes so the subject
+        keeps its size and the world behind it stretches (lens1 > lens0: background swells in) or flattens."""
+        eye, target = Vector(eye), Vector(target)
+        d0 = (eye - target).length
+        way = (eye - target).normalized()
+        for i in range(steps + 1):
+            u = i / steps
+            u = u * u * (3 - 2 * u)
+            lens = lens0 + (lens1 - lens0) * u
+            t = t0 + (t1 - t0) * i / steps
+            key(self.rig, 'location', t, target + way * d0 * lens / lens0, 'LINEAR')
+            key(self.tgt, 'location', t, target, 'LINEAR')
+            self.zoom(t, lens, 'LINEAR')
+        return self
+
     def focus(self, t, point, kind='BEZIER'):
         """Rack focus: keep the framing, move the sharp plane to `point` (call again to pull focus)."""
         if not hasattr(self, 'foc'):
@@ -1599,10 +1623,13 @@ class Actor:
         a.pose(t, 'hips').mood(t, 'smug').look(t, 0.3).hold(t, 'check').talk(S.span())
         a.react(t, 'jump')  # jump | pop | shake | nod | tremble | flinch | lean | fist
         a.walk(t0, t1, [(x, y), (x2, y2)])  # moves the card; the legs scissor, it faces the way it goes
+        T.Actor('back', SANDERS, at=(0.4, -1.2, 0), back=True)  # from behind: the foreground of an OTS shot
     Times are seconds on the voice's clock. h = height (feet to the top of the head) in metres."""
 
-    def __init__(self, name, who, at=(0, 0, 0), h=2.2, face=None, seed=None, res=1.0):
+    def __init__(self, name, who, at=(0, 0, 0), h=2.2, face=None, seed=None, res=1.0, back=False):
         self.name, self.who, self.h, self.res = name, dict(who), h, res
+        if back:  # seen from behind: the blurred head and shoulder in front of an over-the-shoulder shot
+            self.who['back'] = True
         self.finished = True
         self.seed = seed if seed is not None else (len(ACTORS) + 1) * 1.618
         self.face = face

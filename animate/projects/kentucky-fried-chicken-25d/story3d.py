@@ -3,8 +3,9 @@ standing in real-3D Blender sets, filmed the way the big stickman-explainer shor
 
 From the frame-level study (content/research/ricks-clips-study.md): every shot moves, smoothly;
 2–3 s a shot; low and wide lenses close to the faces, a foreground figure filling half the frame;
-worm's-eye, bird's-eye, dutch angles, macro inserts; whip pans and the odd dissolve for a time
-jump; real sunlight and shadows; small 1–2 word captions and no other overlays — all text lives
+worm's-eye, bird's-eye, dutch angles, macro inserts, over-the-shoulder (a blurred head in front),
+framed through a doorway, lens zooms in and out and one dolly zoom on the shock; whip pans and the
+odd dissolve for a time jump; the last shot lands on the first frame so the short loops; real sunlight and shadows; small 1–2 word captions and no other overlays — all text lives
 on signs, papers and the check. Same voice-over and word timings as the earlier versions.
 """
 import math
@@ -267,15 +268,23 @@ CHECK = lambda: paint2d.check('HARLAND SANDERS', '$105.00')  # noqa: E731
 
 
 # ---- shots ----
-def s_hook(T, S):
-    """At 65 — worm's-eye push-in: the old man stares at the check, his shut café behind him."""
+# The opening frame. The last shot lands on exactly this picture, so the video loops without a seam.
+LOOP_EYE, LOOP_AT, LOOP_LENS = (0.7, -1.9, 0.45), (0, 0.2, 1.65), 20
+
+
+def hook_set(T, S):
     day(T, evening=True)
     T.clouds(3, 91, color=(255, 222, 210), glow=0.5, arc=(-30, 0), radius=(40, 60), z=(42, 62), size=(6, 10))
     cafe_lot(T, closed=True, evening=True)
-    c = T.Actor('sanders', SANDERS, at=(0, 0.2, 0), res=1.6)
+    c = T.Actor('sanders', SANDERS, at=(0, 0.2, 0), res=1.6, seed=1.618)
     c.pose(S.t0, 'hold').hold(S.t0, 'check').mood(S.t0, 'sad').look(S.t0, 0.25)
-    cam = T.Cam(lens=20, fstop=3.2)
-    cam.key(S.t0, (0.7, -1.9, 0.45), (0, 0.2, 1.65)).key(S.t1, (0.35, -1.35, 0.6), (0, 0.2, 1.75))
+    return T.Cam(lens=LOOP_LENS, fstop=3.2)
+
+
+def s_hook(T, S):
+    """At 65 — worm's-eye push-in: the old man stares at the check, his shut café behind him."""
+    cam = hook_set(T, S)
+    cam.key(S.t0, LOOP_EYE, LOOP_AT).key(S.t1, (0.35, -1.35, 0.6), (0, 0.2, 1.75))
 
 
 def s_closed(T, S):
@@ -392,8 +401,9 @@ def s_paper(T, S):
     T.key(paper, 'location', S.t0, (0, 1.75, 1.85))
     T.key(paper, 'location', t_hw + 0.2, (0, 1.75, 1.85))
     T.key(paper, 'location', t_hw + 0.55, (0, 1.75, 1.05))
-    cam = T.Cam(lens=35, fstop=2.8)
-    cam.key(S.t0, (0.15, 0.55, 1.86), (0, 1.75, 1.85), roll=-6).key(t_hw + 0.2, (0.05, 0.85, 1.86), (0, 1.75, 1.85), roll=-3).key(S.t1, (0.3, 0.3, 1.8), (0, 2.3, 1.75), roll=5)
+    cam = T.Cam(lens=24, fstop=2.8)
+    cam.key(S.t0, (0.15, 0.55, 1.86), (0, 1.75, 1.85), roll=-6).key(t_hw + 0.2, (0.05, 0.85, 1.86), (0, 1.75, 1.85), roll=-3)
+    cam.vertigo(t_hw + 0.2, S.t1, (0.05, 0.85, 1.8), (0, 2.3, 1.68), 24, 46)   # dolly zoom as the paper drops: the room swells in behind him
 
 
 def s_highway(T, S):
@@ -424,8 +434,10 @@ def s_empty(T, S):
     K.wall_clock((-0.6, 7.86, 2.85), t0=S.t0, t1=S.t1 + 2)
     c = T.Actor('sanders', SANDERS, at=(0.4, 2.1, 0))
     c.pose(S.t0, 'hips').mood(S.t0, 'worried').look(S.t0, -0.3).look(S.u(0.6), 0.3).react(S.u(0.5), 'tremble')
-    cam = T.Cam(lens=24, fstop=5)
-    cam.key(S.t0, (-3.8, -3.2, 1.3), (0.2, 1.5, 1.4), kind='LINEAR').key(S.t1, (-1.6, -3.6, 1.2), (0.6, 1.6, 1.5), kind='LINEAR')
+    # shot THROUGH the entry doorway: the dark frame boxes him in, the room stands empty around him
+    K.frame_through((-0.57, -2.0, 0), yaw=math.radians(-12), w=3.6, h=3.55, hole=(1.15, 2.2), color=(120, 70, 45), wall=(150, 120, 95))
+    cam = T.Cam(lens=32, fstop=4)
+    cam.key(S.t0, (-1.2, -4.6, 1.5), (0.4, 2.0, 1.4), kind='LINEAR').key(S.t1, (-1.0, -3.7, 1.45), (0.4, 2.05, 1.45), kind='LINEAR')
 
 
 def s_sold(T, S):
@@ -580,13 +592,14 @@ def s_drive(T, S):
 def s_owners(T, S):
     """…cooking for the owners — he hands the chef a drumstick; the chef's eyes go wide."""
     interior(T, lamp=True)
-    c = T.Actor('sanders', SANDERS, at=(-0.75, 1.95, 0), res=1.3)
-    o = T.Actor('owner', OWNER, at=(0.75, 1.9, 0), face=-1, res=1.3)
+    # over the shoulder: Sanders from behind fills the left of the frame, soft; the chef is sharp
+    c = T.Actor('sanders', SANDERS, at=(-0.8, 0.45, 0), res=1.2, back=True, face=1)
+    o = T.Actor('owner', OWNER, at=(0.6, 1.95, 0), face=-1, res=1.4)
     t = S.at('owners')
-    c.pose(S.t0, 'hold').hold(S.t0, 'pan').mood(S.t0, 'determined').pose(S.u(0.45), 'present').hold(S.u(0.45), None).mood(S.u(0.45), 'smug')
+    c.pose(S.t0, 'hold').hold(S.t0, 'pan').pose(S.u(0.45), 'present').hold(S.u(0.45), None)
     o.pose(S.t0, 'fold').mood(S.t0, 'angry').pose(S.u(0.45), 'hold').hold(S.u(0.45), 'leg').mood(S.u(0.55), 'surprised').mood(t + 0.2, 'laugh').react(t + 0.2, 'jump', 0.6)
-    cam = T.Cam(lens=26, fstop=2.6)
-    cam.key(S.t0, (-0.2, -0.9, 1.6), (-0.2, 1.9, 1.6)).key(S.t1, (0.9, -1.9, 1.75), (0.1, 1.9, 1.6))
+    cam = T.Cam(lens=28, fstop=1.1)
+    cam.key(S.t0, (-1.05, -1.75, 1.95), (0.55, 1.95, 1.8)).key(S.t1, (-0.85, -1.3, 1.9), (0.55, 1.95, 1.85))
 
 
 def s_coins(T, S):
@@ -619,8 +632,9 @@ def s_works(T, S):
     for i, who in enumerate(CROWD):
         g = T.Actor(f'cust{i}', who, at=(1.5 + i * 0.95, 0.6 - i * 0.55, 0), face=-1, res=0.7)
         g.pose(S.t0, ['idle', 'hips', 'fold', 'wave', 'idle', 'think', 'cheer'][i]).mood(S.t0, ['happy', 'neutral', 'surprised', 'laugh', 'smug', 'think', 'happy'][i])
-    cam = T.Cam(lens=26, fstop=5)
+    cam = T.Cam(lens=30, fstop=5)
     cam.key(S.t0, (0.2, -2.4, 1.6), (-0.4, 1.0, 1.7)).key(S.t1, (2.5, -6.5, 2.4), (2.0, 0.0, 1.4))
+    cam.zoom(S.t0, 30).zoom(S.t1, 20)   # pull back AND zoom out: the room opens up around the cheer
 
 
 def s_signup(T, S):
@@ -738,16 +752,16 @@ def s_billboard(T, S):
     t = S.at('face')
     cam = T.Cam(lens=24, fstop=5)
     cam.key(S.t0, (0.6, -3.6, 1.2), (0, -1.0, 1.8)).key(t, (0.3, -6.5, 3.0), (0, 2.0, 4.5)).key(S.t1, (0, -11, 5.0), (0, 4, 5.4))
+    cam.zoom(S.t0, 24).zoom(t, 24).zoom(S.t1, 34)   # the crane lands, then the lens creeps in on his own face
 
 
 def s_end(T, S):
-    """Every legend has a beginning — back to the little café at golden hour (the loop to the start)."""
-    day(T, evening=True)
-    cafe_lot(T, closed=False, seed=12, evening=True)
-    y = T.Actor('young', YOUNG, at=(0.2, 1.0, 0))
-    y.pose(S.t0, 'wave').mood(S.t0, 'happy')
-    cam = T.Cam(lens=26, fstop=4)
-    cam.key(S.t0, (1.0, -9.0, 1.6), (0, 3.0, 2.4)).key(S.t1, (0.4, -4.6, 1.5), (0, 3.0, 2.2))
+    """Every legend has a beginning — back to where it began: crane down from above the shut café
+    to the old man with his check, landing on the video's very first frame (the loop)."""
+    cam = hook_set(T, S)
+    cam.key(S.t0, (3.2, -7.5, 4.6), (0, 0.6, 2.2), lens=32)
+    # the last frame (t1 minus one frame) IS frame 1: it eases out onto it, and the hook eases in from it
+    cam.key(S.t1 - 1 / 30, LOOP_EYE, LOOP_AT, lens=LOOP_LENS)
 
 
 SHOTS = [

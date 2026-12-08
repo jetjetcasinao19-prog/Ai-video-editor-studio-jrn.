@@ -1340,3 +1340,28 @@ def blinds(loc, w=2.4, h=1.6, down=0.45, yaw=0.0, color=(240, 236, 225)):
         T.mesh('slat', T._box((w, 0.05, 0.008)), m, loc=(0, -0.06, h / 2 - 0.04 - k * 0.055), rot=(math.radians(25), 0, 0), parent=root, smooth=False)
     T.prop('blindtop', T._box((w + 0.06, 0.08, 0.06)), color, loc=(0, -0.06, h / 2 + 0.02), parent=root, ol=0.004)
     return root
+
+
+def frame_through(loc, yaw=0.0, w=3.4, h=3.0, hole=(1.1, 2.1), sill=0.0, color=(120, 80, 50), wall=None, thick=0.14):
+    """A foreground wall with an opening (a doorway when sill=0, else a window) to shoot THROUGH:
+    put it between the camera and the action; with a shallow f-stop it blurs into a dark frame.
+    Faces -Y unless yawed; loc is the middle of the opening's bottom edge."""
+    root = T._link(bpy.data.objects.new('through', None))
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    ow, oh = hole
+    wm = T.paint('through.wall', wall or (70, 58, 50), rough=0.9, tex='noise', scale=3)
+    fm = T.paint('through.frame', color, rough=0.6, tex='wood', scale=3)
+    z0 = -sill
+    side = (w - ow) / 2
+    for sx, sz, ox, oz in ((side, h, -(ow + side) / 2, z0 + h / 2), (side, h, (ow + side) / 2, z0 + h / 2),
+                           (ow, h - sill - oh, 0, oh + (h - sill - oh) / 2)):
+        if sx > 0 and sz > 0:
+            T.mesh('through.w', T._box((sx, thick, sz), off=(ox, 0, oz)), wm, parent=root, smooth=False)
+    if sill > 0:
+        T.mesh('through.w', T._box((ow, thick, sill), off=(0, 0, -sill / 2)), wm, parent=root, smooth=False)
+    for sx, sz, ox, oz in ((0.12, oh, -ow / 2 - 0.06, oh / 2), (0.12, oh, ow / 2 + 0.06, oh / 2), (ow + 0.24, 0.12, 0, oh + 0.06)) + \
+            (((ow + 0.3, 0.1, 0, -0.05),) if sill > 0 else ()):
+        ob = T.mesh('through.f', T._box((sx, thick + 0.06, sz), off=(ox, 0, oz)), fm, parent=root, smooth=False)
+        T.outline(ob, 0.01)
+    return root

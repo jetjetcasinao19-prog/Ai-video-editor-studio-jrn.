@@ -374,6 +374,20 @@ row `posted` unless the owner says they posted it.
 - **Loop ending**: no outro card. The last shot returns to the first shot's framing, and the
   last line leads back into the first, so a replay runs on without a seam.
 
+## 2.5D in Blender (Rick's Clips quality — how the shorts are rebuilt since Dec 2026)
+The channel's 2D characters (`styles/toon/character.mjs`) stand as cut-outs in real
+lit Blender sets: `animate/projects/<slug>-25d/story3d.py` (`META` + `SHOTS`), engine
+`animate/blender/` — read `animate/blender/README.md` first. Template:
+`projects/kentucky-fried-chicken-25d/`. Every short uses the Rick's Clips camera grammar
+(README → "Rick's Clips camera grammar"): every shot moves; worm's-eye, bird's-eye,
+dutch, macro, over-the-shoulder (`T.Actor(..., back=True)` blurred in front), framed
+through a doorway/window (`K.frame_through`), lens zooms (`cam.zoom`) and one dolly
+zoom on the shock (`cam.vertigo`); whip pans, the odd dissolve; and a **seamless loop**:
+the last shot lands on the first frame (`finish.py` prints the `loop seam`). Stills:
+`<bpy python> animate/blender/render.py <project> --still 0,12.5`. Full renders run in
+the cloud: add the slug to `animate/render-queue.txt` and push (`.github/workflows/render-3d.yml`);
+the MP4 is the run's `video--<slug>` artifact.
+
 ## 2.5D STICKMAN CARTOON (the default for The Origin of Things)
 Everything is in `styles/toon/STYLE.md`; in short:
 - `meta.style: 'toon'`, `brandKit: ''`, `music: { kit: 'toon', bpm: 120, root: 'F', … }`.

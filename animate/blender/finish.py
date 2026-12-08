@@ -173,6 +173,16 @@ def _final(g):
     return im.tobytes()
 
 
+def loop_seam(first, last):
+    """How far the last frame is from the first: mean difference 0–255 over the uncaptioned pictures.
+    A loop ending lands near 0 (the video can play on repeat without a visible jump)."""
+    from PIL import ImageChops, ImageStat
+    a, b = _compose(first), _compose(last)
+    if a is None or b is None:
+        return None
+    return sum(ImageStat.Stat(ImageChops.difference(a, b)).mean) / 3
+
+
 def main(argv):
     dirp = os.path.abspath(argv[0])
     preview = '--preview' in argv
@@ -209,6 +219,10 @@ def main(argv):
     ff.wait()
     if missing:
         print(f'warning: {missing} frames were not rendered yet (held the last frame)')
+    if _JOB['held'][1] and _JOB['held'][N]:
+        seam = loop_seam(_JOB['held'][1], _JOB['held'][N])
+        if seam is not None:
+            print(f'loop seam: {seam:.1f} (0 = the last frame is the first frame; under ~12 reads as one take)')
     # sound: voice + score + transition whooshes + the shots' own effects
     sfx = []
     for k, s in enumerate(shots):
