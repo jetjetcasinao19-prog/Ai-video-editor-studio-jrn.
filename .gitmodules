@@ -6,3 +6,7 @@
 	path = remotion
 	url = https://github.com/jetjetcasinao19-prog/remotion
 	shallow = true
+[submodule "radare2"]
+	path = radare2
+	url = https://github.com/radareorg/radare2
+	shallow = true
