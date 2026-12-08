@@ -944,12 +944,12 @@ def pew(loc, w=3.0, color=(120, 72, 42)):
 
 
 def church(T, seed=1, hymns=('19', '74'), evening=False):
-    """A small stone church; altar end (back wall) at y = 9 (room 10 × 13 from y = -4): three stained-glass windows
+    """A small stone church; altar end (back wall) at y = 9 (room 10 × 13 from y = -3.9): three stained-glass windows
     on the back wall glowing with light, choir risers in front of them (y 6.4 / 7.0 / 7.6, heights 0 / 0.25 / 0.5),
     pews in rows facing +Y from y = 4.4 back, a hymn board on the left wall."""
     T.sky((120, 170, 230), (250, 225, 190), 0.6)
     T.sun(26, -150, 2.6 if not evening else 1.2, (255, 228, 190))
-    K.room(10, 13, 4.6, wall=(214, 202, 178), floor=(150, 110, 80), floor_tex='wood', at=(0, -3.5, 0))
+    K.room(10, 13, 4.6, wall=(214, 202, 178), floor=(150, 110, 80), floor_tex='wood', at=(0, -2.9, 0))  # wall face y = 9.0
     restyle_room(mat=T.paint('stone', (214, 202, 178), rough=0.95, tex='brick', color2=(188, 174, 150), scale=5),
                  floor=((150, 110, 80), (120, 86, 60)), floor_tex='wood')
     for i, x in enumerate((-2.8, 0.0, 2.8)):

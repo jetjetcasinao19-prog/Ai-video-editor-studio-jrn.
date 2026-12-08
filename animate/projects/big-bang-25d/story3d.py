@@ -286,7 +286,7 @@ def cosmos(T, S, n=18, seed=7, mode='apart', t_mid=None, cam_d=12.0):
     return c
 
 
-def hall(T, S, lines=('v = H · r', 'R(t) → 0', 'λ ≠ 0 ?'), crossed=False, seed=4, board_cross_at=None):
+def hall(T, S, lines=('v = H · r', 'R(t) → 0', 'PRIMEVAL ATOM'), crossed=False, seed=4, board_cross_at=None):
     """A 1920s lecture hall in Brussels: a big chalkboard on the back wall (y = 7), tall windows, wooden benches."""
     T.sky((140, 180, 230), (240, 230, 210), 0.8)
     K.room(10, 11, 4.2, wall=(222, 210, 186), floor=(120, 84, 56), floor_tex='wood', at=(0, -2.9, 0))  # back wall face y = 7.0
@@ -328,7 +328,8 @@ def observatory(T, S, seed=6):
     T.prop('tubefork', T._box((1.1, 0.3, 0.6)), (190, 190, 196), loc=(0, 1.0, 1.75), ol=0.01)
     T.lamp((2.5, -3.0, 2.8), 700, (255, 120, 90), 1.0, kind='AREA')  # the red night lamp
     T.lamp((-2.5, -2.0, 4.5), 600, (150, 170, 255), 2.0, kind='AREA')
-    T.lamp((-1.0, -5.5, 1.8), 300, (220, 226, 255), 2.5, kind='AREA')  # fill from the camera side
+    T.lamp((-1.0, -4.0, 2.2), 400, (220, 226, 255), 1.0)  # fill from the camera side
+    T.lamp((1.6, 2.0, 2.0), 300, (255, 140, 110), 0.6)  # red work light by the pier
     T.lamp((0.0, 4.0, 9.0), 1200, (170, 190, 255), 4.0, kind='AREA')  # moonlight through the slit
     K.desk((-3.6, -0.5, 0), w=1.6, yaw=math.radians(70), color=(96, 60, 38))
 
@@ -463,7 +464,7 @@ def s_priest(T, S):
     p = T.Actor('priest', PRIEST, at=(0.4, 6.6, 0.0), h=2.0, face=-1)
     tp = at(S, 'physicist,', S.t0 + 1.1)
     p.pose(S.t0, 'present').mood(S.t0, 'happy').turn(tp, 1).pose(tp, 'point').hold(tp, 'pen').mood(tp, 'determined').react(tp, 'pop')
-    b = W.chalkboard((2.6, 6.0, 1.5), lines=('E = mc²', 'R(t) ∝ t'), w=1.4, h=1.0, rot=(0, 0, math.radians(-25)), name='churchboard')
+    b = W.chalkboard((2.6, 6.0, 1.5), lines=('E = mc²', 'v = H · r'), w=1.4, h=1.0, rot=(0, 0, math.radians(-25)), name='churchboard')
     for x in (2.0, 3.2):
         T.prop('boardleg', T._box((0.05, 0.05, 2.0), off=(0, 0, 1.0)), (90, 60, 38), loc=(x, 6.2 + (x - 2.0) * 0.45, 0), ol=0.005, tex='wood', scale=6)
     cam = T.Cam(lens=26, fstop=3.0)
@@ -479,9 +480,9 @@ def s_idea(T, S):
     p = T.Actor('priest', PRIEST, at=(0.0, 2.9, 0), h=2.0, face=-1)
     ti = at(S, 'wild', S.t0 + 0.15)
     p.pose(S.t0, 'think').mood(S.t0, 'neutral').pose(ti, 'pointUp').mood(ti, 'starstruck').react(ti, 'jump')
-    W.idea_bulb(T, ti, (0.05, 2.75, 3.3), energy=80)
+    W.idea_bulb(T, ti, (0.05, 2.8, 2.62), energy=80)  # under the 3 m ceiling, just over his head
     cam = T.Cam(lens=32, fstop=2.2)
-    cam.key(S.t0, (0.35, -0.9, 1.7), (0.0, 2.9, 2.15)).key(S.t1, (0.25, -0.1, 1.85), (0.0, 2.9, 2.4))
+    cam.key(S.t0, (0.35, -1.0, 1.75), (0.0, 2.9, 2.05)).key(S.t1, (0.25, -0.2, 1.9), (0.0, 2.9, 2.2))
     cam.focus(S.t0, (0.0, 2.9, 1.8))
 
 
@@ -559,7 +560,7 @@ def s_hoyle(T, S):
     h = T.Actor('hoyle', HOYLE, at=(0.5, -0.6, 0), h=2.0, face=-1)
     h.pose(S.t0, 'hips').mood(S.t0, 'neutral').mood(S.t0 + 0.6, 'smug').react(S.t0 + 0.6, 'nod')
     cam = T.Cam(lens=22, fstop=4)
-    cam.key(S.t0, (-1.6, -4.6, 1.2), (0.4, 0.5, 2.4)).key(S.t1, (-1.0, -4.0, 1.4), (0.4, 0.4, 2.0))
+    cam.key(S.t0, (-1.6, -4.6, 1.1), (0.3, 1.0, 3.4)).key(S.t1, (-1.1, -4.0, 1.3), (0.4, 0.4, 2.2))
     cam.focus(S.t0, (0.5, -0.6, 1.6))
 
 
