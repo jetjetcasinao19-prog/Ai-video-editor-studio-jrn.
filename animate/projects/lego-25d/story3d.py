@@ -501,9 +501,11 @@ def moulder(T, loc, presses=(), name='moulder'):
     return root
 
 
-def lego_hall(T, loc=(0, 5, 0), w=9.0, h=3.6, glow=False, letters=True, seed=4):
+def lego_hall(T, loc=(0, 5, 0), w=9.0, h=3.6, glow=False, letters=True, seed=4, grove=True):
     """The carpenter's long wooden workshop facing -Y (front at loc.y), with LEGO painted in wooden letters over the
-    door; returns (root, letters base)."""
+    door, under a grove of big old trees whose crowns rise over the roof (grove); returns (root, letters base)."""
+    if grove:
+        hall_grove(T, loc, w, seed, k=h / 3.6)
     root = K.building(at=loc, w=w, d=7, h=h, wall=(222, 198, 150), trim=(120, 60, 40), roof=(150, 60, 44), windows=3, door=True, sign=None,
                       walls='siding', chimney=True, smoke=False, glow=glow, flowers=True, signs=0, seed=seed)
     base = None
@@ -519,6 +521,20 @@ def lego_hall(T, loc=(0, 5, 0), w=9.0, h=3.6, glow=False, letters=True, seed=4):
 def night(T, seed=4):
     T.sky((10, 12, 30), (36, 36, 70), 0.3, cover=0.4, seed=seed)  # painted stars and a moon with a halo
     T.sun(30, -60, 0.35, (150, 170, 255), angle=1)
+
+
+def hall_grove(T, loc, w, seed=4, k=1.0):
+    """Background (round 3): the shots look straight at the hall's long front, so only what rises over its roof
+    shows — big old beeches and limes behind it, two dark spruces at the ends, in a ragged line (never a wall)."""
+    rnd = random.Random(seed + 11)
+    greens = ((80, 140, 60), (96, 150, 64), (70, 126, 58), (110, 156, 70), (122, 150, 62))
+    x = loc[0] - w / 2 - 3.0
+    while x < loc[0] + w / 2 + 3.0:
+        K.tree((x + rnd.uniform(-0.8, 0.8), loc[1] + rnd.uniform(10.0, 16.0), 0), s=rnd.uniform(1.9, 2.6) * k * k, color=rnd.choice(greens),
+               seed=int(x * 7) + seed)
+        x += rnd.uniform(3.0, 4.2)
+    for sx in (-1, 1):
+        K.tree((loc[0] + sx * (w / 2 + 6.5), loc[1] + 12.0, 0), s=2.3 * k * k, kind='pine', color=(54, 100, 62), seed=seed + 40 + sx)
 
 
 def outdoors(T, seed=4, dark=False):

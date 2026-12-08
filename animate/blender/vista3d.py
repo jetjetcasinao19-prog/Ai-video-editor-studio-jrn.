@@ -448,12 +448,26 @@ def skyline(center=(0, 0), arc=(-60, 60), radius=(120, 260), era='1920s', seed=1
         x, y, top = lm[k]
         a = math.atan2(-(x - center[0]), (y - center[1]))
         gz = _ground_at(x, y) - sink
-        sh = max(top - gz, 12) + rnd.uniform(14, 22)
-        parts.cube((x, y, gz + sh / 2), (4.2, 4.2, sh), (246, 244, 238), yaw=a)
-        parts.cube((x, y, gz + sh + 2.0), (3.2, 3.2, 4.0), (240, 238, 232), yaw=a)
-        parts.cyl((x, y, gz + sh + 4.0), 2.0, 12.0, (236, 234, 228) if era != 'village' else (60, 70, 74), seg=8, r2=0.04)
+        rl = math.hypot(x - center[0], y - center[1]) or 1.0
+        ux, uy = (x - center[0]) / rl, (y - center[1]) / rl  # away from the centre (the town looks the other way)
+        village = era == 'village'
+        if village:  # a country church: a modest tower in front of its long nave, never a city's 45 m spire
+            sh = max(top - gz, 6) + rnd.uniform(4, 7)
+            nx, ny = x + ux * 7.4, y + uy * 7.4
+            parts.cube((nx, ny, gz + 3.0), (12.0, 6.6, 6.0), (246, 244, 238), yaw=a + math.pi / 2)
+            parts.gable((nx, ny), a + math.pi / 2, 12.0, 6.6, gz + 6.0, 3.4, cfg['roof_col'])
+        else:
+            sh = max(top - gz, 12) + rnd.uniform(14, 22)
+        tw = 3.4 if village else 4.2
+        parts.cube((x, y, gz + sh / 2), (tw, tw, sh), (246, 244, 238), yaw=a)
+        parts.cube((x, y, gz + sh + 2.0), (tw - 1.0, tw - 1.0, 4.0), (240, 238, 232), yaw=a)
+        bo = (tw - 1.0) / 2 + 0.03  # the belfry's dark louvred opening and the clock under it, facing the town
+        parts.cube((x - ux * bo, y - uy * bo, gz + sh + 2.1), ((tw - 1.0) * 0.42, 0.12, 2.2), (44, 40, 38), yaw=a)
+        parts.cube((x - ux * (tw / 2 + 0.03), y - uy * (tw / 2 + 0.03), gz + sh - 1.6), (tw * 0.5, 0.1, tw * 0.5), (250, 240, 200), yaw=a)
+        parts.cyl((x, y, gz + sh + 4.0), 1.5 if village else 2.0, 8.0 if village else 12.0,
+                  (236, 234, 228) if not village else (60, 70, 74), seg=8, r2=0.04)
         if lights > 0:
-            glow_parts.append(('neon', (x - math.sin(a) * 2.15, y + math.cos(a) * 2.15, gz + sh - 4), (1.0, 0.1, 1.8), (255, 214, 140), a))
+            glow_parts.append(('neon', (x - ux * bo, y - uy * bo, gz + sh + 2.1), (1.0, 0.1, 1.8), (255, 214, 140), a))
     for k in range(min(cfg['domes'], max(0, len(lm) - cfg['steeples']))):
         x, y, top = lm[cfg['steeples'] + k]
         gz = _ground_at(x, y) - sink

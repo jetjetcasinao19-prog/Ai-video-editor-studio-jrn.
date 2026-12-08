@@ -161,7 +161,14 @@ from the start of **that shot**.
     glass is dark. At dusk about half the windows light up warm (a few TV-blue), and most of them at night.
     The lights are added after the haze, so a far city still sparkles. Other options: `snow=True` gives
     white roofs, `keep(x, y)` leaves a street or a hill clear, and `tall` scales the towers. Puffy clouds
-    that would hang in front of the roofs are lifted over them (`V.lift_clouds`).
+    that would hang in front of the roofs (any tower within 90 m) are lifted over them (`V.lift_clouds`).
+    Start a city close behind the set (`radius=(28, …)` with a `keep` that spares the street). A ring that
+    starts far out leaves a bare lawn between the shops and the towers, and the town looks like a toy in a
+    field. Village churches are a modest tower in front of a long nave. City steeples stay tall. Every
+    belfry has a dark opening and a clock facing the town, and the opening glows at night.
+  - When a shot looks straight at a long building, only what rises over its roof shows. Plant big old
+    trees (`K.tree(s≈2–3)`, two dark spruces at the ends) 10–16 m behind it, so their crowns break the
+    roofline (Lego `hall_grove`). By night they become silhouettes against the moon.
   - `V.homes(spots, style)` dots little houses over the hills. The styles are `spanish`, `colonial`,
     `nordic` and `snowy`. The windows light at dusk, and the chimneys smoke on a cold night. Palms or trees
     stand beside some of the houses.
