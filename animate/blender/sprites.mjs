@@ -30,10 +30,10 @@ function drumstick(c, s = 1, rot = 0) {
   c.fillStyle = '#f2b04a'; for (let i = 0; i < 6; i++) { c.beginPath(); c.arc(-60 + (i % 3) * 40, -24 + Math.floor(i / 3) * 40, 10, 0, TAU); c.fill(); }
   c.restore();
 }
-function check(c, amount = '$105.00', from = 'SOCIAL SECURITY') {
+function check(c, amount = '$105.00', from = 'SOCIAL SECURITY', to = 'PAY TO: H. SANDERS') {
   c.save(); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 9; c.fillStyle = '#dff0d8'; c.beginPath(); c.roundRect(-360, -165, 720, 330, 18); c.fill(); c.stroke();
   c.strokeStyle = 'rgba(42,106,58,0.35)'; c.lineWidth = 3; for (let i = 0; i < 9; i++) { c.beginPath(); c.moveTo(-340, -140 + i * 34); c.lineTo(340, -140 + i * 34); c.stroke(); }
-  c.fillStyle = '#2a6a3a'; c.font = '40px Luckiest'; c.textAlign = 'left'; c.fillText(from, -320, -100); c.font = '30px Luckiest'; c.fillText('PAY TO: H. SANDERS', -320, 0);
+  c.fillStyle = '#2a6a3a'; c.font = '40px Luckiest'; c.textAlign = 'left'; c.fillText(from, -320, -100); c.font = '30px Luckiest'; c.fillText(to, -320, 0);
   c.fillStyle = INK; c.font = '86px Luckiest'; c.textAlign = 'right'; c.fillText(amount, 320, 110); c.restore();
 }
 const mirrored = c => { const m = c.getTransform(); return m.a * m.d - m.b * m.c < 0; };
@@ -80,7 +80,18 @@ export const PROPS = {
     c.strokeStyle = '#e8dcc0'; c.lineWidth = 3; for (const x of [-8, 0, 8]) { c.beginPath(); c.moveTo(x, 20); c.lineTo(x * 1.3, 28); c.stroke(); } c.restore(); },
 
   ...P,
+  flag: P.flag(),  // the kit's flag is a maker (colour → prop): a red flag on a pole
+  bottle: (c, a) => { c.save(); c.rotate(-a + 0.2); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // a generic glass soda bottle, no logo
+    c.fillStyle = '#5a2a1a'; c.beginPath(); c.moveTo(-13, 4); c.lineTo(-15, -30); c.quadraticCurveTo(-10, -44, -14, -52); c.lineTo(-5, -70); c.lineTo(-5, -80); c.lineTo(5, -80);
+    c.lineTo(5, -70); c.lineTo(14, -52); c.quadraticCurveTo(10, -44, 15, -30); c.lineTo(13, 4); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#c8ccd0'; c.fillRect(-6, -86, 12, 7); c.strokeRect(-6, -86, 12, 7);
+    c.fillStyle = '#d8281c'; c.fillRect(-15, -38, 30, 16); c.strokeRect(-15, -38, 30, 16);
+    c.fillStyle = 'rgba(255,255,255,0.4)'; c.fillRect(-9, -66, 3, 60); c.restore(); },
+  brush: (c, a) => { c.save(); c.rotate(-a + Math.PI * 0.85); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // a paintbrush, red paint on the tip
+    c.fillStyle = '#c4832a'; c.fillRect(-4, -8, 8, 62); c.strokeRect(-4, -8, 8, 62); c.fillStyle = '#c8ccd0'; c.fillRect(-5, 54, 10, 12); c.strokeRect(-5, 54, 10, 12);
+    c.fillStyle = '#d8281c'; c.beginPath(); c.moveTo(-5, 66); c.quadraticCurveTo(-6, 84, 0, 92); c.quadraticCurveTo(6, 84, 5, 66); c.closePath(); c.fill(); c.stroke(); c.restore(); },
   check: (c, a) => { c.save(); c.rotate(-a + 0.15 + Math.PI / 2); unmirror(c, 50); c.translate(55, -40); c.scale(0.16, 0.16); check(c); c.restore(); },
+  pledge: (c, a) => { c.save(); c.rotate(-a + 0.15 + Math.PI / 2); unmirror(c, 50); c.translate(55, -40); c.scale(0.16, 0.16); check(c, '$27,700', 'ONE LETTER', 'PAY TO: SAVE THE SIGN'); c.restore(); },  // a Hollywood sign donor's check
   leg: (c) => { c.save(); c.translate(20, -20); drumstick(c, 0.28, -0.8); c.restore(); },
   recipe: (c, a) => { c.save(); c.rotate(-a + 0.15 + Math.PI / 2); unmirror(c, 40); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; c.fillStyle = '#efe6cf'; c.fillRect(-6, -110, 96, 110); c.strokeRect(-6, -110, 96, 110);
     c.fillStyle = RED; c.font = '16px Luckiest'; c.textAlign = 'center'; c.fillText('SECRET', 42, -88); c.fillText('RECIPE', 42, -70); c.fillStyle = 'rgba(27,22,18,0.5)'; for (let i = 0; i < 4; i++) c.fillRect(6, -54 + i * 12, 70, 4); c.restore(); },

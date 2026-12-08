@@ -1,11 +1,5 @@
-# run 12 (the new car kit: glossy modern cars with drivers, 1930s cars with the same finish; 9 videos + Play-Doh)
-chocolate-chip-cookie-25d
-kentucky-fried-chicken-25d
-bubble-wrap-25d
-basketball-25d
+# run 13 (Hollywood Sign, Big Bang and OK 2.5D remakes; Post-it Notes again with its church stained glass)
+hollywood-sign-25d
+big-bang-25d
 post-it-notes-25d
-super-soaker-25d
-nintendo-25d
-thanksgiving-25d
-tulip-mania-25d
-play-doh-25d
+ok-25d

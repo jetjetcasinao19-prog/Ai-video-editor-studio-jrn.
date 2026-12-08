@@ -3513,11 +3513,13 @@ def gym_1891(T, seed=1, baskets=(True, True), board=('HOME  ?', 'VISITORS  ?'), 
     K.motes((-6, 6, -2, 10, 0.5, 5.5), n=80, seed=seed)
 
 
-def snow_street(T, seed=1, length=36, carriage_t=None, signpost=True, flakes=None):
+def snow_street(T, seed=1, length=36, carriage_t=None, signpost=True, flakes=None, shops=None, end_sign='Y.M.C.A. TRAINING SCHOOL',
+                sign_text='SPRINGFIELD\nMASS.'):
     """Springfield, Massachusetts in December 1891: a snowy main street along +Y (x 0, 6 m of slush with wheel ruts),
     brick shops with snow on the roofs both sides (fronts at x ±4.6), gas lamps, snowbanks, snowy trees, smoking
     chimneys, the Y.M.C.A. TRAINING SCHOOL across the end of the street (front at y = length + 4), a SPRINGFIELD, MASS.
-    signpost at (3.4, 2.5); carriage_t = (t0, t1): a horse and carriage drives toward the camera; flakes = (t0, t1)."""
+    signpost at (3.4, 2.5); carriage_t = (t0, t1): a horse and carriage drives toward the camera; flakes = (t0, t1).
+    shops, end_sign and sign_text re-letter it for another town."""
     T.sky((150, 168, 200), (232, 236, 242), 0.95)
     T.sun(20, -40, 2.0, (255, 240, 226), angle=4)
     T.clouds(12, seed, color=(236, 238, 244), glow=0.3)
@@ -3528,7 +3530,7 @@ def snow_street(T, seed=1, length=36, carriage_t=None, signpost=True, flakes=Non
     ruts(T, [(x, y) for x, y in ((0.0, -12), (0.0, length + 4))], gap=1.6, color=(132, 120, 112))
     snowmat = shared('snowbank', (246, 248, 252), rough=0.9, tex='noise', color2=(226, 232, 242), scale=3)
     rnd = random.Random(seed)
-    shops = ['DRY GOODS', 'BAKERY', 'HARDWARE', 'POST OFFICE', 'TAILOR', 'DRUGS', 'BOOKS', 'HATS']
+    shops = list(shops or ['DRY GOODS', 'BAKERY', 'HARDWARE', 'POST OFFICE', 'TAILOR', 'DRUGS', 'BOOKS', 'HATS'])
     k = 0
     for side in (-1, 1):
         y = -4.0
@@ -3550,9 +3552,9 @@ def snow_street(T, seed=1, length=36, carriage_t=None, signpost=True, flakes=Non
         sx = 1 if i % 2 else -1
         K.tree((sx * rnd.uniform(9, 16), rnd.uniform(-4, length + 10), 0), s=rnd.uniform(0.9, 1.3), color=(236, 240, 246), seed=i)
     K.building(at=(0, length + 4, 0), w=16, d=10, h=10, walls='brick', wall=(160, 88, 66), trim=(236, 228, 210), roof=(244, 246, 250), windows=5,
-               sign='Y.M.C.A. TRAINING SCHOOL', sign_color=((30, 60, 110), (250, 246, 236)), chimney=True, smoke=True, flowers=False, seed=seed + 40)
+               sign=end_sign, sign_color=((30, 60, 110), (250, 246, 236)), chimney=True, smoke=True, flowers=False, seed=seed + 40)
     if signpost:
-        K.signpost((3.4, 2.5, 0), 'SPRINGFIELD\nMASS.', yaw=-0.35, color=(40, 70, 50))
+        K.signpost((3.4, 2.5, 0), sign_text, yaw=-0.35, color=(40, 70, 50))
     if carriage_t:
         c = carriage((1.5, length - 6, 0), yaw=-math.pi / 2, color=(40, 40, 46), name='sleigh')
         T.key(c, 'location', carriage_t[0], (1.5, length - 6, 0), 'LINEAR')

@@ -736,21 +736,25 @@ def s_donor(T, S):
     """Each donor pays for one letter. — at the foot of the broken sign, a donor stands before each letter with a
     giant check; the camera trucks down the line."""
     L = sign(T, 'wreck')
-    mount_lee(T, S, houses=0, seed=9, clear=[(lx(L, k) - 1.0, SIGN_Y - 8.5, 3.0) for k in range(5)])
+    for o in L[1][1].children_recursive:  # the fallen O's poles would point straight at this low camera
+        if o.name.split('.')[0] in ('spole', 'sbrace'):
+            o.hide_render = True
+    mount_lee(T, S, houses=0, seed=9, clear=[(lx(L, k) - 1.0, SIGN_Y - 6.0, 3.2) for k in range(5)])
     ds = []
     for i in range(5):
         x = lx(L, i)
         d = T.Actor(f'donor{i}', DONORS[i], at=on(x, SIGN_Y - 2.6), h=2.0, face=-1 if i % 2 else 1)
-        d.pose(S.t0, 'hold').hold(S.t0, 'check').mood(S.t0, 'proud')
+        d.pose(S.t0, 'hold').hold(S.t0, 'pledge').mood(S.t0, 'proud')
         ds.append(d)
     tl = at(S, 'letter.', S.t0 + 1.5)
     for i, d in enumerate(ds):
         d.react(tl + i * 0.08, 'jump').mood(tl + i * 0.08, 'happy')
     b = stake_sign(T, '$27,700 A LETTER', on(lx(L, 5) + 0.6, SIGN_Y - 3.2), w=2.6, h=0.8, bg=(250, 240, 200), fg=(40, 110, 60), border=(60, 50, 40))
     pop_in(T, b, at(S, 'pays', S.t0 + 0.5))
-    cam = T.Cam(lens=24, fstop=4)
-    cam.key(S.t0, on(lx(L, 0) - 2.0, SIGN_Y - 9.0, 1.7), (lx(L, 0) + 1.0, SIGN_Y, 4.6)).key(S.t1, on(lx(L, 4) - 1.0, SIGN_Y - 9.0, 1.9), (lx(L, 4) + 1.5, SIGN_Y, 5.0),
-                                                                                           kind='LINEAR')
+    # truck along the line at the donors' eye level: each donor, check up, with the broken letter towering behind
+    cam = T.Cam(lens=24, fstop=3.2)
+    cam.key(S.t0, on(lx(L, 0) - 1.4, SIGN_Y - 6.4, 1.45), on(lx(L, 0) + 0.6, SIGN_Y - 2.6, 1.6))
+    cam.key(S.t1, on(lx(L, 4) - 0.8, SIGN_Y - 6.4, 1.6), on(lx(L, 4) + 1.0, SIGN_Y - 2.6, 1.7), kind='LINEAR')
     cam.focus(S.t0, on(lx(L, 0), SIGN_Y - 2.6, 1.5)).focus(S.t1, on(lx(L, 4), SIGN_Y - 2.6, 1.5))
 
 
@@ -812,12 +816,13 @@ def s_ad(T, S):
     board under the fresh HOLLYWOODLAND letters."""
     L = sign(T, 'new23')
     x = lx(L, 10)
-    mount_lee(T, S, kind='dusk', houses=10, seed=4, clear=[(x + 2.0, 3.0, 3.5)])
-    stake_sign(T, 'LOTS FOR SALE', on(x - 1.8, 8.0), w=2.0, h=0.9, bg=(250, 240, 210), fg=(40, 90, 60))
+    mount_lee(T, S, kind='dusk', houses=10, seed=4, clear=[(x + 0.5, 5.4, 2.2), (x - 0.4, 7.4, 2.4)])
+    stake_sign(T, 'LOTS FOR SALE', on(x - 1.2, 9.4), w=1.7, h=0.8, bg=(250, 240, 210), fg=(40, 90, 60))
     d = T.Actor('dev', DEV, at=on(x, 8.4), h=2.0, face=-1)
     d.pose(S.t0, 'present').mood(S.t0, 'smug').react(at(S, 'ad', S.t0 + 0.7), 'nod')
-    cam = T.Cam(lens=24, fstop=4)
-    cam.key(S.t0, on(x + 2.4, 2.6, 1.4), (x - 0.4, SIGN_Y, 8.0), roll=4).key(S.t1, on(x + 1.6, 3.4, 1.5), (x - 0.6, SIGN_Y, 8.4), roll=0)
+    # low and close: the developer and his board in front, the fresh letters towering over them
+    cam = T.Cam(lens=26, fstop=4)
+    cam.key(S.t0, on(x + 0.6, 5.2, 0.9), (x - 0.6, 15.6, 7.0), roll=4).key(S.t1, on(x + 0.4, 5.7, 1.0), (x - 0.6, 15.6, 7.3), roll=0)
     cam.focus(S.t0, on(x, 8.4, 1.6))
 
 
