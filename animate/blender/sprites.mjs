@@ -47,6 +47,14 @@ function tulipShape(c, x, y, s, col, o = {}) { // a 2D tulip: stem, two leaves, 
   c.fillStyle = col; c.fill(); if (o.stripes) { c.save(); c.clip(); c.strokeStyle = o.stripes; c.lineWidth = s * 0.05; for (let i = -3; i <= 3; i++) { c.beginPath(); c.moveTo(i * s * 0.1, s * 0.2); c.quadraticCurveTo(i * s * 0.13, -s * 0.1, i * s * 0.08, -s * 0.45); c.stroke(); } c.restore(); }
   c.strokeStyle = INK; c.lineWidth = 3; c.stroke(); c.restore();
 }
+function hanafudaShape(c, x, y, s = 1, m = 0) { // a flower card: black rim, cream face, a sun / blossom / moon / iris / maple motif
+  c.save(); c.translate(x, y); c.scale(s, s); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3;
+  c.fillStyle = '#1b1612'; c.fillRect(-62, -96, 124, 192); c.fillStyle = '#f6efdc'; c.fillRect(-54, -88, 108, 176);
+  if (m % 3 === 0) { c.fillStyle = '#d8382a'; c.beginPath(); c.arc(0, -30, 34, 0, TAU); c.fill(); c.stroke(); c.fillStyle = '#3d8458'; c.beginPath(); c.ellipse(-10, 40, 34, 16, 0, 0, TAU); c.fill(); c.stroke(); }
+  else if (m % 3 === 1) { c.fillStyle = '#ff9ec0'; for (const [px, py] of [[-20, 30], [6, -10], [26, -50], [20, 30]]) { c.beginPath(); c.arc(px, py, 16, 0, TAU); c.fill(); c.stroke(); } c.fillStyle = '#d8382a'; c.fillRect(-40, -70, 22, 70); }
+  else { c.fillStyle = '#d8382a'; c.fillRect(-54, -88, 108, 110); c.fillStyle = '#f6efdc'; c.beginPath(); c.arc(0, -30, 32, 0, TAU); c.fill(); c.stroke(); c.fillStyle = '#1b1612'; c.fillRect(-54, 40, 108, 48); }
+  c.restore();
+}
 function soakerShape(c, x, y, s = 1) { // the pump-action water gun: neon body, orange tank on top, yellow pump under the barrel
   c.save(); c.translate(x, y); c.scale(s, s); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 4;
   c.fillStyle = '#ff8a2a'; c.beginPath(); c.ellipse(-6, -34, 44, 22, 0, 0, TAU); c.fill(); c.stroke();
@@ -95,6 +103,17 @@ export const PROPS = {
     c.fillStyle = 'rgba(120,200,140,0.9)'; c.beginPath(); c.ellipse(10, -46, 30, 18, 0, 0, TAU); c.fill(); c.stroke(); c.fillRect(36, -52, 12, 12); c.strokeRect(36, -52, 12, 12); c.restore(); },
   wrench: (c, a) => { c.save(); c.rotate(-a + 0.4); c.lineJoin = 'round'; c.fillStyle = '#b8bec4'; c.strokeStyle = INK; c.lineWidth = 3;
     c.fillRect(-5, -60, 10, 56); c.strokeRect(-5, -60, 10, 56); c.beginPath(); c.arc(0, -66, 14, 0.9, Math.PI * 2 + 0.25); c.closePath(); c.fill(); c.stroke(); c.restore(); },
+  card: (c) => { c.save(); c.rotate(0.12); hanafudaShape(c, 0, -56, 0.45, 0); c.restore(); },
+  cards: (c) => { c.save(); for (let i = 0; i < 4; i++) { c.save(); c.rotate(-0.5 + i * 0.32); hanafudaShape(c, 0, -62, 0.4, i); c.restore(); } c.restore(); },
+  arm: (c) => { c.save(); unmirror(c, 0); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // the extending toy arm, stretched out
+    for (let i = 0; i < 4; i++) { const x = 6 + i * 26; c.fillStyle = '#f4f4f0'; for (const d of [-1, 1]) { c.save(); c.translate(x + 13, -16); c.rotate(d * 0.5); c.fillRect(-16, -3, 32, 6); c.strokeRect(-16, -3, 32, 6); c.restore(); } }
+    c.fillStyle = '#d8382a'; c.fillRect(-14, -24, 20, 16); c.strokeRect(-14, -24, 20, 16); c.fillRect(-10, -8, 10, 24); c.strokeRect(-10, -8, 10, 24);
+    c.fillStyle = '#3f8fd8'; c.beginPath(); c.moveTo(112, -28); c.lineTo(126, -34); c.lineTo(126, -22); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.moveTo(112, -6); c.lineTo(126, 0); c.lineTo(126, -12); c.closePath(); c.fill(); c.stroke(); c.restore(); },
+  handheld: (c) => { c.save(); c.rotate(0.08); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // a grey handheld game
+    c.fillStyle = '#c8c4bc'; c.fillRect(-4, -80, 52, 82); c.strokeRect(-4, -80, 52, 82); c.fillStyle = '#8a9a5a'; c.fillRect(4, -72, 36, 30); c.strokeRect(4, -72, 36, 30);
+    c.fillStyle = '#26221e'; c.fillRect(8, -30, 14, 4); c.fillRect(13, -35, 4, 14); c.fillStyle = '#a8205a'; c.beginPath(); c.arc(34, -26, 4, 0, TAU); c.arc(42, -32, 4, 0, TAU); c.fill(); c.restore(); },
+  rice: (c) => { c.save(); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; c.fillStyle = '#f8f6ee'; c.beginPath(); c.arc(20, -30, 22, Math.PI, 0); c.fill(); c.stroke();
+    c.fillStyle = '#c4371f'; c.beginPath(); c.moveTo(-4, -30); c.lineTo(44, -30); c.quadraticCurveTo(40, -2, 20, -2); c.quadraticCurveTo(0, -2, -4, -30); c.fill(); c.stroke(); c.restore(); },
   pen: (c, a) => { c.save(); c.rotate(-a + Math.PI * 0.85); c.fillStyle = '#26221e'; c.fillRect(-3, 0, 6, 46); c.fillStyle = '#e8c34a'; c.fillRect(-3, 40, 6, 6); c.restore(); },
 };
 

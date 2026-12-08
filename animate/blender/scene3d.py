@@ -1680,11 +1680,11 @@ def launch_pad(T, seed=1, lift=None, evening=False):
         T.lamp((0, 10, 0.4), 4000, (255, 170, 80), 1.5)
 
 
-def toybox_img(name='SUPER SOAKER', color=(255, 212, 59), fg=(63, 143, 216), w=512, h=640):
-    """A toy box front: a bright card with sunburst rays, the water gun and the name."""
+def toybox_img(name='SUPER SOAKER', color=(255, 212, 59), fg=(63, 143, 216), w=512, h=640, art='soaker'):
+    """A toy box front: a bright card with sunburst rays, the toy (art 'soaker' water gun | 'arm' extending arm) and the name."""
     from PIL import Image, ImageDraw
     import os
-    key = paint2d._key(['toybox', name, list(color), list(fg), 2])
+    key = paint2d._key(['toybox', name, list(color), list(fg), art, 2])
     os.makedirs(paint2d.CACHE, exist_ok=True)
     path = os.path.join(paint2d.CACHE, f'toybox-{key}.png')
     if os.path.exists(path):
@@ -1697,12 +1697,24 @@ def toybox_img(name='SUPER SOAKER', color=(255, 212, 59), fg=(63, 143, 216), w=5
         d.polygon([(cx, cy), (cx + 600 * math.cos(a - 0.1), cy + 600 * math.sin(a - 0.1)), (cx + 600 * math.cos(a + 0.1), cy + 600 * math.sin(a + 0.1))],
                   fill=tuple(min(255, int(v * 1.12 + 20)) for v in color))
     ink = (27, 22, 18)
-    d.ellipse((cx - 110, cy - 110, cx + 70, cy - 30), fill=(255, 138, 42), outline=ink, width=6)  # the tank
-    d.polygon([(cx - 170, cy - 40), (cx + 150, cy - 40), (cx + 180, cy - 15), (cx + 150, cy + 10), (cx - 40, cy + 10), (cx - 60, cy + 90),
-               (cx - 120, cy + 90), (cx - 110, cy + 10), (cx - 170, cy + 10)], fill=(90, 216, 74), outline=ink)
-    d.rectangle((cx + 20, cy + 14, cx + 130, cy + 44), fill=(255, 212, 59), outline=ink, width=5)
-    for k in range(5):
-        d.arc((cx + 160, cy - 80 - k * 6, cx + 330 + k * 30, cy + 60), 200, 290, fill=(150, 214, 255), width=10)
+    if art == 'arm':  # the extending arm: a red handle, white crossed bars, blue grip cups
+        d.rectangle((cx - 190, cy - 20, cx - 130, cy + 20), fill=(216, 56, 42), outline=ink, width=5)
+        d.rectangle((cx - 175, cy + 20, cx - 145, cy + 90), fill=(216, 56, 42), outline=ink, width=5)
+        for k in range(5):
+            x0 = cx - 130 + k * 56
+            d.line((x0, cy - 30, x0 + 56, cy + 30), fill=ink, width=16)
+            d.line((x0, cy + 30, x0 + 56, cy - 30), fill=ink, width=16)
+            d.line((x0, cy - 30, x0 + 56, cy + 30), fill=(250, 250, 244), width=9)
+            d.line((x0, cy + 30, x0 + 56, cy - 30), fill=(250, 250, 244), width=9)
+        for dy in (-34, 34):
+            d.polygon([(cx + 150, cy + dy * 0.5), (cx + 195, cy + dy - 12), (cx + 195, cy + dy + 12)], fill=(63, 143, 216), outline=ink)
+    else:
+        d.ellipse((cx - 110, cy - 110, cx + 70, cy - 30), fill=(255, 138, 42), outline=ink, width=6)  # the tank
+        d.polygon([(cx - 170, cy - 40), (cx + 150, cy - 40), (cx + 180, cy - 15), (cx + 150, cy + 10), (cx - 40, cy + 10), (cx - 60, cy + 90),
+                   (cx - 120, cy + 90), (cx - 110, cy + 10), (cx - 170, cy + 10)], fill=(90, 216, 74), outline=ink)
+        d.rectangle((cx + 20, cy + 14, cx + 130, cy + 44), fill=(255, 212, 59), outline=ink, width=5)
+        for k in range(5):
+            d.arc((cx + 160, cy - 80 - k * 6, cx + 330 + k * 30, cy + 60), 200, 290, fill=(150, 214, 255), width=10)
     words = name.split(' ')
     f = paint2d._font(paint2d.FONT_SIGN, 104 if len(name) < 14 else 84)
     for i, wd in enumerate(words):
@@ -1716,7 +1728,7 @@ def toybox_img(name='SUPER SOAKER', color=(255, 212, 59), fg=(63, 143, 216), w=5
     return path
 
 
-def toy_shelf(loc, name='SUPER SOAKER', w=2.4, levels=(0.25, 0.95, 1.65), yaw=0.0, color=(255, 212, 59), fg=(63, 143, 216), parent=None, gap=0.02):
+def toy_shelf(loc, name='SUPER SOAKER', w=2.4, levels=(0.25, 0.95, 1.65), yaw=0.0, color=(255, 212, 59), fg=(63, 143, 216), parent=None, gap=0.02, art='soaker'):
     """A white store shelf unit stacked with boxes of the water gun (box fronts face -Y)."""
     root = T._link(bpy.data.objects.new('toyshelf', None), parent)
     root.location = loc
@@ -1724,7 +1736,7 @@ def toy_shelf(loc, name='SUPER SOAKER', w=2.4, levels=(0.25, 0.95, 1.65), yaw=0.
     T.prop('tsback', T._box((w, 0.05, 2.3), off=(0, 0.22, 1.15)), (240, 238, 232), parent=root, ol=0.006, rough=0.6)
     for sx in (-1, 1):
         T.prop('tsside', T._box((0.05, 0.5, 2.3), off=(sx * w / 2, 0, 1.15)), (240, 238, 232), parent=root, ol=0.006, rough=0.6)
-    img = toybox_img(name, color, fg)
+    img = toybox_img(name, color, fg, art=art)
     bw, bh = 0.4, 0.5
     for z in levels:
         T.prop('tsboard', T._box((w, 0.5, 0.03), off=(0, 0, z - 0.015)), (240, 238, 232), parent=root, ol=0.005)
@@ -1738,7 +1750,7 @@ def toy_shelf(loc, name='SUPER SOAKER', w=2.4, levels=(0.25, 0.95, 1.65), yaw=0.
     return root
 
 
-def toy_store(T, seed=1, name='SUPER SOAKER', banner='NEW!', color=(255, 212, 59), fg=(63, 143, 216), lamp=True):
+def toy_store(T, seed=1, name='SUPER SOAKER', banner='NEW!', color=(255, 212, 59), fg=(63, 143, 216), lamp=True, art='soaker', side=None):
     """A bright 1990 toy store; back wall at y = 6 (room 10 × 10 from y = -4): shelves of the water gun along the back
     wall (fronts at y 5.5) and down both sides, a hanging banner, a checkout counter at the front right."""
     T.sky((120, 170, 230), (250, 225, 190), 0.7)
@@ -1747,11 +1759,11 @@ def toy_store(T, seed=1, name='SUPER SOAKER', banner='NEW!', color=(255, 212, 59
     restyle_room((236, 240, 246), stripe=(220, 228, 240), scale=10, floor=((236, 236, 232), (90, 160, 220)), floor_tex='checker', tiles=2.0)
     soft_light(T, 6, 3.4, warm=(250, 250, 255), fill=1.1 if lamp else 0.6)
     for x in (-2.6, 0.0, 2.6):
-        toy_shelf((x, 5.65, 0), name, w=2.5, color=color, fg=fg)
+        toy_shelf((x, 5.65, 0), name, w=2.5, color=color, fg=fg, art=art)
     for sx in (-1, 1):
         for y in (1.2, 3.6):
-            toy_shelf((sx * 4.65, y, 0), name if y > 2 else 'WATER FUN', w=2.3, yaw=math.radians(90 * sx), color=color if y > 2 else (90, 216, 74),
-                      fg=fg if y > 2 else (255, 138, 42))
+            toy_shelf((sx * 4.65, y, 0), name if y > 2 else (side or 'WATER FUN'), w=2.3, yaw=math.radians(90 * sx), color=color if y > 2 else (90, 216, 74),
+                      fg=fg if y > 2 else (255, 138, 42), art=art)
     T.picture('banner', paint2d.sign(banner, 1600, 360, bg=(216, 56, 42), fg=(255, 240, 120), border=(255, 212, 59)), 3.6, 0.8, loc=(0, 4.9, 2.75), thick=0.01)
     for x in (-1.7, 1.7):
         T.prop('bannercord', T._cyl(0.006, 0.6, 6, off=(0, 0, 0.3)), (40, 40, 44), loc=(x, 4.9, 3.1), ol=0.0)
@@ -1786,3 +1798,400 @@ def backyard(T, seed=1, evening=False):
     T.prop('sprinkler', T._cyl(0.08, 0.1, 10, off=(0, 0, 0.05)), (255, 212, 59), loc=(-2.4, 6.0, 0), ol=0.004)
     T.prop('hose', T._cyl(0.02, 4.0, 8, axis='X'), (90, 216, 74), loc=(-4.4, 6.4, 0.02), rot=(0, 0, 0.3), ol=0.003)
     T.prop('bucket', T._cyl(0.14, 0.24, 14, r2=0.11, off=(0, 0, 0.12)), (216, 56, 42), loc=(1.2, 7.6, 0), ol=0.004)
+
+
+# ---- Nintendo: hanafuda, a birthday cake, Kyoto machiya, a card shop, taxis, rice, a card factory, the toy arm ----
+def hanafuda_img(m=0, w=240, h=372):
+    """A flower card: black rim, cream face; motif m 0 crane + sun, 1 cherry blossom, 2 full moon, 3 iris, 4 maple."""
+    from PIL import Image, ImageDraw
+    import os
+    key = paint2d._key(['hanafuda', m, w, h, 1])
+    os.makedirs(paint2d.CACHE, exist_ok=True)
+    path = os.path.join(paint2d.CACHE, f'hana-{key}.png')
+    if os.path.exists(path):
+        return path
+    ink, cream, red, green = (27, 22, 18), (246, 239, 220), (216, 56, 42), (61, 132, 88)
+    im = Image.new('RGB', (w, h), ink)
+    d = ImageDraw.Draw(im)
+    d.rectangle((14, 14, w - 15, h - 15), fill=cream)
+    cx = w // 2
+    if m == 0:
+        d.ellipse((cx - 56, 60, cx + 56, 172), fill=red, outline=ink, width=5)
+        for px, py in ((-40, 240), (20, 220), (50, 260)):
+            d.ellipse((cx + px - 44, py - 22, cx + px + 44, py + 22), fill=green, outline=ink, width=4)
+        d.ellipse((cx - 50, 290, cx + 20, 322), fill=(255, 255, 255), outline=ink, width=4)
+        d.ellipse((cx - 66, 280, cx - 50, 296), fill=red)
+    elif m == 1:
+        d.line((30, 340, cx + 60, 40), fill=(90, 58, 34), width=12)
+        for px, py in ((-50, 250), (0, 180), (40, 100), (-20, 300), (40, 230)):
+            for k in range(5):
+                a = k * 2 * math.pi / 5
+                x, y = cx + px + 15 * math.cos(a), py + 15 * math.sin(a)
+                d.ellipse((x - 12, y - 12, x + 12, y + 12), fill=(255, 158, 192))
+            d.ellipse((cx + px - 6, py - 6, cx + px + 6, py + 6), fill=(255, 212, 59))
+        d.rectangle((cx - 70, 60, cx - 30, 200), fill=red, outline=ink, width=4)
+    elif m == 2:
+        d.rectangle((14, 14, w - 15, 200), fill=red)
+        d.ellipse((cx - 60, 50, cx + 60, 170), fill=cream, outline=ink, width=5)
+        d.polygon([(14, h - 15), (14, 240), (cx, 200), (w - 15, 250), (w - 15, h - 15)], fill=ink)
+    elif m == 3:
+        for px in (-40, 0, 40):
+            d.line((cx + px, 340, cx + px + 6, 160), fill=green, width=10)
+        for px, py in ((-40, 130), (6, 100), (46, 140)):
+            for a in (-0.6, 0.6, math.pi):
+                x, y = cx + px + 16 * math.sin(a), py - 16 * math.cos(a)
+                d.ellipse((x - 12, y - 22, x + 12, y + 22), fill=(122, 74, 200), outline=ink, width=3)
+    else:
+        d.line((w - 30, 30, 40, 340), fill=(90, 58, 34), width=10)
+        for px, py in ((40, 90), (-20, 180), (-50, 270), (40, 220)):
+            pts = []
+            for k in range(10):
+                a = k * 2 * math.pi / 10 - math.pi / 2
+                r = 12 if k % 2 else 30
+                pts.append((cx + px + r * math.cos(a), py + r * math.sin(a)))
+            d.polygon(pts, fill=(232, 80, 28), outline=ink)
+    im.save(path)
+    return path
+
+
+def card_spread(spots, size=0.056, name='hana', parent=None, seed=1, back=False):
+    """Loose hanafuda cards lying flat: spots = [(x, y, z, yaw)…]."""
+    rnd = random.Random(seed)
+    out = []
+    for i, (x, y, z, yaw) in enumerate(spots):
+        p = hanafuda_img(rnd.randrange(5)) if not back else paint2d.sign(' ', 240, 372, bg=(27, 22, 18), fg=(27, 22, 18), border=(140, 30, 26))
+        out.append(T.picture(name, p, size, size * 1.55, loc=(x, y, z), rot=(math.radians(-90), 0, yaw), parent=parent, thick=0.002))
+    return out
+
+
+def card_stack(loc, n=12, size=0.056, parent=None, yaw=0.0):
+    """A neat deck: a black-edged block with a face card on top."""
+    h = n * 0.0012
+    T.prop('deck', T._box((size, size * 1.55, h), off=(0, 0, h / 2)), (27, 22, 18), loc=loc, rot=(0, 0, yaw), parent=parent, ol=0.002)
+    T.picture('decktop', hanafuda_img(int(loc[0] * 37 + loc[1] * 11) % 5), size * 0.98, size * 1.52, loc=(loc[0], loc[1], loc[2] + h + 0.001),
+              rot=(math.radians(-90), 0, yaw), parent=parent, thick=0.001)
+
+
+def cake(T, loc, text='137', t_blow=None, parent=None):
+    """A two-tier birthday cake with white icing, red drips, flower-card decorations, a 137 topper and lit candles
+    (t_blow: the flames go out)."""
+    x, y, z = loc
+    icing = shared('icing', (250, 246, 240), rough=0.35)
+    T.prop('tier1', T._cyl(0.26, 0.16, 32, off=(0, 0, 0.08)), (250, 246, 240), loc=loc, parent=parent, ol=0.006, mat=icing)
+    T.prop('tier2', T._cyl(0.17, 0.13, 32, off=(0, 0, 0.065)), (250, 246, 240), loc=(x, y, z + 0.16), parent=parent, ol=0.006, mat=icing)
+    for k in range(16):
+        a = k * 2 * math.pi / 16
+        T.prop('drip', T._sphere(0.022, scale=(1, 1, 1.8)), (216, 56, 42), loc=(x + 0.262 * math.cos(a), y + 0.262 * math.sin(a), z + 0.13), parent=parent, ol=0.0)
+        if k % 2 == 0:
+            T.prop('berry', T._sphere(0.02), (216, 40, 60), loc=(x + 0.215 * math.cos(a), y + 0.215 * math.sin(a), z + 0.17), parent=parent, ol=0.002)
+    T.prop('plate', T._cyl(0.33, 0.02, 32), (240, 236, 226), loc=(x, y, z - 0.01), parent=parent, ol=0.004, rough=0.2)
+    for k, a in enumerate((-0.5, 0.0, 0.5)):
+        T.picture('cakecard', hanafuda_img(k), 0.05, 0.078, loc=(x + 0.27 * math.sin(a), y - 0.27 * math.cos(a), z + 0.08), rot=(0, 0, a), parent=parent, thick=0.002)
+    T.picture('topper', paint2d.sign(text, 700, 320, bg=(255, 212, 59), fg=(216, 56, 42), border=(27, 22, 18)), 0.22, 0.1,
+              loc=(x, y, z + 0.4), parent=parent, thick=0.006)
+    T.prop('toppick', T._cyl(0.004, 0.12, 6, off=(0, 0, 0.06)), (240, 236, 226), loc=(x, y + 0.004, z + 0.29), parent=parent, ol=0.0)
+    flame_m = T.flat('candleflame', (255, 190, 80), 8.0)
+    for k in range(7):
+        a = k * 2 * math.pi / 7 + 0.3
+        cx, cy = x + 0.12 * math.cos(a), y + 0.12 * math.sin(a)
+        T.prop('candle', T._cyl(0.008, 0.08, 8, off=(0, 0, 0.04)), ((63, 143, 216), (255, 212, 59), (90, 216, 74), (240, 120, 150))[k % 4],
+               loc=(cx, cy, z + 0.29), parent=parent, ol=0.002, tex='stripes', color2=(250, 250, 250), scale=40)
+        fl = T.mesh('flame', T._sphere(0.012, scale=(1, 1, 1.9), taper=0.6), flame_m, loc=(cx, cy, z + 0.385), parent=parent)
+        if t_blow is not None:
+            T.key(fl, 'scale', t_blow, (1, 1, 1), 'CONSTANT')
+            T.key(fl, 'scale', t_blow + 0.06 + k * 0.02, (0.001,) * 3, 'CONSTANT')
+    T.lamp((x, y - 0.1, z + 0.5), 6, (255, 190, 110), 0.1)
+
+
+def lattice_img(w=600, h=400, wood=(96, 58, 34), gap=(40, 26, 18), bars=34):
+    """A machiya's slatted wooden front (kōshi): thin vertical slats over a dark gap."""
+    from PIL import Image, ImageDraw
+    import os
+    key = paint2d._key(['koshi', w, h, list(wood), bars, 1])
+    os.makedirs(paint2d.CACHE, exist_ok=True)
+    path = os.path.join(paint2d.CACHE, f'koshi-{key}.png')
+    if os.path.exists(path):
+        return path
+    im = Image.new('RGB', (w, h), gap)
+    d = ImageDraw.Draw(im)
+    step = w / bars
+    for k in range(bars):
+        x = k * step
+        d.rectangle((x + 2, 0, x + step * 0.62, h), fill=tuple(int(c * (0.92 + 0.16 * ((k * 7) % 5) / 5)) for c in wood))
+    d.rectangle((0, 0, w, 14), fill=tuple(int(c * 0.8) for c in wood))
+    d.rectangle((0, h * 0.48, w, h * 0.48 + 10), fill=tuple(int(c * 0.8) for c in wood))
+    im.save(path)
+    return path
+
+
+def shoji_img(w=600, h=600, rows=6, cols=4):
+    """Paper sliding screens: white rice paper in a thin wooden grid."""
+    from PIL import Image, ImageDraw
+    import os
+    key = paint2d._key(['shoji', w, h, rows, cols, 1])
+    os.makedirs(paint2d.CACHE, exist_ok=True)
+    path = os.path.join(paint2d.CACHE, f'shoji-{key}.png')
+    if os.path.exists(path):
+        return path
+    im = Image.new('RGB', (w, h), (246, 240, 222))
+    d = ImageDraw.Draw(im)
+    for r in range(rows + 1):
+        d.rectangle((0, r * h / rows - 4, w, r * h / rows + 4), fill=(120, 80, 48))
+    for c in range(cols + 1):
+        d.rectangle((c * w / cols - 4, 0, c * w / cols + 4, h), fill=(120, 80, 48))
+    im.save(path)
+    return path
+
+
+def lantern(loc, r=0.16, color=(216, 56, 42), glow=2.0, parent=None, text=None):
+    """A round paper lantern that glows."""
+    T.prop('lantern', T._sphere(r, scale=(1, 1, 1.25)), color, loc=loc, parent=parent, ol=0.004, mat=T.flat('lantern%d' % sum(color), color, glow))
+    for dz in (-1, 1):
+        T.prop('lantcap', T._cyl(r * 0.45, 0.03, 12), (30, 26, 22), loc=(loc[0], loc[1], loc[2] + dz * r * 1.22), parent=parent, ol=0.002)
+
+
+def machiya(loc, w=4.0, d=6.0, h=3.4, yaw=0.0, seed=1, sign=None, noren=None, lanterns=True, open_=False):
+    """A Kyoto townhouse: dark slatted wooden front, white plaster upper floor, a grey tiled roof with a deep eave,
+    a noren curtain over the door, lanterns. The front faces -Y (before yaw)."""
+    root = T._link(bpy.data.objects.new('machiya', None))
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    rnd = random.Random(seed)
+    T.prop('mbody', T._box((w, d, h), off=(0, d / 2, h / 2)), (236, 228, 210), parent=root, ol=0.012, tex='noise', color2=(220, 212, 194), scale=3)
+    T.picture('mfront', lattice_img(), w * 0.98, h * 0.5, loc=(0, -0.012, h * 0.27), parent=root, thick=0.005)
+    T.prop('mbeam', T._box((w + 0.1, 0.12, 0.14)), (70, 44, 28), loc=(0, -0.05, h * 0.53), parent=root, ol=0.004, tex='wood')
+    T.picture('mupper', lattice_img(bars=18, wood=(110, 70, 44)), w * 0.5, h * 0.22, loc=(0, -0.012, h * 0.76), parent=root, thick=0.004)
+    roof = shared('kawara', (92, 96, 104), rough=0.6, tex='shingles', color2=(70, 74, 82), scale=16)
+    T.prop('meave', T._box((w + 0.5, 1.2, 0.08)), (92, 96, 104), loc=(0, -0.4, h * 0.56), rot=(math.radians(-18), 0, 0), parent=root, ol=0.008, mat=roof)
+    T.prop('mroof', T._box((w + 0.4, d * 0.62, 0.1)), (92, 96, 104), loc=(0, d * 0.25, h + 0.55), rot=(math.radians(-24), 0, 0), parent=root, ol=0.01, mat=roof)
+    T.prop('mroof2', T._box((w + 0.4, d * 0.62, 0.1)), (92, 96, 104), loc=(0, d * 0.75, h + 0.55), rot=(math.radians(24), 0, 0), parent=root, ol=0.01, mat=roof)
+    T.prop('mridge', T._box((w + 0.5, 0.2, 0.18)), (60, 62, 68), loc=(0, d * 0.5, h + 1.2), parent=root, ol=0.006)
+    if noren:
+        T.picture('noren', paint2d.sign(noren, 600, 520, bg=(30, 50, 90), fg=(246, 240, 222), border=(30, 50, 90)), 1.1, 0.8,
+                  loc=(rnd.choice((-0.8, 0.8)) if not open_ else 0.0, -0.3, h * 0.43), parent=root, thick=0.01)
+    if sign:
+        T.picture('msign', paint2d.sign(sign, 1200, 300, bg=(60, 36, 22), fg=(240, 210, 140), border=(30, 20, 14)), min(w * 0.7, 2.4), 0.5,
+                  loc=(0, -0.08, h * 0.66), parent=root, thick=0.04)
+    if lanterns:
+        for sx in (-1, 1):
+            lantern((sx * (w / 2 - 0.35), -0.55, h * 0.42), r=0.15, parent=root)
+    return root
+
+
+def pagoda(loc, s=1.0, color=(150, 60, 40)):
+    """A five-storey pagoda: stacked dark-red storeys under wide grey roofs and a spire."""
+    x, y, z = loc
+    roof = shared('kawara', (92, 96, 104), rough=0.6, tex='shingles', color2=(70, 74, 82), scale=16)
+    zz = z
+    for k in range(5):
+        w = (3.4 - k * 0.45) * s
+        T.prop('pbody', T._box((w * 0.62, w * 0.62, 1.5 * s), off=(0, 0, 0.75 * s)), color, loc=(x, y, zz), ol=0.01, rough=0.6)
+        T.prop('proof', T._cyl(w * 0.82, 0.5 * s, 4, r2=w * 0.3, off=(0, 0, 0.25 * s)), (92, 96, 104), loc=(x, y, zz + 1.5 * s), rot=(0, 0, math.pi / 4), ol=0.01, mat=roof)
+        zz += 2.0 * s
+    T.prop('pspire', T._cyl(0.1 * s, 3.0 * s, 8, off=(0, 0, 1.5 * s)), (200, 160, 60), loc=(x, y, zz), ol=0.004)
+
+
+def kyoto_street(T, seed=1, evening=False, shop_sign='NINTENDO', year='1889', length=50):
+    """An 1889 Kyoto street of machiya along +Y (fronts at x = ±3.4, facing the road), paper lanterns, a stone path,
+    sakura trees, a pagoda and hills behind. Fusajiro's shop is the first on the left (front centre (-3.4, 4))."""
+    day(T, seed=seed, evening=evening)
+    K.hills(600, 60, 30, 0.012, (110, 150, 80), (70, 110, 55), center=(0, 20))
+    T.ground(300, (176, 160, 132), (150, 136, 110), tex='ground', scale=0.2, z=-0.01)
+    T.prop('path', T._box((2.4, length + 20, 0.03)), (160, 156, 148), loc=(0, length / 2, 0.0), ol=0.0, tex='checker', color2=(140, 136, 128), scale=12)
+    rnd = random.Random(seed)
+    for sx in (-1, 1):
+        yaw = math.radians(-90 if sx > 0 else 90)  # fronts face the road
+        spans = []
+        if sx < 0:  # Fusajiro's shop: front centre (-3.4, 4.5), 4.2 m wide
+            machiya((-3.4, 4.5, 0), w=4.2, d=6, h=3.5, yaw=yaw, seed=7, sign=shop_sign, noren='CARDS')
+            lo, hi = 2.4, 6.6
+        else:
+            lo, hi = -6.0, -6.0
+        y = hi + 0.05
+        while y < length:
+            w = rnd.uniform(3.6, 4.6)
+            spans.append((y + w / 2, w))
+            y += w + 0.05
+        y = lo - 0.05
+        while y > -10:
+            w = rnd.uniform(3.6, 4.6)
+            spans.append((y - w / 2, w))
+            y -= w + 0.05
+        for cy, w in spans:
+            machiya((sx * 3.4, cy, 0), w=w, d=6, h=rnd.uniform(3.2, 3.8), yaw=yaw, seed=rnd.randrange(999),
+                    noren=rnd.choice((None, 'TEA', 'SOBA', 'SAKE', None)))
+        for j in range(int(length / 9)):
+            if sx < 0 and j == 0:
+                continue  # keep the card shop's front clear
+            K.tree((sx * 2.2, j * 9 + 3, 0), s=0.75, color=(255, 176, 206), seed=j + (sx > 0) * 30)
+    pagoda((5.0, length + 18, 0), s=1.6)
+    if year:
+        T.prop('ypost', T._box((0.14, 0.14, 1.6), off=(0, 0, 0.8)), (70, 44, 28), loc=(1.6, 1.0, 0), ol=0.004, tex='wood')
+        T.picture('yplaque', paint2d.sign('KYOTO ' + year, 900, 260, bg=(60, 36, 22), fg=(240, 210, 140), border=(30, 20, 14)), 1.0, 0.28,
+                  loc=(1.6, 0.92, 1.5))
+    K.motes((-3, 3, -2, 20, 0.5, 3), n=40, seed=seed)
+
+
+def card_shop(T, seed=1, evening=False, sign='NINTENDO'):
+    """Fusajiro's 1889 card shop inside: tatami floor, paper screens, a low worktable (top z 0.35, at y 2.4) covered in
+    hanafuda, shelves of card boxes, paint pots, lanterns; back wall at y = 6 (room 9 × 10 from y = -4)."""
+    T.sky((120, 170, 230), (250, 225, 190), 0.7)
+    T.sun(30, -120, 2.6, (255, 230, 200))
+    K.room(9, 10, 3.0, wall=(236, 228, 210), floor=(200, 186, 130), floor_tex='wood', at=(0, -3, 0))
+    restyle_room(mat=shared('plaster', (236, 228, 210), rough=0.9, tex='noise', color2=(222, 214, 196), scale=3),
+                 floor=((204, 190, 128), (180, 166, 108)), floor_tex='checker', tiles=0.55)
+    soft_light(T, 6, 3.0, warm=(255, 220, 170), fill=0.9 if not evening else 0.55)
+    scr = shoji_img()
+    for x in (-3.0, -1.0, 1.0, 3.0):
+        T.picture('shoji', scr, 1.9, 2.2, loc=(x, 5.88, 1.15), emit=0.25, thick=0.02)
+    for sx in (-1, 1):
+        T.picture('shojiside', scr, 2.0, 2.2, loc=(sx * 4.38, 3.0, 1.15), rot=(0, 0, math.radians(-90 * sx)), emit=0.25, thick=0.02)
+    for x in (-4.5, 4.5):
+        T.prop('post', T._box((0.18, 0.18, 3.0), off=(0, 0, 1.5)), (90, 58, 34), loc=(x * 0.98, 5.8, 0), ol=0.006, tex='wood')
+    T.prop('beam', T._box((9, 0.2, 0.2)), (90, 58, 34), loc=(0, 5.8, 2.4), ol=0.006, tex='wood')
+    T.prop('table', T._box((2.2, 1.1, 0.06), off=(0, 0, 0.32)), (110, 70, 44), loc=(0, 2.4, 0), ol=0.008, tex='wood', scale=6)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            T.prop('tleg', T._box((0.08, 0.08, 0.3), off=(0, 0, 0.15)), (80, 50, 30), loc=(sx * 1.0, 2.4 + sy * 0.45, 0), ol=0.004)
+    rnd = random.Random(seed)
+    card_spread([(rnd.uniform(-0.95, 0.95), 2.4 + rnd.uniform(-0.45, 0.45), 0.352 + i * 0.0005, rnd.uniform(-0.7, 0.7)) for i in range(44)], seed=seed)
+    for i, x in enumerate((-0.8, 0.6, 0.9)):
+        card_stack((x, 2.7, 0.35), n=20 + i * 8)
+    for i, c in enumerate(((216, 56, 42), (61, 132, 88), (27, 22, 18), (255, 212, 59))):
+        T.prop('paintpot', T._cyl(0.04, 0.05, 12, off=(0, 0, 0.025)), (200, 196, 186), loc=(-0.95 + i * 0.1, 2.1, 0.35), ol=0.003)
+        T.prop('paint', T._cyl(0.035, 0.005, 12), c, loc=(-0.95 + i * 0.1, 2.1, 0.398), ol=0.0)
+    T.prop('brush', T._box((0.008, 0.2, 0.008)), (200, 170, 120), loc=(-0.5, 2.05, 0.36), rot=(0, 0, 0.6), ol=0.002)
+    for sx in (-1, 1):
+        T.prop('cushion', T._box((0.6, 0.6, 0.08), off=(0, 0, 0.04), bevel=0.03), (150, 40, 50), loc=(sx * 0.6, 1.55, 0), ol=0.004, tex='noise', color2=(130, 30, 40), scale=20)
+    for x in (-3.4, 3.4):
+        T.prop('shelfunit', T._box((1.4, 0.4, 1.8), off=(0, 0, 0.9)), (110, 70, 44), loc=(x, 5.5, 0), ol=0.008, tex='wood')
+        for r in range(3):
+            for k in range(5):
+                T.prop('cardbox', T._box((0.2, 0.3, 0.12), off=(0, 0, 0.06)), ((216, 56, 42), (27, 22, 18), (240, 230, 200))[(k + r) % 3],
+                       loc=(x - 0.48 + k * 0.24, 5.4, 0.35 + r * 0.55), ol=0.003)
+    for x in (-1.6, 1.6):
+        lantern((x, 3.4, 2.4), r=0.2)
+        T.prop('lantcord', T._cyl(0.006, 0.4, 6, off=(0, 0, 0.2)), (30, 26, 22), loc=(x, 3.4, 2.6), ol=0.0)
+    if sign:
+        T.picture('shopsign', paint2d.sign(sign, 1200, 300, bg=(60, 36, 22), fg=(240, 210, 140), border=(30, 20, 14)), 1.8, 0.45,
+                  loc=(0, 5.78, 2.65), thick=0.04)
+    K.motes((-3.6, 3.6, 0.0, 5.0, 0.6, 2.6), n=40, seed=seed)
+
+
+def taxi(loc, yaw=0.0, color=(255, 196, 40), sign='TAXI', s=1.0):
+    """A 1960s taxi: a rounded car with a roof sign."""
+    root = T._link(bpy.data.objects.new('taxi', None))
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    car = K.car((0, 0, 0), color=color, yaw=0.0, s=s)
+    car.parent = root
+    T.prop('roofsign', T._box((0.5, 0.18, 0.2), off=(0, 0, 0.1)), (250, 250, 240), loc=(0, 0, 1.55 * s), parent=root, ol=0.004)
+    T.picture('roofsignface', paint2d.sign(sign, 600, 220, bg=(250, 250, 240), fg=(30, 30, 34), border=(30, 30, 34)), 0.46, 0.16,
+              loc=(0, -0.095, 1.65 * s), parent=root, thick=0.002)
+    return root
+
+
+def rice_bowl(loc, steam=True, parent=None):
+    """A red lacquer bowl heaped with white rice, chopsticks, a wisp of steam."""
+    T.prop('bowl', T._sphere(0.11, scale=(1, 1, 0.7), taper=0.0), (196, 40, 36), loc=(loc[0], loc[1], loc[2] + 0.07), parent=parent, ol=0.004, rough=0.2)
+    T.prop('rice', T._sphere(0.1, scale=(1, 1, 0.55)), (250, 248, 240), loc=(loc[0], loc[1], loc[2] + 0.12), parent=parent, ol=0.002, tex='noise', color2=(235, 232, 220), scale=60)
+    for k in range(2):
+        T.prop('chopstick', T._box((0.006, 0.24, 0.006)), (140, 90, 50), loc=(loc[0] + 0.14 + k * 0.02, loc[1], loc[2] + 0.01), rot=(0, 0, 0.1), parent=parent, ol=0.0)
+    if steam:
+        K.steam((loc[0], loc[1], loc[2] + 0.2), n=4, size=0.05, rise=0.4)
+
+
+def factory(T, seed=1, length=24, cards=True):
+    """A 1960s card factory: a long conveyor down the middle (top z 0.9, x -0.4…0.4) carrying printed card sheets,
+    printing presses on both sides, stacked card cartons, hanging lamps, high windows; back wall at y = length - 4."""
+    T.sky((140, 180, 230), (240, 230, 210), 0.7)
+    T.sun(30, -120, 2.4, (255, 235, 210))
+    K.room(14, length, 5.0, wall=(200, 196, 186), floor=(150, 150, 146), floor_tex='wood', at=(0, -3, 0))
+    restyle_room(mat=shared('factwall', (206, 200, 188), rough=0.9, tex='brick', color2=(186, 180, 168), scale=8),
+                 floor=((156, 156, 152), (140, 140, 136)), floor_tex='checker', tiles=0.6)
+    soft_light(T, length - 4, 5.0, warm=(250, 240, 220), fill=1.1)
+    belt = shared('belt', (40, 40, 44), rough=0.7, tex='stripes', color2=(60, 60, 66), scale=30)
+    T.prop('conveyor', T._box((0.8, length - 2, 0.12), off=(0, 0, 0.84)), (40, 40, 44), loc=(0, length / 2 - 4, 0), ol=0.008, mat=belt)
+    T.prop('convframe', T._box((0.9, length - 2, 0.7), off=(0, 0, 0.42)), (90, 110, 130), loc=(0, length / 2 - 4, 0), ol=0.008, rough=0.5)
+    if cards:
+        for k in range(18):
+            y = -2 + k * (length - 6) / 18
+            T.picture('sheet', hanafuda_img(k % 5), 0.3, 0.46, loc=(0, y, 0.905), rot=(math.radians(-90), 0, 0), thick=0.002)
+    for sx in (-1, 1):
+        for k in range(3):
+            y = 1 + k * 5.5
+            T.prop('press', T._box((1.6, 1.4, 1.8), off=(0, 0, 0.9), bevel=0.05), (80, 120, 100), loc=(sx * 3.2, y, 0), ol=0.01, rough=0.4)
+            T.prop('pressroll', T._cyl(0.25, 1.5, 18, axis='Y'), (60, 64, 70), loc=(sx * 3.2, y, 1.95), rot=(0, 0, math.pi / 2), ol=0.006)
+            carton_stack((sx * 5.4, y + 1.0, 0), 2, 1, 3, seed=seed + k, labels=('CARDS',))
+    for k in range(4):
+        K.pendant((0, k * 5.0, 4.0), color=(70, 90, 80), energy=60, ceiling=4.95)
+    for sx in (-1, 1):
+        for k in range(4):
+            K.window((sx * 6.9, k * 5.0, 3.7), 2.4, 1.0, 'city', yaw=math.radians(-90 * sx), seed=seed + k)
+    K.motes((-3, 3, -2, length - 6, 0.5, 3.5), n=50, seed=seed)
+
+
+def ultra_hand(T, loc, t0=None, t1=None, n=6, link=0.16, yaw=0.0, open_ang=70, ext_ang=18, name='uhand', parent=None):
+    """The extending toy arm (lazy tongs): crossed white bars between a red handle and blue grip cups; between t0 and
+    t1 it shoots out along +X (before yaw)."""
+    root = T._link(bpy.data.objects.new(name, None), parent)
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    T.prop('uhandle', T._box((0.12, 0.04, 0.08), bevel=0.01), (216, 56, 42), loc=(-0.06, 0, 0), parent=root, ol=0.004)
+    T.prop('ugrip', T._box((0.04, 0.035, 0.14), off=(0, 0, -0.07), bevel=0.01), (216, 56, 42), loc=(-0.1, 0, -0.02), parent=root, ol=0.004)
+    bars = []
+    for i in range(n):
+        for side in (-1, 1):
+            b = T.prop('ubar', T._box((link, 0.012, 0.016)), (246, 246, 240), parent=root, ol=0.002)
+            b.rotation_mode = 'XYZ'
+            bars.append((i, side, b))
+    cups = [T.prop('ucup', T._cyl(0.03, 0.03, 12, r2=0.045, axis='X'), (63, 143, 216), parent=root, ol=0.003) for _ in (0, 1)]
+
+    def pose(t, ang):
+        a = math.radians(ang)
+        dx = link * math.cos(a)
+        for i, side, b in bars:
+            b.location = ((i + 0.5) * dx, (side * 0.012), 0)
+            b.rotation_euler = (0, side * a, 0)
+            if t is not None:
+                T.key(b, 'location', t, b.location.copy())
+                T.key(b, 'rotation_euler', t, b.rotation_euler.copy())
+        tip = n * dx
+        for k, cp in enumerate(cups):
+            cp.location = (tip + 0.02, 0, (k * 2 - 1) * link * math.sin(a) * 0.5)
+            if t is not None:
+                T.key(cp, 'location', t, cp.location.copy())
+    if t0 is None:
+        pose(None, ext_ang)
+    else:
+        pose(t0, open_ang)
+        pose(t1, ext_ang)
+    return root
+
+
+def handheld3d(loc, s=1.0, yaw=0.0, tilt=0.0, parent=None, screen_on=True):
+    """A grey handheld game (generic): a tall rounded body, a green-grey screen, a cross pad, two buttons. Faces -Y."""
+    root = T._link(bpy.data.objects.new('handheld', None), parent)
+    root.location = loc
+    root.rotation_euler = (tilt, 0, yaw)
+    root.scale = (s, s, s)
+    T.prop('hbody', T._box((0.09, 0.03, 0.148), bevel=0.008), (200, 196, 188), parent=root, ol=0.003, rough=0.45)
+    T.prop('hbezel', T._box((0.074, 0.004, 0.058)), (70, 70, 80), loc=(0, -0.0155, 0.035), parent=root, ol=0.001)
+    T.prop('hscreen', T._box((0.05, 0.004, 0.044)), (140, 160, 90), loc=(0, -0.0175, 0.035), parent=root, ol=0.0,
+           mat=T.flat('hscreen', (150, 172, 96), 1.2 if screen_on else 0.2))
+    T.prop('hdpadh', T._box((0.024, 0.006, 0.008)), (40, 40, 44), loc=(-0.022, -0.017, -0.03), parent=root, ol=0.001)
+    T.prop('hdpadv', T._box((0.008, 0.006, 0.024)), (40, 40, 44), loc=(-0.022, -0.017, -0.03), parent=root, ol=0.001)
+    for dx, dz in ((0.018, -0.026), (0.03, -0.018)):
+        T.prop('hbtn', T._cyl(0.006, 0.006, 10, axis='Y'), (200, 44, 40), loc=(dx, -0.017, dz), parent=root, ol=0.001)
+    return root
+
+
+def tower(loc, w=14, d=14, h=40, sign='NINTENDO', color=(240, 240, 236), glass=(150, 190, 220)):
+    """A modern white headquarters tower with bands of glass and a red name sign on top. Faces -Y."""
+    x, y, z = loc
+    T.prop('tbody', T._box((w, d, h), off=(0, 0, h / 2)), color, loc=loc, ol=0.02, rough=0.4)
+    gm = shared('towerglass', glass, rough=0.08)
+    for k in range(int(h / 3.2)):
+        T.prop('tband', T._box((w + 0.04, d + 0.04, 1.6), off=(0, 0, 0.8)), glass, loc=(x, y, z + 1.4 + k * 3.2), ol=0.0, mat=gm)
+    T.picture('tsign', paint2d.sign(sign, 1400, 360, bg=(216, 30, 40), fg=(255, 255, 255), border=(216, 30, 40)), w * 0.7, w * 0.18,
+              loc=(x, y - d / 2 - 0.05, z + h - 2.4), emit=0.5, thick=0.1)
