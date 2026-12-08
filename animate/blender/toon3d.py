@@ -2684,7 +2684,7 @@ class Actor:
         self.finished = True
         self.seed = seed if seed is not None else (len(ACTORS) + 1) * 1.618
         self.face = face
-        self.tl = dict(poses=[], moods=[], looks=[], reacts=[], walks=[], turns=[], talk=[], holds=[], wear=[])
+        self.tl = dict(poses=[], moods=[], looks=[], reacts=[], walks=[], turns=[], talk=[], holds=[], wear=[], gazes=[])
         self._walks = []
         k = h / SPRITE_UNITS['height']
         self.W, self.H = SPRITE_UNITS['w'] * k, SPRITE_UNITS['h'] * k
@@ -2721,6 +2721,12 @@ class Actor:
 
     def react(self, t, kind='pop', amt=1.0):
         self.tl['reacts'].append([t, kind, amt])
+        return self
+
+    def gaze(self, t, v):
+        """Where the eyes look from t: 0 = at the camera, +1.5 = toward the way the character faces, -1.5 = back.
+        Left alone, characters who share a shot glance at each other now and then (resolve does it)."""
+        self.tl['gazes'].append([t, v])
         return self
 
     def hop(self, t, amt=1.0):
@@ -2776,8 +2782,35 @@ class Actor:
             self.tl['walks'].append([t0, t1, face])
         if self.face is None:
             self.face = 1
+        self._eye_contact(cam_ob)
 
-    def job(self, f0, f1):
+    def _eye_contact(self, cam_ob, t0=None, t1=None):
+        """More acting (round 3): in a shot with other characters, the eyes glance at the nearest one for a beat
+        and come back to the camera, over and over; while this character talks, it looks at us. Not for
+        characters with their own gaze keys, seen from behind, or walking."""
+        if self.tl['gazes'] or self.who.get('back') or self._walks:
+            return
+        others = [a for a in ACTORS if a is not self and not a.who.get('back')]
+        if not others:
+            return
+        sc = bpy.context.scene
+        me = self.root.matrix_world.translation
+        o = min(others, key=lambda a: (a.root.matrix_world.translation - me).length)
+        right = cam_ob.matrix_world.to_3x3() @ Vector((1, 0, 0))
+        side = 1 if (o.root.matrix_world.translation - me).dot(right) >= 0 else -1
+        at = 1.5 * side * (self.face or 1)
+        t0 = sc.frame_start / FPS if t0 is None else t0
+        t1 = sc.frame_end / FPS if t1 is None else t1
+        rnd = random.Random(int(self.seed * 1000))
+        talks = self.tl['talk']
+        t = t0 + rnd.uniform(0.2, 0.9)
+        self.tl['gazes'].append([t0, 0.0])
+        while t < t1:
+            busy = any(a - 0.1 <= t <= b for a, b in talks)
+            self.tl['gazes'].append([t, 0.0 if busy else at])
+            t += rnd.uniform(0.7, 1.1)
+            self.tl['gazes'].append([t, 0.0])
+            t += rnd.uniform(0.9, 1.6)
         return dict(name=self.name, who=self.who, frames=[f0, f1], seed=self.seed, face=self.face, res=self.res,
                     **{k: sorted(v, key=lambda x: x[0]) for k, v in self.tl.items()})
 

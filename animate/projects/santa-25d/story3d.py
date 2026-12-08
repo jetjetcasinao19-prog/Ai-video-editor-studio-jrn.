@@ -965,6 +965,7 @@ def s_harpers(T, S):
     for k in range(4):
         T.picture('harperstack', cover, 0.3, 0.4, loc=(1.05 + k * 0.36, 4.3, 1.02), rot=(math.radians(-70), 0, 0), thick=0.01)
     pop_in(T, big, S.t0 + 0.05, dur=0.2)
+    W.blowing_paper(T, S.t0, S.t1, (3.6, 7.0, 0), (-2.4, 2.6, 0), seed=7, head='THE CITY HERALD')
     b = T.Actor('newsboy', NEWSBOY, at=(0.45, 3.7, 0), h=1.45, face=1)
     b.pose(S.t0, 'present').hold(S.t0, 'paper').mood(S.t0, 'shout').react(tw, 'jump')
     for i, (x, y) in enumerate(((-1.0, 5.2), (2.9, 5.6))):
@@ -1039,6 +1040,7 @@ def s_1931(T, S):
     W.snow_street(T, seed=7, length=34, signpost=False, shops=['RADIO', 'DINER', 'BAKERY', 'HARDWARE', 'CINEMA', 'DRUGS', 'BOOKS', 'HATS'],
                   end_sign='MAIN STREET', town='1920s')
     ty = at(S, '1931,', S.t0 + 0.6)
+    W.blowing_paper(T, S.t0, S.t1, (-2.8, 12.0, 0), (3.0, 5.0, 0), seed=5, head='THE CITY HERALD')  # a page loose in the wind
     car = K.car((-1.3, 22.0, 0), color=(40, 70, 110), yaw=0.0)
     K.drive(car, S.t0, S.t1 + 0.4, (-1.3, 22.0, 0), (-1.3, 9.5, 0))
     base, L = gilded(T, '1931', (0.6, 8.5, 0), h=2.4, depth=0.4, name='y1931', color=(214, 34, 28))

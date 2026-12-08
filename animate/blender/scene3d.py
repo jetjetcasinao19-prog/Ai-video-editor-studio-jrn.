@@ -2280,6 +2280,52 @@ def page_img(head='DEAR MR. PRESIDENT,', foot='SARAH J. HALE', w=700, h=900, see
     return _canvas('tgpage', [head, foot, w, h, seed, 1], w, h, draw)
 
 
+def newsprint_img(head='THE DAILY NEWS', w=420, h=560, seed=1):
+    """A plain newspaper page: masthead, a headline bar, a picture box and columns of grey print."""
+    def draw(im, d):
+        rnd = random.Random(seed)
+        d.rectangle([0, 0, w - 1, h - 1], fill=(238, 232, 214, 255), outline=(200, 190, 166, 255), width=3)
+        f = paint2d._fit(d, head, paint2d.FONT_SIGN, w * 0.86, 46)
+        d.text((w / 2, 34), head, font=f, fill=(30, 28, 26, 255), anchor='mm')
+        d.line([(16, 62), (w - 16, 62)], fill=(30, 28, 26, 255), width=3)
+        d.rectangle([16, 72, w - 16, 104], fill=(60, 56, 52, 255))
+        d.rectangle([w * 0.52, 118, w - 16, 250], fill=(170, 164, 150, 255), outline=(60, 56, 52, 255), width=2)
+        cols = 3
+        cw = (w - 32 - (cols - 1) * 10) / cols
+        for c in range(cols):
+            x0 = 16 + c * (cw + 10)
+            y = 118
+            while y < h - 20:
+                if c == 2 and y < 256 or (c == 1 and y < 256 and x0 + cw > w * 0.52):
+                    y += 10
+                    continue
+                d.line([(x0, y), (x0 + cw * rnd.uniform(0.75, 1.0), y)], fill=(120, 116, 108, 255), width=3)
+                y += 10
+    return _canvas('newsprint', [head, w, h, seed], w, h, draw)
+
+
+def blowing_paper(T, t0, t1, a, b, seed=1, period=2.6, head='THE DAILY NEWS', size=(0.42, 0.56), name='paper'):
+    """A loose newspaper page tumbling along the ground from a to b in the wind, again and again
+    (living air for streets; t0 … t1 is the shot)."""
+    rnd = random.Random(seed)
+    root = T._link(bpy.data.objects.new(name, None))
+    sheet = T.picture(name + 'sheet', newsprint_img(head, seed=seed), size[0], size[1], loc=(0, 0, 0), parent=root, thick=0.002)
+    sheet.visible_shadow = True
+    A, B = Vector(a), Vector(b)
+    off = rnd.uniform(0, period)
+    t = t0 - off
+    while t < t1 + period:
+        for k in range(9):
+            u = k / 8
+            p = A.lerp(B, u)
+            hop = abs(math.sin(u * math.pi * 3 + seed)) * 0.55 * (1 - abs(u - 0.5))
+            T.key(root, 'location', t + u * period, (p.x, p.y, 0.06 + hop), 'LINEAR')
+            T.key(sheet, 'rotation_euler', t + u * period, (math.radians(90) * math.sin(u * 7.0 + seed) - math.radians(60),
+                                                              u * math.tau * 1.5, math.sin(u * 5.0) * 0.8), 'LINEAR')
+        t += period
+    return root
+
+
 def month_img(month='NOVEMBER', year=1863, w=900, h=1000):
     """A wall calendar page: the month, the year and the grid of days (Sunday first)."""
     import calendar as cal

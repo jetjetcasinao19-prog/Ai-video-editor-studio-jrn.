@@ -179,7 +179,15 @@ from the start of **that shot**.
     warm (red more than 90 above blue), so the cream-horizon day skies keep their city windows dark.
 - **Living air (round 3):** `T.air()` runs on every shot (render.py). Dust motes drift in the lamp light
   indoors, and specks of pollen float in the sun outdoors. It is off at night and in shots that already have
-  snow, rain, confetti or motes. `S.keep_air = True` opts a shot out.
+  snow, rain, confetti or motes. `S.keep_air = True` opts a shot out. On a street, use
+  `W.blowing_paper(T, S.t0, S.t1, a, b, head='…')` for a loose newspaper page tumbling past in the wind.
+- **More acting (round 3):**
+  - A `jump` is full squash and stretch: a wide crouch, stretched tall going up and coming down, a flat squash
+    on landing, then a settle.
+  - Characters who share a shot glance at the nearest one for a beat, then look back at the camera, again
+    and again (`Actor._eye_contact`). While a character talks, it looks at us.
+  - `a.gaze(t, v)` sets the eyes by hand: 0 = at the camera, +1.5 = the way the character faces, −1.5 = back.
+    Hand-set gaze keys turn the automatic glances off.
 - **Cartoon effects on the cut-outs:** `a.react(t, 'sweat' | 'steam' | 'speed' | 'zzz' | 'shock' | 'idea' |
   'hearts' | 'anger')`:
   - sweat: drops fly off

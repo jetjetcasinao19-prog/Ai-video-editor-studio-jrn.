@@ -258,11 +258,24 @@ export function stateAt(a, t, words) {
     else if (j + 1 < looks.length) look = lerp(looks[j][1], looks[j + 1][1], ease.inOut(clamp((t - looks[j][0]) / Math.max(0.15, looks[j + 1][0] - looks[j][0]))));
     else look = looks[j][1];
   }
+  // gaze: the eyes slide between keys (glances at another actor and back to the camera)
+  const gazes = a.gazes || [];
+  let gaze = a.gaze ?? 0;
+  if (gazes.length) {
+    let j = 0; while (j + 1 < gazes.length && gazes[j + 1][0] <= t) j++;
+    if (t <= gazes[0][0]) gaze = gazes[0][1];
+    else { const k = clamp((t - gazes[j][0]) / 0.12); gaze = lerp(j ? gazes[j - 1][1] : gazes[0][1], gazes[j][1], ease.inOut(k)); }
+  }
   // reactions
   let sx = 1, sy = 1, rot = (pose.lean || 0) + sway * 0.25, lift = 0, bob = 0, shake = 0;
   for (const [t0, kind, amt0] of a.reacts || []) {
     const d = t - t0, amt = amt0 ?? 1; if (d < 0 || d > 1.2) continue;
-    if (kind === 'jump') { const k = clamp(d / 0.5); lift += Math.sin(Math.PI * k) * 60 * amt; sy *= 1 + (k < 0.1 ? -0.12 : k > 0.9 ? -0.1 : 0.06) * amt; }
+    if (kind === 'jump') { // squash and stretch: a crouch, stretched on the way up and down, round at the top, a squash on landing and a settle
+      const k = clamp(d / 0.5); lift += Math.sin(Math.PI * k) * 60 * amt;
+      const st = d < 0.07 ? -0.14 * Math.sin(Math.PI * d / 0.07) : d < 0.5 ? 0.13 * Math.abs(Math.cos(Math.PI * k)) * clamp((d - 0.07) / 0.05)
+        : d < 0.74 ? -0.15 * Math.sin(Math.PI * (d - 0.5) / 0.24) : d < 0.9 ? 0.04 * Math.sin(Math.PI * (d - 0.74) / 0.16) : 0;
+      sy *= 1 + st * amt; sx /= 1 + st * amt * 0.8;
+    }
     else if (kind === 'pop') { const k = clamp(d / 0.35); const s = 1 + Math.sin(Math.PI * k) * 0.12 * amt * (1 - k); sx /= s; sy *= s; }
     else if (kind === 'shake') look += Math.sin(d * 28) * 0.5 * amt * (1 - clamp(d / 0.7));
     else if (kind === 'nod') look += Math.sin(d * 16) * 0.35 * amt * (1 - clamp(d / 0.8));
@@ -277,7 +290,7 @@ export function stateAt(a, t, words) {
   const wear = {}; for (const [at, w] of a.wear || []) if (at <= t) Object.assign(wear, w);
   const holdName = last(a.holds, t, null);
   const fig = {
-    ...a.who, ...wear, armF, armB, look, gaze: a.gaze ?? 0, emotion: last(a.moods, t, a.who.emotion || 'neutral'), kneel: pose.kneel,
+    ...a.who, ...wear, armF, armB, look, gaze, emotion: last(a.moods, t, a.who.emotion || 'neutral'), kneel: pose.kneel,
     walk, bob, face: face * squash || 0.02, blink: a.blink === false ? 0 : blink(t, seed + 1),
     mouth: talking ? viseme(words, t, 1) : null,
   };
