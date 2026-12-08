@@ -51,6 +51,19 @@ export const PROPS = {
     c.fillStyle = RED; c.font = '18px Luckiest'; c.textAlign = 'center'; c.fillText('SECRET', 0, -98); c.fillText('RECIPE', 0, -78); c.fillStyle = 'rgba(27,22,18,0.5)'; for (let i = 0; i < 4; i++) c.fillRect(-34, -62 + i * 12, 68, 4); c.restore(); },
   cane: (c) => { c.save(); c.lineCap = 'round'; c.strokeStyle = INK; c.lineWidth = 9; c.beginPath(); c.moveTo(0, -4); c.lineTo(0, 92); c.stroke(); c.strokeStyle = '#8a5a32'; c.lineWidth = 5; c.beginPath(); c.moveTo(0, -4); c.lineTo(0, 92); c.stroke();
     c.strokeStyle = INK; c.lineWidth = 9; c.beginPath(); c.arc(-9, -4, 9, 0, Math.PI, true); c.stroke(); c.strokeStyle = '#8a5a32'; c.lineWidth = 5; c.beginPath(); c.arc(-9, -4, 9, 0, Math.PI, true); c.stroke(); c.restore(); },
+  hymn: (c, a) => { c.save(); c.rotate(-a + 0.2); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // a hymn book with two paper bookmarks
+    c.fillStyle = '#f4efe4'; c.fillRect(4, -84, 12, 30); c.strokeRect(4, -84, 12, 30); c.fillRect(24, -80, 12, 26); c.strokeRect(24, -80, 12, 26);
+    c.fillStyle = '#7a1f2a'; c.fillRect(-10, -62, 56, 70); c.strokeRect(-10, -62, 56, 70); c.fillStyle = '#e8c34a'; c.fillRect(-2, -50, 40, 5); c.fillRect(-2, -8, 40, 5); c.restore(); },
+  pad: (c, a) => { c.save(); c.rotate(-a + 0.15); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // a pad of yellow sticky notes
+    c.fillStyle = '#e8c840'; c.fillRect(-8, -50, 58, 58); c.fillStyle = '#ffe45c'; c.fillRect(-8, -56, 58, 58); c.strokeRect(-8, -56, 58, 58);
+    c.strokeStyle = 'rgba(40,30,20,0.6)'; c.lineWidth = 2; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(0, -38 + i * 12); c.lineTo(30 + i * 4, -38 + i * 12); c.stroke(); } c.restore(); },
+  glue: (c, a) => { c.save(); c.rotate(-a + 0.2); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // a glue bottle
+    c.fillStyle = '#f4f4f0'; c.fillRect(-14, -58, 30, 60); c.strokeRect(-14, -58, 30, 60);
+    c.fillStyle = '#d8382a'; c.beginPath(); c.moveTo(-10, -58); c.lineTo(12, -58); c.lineTo(1, -84); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#ffd43b'; c.fillRect(-14, -42, 30, 20); c.strokeRect(-14, -42, 30, 20); c.restore(); },
+  flask: (c, a) => { c.save(); c.rotate(-a + 0.2); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // a lab flask of green liquid
+    c.fillStyle = 'rgba(220,240,245,0.9)'; c.beginPath(); c.moveTo(-6, -80); c.lineTo(10, -80); c.lineTo(10, -54); c.lineTo(34, 0); c.lineTo(-30, 0); c.lineTo(-6, -54); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#5ac878'; c.beginPath(); c.moveTo(-18, -26); c.lineTo(22, -26); c.lineTo(34, 0); c.lineTo(-30, 0); c.closePath(); c.fill(); c.stroke(); c.restore(); },
   pen: (c, a) => { c.save(); c.rotate(-a + Math.PI * 0.85); c.fillStyle = '#26221e'; c.fillRect(-3, 0, 6, 46); c.fillStyle = '#e8c34a'; c.fillRect(-3, 40, 6, 6); c.restore(); },
 };
 
