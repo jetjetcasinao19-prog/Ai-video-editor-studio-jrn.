@@ -9,7 +9,7 @@
   "scripts": {
     "setup": "bash setup.sh",
     "render": "node render.mjs",
-    "test": "node test/animate.test.mjs"
+    "test": "node test/animate.test.mjs && python3 test/blender3d.test.py"
   },
   "dependencies": {
     "@fontsource/archivo-black": "5.3.0",

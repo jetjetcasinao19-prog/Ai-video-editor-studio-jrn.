@@ -60,6 +60,23 @@ export function checkStory(meta, scenes, words) {
   return problems;
 }
 
+// Every sound-effect name lib/audio.py can make (read from its sfx_signal
+// branches), so a typo fails before any frame is drawn, not after the frames.
+let KINDS = null;
+export function sfxKinds() {
+  if (KINDS) return KINDS;
+  const src = fs.readFileSync(path.join(HERE, 'audio.py'), 'utf8');
+  const body = src.slice(src.indexOf('def sfx_signal('), src.indexOf("raise ValueError('unknown sfx '"));
+  KINDS = new Set();
+  for (const m of body.matchAll(/kind == '([\w-]+)'/g)) KINDS.add(m[1]);
+  for (const m of body.matchAll(/kind in \(([^)]*)\)/g)) for (const k of m[1].matchAll(/'([\w-]+)'/g)) KINDS.add(k[1]);
+  return KINDS;
+}
+export function checkSfx(list, kinds = sfxKinds()) {
+  const bad = [...new Set((list || []).map(s => s.type).filter(t => !kinds.has(t)))];
+  return bad.map(t => `unknown sound effect "${t}" (lib/audio.py has no such sound)`);
+}
+
 // Retention warnings (lib/retention.mjs): printed before a sheet or a render.
 export function logRetention(project, log = console.log) {
   const warn = retentionCheck(project.meta, project.story.scenes, project.words);
@@ -104,6 +121,7 @@ export async function render(dir, { out, build, workers = Math.max(1, os.cpus().
   const project = await loadProject(dir);
   const { meta, story, words, style } = project;
   const problems = checkStory(meta, story.scenes, words);
+  problems.push(...checkSfx(allSfx(project)));
   if (problems.length) throw new Error('story problems:\n - ' + problems.join('\n - '));
   logRetention(project, log);
   build = build || path.join(project.dir, 'build');

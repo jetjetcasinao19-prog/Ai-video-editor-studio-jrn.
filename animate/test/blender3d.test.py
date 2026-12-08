@@ -1,0 +1,295 @@
+"""Tests for the real-3D cartoon renderer's parts that run without Blender.
+
+    python3 animate/test/blender3d.test.py
+
+(The Blender side is checked by rendering: .venv-blender/bin/python blender/render.py
+<project> --still 1.0)
+"""
+import math
+import os
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'blender'))
+
+from PIL import Image  # noqa: E402
+
+import finish  # noqa: E402
+import paint2d  # noqa: E402
+
+fails = 0
+
+
+def check(name, ok):
+    global fails
+    print(('ok   ' if ok else 'FAIL ') + name)
+    fails += 0 if ok else 1
+
+
+paint2d.CACHE = tempfile.mkdtemp()
+
+# face atlas: one row per expression, 3 columns (closed, open, blink); faces drawn, edges empty
+path, rows = paint2d.face_atlas({'mustache': True, 'glasses': True})
+im = Image.open(path)
+check('face atlas size', im.size == (paint2d.CELL * paint2d.COLS, paint2d.CELL * len(paint2d.EXPRESSIONS)))
+check('every expression has a face recipe', all(e in paint2d.FACES for e in rows))
+a = im.split()[3]
+cell = a.crop((0, 0, paint2d.CELL, paint2d.CELL))
+check('a face cell has ink in it', cell.getbbox() is not None)
+check('the cell corners stay transparent (outside the head)', cell.crop((0, 0, 40, 40)).getextrema()[1] == 0)
+# open-mouth column differs from closed (lip-sync works)
+c0 = im.crop((0, 0, paint2d.CELL, paint2d.CELL)).tobytes()
+c1 = im.crop((paint2d.CELL, 0, 2 * paint2d.CELL, paint2d.CELL)).tobytes()
+check('talking cell differs from the closed one', c0 != c1)
+# same cast → same cached file
+check('atlas is cached by cast', paint2d.face_atlas({'mustache': True, 'glasses': True})[0] == path)
+
+# signs and props
+p = paint2d.sign('SANDERS CAFE', sub='GOOD FOOD')
+check('sign image', Image.open(p).size == (1024, 384))
+p = paint2d.check('A PERSON', '$1.00')
+check('check image', os.path.exists(p))
+p = paint2d.outfit({'outfit': 'suit', 'tie': (20, 20, 20)})
+check('outfit decal is transparent around the clothes', Image.open(p).split()[3].getpixel((0, 0)) == 0)
+
+# captions: 1-2 words, never across a sentence end, in time order
+words = [{'w': w, 'start': i * 0.3, 'end': i * 0.3 + 0.25} for i, w in enumerate('At 65, he lost his business. Then everything changed.'.split())]
+g = finish.groups(words)
+check('captions are 1-2 words', all(1 <= len(t.split()) <= 2 for _, _, t in g))
+check('no caption runs across a full stop', not any('.' in t[:-1] for _, _, t in g))
+check('captions are in order and do not overlap', all(g[i][1] <= g[i + 1][0] + 1e-9 for i in range(len(g) - 1)))
+check('every word is captioned once', ' '.join(t for _, _, t in g).split() == [w['w'] for w in words])
+
+# transitions keep the frame size
+A = Image.new('RGB', (90, 160), (255, 0, 0))
+B = Image.new('RGB', (90, 160), (0, 0, 255))
+check('whip keeps the frame size', finish.whip(A, B, 0.5, 90).size == (90, 160))
+check('whip starts on A and ends on B', finish.whip(A, B, 0.0, 90).getpixel((45, 80))[0] > 200 and finish.whip(A, B, 0.99, 90).getpixel((45, 80))[2] > 200)
+check('zoom-through keeps the frame size', finish.zoomthrough(A, B, 0.3).size == (90, 160))
+check('grade keeps the frame size', finish.grade(A).size == (90, 160))
+
+# finish: frames are built on all cores; the encoder gets exactly what building them one by one gives
+import hashlib  # noqa: E402
+import json  # noqa: E402
+
+proj = tempfile.mkdtemp()
+fps, res = 30, (60, 108)
+plan_shots = [dict(i=0, t0=0.0, t1=0.5, trans='cut', handle=0, sfx=[]), dict(i=1, t0=0.5, t1=1.0, trans='whip', handle=10, sfx=[]),
+              dict(i=2, t0=1.0, t1=1.5, trans='dissolve', handle=0, sfx=[]), dict(i=3, t0=1.5, t1=2.0, trans='flash', handle=0, sfx=[])]
+for s_ in plan_shots:
+    d = os.path.join(proj, 'build3d', 'frames', f's{s_["i"]:02d}')
+    os.makedirs(d)
+    for g in range(int(round(s_['t0'] * fps)) + 1, int(round(s_['t1'] * fps)) + s_['handle'] + 1):
+        if g not in (50, 51):  # two frames not rendered: the last one is held
+            Image.new('RGB', res, ((g * 9) % 255, s_['i'] * 60, 120)).save(os.path.join(d, f'{g:04d}.png'))
+json.dump(dict(meta=dict(duration=2.0, res=list(res), out=[90, 160], voice='v.mp3', words='words.json', slug='t'), shots=plan_shots, fps=fps),
+          open(os.path.join(proj, 'build3d', 'plan.json'), 'w'))
+json.dump({'words': [{'w': w, 'start': i * 0.3, 'end': i * 0.3 + 0.25} for i, w in enumerate('one two three. four five six'.split())]},
+          open(os.path.join(proj, 'words.json'), 'w'))
+sent = []
+
+
+class _Enc:
+    def __init__(self, *a, **k):
+        self.stdin = self
+
+    def write(self, b):
+        sent.append(b)
+
+    def close(self):
+        pass
+
+    def wait(self):
+        pass
+
+
+class _Stop(Exception):
+    pass
+
+
+def _no_audio(*a, **k):
+    raise _Stop()
+
+
+_popen, _run = finish.subprocess.Popen, finish.subprocess.run
+finish.subprocess.Popen, finish.subprocess.run = _Enc, _no_audio
+try:
+    finish.main([proj])
+except _Stop:
+    pass
+finish.subprocess.Popen, finish.subprocess.run = _popen, _run
+one_by_one = [finish._final(g) for g in range(1, 61)]
+check('finish sends every frame in order', len(sent) == 60 and all(len(b) == 90 * 160 * 3 for b in sent))
+check('building frames on all cores gives the same video as one by one',
+      hashlib.sha256(b''.join(sent)).digest() == hashlib.sha256(b''.join(one_by_one)).digest())
+check('a frame not rendered yet holds the last rendered one', finish._JOB['held'][51] == 49 and sent[50] == finish._final(51))
+check('the loop seam of a frame with itself is 0', finish.loop_seam(1, 1) == 0)
+check('different frames have a seam above 0', (finish.loop_seam(1, 40) or 0) > 0)
+
+# 2D cut-out actors: sprites.mjs draws the character sheet frame by frame (needs node)
+import json  # noqa: E402
+import shutil  # noqa: E402
+import subprocess  # noqa: E402
+
+if shutil.which('node'):
+    out = tempfile.mkdtemp()
+    who = {'outfit': 'suit', 'coat': '#f4f4f0', 'hair': 'side', 'glasses': 'square', 'mustache': 'thick'}
+    words = os.path.join(out, 'words.json')
+    json.dump({'words': [{'w': 'hello', 'start': 0.0, 'end': 0.5}]}, open(words, 'w'))
+    job = {'fps': 30, 'scale': 1.0, 'words': words, 'out': out, 'force': True, 'only': [1, 5, 20],
+           'actors': [{'name': 'a', 'who': who, 'frames': [1, 30], 'poses': [[0, 'idle'], [0.5, 'cheer']], 'talk': [[0, 0.5]], 'holds': [[0, 'check']]}]}
+    jp = os.path.join(out, 'job.json')
+    json.dump(job, open(jp, 'w'))
+    r = subprocess.run(['node', os.path.join(os.path.dirname(HERE), 'blender', 'sprites.mjs'), jp], capture_output=True, text=True,
+                       cwd=os.path.dirname(HERE))
+    check('sprites.mjs runs', r.returncode == 0)
+    files = sorted(os.listdir(os.path.join(out, 'a'))) if r.returncode == 0 else []
+    check('only the asked frames are drawn', files == ['0001.png', '0005.png', '0020.png'])
+    if files:
+        f1, f5, f20 = (Image.open(os.path.join(out, 'a', f)) for f in files)
+        check('sprite canvas is 480 x 460 units', f1.size == (480, 460))
+        check('sprite background is transparent', f1.split()[3].getpixel((2, 2)) == 0)
+    job['actors'] = [dict(job['actors'][0], name='front', only=None), dict(job['actors'][0], name='back', who=dict(who, back=True))]
+    job['only'] = [1]
+    json.dump(job, open(jp, 'w'))
+    r = subprocess.run(['node', os.path.join(os.path.dirname(HERE), 'blender', 'sprites.mjs'), jp], capture_output=True, text=True, cwd=os.path.dirname(HERE))
+    if r.returncode == 0:
+        fr, bk = (Image.open(os.path.join(out, n, '0001.png')).convert('RGBA') for n in ('front', 'back'))
+        head = (180, 40, 300, 160)   # the head: the face is drawn in front, the back of the head from behind
+        check('the back view hides the face (front and back heads differ)', fr.crop(head).tobytes() != bk.crop(head).tobytes())
+        check('the back view keeps the same outline (same size figure)', fr.split()[3].getbbox() == bk.split()[3].getbbox())
+        check('the figure is drawn', f1.split()[3].getbbox() is not None)
+        check('the feet stand on the foot line', abs(f1.split()[3].getbbox()[3] - 424) < 12)
+        check('lip-sync changes the face while talking', f1.tobytes() != f5.tobytes())
+        check('a new pose changes the figure', f5.split()[3].getbbox() != f20.split()[3].getbbox())
+else:
+    print('skip sprites.mjs (no node)')
+
+# painted window views (windows and framed pictures in the 3D rooms)
+vh, vc = paint2d.view('hills', seed=1, w=200, h=140), paint2d.view('city', seed=1, w=200, h=140)
+check('a window view is painted at the asked size', Image.open(vh).size == (200, 140))
+check('hills and city views differ', Image.open(vh).tobytes() != Image.open(vc).tobytes())
+check('a view is opaque (it fills the window)', Image.open(vh).convert('RGBA').getextrema()[3][0] == 255)
+
+# the scenery kit (haze, clouds, grass, lot ground, ridges) — only where Blender's Python module is installed
+try:
+    import bpy  # noqa: F401,E402
+except ImportError:
+    bpy = None
+if bpy:
+    import sets3d as K  # noqa: E402
+    import toon3d as T  # noqa: E402
+    from mathutils import Vector  # noqa: E402
+    T.reset((64, 96), samples=1)
+    T.sky((105, 160, 230), (250, 222, 180))
+    T.sun(40, -30)
+    cl = T.clouds(4, 1)
+    tf = T.tufts('t', 50, (-5, 5, -5, 5), seed=1)
+    gr, grassy = T.lot_ground(40, center=(0, 0), r0=3, r1=5)
+    K.ridge(100, 20, 30, (90, 128, 100), seed=1, steps=24)
+    K.pole_line([(0, 0), (10, 0)])
+    check('clouds are built and cast no shadow', len(cl.data.polygons) > 100 and not cl.visible_shadow)
+    check('tufts are one mesh of blades', len(tf.data.polygons) >= 100)
+    check('lot ground: grass far out, dirt in the middle', grassy(0, 20) and not grassy(0, 1))
+    T.haze(10, 200, 0.7)
+    n = T.apply_haze()
+    m = bpy.data.materials['ground']
+    check('haze reaches the materials', n > 3 and any(x.type == 'CAMERA' for x in m.node_tree.nodes))
+    check('clouds are left out of the haze', not any(x.type == 'CAMERA' for x in cl.data.materials[0].node_tree.nodes))
+    check('haze is applied once', T.apply_haze() == 0)
+
+    # faster renders: light tree off, Fast GI after 2 bounces, few samples + denoiser
+    sc = T.reset((64, 96), samples=6)
+    check('reset turns on the fast render settings', sc.cycles.use_fast_gi and not sc.cycles.use_light_tree and sc.cycles.ao_bounces_render == 2 and sc.cycles.samples == 6)
+    check('the denoiser runs once a frame (no guide-pass prefilter)', sc.cycles.use_denoising and sc.cycles.denoising_prefilter == 'NONE')
+    check('reset forgets the last shot\'s hills', T.TERRAIN == [] and K.ground_z(50, 50) == 0.0)
+
+    # small details: pattern paints, looping life
+    for tex, node in (('siding', 'TEX_WAVE'), ('rows', 'TEX_WAVE'), ('brick', 'TEX_BRICK'), ('shingles', 'TEX_BRICK')):
+        m = T.paint('p_' + tex, (200, 180, 150), tex=tex, color2=(150, 120, 90))
+        check(f'paint tex={tex!r} builds its pattern', any(x.type == node for x in m.node_tree.nodes))
+    h = K.hen((0, 0, 0), seed=3)
+    piv = next(c for c in h.children if c.name.startswith('henpivot'))
+    fcs = T.fcurves(piv)
+    check('a hen is keyframed and loops forever', len(fcs) >= 3 and all(any(md.type == 'CYCLES' for md in fc.modifiers) for fc in fcs))
+    fl = K.flock((-50, 60, 30), (50, 60, 30), n=5)
+    check('a flock has its birds and flies on a loop', len(fl.children) == 5 and all(any(md.type == 'CYCLES' for md in fc.modifiers) for fc in T.fcurves(fl)))
+    sd = T.sun_disc(yaw=-18, elev=7)
+    check('the sun disc is look-only (no light sampling, no shadow)', sd.data.materials[0].cycles.emission_sampling == 'NONE' and not sd.visible_shadow)
+    check('the sun disc sits where it was asked (left of straight ahead, above the horizon)', sd.location.x > 0 and sd.location.y > 0 and sd.location.z > 0)
+
+    # big details: hills, fields draped over them, a forest that keeps out of the set
+    K.hills(size=300, flat_r=30, amp=18)
+    check('the hills are flat in the middle and rise far out', K.ground_z(0, 0) <= 0.0 and max(K.ground_z(x, 110) for x in range(-100, 101, 10)) > 1.0)
+    fs = K.fields((40, 120, 40, 120), n=4, seed=2)
+    ok = bool(fs)
+    for ob in fs:
+        mw = ob.matrix_world
+        for v in list(ob.data.vertices)[::7]:
+            p = mw @ v.co
+            ok = ok and p.z >= K.ground_z(p.x, p.y) - 0.05
+    check('fields lie on the hills (never under them)', ok)
+    hl = bpy.data.objects['hills']
+    pts = [hl.matrix_world @ v.co for v in list(hl.data.vertices)[::97]]
+    check('ground_z is the height of the drawn hills', all(abs(K.ground_z(p.x, p.y) - max(p.z, 0.0)) < 1e-4 for p in pts if abs(p.x) < 149 and abs(p.y) < 149))
+    spots = K.forest((-100, 100, -100, 100), n=60, seed=2, keep=lambda x, y: math.hypot(x, y) > 45)
+    check('a forest keeps out of the kept area', spots and all(math.hypot(x, y) > 45 for x, y, *_ in spots))
+    check('forest trees stand on the hills', all(abs(gz - (K.ground_z(x, y) - 0.1)) < 1e-6 for x, y, k, p, c, gz in spots))
+    n0 = len(bpy.data.objects)
+    K.town(yaw=20, radius=150, n=10)
+    check('a town is built on the horizon', len(bpy.data.objects) - n0 >= 10)
+
+    # Rick's Clips camera grammar: lens zooms, the dolly zoom, over-the-shoulder, shooting through a doorway
+    cam = T.Cam(lens=24)
+    cam.key(0.0, (0, -4, 1.6), (0, 0, 1.6)).zoom(0.0, 24).zoom(1.0, 48)
+    sc = bpy.context.scene
+    sc.frame_set(T.F(0.0)); l0 = cam.ob.data.lens
+    sc.frame_set(T.F(1.0)); l1 = cam.ob.data.lens
+    check('a lens zoom keys the focal length (the camera stays put)', abs(l0 - 24) < 1e-3 and abs(l1 - 48) < 1e-3)
+    v = T.Cam(lens=24)
+    v.vertigo(2.0, 3.0, (0.5, -3.0, 1.7), (0, 0.5, 1.7), 24, 48)
+    tgt, ratios = Vector((0, 0.5, 1.7)), []
+    for f in range(T.F(2.0), T.F(3.0) + 1):
+        sc.frame_set(f)
+        ratios.append((v.rig.location - tgt).length / v.ob.data.lens)
+    check('a dolly zoom keeps the subject the same size (distance / lens stays fixed)', max(ratios) - min(ratios) < 1e-3 * max(ratios))
+    check('a dolly zoom ends twice as far away at twice the lens', abs(ratios[-1] * 48 - (Vector((0.5, -3.0, 1.7)) - tgt).length * 2) < 1e-3)
+    b = T.Actor('ots', {'outfit': 'suit', 'hair': 'side'}, at=(0, -1, 0), back=True)
+    check('an actor can be seen from behind (for over-the-shoulder shots)', b.who.get('back') is True and b.job(1, 2)['who']['back'] is True)
+    door = K.frame_through((0, 2, 0), w=3.4, h=3.0, hole=(1.2, 2.1))
+    bpy.context.view_layer.update()
+    pieces = [o for o in bpy.data.objects if o.type == 'MESH' and o.parent == door]
+
+    def blocks(p):
+        for o in pieces:
+            q = o.matrix_world.inverted() @ Vector(p)
+            xs, ys, zs = zip(*(v.co[:] for v in o.data.vertices))
+            if min(xs) <= q.x <= max(xs) and min(ys) <= q.y <= max(ys) and min(zs) <= q.z <= max(zs):
+                return True
+        return False
+    check('a doorway frame is built around an opening', len(pieces) >= 5 and not blocks((0, 2, 1.0)) and blocks((1.4, 2, 1.0)) and blocks((0, 2, 2.6)))
+    win = K.frame_through((0, 6, 1.0), w=3.0, h=3.0, hole=(1.0, 1.0), sill=1.0)
+    bpy.context.view_layer.update()
+    pieces = [o for o in bpy.data.objects if o.type == 'MESH' and o.parent == win]
+    check('a window frame has a wall under the sill', not blocks((0, 6, 1.5)) and blocks((0, 6, 0.5)))
+
+    # many machines: --part K/N shares every frame once and evenly
+    import render  # noqa: E402
+    plan, t = [], 0.0
+    for i, d in enumerate((1.42, 5.2, 0.8, 3.1, 2.4, 6.0, 1.9)):
+        plan.append(dict(i=i, t0=t, t1=t + d, handle=10 if i == 2 else 0))
+        t += d
+    want = sorted(f for p in plan for f in range(render.frames_of(p)[0], render.frames_of(p)[1] + 1))
+    for n in (1, 3, 8, 20, 40):
+        parts = render.split(plan, n)
+        got = sorted(f for part in parts for rs in part.values() for a, b in rs for f in range(a, b + 1))
+        loads = [sum(b - a + 1 for rs in part.values() for a, b in rs) for part in parts]
+        check(f'split into {n}: every frame rendered exactly once', got == want and len(parts) == n)
+        check(f'split into {n}: no machine gets much more than its share', max(loads) <= max(24, -(-len(want) // n)) + 24)
+        check(f'split into {n}: ranges stay inside their shot', all(render.frames_of(plan[i])[0] <= a <= b <= render.frames_of(plan[i])[1] for part in parts for i, rs in part.items() for a, b in rs))
+else:
+    print('skip the Blender scenery kit (no bpy: bash setup.sh --blender)')
+
+print('\n' + ('all passed' if not fails else f'{fails} failed'))
+sys.exit(1 if fails else 0)

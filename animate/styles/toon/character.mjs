@@ -102,7 +102,8 @@ function torso(ctx, o, outfit, coat, shirt, sh, hip, long) {
     ctx.lineTo(w + flare - 10, bot + 2); ctx.quadraticCurveTo(w + flare, bot + 2, w + flare, bot - 6);
     ctx.lineTo(w + 1, sh + 18); ctx.quadraticCurveTo(w + 2, sh + 2, w - 6, sh); ctx.closePath();
   };
-  const under = outfit === 'jacket' || outfit === 'suit' || outfit === 'labcoat' || outfit === 'vest' ? shirt : coat;
+  if (o.back) outfit = outfit === 'labcoat' || outfit === 'jacket' || outfit === 'suit' || outfit === 'vest' ? 'back-' + outfit : outfit;
+  const under = outfit === 'jacket' || outfit === 'suit' || outfit === 'labcoat' || outfit === 'vest' ? shirt : outfit === 'back-labcoat' ? (o.coat || '#f4f4f0') : coat;
   body(); fs(ctx, under, 0);
   ctx.save(); body(); ctx.clip();
   // a soft cel shadow down the back side
@@ -117,22 +118,22 @@ function torso(ctx, o, outfit, coat, shirt, sh, hip, long) {
     line(ctx, [[-gap, sh], [-gap - 10, sh + 22], [-gap + 2, sh + 40]], 3.2); line(ctx, [[gap + 6, sh], [gap + 18, sh + 24], [gap + 6, sh + 44]], 3.2);
     if (outfit === 'suit') { path(ctx, [[0, sh + 6], [6, sh + 14], [2, sh + 46], [-3, sh + 52], [-7, sh + 46], [-4, sh + 14]]); fs(ctx, o.tie || '#c4371f', 2.4); }
   }
-  if (outfit === 'uniform' || o.buttons) for (let i = 0; i < 3; i++) ell(ctx, 4, sh + 16 + i * 18, 3.2, 3.2, 0, o.buttonColor || '#e8c34a', 1.6);
+  if (!o.back && (outfit === 'uniform' || o.buttons)) for (let i = 0; i < 3; i++) ell(ctx, 4, sh + 16 + i * 18, 3.2, 3.2, 0, o.buttonColor || '#e8c34a', 1.6);
   if (outfit === 'armor') { // overlapping scales
     ctx.strokeStyle = shade(coat, -0.35); ctx.lineWidth = 2.2;
     for (let r = 0; r < 7; r++) for (let c = -3; c <= 3; c++) { ctx.beginPath(); ctx.arc(c * 14 + (r % 2) * 7, sh + 10 + r * 12, 7, 0, Math.PI); ctx.stroke(); }
   }
   if (outfit === 'toga') { ctx.fillStyle = o.shirt || shade(coat, -0.12); path(ctx, [[-w - 10, sh + 6], [w + 10, sh + 70], [w + 10, sh + 86], [-w - 10, sh + 22]]); ctx.fill(); line(ctx, [[-w, sh + 12], [w + 6, sh + 74]], 2.4, shade(coat, -0.35)); }
   if (outfit === 'apron') { path(ctx, [[-18, sh + 26], [18, sh + 26], [22, bot + 4], [-22, bot + 4]]); fs(ctx, o.shirt || '#f4f4f0', 2.4); }
-  if (o.sash) { path(ctx, [[-w - 6, sh + 2], [-w + 10, sh - 4], [w + 8, hip - 6], [w - 8, hip + 6]]); fs(ctx, o.sash, 2); }
+  if (o.sash && !o.back) { path(ctx, [[-w - 6, sh + 2], [-w + 10, sh - 4], [w + 8, hip - 6], [w - 8, hip + 6]]); fs(ctx, o.sash, 2); }
   ctx.restore();
   // neckline (a tee shows the neck hole; others a collar)
-  if (outfit === 'tee' || outfit === 'tunic' || outfit === 'dress') { ctx.beginPath(); ctx.arc(0, sh - 2, 12, 0.15 * Math.PI, 0.85 * Math.PI); fs(ctx, shade(under, -0.3), 0); }
+  if (!o.back && (outfit === 'tee' || outfit === 'tunic' || outfit === 'dress')) { ctx.beginPath(); ctx.arc(0, sh - 2, 12, 0.15 * Math.PI, 0.85 * Math.PI); fs(ctx, shade(under, -0.3), 0); }
   if (o.belt) { path(ctx, [[-w - 3, hip - 12], [w + 3, hip - 12], [w + 4, hip - 2], [-w - 4, hip - 2]]); fs(ctx, o.belt, 2.4); path(ctx, [[-6, hip - 13], [6, hip - 13], [6, hip - 1], [-6, hip - 1]]); fs(ctx, o.buckle || '#e8c34a', 2); }
-  if (o.badge) star(ctx, 16, sh + 22, 8, o.badge === true ? '#e8c34a' : o.badge);
+  if (o.badge && !o.back) star(ctx, 16, sh + 22, 8, o.badge === true ? '#e8c34a' : o.badge);
   // sleeve caps on the shoulders (the stick arms come out of them)
   body(); fs(ctx, null, LW);
-  for (const sx of [-w + 2, w - 2]) { ctx.beginPath(); ctx.ellipse(sx, sh + 12, 11, 13, 0, 0, TAU); fs(ctx, outfit === 'labcoat' ? (o.coat || '#f4f4f0') : (outfit === 'jacket' || outfit === 'suit' || outfit === 'vest' ? coat : under), 3.4); }
+  for (const sx of [-w + 2, w - 2]) { ctx.beginPath(); ctx.ellipse(sx, sh + 12, 11, 13, 0, 0, TAU); fs(ctx, outfit === 'labcoat' || outfit === 'back-labcoat' ? (o.coat || '#f4f4f0') : (/jacket|suit|vest/.test(outfit) ? coat : under), 3.4); }
 }
 
 function pattern(ctx, kind, col, top, bot) {
@@ -161,6 +162,7 @@ function arm(ctx, sx, sy, [a1, a2], o, hold, coat) {
 function head(ctx, x, y, r, o) {
   const skin = o.skin || HEAD, look = (o.look || 0) * 0.12, em = o.emotion || o.mood || 'neutral';
   ctx.save(); ctx.translate(x, y); ctx.rotate(look);
+  if (o.back) { backOfHead(ctx, r, o, skin); ctx.restore(); return; }
   if (o.hair === 'long' || o.hair === 'ponytail') backHair(ctx, r, o);
   if (o.cape || o.hat === 'hood') { /* the hood sits behind the head */ if (o.hat === 'hood') { ctx.beginPath(); ctx.arc(0, -2, r + 14, 0, TAU); fs(ctx, o.hatColor || '#5a4a3a'); } }
   // the head: a slightly squashed circle, tinted when angry
@@ -177,6 +179,24 @@ function head(ctx, x, y, r, o) {
   if (o.glasses) glasses(ctx, r, o);
   if (o.hat) hat(ctx, r, o);
   ctx.restore();
+}
+// seen from behind (o.back — the blurred head in front of an over-the-shoulder shot): no face, the hair covers the back
+function backOfHead(ctx, r, o, skin) {
+  if (o.hair === 'long' || o.hair === 'ponytail') backHair(ctx, r, o);
+  if (o.hat === 'hood') { ctx.beginPath(); ctx.arc(0, -2, r + 14, 0, TAU); fs(ctx, o.hatColor || '#5a4a3a'); }
+  ell(ctx, 0, 0, r, r * 0.97, 0, skin, LW + 0.6);
+  ctx.save(); ctx.beginPath(); ctx.ellipse(0, 0, r - 2, r * 0.97 - 2, 0, 0, TAU); ctx.clip();
+  ctx.fillStyle = 'rgba(0,0,0,0.1)'; ctx.beginPath(); ctx.ellipse(r * 0.5, r * 0.15, r * 0.6, r, 0, 0, TAU); ctx.fill();
+  if (o.hair && o.hair !== 'bald' && o.hair !== 'buzz') {
+    const c = o.hair === 'wild' ? (o.hairColor || '#eeeae0') : (o.hairColor || '#2a1c14');
+    ctx.beginPath(); ctx.moveTo(-r * 1.1, r * 0.42); ctx.bezierCurveTo(-r * 0.5, r * 0.62, r * 0.5, r * 0.62, r * 1.1, r * 0.42);
+    ctx.lineTo(r * 1.1, -r * 1.2); ctx.lineTo(-r * 1.1, -r * 1.2); ctx.closePath(); ctx.fillStyle = c; ctx.fill();
+    line(ctx, [[-r * 0.2, -r * 0.7], [-r * 0.05, r * 0.2]], 2.4, shade(c, 0.2)); line(ctx, [[r * 0.3, -r * 0.6], [r * 0.4, r * 0.25]], 2.4, shade(c, 0.2));
+  }
+  ctx.restore();
+  ell(ctx, 0, 0, r, r * 0.97, 0, null, LW + 0.6);
+  if (o.hair === 'wild' || o.hair === 'spiky' || o.hair === 'mohawk' || o.hair === 'messy') hair(ctx, r, o);
+  if (o.hat && o.hat !== 'hood') hat(ctx, r, o);
 }
 function mixHex(a, b, k) { const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16); const c = [16, 8, 0].map(s => Math.round(lerp((pa >> s) & 255, (pb >> s) & 255, k))); return '#' + c.map(v => v.toString(16).padStart(2, '0')).join(''); }
 

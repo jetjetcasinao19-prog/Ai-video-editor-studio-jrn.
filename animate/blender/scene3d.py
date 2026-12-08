@@ -1,0 +1,2197 @@
+"""Shared worlds for the 2.5D shorts: light and sky, the far horizon, meadows, and whole sets
+(a 1950s living room, a garage workshop, a main street, a shop, a greenhouse, an office, a
+computer room, a warehouse) plus the props they need (bubble wrap, cartons, a box truck, sofas…).
+
+    import scene3d as W
+    W.day(T); W.street(T, signs=['HARDWARE', 'DINER'])          # an outdoor set
+    W.home(T, wallpaper=W.bubble_wall)                           # an interior
+
+Interiors follow sets3d.room(): the back wall at +Y, the -Y side open for the camera; each set
+says where its back wall is. Sets are built for close, moving cameras: there is always
+something in front, something behind, and light from a window or a lamp.
+"""
+import math
+import random
+
+import bpy  # noqa: F401  (bpy before bmesh)
+import bmesh  # noqa: F401
+from mathutils import Vector
+
+import paint2d
+import sets3d as K
+import toon3d as T
+
+
+# ---------------------------------------------------------------------------
+# light, sky, horizon
+# ---------------------------------------------------------------------------
+
+def day(T, evening=False, seed=3, clouds=True, night=False):
+    """Sky, sun, puffy clouds and the distance haze that layers the far hills."""
+    if night:
+        T.sky((18, 24, 52), (60, 60, 96), 0.35)
+        T.sun(30, -50, 0.5, (150, 170, 255), angle=1)
+    elif evening:
+        T.sky((95, 120, 190), (255, 180, 120), 0.9)
+        T.sun(14, -55, 3.4, (255, 190, 130), angle=3)
+        if clouds:
+            T.clouds(18, seed, color=(255, 214, 196), glow=0.55)
+            T.clouds(14, seed + 50, color=(255, 222, 210), glow=0.5, radius=(55, 120), z=(38, 85), size=(7, 15))
+    else:
+        T.sky((105, 160, 230), (250, 222, 180), 1.0)
+        T.sun(42, -38, 4.2, (255, 238, 210))
+        if clouds:
+            T.clouds(18, seed, color=(255, 255, 252), glow=0.42)
+            T.clouds(14, seed + 50, color=(255, 255, 252), glow=0.4, radius=(55, 120), z=(38, 85), size=(7, 15))
+    T.haze(16, 300, 0.7)
+
+
+def far(T, seed=1, evening=False, town_yaw=24, keep=None, woods=170):
+    """The big picture behind an outdoor set: woods on the hills, a little town on the horizon, two ridgelines."""
+    if evening:
+        K.ridge(230, 30, 70, (120, 120, 120), seed=seed)
+        K.ridge(330, 52, 90, (150, 130, 150), seed=seed + 1)
+    else:
+        K.ridge(230, 30, 70, (90, 128, 100), seed=seed)
+        K.ridge(330, 52, 90, (120, 148, 165), seed=seed + 1)
+    if town_yaw is not None:
+        K.town(yaw=town_yaw, radius=165, seed=seed)
+    if woods:
+        def ok(x, y):
+            r = math.hypot(x, y)
+            return 46 < r < 110 and (keep is None or keep(x, y))
+        K.forest((-110, 110, -110, 110), woods, seed=seed + 3, keep=ok, s=(1.3, 2.4))
+
+
+def meadow(T, keep, n=2600, area=(-38, 38, -24, 38), seed=1, evening=False, flowers=True, center=(0, 6), radius=40):
+    """Grass tufts and a scatter of flowers wherever keep(x, y) says the grass is."""
+    def ok(x, y):
+        return keep(x, y) and math.hypot(x - center[0], y - center[1]) < radius
+    T.tufts('tufts', n, area, color=(150, 180, 80) if not evening else (165, 165, 80), color2=(60, 95, 40), seed=seed, keep=ok)
+    if flowers:
+        T.flowers('flowers', n // 8, area, seed=seed + 1, keep=ok)
+
+
+def noise_patch(x, y):
+    """True in clumpy patches (so dry grass grows in clusters, not evenly)."""
+    return math.sin(x * 0.9 + math.cos(y * 0.7) * 2) + math.cos(y * 1.1 + x * 0.3) > 0.4
+
+
+def ruts(T, pts, gap=1.5, color=(140, 112, 82)):
+    """Two tyre tracks worn into the dirt along pts."""
+    for side in (-1, 1):
+        off = []
+        for i, (x, y) in enumerate(pts):
+            ax, ay = pts[max(i - 1, 0)]
+            bx, by = pts[min(i + 1, len(pts) - 1)]
+            dx, dy = bx - ax, by - ay
+            L = math.hypot(dx, dy) or 1
+            off.append((x - dy / L * gap / 2 * side, y + dx / L * gap / 2 * side))
+        K.road(off, width=0.34, color=color, dashes=False, z=0.004)
+
+
+def restyle_room(wall=None, floor=None, tex='stripes', stripe=None, scale=9, tiles=1.7, floor_tex='checker', mat=None):
+    """Re-paint the walls (wallpaper) and floor of the room() just built. mat: a ready wall material."""
+    wm = mat or (T.paint('paper', wall, rough=0.85, tex=tex, color2=stripe, scale=scale) if wall else None)
+    if floor:
+        fm = T.paint('tiles', floor[0], rough=0.35 if floor_tex == 'checker' else 0.6, tex=floor_tex, color2=floor[1],
+                     scale=tiles if floor_tex == 'checker' else 5)
+    else:
+        fm = None
+    for ob in bpy.data.objects:
+        if ob.type != 'MESH' or not ob.parent or not ob.parent.name.startswith('room'):
+            continue
+        if ob.name.startswith(('back', 'side')) and wm:
+            ob.data.materials.clear()
+            ob.data.materials.append(wm)
+        elif ob.name.startswith('floor') and fm:
+            ob.data.materials.clear()
+            ob.data.materials.append(fm)
+
+
+def soft_light(T, back_y, h=3.4, warm=(255, 220, 170), fill=1.0):
+    """Interior light: a big warm key from above the action, a side light and a soft fill from the camera."""
+    T.lamp((0, back_y - 5.5, h - 0.15), 220 * fill, warm, 2.0, kind='AREA')
+    T.lamp((-3.4, back_y - 7, h - 0.9), 130 * fill, (255, 228, 190), 1.0, kind='AREA')
+    T.lamp((0, back_y - 11, 1.8), 85 * fill, (255, 236, 212), 3.0, kind='AREA')
+
+
+# ---------------------------------------------------------------------------
+# materials and small props
+# ---------------------------------------------------------------------------
+
+def shared(name, color, **kw):
+    """One material per name in the current shot (hundreds of cartons share a handful of paints)."""
+    m = bpy.data.materials.get(name)
+    return m if m is not None else T.paint(name, color, **kw)
+
+
+def bubble_mat(tint=(222, 240, 252), alpha=0.42):
+    """Clear plastic: glossy, see-through, with a bright rim of reflected light."""
+    m, nt, out = T._nodes('bubbles')
+    bs = nt.nodes.new('ShaderNodeBsdfPrincipled')
+    bs.inputs['Base Color'].default_value = T._rgba(tint)
+    bs.inputs['Roughness'].default_value = 0.06
+    for k, v in (('Specular IOR Level', 0.9), ('Coat Weight', 1.0), ('Alpha', alpha)):
+        try:
+            bs.inputs[k].default_value = v
+        except KeyError:
+            pass
+    # the dome edges (facing away from the camera) read whiter, like real bubble wrap
+    lw = nt.nodes.new('ShaderNodeLayerWeight')
+    lw.inputs['Blend'].default_value = 0.35
+    mix = nt.nodes.new('ShaderNodeMath')
+    mix.operation = 'MULTIPLY_ADD'
+    mix.inputs[1].default_value = 0.5
+    mix.inputs[2].default_value = alpha
+    nt.links.new(lw.outputs['Facing'], mix.inputs[0])
+    nt.links.new(mix.outputs[0], bs.inputs['Alpha'])
+    nt.links.new(bs.outputs[0], out.inputs[0])
+    return m
+
+
+def bubble_sheet(loc, w=1.0, h=0.7, r=0.022, gap=0.055, rot=(0, 0, 0), parent=None, backing=None, seed=1, name='bubblewrap', mat=None):
+    """Bubble wrap: a clear sheet with domes on its +Z side (lay it flat, or rot it onto a wall).
+    backing: a colour for an opaque layer under it (wallpaper, cardboard). Returns the root (scale its Z to
+    inflate the bubbles: 0.05 → 1)."""
+    root = T._link(bpy.data.objects.new(name, None), parent)
+    root.location = loc
+    root.rotation_euler = rot
+    m = mat or bubble_mat()
+    rnd = random.Random(seed)
+
+    # one dome made once, then copied vertex by vertex (a bmesh operator per dome walks the whole growing
+    # mesh each time: thousands of domes took minutes)
+    tb = bmesh.new()
+    bmesh.ops.create_uvsphere(tb, u_segments=10, v_segments=6, radius=1.0)
+    bmesh.ops.remove_doubles(tb, verts=tb.verts, dist=1e-6)
+    tb.verts.index_update()
+    tv = [(v.co.x, v.co.y, max(v.co.z, 0.0) * 0.85) for v in tb.verts]
+    tf = [[v.index for v in f.verts] for f in tb.faces]
+    tb.free()
+
+    def domes(bm):
+        nx, ny = max(1, int(w / gap)), max(1, int(h / gap))
+        for j in range(ny):
+            for i in range(nx):
+                x = -w / 2 + (i + 0.5 + (0.5 if j % 2 else 0)) * w / (nx + 0.5)
+                y = -h / 2 + (j + 0.5) * h / ny
+                rr = r * rnd.uniform(0.93, 1.05)
+                vs = [bm.verts.new((x + a * rr, y + b * rr, c * rr)) for a, b, c in tv]
+                for f in tf:
+                    try:
+                        bm.faces.new([vs[k] for k in f])
+                    except ValueError:  # the squashed bottom ring: skip a degenerate face
+                        pass
+    T.mesh(name + '.domes', domes, m, parent=root)
+    T.mesh(name + '.film', T._box((w, h, 0.002), off=(0, 0, 0.0)), m, parent=root, smooth=False)
+    if backing:
+        T.mesh(name + '.back', T._box((w, h, 0.006), off=(0, 0, -0.005)), T.paint(name + '.bk', backing, rough=0.8), parent=root, smooth=False)
+    return root
+
+
+def carton(loc, size=(0.5, 0.4, 0.35), yaw=0.0, parent=None, label=None, color=(196, 150, 98), tape=True, fragile=False):
+    """A cardboard box: brown board, a tape strip over the top, an optional label or FRAGILE stamp."""
+    sx, sy, sz = size
+    root = T._link(bpy.data.objects.new('carton', None), parent)
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    board = shared('carton|%d,%d,%d' % tuple(color), color, rough=0.8, tex='noise', color2=tuple(c * 0.86 for c in color), scale=6)
+    T.prop('cartonbox', T._box((sx, sy, sz), off=(0, 0, sz / 2)), color, parent=root, ol=0.006, mat=board)
+    if tape:
+        tm = shared('cartontape', (222, 190, 130), rough=0.3)
+        T.prop('tape', T._box((0.07, sy + 0.004, 0.004), off=(0, 0, sz + 0.001)), (222, 190, 130), parent=root, ol=0.0, mat=tm)
+        T.prop('tapef', T._box((0.07, 0.004, sz * 0.3), off=(0, -sy / 2 - 0.001, sz * 0.85)), (222, 190, 130), parent=root, ol=0.0, mat=tm)
+    if fragile or label:
+        txt = 'FRAGILE' if fragile else label
+        p = paint2d.sign(txt, 800, 300, bg=(196, 150, 98), fg=(190, 35, 30) if fragile else (40, 30, 25), border=(190, 35, 30) if fragile else None)
+        T.picture('cartonlabel', p, sx * 0.8, sx * 0.3, loc=(0, -sy / 2 - 0.004, sz * 0.45), parent=root)
+    return root
+
+
+def carton_stack(loc, cols=3, rows=2, layers=3, size=(0.5, 0.4, 0.35), seed=1, yaw=0.0, labels=(), fragile=0.2):
+    """A pallet-free pile of cartons, slightly askew."""
+    rnd = random.Random(seed)
+    root = T._link(bpy.data.objects.new('cartons', None))
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    k = 0
+    for z in range(layers):
+        for j in range(rows):
+            for i in range(cols - (z % 2 and rnd.random() < 0.4)):
+                s = (size[0] * rnd.uniform(0.92, 1.0), size[1] * rnd.uniform(0.92, 1.0), size[2])
+                carton(((i - (cols - 1) / 2) * size[0] * 1.03, (j - (rows - 1) / 2) * size[1] * 1.03, z * size[2]), s, yaw=rnd.uniform(-0.06, 0.06),
+                       parent=root, label=labels[k % len(labels)] if labels and rnd.random() < 0.3 else None, fragile=rnd.random() < fragile)
+                k += 1
+    return root
+
+
+def roll(loc, r=0.12, length=0.9, color=(242, 218, 168), stripe=(226, 196, 140), yaw=0.0, upright=False, parent=None, bubbles=False):
+    """A roll of wallpaper (or of bubble wrap: bubbles=True) lying down, or standing up."""
+    root = T._link(bpy.data.objects.new('roll', None), parent)
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    if bubbles:
+        m = bubble_mat(alpha=0.6)
+        T.mesh('rollb', T._cyl(r, length, 32, axis='Z' if upright else 'X', off=(0, 0, length / 2 if upright else r)), m, parent=root)
+        T.prop('rollcore', T._cyl(r * 0.35, length + 0.02, 16, axis='Z' if upright else 'X', off=(0, 0, length / 2 if upright else r)), (190, 150, 100), parent=root, ol=0.004)
+    else:
+        T.prop('rollp', T._cyl(r, length, 32, axis='Z' if upright else 'X', off=(0, 0, length / 2 if upright else r)), color, parent=root, ol=0.008,
+               tex='stripes', color2=stripe, scale=30)
+    return root
+
+
+def sofa(loc, yaw=0.0, color=(70, 130, 140), w=2.2, legs=(60, 45, 35)):
+    """A 1950s sofa: a low seat, a back, round arms, tapered legs, two cushions."""
+    root = T._link(bpy.data.objects.new('sofa', None))
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    T.prop('sofaseat', T._box((w, 0.85, 0.22), off=(0, 0, 0.42), bevel=0.06), color, parent=root, ol=0.012, tex='brush', scale=10)
+    T.prop('sofaback', T._box((w, 0.22, 0.55), off=(0, 0.36, 0.78), bevel=0.08), color, parent=root, ol=0.012, tex='brush', scale=10)
+    for sx in (-1, 1):
+        T.prop('sofaarm', T._box((0.2, 0.85, 0.32), off=(sx * (w / 2 + 0.06), 0, 0.6), bevel=0.08), color, parent=root, ol=0.012, tex='brush', scale=10)
+        for sy in (-0.3, 0.3):
+            T.prop('sofaleg', T._cyl(0.03, 0.3, 10, r2=0.018, off=(sx * (w / 2 - 0.05), sy, 0.15)), legs, parent=root, ol=0.004)
+    for i, x in enumerate((-w / 4, w / 4)):
+        T.prop('cushion', T._box((w / 2 - 0.1, 0.7, 0.12), off=(x, -0.02, 0.58), bevel=0.05), tuple(min(255, c * 1.08) for c in color), parent=root, ol=0.008)
+    T.prop('pillow', T._box((0.4, 0.14, 0.36), off=(-w / 2 + 0.3, 0.2, 0.78), bevel=0.06), (235, 190, 80), parent=root, ol=0.006, rot=(0, 0, 0.2))
+    return root
+
+
+def armchair(loc, yaw=0.0, color=(200, 90, 60)):
+    root = T._link(bpy.data.objects.new('chair', None))
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    T.prop('chseat', T._box((0.8, 0.8, 0.2), off=(0, 0, 0.42), bevel=0.06), color, parent=root, ol=0.01, tex='brush', scale=10)
+    T.prop('chback', T._box((0.8, 0.2, 0.65), off=(0, 0.32, 0.82), bevel=0.08), color, parent=root, ol=0.01, tex='brush', scale=10)
+    for sx in (-1, 1):
+        T.prop('charm', T._box((0.14, 0.78, 0.26), off=(sx * 0.45, 0, 0.6), bevel=0.06), color, parent=root, ol=0.01)
+        for sy in (-0.3, 0.3):
+            T.prop('chleg', T._cyl(0.025, 0.3, 10, r2=0.015, off=(sx * 0.33, sy, 0.15)), (60, 45, 35), parent=root, ol=0.004)
+    return root
+
+
+def floor_lamp(loc, h=1.6, shade=(245, 225, 170), energy=40, on=True):
+    T.prop('flbase', T._cyl(0.16, 0.04, 20, off=(0, 0, 0.02)), (50, 45, 40), loc=loc, ol=0.004)
+    T.prop('flpole', T._cyl(0.015, h, 8, off=(0, 0, h / 2)), (180, 150, 80), loc=loc, ol=0.003, rough=0.3)
+    T.mesh('flshade', T._cyl(0.24, 0.3, 24, r2=0.14, off=(0, 0, h)), T.flat('flshade', shade, 1.1 if on else 0.3), loc=loc)
+    if on:
+        T.lamp((loc[0], loc[1], loc[2] + h - 0.05), energy, (255, 210, 150), 0.25)
+
+
+def coffee_table(loc, yaw=0.0, w=1.1, color=(120, 80, 50)):
+    root = T._link(bpy.data.objects.new('ctable', None))
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    T.prop('cttop', T._box((w, 0.55, 0.05), off=(0, 0, 0.42), bevel=0.02), color, parent=root, ol=0.008, tex='wood', scale=8)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            T.prop('ctleg', T._cyl(0.022, 0.42, 8, r2=0.014, off=(sx * (w / 2 - 0.08), sy * 0.2, 0.21)), (60, 45, 35), parent=root, ol=0.003)
+    T.prop('ctvase', T._cyl(0.05, 0.16, 16, r2=0.035, off=(0, 0, 0.53)), (230, 90, 70), parent=root, ol=0.004, rough=0.3)
+    T.prop('ctbook', T._box((0.22, 0.16, 0.04), off=(0.25, 0.05, 0.47)), (60, 90, 150), parent=root, ol=0.003)
+    return root
+
+
+def tv_set(loc, yaw=0.0, screen=(150, 175, 170)):
+    """A 1950s console television on legs."""
+    root = T._link(bpy.data.objects.new('tv', None))
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    T.prop('tvbody', T._box((0.8, 0.5, 0.7), off=(0, 0, 0.75), bevel=0.04), (110, 70, 45), parent=root, ol=0.01, tex='wood', scale=6)
+    T.mesh('tvscreen', T._box((0.5, 0.02, 0.4), off=(-0.08, -0.25, 0.8)), T.flat('tvglow', screen, 0.9), parent=root, smooth=False)
+    for i in range(2):
+        T.prop('tvknob', T._cyl(0.03, 0.03, 12, axis='Y', off=(0.29, -0.26, 0.9 - i * 0.12)), (220, 200, 150), parent=root, ol=0.002)
+    for sx in (-1, 1):
+        T.prop('tvleg', T._cyl(0.02, 0.4, 8, r2=0.012, off=(sx * 0.33, 0, 0.2)), (60, 45, 35), parent=root, ol=0.003)
+    for a in (-0.4, 0.4):
+        T.prop('tvant', T._cyl(0.006, 0.5, 6, off=(0, 0, 0.25)), (180, 180, 185), loc=(0, 0, 1.1), rot=(0, a, 0), parent=root, ol=0.0)
+    return root
+
+
+def workbench(loc, w=2.4, yaw=0.0, color=(150, 105, 65), seed=1):
+    """A heavy wooden workbench with a vice, a lower shelf and some clutter."""
+    rnd = random.Random(seed)
+    root = T._link(bpy.data.objects.new('bench', None))
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    T.prop('wbtop', T._box((w, 0.8, 0.08), off=(0, 0, 0.92)), color, parent=root, ol=0.012, tex='wood', scale=6)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            T.prop('wbleg', T._box((0.09, 0.09, 0.9), off=(sx * (w / 2 - 0.1), sy * 0.32, 0.45)), tuple(c * 0.85 for c in color), parent=root, ol=0.006)
+    T.prop('wbshelf', T._box((w - 0.2, 0.7, 0.04), off=(0, 0, 0.25)), tuple(c * 0.85 for c in color), parent=root, ol=0.006, tex='wood', scale=6)
+    T.prop('vice', T._box((0.18, 0.2, 0.14), off=(w / 2 - 0.2, -0.38, 1.02)), (60, 90, 120), parent=root, ol=0.005, rough=0.4)
+    T.prop('vicebar', T._cyl(0.012, 0.3, 8, axis='X', off=(w / 2 - 0.2, -0.5, 1.0)), (190, 190, 195), parent=root, ol=0.0)
+    for i in range(3):  # cans and a box on the low shelf
+        x = -w / 2 + 0.3 + i * 0.35
+        T.prop('wbcan', T._cyl(0.08, 0.18, 14, off=(x, 0.1, 0.36)), rnd.choice([(200, 60, 45), (70, 110, 160), (230, 190, 70)]), parent=root, ol=0.004, rough=0.35)
+    carton((w / 2 - 0.5, 0.05, 0.27), (0.45, 0.35, 0.3), parent=root, tape=False)
+    return root
+
+
+def pegboard(loc, w=2.0, h=1.0, yaw=0.0, seed=2):
+    """A pegboard of hung tools (hammers, saws, wrenches, a coil of rope) facing -Y."""
+    rnd = random.Random(seed)
+    root = T._link(bpy.data.objects.new('peg', None))
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    T.prop('pegb', T._box((w, 0.03, h), off=(0, 0, 0)), (200, 165, 115), parent=root, ol=0.006, tex='noise', scale=20)
+    steel, wood = (175, 178, 182), (150, 100, 60)
+    x = -w / 2 + 0.18
+    while x < w / 2 - 0.15:
+        kind = rnd.choice(('hammer', 'saw', 'wrench', 'rope', 'shears'))
+        z = rnd.uniform(-h / 2 + 0.25, h / 2 - 0.25)
+        if kind == 'hammer':
+            T.prop('hhandle', T._box((0.03, 0.03, 0.3)), wood, loc=(x, -0.03, z), parent=root, ol=0.003)
+            T.prop('hhead', T._box((0.14, 0.04, 0.045)), steel, loc=(x, -0.04, z + 0.16), parent=root, ol=0.003, rough=0.3)
+        elif kind == 'saw':
+            T.prop('sblade', T._box((0.12, 0.01, 0.42)), steel, loc=(x, -0.03, z), parent=root, ol=0.003, rough=0.25)
+            T.prop('shandle', T._box((0.1, 0.03, 0.1)), (180, 60, 40), loc=(x, -0.035, z + 0.24), parent=root, ol=0.003)
+        elif kind == 'wrench':
+            for k in range(3):
+                T.prop('wr', T._box((0.025, 0.012, 0.18 + k * 0.05)), steel, loc=(x - 0.05 + k * 0.05, -0.03, z), parent=root, ol=0.002, rough=0.3)
+        elif kind == 'rope':
+            T.prop('rope', T._cyl(0.11, 0.05, 20, axis='Y'), (210, 180, 120), loc=(x, -0.05, z), parent=root, ol=0.004, tex='noise', scale=30)
+        else:
+            T.prop('shear', T._box((0.05, 0.015, 0.26)), (60, 90, 140), loc=(x, -0.03, z), rot=(0, 0.2, 0), parent=root, ol=0.003)
+        x += rnd.uniform(0.2, 0.32)
+    return root
+
+
+def bulb(loc, drop=0.6, energy=55, ceiling=None):
+    """A bare hanging bulb on a cord (garages, sheds, basements)."""
+    top = ceiling if ceiling is not None else loc[2] + drop
+    T.prop('cord', T._cyl(0.006, top - loc[2], 6, off=(0, 0, (top - loc[2]) / 2)), (30, 30, 30), loc=loc, ol=0.0)
+    T.prop('socket', T._cyl(0.03, 0.06, 10, off=(0, 0, 0.0)), (60, 60, 60), loc=loc, ol=0.002)
+    T.mesh('bulb', T._sphere(0.045), T.flat('bulbglow', (255, 225, 160), 3.0), loc=(loc[0], loc[1], loc[2] - 0.06))
+    T.lamp((loc[0], loc[1], loc[2] - 0.12), energy, (255, 205, 140), 0.12)
+
+
+def box_truck(loc, yaw=0.0, color=(235, 232, 222), cab=(200, 50, 40), text=None, s=1.0, open_back=False):
+    """A 1950s delivery truck: a rounded cab and a box body with a painted name. Faces +X when yaw = 0."""
+    root = T._link(bpy.data.objects.new('truck', None))
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    root.scale = (s, s, s)
+    T.prop('tbox', T._box((3.6, 2.1, 2.2), off=(-0.8, 0, 1.55), bevel=0.04), color, parent=root, ol=0.02)
+    T.prop('tcab', T._box((1.5, 2.0, 1.5), off=(1.85, 0, 1.2), bevel=0.18), cab, parent=root, ol=0.02, rough=0.35)
+    T.prop('thood', T._box((0.9, 1.9, 0.75), off=(2.9, 0, 0.85), bevel=0.2), cab, parent=root, ol=0.02, rough=0.35)
+    glass = T.paint('tglass', (60, 90, 120), rough=0.05, spec=0.9)
+    T.mesh('twind', T._box((0.05, 1.7, 0.6), off=(2.58, 0, 1.6)), glass, parent=root, smooth=False)
+    for sy in (-1, 1):
+        T.mesh('tside', T._box((0.7, 0.05, 0.55), off=(1.9, sy * 1.0, 1.55)), glass, parent=root, smooth=False)
+    for x in (-1.9, -0.4, 2.6):
+        for sy in (-1, 1):
+            T.prop('twheel', T._cyl(0.42, 0.3, 24, axis='Y', off=(x, sy * 0.95, 0.42)), (30, 30, 32), parent=root, ol=0.01)
+            T.prop('thub', T._cyl(0.18, 0.32, 16, axis='Y', off=(x, sy * 0.95, 0.42)), (200, 200, 205), parent=root, ol=0.004, rough=0.3)
+    T.prop('tbumper', T._box((0.12, 2.1, 0.18), off=(3.38, 0, 0.5)), (210, 210, 215), parent=root, ol=0.006, rough=0.2)
+    for sy in (-0.7, 0.7):
+        T.mesh('thead', T._cyl(0.12, 0.06, 16, axis='X', off=(3.36, sy, 0.95)), T.flat('theadl', (255, 245, 220), 1.2), parent=root)
+    if text:
+        p = paint2d.sign(text, 1200, 420, bg=color, fg=cab, border=None)
+        for sy, rz in ((-1.06, 0), (1.06, math.pi)):
+            T.picture('ttext', p, 3.0, 1.05, loc=(-0.8, sy, 1.75), rot=(0, 0, rz), parent=root)
+    return root
+
+
+# ---------------------------------------------------------------------------
+# whole sets
+# ---------------------------------------------------------------------------
+
+def home(T, wallpaper=None, wall=(242, 218, 168), stripe=(226, 196, 140), floor=(140, 95, 60), lamp_on=True, evening=False, seed=1):
+    """A 1950s living room; back wall at y = 6 (room 10 × 10 from y = -4). wallpaper: a function
+    (T, x0, x1, z0, z1, y) that dresses the back wall (e.g. bubble_wall), else striped paper."""
+    T.sky((120, 170, 230), (250, 225, 190), 0.7)
+    T.sun(28 if not evening else 10, -130, 3.0, (255, 230, 195) if not evening else (255, 180, 120))
+    K.room(10, 10, 3.2, wall=wall, floor=floor, floor_tex='wood', at=(0, -3, 0))
+    restyle_room(wall, stripe=stripe, scale=9)
+    K.wainscot(10, 10, at=(0, -3, 0), color=(120, 85, 55), height=0.9)
+    soft_light(T, 6, 3.2, fill=1.0 if lamp_on else 0.6)
+    if wallpaper:
+        wallpaper(T, -4.85, 4.85, 0.0, 3.2, 5.88)
+    sofa((-0.4, 4.9, 0), color=(70, 130, 140))
+    armchair((2.9, 3.6, 0), yaw=math.radians(-35), color=(200, 90, 60))
+    coffee_table((-0.4, 3.5, 0))
+    floor_lamp((-2.2, 5.2, 0), on=lamp_on)
+    tv_set((-3.9, 3.8, 0), yaw=math.radians(60))
+    K.rug((-0.2, 3.6, 0), 3.4, 2.4, seed=seed)
+    K.window((4.88, 1.4, 1.75), 2.0, 1.4, 'hills' if not evening else 'sunset', yaw=math.radians(-90), seed=seed + 4)
+    K.blinds((4.88, 1.4, 1.75), 2.0, 1.4, down=0.3, yaw=math.radians(-90))
+    K.plant((4.2, 5.2, 0), 1.2, seed=seed + 2)
+    K.radiator((-4.7, 1.5, 0), w=1.1, yaw=math.radians(90))
+    K.wall_clock((-4.86, 3.0, 2.4), parent=None)
+    K.motes((-3.6, 3.6, 0.0, 5.0, 0.8, 2.8), n=40, seed=seed)
+
+
+def bubble_wall(T, x0, x1, z0, z1, y, r=0.03, gap=0.075, paper=(242, 214, 160), stripe=(228, 190, 130)):
+    """1957's idea: bubble wrap glued over striped wallpaper, floor to picture rail."""
+    w, h = x1 - x0, (z1 - z0) - 0.95
+    wm = T.paint('bwpaper', paper, rough=0.85, tex='stripes', color2=stripe, scale=9)
+    T.mesh('bwback', T._box((w, 0.02, h), off=(0, 0, 0)), wm, loc=((x0 + x1) / 2, y - 0.02, z0 + 0.95 + h / 2), smooth=False)
+    return bubble_sheet(((x0 + x1) / 2, y - 0.04, z0 + 0.95 + h / 2), w, h, r=r, gap=gap, rot=(math.radians(90), 0, 0), name='bwall')
+
+
+def workshop(T, seed=1, lamp=True, door_light=True):
+    """A brick garage workshop; back wall at y = 6 (room 10 × 10 from y = -4): two benches, a pegboard,
+    shelves of tins, bare bulbs, a window and a roll-up door glowing with daylight."""
+    T.sky((120, 170, 230), (250, 225, 190), 0.7)
+    T.sun(30, -140, 3.2, (255, 232, 200))
+    K.room(10, 10, 3.4, wall=(176, 96, 70), floor=(150, 148, 142), floor_tex='noise', at=(0, -3, 0))
+    restyle_room(mat=T.paint('wsbrick', (176, 96, 70), rough=0.9, tex='brick', color2=(140, 70, 52)),
+                 floor=((150, 148, 142), (128, 126, 120)), floor_tex='noise')
+    soft_light(T, 6, 3.4, warm=(255, 214, 160), fill=0.9)
+    workbench((0, 4.6, 0), w=3.2, seed=seed)
+    pegboard((0, 5.85, 1.75), w=3.0, h=1.1, seed=seed + 1)
+    workbench((-4.2, 1.8, 0), w=2.0, yaw=math.radians(90), seed=seed + 2)
+    K.shelf((3.6, 5.88, 0), w=2.0, levels=(0.6, 1.2, 1.8, 2.4), seed=seed + 3)
+    K.window((-2.9, 5.88, 2.0), 1.6, 1.1, 'hills', seed=seed + 5)
+    if lamp:
+        for x in (-1.6, 1.6):
+            bulb((x, 3.8, 2.7), ceiling=3.35)
+    if door_light:  # daylight spilling in from the open roll-up door on the right
+        T.lamp((4.6, 2.2, 1.8), 260, (255, 240, 215), 2.5, kind='AREA')
+    K.barrel((3.9, 2.0, 0))
+    K.crate((3.8, 3.4, 0), s=0.7)
+    K.crate((4.2, 3.6, 0.7), s=0.55, yaw=0.3)
+    carton_stack((-3.6, 4.9, 0), 2, 1, 2, seed=seed)
+    T.prop('bucket', T._cyl(0.16, 0.3, 18, r2=0.13, off=(0, 0, 0.15)), (150, 155, 160), loc=(2.5, 4.1, 0), ol=0.006, rough=0.3)
+    K.motes((-3.0, 3.0, 1.0, 5.0, 0.9, 2.9), n=50, seed=seed)
+
+
+def street(T, signs=('HARDWARE', 'DINER', 'BAKERY', 'BANK', 'DRUGS', 'BARBER', 'CINEMA', 'GROCERY'), seed=1, evening=False,
+           length=110, half=7.0, sign_at=None, town=None, cars=True):
+    """A 1950s main street running away from the camera along +Y (a deep vanishing point):
+    shops both sides facing the road, sidewalks, lamp posts, parked cars, trees, hydrants."""
+    rnd = random.Random(seed)
+    T.ground(400, (120, 160, 80), (90, 130, 60), 'ground', 0.06)
+    K.road([(0, -30), (0, length)], width=half * 1.25, color=(70, 70, 75))
+    for sx in (-1, 1):
+        K.sidewalk(sx * half * 0.68 - 1.2, sx * half * 0.68 + 1.2, -30, length)
+    K.hills(700, 60, 26, 0.008, (120, 165, 80), (80, 125, 55), center=(0, 40))
+    far(T, seed, evening, town_yaw=None, woods=0)
+    walls = [(235, 225, 200), (215, 225, 235), (240, 220, 205), (225, 205, 175), (205, 215, 195), (190, 120, 90)]
+    trims = [(150, 60, 50), (60, 100, 140), (90, 110, 80), (160, 120, 50), (120, 60, 90)]
+    y, k = -4.0, 0
+    while y < length - 8:
+        for sx in (-1, 1):
+            wd = rnd.choice((6.0, 7.0, 8.0))
+            name = signs[k % len(signs)]
+            k += 1
+            K.building((sx * (half * 0.68 + 1.4), y + wd / 2, 0), w=wd, d=5.5, h=rnd.choice((3.2, 3.6, 4.2, 5.2)), wall=rnd.choice(walls),
+                       trim=rnd.choice(trims), roof=(95, 70, 60), windows=2, sign=name, walls=rnd.choice(('siding', 'brick', 'plain')),
+                       awning=rnd.choice(((200, 60, 50), (60, 120, 160), (230, 200, 90), None)), yaw=-sx * math.pi / 2, signs=1,
+                       glow=evening, seed=seed * 31 + k)
+        y += 8.5
+    for sy in range(0, int(length), 14):
+        for sx in (-1, 1):
+            K.lamp_post((sx * (half * 0.68 + 0.9), sy, 0), glow=evening)
+            if rnd.random() < 0.6:
+                K.tree((sx * (half * 0.68 + 0.7), sy + 6, 0), 0.9, color=(90, 145, 65), seed=sy + sx)
+    if cars:
+        cols = [(60, 110, 160), (200, 60, 50), (240, 200, 80), (90, 150, 110), (235, 235, 228), (120, 80, 130)]
+        for i, sy in enumerate(range(4, int(length) - 10, 9)):
+            for sx in (-1, 1):
+                if rnd.random() < 0.55:
+                    K.car((sx * half * 0.42, sy + rnd.uniform(-1, 1), 0), color=rnd.choice(cols), yaw=math.pi / 2 + (0 if sx > 0 else math.pi))
+    for sy in (2, 30, 58):
+        K.hydrant((half * 0.68 - 0.9, sy, 0))
+    if sign_at:
+        txt, (x, sy) = sign_at
+        K.signpost((x, sy, 0), txt, yaw=math.radians(-20))
+
+
+def shop(T, seed=1, sign='WALLPAPER', window_view='city', lamp=True):
+    """A small shop: a counter on the right, display tables and wall racks, a sign on the back wall
+    (back wall at y = 6, room 10 × 10 from y = -4), the street window on the left."""
+    T.sky((120, 170, 230), (250, 225, 190), 0.7)
+    T.sun(30, -60, 3.0, (255, 235, 205))
+    K.room(10, 10, 3.4, wall=(232, 226, 210), floor=(120, 80, 50), floor_tex='wood', at=(0, -3, 0))
+    restyle_room((232, 226, 210), stripe=(214, 206, 186), scale=12)
+    K.wainscot(10, 10, at=(0, -3, 0), color=(90, 110, 90), height=1.0)
+    soft_light(T, 6, 3.4, fill=1.0 if lamp else 0.55)
+    K.counter((3.2, 2.6, 0), w=3.2, color=(120, 70, 45))
+    K.cash_register((3.2, 2.6, 1.12))
+    for x in (-3.8, -1.2, 1.4, 3.6):
+        K.shelf((x, 5.88, 0), w=2.2, levels=(0.7, 1.35, 2.0), seed=seed + int(x * 3))
+    T.picture('shopsign', paint2d.sign(sign, 1400, 360, bg=(40, 70, 60), fg=(250, 240, 210), border=(220, 190, 110)), 3.2, 0.82,
+              loc=(-0.5, 5.86, 2.85), frame=(80, 55, 35))
+    K.window((-4.88, 2.0, 1.7), 2.6, 1.8, window_view, yaw=math.radians(90), seed=seed + 3)
+    K.pendant((-1.0, 2.6, 2.75), color=(60, 110, 90), energy=45, ceiling=3.35)
+    K.pendant((1.6, 2.6, 2.75), color=(60, 110, 90), energy=45, ceiling=3.35)
+    K.plant((-4.2, 5.2, 0), 1.1, seed=seed)
+    K.motes((-3.6, 3.6, 0.0, 5.0, 0.8, 2.8), n=30, seed=seed)
+
+
+def display_table(loc, w=1.6, color=(110, 75, 50), parent=None):
+    root = T._link(bpy.data.objects.new('dtable', None), parent)
+    root.location = loc
+    T.prop('dttop', T._box((w, 0.8, 0.06), off=(0, 0, 0.82)), color, parent=root, ol=0.008, tex='wood', scale=8)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            T.prop('dtleg', T._box((0.06, 0.06, 0.82), off=(sx * (w / 2 - 0.08), sy * 0.32, 0.41)), tuple(c * 0.8 for c in color), parent=root, ol=0.004)
+    return root
+
+
+def greenhouse(T, at=(0, 4, 0), w=6.0, d=12.0, h=2.4, ridge=1.2, seed=1, lined=False):
+    """A glasshouse: white frame, glass panes (lined=True: bubble wrap taped inside them), benches of
+    potted seedlings down both sides, a path in the middle. Its door end faces -Y."""
+    root = T._link(bpy.data.objects.new('greenhouse', None))
+    root.location = at
+    frame = T.paint('ghframe', (245, 245, 240), rough=0.4)
+    glass = bubble_mat((228, 245, 240), alpha=0.18) if not lined else bubble_mat((235, 245, 250), alpha=0.4)
+    for y in [i * d / 6 for i in range(7)]:
+        for sx in (-1, 1):
+            T.mesh('ghpost', T._box((0.07, 0.07, h), off=(sx * w / 2, y, h / 2)), frame, parent=root, smooth=False)
+            rl = math.hypot(w / 2, ridge)
+            ob = T.mesh('ghrafter', T._box((rl, 0.07, 0.07), off=(0, 0, 0)), frame, parent=root, smooth=False)
+            ob.location = (sx * w / 4, y, h + ridge / 2)
+            ob.rotation_euler = (0, sx * math.atan2(ridge, w / 2), 0)
+    T.mesh('ghridge', T._box((0.08, d, 0.08), off=(0, d / 2, h + ridge)), frame, parent=root, smooth=False)
+    for sx in (-1, 1):
+        T.mesh('ghside', T._box((0.01, d, h), off=(sx * w / 2, d / 2, h / 2)), glass, parent=root, smooth=False)
+        rl = math.hypot(w / 2, ridge)
+        ob = T.mesh('ghroof', T._box((rl, d, 0.01), off=(0, d / 2, 0)), glass, parent=root, smooth=False)
+        ob.location = (sx * w / 4, 0, h + ridge / 2)
+        ob.rotation_euler = (0, sx * math.atan2(ridge, w / 2), 0)
+        T.mesh('ghsill', T._box((0.1, d, 0.5), off=(sx * w / 2, d / 2, 0.25)), T.paint('ghbrick', (170, 90, 65), tex='brick'), parent=root, smooth=False)
+    T.mesh('ghend', T._box((w, 0.01, h), off=(0, d, h / 2)), glass, parent=root, smooth=False)
+    rnd = random.Random(seed)
+    soil = (95, 70, 50)
+    for sx in (-1, 1):
+        T.prop('ghbench', T._box((1.3, d - 0.6, 0.06), off=(sx * (w / 2 - 0.85), d / 2, 0.8)), (150, 110, 70), parent=root, ol=0.008, tex='wood', scale=6)
+        for y in [0.6 + i * 0.42 for i in range(int((d - 1.2) / 0.42))]:
+            for xx in (-0.35, 0.0, 0.35):
+                x = sx * (w / 2 - 0.85) + xx
+                T.prop('ghpot', T._cyl(0.1, 0.16, 12, r2=0.07, off=(0, 0, 0.91)), (190, 95, 60), loc=(x, y, 0), parent=root, ol=0.004)
+                T.prop('ghsoil', T._cyl(0.09, 0.01, 12, off=(0, 0, 0.99)), soil, loc=(x, y, 0), parent=root, ol=0.0)
+                T.prop('ghleaf', T._ico(rnd.uniform(0.08, 0.13), 1, 0.3, seed=rnd.randrange(99)), rnd.choice([(80, 150, 60), (110, 170, 70), (60, 130, 55)]),
+                       loc=(x, y, 1.07), parent=root, ol=0.004)
+    T.prop('ghpath', T._box((1.2, d, 0.02), off=(0, d / 2, 0.01)), (170, 150, 120), parent=root, ol=0.0, tex='noise', scale=8)
+    return root
+
+
+def office(T, calendar=('MARCH', '1960'), window='city', seed=1, sign=None):
+    """A 1950s–60s office; back wall at y = 7 (room 10 × 11 from y = -4): a desk with a lamp and phone,
+    a window with blinds, a bookcase, a filing cabinet, a coat rack, a wall clock."""
+    T.sky((120, 170, 230), (250, 225, 190), 0.7)
+    T.sun(30, -140, 3.0, (255, 230, 200))
+    K.room(10, 11, 3.4, wall=(200, 215, 205), floor=(120, 80, 50), floor_tex='wood', at=(0, -3, 0))
+    restyle_room((206, 220, 208), stripe=(186, 204, 190))
+    K.wainscot(10, 11, at=(0, -3, 0), color=(110, 70, 45))
+    K.beams(10, 11, 3.4, at=(0, -3, 0), color=(95, 62, 40))
+    T.lamp((0, 2.0, 3.25), 200, (255, 225, 180), 2.0, kind='AREA')
+    T.lamp((0, -2.5, 1.8), 80, (255, 235, 210), 3.0, kind='AREA')
+    K.desk((0, 1.6, 0), w=2.8)
+    K.desk_lamp((-1.05, 1.95, 1.05))
+    if calendar:
+        K.calendar((2.2, 6.84, 2.1), calendar[0], calendar[1], year=calendar[1])
+    K.window((-2.3, 6.88, 2.0), 2.4, 1.6, window, seed=seed + 4)
+    K.blinds((-2.3, 6.88, 2.0), 2.4, 1.6, down=0.4)
+    K.shelf((3.9, 6.88, 0), w=1.6, levels=(0.5, 1.0, 1.5, 2.0, 2.5), seed=seed + 8, items='books')
+    K.plant((-4.3, 6.2, 0), 1.3, seed=seed + 3)
+    K.framed((-4.88, 3.4, 2.1), 1.0, 0.75, 'sunset', seed=seed + 6, yaw=math.radians(90))
+    K.rug((0, 2.2, 0), 4.2, 3.0, seed=seed + 2)
+    K.filing_cabinet((-4.5, 4.6, 0), yaw=math.radians(90))
+    K.coat_rack((4.3, 5.3, 0))
+    K.desk_things((0, 1.6, 1.05))
+    K.radiator((-2.3, 6.72, 0), w=1.4)
+    K.wall_clock((0.5, 6.86, 2.75))
+    if sign:
+        T.picture('officesign', paint2d.sign(sign, 1200, 300, bg=(30, 40, 60), fg=(240, 220, 150), border=(200, 170, 90)), 1.6, 0.4,
+                  loc=(0.5, 6.86, 2.25), frame=(70, 50, 35))
+    K.motes((-3.6, -1.0, 4.0, 6.6, 1.2, 2.8), n=30, seed=seed)
+
+
+def cabinet_front(kind='lights', seed=1, label=None):
+    """The painted front of a 1950s–60s computer cabinet: 'tape' (two reels), 'lights' (a panel of
+    lamps and switches), 'printer' (paper feed) or 'console' (keys and dials). Returns an image path."""
+    from PIL import Image, ImageDraw
+    import os
+    key = paint2d._key(['cab', kind, seed, label, 2])
+    os.makedirs(paint2d.CACHE, exist_ok=True)
+    path = os.path.join(paint2d.CACHE, f'cab-{key}.png')
+    if os.path.exists(path):
+        return path
+    rnd = random.Random(seed)
+    W, H = 512, 1024
+    im = Image.new('RGBA', (W, H), (122, 146, 168, 255))
+    d = ImageDraw.Draw(im)
+    ink = (27, 22, 18, 255)
+    d.rectangle([6, 6, W - 7, H - 7], outline=ink, width=12)
+    d.rectangle([30, H - 140, W - 30, H - 40], fill=(100, 122, 142, 255), outline=ink, width=6)  # kick panel
+    for x in range(50, W - 50, 22):
+        d.line([(x, H - 130), (x, H - 50)], fill=(80, 98, 116, 255), width=6)
+    if kind == 'tape':
+        d.rectangle([60, 80, W - 60, 700], fill=(40, 52, 64, 255), outline=ink, width=8)
+        for cy in (250, 540):
+            d.ellipse([W / 2 - 150, cy - 150, W / 2 + 150, cy + 150], fill=(232, 236, 240, 255), outline=ink, width=8)
+            d.ellipse([W / 2 - 110, cy - 110, W / 2 + 110, cy + 110], fill=(90, 70, 50, 255))
+            d.ellipse([W / 2 - 40, cy - 40, W / 2 + 40, cy + 40], fill=(232, 236, 240, 255), outline=ink, width=6)
+            for a in range(0, 360, 120):
+                x1, y1 = W / 2 + 70 * math.cos(math.radians(a)), cy + 70 * math.sin(math.radians(a))
+                d.ellipse([x1 - 18, y1 - 18, x1 + 18, y1 + 18], fill=(40, 52, 64, 255))
+    elif kind == 'printer':
+        d.rectangle([60, 80, W - 60, 420], fill=(232, 228, 214, 255), outline=ink, width=8)
+        for y in range(110, 400, 26):
+            d.line([(90, y), (W - 90, y)], fill=(140, 180, 150, 255), width=8)
+        d.rectangle([60, 460, W - 60, 760], fill=(40, 52, 64, 255), outline=ink, width=8)
+    else:
+        d.rectangle([50, 70, W - 50, 520], fill=(40, 52, 64, 255), outline=ink, width=8)
+        cols = [(255, 212, 59, 255), (255, 106, 90, 255), (122, 216, 122, 255), (232, 236, 239, 255)]
+        for j in range(9):
+            for i in range(7):
+                d.ellipse([80 + i * 54, 100 + j * 46, 104 + i * 54, 124 + j * 46], fill=rnd.choice(cols) if rnd.random() < 0.7 else (60, 70, 80, 255))
+        for i in range(8):
+            d.rectangle([70 + i * 48, 580, 100 + i * 48, 650], fill=(232, 236, 239, 255), outline=ink, width=4)
+        if kind == 'console':
+            for i in range(3):
+                d.ellipse([90 + i * 120, 700, 170 + i * 120, 780], fill=(232, 236, 239, 255), outline=ink, width=6)
+    if label:
+        f = paint2d._font(paint2d.FONT_SIGN, 70)
+        d.text((W / 2, H - 200), label, font=f, fill=(240, 240, 235, 255), anchor='mm')
+    im.save(path)
+    return path
+
+
+def cabinet(loc, kind='lights', yaw=0.0, w=0.9, h=1.8, d=0.7, seed=1, label=None, color=(122, 146, 168)):
+    """A computer cabinet (painted front facing -Y)."""
+    root = T._link(bpy.data.objects.new('cabinet', None))
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    T.prop('cabbody', T._box((w, d, h), off=(0, d / 2, h / 2), bevel=0.02), color, parent=root, ol=0.012, rough=0.45)
+    T.picture('cabfront', cabinet_front(kind, seed, label), w * 0.98, h * 0.98, loc=(0, -0.005, h / 2), parent=root)
+    return root
+
+
+def computer_room(T, label='1401', seed=1):
+    """A late-1950s computer room: rows of cabinets down both sides (tape drives, processor, printer, console),
+    a raised white floor, strip lights; back wall at y = 10 (room 10 × 14 from y = -4)."""
+    T.sky((120, 170, 230), (250, 225, 190), 0.6)
+    T.sun(30, -140, 2.0, (255, 240, 220))
+    K.room(10, 14, 3.2, wall=(225, 228, 222), floor=(236, 236, 230), floor_tex='checker', at=(0, -3, 0))
+    restyle_room((225, 228, 222), stripe=(212, 216, 210), floor=((236, 236, 230), (214, 216, 210)), tiles=3.0)
+    for y in (0.0, 3.5, 7.0):
+        T.mesh('strip', T._box((3.0, 0.3, 0.05), off=(0, y, 3.12)), T.flat('striplight', (255, 250, 240), 2.5))
+        T.lamp((0, y, 3.0), 150, (245, 248, 255), 2.4, kind='AREA')
+    T.lamp((0, -3.0, 1.8), 70, (255, 240, 225), 3.0, kind='AREA')
+    kinds = ['tape', 'tape', 'lights', 'printer', 'tape', 'lights', 'tape']
+    for sx, yaw in ((-1, math.radians(90)), (1, math.radians(-90))):
+        for i, y in enumerate([0.5 + 1.15 * k for k in range(7)]):
+            cabinet((sx * 3.6, y, 0), kinds[(i + (sx > 0)) % len(kinds)], yaw=yaw, seed=seed + i * 3 + (sx > 0), label=label if i == 2 else None)
+    cabinet((-0.55, 9.3, 0), 'console', seed=seed + 40, label=label)
+    cabinet((0.55, 9.3, 0), 'lights', seed=seed + 41)
+    T.prop('consoledesk', T._box((2.2, 0.8, 0.08), off=(0, 0, 0.78)), (122, 146, 168), loc=(0, 8.3, 0), ol=0.01)
+    T.prop('consolelegs', T._box((2.0, 0.6, 0.76), off=(0, 0, 0.38)), (100, 122, 142), loc=(0, 8.3, 0), ol=0.01)
+    K.motes((-2.6, 2.6, 0.0, 9.0, 0.8, 2.8), n=30, seed=seed)
+
+
+def warehouse(T, seed=1, length=40, aisles=3):
+    """A big shipping warehouse: steel racks stacked with cartons in deep aisles along +Y, skylights,
+    hanging lamps, a few loose stacks on the floor."""
+    T.sky((140, 180, 230), (240, 230, 210), 0.7)
+    T.sun(50, -30, 3.5, (255, 240, 220))
+    W_ = 6.0 * aisles + 4
+    K.room(W_, length, 8.0, wall=(200, 196, 186), floor=(160, 158, 150), floor_tex='noise', at=(0, -3, 0))
+    restyle_room(mat=T.paint('whwall', (200, 196, 186), rough=0.9, tex='noise', color2=(180, 176, 166), scale=2),
+                 floor=((160, 158, 150), (140, 138, 132)), floor_tex='noise')
+    steel = (60, 110, 170)
+    rnd = random.Random(seed)
+    xs = [(-W_ / 2 + 3 + 6 * i) for i in range(aisles + 1)]
+    for x in xs:
+        for y0 in range(0, length - 8, 4):
+            for zz in (0.0, 1.8, 3.6, 5.4):
+                T.prop('rackbeam', T._box((1.4, 4.0, 0.08), off=(0, 2, zz + 0.15)), (230, 120, 40), loc=(x, y0, 0), ol=0.006,
+                       mat=shared('rackbeam', (230, 120, 40), rough=0.5))
+                for k in range(3):
+                    if rnd.random() < 0.85:
+                        s = rnd.uniform(0.75, 1.0)
+                        carton((x + rnd.uniform(-0.2, 0.2), y0 + 0.7 + k * 1.3, zz + 0.2), (0.9 * s, 0.8 * s, 0.7 * s), yaw=rnd.uniform(-0.1, 0.1),
+                               fragile=rnd.random() < 0.15, tape=True)
+            for sx in (-0.65, 0.65):
+                T.prop('rackpost', T._box((0.08, 0.08, 7.2), off=(sx, 0, 3.6)), steel, loc=(x, y0, 0), ol=0.004, mat=shared('rackpost', steel, rough=0.4))
+    for y in range(0, length - 6, 6):
+        T.mesh('skylight', T._box((3.0, 2.0, 0.05), off=(0, y, 7.98)), T.flat('skylight', (235, 245, 255), 2.2))
+        T.lamp((0, y, 7.4), 240, (240, 245, 255), 2.6, kind='AREA')
+    T.lamp((0, -3.0, 2.2), 110, (255, 238, 215), 3.5, kind='AREA')
+    for i in range(4):
+        carton_stack((rnd.uniform(-1.5, 1.5) + (xs[0] + xs[1]) / 2, 4 + i * 7, 0), 2, 2, rnd.choice((1, 2, 3)), seed=seed + i, fragile=0.3)
+
+
+# ---------------------------------------------------------------- sticky notes, lab, church, open office
+NOTE_COLORS = ((255, 228, 92), (255, 228, 92), (255, 228, 92), (255, 158, 196), (143, 211, 255), (182, 240, 138), (255, 179, 92))
+
+
+def note_img(color=(255, 228, 92), seed=1, text=None, lines=3):
+    """One sticky note painted flat: a sticky strip, a few pen scribbles (or a word), a lit corner."""
+    from PIL import Image, ImageDraw
+    import os
+    key = paint2d._key(['note', list(color), seed, text, lines, 1])
+    os.makedirs(paint2d.CACHE, exist_ok=True)
+    path = os.path.join(paint2d.CACHE, f'note-{key}.png')
+    if os.path.exists(path):
+        return path
+    rnd = random.Random(seed)
+    S = 256
+    im = Image.new('RGBA', (S, S), tuple(color) + (255,))
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, S, 34], fill=tuple(int(c * 0.9) for c in color) + (255,))
+    d.polygon([(S, S - 56), (S - 56, S), (S, S)], fill=tuple(min(255, int(c * 1.12)) for c in color) + (255,))
+    ink = (40, 34, 60, 255)
+    if text:
+        f = paint2d._font(paint2d.FONT_SIGN, 64 if len(text) < 7 else 46)
+        d.text((S / 2, S / 2 + 10), text, font=f, fill=ink, anchor='mm')
+    else:
+        for i in range(lines):
+            y, x0, ln = 80 + i * 50, 30, rnd.randint(110, 190)
+            pts = [(x0 + ln * k / 8, y + rnd.uniform(-6, 6)) for k in range(9)]
+            d.line(pts, fill=ink, width=7, joint='curve')
+    d.rectangle([1, 1, S - 2, S - 2], outline=(60, 50, 40, 120), width=3)
+    im.save(path)
+    return path
+
+
+def note_mats(n=6, colors=NOTE_COLORS):
+    out = []
+    for i in range(n):
+        name = f'note{i}'
+        m = bpy.data.materials.get(name)
+        out.append(m if m is not None else T.image_mat(name, note_img(colors[i % len(colors)], seed=i + 1), rough=0.8))
+    return out
+
+
+def notes(spots, size=0.076, plane='XZ', name='notes', seed=1, parent=None, curl=0.25):
+    """Many sticky notes in ONE mesh (fast): spots = [(x, y, z), ...]. plane 'XZ' = stuck on a wall facing -Y,
+    'XY' = lying flat face up. Each note gets a little twist and a lifted bottom corner."""
+    rnd = random.Random(seed)
+    mats = note_mats()
+
+    def build(bm):
+        uv = bm.loops.layers.uv.new()
+        for (x, y, z) in spots:
+            a, h, k = rnd.uniform(-0.12, 0.12), size / 2, rnd.randrange(len(mats))
+            c, s = math.cos(a), math.sin(a)
+            lift = size * curl * rnd.uniform(0.3, 1.0)
+            corners = ((-h, -h, lift * 0.3), (h, -h, lift), (h, h, 0), (-h, h, 0))
+            vs = []
+            for (u, v, l) in corners:
+                ru, rv = u * c - v * s, u * s + v * c
+                vs.append(bm.verts.new((x + ru, y - l, z + rv) if plane == 'XZ' else (x + ru, y + rv, z + l)))
+            f = bm.faces.new(vs)
+            f.material_index = k
+            for lp, (u, v) in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
+                lp[uv].uv = (u, v)
+    ob = T.mesh(name, build, None, parent=parent, smooth=False)
+    for m in mats:
+        ob.data.materials.append(m)
+    return ob
+
+
+def note_wall(T, x0, x1, z0, z1, y, size=0.076, gap=0.085, seed=1, fill=0.9):
+    """A wall covered in sticky notes (a cork board under them)."""
+    rnd = random.Random(seed)
+    T.prop('cork', T._box((x1 - x0 + 0.2, 0.03, z1 - z0 + 0.2)), (176, 132, 86), loc=((x0 + x1) / 2, y + 0.012, (z0 + z1) / 2),
+           ol=0.01, tex='noise', color2=(150, 108, 66), scale=40)
+    spots = []
+    z = z0 + size / 2
+    while z < z1 - size / 2:
+        x = x0 + size / 2 + rnd.uniform(0, 0.02)
+        while x < x1 - size / 2:
+            if rnd.random() < fill:
+                spots.append((x + rnd.uniform(-0.008, 0.008), y - 0.004 - rnd.uniform(0, 0.003), z + rnd.uniform(-0.008, 0.008)))
+            x += gap
+        z += gap
+    return notes(spots, size, 'XZ', 'notewall', seed)
+
+
+def pad(loc, color=(255, 228, 92), n=40, size=0.076, yaw=0.0, parent=None, text=None, name='pad'):
+    """A pad of sticky notes: a stack of sheets, the top one printed."""
+    root = T._link(bpy.data.objects.new(name, None), parent)
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    hgt = n * 0.0002 + 0.004
+    T.prop(name + 'stack', T._box((size, size, hgt), off=(0, 0, hgt / 2)), tuple(int(c * 0.92) for c in color), parent=root, ol=0.002, tex='stripes', color2=color, scale=60)
+    T.mesh(name + 'top', T._plane(size, size, off=(0, 0, hgt + 0.0004)), T.image_mat(name + 'img', note_img(color, seed=7, text=text), rough=0.8), parent=root, smooth=False)
+    return root
+
+
+def glue_bottle(loc, s=1.0, label='ADHESIVE', parent=None, color=(244, 244, 238), cap=(216, 56, 42)):
+    root = T._link(bpy.data.objects.new('glue', None), parent)
+    root.location = loc
+    T.prop('gluebody', T._cyl(0.045 * s, 0.13 * s, 20, off=(0, 0, 0.065 * s)), color, parent=root, ol=0.004, rough=0.35)
+    T.prop('gluecap', T._cyl(0.03 * s, 0.07 * s, 16, r2=0.006 * s, off=(0, 0, 0.165 * s)), cap, parent=root, ol=0.003, rough=0.3)
+    T.picture('gluelabel', paint2d.sign(label, 600, 420, bg=(255, 212, 59), fg=(196, 39, 31), border=(196, 39, 31)), 0.08 * s, 0.056 * s,
+              loc=(0, -0.0455 * s, 0.065 * s), parent=root)
+    return root
+
+
+def glass_mat(tint=(225, 240, 245)):
+    m = bpy.data.materials.get('labglass')
+    if m:
+        return m
+    m, nt, out = T._nodes('labglass')
+    bs = nt.nodes.new('ShaderNodeBsdfPrincipled')
+    bs.inputs['Base Color'].default_value = T._rgba(tint)
+    bs.inputs['Roughness'].default_value = 0.04
+    for k, v in (('Transmission Weight', 1.0), ('IOR', 1.45), ('Coat Weight', 0.6)):
+        try:
+            bs.inputs[k].default_value = v
+        except KeyError:
+            pass
+    nt.links.new(bs.outputs[0], out.inputs[0])
+    return m
+
+
+def beaker(loc, r=0.045, h=0.12, liquid=(90, 200, 120), fill=0.5, flask=False, parent=None):
+    g = glass_mat()
+    if flask:
+        T.mesh('flask', T._cyl(r, h * 0.6, 20, r2=r * 0.35, off=(0, 0, h * 0.3)), g, loc=loc, parent=parent)
+        T.mesh('flaskneck', T._cyl(r * 0.3, h * 0.45, 14, off=(0, 0, h * 0.82)), g, loc=loc, parent=parent)
+        T.prop('flaskliq', T._cyl(r * 0.92, h * 0.6 * fill, 20, r2=r * (0.92 - 0.55 * fill), off=(0, 0, h * 0.3 * fill)), liquid, loc=loc, parent=parent, ol=0.0, rough=0.2)
+    else:
+        T.mesh('beaker', T._cyl(r, h, 20, off=(0, 0, h / 2)), g, loc=loc, parent=parent)
+        T.prop('beakliq', T._cyl(r * 0.93, h * fill, 20, off=(0, 0, h * fill / 2)), liquid, loc=loc, parent=parent, ol=0.0, rough=0.2)
+
+
+def lab(T, seed=1, year='1968', door='ADHESIVES LAB', lamp=True):
+    """A 1960s chemistry lab; back wall at y = 6 (room 10 × 10 from y = -4): a long black-topped bench across the
+    middle (top z 0.95, y 2.6 … 3.4), glassware, shelves of bottles, a fume hood, a window, a door sign."""
+    T.sky((120, 170, 230), (250, 225, 190), 0.7)
+    T.sun(32, -130, 3.0, (255, 235, 210))
+    K.room(10, 10, 3.4, wall=(222, 232, 226), floor=(170, 172, 168), floor_tex='wood', at=(0, -3, 0))
+    restyle_room(mat=T.paint('labtile', (226, 236, 230), rough=0.5, tex='brick', color2=(204, 216, 210), scale=12),
+                 floor=((190, 192, 188), (110, 116, 120)), floor_tex='checker', tiles=1.2)
+    soft_light(T, 6, 3.4, warm=(240, 245, 255), fill=1.0 if lamp else 0.6)
+    T.lamp((0, 3.0, 3.3), 220, (240, 248, 255), 3.0, kind='AREA')
+    T.prop('benchbody', T._box((5.2, 0.8, 0.9), off=(0, 0, 0.45), bevel=0.01), (150, 168, 162), loc=(0, 3.0, 0), ol=0.012, rough=0.5)
+    for x in (-1.95, -0.65, 0.65, 1.95):  # cupboard doors and handles on the bench front
+        T.prop('benchdoor', T._box((1.2, 0.02, 0.72)), (164, 182, 176), loc=(x, 2.59, 0.45), ol=0.006, rough=0.5)
+        T.prop('benchknob', T._box((0.1, 0.03, 0.02)), (60, 64, 70), loc=(x, 2.57, 0.72), ol=0.002)
+    T.prop('benchtop', T._box((5.4, 0.92, 0.05), off=(0, 0, 0.925)), (34, 36, 38), loc=(0, 3.0, 0), ol=0.008, rough=0.25)
+    rnd = random.Random(seed)
+    liquids = ((90, 200, 120), (250, 200, 60), (120, 170, 240), (240, 110, 120), (200, 140, 230))
+    for i, x in enumerate((-2.3, -2.0, -1.75, -0.9, 1.0, 1.35, 1.9, 2.25)):
+        beaker((x, 3.15 + rnd.uniform(-0.1, 0.15), 0.95), r=rnd.uniform(0.035, 0.06), h=rnd.uniform(0.09, 0.16), liquid=liquids[i % 5],
+               fill=rnd.uniform(0.3, 0.7), flask=i % 3 == 1)
+    T.prop('rack', T._box((0.5, 0.12, 0.05), off=(0, 0, 0.06)), (200, 170, 120), loc=(-1.4, 3.35, 0.95), ol=0.004, tex='wood')
+    for k in range(5):
+        T.mesh('tube', T._cyl(0.012, 0.15, 12, off=(0, 0, 0.075)), glass_mat(), loc=(-1.6 + k * 0.1, 3.35, 0.97))
+        T.prop('tubeliq', T._cyl(0.01, 0.06, 10, off=(0, 0, 0.03)), liquids[k], loc=(-1.6 + k * 0.1, 3.35, 0.975), ol=0.0)
+    T.prop('burner', T._cyl(0.04, 0.12, 14, r2=0.015, off=(0, 0, 0.06)), (60, 64, 70), loc=(2.0, 2.85, 0.95), ol=0.004, rough=0.3)
+    T.prop('stand', T._cyl(0.008, 0.5, 8, off=(0, 0, 0.25)), (60, 64, 70), loc=(0.4, 3.3, 0.95), ol=0.003)
+    for x in (-3.4, -1.0, 1.4, 3.6):
+        K.shelf((x, 5.88, 0), w=2.0, levels=(1.2, 1.7, 2.2), seed=seed + int(x * 5), items='jars')
+    T.prop('hoodbox', T._box((1.6, 0.8, 1.2), off=(0, 0, 0.6)), (200, 205, 200), loc=(-3.8, 5.4, 1.1), ol=0.01, rough=0.4)
+    T.prop('hoodglass', T._box((1.4, 0.02, 0.8), off=(0, 0, 0.5)), (180, 210, 220), loc=(-3.8, 4.98, 1.15), ol=0.004, rough=0.05)
+    T.prop('hoodbase', T._box((1.7, 0.85, 1.1), off=(0, 0, 0.55)), (190, 185, 172), loc=(-3.8, 5.4, 0), ol=0.01, tex='wood')
+    K.window((2.4, 5.88, 1.9), 2.2, 1.5, 'city', seed=seed + 3)
+    K.calendar((4.2, 5.86, 2.0), 'MAY', year, year=year)
+    K.wall_clock((0.0, 5.86, 2.75))
+    T.prop('door', T._box((1.0, 0.06, 2.2), off=(0, 0, 1.1)), (120, 140, 150), loc=(-4.9, 1.0, 0), rot=(0, 0, math.radians(90)), ol=0.01)
+    T.picture('doorsign', paint2d.sign(door, 900, 260, bg=(30, 40, 60), fg=(240, 230, 200), border=(200, 190, 160)), 0.7, 0.2,
+              loc=(-4.86, 1.0, 1.75), rot=(0, 0, math.radians(90)))
+    K.motes((-3.6, 3.6, 0.0, 5.0, 0.8, 2.8), n=30, seed=seed)
+
+
+def stained_glass(seed=1, w=360, h=900):
+    """A tall arched church window: bright panes in lead lines (image path)."""
+    from PIL import Image, ImageDraw
+    import os
+    key = paint2d._key(['glass', seed, w, h, 1])
+    os.makedirs(paint2d.CACHE, exist_ok=True)
+    path = os.path.join(paint2d.CACHE, f'glass-{key}.png')
+    if os.path.exists(path):
+        return path
+    rnd = random.Random(seed)
+    im = Image.new('RGBA', (w, h), (40, 30, 30, 255))
+    d = ImageDraw.Draw(im)
+    cols = [(224, 64, 90), (63, 143, 216), (255, 212, 59), (76, 170, 90), (154, 90, 200), (255, 138, 58), (240, 240, 230)]
+    p = 60
+    for y in range(0, h, p):
+        for x in range(0, w, p):
+            d.rectangle([x, y, x + p, y + p], fill=rnd.choice(cols) + (255,))
+    d.ellipse([w * 0.2, h * 0.18, w * 0.8, h * 0.18 + w * 0.6], fill=(255, 230, 140, 255), outline=(30, 24, 20, 255), width=10)
+    for y in range(0, h, p):
+        d.line([(0, y), (w, y)], fill=(30, 24, 20, 255), width=7)
+    for x in range(0, w, p):
+        d.line([(x, 0), (x, h)], fill=(30, 24, 20, 255), width=7)
+    mask = Image.new('L', (w, h), 0)
+    md = ImageDraw.Draw(mask)
+    md.rectangle([0, w / 2, w, h], fill=255)
+    md.ellipse([0, 0, w, w], fill=255)
+    im.putalpha(mask)
+    im.save(path)
+    return path
+
+
+def hymn_board(loc, nums=('19', '74'), yaw=0.0):
+    """The wooden board of hymn numbers on the church wall (here it shows the year)."""
+    root = T._link(bpy.data.objects.new('hymnboard', None))
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    T.prop('hbboard', T._box((0.6, 0.04, 0.4 + 0.3 * len(nums)), off=(0, 0.02, 0)), (110, 66, 40), parent=root, ol=0.008, tex='wood')
+    T.picture('hbtitle', paint2d.sign('HYMNS', 500, 140, bg=(110, 66, 40), fg=(240, 220, 160), border=(110, 66, 40)), 0.5, 0.14,
+              loc=(0, -0.005, 0.14 + 0.15 * len(nums)), parent=root)
+    for i, n in enumerate(nums):
+        T.picture(f'hbnum{i}', paint2d.sign(n, 500, 260, bg=(30, 26, 22), fg=(250, 245, 230), border=(200, 170, 110)), 0.48, 0.25,
+                  loc=(0, -0.006, 0.15 * len(nums) - 0.15 - i * 0.3), parent=root)
+    return root
+
+
+def pew(loc, w=3.0, color=(120, 72, 42)):
+    T.prop('pewseat', T._box((w, 0.45, 0.06), off=(0, 0, 0.45)), color, loc=loc, ol=0.008, tex='wood', scale=6)
+    T.prop('pewback', T._box((w, 0.06, 0.55), off=(0, 0.22, 0.75)), color, loc=loc, ol=0.008, tex='wood', scale=6)
+    for sx in (-1, 1):
+        T.prop('pewend', T._box((0.07, 0.5, 1.0), off=(sx * w / 2, 0, 0.5), bevel=0.02), tuple(int(c * 0.85) for c in color), loc=loc, ol=0.008, tex='wood')
+
+
+def church(T, seed=1, hymns=('19', '74'), evening=False):
+    """A small stone church; altar end (back wall) at y = 9 (room 10 × 13 from y = -4): three stained-glass windows
+    on the back wall glowing with light, choir risers in front of them (y 6.4 / 7.0 / 7.6, heights 0 / 0.25 / 0.5),
+    pews in rows facing +Y from y = 4.4 back, a hymn board on the left wall."""
+    T.sky((120, 170, 230), (250, 225, 190), 0.6)
+    T.sun(26, -150, 2.6 if not evening else 1.2, (255, 228, 190))
+    K.room(10, 13, 4.6, wall=(214, 202, 178), floor=(150, 110, 80), floor_tex='wood', at=(0, -3.5, 0))
+    restyle_room(mat=T.paint('stone', (214, 202, 178), rough=0.95, tex='brick', color2=(188, 174, 150), scale=5),
+                 floor=((150, 110, 80), (120, 86, 60)), floor_tex='wood')
+    for i, x in enumerate((-2.8, 0.0, 2.8)):
+        T.picture(f'sglass{i}', stained_glass(seed + i), 1.2, 3.0, loc=(x, 8.86, 2.6), emit=2.2)
+        T.lamp((x, 8.2, 2.6), 90, (255, 220, 190), 1.0, kind='AREA').rotation_euler = (math.radians(-90), 0, 0)
+    for j, (y, z) in enumerate(((6.4, 0.0), (7.0, 0.25), (7.6, 0.5))):
+        if z:
+            T.prop(f'riser{j}', T._box((6.0, 0.6, z), off=(0, 0, z / 2)), (130, 86, 56), loc=(0, y, 0), ol=0.008, tex='wood')
+    for row in range(5):
+        for sx in (-1, 1):
+            pew((sx * 2.2, 4.4 - row * 1.2, 0), w=3.2)
+    hymn_board((-4.86, 5.0, 2.3), hymns, yaw=math.radians(90))
+    T.prop('organ', T._box((1.6, 0.6, 1.3), off=(0, 0, 0.65)), (100, 60, 36), loc=(3.9, 6.6, 0), ol=0.01, tex='wood')
+    for k in range(8):
+        T.prop('pipe', T._cyl(0.06, 1.2 + (k % 4) * 0.35, 12, off=(0, 0, 0.6 + (k % 4) * 0.17)), (210, 190, 120), loc=(3.35 + k * 0.16, 6.9, 1.3), ol=0.004, rough=0.25)
+    for x in (-4.0, 4.0):
+        T.prop('candle', T._cyl(0.03, 0.4, 10, off=(0, 0, 0.2)), (245, 240, 225), loc=(x * 0.55, 8.6, 1.0), ol=0.003)
+        T.lamp((x * 0.55, 8.55, 1.48), 4, (255, 190, 120), 0.04)
+    T.prop('altar', T._box((2.0, 0.8, 1.0), off=(0, 0, 0.5)), (240, 236, 224), loc=(0, 8.3, 0), ol=0.01)
+    T.lamp((0, 4.0, 4.2), 180, (255, 236, 210), 3.0, kind='AREA')
+    K.motes((-3.6, 3.6, 2.0, 8.5, 1.0, 3.8), n=60, seed=seed)
+
+
+def monitor(loc, yaw=0.0, notes_on=True, seed=1, screen=(40, 60, 90), parent=None):
+    """A desk computer screen with sticky notes round its frame (faces -Y)."""
+    root = T._link(bpy.data.objects.new('monitor', None), parent)
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    T.prop('monstand', T._box((0.08, 0.08, 0.2), off=(0, 0.05, 0.1)), (50, 52, 58), parent=root, ol=0.004)
+    T.prop('monbody', T._box((0.62, 0.05, 0.4), off=(0, 0, 0.42), bevel=0.01), (50, 52, 58), parent=root, ol=0.006, rough=0.35)
+    T.mesh('monscreen', T._plane(0.56, 0.34, vertical=True, off=(0, 0, 0)), T.flat('screen', screen, 1.2), loc=(0, -0.026, 0.42), parent=root, smooth=False)
+    if notes_on:
+        rnd = random.Random(seed)
+        spots = [(-0.31 - rnd.uniform(0, 0.03), -0.03, 0.3 + i * 0.09) for i in range(3)] + [(0.31 + rnd.uniform(0, 0.03), -0.03, 0.35 + i * 0.1) for i in range(2)]
+        spots += [(-0.12 + i * 0.13, -0.03, 0.63) for i in range(rnd.randint(1, 3))]
+        notes(spots, 0.07, 'XZ', 'monnotes', seed, parent=root)
+    return root
+
+
+def open_office(T, rows=3, cols=4, seed=1, sign=None):
+    """Today's open-plan office (room 16 × 16 from y = -4, back wall at y = 12): rows of white desks along X at
+    y = 1.5 + 2.6 r and x = -4.5 + 3 c (desk top z 0.75), each with a screen covered in notes, a pad and a mug."""
+    T.sky((140, 185, 235), (240, 235, 225), 0.8)
+    T.sun(40, -120, 3.0, (255, 245, 230))
+    K.room(16, 16, 3.2, wall=(236, 238, 240), floor=(150, 156, 166), floor_tex='noise', at=(0, -4, 0))
+    restyle_room((238, 240, 242), stripe=(226, 230, 234), scale=6, floor=((150, 156, 166), (136, 142, 152)), floor_tex='noise')
+    T.lamp((0, 4, 3.15), 600, (250, 250, 255), 8.0, kind='AREA')
+    rnd = random.Random(seed)
+    for r in range(rows):
+        for c in range(cols):
+            x, y = -4.5 + 3 * c, 1.5 + 2.6 * r
+            T.prop('odesk', T._box((1.6, 0.8, 0.04), off=(0, 0, 0.73)), (246, 246, 244), loc=(x, y, 0), ol=0.006, rough=0.4)
+            for sx in (-1, 1):
+                T.prop('odleg', T._box((0.04, 0.7, 0.71), off=(sx * 0.76, 0, 0.355)), (60, 62, 68), loc=(x, y, 0), ol=0.003)
+            monitor((x, y + 0.2, 0.75), seed=seed + r * 7 + c)
+            pad((x + 0.5, y - 0.15, 0.75), NOTE_COLORS[(r + c) % len(NOTE_COLORS)], yaw=rnd.uniform(-0.4, 0.4), name=f'opad{r}{c}')
+            T.prop('omug', T._cyl(0.04, 0.1, 14, off=(0, 0, 0.05)), rnd.choice(((220, 60, 50), (60, 120, 200), (240, 240, 235))), loc=(x - 0.55, y - 0.1, 0.75), ol=0.003)
+            T.prop('ochair', T._box((0.5, 0.5, 0.5), off=(0, 0, 0.25), bevel=0.05), (40, 44, 50), loc=(x, y - 0.75, 0), ol=0.006)
+    for i, x in enumerate((-6.0, -2.0, 2.0, 6.0)):
+        K.window((x, 11.88, 1.8), 3.0, 1.8, 'city', seed=seed + i)
+    if sign:
+        T.picture('osign', paint2d.sign(sign, 1400, 300, bg=(30, 40, 60), fg=(250, 245, 230), border=(250, 245, 230)), 3.0, 0.65, loc=(0, 11.86, 2.75))
+    for x in (-7.5, 7.5):
+        K.plant((x, 10.8, 0), 1.4, seed=seed + 5)
+
+
+def idea_bulb(T, t, loc, energy=60):
+    """A bare bulb hanging from a cord that lights up at t (the idea)."""
+    m = T.flat('ideabulb', (255, 225, 160), 0.05)
+    em = m.node_tree.nodes['Emission'].inputs[1]
+    for tt, v in ((t - 0.02, 0.05), (t, 4.0)):
+        em.default_value = v
+        em.keyframe_insert('default_value', frame=T.F(tt))
+    T.prop('ideacord', T._cyl(0.006, 0.7, 6, off=(0, 0, 0.35)), (30, 30, 30), loc=loc, ol=0.0)
+    T.mesh('ideaglass', T._sphere(0.05), m, loc=(loc[0], loc[1], loc[2] - 0.06))
+    L = T.lamp((loc[0], loc[1], loc[2] - 0.15), 0.0, (255, 210, 150), 0.1)
+    for tt, v in ((t - 0.02, 0.0), (t, energy)):
+        L.data.energy = v
+        L.data.keyframe_insert('energy', frame=T.F(tt))
+
+
+def falling(T, t0, t1, area, n=12, size=(0.05, 0.12), seed=1, colors=((244, 239, 228),), z0=2.2, z1=0.0, name='slip', spin=4.0):
+    """Paper slips (or sticky notes) tumbling down between t0 and t1 over area (x0, x1, y0, y1)."""
+    rnd = random.Random(seed)
+    for i in range(n):
+        x, y = rnd.uniform(area[0], area[1]), rnd.uniform(area[2], area[3])
+        ta = t0 + (t1 - t0) * rnd.uniform(0, 0.5)
+        tb = ta + (t1 - t0) * rnd.uniform(0.5, 0.9)
+        col = colors[i % len(colors)]
+        ob = T.prop(name, T._box((size[0], size[1], 0.002)), col, ol=0.002, mat=shared(name + str(i % len(colors)), col, rough=0.8))
+        steps = 6
+        for k in range(steps + 1):
+            u = k / steps
+            tt = ta + (tb - ta) * u
+            T.key(ob, 'location', tt, (x + math.sin(u * 5 + i) * 0.25, y + math.cos(u * 4 + i) * 0.15, z0 + (z1 - z0) * u), 'LINEAR')
+            T.key(ob, 'rotation_euler', tt, (math.sin(u * spin + i) * 1.2, math.cos(u * spin * 0.7 + i) * 0.9, u * spin + i), 'LINEAR')
+        if ta > t0:
+            T.key(ob, 'location', t0, (x + math.sin(i) * 0.25, y + math.cos(i) * 0.15, z0), 'CONSTANT')
+
+
+# ---------------------------------------------------------------- tulips, Ottoman garden, old Europe, canal, tavern
+def tulips(spots, colors=((216, 56, 42),), name='tulips', h=(0.32, 0.45), r=0.035, seed=1, parent=None, stripes=False, droop=0.0):
+    """Many tulips in ONE mesh: spots = [(x, y, z)]; each gets a green stem, two leaves and a six-petal cup
+    in one of `colors` (a list of rgb). stripes: red-and-white 'broken' petals. droop: wilted (0..1)."""
+    rnd = random.Random(seed)
+    green = shared('tulipgreen', (52, 128, 62), rough=0.6)
+    pmats = [shared(f'tulippetal|{c}|{stripes}', c, rough=0.35, tex='stripes' if stripes else None, color2=(250, 244, 236), scale=40) for c in colors]
+
+    def build(bm):
+        for (x, y, z) in spots:
+            hh, rr, k = rnd.uniform(*h), r * rnd.uniform(0.85, 1.15), rnd.randrange(len(pmats))
+            lean = rnd.uniform(-0.06, 0.06) + droop * 0.5
+            ax, ay = math.cos(rnd.uniform(0, 6.28)) * lean, math.sin(rnd.uniform(0, 6.28)) * lean
+            top = Vector((x + ax * hh, y + ay * hh, z + hh * (1 - droop * 0.35)))
+            sv = [bm.verts.new((x + 0.006 * math.cos(a), y + 0.006 * math.sin(a), z)) for a in (0, 2.1, 4.2)]
+            tv = [bm.verts.new((top.x + 0.005 * math.cos(a), top.y + 0.005 * math.sin(a), top.z)) for a in (0, 2.1, 4.2)]
+            for i in range(3):
+                f = bm.faces.new((sv[i], sv[(i + 1) % 3], tv[(i + 1) % 3], tv[i]))
+                f.material_index = 0
+            for side in (-1, 1):
+                a = rnd.uniform(0, 6.28)
+                ca, sa = math.cos(a), math.sin(a)
+                lv = [bm.verts.new((x - 0.014 * sa * side, y + 0.014 * ca * side, z + 0.01)),
+                      bm.verts.new((x + 0.06 * ca + 0.018 * sa * side, y + 0.06 * sa - 0.018 * ca * side, z + hh * 0.35)),
+                      bm.verts.new((x + 0.11 * ca, y + 0.11 * sa, z + hh * 0.6)),
+                      bm.verts.new((x + 0.04 * ca - 0.016 * sa * side, y + 0.04 * sa + 0.016 * ca * side, z + hh * 0.3))]
+                bm.faces.new(lv).material_index = 0
+            c0 = bm.verts.new(top)
+            r1 = [bm.verts.new((top.x + rr * 0.8 * math.cos(i * math.pi / 3), top.y + rr * 0.8 * math.sin(i * math.pi / 3), top.z + rr * 0.35)) for i in range(6)]
+            r2 = [bm.verts.new((top.x + rr * math.cos(i * math.pi / 3), top.y + rr * math.sin(i * math.pi / 3), top.z + rr * 1.1)) for i in range(6)]
+            tips = [bm.verts.new((top.x + rr * 0.82 * math.cos(i * math.pi / 3), top.y + rr * 0.82 * math.sin(i * math.pi / 3), top.z + rr * (1.85 - droop * 0.6))) for i in range(6)]
+            nt = [bm.verts.new((top.x + rr * 0.9 * math.cos((i + 0.5) * math.pi / 3), top.y + rr * 0.9 * math.sin((i + 0.5) * math.pi / 3), top.z + rr * 1.35)) for i in range(6)]
+            for i in range(6):
+                j = (i + 1) % 6
+                for vs in ((c0, r1[i], r1[j]), (r1[i], r1[j], r2[j], r2[i]), (r2[i], r2[j], nt[i]), (r2[i], nt[i], tips[i]), (r2[j], tips[j], nt[i])):
+                    bm.faces.new(vs).material_index = 1 + k
+    ob = T.mesh(name, build, None, parent=parent)
+    ob.data.materials.append(green)
+    for m in pmats:
+        ob.data.materials.append(m)
+    T.outline(ob, 0.004)
+    return ob
+
+
+def tulip_bed(loc, w=2.0, d=1.0, colors=((216, 56, 42), (240, 196, 50)), gap=0.13, seed=1, edge=(180, 90, 60), stripes=False, name='bed'):
+    """A raised flower bed (brick or stone edge, dark soil) packed with tulips."""
+    T.prop(name + 'edge', T._box((w + 0.12, d + 0.12, 0.22), off=(0, 0, 0.11)), edge, loc=loc, ol=0.008, tex='brick', color2=tuple(int(c * 0.8) for c in edge), scale=10)
+    T.prop(name + 'soil', T._box((w, d, 0.02), off=(0, 0, 0.225)), (70, 50, 36), loc=loc, ol=0.0, tex='noise', color2=(52, 38, 28), scale=30)
+    rnd = random.Random(seed)
+    spots = []
+    y = -d / 2 + gap / 2
+    while y < d / 2 - gap / 3:
+        x = -w / 2 + gap / 2 + rnd.uniform(0, 0.03)
+        while x < w / 2 - gap / 3:
+            spots.append((loc[0] + x + rnd.uniform(-0.02, 0.02), loc[1] + y + rnd.uniform(-0.02, 0.02), loc[2] + 0.235))
+            x += gap
+        y += gap
+    return tulips(spots, colors, name, seed=seed, stripes=stripes)
+
+
+def iznik_img(seed=1, cols=6, rows=4, px=220):
+    """A wall of Iznik tiles: cobalt and turquoise borders, a red tulip and green leaves on each white tile."""
+    from PIL import Image, ImageDraw
+    import os
+    key = paint2d._key(['iznik', seed, cols, rows, px, 1])
+    os.makedirs(paint2d.CACHE, exist_ok=True)
+    path = os.path.join(paint2d.CACHE, f'iznik-{key}.png')
+    if os.path.exists(path):
+        return path
+    im = Image.new('RGB', (cols * px, rows * px), (246, 244, 236))
+    d = ImageDraw.Draw(im)
+    blue, turq, red, green, ink = (28, 64, 160), (40, 160, 170), (200, 40, 36), (40, 130, 70), (24, 30, 60)
+    for j in range(rows):
+        for i in range(cols):
+            x, y = i * px, j * px
+            cx, cy = x + px / 2, y + px / 2
+            for (ax, ay) in ((x, y), (x + px, y), (x, y + px), (x + px, y + px)):
+                d.pieslice([ax - px * 0.3, ay - px * 0.3, ax + px * 0.3, ay + px * 0.3], 0, 360, fill=turq)
+                d.pieslice([ax - px * 0.18, ay - px * 0.18, ax + px * 0.18, ay + px * 0.18], 0, 360, fill=blue)
+            d.line([(cx, cy + px * 0.38), (cx, cy - px * 0.05)], fill=green, width=8)
+            for s in (-1, 1):
+                d.polygon([(cx, cy + px * 0.3), (cx + s * px * 0.28, cy + px * 0.02), (cx + s * px * 0.05, cy + px * 0.22)], fill=green)
+            d.polygon([(cx - px * 0.16, cy - px * 0.3), (cx - px * 0.08, cy - px * 0.12), (cx, cy - px * 0.34), (cx + px * 0.08, cy - px * 0.12),
+                       (cx + px * 0.16, cy - px * 0.3), (cx + px * 0.15, cy), (cx, cy + px * 0.06), (cx - px * 0.15, cy)], fill=red, outline=ink)
+            d.rectangle([x, y, x + px, y + px], outline=(170, 170, 170), width=3)
+    im.save(path)
+    return path
+
+
+def cypress(loc, h=5.0, seed=0):
+    m = shared('cypress', (40, 82, 48), rough=0.9, tex='noise', color2=(30, 64, 38), scale=12)
+    T.prop('cypress', T._ico(1.0, 2, jitter=0.12, scale=(0.55, 0.55, h / 2), seed=seed), (40, 82, 48), loc=(loc[0], loc[1], loc[2] + h / 2), ol=0.02, mat=m)
+    T.prop('cytrunk', T._cyl(0.08, 0.6, 8, off=(0, 0, 0.3)), (90, 60, 40), loc=loc, ol=0.006)
+
+
+def kiosk(loc, r=1.6, h=2.6, color=(240, 232, 214), dome=(70, 110, 150), yaw=0.0):
+    """An Ottoman garden pavilion: an octagonal floor, eight thin columns, wide eaves and a lead dome."""
+    root = T._link(bpy.data.objects.new('kiosk', None))
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    T.prop('kbase', T._cyl(r * 1.1, 0.35, 8, off=(0, 0, 0.175)), (210, 200, 180), parent=root, ol=0.01, tex='brick', color2=(186, 176, 156), scale=6)
+    for i in range(8):
+        a = i * math.pi / 4 + math.pi / 8
+        T.prop('kcol', T._cyl(0.06, h, 10, off=(0, 0, h / 2)), color, loc=(r * math.cos(a), r * math.sin(a), 0.35), parent=root, ol=0.006)
+    T.prop('keave', T._cyl(r * 1.35, 0.12, 8, r2=r * 1.05, off=(0, 0, 0.06)), (120, 70, 40), loc=(0, 0, 0.35 + h), parent=root, ol=0.01, tex='wood')
+    T.prop('kdrum', T._cyl(r * 0.95, 0.4, 8, off=(0, 0, 0.2)), color, loc=(0, 0, 0.47 + h), parent=root, ol=0.01)
+    T.prop('kdome', T._sphere(r * 0.95, scale=(1, 1, 0.8)), dome, loc=(0, 0, 0.87 + h), parent=root, ol=0.012, rough=0.35)
+    T.prop('kfinial', T._cyl(0.03, 0.6, 8, off=(0, 0, 0.3)), (230, 190, 70), loc=(0, 0, 0.87 + h + r * 0.75), parent=root, ol=0.004, rough=0.2)
+    T.prop('kball', T._sphere(0.09), (230, 190, 70), loc=(0, 0, 1.5 + h + r * 0.75), parent=root, ol=0.004, rough=0.2)
+    return root
+
+
+def fountain(loc, r=0.8):
+    T.prop('fbasin', T._cyl(r, 0.45, 24, off=(0, 0, 0.225)), (220, 214, 200), loc=loc, ol=0.01, tex='brick', color2=(196, 190, 176), scale=8)
+    w = T.prop('fwater', T._cyl(r * 0.9, 0.02, 24, off=(0, 0, 0.42)), (70, 150, 170), loc=loc, ol=0.0, rough=0.05)
+    T.prop('fspout', T._cyl(0.06, 0.6, 10, off=(0, 0, 0.3)), (220, 214, 200), loc=loc, ol=0.004)
+    T.prop('fbowl', T._cyl(0.25, 0.08, 16, r2=0.12, off=(0, 0, 0.0)), (220, 214, 200), loc=(loc[0], loc[1], loc[2] + 0.62), ol=0.004)
+    return w
+
+
+def ottoman_garden(T, seed=1, evening=False):
+    """A palace garden (Topkapı-like): stone paving, raised beds of tulips in rows (x -4…4, y 1…6), an Iznik tile
+    wall across the back at y = 9 (z 0…3.4) with a domed kiosk in front of its right half, cypresses, a fountain."""
+    T.sky((110, 160, 225) if not evening else (90, 90, 150), (250, 222, 180) if not evening else (255, 170, 120), 0.8)
+    T.sun(34 if not evening else 9, -140, 3.4 if not evening else 2.0, (255, 236, 205) if not evening else (255, 170, 110))
+    T.ground(80, (214, 200, 176), (196, 182, 158), tex='checker', scale=12)
+    T.picture('iznikwall', iznik_img(seed, 18, 5), 13.0, 3.6, loc=(0, 8.98, 1.8))
+    T.prop('wallbody', T._box((13.4, 0.4, 3.9), off=(0, 0.2, 1.95)), (226, 216, 196), loc=(0, 9.0, 0), ol=0.012)
+    T.prop('wallcap', T._box((13.6, 0.55, 0.18), off=(0, 0.2, 0.09)), (180, 90, 60), loc=(0, 8.98, 3.9), ol=0.008, tex='shingles', color2=(150, 70, 46), scale=8)
+    palette = ((216, 56, 42), (240, 196, 50), (216, 56, 42), (230, 120, 170), (250, 246, 236))
+    for i, x in enumerate((-3.2, 0.0, 3.2)):
+        for j, y in enumerate((1.6, 4.0)):
+            tulip_bed((x, y, 0), 2.4, 1.1, colors=(palette[(i + j) % 5], palette[(i + j + 1) % 5]), seed=seed + i * 3 + j, edge=(200, 120, 80), name=f'gbed{i}{j}')
+    kiosk((4.6, 7.0, 0), r=1.3)
+    fountain((-4.6, 6.8, 0))
+    for x in (-6.2, -5.6, 6.3, 2.0, -2.0):
+        cypress((x, 8.2 if abs(x) < 3 else 7.4, 0), h=4.8 + (abs(x) % 1.0), seed=int(x * 10))
+    K.motes((-4, 4, 0, 7, 0.4, 2.6), n=40, seed=seed)
+
+
+def horse(loc, yaw=0.0, color=(120, 80, 50), mane=(40, 30, 24), name='horse'):
+    """A toy-like cartoon horse (faces +X before yaw), 1.6 m to the top of its head."""
+    root = T._link(bpy.data.objects.new(name, None))
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    T.prop('hbody', T._sphere(0.5, scale=(1.3, 0.55, 0.55)), color, loc=(0, 0, 1.0), parent=root, ol=0.012)
+    T.prop('hneck', T._cyl(0.17, 0.75, 12, r2=0.13, off=(0, 0, 0.37)), color, loc=(0.55, 0, 1.1), rot=(0, math.radians(35), 0), parent=root, ol=0.01)
+    T.prop('hhead', T._sphere(0.2, scale=(1.6, 0.8, 0.8)), color, loc=(0.98, 0, 1.68), rot=(0, math.radians(30), 0), parent=root, ol=0.01)
+    T.prop('hmane', T._box((0.5, 0.06, 0.14)), mane, loc=(0.62, 0, 1.52), rot=(0, math.radians(-55), 0), parent=root, ol=0.006)
+    T.prop('htail', T._cyl(0.06, 0.6, 8, r2=0.02, off=(0, 0, -0.3)), mane, loc=(-0.66, 0, 1.12), rot=(0, math.radians(-25), 0), parent=root, ol=0.006)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            T.prop('hleg', T._cyl(0.07, 0.8, 8, off=(0, 0, 0.4)), color, loc=(sx * 0.42, sy * 0.16, 0), parent=root, ol=0.006)
+            T.prop('hhoof', T._cyl(0.08, 0.08, 8, off=(0, 0, 0.04)), (40, 34, 30), loc=(sx * 0.42, sy * 0.16, 0), parent=root, ol=0.004)
+        T.prop('hear', T._cyl(0.04, 0.14, 6, r2=0.0, off=(0, 0, 0.07)), color, loc=(0.9, sx * 0.08, 1.86), parent=root, ol=0.004)
+        T.prop('heye', T._sphere(0.025), (20, 18, 22), loc=(1.06, sx * 0.15, 1.75), parent=root, ol=0.0)
+    return root
+
+
+def carriage(loc, yaw=0.0, color=(120, 40, 40), name='carriage', horses=1):
+    """A 16th-century travelling coach with a horse in front (faces +X before yaw)."""
+    root = T._link(bpy.data.objects.new(name, None))
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    T.prop('cbody', T._box((1.8, 1.2, 1.1), off=(0, 0, 1.2), bevel=0.05), color, parent=root, ol=0.012, tex='wood', scale=5)
+    T.prop('croof', T._box((2.0, 1.3, 0.12), off=(0, 0, 1.82), bevel=0.04), (50, 36, 28), parent=root, ol=0.01)
+    for sy in (-1, 1):
+        T.prop('cwin', T._box((0.6, 0.02, 0.45)), (170, 200, 210), loc=(0.2, sy * 0.61, 1.35), parent=root, ol=0.006)
+        for sx, rr in ((-0.65, 0.5), (0.65, 0.38)):
+            T.prop('cwheel', T._cyl(rr, 0.08, 18, axis='Y'), (110, 70, 40), loc=(sx, sy * 0.66, rr), parent=root, ol=0.008, tex='wood')
+            T.prop('chub', T._cyl(0.08, 0.12, 10, axis='Y'), (40, 34, 30), loc=(sx, sy * 0.7, rr), parent=root, ol=0.004)
+    T.prop('cpole', T._box((1.6, 0.06, 0.06)), (90, 60, 40), loc=(1.6, 0, 0.75), parent=root, ol=0.004)
+    T.prop('ctrunk', T._box((0.5, 1.0, 0.4), off=(0, 0, 0.2), bevel=0.03), (150, 100, 60), loc=(-1.1, 0, 0.8), parent=root, ol=0.008, tex='wood')
+    for i in range(horses):
+        horse((2.7, (i - (horses - 1) / 2) * 0.7, 0), name=f'{name}h{i}').parent = root
+    return root
+
+
+def facade_img(kind='step', w=360, h=900, color=(150, 60, 40), seed=1, sign=None):
+    """A painted house front with an alpha top: 'step' (Dutch stepped gable), 'bell' (Dutch bell gable), 'point'
+    (a steep pointed gable, plaster and timber). Floors of white-framed windows, a door at the bottom."""
+    from PIL import Image, ImageDraw
+    import os
+    key = paint2d._key(['facade', kind, w, h, list(color), seed, sign, 2])
+    os.makedirs(paint2d.CACHE, exist_ok=True)
+    path = os.path.join(paint2d.CACHE, f'facade-{key}.png')
+    if os.path.exists(path):
+        return path
+    rnd = random.Random(seed)
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    g = int(w * 0.62)  # gable height
+    if kind == 'step':
+        s = w / 7
+        top = [(0, g), (0, g * 0.75), (s, g * 0.75), (s, g * 0.5), (2 * s, g * 0.5), (2 * s, g * 0.25), (3 * s, g * 0.25), (3 * s, 0),
+               (4 * s, 0), (4 * s, g * 0.25), (5 * s, g * 0.25), (5 * s, g * 0.5), (6 * s, g * 0.5), (6 * s, g * 0.75), (w, g * 0.75), (w, g)]
+    elif kind == 'bell':
+        top = [(0, g)] + [(w * (0.5 + 0.5 * math.sin(a)), g * (0.08 + 0.92 * abs(math.sin(a)) ** 1.6)) for a in [i / 24 * math.pi - math.pi / 2 for i in range(25)]] + [(w, g)]
+    else:
+        top = [(0, g), (w / 2, 0), (w, g)]
+    d.polygon(top + [(w, h), (0, h)], fill=tuple(color) + (255,))
+    d.line(top + [top[0]], fill=(30, 24, 20, 255), width=6)
+    lite = tuple(min(255, int(c * 1.25)) for c in color)
+    if kind == 'point':
+        for x in range(0, w, int(w / 4)):
+            d.line([(x, g), (x, h)], fill=(70, 46, 30, 255), width=10)
+        for y in range(g, h, int((h - g) / 4)):
+            d.line([(0, y), (w, y)], fill=(70, 46, 30, 255), width=10)
+    else:
+        for y in range(g, h, 18):
+            d.line([(0, y), (w, y)], fill=tuple(int(c * 0.85) for c in color) + (255,), width=2)
+    floors = 3
+    fh = (h - g) / (floors + 0.6)
+    for fl in range(floors):
+        y0 = g + 20 + fl * fh
+        for k in range(3 if w > 300 else 2):
+            n = 3 if w > 300 else 2
+            ww = w / n * 0.55
+            x0 = (k + 0.5) * w / n - ww / 2
+            d.rectangle([x0, y0, x0 + ww, y0 + fh * 0.7], fill=(250, 246, 236, 255))
+            d.rectangle([x0 + 8, y0 + 8, x0 + ww - 8, y0 + fh * 0.7 - 8], fill=(70, 100, 120, 255) if rnd.random() < 0.8 else (255, 214, 140, 255))
+            d.line([(x0 + ww / 2, y0), (x0 + ww / 2, y0 + fh * 0.7)], fill=(250, 246, 236, 255), width=6)
+            d.line([(x0, y0 + fh * 0.35), (x0 + ww, y0 + fh * 0.35)], fill=(250, 246, 236, 255), width=6)
+    if kind != 'point':
+        d.ellipse([w / 2 - 22, g * 0.55, w / 2 + 22, g * 0.55 + 44], fill=(250, 246, 236, 255), outline=(30, 24, 20, 255), width=4)
+    dw = w * 0.26
+    d.rectangle([w / 2 - dw / 2, h - fh * 0.9, w / 2 + dw / 2, h], fill=(50, 70, 50, 255) if seed % 2 else (110, 40, 30, 255), outline=(30, 24, 20, 255), width=5)
+    if sign:
+        f = paint2d._font(paint2d.FONT_SIGN, int(w * 0.11))
+        d.rectangle([w * 0.08, h - fh * 1.25, w * 0.92, h - fh * 0.95], fill=(30, 24, 20, 255))
+        d.text((w / 2, h - fh * 1.1), sign, font=f, fill=(250, 230, 160, 255), anchor='mm')
+    d.rectangle([0, g, w - 1, h - 1], outline=(30, 24, 20, 255), width=6)
+    im.save(path)
+    return path
+
+
+def gabled_house(loc, w=3.6, d=8.0, h=7.0, kind='step', color=(150, 60, 40), yaw=0.0, seed=1, roof=(70, 50, 44), sign=None):
+    """A tall narrow town house whose painted gable front faces -Y (before yaw); loc = middle of the front's base."""
+    root = T._link(bpy.data.objects.new('house', None))
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    img_h = h + w * 0.62  # facade_img draws the gable 0.62 × its width tall
+    path = facade_img(kind, 360, int(360 * img_h / w), color, seed, sign)
+    m = T.image_mat(f'facade|{path}', path, rough=0.8, alpha=True)
+    T.mesh('hfront', T._plane(w, img_h, vertical=True, off=(0, 0, img_h / 2)), m, loc=(0, -0.01, 0), parent=root, smooth=False)
+    T.prop('hbody', T._box((w * 0.99, d, h), off=(0, d / 2, h / 2)), color, parent=root, ol=0.012, tex='brick', color2=tuple(int(c * 0.82) for c in color), scale=6)
+    gh = w * 0.62
+
+    def prism(bm):
+        a = [bm.verts.new((sx * w / 2 * 0.98, y, h)) for y in (0.05, d) for sx in (-1, 1)]
+        b = [bm.verts.new((0, y, h + gh * 0.95)) for y in (0.05, d)]
+        bm.faces.new((a[0], a[1], b[0]))
+        bm.faces.new((a[2], b[1], a[3]))
+        bm.faces.new((a[0], b[0], b[1], a[2]))
+        bm.faces.new((a[1], a[3], b[1], b[0]))
+    T.prop('hroof', prism, roof, parent=root, ol=0.01, tex='shingles', color2=tuple(int(c * 0.8) for c in roof), scale=8)
+    return root
+
+
+def canal(T, seed=1, length=60, evening=False, boats=2):
+    """An Amsterdam canal along +Y: water 7 m wide (x -3.5…3.5), stone quays, a row of gabled houses on each side
+    facing the water (fronts at x = ±7.2), trees on the quays, a humped bridge at y = 14, boats."""
+    T.sky((120, 160, 220) if not evening else (100, 90, 150), (240, 222, 196) if not evening else (255, 160, 110), 0.8)
+    T.sun(30 if not evening else 7, -60, 3.2 if not evening else 2.0, (255, 236, 210) if not evening else (255, 160, 100))
+    street = shared('canalstreet', (176, 170, 160), rough=0.9, tex='checker', color2=(150, 146, 138), scale=20)
+    for sx in (-1, 1):  # cobbled streets on both banks; the canal between them stays open down to the water
+        T.prop('bank', T._box((60, length + 80, 0.2), off=(0, 0, -0.11)), (176, 170, 160), loc=(sx * 33.9, length / 2 - 8, 0), ol=0.0, mat=street)
+    T.prop('farbank', T._box((128, 60, 0.2), off=(0, 0, -0.11)), (176, 170, 160), loc=(0, length + 60, 0), ol=0.0, mat=street)
+    wm = shared('canalwater', (40, 80, 90), rough=0.08)
+    T.prop('water', T._box((7.0, length + 30, 0.02)), (40, 80, 90), loc=(0, length / 2 + 7, -0.6), ol=0.0, mat=wm)
+    for sx in (-1, 1):
+        T.prop('quay', T._box((0.4, length, 0.62), off=(0, 0, -0.3)), (130, 120, 108), loc=(sx * 3.7, length / 2 - 8, 0), ol=0.008, tex='brick', color2=(110, 100, 90), scale=6)
+    rnd = random.Random(seed)
+    kinds, cols = ('step', 'bell', 'step', 'point', 'bell'), ((150, 60, 40), (120, 50, 36), (90, 60, 50), (170, 110, 70), (60, 60, 64), (140, 90, 60))
+    for sx in (-1, 1):
+        y = -6.0
+        while y < length - 10:
+            w = rnd.uniform(3.2, 4.4)
+            gabled_house((sx * 7.2, y + w / 2, 0), w=w, d=8, h=rnd.uniform(6.0, 8.5), kind=rnd.choice(kinds), color=rnd.choice(cols),
+                         yaw=math.radians(90 if sx < 0 else -90), seed=rnd.randrange(999))
+            y += w + 0.02
+        for k in range(int(length / 7)):
+            K.tree((sx * 4.6, -4 + k * 7 + rnd.uniform(-1, 1), 0), s=0.8, seed=k + (sx > 0) * 50)
+    T.prop('bridge', T._box((8.4, 3.0, 0.4), off=(0, 0, 0.4), bevel=0.4), (150, 120, 100), loc=(0, 14, 0), ol=0.012, tex='brick', color2=(120, 96, 80), scale=6)
+    for k in range(boats):
+        y = 4 + k * 18
+        T.prop('boat', T._sphere(1.0, scale=(0.9, 2.6, 0.35)), (110, 70, 40), loc=(rnd.choice((-1.8, 1.8)), y, -0.55), ol=0.01, tex='wood')
+    K.motes((-3, 3, -2, 20, 0.5, 4), n=30, seed=seed)
+
+
+def chalkboard(loc, lines=('SEMPER AUGUSTUS', '10,000'), w=1.6, h=1.1, rot=(0, 0, 0), name='board', crossed=False):
+    """A blackboard of prices, chalk letters; crossed=True strikes them out (the crash)."""
+    from PIL import Image, ImageDraw
+    import os
+    key = paint2d._key(['chalk', list(lines), crossed, 1])
+    os.makedirs(paint2d.CACHE, exist_ok=True)
+    path = os.path.join(paint2d.CACHE, f'chalk-{key}.png')
+    if not os.path.exists(path):
+        im = Image.new('RGB', (900, int(900 * h / w)), (34, 50, 44))
+        dr = ImageDraw.Draw(im)
+        n = len(lines)
+        for i, t in enumerate(lines):
+            f = paint2d._font(paint2d.FONT_SIGN, 90 if len(t) < 10 else 64)
+            y = im.height * (i + 0.5) / n
+            dr.text((450, y), t, font=f, fill=(236, 234, 222), anchor='mm')
+            if crossed:
+                dr.line([(120, y + 20), (780, y - 20)], fill=(230, 80, 70), width=14)
+        dr.rectangle([0, 0, im.width - 1, im.height - 1], outline=(120, 80, 50), width=30)
+        im.save(path)
+    return T.picture(name, path, w, h, loc=loc, rot=rot)
+
+
+def tavern(T, seed=1, board=('SEMPER AUGUSTUS', '10,000'), crossed=False, evening=False, calendar=('FEBRUARY', '1637')):
+    """A 1630s Dutch tavern where bulbs were traded; back wall at y = 6 (room 10 × 10 from y = -4): a long table
+    across the middle (top z 0.85, y 2.2…3.0), a chalkboard of prices on the back wall, leaded windows on the left,
+    barrels and a bar on the right, lanterns."""
+    T.sky((120, 160, 220), (240, 222, 196), 0.6)
+    T.sun(24 if not evening else 6, -120, 2.6 if not evening else 1.2, (255, 228, 190))
+    K.room(10, 10, 3.2, wall=(214, 196, 160), floor=(110, 74, 46), floor_tex='wood', at=(0, -3, 0))
+    restyle_room((214, 196, 160), stripe=(200, 182, 146), scale=14, floor=((110, 74, 46), (88, 58, 36)), floor_tex='wood')
+    K.wainscot(10, 10, at=(0, -3, 0), color=(80, 50, 32), height=1.2)
+    K.beams(10, 10, 3.2, at=(0, -3, 0), color=(70, 46, 30))
+    soft_light(T, 6, 3.2, fill=1.0 if not evening else 0.45)
+    T.prop('ttable', T._box((4.0, 0.9, 0.08), off=(0, 0, 0.81)), (120, 76, 44), loc=(0, 2.6, 0), ol=0.01, tex='wood', scale=6)
+    for sx in (-1, 1):
+        T.prop('tleg', T._box((0.1, 0.7, 0.78), off=(sx * 1.8, 0, 0.39)), (100, 64, 38), loc=(0, 2.6, 0), ol=0.006, tex='wood')
+        T.prop('tbench', T._box((3.6, 0.35, 0.06), off=(0, 0, 0.45)), (110, 70, 42), loc=(0, 2.6 + sx * 0.75, 0), ol=0.008, tex='wood')
+    chalkboard((0, 5.86, 1.9), board, w=2.2, h=1.3, crossed=crossed)
+    K.calendar((2.6, 5.86, 2.0), calendar[0], calendar[1], year=calendar[1])
+    for y in (0.5, 3.0):
+        K.window((-4.88, y, 1.9), 1.4, 1.5, 'city', yaw=math.radians(90), seed=seed + int(y))
+    T.prop('bar', T._box((0.8, 3.2, 1.1), off=(0, 0, 0.55)), (90, 56, 34), loc=(4.2, 3.0, 0), ol=0.01, tex='wood')
+    for i in range(3):
+        K.barrel((4.3, 5.2 - i * 0.0, 0) if i == 0 else (3.6 + i * 0.5, 5.3, 0))
+    for x in (-1.5, 1.5):
+        K.pendant((x, 2.6, 2.6), color=(60, 50, 40), energy=40 if not evening else 25, ceiling=3.15)
+    K.motes((-3.6, 3.6, 0.0, 5.0, 0.8, 2.8), n=40, seed=seed)
+
+
+def hortus(T, seed=1, sign='HORTUS BOTANICUS  LEIDEN  1593'):
+    """Leiden's botanical garden in 1593: square brick-edged beds in a grid (x -4…4, y 0…6) on gravel paths,
+    a brick wall across the back at y = 8.5 with a gate and a painted sign, a small gallery building on the left."""
+    T.sky((120, 165, 225), (245, 228, 200), 0.8)
+    T.sun(36, -120, 3.2, (255, 238, 210))
+    T.ground(80, (200, 186, 160), (176, 162, 136), tex='noise', scale=2)
+    rnd = random.Random(seed)
+    cols = ((216, 56, 42), (240, 196, 50), (230, 120, 170), (250, 246, 236), (150, 80, 160))
+    for i, x in enumerate((-3.6, -1.2, 1.2, 3.6)):
+        for j, y in enumerate((0.6, 2.8, 5.0)):
+            if (i + j) % 3 == 0:
+                tulip_bed((x, y, 0), 1.7, 1.5, colors=(cols[(i + j) % 5], cols[(i * 2 + j) % 5]), seed=seed + i * 5 + j, edge=(170, 80, 56), name=f'hb{i}{j}')
+            else:
+                T.prop('hbedge', T._box((1.8, 1.6, 0.18), off=(0, 0, 0.09)), (170, 80, 56), loc=(x, y, 0), ol=0.008, tex='brick', color2=(140, 64, 44), scale=10)
+                T.prop('hbsoil', T._box((1.7, 1.5, 0.02), off=(0, 0, 0.18)), (70, 50, 36), loc=(x, y, 0), ol=0.0, tex='noise', color2=(52, 38, 28), scale=30)
+                T.tufts(f'herbs{i}{j}', 60, (x - 0.8, x + 0.8, y - 0.7, y + 0.7), color=(90, 150, 70), color2=(50, 100, 46), h=(0.08, 0.2), seed=i * 7 + j, z=0.19)
+    T.prop('hwall', T._box((14, 0.4, 2.6), off=(0, 0.2, 1.3)), (170, 80, 56), loc=(0, 8.5, 0), ol=0.012, tex='brick', color2=(140, 64, 44), scale=6)
+    T.prop('hgate', T._box((1.4, 0.45, 2.9), off=(0, 0.2, 1.45)), (230, 220, 200), loc=(0, 8.45, 0), ol=0.01)
+    T.prop('hgatedoor', T._box((1.0, 0.05, 2.0), off=(0, 0, 1.0)), (60, 80, 60), loc=(0, 8.4, 0), ol=0.006, tex='wood')
+    T.picture('hsign', paint2d.sign(sign, 1600, 300, bg=(30, 50, 40), fg=(245, 230, 180), border=(200, 170, 100)), 3.4, 0.62, loc=(0, 8.27, 3.1))
+    gabled_house((-6.0, 3.0, 0), w=4.0, d=6.0, h=4.0, kind='step', color=(160, 70, 50), yaw=math.radians(90), seed=4)
+    for x in (-5.5, 5.5):
+        K.tree((x, 7.4, 0), s=1.1, seed=int(x + 9))
+    T.prop('trowel', T._box((0.05, 0.14, 0.01)), (170, 170, 175), loc=(0.6, 0.1, 0.2), ol=0.002)
+    K.motes((-4, 4, 0, 6, 0.4, 2.6), n=30, seed=seed)
+
+
+def ots(T, name, who, eye, target, side=1, dist=1.15, off=0.42, h=2.2):
+    """The blurred back-of-head foreground of an over-the-shoulder shot, placed from the camera: `dist` metres
+    along the eye → target line and `off` metres to its right (side=1) or left (side=-1), so the head sits on
+    one side of the frame and never covers what the shot is looking at."""
+    ex, ey = eye[0], eye[1]
+    dx, dy = target[0] - ex, target[1] - ey
+    n = math.hypot(dx, dy) or 1.0
+    dx, dy = dx / n, dy / n
+    px, py = dy * side, -dx * side
+    return T.Actor(name, who, at=(ex + dx * dist + px * off, ey + dy * dist + py * off, 0), back=True, h=h)
+
+
+# ---- Super Soaker: a bathroom, a water blast, a rocket pad, a heat pump, toy boxes, a backyard ----
+def fish_border_img(w=2400, h=120):
+    """The bathroom's tile border: a blue band of little yellow fish."""
+    from PIL import Image, ImageDraw
+    import os
+    key = paint2d._key(['fishband', w, h, 1])
+    os.makedirs(paint2d.CACHE, exist_ok=True)
+    path = os.path.join(paint2d.CACHE, f'fish-{key}.png')
+    if os.path.exists(path):
+        return path
+    im = Image.new('RGB', (w, h), (63, 143, 216))
+    d = ImageDraw.Draw(im)
+    for x in range(60, w, 200):
+        y = h // 2
+        d.ellipse((x - 34, y - 20, x + 34, y + 20), fill=(255, 212, 59), outline=(27, 22, 18), width=4)
+        d.polygon([(x + 28, y), (x + 58, y - 22), (x + 58, y + 22)], fill=(255, 212, 59), outline=(27, 22, 18))
+        d.ellipse((x - 20, y - 8, x - 10, y + 2), fill=(27, 22, 18))
+    d.line((0, 6, w, 6), fill=(244, 250, 255), width=8)
+    d.line((0, h - 6, w, h - 6), fill=(244, 250, 255), width=8)
+    im.save(path)
+    return path
+
+
+def water_mat():
+    return shared('jetwater', (150, 214, 255), rough=0.04)
+
+
+def faucet(loc, nozzle=False, parent=None, yaw=0.0):
+    """A chrome faucet (spout toward -Y); nozzle=True: Lonnie's homemade orange nozzle screwed onto the spout."""
+    root = T._link(bpy.data.objects.new('faucet', None), parent)
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    chrome = shared('chrome', (210, 216, 222), rough=0.12)
+    T.prop('fbase', T._cyl(0.035, 0.18, 14, off=(0, 0, 0.09)), (210, 216, 222), parent=root, ol=0.004, mat=chrome)
+    T.prop('fspout', T._cyl(0.022, 0.2, 12, axis='Y', off=(0, -0.1, 0.17)), (210, 216, 222), parent=root, ol=0.004, mat=chrome)
+    for sx in (-1, 1):
+        T.prop('ftap', T._cyl(0.025, 0.05, 10, off=(sx * 0.11, 0, 0.03)), (210, 216, 222), parent=root, ol=0.003, mat=chrome)
+        T.prop('ftapcap', T._sphere(0.018), (216, 56, 42) if sx < 0 else (63, 143, 216), loc=(sx * 0.11, 0, 0.075), parent=root, ol=0.002)
+    if nozzle:
+        T.prop('nozzle', T._cyl(0.032, 0.08, 14, r2=0.012, off=(0, 0, -0.04)), (255, 138, 42), loc=(0, -0.19, 0.17), parent=root, ol=0.004)
+        T.prop('nozband', T._cyl(0.036, 0.022, 14, off=(0, 0, 0)), (255, 212, 59), loc=(0, -0.19, 0.17), parent=root, ol=0.003)
+        T.prop('noztip', T._cyl(0.014, 0.03, 10, off=(0, 0, -0.015)), (255, 212, 59), loc=(0, -0.19, 0.09), parent=root, ol=0.002)
+    return root
+
+
+def bathroom(T, seed=1, nozzle=False, wet=False, evening=False):
+    """A 1980s bathroom; back wall at y = 4 (room 7 × 8 from y = -4): pastel tiles with a fish border, a pedestal sink
+    and mirror (x -1.2), a bathtub with a striped curtain (x 1.7), towels, a toolbox on the floor.
+    The sink rim is at z 0.86, its faucet at (-1.2, 3.72); nozzle=True fits Lonnie's nozzle; wet: puddles."""
+    T.sky((120, 170, 230), (250, 225, 190), 0.7)
+    T.sun(32, -130, 2.6, (255, 235, 210))
+    K.room(7, 8, 2.9, wall=(214, 239, 248), floor=(240, 244, 246), floor_tex='wood', at=(0, -3, 0))
+    restyle_room(mat=shared('bathtile', (206, 234, 246), rough=0.25, tex='checker', color2=(222, 243, 250), scale=26),
+                 floor=((242, 246, 248), (150, 196, 222)), floor_tex='checker', tiles=3.0)
+    soft_light(T, 4, 2.9, warm=(250, 248, 240), fill=0.9)
+    T.lamp((0, 2.2, 2.8), 120, (255, 244, 225), 1.5, kind='AREA')
+    band = fish_border_img()
+    T.picture('fishband', band, 7.0, 0.32, loc=(0, 3.88, 1.32), thick=0.005)
+    for sx in (-1, 1):
+        T.picture('fishside', band, 8.0, 0.32, loc=(sx * 3.38, 0, 1.32), rot=(0, 0, math.radians(-90 * sx)), thick=0.005)
+    # the sink and mirror
+    white = shared('porcelain', (246, 246, 242), rough=0.2)
+    T.prop('pedestal', T._cyl(0.11, 0.78, 16, r2=0.15, off=(0, 0, 0.39)), (246, 246, 242), loc=(-1.2, 3.6, 0), ol=0.008, mat=white)
+    T.prop('basin', T._box((0.82, 0.52, 0.16), off=(0, 0, 0.78), bevel=0.04), (246, 246, 242), loc=(-1.2, 3.6, 0), ol=0.008, mat=white)
+    T.prop('bowl', T._sphere(0.27, scale=(1.2, 0.8, 0.35)), (214, 236, 246), loc=(-1.2, 3.55, 0.94), ol=0.0, rough=0.15)
+    faucet((-1.2, 3.8, 0.94), nozzle=nozzle)
+    T.prop('mirrorframe', T._box((0.8, 0.04, 0.95), off=(0, 0, 0)), (201, 162, 39), loc=(-1.2, 3.97, 1.75), ol=0.008, rough=0.3)
+    T.prop('mirror', T._box((0.68, 0.02, 0.83)), (170, 205, 225), loc=(-1.2, 3.94, 1.75), ol=0.0, mat=shared('mirror', (190, 215, 230), rough=0.02))
+    T.prop('shelfglass', T._box((0.7, 0.14, 0.02)), (220, 236, 240), loc=(-1.2, 3.9, 1.22), ol=0.003, rough=0.1)
+    rnd = random.Random(seed)
+    for i, x in enumerate((-1.45, -1.3, -1.12, -0.95)):
+        T.prop('bottle', T._cyl(0.025, rnd.uniform(0.08, 0.15), 10, off=(0, 0, 0.06)), ((240, 110, 120), (90, 200, 140), (120, 170, 240), (250, 200, 60))[i],
+               loc=(x, 3.9, 1.23), ol=0.003)
+    T.prop('cup', T._cyl(0.035, 0.09, 12, off=(0, 0, 0.045)), (255, 212, 59), loc=(-0.85, 3.7, 0.94), ol=0.003)
+    for k in range(2):
+        T.prop('brush', T._box((0.008, 0.008, 0.15)), ((216, 56, 42), (63, 143, 216))[k], loc=(-0.86 + k * 0.02, 3.7, 1.03), rot=(0.2 - k * 0.4, 0, 0), ol=0.002)
+    # the tub and its curtain
+    T.prop('tub', T._box((1.8, 0.82, 0.56), off=(0, 0, 0.28), bevel=0.06), (246, 246, 242), loc=(1.75, 3.55, 0), ol=0.01, mat=white)
+    T.prop('tubwater', T._box((1.6, 0.66, 0.02)), (150, 214, 255), loc=(1.75, 3.55, 0.5), ol=0.0, mat=water_mat())
+    T.prop('rod', T._cyl(0.012, 1.9, 8, axis='X'), (210, 216, 222), loc=(1.75, 3.1, 2.15), ol=0.003, mat=shared('chrome', (210, 216, 222), rough=0.12))
+    T.prop('curtain', T._box((0.6, 0.02, 1.6), off=(0, 0, -0.8)), (240, 240, 236), loc=(2.35, 3.1, 2.12), ol=0.006, tex='stripes', color2=(63, 143, 216), scale=14)
+    for k in range(3):
+        T.prop('duck', T._sphere(0.06, scale=(1.2, 1, 0.8)), (255, 212, 59), loc=(1.1 + k * 0.5, 3.4, 0.6), ol=0.004)
+        T.prop('duckhead', T._sphere(0.035), (255, 212, 59), loc=(1.04 + k * 0.5, 3.4, 0.67), ol=0.003)
+        T.prop('duckbill', T._box((0.03, 0.02, 0.012)), (255, 138, 42), loc=(1.0 + k * 0.5, 3.4, 0.665), ol=0.002)
+    # towels, a toolbox, a mat
+    T.prop('towelrail', T._cyl(0.012, 1.0, 8, axis='Y'), (210, 216, 222), loc=(3.38, 1.6, 1.3), ol=0.003, mat=shared('chrome', (210, 216, 222), rough=0.12))
+    for k, (c, y) in enumerate((((240, 120, 150), 1.35), ((255, 212, 59), 1.85))):
+        T.prop('towel', T._box((0.06, 0.42, 0.7), off=(0, 0, -0.32), bevel=0.02), c, loc=(3.36, y, 1.32), ol=0.006, tex='stripes', color2=tuple(int(v * 0.85) for v in c), scale=10)
+    T.prop('toolbox', T._box((0.5, 0.26, 0.24), off=(0, 0, 0.12), bevel=0.01), (200, 40, 35), loc=(-2.4, 2.4, 0), rot=(0, 0, 0.3), ol=0.006, rough=0.4)
+    T.prop('toolhandle', T._box((0.3, 0.03, 0.06)), (40, 40, 44), loc=(-2.4, 2.4, 0.28), rot=(0, 0, 0.3), ol=0.003)
+    T.prop('wrench', T._box((0.28, 0.035, 0.012)), (180, 186, 192), loc=(-1.9, 2.0, 0.006), rot=(0, 0, 1.1), ol=0.003, rough=0.2)
+    T.prop('pvc', T._cyl(0.025, 0.6, 10, axis='X'), (244, 244, 240), loc=(-2.2, 1.6, 0.025), rot=(0, 0, 0.5), ol=0.003)
+    T.prop('bathmat', T._box((1.2, 0.6, 0.012)), (63, 143, 216), loc=(1.6, 2.6, 0.006), ol=0.003, tex='stripes', color2=(90, 170, 230), scale=12)
+    T.prop('toilet', T._box((0.42, 0.6, 0.42), off=(0, 0, 0.21), bevel=0.08), (246, 246, 242), loc=(-2.75, 3.4, 0), ol=0.008, mat=white)
+    T.prop('cistern', T._box((0.5, 0.2, 0.5), off=(0, 0, 0.25), bevel=0.03), (246, 246, 242), loc=(-2.75, 3.85, 0.4), ol=0.008, mat=white)
+    T.prop('lid', T._box((0.44, 0.5, 0.04), bevel=0.02), (246, 246, 242), loc=(-2.75, 3.35, 0.44), ol=0.006, mat=white)
+    K.window((3.38, 0.0, 1.9), 1.0, 0.9, 'sky', yaw=math.radians(-90), seed=seed + 3)
+    if wet:
+        for k in range(7):
+            T.prop('puddle', T._cyl(rnd.uniform(0.15, 0.4), 0.004, 20, off=(0, 0, 0.002)), (150, 214, 255), loc=(rnd.uniform(-2.5, 2.5), rnd.uniform(0.5, 3.0), 0),
+                   ol=0.0, mat=water_mat())
+    K.motes((-2.6, 2.6, 0.0, 3.6, 0.8, 2.4), n=20, seed=seed)
+
+
+def water_jet(T, t0, t1, a, b, r=0.03, sag=0.25, n=14, grow=0.3, name='jet'):
+    """A jet of water from a to b, shooting out over `grow` seconds from t0 and gone at t1 (a sagging chain of
+    glossy segments, so the front of the water travels)."""
+    a, b = Vector(a), Vector(b)
+    wm = water_mat()
+    pts = [a.lerp(b, i / n) + Vector((0, 0, -4 * sag * (i / n) * (1 - i / n))) for i in range(n + 1)]
+    for i in range(n):
+        p, q = pts[i], pts[i + 1]
+        d = q - p
+        ob = T.mesh(f'{name}{i}', T._cyl(r * (1 + 0.5 * i / n), d.length * 1.1, 12, axis='Z', off=(0, 0, d.length * 0.55)), wm, loc=p)
+        ob.rotation_mode = 'QUATERNION'
+        ob.rotation_quaternion = d.to_track_quat('Z', 'Y')
+        ts = t0 + grow * i / n
+        T.key(ob, 'scale', min(ts, t0) - 0.04 if i == 0 else ts - 0.04, (0.001, 0.001, 0.001), 'CONSTANT')
+        T.key(ob, 'scale', ts, (1, 1, 1), 'CONSTANT')
+        T.key(ob, 'scale', t1, (1, 1, 1), 'CONSTANT')
+        T.key(ob, 'scale', t1 + 0.04, (0.001, 0.001, 0.001), 'CONSTANT')
+    splash(T, t0 + grow, b, n=18, name=name + 'sp')
+
+
+def splash(T, t, loc, n=16, speed=1.6, size=0.03, seed=3, name='splash', dur=0.7):
+    """Droplets bursting out of loc at t and falling (a splash on a wall, a face, the floor)."""
+    rnd = random.Random(seed)
+    wm = water_mat()
+    loc = Vector(loc)
+    for i in range(n):
+        v = Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 0.4), rnd.uniform(0.2, 1.2))).normalized() * speed * rnd.uniform(0.5, 1.0)
+        ob = T.mesh(f'{name}{i}', T._sphere(size * rnd.uniform(0.6, 1.4), seg=10, rings=6), wm, loc=loc)
+        T.key(ob, 'scale', t - 0.02, (0.001,) * 3, 'CONSTANT')
+        T.key(ob, 'scale', t, (1, 1, 1), 'CONSTANT')
+        for k in range(5):
+            u = dur * k / 4
+            T.key(ob, 'location', t + u, loc + v * u + Vector((0, 0, -4.9 * u * u)), 'LINEAR')
+        T.key(ob, 'scale', t + dur, (0.001,) * 3, 'CONSTANT')
+
+
+def soaker3d(loc, s=1.0, yaw=0.0, parent=None, name='soaker'):
+    """The pump-action water gun in 3D: a neon-green body, an orange tank on top, a yellow pump under the barrel.
+    The muzzle points along +X; s = 1 is life-size (about 0.6 m long)."""
+    root = T._link(bpy.data.objects.new(name, None), parent)
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    root.scale = (s, s, s)
+    T.prop('sbody', T._box((0.5, 0.07, 0.09), bevel=0.03), (90, 216, 74), parent=root, ol=0.006, rough=0.3)
+    T.prop('sbarrel', T._cyl(0.026, 0.22, 14, axis='X', off=(0.33, 0, 0.01)), (90, 216, 74), parent=root, ol=0.005, rough=0.3)
+    T.prop('smuzzle', T._cyl(0.02, 0.03, 12, axis='X', off=(0.455, 0, 0.01)), (255, 212, 59), parent=root, ol=0.003)
+    T.prop('stank', T._sphere(0.1, scale=(1.5, 0.75, 0.75)), (255, 138, 42), loc=(-0.02, 0, 0.11), parent=root, ol=0.006, rough=0.25)
+    T.prop('scap', T._cyl(0.025, 0.03, 12, off=(0, 0, 0.015)), (255, 212, 59), loc=(-0.08, 0, 0.18), parent=root, ol=0.003)
+    T.prop('spump', T._box((0.16, 0.06, 0.05), bevel=0.015), (255, 212, 59), loc=(0.27, 0, -0.06), parent=root, ol=0.004, rough=0.3)
+    T.prop('sgrip', T._box((0.06, 0.06, 0.16), bevel=0.02), (90, 216, 74), loc=(-0.13, 0, -0.1), rot=(0, 0.35, 0), parent=root, ol=0.005, rough=0.3)
+    T.prop('strig', T._box((0.012, 0.02, 0.05)), (255, 212, 59), loc=(-0.07, 0, -0.07), parent=root, ol=0.002)
+    T.prop('sstock', T._box((0.14, 0.06, 0.1), bevel=0.03), (90, 216, 74), loc=(-0.3, 0, -0.03), parent=root, ol=0.005, rough=0.3)
+    return root
+
+
+def heat_pump(loc, yaw=0.0, parent=None):
+    """Lonnie's water-run cooling system: a steel cabinet with three gauges and an H2O COOLER plate, copper pipes and a
+    clear tube of blue water. Faces -Y."""
+    from PIL import Image, ImageDraw
+    import os
+    key = paint2d._key(['heatpump', 1])
+    os.makedirs(paint2d.CACHE, exist_ok=True)
+    path = os.path.join(paint2d.CACHE, f'heatpump-{key}.png')
+    if not os.path.exists(path):
+        im = Image.new('RGB', (800, 600), (154, 170, 180))
+        d = ImageDraw.Draw(im)
+        for x in (160, 400, 640):
+            d.ellipse((x - 90, 90, x + 90, 270), fill=(244, 244, 240), outline=(27, 22, 18), width=10)
+            for k in range(9):
+                a = math.radians(210 - k * 30)
+                d.line((x + 70 * math.cos(a), 180 - 70 * math.sin(a), x + 84 * math.cos(a), 180 - 84 * math.sin(a)), fill=(27, 22, 18), width=5)
+            a = math.radians(150 - x / 6)
+            d.line((x, 180, x + 64 * math.cos(a), 180 - 64 * math.sin(a)), fill=(216, 56, 42), width=9)
+        d.rectangle((90, 370, 710, 520), fill=(63, 143, 216), outline=(27, 22, 18), width=10)
+        f = paint2d._font(paint2d.FONT_SIGN, 96)
+        d.text((400, 445), 'H2O COOLER', font=f, fill=(255, 255, 255), anchor='mm')
+        d.rectangle((6, 6, 794, 594), outline=(27, 22, 18), width=12)
+        im.save(path)
+    root = T._link(bpy.data.objects.new('heatpump', None), parent)
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    T.prop('hpbox', T._box((1.0, 0.6, 0.75), off=(0, 0, 0.375), bevel=0.02), (154, 170, 180), loc=(0, 0, 0.6), parent=root, ol=0.01, rough=0.35)
+    T.picture('hpface', path, 0.92, 0.69, loc=(0, -0.305, 0.975), parent=root, thick=0.005)
+    T.prop('hplegs', T._box((0.9, 0.5, 0.6), off=(0, 0, 0.3)), (90, 96, 104), parent=root, ol=0.008, rough=0.5)
+    copper = shared('copper', (200, 120, 70), rough=0.25)
+    for dx in (-0.35, 0.35):
+        T.prop('hppipe', T._cyl(0.04, 0.7, 10, off=(0, 0, 0.35)), (200, 120, 70), loc=(dx, 0, 1.35), parent=root, ol=0.004, mat=copper)
+    T.prop('hptop', T._cyl(0.04, 0.74, 10, axis='X'), (200, 120, 70), loc=(0, 0, 2.05), parent=root, ol=0.004, mat=copper)
+    T.mesh('hptube', T._cyl(0.05, 0.9, 16, axis='X'), glass_mat(), loc=(0, -0.36, 0.45), parent=root)
+    T.prop('hpwater', T._cyl(0.042, 0.88, 16, axis='X'), (90, 170, 240), loc=(0, -0.36, 0.45), parent=root, ol=0.0, mat=water_mat())
+    for dx in (-0.47, 0.47):
+        T.prop('hpvalve', T._cyl(0.07, 0.04, 12, axis='Y'), (216, 56, 42), loc=(dx, -0.36, 0.45), parent=root, ol=0.004)
+    return root
+
+
+def rocket(loc, s=1.0, name='rocket', parent=None):
+    """A white launch rocket with black roll stripes, a red nose cone and four fins (generic, no agency badge)."""
+    root = T._link(bpy.data.objects.new(name, None), parent)
+    root.location = loc
+    root.scale = (s, s, s)
+    T.prop('rbody', T._cyl(0.55, 7.0, 24, off=(0, 0, 4.0)), (244, 244, 240), parent=root, ol=0.02, rough=0.35)
+    for z in (2.2, 5.6):
+        T.prop('rband', T._cyl(0.56, 0.35, 24, off=(0, 0, z)), (30, 30, 34), parent=root, ol=0.0, tex='checker', color2=(244, 244, 240), scale=3)
+    T.prop('rnose', T._cyl(0.55, 1.8, 24, r2=0.02, off=(0, 0, 8.4)), (216, 56, 42), parent=root, ol=0.02, rough=0.3)
+    T.prop('rengine', T._cyl(0.35, 0.6, 18, r2=0.5, off=(0, 0, 0.2)), (60, 60, 66), parent=root, ol=0.01, rough=0.3)
+    for k in range(4):
+        a = k * math.pi / 2
+        T.prop('rfin', T._box((0.06, 0.9, 1.4), off=(0, 0, 0)), (216, 56, 42), loc=(math.sin(a) * 0.95, math.cos(a) * 0.95, 1.4),
+               rot=(0, 0, -a), parent=root, ol=0.01, rough=0.3)
+    T.picture('rlabel', paint2d.sign('USA', 600, 1400, bg=(244, 244, 240), fg=(30, 30, 34), border=(244, 244, 240)), 0.4, 0.95, loc=(0, -0.56, 4.0), parent=root, thick=0.003)
+    return root
+
+
+def launch_pad(T, seed=1, lift=None, evening=False):
+    """A rocket on its pad at the edge of the sea: a red service tower, a concrete apron, a flame trench, floodlight
+    poles and a sign. lift=(t0, t1): the rocket climbs out on smoke and flame."""
+    day(T, seed=seed, evening=evening)
+    K.hills(600, 70, 18, 0.01, (140, 170, 90), (100, 135, 70), center=(0, 20))
+    T.prop('apron', T._box((24, 24, 0.2), off=(0, 0, -0.08)), (196, 192, 184), loc=(0, 8, 0), ol=0.0, tex='checker', color2=(176, 172, 164), scale=10)
+    T.prop('pad', T._box((6, 6, 1.2), off=(0, 0, 0.6), bevel=0.1), (170, 166, 158), loc=(0, 10, 0), ol=0.02, tex='noise', color2=(150, 146, 138), scale=4)
+    r = rocket((0, 10, 1.2), s=1.0)
+    red = shared('tower', (200, 60, 40), rough=0.5)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            T.prop('tpost', T._box((0.18, 0.18, 12), off=(0, 0, 6)), (200, 60, 40), loc=(2.6 + sx * 0.8, 10.6 + sy * 0.8, 0), ol=0.006, mat=red)
+    for z in range(1, 12):
+        for sy in (-1, 1):
+            T.prop('trung', T._box((1.76, 0.1, 0.1)), (200, 60, 40), loc=(2.6, 10.6 + sy * 0.8, z), ol=0.004, mat=red)
+            T.prop('tdiag', T._box((0.08, 0.08, 1.9)), (200, 60, 40), loc=(2.6, 10.6 + sy * 0.8, z - 0.5), rot=(0, math.radians(58), 0), ol=0.003, mat=red)
+    for z in (4.0, 7.5):
+        T.prop('tarm', T._box((1.6, 0.4, 0.3)), (200, 60, 40), loc=(1.4, 10.0, z), ol=0.005, mat=red)
+    for x in (-9, 9):
+        T.prop('flood', T._cyl(0.1, 8, 8, off=(0, 0, 4)), (150, 150, 156), loc=(x, 4, 0), ol=0.004)
+        T.prop('floodhead', T._box((0.9, 0.3, 0.5)), (60, 60, 66), loc=(x, 4, 8.1), ol=0.006)
+    T.prop('signpost', T._box((0.12, 0.12, 1.4), off=(0, 0, 0.7)), (90, 90, 96), loc=(-4.2, 2.0, 0), ol=0.004)
+    T.picture('padsign', paint2d.sign('LAUNCH COMPLEX', 1200, 300, bg=(30, 60, 120), fg=(250, 250, 240), border=(250, 250, 240)), 2.2, 0.55, loc=(-4.2, 1.95, 1.6))
+    if lift:
+        t0, t1 = lift
+        T.key(r, 'location', t0, (0, 10, 1.2), 'BEZIER')
+        T.key(r, 'location', t1, (0, 10, 1.2 + 9 * (t1 - t0) ** 2), 'BEZIER')
+        fl = T.mesh('flame', T._cyl(0.45, 2.4, 16, r2=0.05, off=(0, 0, -1.2)), T.flat('flame', (255, 170, 60), 6.0), loc=(0, 0, 0), parent=r)
+        T.key(fl, 'scale', t0 - 0.3, (0.001,) * 3, 'CONSTANT')
+        T.key(fl, 'scale', t0 - 0.2, (1, 1, 1))
+        K.smoke_puffs((0, 10, 0.8), n=10, period=1.6, size=1.6, rise=3.0, seed=seed)
+        T.lamp((0, 10, 0.4), 4000, (255, 170, 80), 1.5)
+
+
+def toybox_img(name='SUPER SOAKER', color=(255, 212, 59), fg=(63, 143, 216), w=512, h=640, art='soaker'):
+    """A toy box front: a bright card with sunburst rays, the toy (art 'soaker' water gun | 'arm' extending arm) and the name."""
+    from PIL import Image, ImageDraw
+    import os
+    key = paint2d._key(['toybox', name, list(color), list(fg), art, 2])
+    os.makedirs(paint2d.CACHE, exist_ok=True)
+    path = os.path.join(paint2d.CACHE, f'toybox-{key}.png')
+    if os.path.exists(path):
+        return path
+    im = Image.new('RGB', (w, h), color)
+    d = ImageDraw.Draw(im)
+    cx, cy = w / 2, h * 0.62
+    for k in range(14):
+        a = k * 2 * math.pi / 14
+        d.polygon([(cx, cy), (cx + 600 * math.cos(a - 0.1), cy + 600 * math.sin(a - 0.1)), (cx + 600 * math.cos(a + 0.1), cy + 600 * math.sin(a + 0.1))],
+                  fill=tuple(min(255, int(v * 1.12 + 20)) for v in color))
+    ink = (27, 22, 18)
+    if art == 'arm':  # the extending arm: a red handle, white crossed bars, blue grip cups
+        d.rectangle((cx - 190, cy - 20, cx - 130, cy + 20), fill=(216, 56, 42), outline=ink, width=5)
+        d.rectangle((cx - 175, cy + 20, cx - 145, cy + 90), fill=(216, 56, 42), outline=ink, width=5)
+        for k in range(5):
+            x0 = cx - 130 + k * 56
+            d.line((x0, cy - 30, x0 + 56, cy + 30), fill=ink, width=16)
+            d.line((x0, cy + 30, x0 + 56, cy - 30), fill=ink, width=16)
+            d.line((x0, cy - 30, x0 + 56, cy + 30), fill=(250, 250, 244), width=9)
+            d.line((x0, cy + 30, x0 + 56, cy - 30), fill=(250, 250, 244), width=9)
+        for dy in (-34, 34):
+            d.polygon([(cx + 150, cy + dy * 0.5), (cx + 195, cy + dy - 12), (cx + 195, cy + dy + 12)], fill=(63, 143, 216), outline=ink)
+    else:
+        d.ellipse((cx - 110, cy - 110, cx + 70, cy - 30), fill=(255, 138, 42), outline=ink, width=6)  # the tank
+        d.polygon([(cx - 170, cy - 40), (cx + 150, cy - 40), (cx + 180, cy - 15), (cx + 150, cy + 10), (cx - 40, cy + 10), (cx - 60, cy + 90),
+                   (cx - 120, cy + 90), (cx - 110, cy + 10), (cx - 170, cy + 10)], fill=(90, 216, 74), outline=ink)
+        d.rectangle((cx + 20, cy + 14, cx + 130, cy + 44), fill=(255, 212, 59), outline=ink, width=5)
+        for k in range(5):
+            d.arc((cx + 160, cy - 80 - k * 6, cx + 330 + k * 30, cy + 60), 200, 290, fill=(150, 214, 255), width=10)
+    words = name.split(' ')
+    f = paint2d._font(paint2d.FONT_SIGN, 104 if len(name) < 14 else 84)
+    for i, wd in enumerate(words):
+        y = 80 + i * 104
+        for dx in range(-7, 8, 7):
+            for dy in range(-7, 8, 7):
+                d.text((cx + dx, y + dy), wd, font=f, fill=ink, anchor='mm')
+        d.text((cx, y), wd, font=f, fill=fg, anchor='mm')
+    d.rectangle((5, 5, w - 6, h - 6), outline=ink, width=10)
+    im.save(path)
+    return path
+
+
+def toy_shelf(loc, name='SUPER SOAKER', w=2.4, levels=(0.25, 0.95, 1.65), yaw=0.0, color=(255, 212, 59), fg=(63, 143, 216), parent=None, gap=0.02, art='soaker'):
+    """A white store shelf unit stacked with boxes of the water gun (box fronts face -Y)."""
+    root = T._link(bpy.data.objects.new('toyshelf', None), parent)
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    T.prop('tsback', T._box((w, 0.05, 2.3), off=(0, 0.22, 1.15)), (240, 238, 232), parent=root, ol=0.006, rough=0.6)
+    for sx in (-1, 1):
+        T.prop('tsside', T._box((0.05, 0.5, 2.3), off=(sx * w / 2, 0, 1.15)), (240, 238, 232), parent=root, ol=0.006, rough=0.6)
+    img = toybox_img(name, color, fg, art=art)
+    bw, bh = 0.4, 0.5
+    for z in levels:
+        T.prop('tsboard', T._box((w, 0.5, 0.03), off=(0, 0, z - 0.015)), (240, 238, 232), parent=root, ol=0.005)
+        T.prop('tsedge', T._box((w, 0.02, 0.07), off=(0, -0.25, z - 0.03)), (216, 56, 42), parent=root, ol=0.003)
+        n = int((w - 0.1) // (bw + gap))
+        x0 = -(n - 1) * (bw + gap) / 2
+        for i in range(n):
+            x = x0 + i * (bw + gap)
+            T.prop('tbox', T._box((bw, 0.16, bh), off=(0, 0, bh / 2)), color, loc=(x, -0.05, z), parent=root, ol=0.004, rough=0.5)
+            T.picture('tboxface', img, bw * 0.98, bh * 0.98, loc=(x, -0.131, z + bh / 2), parent=root, thick=0.002)
+    return root
+
+
+def toy_store(T, seed=1, name='SUPER SOAKER', banner='NEW!', color=(255, 212, 59), fg=(63, 143, 216), lamp=True, art='soaker', side=None):
+    """A bright 1990 toy store; back wall at y = 6 (room 10 × 10 from y = -4): shelves of the water gun along the back
+    wall (fronts at y 5.5) and down both sides, a hanging banner, a checkout counter at the front right."""
+    T.sky((120, 170, 230), (250, 225, 190), 0.7)
+    T.sun(30, -60, 2.6, (255, 235, 205))
+    K.room(10, 10, 3.4, wall=(236, 240, 246), floor=(230, 230, 226), floor_tex='wood', at=(0, -3, 0))
+    restyle_room((236, 240, 246), stripe=(220, 228, 240), scale=10, floor=((236, 236, 232), (90, 160, 220)), floor_tex='checker', tiles=2.0)
+    soft_light(T, 6, 3.4, warm=(250, 250, 255), fill=1.1 if lamp else 0.6)
+    for x in (-2.6, 0.0, 2.6):
+        toy_shelf((x, 5.65, 0), name, w=2.5, color=color, fg=fg, art=art)
+    for sx in (-1, 1):
+        for y in (1.2, 3.6):
+            toy_shelf((sx * 4.65, y, 0), name if y > 2 else (side or 'WATER FUN'), w=2.3, yaw=math.radians(90 * sx), color=color if y > 2 else (90, 216, 74),
+                      fg=fg if y > 2 else (255, 138, 42), art=art)
+    T.picture('banner', paint2d.sign(banner, 1600, 360, bg=(216, 56, 42), fg=(255, 240, 120), border=(255, 212, 59)), 3.6, 0.8, loc=(0, 4.9, 2.75), thick=0.01)
+    for x in (-1.7, 1.7):
+        T.prop('bannercord', T._cyl(0.006, 0.6, 6, off=(0, 0, 0.3)), (40, 40, 44), loc=(x, 4.9, 3.1), ol=0.0)
+    K.counter((3.0, 0.4, 0), w=2.4, color=(216, 56, 42))
+    K.cash_register((3.0, 0.4, 1.12))
+    for x in (-2.0, 0.0, 2.0):
+        T.prop('tube', T._box((1.4, 0.12, 0.05)), (250, 250, 255), loc=(x, 2.6, 3.35), ol=0.003, mat=T.flat('tubelight', (250, 250, 255), 3.0))
+    K.motes((-3.6, 3.6, 0.0, 5.0, 0.8, 2.8), n=24, seed=seed)
+
+
+def kiddie_pool(loc, r=1.1):
+    T.prop('pool', T._cyl(r, 0.32, 28, off=(0, 0, 0.16)), (63, 143, 216), loc=loc, ol=0.01, tex='stripes', color2=(244, 244, 240), scale=10, rough=0.3)
+    T.prop('poolwater', T._cyl(r * 0.92, 0.02, 28), (150, 214, 255), loc=(loc[0], loc[1], loc[2] + 0.27), ol=0.0, mat=water_mat())
+
+
+def backyard(T, seed=1, evening=False):
+    """A sunny suburban backyard: lawn, a white picket fence, a two-storey house at the back (y 14), trees, a kiddie
+    pool, a sprinkler and a garden hose: room to run and soak."""
+    day(T, seed=seed, evening=evening)
+    T.ground(300, (118, 170, 72), (96, 150, 58), tex='ground', scale=0.15, z=-0.02)
+    K.hills(600, 60, 18, 0.01, (120, 165, 80), (80, 125, 55), center=(0, 10))
+    meadow(T, lambda x, y: abs(x) < 14 and -6 < y < 12, n=2600, area=(-14, 14, -6, 12), seed=seed, evening=evening, center=(0, 3), radius=20)
+    K.farmhouse((0, 15.5, 0), color=(244, 236, 214), roof=(70, 90, 120), seed=seed)
+    K.fence((-9, 11.5, 0), (9, 11.5, 0), n=20)
+    K.fence((-9, -4, 0), (-9, 11.5, 0), n=16)
+    K.fence((9, -4, 0), (9, 11.5, 0), n=16)
+    for i, (x, y) in enumerate(((-7.0, 8.0), (7.4, 9.0), (-7.8, 1.0), (6.8, -1.0))):
+        K.tree((x, y, 0), s=1.1, seed=seed + i)
+    for i, x in enumerate((-4.5, 3.5, 5.2)):
+        K.bush((x, 10.6, 0), s=0.8, seed=i)
+    kiddie_pool((3.2, 4.6, 0))
+    T.prop('sprinkler', T._cyl(0.08, 0.1, 10, off=(0, 0, 0.05)), (255, 212, 59), loc=(-2.4, 6.0, 0), ol=0.004)
+    T.prop('hose', T._cyl(0.02, 4.0, 8, axis='X'), (90, 216, 74), loc=(-4.4, 6.4, 0.02), rot=(0, 0, 0.3), ol=0.003)
+    T.prop('bucket', T._cyl(0.14, 0.24, 14, r2=0.11, off=(0, 0, 0.12)), (216, 56, 42), loc=(1.2, 7.6, 0), ol=0.004)
+
+
+# ---- Nintendo: hanafuda, a birthday cake, Kyoto machiya, a card shop, taxis, rice, a card factory, the toy arm ----
+def hanafuda_img(m=0, w=240, h=372):
+    """A flower card: black rim, cream face; motif m 0 crane + sun, 1 cherry blossom, 2 full moon, 3 iris, 4 maple."""
+    from PIL import Image, ImageDraw
+    import os
+    key = paint2d._key(['hanafuda', m, w, h, 1])
+    os.makedirs(paint2d.CACHE, exist_ok=True)
+    path = os.path.join(paint2d.CACHE, f'hana-{key}.png')
+    if os.path.exists(path):
+        return path
+    ink, cream, red, green = (27, 22, 18), (246, 239, 220), (216, 56, 42), (61, 132, 88)
+    im = Image.new('RGB', (w, h), ink)
+    d = ImageDraw.Draw(im)
+    d.rectangle((14, 14, w - 15, h - 15), fill=cream)
+    cx = w // 2
+    if m == 0:
+        d.ellipse((cx - 56, 60, cx + 56, 172), fill=red, outline=ink, width=5)
+        for px, py in ((-40, 240), (20, 220), (50, 260)):
+            d.ellipse((cx + px - 44, py - 22, cx + px + 44, py + 22), fill=green, outline=ink, width=4)
+        d.ellipse((cx - 50, 290, cx + 20, 322), fill=(255, 255, 255), outline=ink, width=4)
+        d.ellipse((cx - 66, 280, cx - 50, 296), fill=red)
+    elif m == 1:
+        d.line((30, 340, cx + 60, 40), fill=(90, 58, 34), width=12)
+        for px, py in ((-50, 250), (0, 180), (40, 100), (-20, 300), (40, 230)):
+            for k in range(5):
+                a = k * 2 * math.pi / 5
+                x, y = cx + px + 15 * math.cos(a), py + 15 * math.sin(a)
+                d.ellipse((x - 12, y - 12, x + 12, y + 12), fill=(255, 158, 192))
+            d.ellipse((cx + px - 6, py - 6, cx + px + 6, py + 6), fill=(255, 212, 59))
+        d.rectangle((cx - 70, 60, cx - 30, 200), fill=red, outline=ink, width=4)
+    elif m == 2:
+        d.rectangle((14, 14, w - 15, 200), fill=red)
+        d.ellipse((cx - 60, 50, cx + 60, 170), fill=cream, outline=ink, width=5)
+        d.polygon([(14, h - 15), (14, 240), (cx, 200), (w - 15, 250), (w - 15, h - 15)], fill=ink)
+    elif m == 3:
+        for px in (-40, 0, 40):
+            d.line((cx + px, 340, cx + px + 6, 160), fill=green, width=10)
+        for px, py in ((-40, 130), (6, 100), (46, 140)):
+            for a in (-0.6, 0.6, math.pi):
+                x, y = cx + px + 16 * math.sin(a), py - 16 * math.cos(a)
+                d.ellipse((x - 12, y - 22, x + 12, y + 22), fill=(122, 74, 200), outline=ink, width=3)
+    else:
+        d.line((w - 30, 30, 40, 340), fill=(90, 58, 34), width=10)
+        for px, py in ((40, 90), (-20, 180), (-50, 270), (40, 220)):
+            pts = []
+            for k in range(10):
+                a = k * 2 * math.pi / 10 - math.pi / 2
+                r = 12 if k % 2 else 30
+                pts.append((cx + px + r * math.cos(a), py + r * math.sin(a)))
+            d.polygon(pts, fill=(232, 80, 28), outline=ink)
+    im.save(path)
+    return path
+
+
+def card_spread(spots, size=0.056, name='hana', parent=None, seed=1, back=False):
+    """Loose hanafuda cards lying flat: spots = [(x, y, z, yaw)…]."""
+    rnd = random.Random(seed)
+    out = []
+    for i, (x, y, z, yaw) in enumerate(spots):
+        p = hanafuda_img(rnd.randrange(5)) if not back else paint2d.sign(' ', 240, 372, bg=(27, 22, 18), fg=(27, 22, 18), border=(140, 30, 26))
+        out.append(T.picture(name, p, size, size * 1.55, loc=(x, y, z), rot=(math.radians(-90), 0, yaw), parent=parent, thick=0.002))
+    return out
+
+
+def card_stack(loc, n=12, size=0.056, parent=None, yaw=0.0):
+    """A neat deck: a black-edged block with a face card on top."""
+    h = n * 0.0012
+    T.prop('deck', T._box((size, size * 1.55, h), off=(0, 0, h / 2)), (27, 22, 18), loc=loc, rot=(0, 0, yaw), parent=parent, ol=0.002)
+    T.picture('decktop', hanafuda_img(int(loc[0] * 37 + loc[1] * 11) % 5), size * 0.98, size * 1.52, loc=(loc[0], loc[1], loc[2] + h + 0.001),
+              rot=(math.radians(-90), 0, yaw), parent=parent, thick=0.001)
+
+
+def cake(T, loc, text='137', t_blow=None, parent=None):
+    """A two-tier birthday cake with white icing, red drips, flower-card decorations, a 137 topper and lit candles
+    (t_blow: the flames go out)."""
+    x, y, z = loc
+    icing = shared('icing', (250, 246, 240), rough=0.35)
+    T.prop('tier1', T._cyl(0.26, 0.16, 32, off=(0, 0, 0.08)), (250, 246, 240), loc=loc, parent=parent, ol=0.006, mat=icing)
+    T.prop('tier2', T._cyl(0.17, 0.13, 32, off=(0, 0, 0.065)), (250, 246, 240), loc=(x, y, z + 0.16), parent=parent, ol=0.006, mat=icing)
+    for k in range(16):
+        a = k * 2 * math.pi / 16
+        T.prop('drip', T._sphere(0.022, scale=(1, 1, 1.8)), (216, 56, 42), loc=(x + 0.262 * math.cos(a), y + 0.262 * math.sin(a), z + 0.13), parent=parent, ol=0.0)
+        if k % 2 == 0:
+            T.prop('berry', T._sphere(0.02), (216, 40, 60), loc=(x + 0.215 * math.cos(a), y + 0.215 * math.sin(a), z + 0.17), parent=parent, ol=0.002)
+    T.prop('plate', T._cyl(0.33, 0.02, 32), (240, 236, 226), loc=(x, y, z - 0.01), parent=parent, ol=0.004, rough=0.2)
+    for k, a in enumerate((-0.5, 0.0, 0.5)):
+        T.picture('cakecard', hanafuda_img(k), 0.05, 0.078, loc=(x + 0.27 * math.sin(a), y - 0.27 * math.cos(a), z + 0.08), rot=(0, 0, a), parent=parent, thick=0.002)
+    T.picture('topper', paint2d.sign(text, 700, 320, bg=(255, 212, 59), fg=(216, 56, 42), border=(27, 22, 18)), 0.22, 0.1,
+              loc=(x, y, z + 0.4), parent=parent, thick=0.006)
+    T.prop('toppick', T._cyl(0.004, 0.12, 6, off=(0, 0, 0.06)), (240, 236, 226), loc=(x, y + 0.004, z + 0.29), parent=parent, ol=0.0)
+    flame_m = T.flat('candleflame', (255, 190, 80), 8.0)
+    for k in range(7):
+        a = k * 2 * math.pi / 7 + 0.3
+        cx, cy = x + 0.12 * math.cos(a), y + 0.12 * math.sin(a)
+        T.prop('candle', T._cyl(0.008, 0.08, 8, off=(0, 0, 0.04)), ((63, 143, 216), (255, 212, 59), (90, 216, 74), (240, 120, 150))[k % 4],
+               loc=(cx, cy, z + 0.29), parent=parent, ol=0.002, tex='stripes', color2=(250, 250, 250), scale=40)
+        fl = T.mesh('flame', T._sphere(0.012, scale=(1, 1, 1.9), taper=0.6), flame_m, loc=(cx, cy, z + 0.385), parent=parent)
+        if t_blow is not None:
+            T.key(fl, 'scale', t_blow, (1, 1, 1), 'CONSTANT')
+            T.key(fl, 'scale', t_blow + 0.06 + k * 0.02, (0.001,) * 3, 'CONSTANT')
+    T.lamp((x, y - 0.1, z + 0.5), 6, (255, 190, 110), 0.1)
+
+
+def lattice_img(w=600, h=400, wood=(96, 58, 34), gap=(40, 26, 18), bars=34):
+    """A machiya's slatted wooden front (kōshi): thin vertical slats over a dark gap."""
+    from PIL import Image, ImageDraw
+    import os
+    key = paint2d._key(['koshi', w, h, list(wood), bars, 1])
+    os.makedirs(paint2d.CACHE, exist_ok=True)
+    path = os.path.join(paint2d.CACHE, f'koshi-{key}.png')
+    if os.path.exists(path):
+        return path
+    im = Image.new('RGB', (w, h), gap)
+    d = ImageDraw.Draw(im)
+    step = w / bars
+    for k in range(bars):
+        x = k * step
+        d.rectangle((x + 2, 0, x + step * 0.62, h), fill=tuple(int(c * (0.92 + 0.16 * ((k * 7) % 5) / 5)) for c in wood))
+    d.rectangle((0, 0, w, 14), fill=tuple(int(c * 0.8) for c in wood))
+    d.rectangle((0, h * 0.48, w, h * 0.48 + 10), fill=tuple(int(c * 0.8) for c in wood))
+    im.save(path)
+    return path
+
+
+def shoji_img(w=600, h=600, rows=6, cols=4):
+    """Paper sliding screens: white rice paper in a thin wooden grid."""
+    from PIL import Image, ImageDraw
+    import os
+    key = paint2d._key(['shoji', w, h, rows, cols, 1])
+    os.makedirs(paint2d.CACHE, exist_ok=True)
+    path = os.path.join(paint2d.CACHE, f'shoji-{key}.png')
+    if os.path.exists(path):
+        return path
+    im = Image.new('RGB', (w, h), (246, 240, 222))
+    d = ImageDraw.Draw(im)
+    for r in range(rows + 1):
+        d.rectangle((0, r * h / rows - 4, w, r * h / rows + 4), fill=(120, 80, 48))
+    for c in range(cols + 1):
+        d.rectangle((c * w / cols - 4, 0, c * w / cols + 4, h), fill=(120, 80, 48))
+    im.save(path)
+    return path
+
+
+def lantern(loc, r=0.16, color=(216, 56, 42), glow=2.0, parent=None, text=None):
+    """A round paper lantern that glows."""
+    T.prop('lantern', T._sphere(r, scale=(1, 1, 1.25)), color, loc=loc, parent=parent, ol=0.004, mat=T.flat('lantern%d' % sum(color), color, glow))
+    for dz in (-1, 1):
+        T.prop('lantcap', T._cyl(r * 0.45, 0.03, 12), (30, 26, 22), loc=(loc[0], loc[1], loc[2] + dz * r * 1.22), parent=parent, ol=0.002)
+
+
+def machiya(loc, w=4.0, d=6.0, h=3.4, yaw=0.0, seed=1, sign=None, noren=None, lanterns=True, open_=False):
+    """A Kyoto townhouse: dark slatted wooden front, white plaster upper floor, a grey tiled roof with a deep eave,
+    a noren curtain over the door, lanterns. The front faces -Y (before yaw)."""
+    root = T._link(bpy.data.objects.new('machiya', None))
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    rnd = random.Random(seed)
+    T.prop('mbody', T._box((w, d, h), off=(0, d / 2, h / 2)), (236, 228, 210), parent=root, ol=0.012, tex='noise', color2=(220, 212, 194), scale=3)
+    T.picture('mfront', lattice_img(), w * 0.98, h * 0.5, loc=(0, -0.012, h * 0.27), parent=root, thick=0.005)
+    T.prop('mbeam', T._box((w + 0.1, 0.12, 0.14)), (70, 44, 28), loc=(0, -0.05, h * 0.53), parent=root, ol=0.004, tex='wood')
+    T.picture('mupper', lattice_img(bars=18, wood=(110, 70, 44)), w * 0.5, h * 0.22, loc=(0, -0.012, h * 0.76), parent=root, thick=0.004)
+    roof = shared('kawara', (92, 96, 104), rough=0.6, tex='shingles', color2=(70, 74, 82), scale=16)
+    T.prop('meave', T._box((w + 0.5, 1.2, 0.08)), (92, 96, 104), loc=(0, -0.4, h * 0.56), rot=(math.radians(-18), 0, 0), parent=root, ol=0.008, mat=roof)
+    T.prop('mroof', T._box((w + 0.4, d * 0.62, 0.1)), (92, 96, 104), loc=(0, d * 0.25, h + 0.55), rot=(math.radians(-24), 0, 0), parent=root, ol=0.01, mat=roof)
+    T.prop('mroof2', T._box((w + 0.4, d * 0.62, 0.1)), (92, 96, 104), loc=(0, d * 0.75, h + 0.55), rot=(math.radians(24), 0, 0), parent=root, ol=0.01, mat=roof)
+    T.prop('mridge', T._box((w + 0.5, 0.2, 0.18)), (60, 62, 68), loc=(0, d * 0.5, h + 1.2), parent=root, ol=0.006)
+    if noren:
+        T.picture('noren', paint2d.sign(noren, 600, 520, bg=(30, 50, 90), fg=(246, 240, 222), border=(30, 50, 90)), 1.1, 0.8,
+                  loc=(rnd.choice((-0.8, 0.8)) if not open_ else 0.0, -0.3, h * 0.43), parent=root, thick=0.01)
+    if sign:
+        T.picture('msign', paint2d.sign(sign, 1200, 300, bg=(60, 36, 22), fg=(240, 210, 140), border=(30, 20, 14)), min(w * 0.7, 2.4), 0.5,
+                  loc=(0, -0.08, h * 0.66), parent=root, thick=0.04)
+    if lanterns:
+        for sx in (-1, 1):
+            lantern((sx * (w / 2 - 0.35), -0.55, h * 0.42), r=0.15, parent=root)
+    return root
+
+
+def pagoda(loc, s=1.0, color=(150, 60, 40)):
+    """A five-storey pagoda: stacked dark-red storeys under wide grey roofs and a spire."""
+    x, y, z = loc
+    roof = shared('kawara', (92, 96, 104), rough=0.6, tex='shingles', color2=(70, 74, 82), scale=16)
+    zz = z
+    for k in range(5):
+        w = (3.4 - k * 0.45) * s
+        T.prop('pbody', T._box((w * 0.62, w * 0.62, 1.5 * s), off=(0, 0, 0.75 * s)), color, loc=(x, y, zz), ol=0.01, rough=0.6)
+        T.prop('proof', T._cyl(w * 0.82, 0.5 * s, 4, r2=w * 0.3, off=(0, 0, 0.25 * s)), (92, 96, 104), loc=(x, y, zz + 1.5 * s), rot=(0, 0, math.pi / 4), ol=0.01, mat=roof)
+        zz += 2.0 * s
+    T.prop('pspire', T._cyl(0.1 * s, 3.0 * s, 8, off=(0, 0, 1.5 * s)), (200, 160, 60), loc=(x, y, zz), ol=0.004)
+
+
+def kyoto_street(T, seed=1, evening=False, shop_sign='NINTENDO', year='1889', length=50):
+    """An 1889 Kyoto street of machiya along +Y (fronts at x = ±3.4, facing the road), paper lanterns, a stone path,
+    sakura trees, a pagoda and hills behind. Fusajiro's shop is the first on the left (front centre (-3.4, 4))."""
+    day(T, seed=seed, evening=evening)
+    K.hills(600, 60, 30, 0.012, (110, 150, 80), (70, 110, 55), center=(0, 20))
+    T.ground(300, (176, 160, 132), (150, 136, 110), tex='ground', scale=0.2, z=-0.01)
+    T.prop('path', T._box((2.4, length + 20, 0.03)), (160, 156, 148), loc=(0, length / 2, 0.0), ol=0.0, tex='checker', color2=(140, 136, 128), scale=12)
+    rnd = random.Random(seed)
+    for sx in (-1, 1):
+        yaw = math.radians(-90 if sx > 0 else 90)  # fronts face the road
+        spans = []
+        if sx < 0:  # Fusajiro's shop: front centre (-3.4, 4.5), 4.2 m wide
+            machiya((-3.4, 4.5, 0), w=4.2, d=6, h=3.5, yaw=yaw, seed=7, sign=shop_sign, noren='CARDS')
+            lo, hi = 2.4, 6.6
+        else:
+            lo, hi = -6.0, -6.0
+        y = hi + 0.05
+        while y < length:
+            w = rnd.uniform(3.6, 4.6)
+            spans.append((y + w / 2, w))
+            y += w + 0.05
+        y = lo - 0.05
+        while y > -10:
+            w = rnd.uniform(3.6, 4.6)
+            spans.append((y - w / 2, w))
+            y -= w + 0.05
+        for cy, w in spans:
+            machiya((sx * 3.4, cy, 0), w=w, d=6, h=rnd.uniform(3.2, 3.8), yaw=yaw, seed=rnd.randrange(999),
+                    noren=rnd.choice((None, 'TEA', 'SOBA', 'SAKE', None)))
+        for j in range(int(length / 9)):
+            if sx < 0 and j == 0:
+                continue  # keep the card shop's front clear
+            K.tree((sx * 2.2, j * 9 + 3, 0), s=0.75, color=(255, 176, 206), seed=j + (sx > 0) * 30)
+    pagoda((5.0, length + 18, 0), s=1.6)
+    if year:
+        T.prop('ypost', T._box((0.14, 0.14, 1.6), off=(0, 0, 0.8)), (70, 44, 28), loc=(1.6, 1.0, 0), ol=0.004, tex='wood')
+        T.picture('yplaque', paint2d.sign('KYOTO ' + year, 900, 260, bg=(60, 36, 22), fg=(240, 210, 140), border=(30, 20, 14)), 1.0, 0.28,
+                  loc=(1.6, 0.92, 1.5))
+    K.motes((-3, 3, -2, 20, 0.5, 3), n=40, seed=seed)
+
+
+def card_shop(T, seed=1, evening=False, sign='NINTENDO'):
+    """Fusajiro's 1889 card shop inside: tatami floor, paper screens, a low worktable (top z 0.35, at y 2.4) covered in
+    hanafuda, shelves of card boxes, paint pots, lanterns; back wall at y = 6 (room 9 × 10 from y = -4)."""
+    T.sky((120, 170, 230), (250, 225, 190), 0.7)
+    T.sun(30, -120, 2.6, (255, 230, 200))
+    K.room(9, 10, 3.0, wall=(236, 228, 210), floor=(200, 186, 130), floor_tex='wood', at=(0, -3, 0))
+    restyle_room(mat=shared('plaster', (236, 228, 210), rough=0.9, tex='noise', color2=(222, 214, 196), scale=3),
+                 floor=((204, 190, 128), (180, 166, 108)), floor_tex='checker', tiles=0.55)
+    soft_light(T, 6, 3.0, warm=(255, 220, 170), fill=0.9 if not evening else 0.55)
+    scr = shoji_img()
+    for x in (-3.0, -1.0, 1.0, 3.0):
+        T.picture('shoji', scr, 1.9, 2.2, loc=(x, 5.88, 1.15), emit=0.25, thick=0.02)
+    for sx in (-1, 1):
+        T.picture('shojiside', scr, 2.0, 2.2, loc=(sx * 4.38, 3.0, 1.15), rot=(0, 0, math.radians(-90 * sx)), emit=0.25, thick=0.02)
+    for x in (-4.5, 4.5):
+        T.prop('post', T._box((0.18, 0.18, 3.0), off=(0, 0, 1.5)), (90, 58, 34), loc=(x * 0.98, 5.8, 0), ol=0.006, tex='wood')
+    T.prop('beam', T._box((9, 0.2, 0.2)), (90, 58, 34), loc=(0, 5.8, 2.4), ol=0.006, tex='wood')
+    T.prop('table', T._box((2.2, 1.1, 0.06), off=(0, 0, 0.32)), (110, 70, 44), loc=(0, 2.4, 0), ol=0.008, tex='wood', scale=6)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            T.prop('tleg', T._box((0.08, 0.08, 0.3), off=(0, 0, 0.15)), (80, 50, 30), loc=(sx * 1.0, 2.4 + sy * 0.45, 0), ol=0.004)
+    rnd = random.Random(seed)
+    card_spread([(rnd.uniform(-0.95, 0.95), 2.4 + rnd.uniform(-0.45, 0.45), 0.352 + i * 0.0005, rnd.uniform(-0.7, 0.7)) for i in range(44)], seed=seed)
+    for i, x in enumerate((-0.8, 0.6, 0.9)):
+        card_stack((x, 2.7, 0.35), n=20 + i * 8)
+    for i, c in enumerate(((216, 56, 42), (61, 132, 88), (27, 22, 18), (255, 212, 59))):
+        T.prop('paintpot', T._cyl(0.04, 0.05, 12, off=(0, 0, 0.025)), (200, 196, 186), loc=(-0.95 + i * 0.1, 2.1, 0.35), ol=0.003)
+        T.prop('paint', T._cyl(0.035, 0.005, 12), c, loc=(-0.95 + i * 0.1, 2.1, 0.398), ol=0.0)
+    T.prop('brush', T._box((0.008, 0.2, 0.008)), (200, 170, 120), loc=(-0.5, 2.05, 0.36), rot=(0, 0, 0.6), ol=0.002)
+    for sx in (-1, 1):
+        T.prop('cushion', T._box((0.6, 0.6, 0.08), off=(0, 0, 0.04), bevel=0.03), (150, 40, 50), loc=(sx * 0.6, 1.55, 0), ol=0.004, tex='noise', color2=(130, 30, 40), scale=20)
+    for x in (-3.4, 3.4):
+        T.prop('shelfunit', T._box((1.4, 0.4, 1.8), off=(0, 0, 0.9)), (110, 70, 44), loc=(x, 5.5, 0), ol=0.008, tex='wood')
+        for r in range(3):
+            for k in range(5):
+                T.prop('cardbox', T._box((0.2, 0.3, 0.12), off=(0, 0, 0.06)), ((216, 56, 42), (27, 22, 18), (240, 230, 200))[(k + r) % 3],
+                       loc=(x - 0.48 + k * 0.24, 5.4, 0.35 + r * 0.55), ol=0.003)
+    for x in (-1.6, 1.6):
+        lantern((x, 3.4, 2.4), r=0.2)
+        T.prop('lantcord', T._cyl(0.006, 0.4, 6, off=(0, 0, 0.2)), (30, 26, 22), loc=(x, 3.4, 2.6), ol=0.0)
+    if sign:
+        T.picture('shopsign', paint2d.sign(sign, 1200, 300, bg=(60, 36, 22), fg=(240, 210, 140), border=(30, 20, 14)), 1.8, 0.45,
+                  loc=(0, 5.78, 2.65), thick=0.04)
+    K.motes((-3.6, 3.6, 0.0, 5.0, 0.6, 2.6), n=40, seed=seed)
+
+
+def taxi(loc, yaw=0.0, color=(255, 196, 40), sign='TAXI', s=1.0):
+    """A 1960s taxi: a rounded car with a roof sign."""
+    root = T._link(bpy.data.objects.new('taxi', None))
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    car = K.car((0, 0, 0), color=color, yaw=0.0, s=s)
+    car.parent = root
+    T.prop('roofsign', T._box((0.5, 0.18, 0.2), off=(0, 0, 0.1)), (250, 250, 240), loc=(0, 0, 1.55 * s), parent=root, ol=0.004)
+    T.picture('roofsignface', paint2d.sign(sign, 600, 220, bg=(250, 250, 240), fg=(30, 30, 34), border=(30, 30, 34)), 0.46, 0.16,
+              loc=(0, -0.095, 1.65 * s), parent=root, thick=0.002)
+    return root
+
+
+def rice_bowl(loc, steam=True, parent=None):
+    """A red lacquer bowl heaped with white rice, chopsticks, a wisp of steam."""
+    T.prop('bowl', T._sphere(0.11, scale=(1, 1, 0.7), taper=0.0), (196, 40, 36), loc=(loc[0], loc[1], loc[2] + 0.07), parent=parent, ol=0.004, rough=0.2)
+    T.prop('rice', T._sphere(0.1, scale=(1, 1, 0.55)), (250, 248, 240), loc=(loc[0], loc[1], loc[2] + 0.12), parent=parent, ol=0.002, tex='noise', color2=(235, 232, 220), scale=60)
+    for k in range(2):
+        T.prop('chopstick', T._box((0.006, 0.24, 0.006)), (140, 90, 50), loc=(loc[0] + 0.14 + k * 0.02, loc[1], loc[2] + 0.01), rot=(0, 0, 0.1), parent=parent, ol=0.0)
+    if steam:
+        K.steam((loc[0], loc[1], loc[2] + 0.2), n=4, size=0.05, rise=0.4)
+
+
+def factory(T, seed=1, length=24, cards=True):
+    """A 1960s card factory: a long conveyor down the middle (top z 0.9, x -0.4…0.4) carrying printed card sheets,
+    printing presses on both sides, stacked card cartons, hanging lamps, high windows; back wall at y = length - 4."""
+    T.sky((140, 180, 230), (240, 230, 210), 0.7)
+    T.sun(30, -120, 2.4, (255, 235, 210))
+    K.room(14, length, 5.0, wall=(200, 196, 186), floor=(150, 150, 146), floor_tex='wood', at=(0, -3, 0))
+    restyle_room(mat=shared('factwall', (206, 200, 188), rough=0.9, tex='brick', color2=(186, 180, 168), scale=8),
+                 floor=((156, 156, 152), (140, 140, 136)), floor_tex='checker', tiles=0.6)
+    soft_light(T, length - 4, 5.0, warm=(250, 240, 220), fill=1.1)
+    belt = shared('belt', (40, 40, 44), rough=0.7, tex='stripes', color2=(60, 60, 66), scale=30)
+    T.prop('conveyor', T._box((0.8, length - 2, 0.12), off=(0, 0, 0.84)), (40, 40, 44), loc=(0, length / 2 - 4, 0), ol=0.008, mat=belt)
+    T.prop('convframe', T._box((0.9, length - 2, 0.7), off=(0, 0, 0.42)), (90, 110, 130), loc=(0, length / 2 - 4, 0), ol=0.008, rough=0.5)
+    if cards:
+        for k in range(18):
+            y = -2 + k * (length - 6) / 18
+            T.picture('sheet', hanafuda_img(k % 5), 0.3, 0.46, loc=(0, y, 0.905), rot=(math.radians(-90), 0, 0), thick=0.002)
+    for sx in (-1, 1):
+        for k in range(3):
+            y = 1 + k * 5.5
+            T.prop('press', T._box((1.6, 1.4, 1.8), off=(0, 0, 0.9), bevel=0.05), (80, 120, 100), loc=(sx * 3.2, y, 0), ol=0.01, rough=0.4)
+            T.prop('pressroll', T._cyl(0.25, 1.5, 18, axis='Y'), (60, 64, 70), loc=(sx * 3.2, y, 1.95), rot=(0, 0, math.pi / 2), ol=0.006)
+            carton_stack((sx * 5.4, y + 1.0, 0), 2, 1, 3, seed=seed + k, labels=('CARDS',))
+    for k in range(4):
+        K.pendant((0, k * 5.0, 4.0), color=(70, 90, 80), energy=60, ceiling=4.95)
+    for sx in (-1, 1):
+        for k in range(4):
+            K.window((sx * 6.9, k * 5.0, 3.7), 2.4, 1.0, 'city', yaw=math.radians(-90 * sx), seed=seed + k)
+    K.motes((-3, 3, -2, length - 6, 0.5, 3.5), n=50, seed=seed)
+
+
+def ultra_hand(T, loc, t0=None, t1=None, n=6, link=0.16, yaw=0.0, open_ang=70, ext_ang=18, name='uhand', parent=None):
+    """The extending toy arm (lazy tongs): crossed white bars between a red handle and blue grip cups; between t0 and
+    t1 it shoots out along +X (before yaw)."""
+    root = T._link(bpy.data.objects.new(name, None), parent)
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    T.prop('uhandle', T._box((0.12, 0.04, 0.08), bevel=0.01), (216, 56, 42), loc=(-0.06, 0, 0), parent=root, ol=0.004)
+    T.prop('ugrip', T._box((0.04, 0.035, 0.14), off=(0, 0, -0.07), bevel=0.01), (216, 56, 42), loc=(-0.1, 0, -0.02), parent=root, ol=0.004)
+    bars = []
+    for i in range(n):
+        for side in (-1, 1):
+            b = T.prop('ubar', T._box((link, 0.012, 0.016)), (246, 246, 240), parent=root, ol=0.002)
+            b.rotation_mode = 'XYZ'
+            bars.append((i, side, b))
+    cups = [T.prop('ucup', T._cyl(0.03, 0.03, 12, r2=0.045, axis='X'), (63, 143, 216), parent=root, ol=0.003) for _ in (0, 1)]
+
+    def pose(t, ang):
+        a = math.radians(ang)
+        dx = link * math.cos(a)
+        for i, side, b in bars:
+            b.location = ((i + 0.5) * dx, (side * 0.012), 0)
+            b.rotation_euler = (0, side * a, 0)
+            if t is not None:
+                T.key(b, 'location', t, b.location.copy())
+                T.key(b, 'rotation_euler', t, b.rotation_euler.copy())
+        tip = n * dx
+        for k, cp in enumerate(cups):
+            cp.location = (tip + 0.02, 0, (k * 2 - 1) * link * math.sin(a) * 0.5)
+            if t is not None:
+                T.key(cp, 'location', t, cp.location.copy())
+    if t0 is None:
+        pose(None, ext_ang)
+    else:
+        pose(t0, open_ang)
+        pose(t1, ext_ang)
+    return root
+
+
+def handheld3d(loc, s=1.0, yaw=0.0, tilt=0.0, parent=None, screen_on=True):
+    """A grey handheld game (generic): a tall rounded body, a green-grey screen, a cross pad, two buttons. Faces -Y."""
+    root = T._link(bpy.data.objects.new('handheld', None), parent)
+    root.location = loc
+    root.rotation_euler = (tilt, 0, yaw)
+    root.scale = (s, s, s)
+    T.prop('hbody', T._box((0.09, 0.03, 0.148), bevel=0.008), (200, 196, 188), parent=root, ol=0.003, rough=0.45)
+    T.prop('hbezel', T._box((0.074, 0.004, 0.058)), (70, 70, 80), loc=(0, -0.0155, 0.035), parent=root, ol=0.001)
+    T.prop('hscreen', T._box((0.05, 0.004, 0.044)), (140, 160, 90), loc=(0, -0.0175, 0.035), parent=root, ol=0.0,
+           mat=T.flat('hscreen', (150, 172, 96), 1.2 if screen_on else 0.2))
+    T.prop('hdpadh', T._box((0.024, 0.006, 0.008)), (40, 40, 44), loc=(-0.022, -0.017, -0.03), parent=root, ol=0.001)
+    T.prop('hdpadv', T._box((0.008, 0.006, 0.024)), (40, 40, 44), loc=(-0.022, -0.017, -0.03), parent=root, ol=0.001)
+    for dx, dz in ((0.018, -0.026), (0.03, -0.018)):
+        T.prop('hbtn', T._cyl(0.006, 0.006, 10, axis='Y'), (200, 44, 40), loc=(dx, -0.017, dz), parent=root, ol=0.001)
+    return root
+
+
+def tower(loc, w=14, d=14, h=40, sign='NINTENDO', color=(240, 240, 236), glass=(150, 190, 220)):
+    """A modern white headquarters tower with bands of glass and a red name sign on top. Faces -Y."""
+    x, y, z = loc
+    T.prop('tbody', T._box((w, d, h), off=(0, 0, h / 2)), color, loc=loc, ol=0.02, rough=0.4)
+    gm = shared('towerglass', glass, rough=0.08)
+    for k in range(int(h / 3.2)):
+        T.prop('tband', T._box((w + 0.04, d + 0.04, 1.6), off=(0, 0, 0.8)), glass, loc=(x, y, z + 1.4 + k * 3.2), ol=0.0, mat=gm)
+    T.picture('tsign', paint2d.sign(sign, 1400, 360, bg=(216, 30, 40), fg=(255, 255, 255), border=(216, 30, 40)), w * 0.7, w * 0.18,
+              loc=(x, y - d / 2 - 0.05, z + h - 2.4), emit=0.5, thick=0.1)

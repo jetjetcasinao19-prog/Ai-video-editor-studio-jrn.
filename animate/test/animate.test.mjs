@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { loadProject, makeFrameDrawer, checkStory, render, drawRange } from '../lib/engine.mjs';
+import { loadProject, makeFrameDrawer, checkStory, render, drawRange, sfxKinds, checkSfx } from '../lib/engine.mjs';
 import { mergePunctuation, applyFix, fixTimings } from '../transcribe.mjs';
 import { chunkScript } from '../voice.mjs';
 import { createCanvas } from '@napi-rs/canvas';
@@ -737,4 +737,14 @@ test('toon: the zoom rhythm snaps in or out on caption beats, lands every cut zo
   for (let t = 0.6; t < 2.8; t += 1 / 30) assert.ok(Math.abs(z(t + 1 / 30).z - z(t).z) < 0.1, 'no jump bigger than one snap inside a shot at ' + t.toFixed(2));
   const fd = await makeFrameDrawer(await loadProject(path.join(HERE, '..', 'projects', 'bubble-wrap-toon')));
   assert.equal(typeof fd.frame, 'function');
+});
+
+test('sound effects: a name lib/audio.py cannot make is caught before rendering', () => {
+  const kinds = sfxKinds();
+  for (const k of ['boing', 'pop', 'whoosh', 'slideup', 'slidedown', 'taps1', 'rain', 'drone']) assert.ok(kinds.has(k), k);
+  assert.deepEqual(checkSfx([{ t: 1, type: 'pop' }, { t: 2, type: 'boing' }]), []);
+  const bad = checkSfx([{ t: 1, type: 'crash' }, { t: 2, type: 'crash' }, { t: 3, type: 'hammer' }]);
+  assert.equal(bad.length, 2);
+  assert.match(bad[0], /"crash"/);
+  assert.match(bad[1], /"hammer"/);
 });

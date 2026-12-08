@@ -1,0 +1,143 @@
+# Renders the real-3D cartoon shorts (animate/blender) on many GitHub machines at once.
+# One machine with 4 cores takes 2–3 hours for a 57 s short. The video is cut into 60 pieces and GitHub
+# runs 20 at a time; a machine that finishes early takes the next piece, so slow machines (GitHub's
+# runners differ up to 2.5x in speed) don't hold the video up. About 20 minutes a video.
+# Free for public repositories. Start it by:
+#   - pushing a change to animate/render-queue.txt (one project folder per line), or
+#   - Actions tab → "Render 3D shorts" → Run workflow (once this file is on main).
+# The finished MP4 is kept with the run for 30 days: open the run (Actions tab → Render 3D shorts),
+# scroll to Artifacts and tap video--<project> (a zip with the MP4 in it).
+name: Render 3D shorts
+on:
+  push:
+    paths: [animate/render-queue.txt]
+  workflow_dispatch:
+    inputs:
+      projects:
+        description: Project folders in animate/projects, separated by spaces
+        required: true
+      machines:
+        description: Pieces per video (GitHub runs 20 at once and hands out the rest as machines free up)
+        default: '60'
+permissions:
+  contents: read
+  actions: write  # delete the frame artifacts once the video is saved
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      parts: ${{ steps.p.outputs.parts }}
+      projects: ${{ steps.p.outputs.projects }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - id: p
+        env:
+          IN_PROJECTS: ${{ github.event.inputs.projects }}
+          IN_MACHINES: ${{ github.event.inputs.machines }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          names = os.environ.get('IN_PROJECTS') or ' '.join(
+              l.strip() for l in open('animate/render-queue.txt') if l.strip() and not l.lstrip().startswith('#'))
+          n = int(os.environ.get('IN_MACHINES') or 60)
+          names = [x for x in names.split() if os.path.exists(f'animate/projects/{x}/story3d.py')]
+          n = max(1, min(n, 250 // max(1, len(names))))  # GitHub allows 256 jobs in one matrix
+          parts = [dict(project=p, part=k, of=n) for p in names for k in range(1, n + 1)]
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write(f'parts={json.dumps(parts)}\nprojects={json.dumps(names)}\n')
+          print('projects:', names, 'machines each:', n)
+          PY
+  render:
+    needs: plan
+    if: needs.plan.outputs.projects != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.parts) }}
+    name: render ${{ matrix.project }} ${{ matrix.part }}/${{ matrix.of }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: animate/blender/requirements.txt
+      - name: Blender (bpy) and the libraries it loads
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1
+          pip install -r animate/blender/requirements.txt
+          python -c "import bpy; print('blender', bpy.app.version_string)"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: animate/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: animate
+      - name: Render this machine's shots
+        working-directory: animate/blender
+        run: |
+          echo "$(nproc) cores: $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2)"
+          python render.py ../projects/${{ matrix.project }} --part ${{ matrix.part }}/${{ matrix.of }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames--${{ matrix.project }}--${{ matrix.part }}
+          path: |
+            animate/projects/${{ matrix.project }}/build3d/frames
+            animate/projects/${{ matrix.project }}/build3d/plan.json
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: ignore
+  finish:
+    needs: [plan, render]
+    if: always() && needs.plan.outputs.projects != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ${{ fromJSON(needs.plan.outputs.projects) }}
+    name: finish ${{ matrix.project }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      P: animate/projects/${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install pillow numpy && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames--${{ matrix.project }}--*
+          merge-multiple: true
+          path: animate/projects/${{ matrix.project }}/build3d
+      - name: Cut, captions, grade, sound
+        run: python3 animate/blender/finish.py "$P"
+      - name: Check the video
+        run: |
+          f=$(ls "$P"/out/*.mp4 | head -1)
+          d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
+          b=$(ffmpeg -v info -i "$f" -vf blackdetect=d=0.3:pix_th=0.05 -an -f null - 2>&1 | grep -c black_start || true)
+          echo "::notice::${{ matrix.project }}: $(basename "$f") ${d}s, black gaps: $b"
+          echo "### ${{ matrix.project }}: $(basename "$f"), ${d} s, black gaps: $b" >> "$GITHUB_STEP_SUMMARY"
+          echo "VIDEO=$f" >> "$GITHUB_ENV"
+      - name: Keep the MP4 with this run (30 days)
+        uses: actions/upload-artifact@v4
+        with:
+          name: video--${{ matrix.project }}
+          path: ${{ env.VIDEO }}
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - run: echo "Download it from this run's page → Artifacts → video--${{ matrix.project }}" >> "$GITHUB_STEP_SUMMARY"
+      - name: Delete this video's frame artifacts (kept if finishing failed, so it can be redone)
+        if: success()
+        run: |
+          for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" \
+              --jq '.artifacts[] | select(.name | startswith("frames--${{ matrix.project }}--")) | .id'); do
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" || true
+          done
