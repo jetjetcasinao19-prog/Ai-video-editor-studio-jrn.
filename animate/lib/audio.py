@@ -9,7 +9,9 @@ cues.json (written by lib/engine.mjs):
   sfx       [{t, type, gain, pitch}]
   out       output .wav (voice + score + effects, ducked and loudness-normalised)
 
-Scores: music.kit = 'toon' (2.5D STICKMAN CARTOON: tuba oom-pah, pizzicato,
+Scores: music.kit = 'cine' (2.5D in Blender: a continuous documentary underscore —
+pads, bass, piano/bell arpeggios, spiccato strings, light drums, risers and hits),
+'toon' (2.5D STICKMAN CARTOON: tuba oom-pah, pizzicato,
 marimba, woodblock, whistle; music.scale = major | mixolydian | minor | dorian),
 'ottoman' (default), 'mind' (INKBLOT: music box, felt
 piano, low strings, ticking clock, heartbeat; music.scale = minor | dorian |
@@ -543,6 +545,172 @@ def score_toon(cfg, dur):
             add(kk, a + 0.3, 0.7)
     return left[:L], right[:L]
 
+# ---------- 'cine' kit (2.5D STICKMAN CARTOON, Dec 2026): a continuous documentary underscore.
+# The reference shorts (three Rick's Clips videos, frame-by-frame + spectrogram study) never leave
+# silence under the voice: a held pad and a bass line run the whole film, a soft piano or bell
+# arpeggio keeps it moving, light drums come in for the fast parts, a riser + hit marks the big
+# turns. Pads sit above the voice (C4–C6), the bass below it, both with harmonics a phone speaker
+# can play. Same moods as 'toon': intro, groove, sad, tense, drive, triumph, end. ----------
+CINE_PROG = {  # (chord roots as scale degrees, bars per chord)
+    'intro': ([0, 5, 3, 4], 2), 'groove': ([0, 4, 5, 3], 1), 'sad': ([5, 3, 0, 4], 2), 'tense': ([5, 5, 1, 4], 2),
+    'drive': ([5, 3, 0, 4], 1), 'triumph': ([3, 4, 0, 0], 1), 'end': ([0], 4),
+}
+CINE_ARP = {'groove': [0, 2, 4, 7, 9, 7, 4, 2], 'drive': [0, 4, 7, 4, 0, 4, 7, 4], 'triumph': [0, 2, 4, 7, 4, 7, 9, 11],
+            'intro': [7, None, 4, None, 9, None, 4, None], 'sad': [0, None, 4, None, 7, None, 4, None]}
+
+
+def pad(freq, dur, seed=0):
+    """A warm string/synth pad: four detuned saw-ish voices whose top harmonics breathe slowly."""
+    t = np.arange(int(dur * SR)) / SR
+    g = np.random.default_rng(seed * 7919 + int(freq * 10))
+    s = np.zeros_like(t)
+    lfo = 0.62 + 0.3 * np.sin(2 * np.pi * g.uniform(0.12, 0.22) * t + g.uniform(0, 6.28))
+    for det in (-0.0068, -0.0021, 0.0026, 0.0071):
+        ph = 2 * np.pi * freq * (1 + det) * t + g.uniform(0, 6.28)
+        amp = np.ones_like(t)
+        for k in range(1, 9):
+            if freq * k > 3600: break
+            s += amp * (1 / k ** 1.3) * np.sin(k * ph)
+            amp = amp * lfo
+    e = np.clip(t / 1.0, 0, 1) ** 1.4 * np.clip((dur - t) / 1.1, 0, 1)
+    return s * e * 0.045
+
+
+def cbass(freq, dur, pluck=False):
+    """Bass with 2nd–4th harmonics so it still reads on a phone speaker."""
+    t = np.arange(int(dur * SR)) / SR
+    s = np.sin(2 * np.pi * freq * t) + 0.5 * np.sin(4 * np.pi * freq * t) + 0.28 * np.sin(6 * np.pi * freq * t) + 0.12 * np.sin(8 * np.pi * freq * t)
+    e = np.clip(t / (0.006 if pluck else 0.08), 0, 1) * np.clip((dur - t) / (0.04 if pluck else 0.35), 0, 1)
+    if pluck: e = e * np.exp(-t * 6)
+    return s * e * 0.15
+
+
+def spic(freq, dur=0.22):
+    """Short bowed strings (spiccato) for the driving ostinato."""
+    t = np.arange(int(dur * SR)) / SR
+    s = np.zeros_like(t)
+    for det in (-0.004, 0.0035):
+        for k in range(1, 8):
+            if freq * k > 6000: break
+            s += np.sin(2 * np.pi * freq * (1 + det) * k * t) / k ** 1.3
+    s += bandnoise(len(t), freq * 2, freq * 8) * 0.08
+    return s * np.clip(t / 0.012, 0, 1) * np.exp(-t * 12) * np.clip((dur - t) / 0.03, 0, 1) * 0.12
+
+
+def clap():
+    n = int(0.25 * SR); t = np.arange(n) / SR
+    env = sum(np.exp(-np.clip(t - d, 0, None) * 140) * (t >= d) for d in (0.0, 0.011, 0.023)) + 0.6 * np.exp(-np.clip(t - 0.03, 0, None) * 22) * (t >= 0.03)
+    return bandnoise(n, 900, 5200) * env * 0.4
+
+
+def riser(dur):
+    """Filtered noise + a rising tone that swells into a big moment."""
+    n = int(dur * SR); t = np.arange(n) / SR
+    u = t / dur
+    f = 180 * 2 ** (u * 2.6)
+    tone = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.25
+    s = (bandnoise(n, 500, 9000) * (0.3 + 0.7 * u) + tone) * u ** 2.6
+    return s * 0.35
+
+
+def boom():
+    """The hit at a turn: a low drop, a soft crash."""
+    t = np.arange(int(2.4 * SR)) / SR
+    f = 38 + 70 * np.exp(-t * 9)
+    low = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 2.2) + 0.5 * np.sin(4 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 3)
+    crash = bandnoise(len(t), 3500, 13000) * np.exp(-t * 2.4) * 0.22
+    return (low * 0.7 + crash) * np.clip(t / 0.003, 0, 1)
+
+
+def score_cine(cfg, dur):
+    L = int(dur * SR)
+    left = np.zeros(L + SR * 6); right = np.zeros(L + SR * 6)
+    root = NOTE.get(cfg.get('root', 'C'), 261.63) / 2  # C3
+    scale = SCALES.get(cfg.get('scale', 'major'), SCALES['major'])
+    beat = 60 / cfg.get('bpm', 108); e8 = beat / 2; barl = beat * 4
+    cache = {}
+
+    def add(sig, t, g=1.0, pan=0.0, hum=True):
+        if hum: t = t + HUM.normal(0, 0.003); g = g * (1 + HUM.normal(0, 0.06))
+        i = int(t * SR)
+        if i < 0 or i >= len(left): return
+        s = sig[:len(left) - i] * g
+        left[i:i + len(s)] += s * (1 - max(0, pan)); right[i:i + len(s)] += s * (1 + min(0, pan))
+
+    def add2(l, r, t, g=1.0):
+        i = int(t * SR)
+        if i < 0 or i >= len(left): return
+        m = min(len(l), len(left) - i)
+        left[i:i + m] += l[:m] * g; right[i:i + m] += r[:m] * g
+
+    def get(name, f, d=None, *a):
+        k = (name, round(f, 2), d, a)
+        if k not in cache:
+            cache[k] = {'pad': lambda: pad(f, d, *a), 'bass': lambda: cbass(f, d, *a), 'piano': lambda: piano(f, d or 1.6),
+                        'bell': lambda: musicbox(f, d or 1.4), 'spic': lambda: spic(f, d or 0.22), 'pizz': lambda: ks_string(f, d or 0.4, 0.6, 0.988)}[name]()
+        return cache[k]
+
+    F = lambda deg, octv=0: degree_freq(root, scale, deg, octv)
+    kk, sh, cl, tk = kick(0.3), shaker(), clap(), tick(True)
+    secs = cfg.get('sections', [])
+    for si, sec in enumerate(secs):
+        a, b, mood = sec['from'], min(sec['to'], dur), sec['mood']
+        prog, per = CINE_PROG.get(mood, CINE_PROG['groove'])
+        if mood in ('drive', 'triumph') and a > 1.0:  # the riser into the turn, then the hit
+            rl = min(barl, 2.4, a); add(riser(rl), a - rl, 0.5, 0, False); add(boom(), a, 0.55 if mood == 'triumph' else 0.4, 0, False)
+        if mood == 'end':
+            ln = max(b - a, 0.5) + 3.0
+            for j, dg in enumerate((0, 2, 4, 7)):
+                add2(get('pad', F(dg, 1), round(ln, 2), 0), get('pad', F(dg, 1), round(ln, 2), 1), a, 0.9)
+                add(get('bell', F(dg + 7, 1), 2.4), a + j * 0.09, 0.16, (j - 1.5) * 0.3)
+            add(get('bass', F(0, -1), round(ln, 2)), a, 0.8); add(boom(), a, 0.35, 0, False)
+            continue
+        # one chord at a time on the bar grid: pad + bass held, overlapping into the next (no gaps)
+        bar0 = int(a / barl); t = bar0 * barl; ci = 0
+        while t < b:
+            ch = prog[(ci // per) % len(prog)] if per == 1 else prog[(ci // per) % len(prog)]
+            if ci % per == 0:
+                ln = round(min(per * barl, b - max(t, a) + 0.2) + 1.1, 2)
+                t0 = max(t, a)
+                voices = (ch, ch + 2, ch + 4) + ((ch + 7,) if mood == 'triumph' else ())
+                for j, dg in enumerate(voices):
+                    gp = (0.75 if mood in ('sad', 'intro', 'tense') else 0.6) * (0.85 if j else 1)
+                    add2(get('pad', F(dg, 1), ln, 0), get('pad', F(dg, 1), ln, 1), t0, gp)
+                if mood == 'tense':
+                    add2(get('pad', F(ch + 1, 2), ln, 2), get('pad', F(ch + 1, 2), ln, 3), t0, 0.18)  # the rub
+                if mood not in ('drive', 'triumph'):
+                    add(get('bass', F(ch, -1), ln), t0, 0.7 if mood != 'intro' else 0.5)
+            arp = CINE_ARP.get(mood)
+            for k8 in range(8):
+                tt = t + k8 * e8
+                if tt < a or tt >= b: continue
+                on, bt = k8 % 2 == 0, k8 // 2
+                if mood in ('drive', 'triumph'):  # pulsing bass 8ths, spiccato strings, piano arp, drums
+                    add(get('bass', F(ch, -1), round(e8 * 0.9, 3), True), tt, 0.75 if on else 0.5)
+                    add(get('spic', F(ch + (0, 4, 7, 4)[k8 % 4], 0), 0.22), tt, 0.5, (-0.35, 0.35)[k8 % 2])
+                    add(get('piano', F(ch + arp[k8], 1), 1.0), tt, 0.13, 0.25)
+                    if on: add(kk, tt, 0.42 if bt in (0, 2) or mood == 'drive' else 0.3, 0, False)
+                    if on and bt in (1, 3): add(cl, tt, 0.2, 0.1)
+                    add(sh, tt + e8 / 2, 0.12, -0.4)
+                    if mood == 'triumph' and k8 in (0, 3, 6): add(get('bell', F(ch + 7 + arp[k8], 1), 1.2), tt, 0.1, 0.4)
+                elif mood == 'groove':
+                    add(get('piano', F(ch + arp[k8], 1), 1.3), tt, 0.15 if on else 0.11, 0.2)
+                    if on and bt in (1, 3): add(get('pizz', F(ch + 4, 0), 0.4), tt, 0.16, -0.3)
+                    if not on: add(sh, tt, 0.07, -0.45)
+                    if k8 == 0 and (int(t / barl) % 2 == 0): add(kk, tt, 0.2, 0, False)
+                    n = TOON_TUNE[(int(t / barl) % 2) * 8 + k8]
+                    if (int(t / barl) % 4) in (2, 3) and n is not None: add(get('bell', F(n, 2), 1.0), tt, 0.09, 0.15)
+                elif mood in ('sad', 'intro'):
+                    d = arp[k8]
+                    if d is not None: add(get('piano' if mood == 'sad' else 'bell', F(ch + d, 1 if mood == 'sad' else 2), 2.2), tt, 0.17 if mood == 'sad' else 0.1, 0.15)
+                elif mood == 'tense':  # a clock ticks, the low strings tiptoe
+                    add(tk, tt, 0.1 if on else 0.06, 0.45, False)
+                    if on: add(get('spic', F(ch + (0, 0, 1, 0)[bt], -1), 0.25), tt, 0.55, -0.2)
+                    if k8 == 0: add(kk, tt, 0.25, 0, False)
+            t += barl; ci += 1
+    return left[:L] * 0.8, right[:L] * 0.8
+
+
 # ---------- sound effects ----------
 def sfx_signal(kind, pitch=1.0):
     t = lambda d: np.arange(int(d * SR)) / SR
@@ -1064,14 +1232,15 @@ def main(path):
     mind = (cue.get('music') or {}).get('kit') == 'mind'
     vox = (cue.get('music') or {}).get('kit') == 'vox'
     toonk = (cue.get('music') or {}).get('kit') == 'toon'
+    cine = (cue.get('music') or {}).get('kit') == 'cine'
     space = cue.get('space') or {}  # optional: {reverb: seconds, wet, sfxWet, bed}
     if space.get('polish', True): voice = polish_voice(voice)
     n = int(dur * SR)
     L = np.zeros(n); R = np.zeros(n)
     if cue.get('music'):
-        ml, mr = (score_mind if mind else score_vox if vox else score_toon if toonk else score)(cue['music'], dur)
+        ml, mr = (score_mind if mind else score_vox if vox else score_toon if toonk else score_cine if cine else score)(cue['music'], dur)
         # the score lives in a room: an intimate one for the mind kit, a hall for Ottoman
-        ml, mr = reverb(ml, mr, space.get('reverb', 1.5 if mind else 1.1 if toonk else 1.7 if vox else 2.3), space.get('wet', 0.28 if mind else 0.16 if toonk else 0.24 if vox else 0.33), 0.55 if mind else 0.4, 21)
+        ml, mr = reverb(ml, mr, space.get('reverb', 1.5 if mind else 1.1 if toonk else 1.9 if cine else 1.7 if vox else 2.3), space.get('wet', 0.28 if mind else 0.16 if toonk else 0.2 if cine else 0.24 if vox else 0.33), 0.55 if mind else 0.4, 21)
         # duck the score under the voice
         win = int(0.02 * SR)
         rms = np.sqrt(np.maximum(boxavg(voice ** 2, win), 0))
@@ -1080,7 +1249,7 @@ def main(path):
             x = rms[i:i + 64].max()
             acc = acc + (x - acc) * (0.6 if x > acc else 0.0045)
             env[i:i + 64] = acc
-        duck = 1 - 0.6 * np.clip(env / 0.05, 0, 1)
+        duck = 1 - (0.45 if cine else 0.6) * np.clip(env / 0.05, 0, 1)  # the bed stays audible under the voice
         g = cue['music'].get('gain', 0.3)
         L = ml * duck * g; R = mr * duck * g
     # sound effects get their own lighter room, so they sit in the same space

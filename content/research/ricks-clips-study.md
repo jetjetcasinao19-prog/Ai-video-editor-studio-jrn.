@@ -183,6 +183,47 @@ Script rules (for every video):
 - A new picture every 1.5–2.5 s.
 - The last line runs straight back into the first, so the video loops.
 
+## Deep study, Dec 8 2026: three more shorts, frame by frame
+
+Three more Rick's Clips shorts sent by the owner (a jar, railroads, a job in Japan) were cut into their shots
+(21–25 shots each, 720×1280, 30 fps, 60–65 s) and studied shot by shot, plus spectrograms of their soundtracks.
+
+**Pictures** (what all three share):
+- The camera moves in every shot: crane orbits, slow push-ins, low worm's-eye and top-down angles, very wide
+  lenses, one macro shot. Shallow depth of field with lamp and candle bokeh.
+- Mood light in every scene, never flat: golden hour, a magenta-orange sunset, a blue-purple moonlit night
+  with a halo round the moon. Inside, warm lamp or sconce pools on dark, cool walls. Outside, warm sun against
+  purple-blue shadow, pink haze far away, yellow sunbeam shafts, bloom on lamps and glowing metal.
+- Detail at every distance: painted textures (stone with drawn mortar, tufted velvet, patterned carpets,
+  varied ballast stones, canyon strata). One sculpted, detailed hero object per story. Painted backdrop
+  panoramas (cities, mountains, villages) behind the 3D foreground. Toon smoke columns, debris, birds.
+- Diegetic text carries the facts: a station banner, a wall calendar (pages flip to show time passing), a
+  newspaper, a thermometer, a phone screen.
+- Cartoon effects on the characters: speed lines, sweat drops, a red-faced steam puff, floating "Z Z Z".
+- One look is flat comic cel shading with thick ink outlines on every object. The other two are softer,
+  painterly, almost realistic toon.
+- Captions: 1–2 white bold words with a dark outline, low in the frame.
+
+**Sound:**
+- The music never stops. A continuous bed runs under the whole voice: a low sub-bass rumble plus held
+  pad/keys notes, about 25–30 dB under the voice, pulsing in the fast parts.
+- Measured over 50 ms windows, the quietest 10% of each soundtrack is still about −27 dB (the voice median
+  is about −14.5). Ours had sparse plucks with silent holes between them, so it did not read as background
+  music.
+
+**What we changed (Dec 8 2026):**
+- `lib/audio.py` got a new `cine` kit: a continuous documentary underscore with warm detuned pads above the
+  voice, a bass line with phone-audible harmonics, piano/bell arpeggios, spiccato strings and light drums in
+  the fast parts, and a riser + hit into each big turn. The duck is lighter, so the bed stays audible.
+  `blender/finish.py` uses it for every 2.5D video (`music.keepToon` keeps the old cartoon score).
+- `blender/finish.py` grades each shot with a look (day, golden, sunset, night, interior, neutral). The look
+  is picked automatically from the shot's own picture, or set with `shot(..., look=...)`. It adds richer
+  colour, an S-curve, coloured bloom (lamps and windows glow, white faces don't), light shafts from the
+  bright sky, cool shadows against warm highlights, and a vignette.
+- `blender/toon3d.py` `direct_light()` runs on every shot: a warmer, stronger sun against a cooler
+  purple-blue sky fill. Inside rooms the ambient is dimmer and a warm spot follows the action, making a pool
+  of light. Camera motion blur is on.
+
 ## Sources
 
 - Channel data and thumbnails: youtube.com/@ricksclips3000 (yt-dlp list, i.ytimg.com covers)

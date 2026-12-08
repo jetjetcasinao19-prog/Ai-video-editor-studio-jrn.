@@ -8,7 +8,9 @@ brake discs, and a dark contact shadow underneath. Liveries: taxi, sheriff/polic
     K.drive(car, t0, t1, (x0, y0, 0), (x1, y1, 0))                           # moves it and spins the wheels
     K.seat(car, 'driver') → the world point where a driver Actor stands (its head shows through the glass)
 
-kinds: 'sedan', 'suv', 'hatch', 'wagon', 'coupe'; livery: None, 'taxi', 'sheriff', 'police'.
+kinds: 'sedan', 'suv', 'hatch', 'wagon', 'coupe', and 'seventies' (a 1970s full-size sedan in the same quality: a long
+boxy body, a chrome grille and bumpers, round twin headlamps, whitewall tyres with chrome hubcaps, a bench seat and no
+modern LED strips or screens); livery: None, 'taxi', 'sheriff', 'police'. For the 1930s use K.car.
 Generic only: no real makes, badges or logos."""
 import math
 
@@ -36,6 +38,9 @@ KINDS = {
     'wagon': dict(L=4.8, W=1.84, wheels=(-1.5, 1.5), r=0.34, belt=1.0, cabin=(-1.0, 2.25), bpillar=0.25,
                   top=[(-2.4, 0.6), (-2.35, 0.78), (-2.1, 0.9), (-1.5, 0.97), (-1.0, 1.0), (-0.25, 1.44), (1.9, 1.44),
                        (2.3, 1.32), (2.4, 1.0), (2.4, 0.72)]),
+    'seventies': dict(L=5.3, W=1.96, wheels=(-1.62, 1.62), r=0.35, belt=0.95, cabin=(-0.85, 1.55), bpillar=0.35, taper=0.05, retro=True,
+                      top=[(-2.65, 0.58), (-2.62, 0.84), (-2.45, 0.88), (-1.3, 0.92), (-0.85, 0.95), (-0.25, 1.36), (0.95, 1.38),
+                           (1.55, 0.99), (2.45, 0.97), (2.62, 0.9), (2.65, 0.64)]),
     'suv': dict(L=4.85, W=1.96, wheels=(-1.5, 1.5), r=0.39, belt=1.12, cabin=(-1.0, 2.3), bpillar=0.3,
                 top=[(-2.42, 0.72), (-2.36, 0.96), (-2.05, 1.06), (-1.5, 1.1), (-1.0, 1.13), (-0.3, 1.74), (1.95, 1.77),
                      (2.32, 1.62), (2.42, 1.2), (2.42, 0.8)]),
@@ -203,7 +208,7 @@ def _shell(spec, mats):
 
     def width(y):
         e = max(0.0, (abs(y) - (L / 2 - 0.55)) / 0.55)
-        return W / 2 * (1 - 0.16 * e * e)
+        return W / 2 * (1 - spec.get('taper', 0.16) * e * e)
 
     def zbot(y):
         z = 0.3 if abs(y) < L / 2 - 0.25 else 0.3 + 0.08 * (abs(y) - (L / 2 - 0.25)) / 0.25
@@ -295,8 +300,9 @@ def _shell(spec, mats):
     return ob, dict(width=width, zbot=zbot, ztop=ztop, belt=belt)
 
 
-def _wheel(root, x, y, r, side, rim=(200, 202, 208), spokes=5, name='wheel'):
-    """A wheel on its own empty (so it can spin): rounded tyre, alloy rim with spokes, a brake disc, a centre cap."""
+def _wheel(root, x, y, r, side, rim=(200, 202, 208), spokes=5, name='wheel', hubcap=False):
+    """A wheel on its own empty (so it can spin): rounded tyre, alloy rim with spokes, a brake disc, a centre cap.
+    hubcap=True: a 1970s wheel instead, a whitewall tyre with a domed chrome hubcap and its ribs."""
     w = T._link(bpy.data.objects.new(name, None), root)
     w.location = (x, y, r)
     tyre = _plastic('tyre', (24, 24, 26), 0.75)
@@ -307,6 +313,18 @@ def _wheel(root, x, y, r, side, rim=(200, 202, 208), spokes=5, name='wheel'):
     alloy = T.paint('calloy%d%d%d' % rim, rim, rough=0.2, spec=0.8)
     dark = T.paint('cwell', (40, 40, 44), rough=0.5)
     o = side * 0.12  # the tyre's outer sidewall; the rim sits just proud of it
+    if hubcap:
+        cr = chrome()
+        T.mesh('whitewall', T._cyl(r * 0.84, 0.01, 32, axis='X', off=(o + side * 0.003, 0, 0)), T.paint('cwhitewall', (246, 244, 236), rough=0.5),
+               parent=w)
+        T.mesh('rimwell', T._cyl(r * 0.64, 0.012, 32, axis='X', off=(o + side * 0.007, 0, 0)), dark, parent=w)
+        ri, ro = r * 0.58, r * 0.4  # the dome narrows outward on both sides of the car
+        T.mesh('hubcap', T._cyl(ri if side > 0 else ro, 0.02, 32, axis='X', r2=ro if side > 0 else ri, off=(o + side * 0.02, 0, 0)), cr, parent=w)
+        for k in range(8):
+            a = k / 8 * math.tau
+            T.mesh('hubrib', T._box((0.012, 0.025, r * 0.2), off=(o + side * 0.03, 0, r * 0.38)), dark, rot=(a, 0, 0), parent=w)
+        T.mesh('cap', T._sphere(r * 0.14, (0.5, 1, 1), off=(o + side * 0.035, 0, 0)), cr, parent=w)
+        return w
     T.mesh('rimwell', T._cyl(r * 0.7, 0.01, 32, axis='X', off=(o + side * 0.004, 0, 0)), dark, parent=w)
     T.mesh('rimlip', T._cyl(r * 0.72, 0.02, 32, axis='X', off=(o + side * 0.012, 0, 0)), alloy, parent=w)
     T.mesh('rimhole', T._cyl(r * 0.62, 0.02, 32, axis='X', off=(o + side * 0.016, 0, 0)), dark, parent=w)
@@ -338,37 +356,71 @@ def sedan(loc, color=(196, 38, 36), kind='sedan', yaw=0.0, s=1.0, livery=None, p
     body.parent = root
     T.outline(body, 0.014)
     L, W, (yf, yr), r = spec['L'], spec['W'], spec['wheels'], spec['r']
+    retro = spec.get('retro', False)
     cr = chrome()
     wl = []
     for y in (yf, yr):
         for side in (-1, 1):
             x = side * (P['width'](y) - 0.13)
-            wl.append(_wheel(root, x, y, r, side, rim or (200, 202, 208)))
+            wl.append(_wheel(root, x, y, r, side, rim or (200, 202, 208), hubcap=retro))
     WHEELS[root.name] = [(w, r) for w in wl]
-    # the face: a dark grille, an LED light bar across the nose, two headlamps, a lower intake
-    yn = -L / 2 - 0.06  # the nose surface (the shell rounds out past -L/2)
-    zf = P['ztop'](yn + 0.12) - 0.1
-    led = T.flat('cled', (255, 252, 244), 4.5)
-    grm = T.paint('cgrille', (18, 18, 20), tex='checker', color2=(70, 70, 74), scale=70)
-    T.outline(T.mesh('grille', T._box((W * 0.46, 0.08, 0.2), off=(0, yn, zf - 0.13), bevel=0.03), grm, parent=root), 0.006)
-    for sx in (-1, 1):
-        T.outline(T.mesh('lamphouse', T._box((0.44, 0.08, 0.12), off=(sx * W * 0.31, yn + 0.01, zf), bevel=0.035), trim, parent=root), 0.006)
-        T.mesh('lampled', T._box((0.4, 0.03, 0.028), off=(sx * W * 0.31, yn - 0.035, zf + 0.025)), led, parent=root)
-    T.mesh('ledbar', T._box((W * 0.4, 0.025, 0.02), off=(0, yn - 0.03, zf + 0.06)), led, parent=root)
-    T.outline(T.mesh('intake', T._box((W * 0.6, 0.06, 0.1), off=(0, yn + 0.01, 0.4), bevel=0.03), grm, parent=root), 0.005)
-    # the tail: a full-width red light bar, a reverse light, twin exhausts
-    yt = L / 2 + 0.06
-    zt = P['belt'](yt - 0.15) - 0.06
-    red = T.flat('ctail', (230, 30, 28), 2.6)
-    T.mesh('tailbar', T._box((W * 0.86, 0.05, 0.06), off=(0, yt - 0.01, zt), bevel=0.015), red, parent=root)
-    for sx in (-1, 1):
-        T.mesh('tailcap', T._box((0.3, 0.06, 0.12), off=(sx * W * 0.36, yt - 0.02, zt), bevel=0.02), red, parent=root)
-        T.mesh('exhaust', T._cyl(0.045, 0.2, 16, axis='Y', off=(sx * 0.42, yt - 0.06, 0.32)), cr, parent=root)
+    if retro:  # a 1970s face: a wide chrome grille with bars, round twin headlamps, a chrome bumper bar
+        yn = -L / 2 - 0.06
+        zf = P['ztop'](yn + 0.15) - 0.17
+        grm = T.paint('cgrille70', (22, 22, 24), rough=0.5)
+        T.outline(T.mesh('grillebox', T._box((W * 0.5, 0.06, 0.2), off=(0, yn + 0.01, zf), bevel=0.012), grm, parent=root), 0.005)
+        T.mesh('grilleframe', T._box((W * 0.52, 0.04, 0.025), off=(0, yn - 0.02, zf + 0.105)), cr, parent=root)
+        T.mesh('grilleframe', T._box((W * 0.52, 0.04, 0.025), off=(0, yn - 0.02, zf - 0.105)), cr, parent=root)
+        for k in range(4):
+            T.mesh('grillebar', T._box((W * 0.5, 0.03, 0.012), off=(0, yn - 0.03, zf - 0.06 + k * 0.04)), cr, parent=root)
+        for k in range(7):
+            T.mesh('grillerib', T._box((0.012, 0.03, 0.2), off=(-W * 0.21 + k * W * 0.07, yn - 0.032, zf)), cr, parent=root)
+        lens = T.flat('clamp70', (255, 246, 214), 2.2)
+        for sx in (-1, 1):
+            for k in range(2):
+                x = sx * (W * 0.3 + k * 0.19)
+                T.mesh('lampbezel', T._cyl(0.085, 0.05, 24, axis='Y', off=(x, yn - 0.005, zf)), cr, parent=root)
+                T.mesh('lamplens', T._sphere(0.068, (1, 0.35, 1), off=(x, yn - 0.035, zf)), lens, parent=root)
+        T.outline(T.mesh('bumper', T._box((W * 1.04, 0.14, 0.13), off=(0, yn - 0.03, 0.42), bevel=0.045), cr, parent=root), 0.006)
+        amber = T.flat('camber70', (255, 160, 40), 1.6)
+        for sx in (-1, 1):
+            T.mesh('indicator', T._box((0.16, 0.03, 0.05), off=(sx * W * 0.32, yn - 0.1, 0.42)), amber, parent=root)
+        yt = L / 2 + 0.06
+        zt = P['belt'](yt - 0.15) - 0.12
+        red = T.flat('ctail70', (230, 30, 28), 2.4)
+        for sx in (-1, 1):
+            T.mesh('tailrim', T._box((0.5, 0.04, 0.2), off=(sx * W * 0.31, yt - 0.02, zt), bevel=0.01), cr, parent=root)
+            T.mesh('taillamp', T._box((0.44, 0.04, 0.15), off=(sx * W * 0.31, yt + 0.0, zt), bevel=0.01), red, parent=root)
+        T.mesh('trunkstrip', T._box((W * 0.3, 0.03, 0.03), off=(0, yt - 0.01, zt + 0.02)), cr, parent=root)
+        T.outline(T.mesh('bumperback', T._box((W * 1.04, 0.14, 0.13), off=(0, yt + 0.03, 0.42), bevel=0.045), cr, parent=root), 0.006)
+        T.mesh('exhaust', T._cyl(0.04, 0.2, 16, axis='Y', off=(0.5, yt - 0.04, 0.3)), cr, parent=root)
+        pf, pb = (0, yn - 0.11, 0.42), (0, yt + 0.11, 0.42)
+    else:
+        # the face: a dark grille, an LED light bar across the nose, two headlamps, a lower intake
+        yn = -L / 2 - 0.06  # the nose surface (the shell rounds out past -L/2)
+        zf = P['ztop'](yn + 0.12) - 0.1
+        led = T.flat('cled', (255, 252, 244), 4.5)
+        grm = T.paint('cgrille', (18, 18, 20), tex='checker', color2=(70, 70, 74), scale=70)
+        T.outline(T.mesh('grille', T._box((W * 0.46, 0.08, 0.2), off=(0, yn, zf - 0.13), bevel=0.03), grm, parent=root), 0.006)
+        for sx in (-1, 1):
+            T.outline(T.mesh('lamphouse', T._box((0.44, 0.08, 0.12), off=(sx * W * 0.31, yn + 0.01, zf), bevel=0.035), trim, parent=root), 0.006)
+            T.mesh('lampled', T._box((0.4, 0.03, 0.028), off=(sx * W * 0.31, yn - 0.035, zf + 0.025)), led, parent=root)
+        T.mesh('ledbar', T._box((W * 0.4, 0.025, 0.02), off=(0, yn - 0.03, zf + 0.06)), led, parent=root)
+        T.outline(T.mesh('intake', T._box((W * 0.6, 0.06, 0.1), off=(0, yn + 0.01, 0.4), bevel=0.03), grm, parent=root), 0.005)
+        # the tail: a full-width red light bar, a reverse light, twin exhausts
+        yt = L / 2 + 0.06
+        zt = P['belt'](yt - 0.15) - 0.06
+        red = T.flat('ctail', (230, 30, 28), 2.6)
+        T.mesh('tailbar', T._box((W * 0.86, 0.05, 0.06), off=(0, yt - 0.01, zt), bevel=0.015), red, parent=root)
+        for sx in (-1, 1):
+            T.mesh('tailcap', T._box((0.3, 0.06, 0.12), off=(sx * W * 0.36, yt - 0.02, zt), bevel=0.02), red, parent=root)
+            T.mesh('exhaust', T._cyl(0.045, 0.2, 16, axis='Y', off=(sx * 0.42, yt - 0.06, 0.32)), cr, parent=root)
+        pf, pb = (0, yn - 0.05, 0.55), (0, yt + 0.03, zt - 0.2)
     # licence plates (front and back)
     ptxt = plate or 'ORG %03d' % (abs(hash(name)) % 1000)
     pimg = paint2d.sign(ptxt, 520, 260, bg=(246, 246, 240), fg=(30, 40, 90), border=(30, 40, 90))
-    T.picture('plate', pimg, 0.36, 0.18, loc=(0, yn - 0.05, 0.55), parent=root, thick=0.008)
-    T.picture('plateback', pimg, 0.36, 0.18, loc=(0, yt + 0.03, zt - 0.2), rot=(0, 0, math.pi), parent=root, thick=0.008)
+    T.picture('plate', pimg, 0.36, 0.18, loc=pf, parent=root, thick=0.008)
+    T.picture('plateback', pimg, 0.36, 0.18, loc=pb, rot=(0, 0, math.pi), parent=root, thick=0.008)
     # mirrors, door handles, door seams
     ym = spec['cabin'][0] + 0.25
     for sx in (-1, 1):
@@ -388,7 +440,12 @@ def sedan(loc, color=(196, 38, 36), kind='sedan', yaw=0.0, s=1.0, livery=None, p
     if interior:
         seat = _plastic('cseat', (52, 48, 46), 0.8)
         bt = P['belt'](0.3)
-        for sx in (-1, 1):
+        if retro:  # vinyl bench seats, front and back
+            seat = _plastic('cbench', (120, 70, 44), 0.6)
+            for yy in (y0, y0 + 0.9):
+                T.mesh('seat', T._box((1.4, 0.5, 0.12), off=(0, yy, bt - 0.45), bevel=0.04), seat, parent=root)
+                T.mesh('seatback', T._box((1.4, 0.12, 0.6), off=(0, yy + 0.3, bt - 0.1), bevel=0.05), seat, parent=root)
+        for sx in (() if retro else (-1, 1)):
             for yy in (y0, y0 + 0.9):
                 if yy < spec['cabin'][1] - 0.2:
                     T.mesh('seat', T._box((0.5, 0.5, 0.12), off=(sx * 0.42, yy, bt - 0.45), bevel=0.04), seat, parent=root)
@@ -396,7 +453,8 @@ def sedan(loc, color=(196, 38, 36), kind='sedan', yaw=0.0, s=1.0, livery=None, p
         yd = spec['cabin'][0] + 0.4
         bd = P['belt'](yd)
         T.mesh('dash', T._box((P['width'](yd) * 1.5, 0.4, 0.16), off=(0, yd, bd - 0.12), bevel=0.04), trim, parent=root)
-        T.mesh('screen', T._box((0.26, 0.02, 0.14), off=(0, yd + 0.21, bd - 0.0)), T.flat('cscreen', (110, 170, 230), 1.2), parent=root)
+        if not retro:
+            T.mesh('screen', T._box((0.26, 0.02, 0.14), off=(0, yd + 0.21, bd - 0.0)), T.flat('cscreen', (110, 170, 230), 1.2), parent=root)
         T.mesh('wheelring', T._cyl(0.18, 0.035, 24, axis='Y'), trim, loc=(0.42, yd + 0.32, bd - 0.02), rot=(math.radians(-22), 0, 0), parent=root)
     SEATS[root.name] = {'driver': (0.42, y0 - 0.12, 0.3), 'passenger': (-0.42, y0 - 0.12, 0.3),
                         'back': (0.4, y0 + 0.78, 0.3), 'roof': P['ztop'](y0) - 0.04, 'belt': P['belt'](y0)}

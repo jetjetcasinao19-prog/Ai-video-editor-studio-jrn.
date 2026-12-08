@@ -87,6 +87,8 @@ def reset(res=(720, 1280), samples=6):
     sc.render.use_overwrite = False
     sc.render.use_placeholder = True
     sc.view_settings.view_transform = 'Standard'
+    sc.render.use_motion_blur = True
+    sc.render.motion_blur_shutter = 0.35
     sc.view_settings.exposure = 0.0
     random.seed(7)
     return sc
@@ -1324,6 +1326,74 @@ def apply_haze():
         if not m.get('light'):  # the haze glow is for the camera only: don't make every surface a mesh light
             m.cycles.emission_sampling = 'NONE'
     return n
+
+
+def is_interior():
+    """Is the camera's subject inside? A roof over the camera (a ray straight up), or a K.room in the shot."""
+    sc = bpy.context.scene
+    tgt = bpy.data.objects.get('cam.tgt')
+    cam = sc.camera
+    if cam is None:
+        return any(o.name.startswith('room') for o in bpy.data.objects)
+    dg = bpy.context.evaluated_depsgraph_get()
+    pts = []
+    for ob in (cam,):  # the camera's own roof: the target may stand under a tree, an awning or a lamp
+        if ob is not None:
+            p = ob.matrix_world.translation.copy()
+            pts.append(Vector((p.x, p.y, max(p.z, 0.8))))
+    roof = sum(1 for p in pts if sc.ray_cast(dg, p, Vector((0, 0, 1)), distance=9.0)[0])
+    # a street between buildings has walls all round but open sky: only a roof or a K.room makes it a room
+    return roof > 0 or any(o.name.startswith('room') for o in bpy.data.objects)
+
+
+def direct_light(interior=None, key=True):
+    """The lighting pass (study of three Rick's Clips shorts, Dec 2026), run by render.py once a shot is built:
+    a warmer, stronger sun against a cooler, purple-blue sky fill, so shadows read coloured instead of grey;
+    inside a room (a K.room in the shot) the ambient is dimmed and the camera-side fill softened, the lamps
+    get stronger, and a warm spot follows the camera's target — a pool of light on the action that falls off
+    into a darker, cooler room. A shot can opt out: S.keep_light = True in its build (render.py checks it)."""
+    sc = bpy.context.scene
+    if interior is None:
+        interior = is_interior()
+    w = sc.world
+    if w is not None and w.use_nodes:
+        mix = next((n for n in w.node_tree.nodes if n.type == 'MIX_SHADER'), None)
+        if mix is not None and mix.inputs[1].links:
+            bl = mix.inputs[1].links[0].from_node
+            if bl.type == 'BACKGROUND' and not bl.inputs[0].links:
+                c = bl.inputs[0].default_value
+                bl.inputs[0].default_value = (c[0] * 0.74, c[1] * 0.84, c[2] * 1.16, 1)
+                bl.inputs[1].default_value *= 0.4 if interior else 0.85
+    for ob in bpy.data.objects:
+        if ob.type != 'LIGHT':
+            continue
+        d = ob.data
+        if d.type == 'SUN':
+            c = d.color
+            d.color = (c[0], c[1] * 0.93, c[2] * 0.8)
+            d.energy *= 0.4 if interior else 1.25  # inside, the sun only leaks in: the lamps and the pool light the room
+        elif interior:
+            # the fill that sits back by the camera flattens the room: soften it, strengthen the rest
+            cam = sc.camera
+            far = cam is not None and (ob.matrix_world.translation - cam.matrix_world.translation).length < 4.0
+            d.energy *= 0.35 if (d.type == 'AREA' and ob.location.z < 2.2 and far) else 0.62
+    tgt = bpy.data.objects.get('cam.tgt')
+    if interior and key and tgt is not None:
+        d = bpy.data.lights.new('poolkey', 'SPOT')
+        d.energy = 1100
+        d.color = (1.0, 0.78, 0.55)
+        d.spot_size = math.radians(56)
+        d.spot_blend = 0.85
+        d.shadow_soft_size = 0.45
+        ob = _link(bpy.data.objects.new('poolkey', d))
+        ob.parent = tgt
+        ob.location = (-1.3, -1.5, 2.9)
+        tc = ob.constraints.new('TRACK_TO')
+        tc.target = tgt
+        tc.track_axis = 'TRACK_NEGATIVE_Z'
+        tc.up_axis = 'UP_Y'
+    print('light pass:', 'interior' if interior else 'exterior', ', '.join(f"{o.data.type.lower()} {o.data.energy:.0f}" for o in bpy.data.objects if o.type == 'LIGHT'), flush=True)
+    return interior
 
 
 def vcol(name='vcol', rough=0.85, glow=0.0, sheen=0.0):

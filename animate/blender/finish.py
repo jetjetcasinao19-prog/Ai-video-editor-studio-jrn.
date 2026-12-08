@@ -64,37 +64,94 @@ def caption(img, text, scale):
 
 
 _VIG = {}
+# The look (study of three Rick's Clips shorts, Dec 2026): richer colour and a soft S-curve, bloom that makes
+# lamps, windows, the sun and chrome glow (not the characters' white faces), light shafts falling from the
+# bright sky, cool purple-blue shadows against warm highlights, a vignette. Each shot picks a look:
+# shot(..., look={'tint': 'day'|'golden'|'sunset'|'night'|'interior'|'neutral', 'rays': (x, y)|False,
+# 'bloom': 1.0, 'rayk': 0.5, 'vignette': 0.34}); without one it is chosen from the shot's own picture.
+TINTS = {  # (shadow rgb shift, highlight rgb shift, saturation, shaft colour, shafts on by default)
+    'day': ((-6, -2, 12), (8, 4, -6), 1.18, (255, 236, 200), True),
+    'golden': ((-4, -6, 14), (16, 6, -12), 1.22, (255, 210, 150), True),
+    'sunset': ((-2, -10, 18), (22, 4, -10), 1.25, (255, 170, 120), True),
+    'night': ((-10, -4, 22), (2, 4, 10), 1.12, (190, 210, 255), False),
+    'interior': ((-8, -5, 16), (14, 6, -9), 1.18, (255, 214, 160), False),
+    'neutral': ((-3, 0, 6), (5, 2, -4), 1.1, (255, 240, 220), False),
+}
 
 
-def grade(im):
-    """The reference look (study of two Rick's Clips shorts, Dec 2026): a little more colour and contrast, bloom that
-    makes the sun, lamps, LEDs and chrome glow, cool blue-ish shadows against warm highlights, a soft vignette."""
-    im = ImageEnhance.Color(im).enhance(1.12)
-    im = ImageEnhance.Contrast(im).enhance(1.05)
-    W, H = im.size
-    if im.size not in _VIG:
+def _vig(W, H, k):
+    key = (W, H, k)
+    if key not in _VIG:
         yy, xx = np.mgrid[0:H, 0:W]
         r = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2) / 1.414
-        _VIG[im.size] = (1 - 0.28 * np.clip((r - 0.45) / 0.55, 0, 1) ** 1.6)[..., None].astype(np.float32)
+        _VIG[key] = (1 - k * np.clip((r - 0.4) / 0.6, 0, 1) ** 1.5)[..., None].astype(np.float32)
+    return _VIG[key]
+
+
+def shafts(a, src, n=20, reach=0.6):
+    """Light shafts: the bright sky smeared away from the light source `src` (x, y as fractions of the frame,
+    y < 0 = above it) — a radial blur at quarter size. Only the upper part of the frame casts them."""
+    H, W = a.shape[:2]
+    w, h = W // 4, H // 4
+    lum = a[..., 0] * 0.3 + a[..., 1] * 0.59 + a[..., 2] * 0.11
+    m = np.clip((lum - 205) / 50, 0, 1) ** 2 * 255 * np.clip((0.62 - np.linspace(0, 1, H)) / 0.25, 0, 1)[:, None]
+    im = Image.fromarray(m.astype(np.uint8)).resize((w, h), Image.BILINEAR)
+    sx, sy = src[0] * w, src[1] * h
+    acc = np.zeros((h, w), np.float32)
+    tw = 0.0
+    for i in range(n):
+        s = 1 - reach * i / n
+        wt = 0.97 ** i
+        acc += np.asarray(im.transform((w, h), Image.AFFINE, (s, 0, sx * (1 - s), 0, s, sy * (1 - s)), Image.BILINEAR), np.float32) * wt
+        tw += wt
+    r = Image.fromarray(np.clip(acc / tw, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2)).resize((W, H), Image.BILINEAR)
+    return np.asarray(r, np.float32) / 255.0
+
+
+def auto_look(im):
+    """Pick a shot's look from one of its frames: dark → night, no sky → interior, else day."""
+    a = np.asarray(im.resize((90, 160)), dtype=np.float32)
+    lum = a[..., 0] * 0.3 + a[..., 1] * 0.59 + a[..., 2] * 0.11
+    if lum.mean() < 62:
+        return {'tint': 'night'}
+    top = a[:64]
+    sky = ((top[..., 2] > top[..., 0] + 25) & (top[..., 2] > 150)).mean()
+    return {'tint': 'day'} if sky > 0.06 else {'tint': 'interior'}
+
+
+def grade(im, look=None):
+    look = look or {}
+    tint = TINTS.get(look.get('tint', 'day'), TINTS['day'])
     a = np.asarray(im, dtype=np.float32)
-    # bloom: only the brightest parts, blurred wide at quarter size and added back
-    hi = np.clip((a - 196.0) / 59.0, 0, 1) ** 1.5 * a
-    small = Image.fromarray(np.clip(hi, 0, 255).astype(np.uint8)).resize((W // 4, H // 4), Image.BILINEAR)
-    glow = np.asarray(small.filter(ImageFilter.GaussianBlur(7)).resize((W, H), Image.BILINEAR), dtype=np.float32)
-    a = a + 0.42 * glow
-    # split tone: shadows lean cool, highlights lean warm
+    H, W = a.shape[:2]
+    src = look.get('rays', (0.7, -0.2) if tint[4] else False)
+    R = shafts(a, src) if src else None
+    lum = (a[..., 0] * 0.299 + a[..., 1] * 0.587 + a[..., 2] * 0.114)[..., None]
+    a = lum + (a - lum) * tint[2]
+    x = np.clip(a / 255, 0, 1)
+    a = 255 * (x * 0.62 + 0.38 * x * x * (3 - 2 * x))
+    # bloom, two widths; coloured light (lamps, windows, sunsets, LEDs) blooms fully, plain white only a little
+    mx, mn = a.max(axis=2, keepdims=True), a.min(axis=2, keepdims=True)
+    sat = (mx - mn) / (mx + 1)
+    hi = np.clip((mx - 190.0) / 65.0, 0, 1) ** 1.4 * (0.25 + 0.75 * np.clip(sat * 2.2, 0, 1)) * a
+    sm = Image.fromarray(np.clip(hi, 0, 255).astype(np.uint8)).resize((W // 4, H // 4), Image.BILINEAR)
+    g1 = np.asarray(sm.filter(ImageFilter.GaussianBlur(4)).resize((W, H), Image.BILINEAR), dtype=np.float32)
+    g2 = np.asarray(sm.filter(ImageFilter.GaussianBlur(16)).resize((W, H), Image.BILINEAR), dtype=np.float32)
+    a = a + look.get('bloom', 1.0) * (0.32 * g1 + 0.4 * g2)
+    if R is not None:
+        a = a + look.get('rayk', 0.5) * R[..., None] * np.array(tint[3], dtype=np.float32)
     lum = (a[..., 0] * 0.299 + a[..., 1] * 0.587 + a[..., 2] * 0.114)[..., None] / 255.0
     sh, hl = np.clip(1 - lum / 0.45, 0, 1), np.clip((lum - 0.55) / 0.45, 0, 1)
-    a = a + sh * np.array([-5.0, 0.0, 9.0], dtype=np.float32) + hl * np.array([6.0, 3.0, -5.0], dtype=np.float32)
-    a = a * _VIG[im.size]
+    a = a + sh * np.array(tint[0], dtype=np.float32) + hl * np.array(tint[1], dtype=np.float32)
+    a = a * _vig(W, H, look.get('vignette', 0.44 if look.get('tint') in ('interior', 'night') else 0.34))
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 
-def load(path, size):
+def load(path, size, look=None):
     im = Image.open(path).convert('RGB')
     if im.size != size:
         im = im.resize(size, Image.LANCZOS)
-    return grade(im)
+    return grade(im, look)
 
 
 def hblur(a, k):
@@ -139,7 +196,7 @@ def _src(i, g):
 
 def _frame(i, g):
     p = _src(i, g)
-    return load(p, _JOB['size']) if p else None
+    return load(p, _JOB['size'], _JOB['looks'][i]) if p else None
 
 
 def _shot_of(g):
@@ -215,6 +272,16 @@ def main(argv):
     starts = [int(round(s['t0'] * fps)) + 1 for s in shots]
     _JOB.clear()
     _JOB.update(frames=frames, size=size, outsize=outsize, shots=shots, starts=starts, caps=caps, fps=fps, held={})
+    looks = []  # each shot's look: its own, or picked from the middle of the shot
+    for i, sh in enumerate(shots):
+        if sh.get('look'):
+            looks.append(sh['look'])
+            continue
+        a, b = starts[i], (starts[i + 1] if i + 1 < len(shots) else N + 1)
+        p = next((q for q in (_src(i, (a + b) // 2), _src(i, a), _src(i, b - 1)) if q), None)
+        looks.append(auto_look(Image.open(p).convert('RGB')) if p else {'tint': 'day'})
+    _JOB['looks'] = looks
+    print('looks:', ' '.join(f"{i}:{lk.get('tint', 'day')}" for i, lk in enumerate(looks)))
     held, missing = None, 0
     for g in range(1, N + 1):  # a frame that is not rendered yet holds the last one that is
         if _src(_shot_of(g), g):
@@ -242,8 +309,11 @@ def main(argv):
         for x in s.get('sfx', []):
             sfx.append(dict(x))
     sfx.sort(key=lambda x: x['t'])
+    music = dict(meta['music']) if meta.get('music') else None
+    if music and music.get('kit') == 'toon' and not music.get('keepToon'):
+        music['kit'] = 'cine'  # the Rick's Clips study (Dec 2026): a continuous underscore, not sparse plucks
     cues = dict(voice=os.path.join(dirp, meta['voice']), duration=meta['duration'], start=0, end=end,
-                music=meta.get('music'), sfx=sfx, space=meta.get('space'), ambience=meta.get('ambience'), out=os.path.join(build, 'mix.wav'))
+                music=music, sfx=sfx, space=meta.get('space'), ambience=meta.get('ambience'), out=os.path.join(build, 'mix.wav'))
     json.dump(cues, open(os.path.join(build, 'cues.json'), 'w'), indent=1)
     subprocess.run(['python3', '-I', os.path.join(ANIMATE, 'lib', 'audio.py'), os.path.join(build, 'cues.json')], check=True)
     outdir = os.path.join(dirp, 'out')

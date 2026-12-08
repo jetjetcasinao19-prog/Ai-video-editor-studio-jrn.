@@ -69,6 +69,39 @@ check('whip starts on A and ends on B', finish.whip(A, B, 0.0, 90).getpixel((45,
 check('zoom-through keeps the frame size', finish.zoomthrough(A, B, 0.3).size == (90, 160))
 check('grade keeps the frame size', finish.grade(A).size == (90, 160))
 
+# the look (study of three Rick's Clips shorts, Dec 2026): each shot gets one, picked from its own picture
+night = Image.new('RGB', (90, 160), (12, 14, 30))
+day = Image.new('RGB', (90, 160), (90, 150, 60))
+day.paste((110, 165, 235), (0, 0, 90, 60))
+room = Image.new('RGB', (90, 160), (150, 100, 60))
+check('a dark shot gets the night look', finish.auto_look(night)['tint'] == 'night')
+check('a shot with sky gets the day look', finish.auto_look(day)['tint'] == 'day')
+check('a shot with no sky gets the interior look', finish.auto_look(room)['tint'] == 'interior')
+check('every look keeps the frame size', all(finish.grade(day, {'tint': k}).size == (90, 160) for k in finish.TINTS))
+sky = Image.new('RGB', (90, 160), (40, 60, 40))
+sky.paste((255, 255, 255), (30, 0, 60, 30))
+lit = finish.grade(sky, {'tint': 'day', 'rays': (0.5, -0.2), 'vignette': 0})
+flat = finish.grade(sky, {'tint': 'day', 'rays': False, 'vignette': 0})
+check('light shafts fall from the bright sky', sum(lit.getpixel((45, 60))) > sum(flat.getpixel((45, 60))) + 6)
+face = Image.new('RGB', (90, 160), (30, 30, 30))
+face.paste((248, 248, 248), (25, 60, 65, 100))
+lamp = Image.new('RGB', (90, 160), (30, 30, 30))
+lamp.paste((255, 190, 60), (25, 60, 65, 100))
+glow = lambda im: sum(finish.grade(im, {'tint': 'neutral', 'vignette': 0}).getpixel((45, 108))) - sum(finish.grade(Image.new('RGB', (90, 160), (30, 30, 30)), {'tint': 'neutral', 'vignette': 0}).getpixel((45, 108)))
+check('a lamp blooms more than a white face', glow(lamp) > glow(face) * 1.5)
+
+# the 2.5D score: a continuous bed (no silent holes under the voice), the old cartoon kit on request
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'lib'))
+import numpy as np  # noqa: E402
+import audio  # noqa: E402
+cfg = {'bpm': 110, 'root': 'C', 'scale': 'major', 'sections': [{'from': 0, 'to': 5, 'mood': 'groove'}, {'from': 5, 'to': 8, 'mood': 'sad'},
+                                                                 {'from': 8, 'to': 11, 'mood': 'drive'}, {'from': 11, 'to': 12, 'mood': 'end'}]}
+cl, cr = audio.score_cine(cfg, 12.0)
+w = audio.SR // 4
+rms = [float(np.sqrt(np.mean(cl[i:i + w] ** 2))) for i in range(0, len(cl) - w, w)]
+check('the cine score has no silent holes', min(rms[1:]) > 0.12 * float(np.median(rms)))
+check('the cine score is stereo and as long as the film', len(cl) == len(cr) == int(12.0 * audio.SR) and not np.allclose(cl, cr))
+
 # finish: frames are built on all cores; the encoder gets exactly what building them one by one gives
 import hashlib  # noqa: E402
 import json  # noqa: E402

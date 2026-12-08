@@ -121,6 +121,15 @@ from the start of **that shot**.
 
 - **Music:** `kit: 'toon'` with moods intro, groove, sad, tense, drive, triumph, end. Follow the
   story's turns (the flop = `sad`, the comeback = `drive`, the payoff = `triumph`).
+  In the Blender 2.5D pipeline (`animate/blender/`), `blender/finish.py` plays these moods on the
+  `cine` kit (since Dec 8 2026). It is a continuous underscore, as in the reference shorts: pads, bass,
+  piano/bell arpeggios, spiccato strings, light drums, and a riser + hit into each big turn. Put
+  `keepToon: true` in `music` to get the old plucked cartoon score.
+- **Look (Blender 2.5D):** each shot gets a grade (`day`, `golden`, `sunset`, `night`, `interior`,
+  `neutral`). It is picked from the shot's picture, or set with `shot(..., look={'tint': 'golden'})`.
+  Each look adds light shafts from the sky, bloom on lamps and windows, cool shadows and warm highlights.
+  `T.direct_light()` warms the sun and cools the sky fill. Inside a room it dims the ambient and adds a
+  warm pool of light on the action. A shot can opt out with `S.keep_light = True`.
 - **Sfx:** one on most cuts:
   - boing, pop, squeak, zip, honk, slideup, slidedown for comedy
   - flop, buzzer, glass, crack for failures
