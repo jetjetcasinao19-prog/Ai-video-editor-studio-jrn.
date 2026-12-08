@@ -527,10 +527,14 @@ def outdoors(T, seed=4, dark=False):
         T.ground(300, (40, 58, 44), (30, 44, 34), tex='ground', scale=0.15, z=-0.02)
         K.hills(600, 60, 14, 0.012, (34, 48, 40), (24, 34, 28), center=(0, 30), seed=seed)
     else:
-        W.day(T, seed=seed)
+        W.day(T, seed=seed, backdrop='hills')
         T.ground(300, (120, 160, 80), (96, 136, 64), tex='ground', scale=0.15, z=-0.02)
         K.hills(600, 60, 14, 0.012, (120, 160, 80), (90, 130, 60), center=(0, 30), seed=seed)
         W.far(T, seed, False, town_yaw=None, woods=120)
+    # Billund round the workshop: red, yellow and white Danish farmhouses over the fields (their windows lit at
+    # night), the village church far down the road, birds and a biplane by day
+    W.village_round(T, (0, 20), 40, seed=seed, evening=dark, style='nordic', end=(0, 72), woods=False, life_era='1920s',
+                    clear=lambda x, y: abs(x) < 32 and -12 < y < 44, n=22)
 
 
 # ------------------------------------------------------------------ sets
@@ -683,9 +687,12 @@ def s_1932(T, S):
 def s_billund(T, S):
     """Billund, Denmark. — a little brick street of step-gabled houses: the village sign, and Danish flags that pop up
     along the street on "Denmark."."""
-    W.day(T, seed=7)
+    W.day(T, seed=7, backdrop='hills')
     T.ground(300, (120, 160, 80), (96, 136, 64), tex='ground', scale=0.15, z=-0.02)
     K.hills(600, 60, 14, 0.012, (120, 160, 80), (90, 130, 60), center=(0, 40), seed=7)
+    # the rest of the village past the street: more step-gabled roofs, the white church, farms on the hills, birds
+    W.village_round(T, (0, 14), 30, seed=7, style='nordic', end=(0, 30), clear=lambda x, y: abs(x) < 14 and -10 < y < 30,
+                    life_era='1920s', foliage=((80, 130, 60), (60, 110, 55), (110, 146, 64)))
     T.prop('street', T._box((5.0, 60.0, 0.04), off=(0, 0, 0.0)), (150, 140, 130), loc=(0, 26, 0), ol=0.0, tex='brick', color2=(130, 120, 110), scale=8)
     cols = ((246, 236, 200), (200, 80, 60), (240, 210, 140), (246, 246, 240), (170, 60, 50), (236, 200, 120))
     for k in range(6):
@@ -718,6 +725,8 @@ def s_depression(T, S):
               loc=(0, 5.93, 1.35), thick=0.02)
     K.building(at=(-9, 7, 0), w=8, d=6, h=3.6, wall=(180, 170, 156), walls='brick', windows=3, sign='GROCER', flowers=False, seed=5)
     K.building(at=(9, 7, 0), w=8, d=6, h=3.6, wall=(170, 150, 130), walls='brick', windows=3, sign='HATS', flowers=False, seed=6)
+    # the town behind the bank under the grey sky: roofs, chimneys, a church, a factory stack that has gone cold
+    W.V.skyline(center=(0, 4), arc=(-65, 65), radius=(22, 150), era='1890s', seed=3, name='greytown', lamps=False, life=False)
     th = at(S, 'hits.', S.t0 + 1.1)
     for i in range(5):
         x, y = -0.9 - i * 0.75, 4.7 - i * 0.45

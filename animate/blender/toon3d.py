@@ -303,7 +303,9 @@ def paint(name, color, rough=0.75, tex=None, color2=None, scale=4.0, spec=0.25, 
         L.new(ramp.outputs[0], bs.inputs['Base Color'])
         return m
     if tex == 'ground':  # big soft patches + a fine grain that catches the sun
-        _ground_color(nt, mp.outputs[0], ramp, scale, bs)
+        c0 = cols[0]
+        grass = c0[1] > c0[0] + 6 and c0[1] > c0[2] + 12  # green: clumps, dry patches and wildflowers
+        _ground_color(nt, mp.outputs[0], ramp, scale, bs, rich='grass' if grass else 'soil')
         return m
     if tex in ('siding', 'brick', 'shingles', 'rows'):
         _pattern(nt, tc, bs, tex, cols, scale)
@@ -591,8 +593,10 @@ def _surface(nt, tc, bs, tex, cols, scale):
     B.L.new(col, bs.inputs['Base Color'])
 
 
-def _ground_color(nt, vec, ramp, scale, bs, out_socket=None):
-    """Patches (ramp over a big noise) with a fine overlay grain and a soft bump; links into bs or out_socket."""
+def _ground_color(nt, vec, ramp, scale, bs, out_socket=None, rich=None):
+    """Patches (ramp over a big noise) with a fine overlay grain and a soft bump; links into bs or out_socket.
+    rich (Dec 2026, round 3 — "the ground is boring"): 'soil' adds wide sun-bleached and darker damp areas and
+    small dark clumps; 'grass' adds the same plus a scatter of tiny wildflowers (white, yellow, pink)."""
     L = nt.links
     big = nt.nodes.new('ShaderNodeTexNoise')
     big.inputs['Scale'].default_value = scale
@@ -616,10 +620,37 @@ def _ground_color(nt, vec, ramp, scale, bs, out_socket=None):
     bump.inputs['Strength'].default_value = 0.25
     L.new(fine.outputs['Fac'], bump.inputs['Height'])
     L.new(bump.outputs[0], bs.inputs['Normal'])
+    res = mx.outputs[2]
+    if rich:
+        B = _NB(nt)
+        # wide light and dark areas (sun-bleached, damp), slower than the patches
+        wide = B.mr(B.noise(vec, scale * 0.3, 2.0, 0.5), 0.3, 0.7, 0.86, 1.12)
+        res = B.mul(res, B.gray(wide))
+        warm = B.mr(B.noise(vec, scale * 0.55, 2.0, 0.5, dist=0.6), 0.55, 0.75)
+        res = B.mix(B.math('MULTIPLY', warm, 0.22), res, (226, 204, 140) if rich == 'grass' else (232, 214, 184), 'OVERLAY')
+        # small dark clumps (tufts, stones, shadowy dips)
+        vo = nt.nodes.new('ShaderNodeTexVoronoi')
+        vo.inputs['Scale'].default_value = scale * 9
+        vo.inputs['Randomness'].default_value = 1.0
+        L.new(vec, vo.inputs['Vector'])
+        clump = B.math('MULTIPLY', B.mr(vo.outputs['Distance'], 0.32, 0.12), B.mr(B.noise(vec, scale * 2.5, 2.0), 0.45, 0.65))
+        res = B.mul(res, B.gray(B.math('SUBTRACT', 1.0, B.math('MULTIPLY', clump, 0.28))))
+        if rich == 'grass':  # wildflowers: tiny dots, in drifts
+            fl = nt.nodes.new('ShaderNodeTexVoronoi')
+            fl.inputs['Scale'].default_value = scale * 60
+            L.new(vec, fl.inputs['Vector'])
+            dots = B.mr(fl.outputs['Distance'], 0.16, 0.08)
+            pick = fl.outputs['Color']
+            r, g, _ = B.sep(pick)
+            drift = B.mr(B.noise(vec, scale * 0.9, 2.0), 0.52, 0.66)
+            dots = B.math('MULTIPLY', B.math('MULTIPLY', dots, drift), B.math('GREATER_THAN', r, 0.55))
+            fc = B.mix(B.math('GREATER_THAN', g, 0.5), (255, 248, 236), (252, 214, 70))
+            fc = B.mix(B.math('GREATER_THAN', B.math('MULTIPLY', r, g), 0.62), fc, (240, 130, 170))
+            res = B.mix(dots, res, fc)
     if out_socket is not None:
-        L.new(mx.outputs[2], out_socket)
+        L.new(res, out_socket)
     else:
-        L.new(mx.outputs[2], bs.inputs['Base Color'])
+        L.new(res, bs.inputs['Base Color'])
     return mx
 
 
@@ -1332,7 +1363,9 @@ def sky(zenith=(120, 170, 230), horizon=(250, 220, 180), strength=1.0, ambient=N
         SKY.pop(k, None)
     SKY.update(zenith=zenith, horizon=horizon, strength=strength)
     lum = lambda c: c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11
-    mode = 'night' if lum(zenith) < 45 else ('sunset' if horizon[0] > horizon[2] + 50 else 'day')
+    # sunset only for a really warm horizon: the warm-cream day skies of the sets (horizon red 50-70 above blue)
+    # stay 'day', so their city windows stay dark and the sun glows white (round 3 fix)
+    mode = 'night' if lum(zenith) < 45 else ('sunset' if horizon[0] > horizon[2] + 90 else 'day')
     SKY['mode'] = mode
     w = bpy.data.worlds.new('sky')
     bpy.context.scene.world = w
@@ -1394,6 +1427,11 @@ def sky(zenith=(120, 170, 230), horizon=(250, 220, 180), strength=1.0, ambient=N
         set_moon(yaw, elev, md)
         moon_k = (md.outputs[0], on.outputs[0], size)
         col = _moon_halo(B, ray, col, *moon_k, strength, zenith)
+    if not night:  # the sun's glow in the sky (sky_finish aims it at the shot's sun)
+        el = n.new('ShaderNodeValue')
+        el.outputs[0].default_value = math.radians(35.0)
+        SKY['nodes']['sun_el'] = el.name
+        col = _sun_glow(B, ray, col, lx.outputs[0], ly.outputs[0], el.outputs[0], mode, strength)
     alpha = None
     if clouds:
         col, alpha = _cloud_layer(nt, geo, col, zenith, horizon, cover, seed, wind)
@@ -1558,6 +1596,22 @@ def sky_finish():
     k = math.hypot(*lxy) or 1.0
     N[nodes['lx']].outputs[0].default_value = lxy[0] / k
     N[nodes['ly']].outputs[0].default_value = lxy[1] / k
+    if 'sun_el' in nodes:
+        N[nodes['sun_el']].outputs[0].default_value = math.radians(SKY.get('sun_elev', 35.0))
+
+
+def _sun_glow(B, ray, col, lx, ly, el, mode, strength):
+    """A soft bloom round the sun: wide and faint across a quarter of the sky, bright near the sun itself — warm
+    white by day, orange at sunset. The clouds are painted over it, so they glow where they cross it."""
+    ce, se = B.math('COSINE', el), B.math('SINE', el)
+    sd = B.vec(B.math('MULTIPLY', lx, ce), B.math('MULTIPLY', ly, ce), se)
+    dot = B.vmath('DOT_PRODUCT', ray, sd)
+    wide = B.math('POWER', B.mr(dot, math.cos(math.radians(42)), 1.0, smooth=False), 2.4)
+    core = B.math('POWER', B.mr(dot, math.cos(math.radians(7)), 1.0, smooth=False), 3.0)
+    g = B.math('ADD', B.math('MULTIPLY', wide, 0.26 if mode == 'day' else 0.42), B.math('MULTIPLY', core, 0.7))
+    g = B.math('MULTIPLY', g, 1.0 / max(strength, 0.05))
+    tint = (255, 244, 214) if mode == 'day' else (255, 168, 92)
+    return B.add(col, B.mix(g, (0, 0, 0), tint))
 
 
 def _stars(B, ray, rz, col, strength, on):
@@ -1901,6 +1955,8 @@ def sun(elev=40, azim=-35, energy=4.0, color=(255, 240, 220), angle=2.0):
     d.angle = math.radians(angle)
     ob = _link(bpy.data.objects.new('sun', d))
     ob.rotation_euler = (math.radians(90 - elev), 0, math.radians(azim))
+    if not SUNS:
+        SKY['sun_elev'] = elev
     SUNS.append(math.radians(azim))
     return ob
 
@@ -1983,7 +2039,7 @@ def apply_haze():
         mr = N.new('ShaderNodeMapRange')
         mr.inputs['From Min'].default_value = HAZE['start']
         mr.inputs['From Max'].default_value = HAZE['end']
-        mr.inputs['To Max'].default_value = HAZE['amount']
+        mr.inputs['To Max'].default_value = HAZE['amount'] * m.get('haze_k', 1.0)  # haze_k: a material that holds its colour longer
         L.new(cd.outputs['View Distance'], mr.inputs['Value'])
         m['hazed'] = 1
         n += 1
@@ -1999,6 +2055,9 @@ def apply_haze():
         if any(x.type == 'BSDF_TRANSPARENT' for x in N):  # cut-outs (the 2D actors) stay as they are
             continue
         src = out.inputs['Surface'].links[0].from_socket
+        lights = N.get('lights') if m.get('lights') else None
+        if lights is not None and src.node.type == 'ADD_SHADER':  # windows and street lights: added after the haze
+            src = src.node.inputs[0].links[0].from_socket
         lp = N.new('ShaderNodeLightPath')
         mu = N.new('ShaderNodeMath')
         mu.operation = 'MULTIPLY'
@@ -2012,6 +2071,19 @@ def apply_haze():
         L.new(src, mx.inputs[1])
         L.new(em.outputs[0], mx.inputs[2])
         L.new(mx.outputs[0], out.inputs['Surface'])
+        if lights is not None:  # far city lights still sparkle through the haze, a little softened
+            dim = N.new('ShaderNodeMath')
+            dim.operation = 'MULTIPLY_ADD'
+            L.new(mu.outputs[0], dim.inputs[0])
+            dim.inputs[1].default_value = -0.45
+            dim.inputs[2].default_value = 1.0
+            sc = N.new('ShaderNodeMixShader')  # nothing × (1 - dim) + lights × dim
+            L.new(dim.outputs[0], sc.inputs[0])
+            L.new(lights.outputs[0], sc.inputs[2])
+            tr = N.new('ShaderNodeAddShader')
+            L.new(mx.outputs[0], tr.inputs[0])
+            L.new(sc.outputs[0], tr.inputs[1])
+            L.new(tr.outputs[0], out.inputs['Surface'])
         if not m.get('light'):  # the haze glow is for the camera only: don't make every surface a mesh light
             m.cycles.emission_sampling = 'NONE'
     return n
@@ -2083,6 +2155,44 @@ def direct_light(interior=None, key=True):
         tc.up_axis = 'UP_Y'
     print('light pass:', 'interior' if interior else 'exterior', ', '.join(f"{o.data.type.lower()} {o.data.energy:.0f}" for o in bpy.data.objects if o.type == 'LIGHT'), flush=True)
     return interior
+
+
+AIR_SKIP = ('motes', 'flake', 'drop', 'slip', 'confetti', 'air', 'rain', 'snow')
+
+
+def air(interior=None, seed=7):
+    """Living air (round 3 of the Rick's Clips upgrade, run by render.py once a shot is built): the space between
+    the camera and the action is never empty. Inside, dust motes hang and drift in the lamp light; outside by
+    day, a few specks of pollen and seed fluff float in the sun. Nothing is added at night, or where the shot
+    already has its own particles (snow, rain, confetti, motes). A shot can opt out: S.keep_air = True."""
+    import sets3d as K
+    sc = bpy.context.scene
+    if any(o.name.split('.')[0].startswith(AIR_SKIP) for o in bpy.data.objects):
+        return None
+    tgt = bpy.data.objects.get('cam.tgt')
+    cam = sc.camera
+    if tgt is None or cam is None:
+        return None
+    mode = SKY.get('mode', 'day')
+    if interior is None:
+        interior = is_interior()
+    if not interior and mode == 'night':
+        return None
+    sc.frame_set(sc.frame_start)
+    p, c = tgt.matrix_world.translation.copy(), cam.matrix_world.translation.copy()
+    d = p - c
+    dist = max(1.0, min(d.length, 9.0))
+    mid = c + d.normalized() * dist * 0.55
+    r = 0.55 * dist + 0.6
+    area = (mid.x - r, mid.x + r, mid.y - r, mid.y + r, max(0.15, mid.z - 1.4), mid.z + 1.6)
+    if interior:
+        ob = K.motes(area, n=110, color=(255, 232, 186), size=0.006, seed=seed)
+    else:
+        warm = (255, 226, 170) if mode == 'sunset' else (255, 250, 232)
+        ob = K.motes(area, n=60, color=warm, size=0.009, seed=seed)
+    if ob is not None:
+        ob.name = 'air'
+    return ob
 
 
 def weather(ao=False, grime=0.16):

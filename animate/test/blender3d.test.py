@@ -359,6 +359,55 @@ if bpy:
     pieces = [o for o in bpy.data.objects if o.type == 'MESH' and o.parent == win]
     check('a window frame has a wall under the sill', not blocks((0, 6, 1.5)) and blocks((0, 6, 0.5)))
 
+    # round 3 (Dec 2026): vistas — cities, houses and aircraft behind the sets; the living-air pass
+    import vista3d as V  # noqa: E402
+    T.reset((48, 64), samples=1)
+    T.sky((105, 160, 230), (250, 222, 180))
+    check('a warm-cream day sky counts as day (its city windows stay dark)', T.SKY['mode'] == 'day' and V.auto_lights() == 0.0)
+    T.sky((95, 120, 190), (255, 180, 120))
+    check('a sunset sky lights about half the windows', T.SKY['mode'] == 'sunset' and 0.4 < V.auto_lights() < 0.7)
+    T.sky((14, 20, 50), (56, 56, 96), 0.35, clouds=False)
+    cl = T.clouds(10, 2, radius=(60, 120), z=(14, 30))
+    tops = V.skyline(center=(0, 0), arc=(-40, 40), radius=(60, 130), era='1920s', seed=3, name='tcity')
+    city = bpy.data.objects['tcity']
+    check('a skyline is built as one mesh of many buildings', len(tops) > 20 and len(city.data.polygons) > 100)
+    check('every building stands inside the asked ring and arc',
+          all(55 < math.hypot(x, y) < 140 and abs(math.degrees(math.atan2(-x, y))) < 48 for x, y, _ in tops))
+    fac = city.data.materials[0]
+    check('a night city has lit windows that are added after the haze', fac.get('lights') == 1 and 'lights' in fac.node_tree.nodes)
+    check('the facade paints from the faces\' UVs and corner colours',
+          all(a in city.data.attributes for a in ('Col', 'Info')) and 'UVMap' in city.data.uv_layers)
+    T.haze(10, 200, 0.7)
+    T.apply_haze()
+    out = next(x for x in fac.node_tree.nodes if x.type == 'OUTPUT_MATERIAL')
+    check('the lights are added back on top of the hazed facade', out.inputs['Surface'].links[0].from_node.type == 'ADD_SHADER')
+    me = cl.data
+    low = [v.co.z for v in me.vertices if math.hypot(v.co.x, v.co.y) < 140 and abs(math.degrees(math.atan2(-v.co.x, v.co.y))) < 30]
+    check('clouds over a city are lifted above its roofs', not low or min(low) > min(t for _, _, t in tops))
+    sn = V.skyline(center=(0, 0), arc=(150, 200), radius=(60, 90), era='1830s', seed=2, name='tsnow', snow=True, lights=0.0)
+    check('a snowy town is built with white roofs', sn and bpy.data.objects['tsnowsnow'].data.materials[0].name.startswith('tsnowsnowfac'))
+    V.homes([(0, 50), (12, 60, 30), (-14, 58)], style='nordic', seed=1, name='thomes', lights=1.0)
+    check('houses are built as walls and roofs', 'thomes' in bpy.data.objects and 'thomesroofs' in bpy.data.objects)
+    n0 = len(bpy.data.objects)
+    for kind in ('biplane', 'blimp', 'airliner', 'helicopter', 'balloon'):
+        V.aircraft(kind, (-50, 80, 30), (50, 80, 32), period=12.0, seed=2)
+    check('every aircraft is built and flies on a loop', len(bpy.data.objects) - n0 > 15
+          and all(any(md.type == 'CYCLES' for fc in T.fcurves(o) for md in fc.modifiers)
+                  for o in bpy.data.objects if o.name.split('.')[0] in ('biplane', 'blimp', 'airliner', 'helicopter')))
+    T.reset((48, 64), samples=1)
+    T.sky((105, 160, 230), (250, 222, 180))
+    c = T.Cam(lens=28, dof=False)
+    c.key(0.0, (0, -4, 1.6), (0, 2, 1.4))
+    a1 = T.air(False)
+    check('the air pass floats specks between the camera and the action', a1 is not None and a1.name == 'air'
+          and all(-6 < (a1.matrix_world @ v.co).y < 5 for v in list(a1.data.vertices)[::40]))
+    check('the air pass runs once (it leaves a shot with its own particles alone)', T.air(False) is None)
+    T.reset((48, 64), samples=1)
+    T.sky((14, 20, 50), (56, 56, 96), 0.35, clouds=False)
+    c = T.Cam(lens=28, dof=False)
+    c.key(0.0, (0, -4, 1.6), (0, 2, 1.4))
+    check('no specks in the night air outside', T.air(False) is None)
+
     # many machines: --part K/N shares every frame once and evenly
     import render  # noqa: E402
     plan, t = [], 0.0

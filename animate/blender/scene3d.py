@@ -20,6 +20,7 @@ from mathutils import Vector
 import paint2d
 import sets3d as K
 import toon3d as T
+import vista3d as V  # noqa: E402  (the far backgrounds: cities, homes on the hills, life in the sky)
 
 
 # ---------------------------------------------------------------------------
@@ -47,8 +48,9 @@ def day(T, evening=False, seed=3, clouds=True, night=False, backdrop=None):
     T.haze(16, 300, 0.7)
 
 
-def far(T, seed=1, evening=False, town_yaw=24, keep=None, woods=170):
-    """The big picture behind an outdoor set: woods on the hills, a little town on the horizon, two ridgelines."""
+def far(T, seed=1, evening=False, town_yaw=24, keep=None, woods=170, foliage=None):
+    """The big picture behind an outdoor set: woods on the hills, a little town on the horizon, two ridgelines.
+    foliage: the woods' colours (e.g. AUTUMN)."""
     if evening:
         K.ridge(230, 30, 70, (120, 120, 120), seed=seed)
         K.ridge(330, 52, 90, (150, 130, 150), seed=seed + 1)
@@ -61,7 +63,7 @@ def far(T, seed=1, evening=False, town_yaw=24, keep=None, woods=170):
         def ok(x, y):
             r = math.hypot(x, y)
             return 46 < r < 110 and (keep is None or keep(x, y))
-        K.forest((-110, 110, -110, 110), woods, seed=seed + 3, keep=ok, s=(1.3, 2.4))
+        K.forest((-110, 110, -110, 110), woods, seed=seed + 3, keep=ok, s=(1.3, 2.4), **({'colors': foliage} if foliage else {}))
 
 
 def meadow(T, keep, n=2600, area=(-38, 38, -24, 38), seed=1, evening=False, flowers=True, center=(0, 6), radius=40):
@@ -3152,11 +3154,13 @@ def endless_table(T, seed=1, length=130, evening=True, lod=36):
                color=rnd.choice(((220, 110, 40), (240, 170, 50), (190, 60, 40), (200, 150, 60))), seed=k)
 
 
-def village(T, seed=1, evening=False, banners=None, length=40, school=True):
+def village(T, seed=1, evening=False, banners=None, length=40, school=True, town=True):
     """A New England village street of the 1800s along +Y: a dirt road, clapboard farmhouses facing it on both sides
     (fronts at x ±6.8, porches to ±5.2, steps to ±4.3), white picket fences at x ±4.2, autumn trees, the red schoolhouse at the end (y = length + 8).
-    banners {(side, y): text}: a cloth banner on two poles by the fence (side -1 left / 1 right), facing the road."""
-    day(T, seed=seed, evening=evening)
+    banners {(side, y): text}: a cloth banner on two poles by the fence (side -1 left / 1 right), facing the road.
+    town: the rest of the village round it — colonial houses dotted over the fields and hills (their windows light
+    at dusk, chimneys smoke), the white church steeple past the schoolhouse, autumn woods on the hills, birds."""
+    day(T, seed=seed, evening=evening, backdrop='hills' if town else None)
     K.hills(600, 60, 20, 0.012, (130, 150, 80), (90, 116, 56), center=(0, 20))
     T.ground(300, (128, 156, 72), (100, 130, 58), tex='ground', scale=0.15, z=-0.02)
     T.prop('dirtroad', T._box((4.2, length + 40, 0.03)), (172, 142, 104), loc=(0, length / 2, 0.0), ol=0.0, tex='noise', color2=(150, 122, 88), scale=2)
@@ -3173,12 +3177,52 @@ def village(T, seed=1, evening=False, banners=None, length=40, school=True):
                    color=rnd.choice(((220, 110, 40), (240, 170, 50), (190, 60, 40), (200, 150, 60))), seed=seed + k + (sx > 0) * 20)
     if school:
         schoolhouse((0, length + 8, 0))
+    if town:
+        village_round(T, (0, length / 2), length, seed=seed, evening=evening, end=(0, length + 8))
     for (side, y), text in (banners or {}).items():  # angled 35° toward the road, so a camera on the road reads them
         x, a = side * 2.4, math.radians(-35 * side)
         for d in (-1.1, 1.1):
             T.prop('bpole', T._cyl(0.04, 2.6, 8, off=(0, 0, 1.3)), (110, 80, 50), loc=(x + d * math.cos(a), y + d * math.sin(a), 0), ol=0.003)
         T.picture('banner', paint2d.sign(text, 1200, 360, bg=(246, 238, 214), fg=(150, 40, 30), border=(150, 40, 30)), 2.2, 0.66,
                   loc=(x, y, 2.1), rot=(0, 0, a), thick=0.01)
+
+
+AUTUMN = ((214, 104, 40), (236, 164, 48), (186, 58, 38), (150, 140, 60), (96, 126, 58))
+
+
+def village_round(T, center, length, seed=1, evening=False, end=None, style='colonial', foliage=AUTUMN, era='village', clear=None,
+                  woods=True, life_era=None, n=26):
+    """What lies round a village street along +Y (center = the middle of it): houses dotted over the fields and up
+    the hills, facing every way; a church and a few more houses past the end of the street (end = where it stops);
+    woods on the hills in `foliage` colours; birds and, by day, a hot-air balloon drifting over.
+    clear(x, y) → True keeps a spot free of houses (default: the street itself). life_era: what flies over (an
+    era of vista3d.ERAS; default `era`). n: how many houses at most."""
+    rnd = random.Random(seed * 7 + 3)
+    cx, cy = center
+    spots = []
+    for k in range(60):
+        a = rnd.uniform(-1.0, 1.0) * math.pi
+        r = rnd.uniform(26, 120)
+        x, y = cx - math.sin(a) * r, cy + math.cos(a) * r
+        if (clear(x, y) if clear else (abs(x) < 18 and -12 < y < cy + length * 0.5 + 16)):  # keep the set itself clear
+            continue
+        if any(math.hypot(x - sx, y - sy) < 13 for sx, sy, _ in spots):
+            continue
+        spots.append((x, y, math.degrees(math.atan2(-(cx - x), (cy - y))) + rnd.uniform(-25, 25)))
+        if len(spots) >= n:
+            break
+    V.homes(spots, style=style, seed=seed, name='villagehomes', trees=True)
+    if end is not None:
+        V.skyline(center=(end[0], end[1] - 6), arc=(-40, 40), radius=(22, 70), era=era, seed=seed + 11, name='villageend',
+                  street=8.0, lamps=False)
+
+    def woods_ok(x, y):
+        r = math.hypot(x - cx, y - cy)
+        return 70 < r < 190 and not any(math.hypot(x - sx, y - sy) < 8 for sx, sy, _ in spots)
+    if woods:
+        K.forest((cx - 190, cx + 190, cy - 190, cy + 190), 260, seed=seed + 5, keep=woods_ok, s=(1.4, 2.6), colors=foliage)
+    if not evening:
+        V.life('day', center=center, radius=110, era=life_era or era, seed=seed + 2, arc=(-60, 60))
 
 
 # ---------------------------------------------------------------- basketball: the 1891 Springfield gym, snow, Canada, a modern arena, Earth
@@ -3515,13 +3559,14 @@ def gym_1891(T, seed=1, baskets=(True, True), board=('HOME  ?', 'VISITORS  ?'), 
 
 
 def snow_street(T, seed=1, length=36, carriage_t=None, signpost=True, flakes=None, shops=None, end_sign='Y.M.C.A. TRAINING SCHOOL',
-                sign_text='SPRINGFIELD\nMASS.'):
+                sign_text='SPRINGFIELD\nMASS.', town='1890s', backdrop='hills'):
     """Springfield, Massachusetts in December 1891: a snowy main street along +Y (x 0, 6 m of slush with wheel ruts),
     brick shops with snow on the roofs both sides (fronts at x ±4.6), gas lamps, snowbanks, snowy trees, smoking
     chimneys, the Y.M.C.A. TRAINING SCHOOL across the end of the street (front at y = length + 4), a SPRINGFIELD, MASS.
     signpost at (3.4, 2.5); carriage_t = (t0, t1): a horse and carriage drives toward the camera; flakes = (t0, t1).
-    shops, end_sign and sign_text re-letter it for another town."""
-    T.sky((150, 168, 200), (232, 236, 242), 0.95)
+    shops, end_sign and sign_text re-letter it for another town. town: an era of vista3d.ERAS — the rest of
+    the town rises behind the street (snowy roofs, steeples, smoking chimneys); None = open hills."""
+    T.sky((150, 168, 200), (232, 236, 242), 0.95, backdrop=backdrop)
     T.sun(20, -40, 2.0, (255, 240, 226), angle=4)
     T.clouds(12, seed, color=(236, 238, 244), glow=0.3)
     T.haze(14, 220, 0.75)
@@ -3563,6 +3608,10 @@ def snow_street(T, seed=1, length=36, carriage_t=None, signpost=True, flakes=Non
         T.key(c, 'location', carriage_t[1], (1.5, length - 6 - (carriage_t[1] - carriage_t[0]) * 2.6, 0), 'LINEAR')
     if flakes:
         snowfall(T, flakes[0], flakes[1], (-6, 6, -2, 14), z=(0, 7), n=260, seed=seed)
+    if town:
+        V.skyline(center=(0, length * 0.5), arc=(-80, 80), radius=(length * 0.5 + 24, length * 0.5 + 150), era=town, seed=seed + 7,
+                  name='snowtown', snow=True, sink=0.8, lamps=False)
+        V.life('day', center=(0, length * 0.5), radius=90, era=town, seed=seed + 3, arc=(-50, 50))
 
 
 def log_cabin(T, loc, yaw=0.0, s=1.0):

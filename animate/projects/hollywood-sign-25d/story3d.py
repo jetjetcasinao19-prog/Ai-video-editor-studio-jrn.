@@ -111,9 +111,59 @@ def stars(T, n=420, seed=5):
     T.mesh('stars', b, m)
 
 
-def mount_lee(T, S, kind='day', seed=3, houses=0, bushes=True, clear=()):
+def era_of(S):
+    """Which Hollywood the shot shows: '1923' (the new HOLLYWOODLAND), '1949', '1978', or 'now' (the loop)."""
+    t = S.t0
+    if t < 2.0 or t >= 52.0:
+        return 'now'
+    if t < 24.7 or 50.5 <= t < 52.0:
+        return '1923'
+    return '1949' if t < 38.0 else '1978'
+
+
+def hill_homes(T, S, era, seed, clear=()):
+    """Round 3 ("don't make the background boring"): little Spanish houses and palms dotted over the slopes on
+    both sides of the sign — a handful in 1923, a whole neighborhood by 1978 — their windows lit at dusk and
+    night. Returns their spots, to keep the scrub off them."""
+    n = {'1923': 14, '1949': 30, '1978': 44, 'now': 44}[era]
+    rnd = random.Random(seed + 101)
+    spots = []
+    for _ in range(n * 40):
+        if len(spots) >= n:
+            break
+        x = rnd.choice((-1, 1)) * rnd.uniform(47, 128)
+        y = rnd.uniform(FOOT_Y + 4, 64 if abs(x) > 70 else 40)
+        if any(math.hypot(x - a, y - b) < 10 for a, b, _ in spots) or any(math.hypot(x - cx, y - cy) < cr + 7 for cx, cy, cr in clear):
+            continue
+        spots.append((x, y, rnd.uniform(-25, 25)))
+    W.V.homes(spots, style='spanish', seed=seed, name='hillhomes')
+    return [(x, y, 6.5) for x, y, _ in spots]
+
+
+def downtown(T, seed=5, near=(72, 230), arc=(-40, 40), keep=None):
+    """1920s downtown Los Angeles at the end of the boulevard: stucco and terracotta blocks, art-deco towers with
+    setbacks (the city's height limit kept most of them low), water towers and painted signs on the roofs."""
+    W.V.skyline(center=(0, 40), arc=arc, radius=near, era='1920s', seed=seed, downtown=0, name='downtown', keep=keep)
+
+
+def sky_life(T, S, era, kind, seed):
+    """Something crossing the sky behind the sign, of its time: a biplane in 1923, a blimp in 1949, a news
+    helicopter in 1978 (none at night, none in the loop shots: they must match frame for frame)."""
+    if kind == 'night' or era == 'now':
+        return
+    if era == '1923':
+        W.V.aircraft('biplane', (-170, 120, 48), (170, 104, 56), period=22.0, seed=seed, s=1.2)
+    elif era == '1949':
+        W.V.aircraft('blimp', (-160, 150, 62), (160, 140, 66), period=70.0, seed=seed, s=1.3)
+    else:
+        W.V.aircraft('helicopter', (150, 90, 44), (-150, 110, 50), period=26.0, seed=seed, s=1.3)
+
+
+def mount_lee(T, S, kind='day', seed=3, houses=0, bushes=True, clear=(), era=None, life=True):
     """The hillside, the flats in front, the far ridges; houses = n Spanish bungalows on the lower slope; clear =
-    [(x, y, r)] spots kept free of bushes and houses (where the camera stands)."""
+    [(x, y, r)] spots kept free of bushes and houses (where the camera stands). era (default from the shot's
+    time): how built-up the hills around are and what flies over them."""
+    era = era or era_of(S)
     sky(T, kind, seed)
     T.ground(500, (176, 164, 116), (146, 138, 94), tex='ground', scale=0.08, z=-0.06)
     m = T.paint('mtlee', (164, 146, 104), rough=0.95, tex='ground', color2=(112, 120, 74), scale=0.1)
@@ -122,9 +172,12 @@ def mount_lee(T, S, kind='day', seed=3, houses=0, bushes=True, clear=()):
     K.ridge(300, 42, 80, (150, 150, 128), seed=seed)
     K.ridge(380, 60, 90, (160, 170, 186), seed=seed + 1)
     basin(T, seed=seed)
+    homes = hill_homes(T, S, era, seed, clear)
+    if life:
+        sky_life(T, S, era, kind, seed)
     if bushes:
-        chaparral(T, seed=seed, clear=clear)
-        chaparral(T, n=1300, seed=seed + 1, color=(132, 128, 74), r=(0.25, 0.55), name='chapdry', clear=clear)
+        chaparral(T, seed=seed, clear=list(clear) + homes)
+        chaparral(T, n=1300, seed=seed + 1, color=(132, 128, 74), r=(0.25, 0.55), name='chapdry', clear=list(clear) + homes)
         T.tufts('tufts', 1600, (-40, 40, -14, FOOT_Y + 0.5), color=(204, 184, 116), color2=(150, 132, 80), seed=seed)
     rnd = random.Random(seed + 7)
     for i in range(houses):
@@ -426,6 +479,7 @@ def s_1923(T, S):
     """1923, — a palm on a sunny boulevard; the calendar nailed to it loses its 1922 page; crash zoom on 1923."""
     W.day(T, seed=3)
     W.street(T, signs=('HOTEL', 'DINER', 'BANK', 'CINEMA', 'DRUGS', 'GROCER', 'THEATER', 'TAILOR'), seed=3, length=70)
+    downtown(T, seed=3, near=(52, 200))
     for ob in list(bpy.data.objects):  # no parked car between the lens and the calendar palm
         if ob.name.split('.')[0] == 'car' and ob.parent is None and ob.location.x > 0 and -4 < ob.location.y < 10:
             hide(ob)
@@ -447,6 +501,9 @@ def s_la(T, S):
     """Los Angeles. — a drone sinks down a palm-lined 1920s boulevard; old cars roll; a banner names the city."""
     W.day(T, seed=5)
     W.street(T, signs=('HOTEL', 'DINER', 'BANK', 'CINEMA', 'DRUGS', 'GROCER', 'THEATER', 'TAILOR'), seed=5, length=110)
+    downtown(T, seed=5, near=(50, 230), arc=(-78, 78), keep=lambda x, y: not (abs(x) < 19 and y < 114))  # the city all round the boulevard
+    W.V.aircraft('biplane', (-120, 150, 34), (120, 130, 40), period=14.0, t0=S.t0 - 5.0, seed=5, s=1.2)
+    K.flock((-40, 60, 22), (40, 50, 24), n=5, period=8.0, s=2.4, seed=5)
     for y in range(0, 100, 9):
         for sx in (-1, 1):
             W.palm((sx * 3.95, y + (4.5 if sx < 0 else 0), 0.14), h=7.5 + (y % 4) * 0.5, seed=y * 3 + sx)
@@ -705,6 +762,8 @@ def s_stars(T, S):
     stars(T)
     T.ground(300, (60, 64, 60), (40, 44, 40), tex='ground', scale=0.15, z=-0.02)
     K.building((0, 9.0, 0), w=14, d=8, h=6.0, wall=(236, 226, 206), trim=(60, 50, 40), roof=(80, 70, 60), windows=4, walls='plain', signs=0, glow=True, seed=3)
+    # 1978 Hollywood at night behind the gala: lit office blocks, neon, a tower or two with blinking red lights
+    W.V.skyline(center=(0, -6), arc=(-55, 55), radius=(34, 190), era='1970s', seed=7, tall=0.7, name='nightcity')
     T.picture('galasign', paint2d.sign('SAVE THE SIGN GALA', 1600, 260, bg=(20, 20, 26), fg=(246, 210, 110), border=(246, 210, 110)), 4.6, 0.75,
               loc=(0, 4.9, 4.2), emit=0.6)
     T.prop('carpet', T._box((2.4, 14, 0.03), off=(0, 0, 0.015)), (176, 24, 30), loc=(0, -2.0, 0), ol=0.0, rough=0.9)

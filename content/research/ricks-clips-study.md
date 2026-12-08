@@ -241,6 +241,17 @@ None of their images or textures were copied.
 - Cartoon effects on the characters: sweat drops, steam, speed lines, Zs, shock lines, an idea bulb, hearts and
   an anger mark.
 
+**Round 3 (Dec 8 2026, the owner: "the background is boring … make it beautiful like the cities"):** the
+reference shorts never leave an empty horizon. Behind the actors there is always a place: rooftops, a skyline,
+houses on the hills, something in the sky. We built that from code (`animate/blender/vista3d.py`), not from
+their pictures:
+- 3D cities of seven eras round the set: rowhouses and steeples, water towers, art-deco towers, neon and
+  billboards, glass towers with blinking lights. Their windows are dark glass by day, light up warm at dusk
+  and sparkle through the haze at night.
+- Houses dotted over the hills: Spanish, colonial, Nordic and snowy, with lit windows and smoking chimneys.
+- Life in the sky: birds, and a biplane, blimp, airliner, helicopter or hot-air balloon that fits the year.
+- Living air: dust motes indoors, pollen outdoors. The sun glows, and wildflowers grow in the grass.
+
 ## Sources
 
 - Channel data and thumbnails: youtube.com/@ricksclips3000 (yt-dlp list, i.ytimg.com covers)

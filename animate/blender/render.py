@@ -168,8 +168,11 @@ def main(argv):
         if T.ACTORS:
             want = [T.F(x) for x in mine] if stills else ([f for a, b in todo for f in range(a, b + 1)] if p['i'] in ranges else None)
             sprites(dirp, meta, p['i'], f0, f1, want, preview)
+        inside = None
         if not getattr(S, 'keep_light', False):
-            T.direct_light()
+            inside = T.direct_light()
+        if not getattr(S, 'keep_air', False):
+            T.air(inside, seed=p['i'] + 3)
         if not getattr(S, 'keep_surfaces', False):
             T.weather()
         T.sky_finish()

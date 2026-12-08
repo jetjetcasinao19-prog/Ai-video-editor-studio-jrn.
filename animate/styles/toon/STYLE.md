@@ -145,6 +145,41 @@ from the start of **that shot**.
   - `T.weather()` runs on every shot. It gives each surface a slow tonal variation laid out in world space,
     plus a fine grain. `S.keep_surfaces = True` opts a shot out. The corner shading (`ao=True`) is off,
     because it made frames about 60% slower.
+- **Backgrounds that are alive (Blender 2.5D, round 3, Dec 2026)** — the owner: "don't make the background
+  boring and flat". Every outdoor shot gets something to look at behind the actors (`blender/vista3d.py`,
+  `import vista3d as V` or `W.V`):
+  - `V.skyline(center, arc, radius, era)` builds a 3D city all round the set. The eras are `1830s`,
+    `1890s`, `1920s`, `1940s`, `1970s`, `modern` and `village`. Each one brings its own buildings:
+    - brick rowhouses with chimneys and white steeples;
+    - water towers;
+    - art-deco towers with setbacks and spires;
+    - neon blade signs and rooftop billboards;
+    - glass towers with blinking aviation lights;
+    - domes and factory stacks with smoke.
+
+    One shader paints every window (no window geometry), so a whole city costs a few meshes. By day the
+    glass is dark. At dusk about half the windows light up warm (a few TV-blue), and most of them at night.
+    The lights are added after the haze, so a far city still sparkles. Other options: `snow=True` gives
+    white roofs, `keep(x, y)` leaves a street or a hill clear, and `tall` scales the towers. Puffy clouds
+    that would hang in front of the roofs are lifted over them (`V.lift_clouds`).
+  - `V.homes(spots, style)` dots little houses over the hills. The styles are `spanish`, `colonial`,
+    `nordic` and `snowy`. The windows light at dusk, and the chimneys smoke on a cold night. Palms or trees
+    stand beside some of the houses.
+  - `V.aircraft(kind, a, b, period)` flies a `biplane`, `blimp`, `airliner` (with a contrail), `helicopter`
+    or `balloon` across the sky. `V.life(kind, era=…)` picks birds plus one machine that fits the era.
+  - `V.city_lights(area)` is a city seen from high above: a street grid by day, the carpet of lights at
+    night. Use it only for far, elevated views.
+  - The shared sets already use them:
+    - `W.snow_street(town='1890s')` puts the snowy town behind the street.
+    - `W.village(town=True)` and `W.village_round(...)` add colonial houses over the fields, the church
+      past the end of the street, autumn woods (`W.AUTUMN`) and a balloon.
+    - `W.far(foliage=…)` colours the woods.
+  - The sky's sun glows: a wide warm halo round the sun, white by day and orange at sunset. Grass grounds
+    get darker clumps and drifts of wildflowers. A sky counts as `sunset` only when its horizon is really
+    warm (red more than 90 above blue), so the cream-horizon day skies keep their city windows dark.
+- **Living air (round 3):** `T.air()` runs on every shot (render.py). Dust motes drift in the lamp light
+  indoors, and specks of pollen float in the sun outdoors. It is off at night and in shots that already have
+  snow, rain, confetti or motes. `S.keep_air = True` opts a shot out.
 - **Cartoon effects on the cut-outs:** `a.react(t, 'sweat' | 'steam' | 'speed' | 'zzz' | 'shock' | 'idea' |
   'hearts' | 'anger')`:
   - sweat: drops fly off

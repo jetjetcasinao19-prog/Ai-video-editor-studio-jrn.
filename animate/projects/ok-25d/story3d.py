@@ -439,6 +439,8 @@ def graveyard(T, S, seed=6):
     T.ground(300, (82, 104, 62), (62, 82, 48), tex='ground', scale=0.15, z=-0.02)
     K.hills(500, 50, 16, 0.012, (78, 96, 62), (56, 72, 48), seed=seed, center=(0, 30))
     W.far(T, seed, True, town_yaw=None, woods=90)
+    # the village past the churchyard: steep roofs, the church, windows lighting up one by one in the dusk
+    W.V.skyline(center=(0, 4), arc=(-55, 55), radius=(42, 120), era='village', seed=seed + 4, name='gytown', lamps=False)
     T.tufts('tufts', 1400, (-10, 10, -2, 14), color=(96, 120, 70), color2=(50, 70, 40), seed=seed)
     for x in (-6.0, 6.0):
         K.fence((x, 1.0, 0), (x, 14, 0), n=12, color=(40, 40, 44))
@@ -487,10 +489,12 @@ def bubbles(T, spots, t0, step=0.16, name='bub', size=1.0):
 
 def road(T, seed=4, evening=False):
     """A country road through upstate fields along x at y = 0: rail fences, maples, a farmhouse, the woods beyond."""
-    W.day(T, evening=evening, seed=seed)
+    W.day(T, evening=evening, seed=seed, backdrop='hills')
     K.hills(600, 60, 20, 0.012, (130, 150, 80), (90, 116, 56), center=(0, 20), seed=seed)
     T.ground(300, (128, 156, 72), (100, 130, 58), tex='ground', scale=0.15, z=-0.02)
-    W.far(T, seed, evening, town_yaw=None, woods=140)
+    W.far(T, seed, evening, town_yaw=None, woods=140, foliage=W.AUTUMN)
+    # farms dotted over the upstate fields and hills, a balloon and birds over the autumn woods
+    W.village_round(T, (0, 10), 40, seed=seed, evening=evening, clear=lambda x, y: abs(y) < 22 and abs(x) < 46, woods=False)
     W.country_road(T, y=0.0, width=3.2, length=80, seed=seed)
     T.tufts('tufts', 1600, (-16, 16, -8, 14), seed=seed, keep=lambda x, y: abs(y) > 1.9)
     for y in (-2.3, 2.3):
@@ -563,7 +567,7 @@ def s_joke(T, S):
 def boston(T, S, flakes=True, carriage=False):
     W.snow_street(T, seed=4, length=36, carriage_t=(S.t0, S.t1 + 0.5) if carriage else None, flakes=(S.t0, S.t1) if flakes else None,
                   shops=('BOOKSELLER', 'PRINTER', 'HATTER', 'APOTHECARY', 'TAILOR', 'DRY GOODS', 'INN', 'BAKER'),
-                  end_sign='BOSTON MORNING POST', sign_text='BOSTON\nMASS.')
+                  end_sign='BOSTON MORNING POST', sign_text='BOSTON\nMASS.', town='1830s')
 
 
 def s_boston(T, S):

@@ -570,6 +570,9 @@ def rooftop(T, S, seed=3):
               color=rnd.choice(((150, 80, 60), (120, 90, 70), (170, 110, 80), (110, 70, 60))), seed=seed + k)
     for k in range(10):
         K.tree((rnd.uniform(-18, 18), rnd.uniform(12, 40), -6.0), s=rnd.uniform(1.2, 1.8), kind='pine', color=(40, 90, 60), seed=seed + 20 + k, snow=True)
+    # Troy, 1823, all round the roof: snowy rooftops and chimneys running off to the hills, church steeples, and a
+    # thousand lit windows twinkling under the moon
+    W.V.skyline(center=(0, 3), arc=(-80, 80), radius=(30, 170), era='1830s', seed=seed + 2, name='troy', snow=True, sink=1.0)
     W.snowfall(T, S.t0, S.t1, (-4.0, 4.0, 0.0, 7.0), z=(-1.0, 4.5), n=160, seed=seed)
 
 
@@ -704,10 +707,13 @@ def art_studio(T, S, seed=7, canvas=None, warm=True):
 
 def road(T, seed=4, near=True):
     """A sunny country road along X at y = 0: rail fences, maples, the woods beyond (December: bare-ish and frosty)."""
-    W.day(T, seed=seed)
+    W.day(T, seed=seed, backdrop='hills')
     K.hills(600, 60, 20, 0.012, (200, 210, 190), (160, 176, 150), center=(0, 20), seed=seed)
     T.ground(300, (200, 208, 190), (176, 188, 166), tex='ground', scale=0.15, z=-0.02)
-    W.far(T, seed, False, town_yaw=None, woods=140)
+    W.far(T, seed, False, town_yaw=None, woods=140, foliage=((128, 104, 80), (150, 118, 84), (70, 100, 70), (110, 96, 84)))
+    # December farms over the frosty fields, a church down the road, and something flying over for every decade
+    W.village_round(T, (0, 10), 40, seed=seed, style='colonial', end=(0, 60), woods=False, life_era='1940s',
+                    clear=lambda x, y: abs(y) < 22 and abs(x) < 46)
     W.country_road(T, y=0.0, width=3.6, length=90, seed=seed)
     for y in ((-2.5, 2.5) if near else (2.5,)):
         K.fence((-40, y, 0), (40, y, 0), n=50, color=(150, 120, 90))
@@ -885,6 +891,10 @@ def s_reindeer(T, S):
               color=rnd.choice(((150, 80, 60), (120, 90, 70), (170, 110, 80))), seed=k)
     for k in range(12):
         K.tree((rnd.uniform(-24, 24), rnd.uniform(14, 44), 0), s=rnd.uniform(1.2, 1.8), kind='pine', color=(40, 90, 60), seed=40 + k, snow=True)
+    # the sleeping town under the moon: snowy roofs and steeples, windows lit, smoke from the chimneys
+    W.V.skyline(center=(0, 8), arc=(-75, 75), radius=(40, 180), era='1830s', seed=12, name='nighttown', snow=True, sink=1.0)
+    W.V.homes([(x, y) for x, y in ((-30, 30), (-22, 44), (26, 36), (34, 26), (-38, 20), (16, 50), (-8, 52), (40, 46))],
+              style='snowy', seed=5, name='snowhomes')
     te = at(S, 'eight', S.t0 + 1.0)
     team = T._link(bpy.data.objects.new('team', None))
     sleigh(T, team)
@@ -1027,7 +1037,7 @@ def s_1931(T, S):
     """Then, in 1931, — a snowy 1930s main street: a sedan rolls toward us and a giant red 1931 crashes down in the
     middle of the road; the camera shakes."""
     W.snow_street(T, seed=7, length=34, signpost=False, shops=['RADIO', 'DINER', 'BAKERY', 'HARDWARE', 'CINEMA', 'DRUGS', 'BOOKS', 'HATS'],
-                  end_sign='MAIN STREET')
+                  end_sign='MAIN STREET', town='1920s')
     ty = at(S, '1931,', S.t0 + 0.6)
     car = K.car((-1.3, 22.0, 0), color=(40, 70, 110), yaw=0.0)
     K.drive(car, S.t0, S.t1 + 0.4, (-1.3, 22.0, 0), (-1.3, 9.5, 0))
