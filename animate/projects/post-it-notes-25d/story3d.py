@@ -147,8 +147,8 @@ def s_desks(T, S):
     for i, (x, y) in enumerate(((-3.0, 0.8), (1.5, 3.4))):
         a = T.Actor(f'worker{i}', FOLK(i + 2), at=(x, y, 0), face=1 if i else -1)
         a.pose(S.t0, 'hold').hold(S.t0, 'pad').mood(S.t0, 'happy')
-    cam = T.Cam(lens=20, fstop=8, dof=False)
-    cam.key(S.t0, (5.5, -2.5, 4.8), (0, 4.5, 0.6)).key(S.t1, (4.4, -2.2, 2.9), (-0.5, 4.2, 0.9))
+    cam = T.Cam(lens=18, fstop=8, dof=False)
+    cam.key(S.t0, (6.2, -3.2, 3.0), (0, 4.5, 0.4)).key(S.t1, (4.8, -2.6, 2.2), (-0.5, 4.2, 0.8))
 
 
 def s_everywhere(T, S):
@@ -217,12 +217,13 @@ def s_opposite(T, S):
 def s_weak(T, S):
     """A glue so weak — over his shoulder: one yellow note on the black bench; focus pulls from him to it."""
     W.lab(T, seed=2)
-    T.Actor('spencerback', SPENCER, at=(-0.35, 2.15, 0), back=True)
+    eye, at = (-0.55, 1.2, 1.8), (0.25, 2.95, 0.98)
+    back = W.ots(T, 'spencerback', SPENCER, eye, at, side=-1)
     W.notes([(0.25, 2.95, 0.952)], 0.12, 'XY', 'onenote', seed=4, curl=0.1)
     W.glue_bottle((0.6, 3.1, 0.95), s=1.0, label='ADHESIVE')
     cam = T.Cam(lens=40, fstop=1.4)
-    cam.key(S.t0, (-0.7, 1.25, 1.75), (0.25, 2.95, 0.98)).key(S.t1, (-0.6, 1.45, 1.7), (0.25, 2.95, 0.98))
-    cam.focus(S.t0, (-0.35, 2.15, 1.75)).focus(S.t0 + 0.45, (0.25, 2.95, 0.96))
+    cam.key(S.t0, eye, at).key(S.t1, (-0.45, 1.4, 1.75), at)
+    cam.focus(S.t0, tuple(back.root.location)[:2] + (1.9,)).focus(S.t0 + 0.45, (0.25, 2.95, 0.96))
 
 
 def s_peel(T, S):
@@ -316,10 +317,11 @@ def s_whatif(T, S):
     K.desk_lamp((0.7, 4.6, 1.05))
     hymnal(T, (0.0, 4.3, 1.06), yaw=0.1)
     W.pad((-0.45, 4.25, 1.06), YEL, name='artpad')
-    T.Actor('artback', ART, at=(-0.45, 3.2, 0), back=True)
+    eye, at = (-0.55, 2.3, 1.85), (0.0, 4.3, 1.1)
+    back = W.ots(T, 'artback', ART, eye, at, side=-1)
     cam = T.Cam(lens=35, fstop=1.6)
-    cam.key(S.t0, (-0.85, 2.35, 1.9), (0.0, 4.3, 1.1)).key(S.t1, (-0.75, 2.6, 1.8), (0.0, 4.3, 1.1))
-    cam.focus(S.t0, (-0.45, 3.2, 1.9)).focus(S.t0 + 0.5, (0.0, 4.3, 1.08))
+    cam.key(S.t0, eye, at).key(S.t1, (-0.45, 2.55, 1.8), at)
+    cam.focus(S.t0, tuple(back.root.location)[:2] + (1.9,)).focus(S.t0 + 0.5, (0.0, 4.3, 1.08))
 
 
 def s_stick(T, S):
@@ -360,7 +362,11 @@ def s_press(T, S):
         W.pad((-0.75 + (i % 5) * 0.37, 2.65 + (i // 5) * 0.3, 0.88), W.NOTE_COLORS[i % 7], yaw=(i % 3 - 1) * 0.2, name=f'spad{i}')
     sl = T.Actor('seller', SELLER, at=(0.9, 3.6, 0), face=-1)
     sl.pose(S.t0, 'present').mood(S.t0, 'happy')
-    K.frame_through((0, -0.6, 0), w=6.0, h=3.4, hole=(2.4, 1.6), sill=0.9, color=(60, 90, 70), wall=(232, 226, 210))
+    front = W.shared('shopfront', (150, 50, 44), rough=0.7, tex='siding', color2=(120, 40, 36), scale=10)
+    K.frame_through((0, -0.6, 0.9), w=6.0, h=3.4, hole=(2.4, 1.6), sill=0.9, color=(240, 232, 210), wall=front)
+    T.picture('fascia', paint2d.sign("PRESS 'N PEEL  NEW FROM 3M", 1600, 240, bg=(255, 212, 59), fg=(30, 30, 40), border=(30, 30, 40)),
+              2.8, 0.42, loc=(0, -0.69, 2.85))
+    K.sidewalk(-4, 4, -5.5, -0.65)
     cam = T.Cam(lens=28, fstop=3.2)
     cam.key(S.t0, (0.1, -3.4, 1.6), (0, 3.0, 1.3)).key(S.t1, (0.05, -2.2, 1.55), (0, 3.0, 1.35))
 
@@ -382,12 +388,12 @@ def s_flops(T, S):
 def s_quit(T, S):
     """But 3M doesn't quit — worm's-eye arc round Spencer and Art, arms folded, in the lab."""
     W.lab(T, seed=2)
-    s = T.Actor('spencer', SPENCER, at=(-0.5, 3.7, 0), face=1)
-    a = T.Actor('art', ART, at=(0.5, 3.7, 0), face=-1)
+    s = T.Actor('spencer', SPENCER, at=(-0.5, 1.9, 0), face=1)
+    a = T.Actor('art', ART, at=(0.5, 1.9, 0), face=-1)
     for x in (s, a):
         x.pose(S.t0, 'fold').mood(S.t0, 'determined').react(S.at('quit'), 'nod')
     cam = T.Cam(lens=18, fstop=4)
-    cam.key(S.t0, (-1.6, 1.6, 0.4), (0, 3.7, 1.8)).key(S.t1, (1.4, 1.6, 0.45), (0, 3.7, 1.85))
+    cam.key(S.t0, (-1.5, -0.1, 0.4), (0, 1.9, 1.75)).key(S.t1, (1.4, -0.1, 0.45), (0, 1.9, 1.8))
 
 
 def s_boise(T, S):
@@ -413,12 +419,12 @@ def s_samples(T, S):
     W.carton_stack((-1.0, 5.0, 0), 2, 1, 2, seed=3, labels=('POST-IT',))
     m = T.Actor('rep', ART, at=(-0.4, 5.6, 0), face=-1)
     m.pose(S.t0, 'hold').hold(S.t0, 'pad').mood(S.t0, 'happy').react(S.at('free'), 'nod')
-    T.Actor('womanback', FOLK(3), at=(0.6, 4.0, 0), back=True)
+    W.ots(T, 'womanback', FOLK(3), (0.9, 2.5, 1.8), (-0.3, 5.7, 1.5), side=1, dist=1.6, off=0.66, h=2.0)
     for i, (x, y) in enumerate(((1.6, 6.2), (2.4, 7.0))):
         a = T.Actor(f'queue{i}', FOLK(i), at=(x, y, 0), face=-1)
         a.pose(S.t0, 'beg').mood(S.t0, 'wow')
     cam = T.Cam(lens=32, fstop=2.0)
-    cam.key(S.t0, (1.15, 2.6, 1.75), (-0.3, 5.7, 1.5)).key(S.t1, (1.0, 2.95, 1.7), (-0.3, 5.7, 1.55))
+    cam.key(S.t0, (0.9, 2.5, 1.8), (-0.3, 5.7, 1.5)).key(S.t1, (1.05, 2.4, 1.78), (-0.3, 5.7, 1.55))
 
 
 def s_love(T, S):
@@ -442,8 +448,8 @@ def s_stores(T, S):
     T.lamp((0, 4, 3.5), 500, (250, 250, 255), 6.0, kind='AREA')
     T.lamp((0, 12, 3.5), 500, (250, 250, 255), 6.0, kind='AREA')
     for k in range(4):
-        W.pad_shelf(T, (-1.6, 1.4 + k * 2.6, 0), w=2.5, yaw=math.radians(-90), seed=k + 1, label='POST-IT NOTES' if k % 2 == 0 else None)
-        W.pad_shelf(T, (1.6, 1.4 + k * 2.6, 0), w=2.5, yaw=math.radians(90), seed=k + 5, label=None if k % 2 == 0 else 'POST-IT NOTES')
+        pad_shelf(T, (-1.6, 1.4 + k * 2.6, 0), w=2.5, yaw=math.radians(-90), seed=k + 1, label='POST-IT NOTES' if k % 2 == 0 else None)
+        pad_shelf(T, (1.6, 1.4 + k * 2.6, 0), w=2.5, yaw=math.radians(90), seed=k + 5, label=None if k % 2 == 0 else 'POST-IT NOTES')
     T.picture('sign1980', paint2d.sign('NEW!  POST-IT NOTES  1980', 1600, 300, bg=(196, 55, 31), fg=(255, 245, 225), border=(255, 245, 225)), 2.6, 0.5,
               loc=(0, 11.8, 2.9))
     sh = T.Actor('shopper', FOLK(2), at=(0.4, 6.5, 0), face=1)

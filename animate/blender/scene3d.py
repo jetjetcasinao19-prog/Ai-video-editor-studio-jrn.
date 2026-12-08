@@ -861,7 +861,10 @@ def lab(T, seed=1, year='1968', door='ADHESIVES LAB', lamp=True):
                  floor=((190, 192, 188), (110, 116, 120)), floor_tex='checker', tiles=1.2)
     soft_light(T, 6, 3.4, warm=(240, 245, 255), fill=1.0 if lamp else 0.6)
     T.lamp((0, 3.0, 3.3), 220, (240, 248, 255), 3.0, kind='AREA')
-    T.prop('benchbody', T._box((5.2, 0.8, 0.9), off=(0, 0, 0.45), bevel=0.01), (205, 200, 185), loc=(0, 3.0, 0), ol=0.012, tex='wood', scale=6)
+    T.prop('benchbody', T._box((5.2, 0.8, 0.9), off=(0, 0, 0.45), bevel=0.01), (150, 168, 162), loc=(0, 3.0, 0), ol=0.012, rough=0.5)
+    for x in (-1.95, -0.65, 0.65, 1.95):  # cupboard doors and handles on the bench front
+        T.prop('benchdoor', T._box((1.2, 0.02, 0.72)), (164, 182, 176), loc=(x, 2.59, 0.45), ol=0.006, rough=0.5)
+        T.prop('benchknob', T._box((0.1, 0.03, 0.02)), (60, 64, 70), loc=(x, 2.57, 0.72), ol=0.002)
     T.prop('benchtop', T._box((5.4, 0.92, 0.05), off=(0, 0, 0.925)), (34, 36, 38), loc=(0, 3.0, 0), ol=0.008, rough=0.25)
     rnd = random.Random(seed)
     liquids = ((90, 200, 120), (250, 200, 60), (120, 170, 240), (240, 110, 120), (200, 140, 230))
@@ -1408,3 +1411,15 @@ def hortus(T, seed=1, sign='HORTUS BOTANICUS  LEIDEN  1593'):
         K.tree((x, 7.4, 0), s=1.1, seed=int(x + 9))
     T.prop('trowel', T._box((0.05, 0.14, 0.01)), (170, 170, 175), loc=(0.6, 0.1, 0.2), ol=0.002)
     K.motes((-4, 4, 0, 6, 0.4, 2.6), n=30, seed=seed)
+
+
+def ots(T, name, who, eye, target, side=1, dist=1.15, off=0.42, h=2.2):
+    """The blurred back-of-head foreground of an over-the-shoulder shot, placed from the camera: `dist` metres
+    along the eye → target line and `off` metres to its right (side=1) or left (side=-1), so the head sits on
+    one side of the frame and never covers what the shot is looking at."""
+    ex, ey = eye[0], eye[1]
+    dx, dy = target[0] - ex, target[1] - ey
+    n = math.hypot(dx, dy) or 1.0
+    dx, dy = dx / n, dy / n
+    px, py = dy * side, -dx * side
+    return T.Actor(name, who, at=(ex + dx * dist + px * off, ey + dy * dist + py * off, 0), back=True, h=h)

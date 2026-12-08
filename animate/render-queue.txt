@@ -1,8 +1,2 @@
-# Cloud render queue for the real-3D shorts (animate/blender).
-# Each line is a project folder in animate/projects/. When this file changes in a push,
-# GitHub Actions renders every listed project in 60 pieces, 20 machines at a time
-# (.github/workflows/render-3d.yml). The MP4 is kept with the run for 30 days:
-# Actions tab → Render 3D shorts → the run → Artifacts → video--<project> (a zip).
-# Lines starting with # are skipped. Change the number below to start a new render of the same list.
-# run 5 (bubble wrap 2.5D: Rick camera grammar + loop)
-bubble-wrap-25d
+# run 6 (Post-it notes 2.5D: Rick camera grammar + loop)
+post-it-notes-25d

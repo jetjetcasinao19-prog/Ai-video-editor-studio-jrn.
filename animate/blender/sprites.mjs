@@ -38,7 +38,25 @@ function check(c, amount = '$105.00', from = 'SOCIAL SECURITY') {
 }
 const mirrored = c => { const m = c.getTransform(); return m.a * m.d - m.b * m.c < 0; };
 const unmirror = (c, cx) => { if (mirrored(c)) { c.translate(cx, 0); c.scale(-1, 1); c.translate(-cx, 0); } };
+function tulipShape(c, x, y, s, col, o = {}) { // a 2D tulip: stem, two leaves, a three-pointed cup (o.stripes, o.droop)
+  c.save(); c.translate(x, y); c.lineJoin = 'round'; c.lineCap = 'round';
+  c.strokeStyle = o.stem || '#2a8a5a'; c.lineWidth = s * 0.07; c.beginPath(); c.moveTo(0, s * 0.95); c.quadraticCurveTo(s * 0.06, s * 0.5, 0, s * 0.1); c.stroke();
+  c.fillStyle = o.leaf || '#2f7a6a'; for (const d of [-1, 1]) { c.beginPath(); c.moveTo(0, s * 0.9); c.quadraticCurveTo(d * s * 0.55, s * 0.6, d * s * 0.42, s * 0.18); c.quadraticCurveTo(d * s * 0.18, s * 0.5, 0, s * 0.9); c.fill(); c.strokeStyle = INK; c.lineWidth = 3; c.stroke(); }
+  c.rotate(o.droop || 0);
+  c.beginPath(); c.moveTo(-s * 0.32, -s * 0.28); c.lineTo(-s * 0.16, -s * 0.06); c.lineTo(0, -s * 0.4); c.lineTo(s * 0.16, -s * 0.06); c.lineTo(s * 0.32, -s * 0.28); c.quadraticCurveTo(s * 0.36, s * 0.16, 0, s * 0.16); c.quadraticCurveTo(-s * 0.36, s * 0.16, -s * 0.32, -s * 0.28);
+  c.fillStyle = col; c.fill(); if (o.stripes) { c.save(); c.clip(); c.strokeStyle = o.stripes; c.lineWidth = s * 0.05; for (let i = -3; i <= 3; i++) { c.beginPath(); c.moveTo(i * s * 0.1, s * 0.2); c.quadraticCurveTo(i * s * 0.13, -s * 0.1, i * s * 0.08, -s * 0.45); c.stroke(); } c.restore(); }
+  c.strokeStyle = INK; c.lineWidth = 3; c.stroke(); c.restore();
+}
+const tulipProp = (col, o = {}) => c => { c.save(); c.rotate(0.12); tulipShape(c, 0, -66, 96, col, o); c.restore(); }; // upright from the hand
 export const PROPS = {
+  tulip: tulipProp('#d8382a'),
+  striped: tulipProp('#d8382a', { stripes: '#f4efe4' }),
+  wilted: tulipProp('#a85a4a', { droop: 1.4, stem: '#7a7a3a', leaf: '#6a6a3a' }),
+  bulb: (c) => { c.save(); c.translate(18, -30); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // a tulip bulb
+    c.fillStyle = '#b07a4a'; c.beginPath(); c.moveTo(0, -30); c.quadraticCurveTo(26, -6, 20, 14); c.quadraticCurveTo(0, 26, -20, 14); c.quadraticCurveTo(-26, -6, 0, -30); c.closePath(); c.fill(); c.stroke();
+    c.strokeStyle = 'rgba(70,40,20,0.55)'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, -26); c.quadraticCurveTo(8, 0, 6, 20); c.stroke(); c.beginPath(); c.moveTo(0, -26); c.quadraticCurveTo(-9, 0, -7, 19); c.stroke();
+    c.strokeStyle = '#e8dcc0'; c.lineWidth = 3; for (const x of [-8, 0, 8]) { c.beginPath(); c.moveTo(x, 20); c.lineTo(x * 1.3, 28); c.stroke(); } c.restore(); },
+
   ...P,
   check: (c, a) => { c.save(); c.rotate(-a + 0.15 + Math.PI / 2); unmirror(c, 50); c.translate(55, -40); c.scale(0.16, 0.16); check(c); c.restore(); },
   leg: (c) => { c.save(); c.translate(20, -20); drumstick(c, 0.28, -0.8); c.restore(); },
