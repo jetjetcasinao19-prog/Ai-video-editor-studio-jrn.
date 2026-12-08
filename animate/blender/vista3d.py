@@ -486,10 +486,11 @@ def skyline(center=(0, 0), arc=(-60, 60), radius=(120, 260), era='1920s', seed=1
     return out
 
 
-def lift_clouds(tops, margin=6.0, cap=75.0, near=45.0):
+def lift_clouds(tops, margin=6.0, cap=75.0, near=90.0):
     """Puffy clouds must not hang in front of a city's roofs: every cloud (a cluster of puffs in T.clouds' ring)
-    whose base is lower than the buildings round it (tops: [(x, y, top)]) is raised to float just over them
-    (never higher than `cap` — real towers may pierce the clouds)."""
+    whose base is lower than the buildings round it (tops: [(x, y, top)], within `near` metres — wide, because a
+    low cloud in front of the far towers reads as smoke) is raised to float just over them (never higher than
+    `cap` — real towers may pierce the clouds)."""
     if not tops:
         return 0
     lifted = 0

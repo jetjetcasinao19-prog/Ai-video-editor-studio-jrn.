@@ -2811,6 +2811,8 @@ class Actor:
             t += rnd.uniform(0.7, 1.1)
             self.tl['gazes'].append([t, 0.0])
             t += rnd.uniform(0.9, 1.6)
+
+    def job(self, f0, f1):
         return dict(name=self.name, who=self.who, frames=[f0, f1], seed=self.seed, face=self.face, res=self.res,
                     **{k: sorted(v, key=lambda x: x[0]) for k, v in self.tl.items()})
 

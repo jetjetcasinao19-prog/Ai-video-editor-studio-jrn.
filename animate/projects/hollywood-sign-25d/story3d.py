@@ -501,7 +501,7 @@ def s_la(T, S):
     """Los Angeles. — a drone sinks down a palm-lined 1920s boulevard; old cars roll; a banner names the city."""
     W.day(T, seed=5)
     W.street(T, signs=('HOTEL', 'DINER', 'BANK', 'CINEMA', 'DRUGS', 'GROCER', 'THEATER', 'TAILOR'), seed=5, length=110)
-    downtown(T, seed=5, near=(50, 230), arc=(-78, 78), keep=lambda x, y: not (abs(x) < 19 and y < 114))  # the city all round the boulevard
+    downtown(T, seed=5, near=(28, 230), arc=(-80, 80), keep=lambda x, y: not (abs(x) < 19 and y < 114))  # the city all round the boulevard, low blocks filling the lots behind the shops
     W.V.aircraft('biplane', (-120, 150, 34), (120, 130, 40), period=14.0, t0=S.t0 - 5.0, seed=5, s=1.2)
     K.flock((-40, 60, 22), (40, 50, 24), n=5, period=8.0, s=2.4, seed=5)
     for y in range(0, 100, 9):
