@@ -527,7 +527,7 @@ SHOTS = [
     shot(7.42, s_cold, trans='cut', sfx=[{'t': 7.5, 'type': 'wind', 'gain': 0.4}, {'t': 8.3, 'type': 'buzz', 'gain': 0.2}]),
     shot(9.50, s_teacher, trans='whip', sfx=[{'t': 9.52, 'type': 'whoosh', 'gain': 0.3}, {'t': 9.6, 'type': 'footsteps', 'gain': 0.35}]),
     shot(10.70, s_naismith, trans='smash', sfx=[{'t': 10.72, 'type': 'hit', 'gain': 0.4}, {'t': 11.1, 'type': 'sparkle', 'gain': 0.25}]),
-    shot(11.94, s_boss, trans='cut', sfx=[{'t': 12.2, 'type': 'room', 'gain': 0.25}, {'t': 12.2, 'type': 'tick', 'gain': 0.25}]),
+    shot(11.94, s_boss, trans='cut', sfx=[{'t': 12.2, 'type': 'tick', 'gain': 0.25}]),
     shot(14.10, s_invent, trans='cut', sfx=[{'t': 14.56, 'type': 'slam', 'gain': 0.5}, {'t': 14.6, 'type': 'paper', 'gain': 0.3}]),
     shot(15.54, s_active, trans='whip', sfx=[{'t': 15.56, 'type': 'whoosh', 'gain': 0.3}, {'t': 16.36, 'type': 'boing', 'gain': 0.35}, {'t': 16.4, 'type': 'cheer', 'gain': 0.3}]),
     shot(17.58, s_funfact, trans='cut', sfx=[{'t': 17.6, 'type': 'ding', 'gain': 0.3}, {'t': 19.5, 'type': 'buzzer', 'gain': 0.3}]),

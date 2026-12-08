@@ -67,15 +67,26 @@ _VIG = {}
 
 
 def grade(im):
-    """The punchy cartoon look: a little more colour and contrast, a soft vignette."""
-    im = ImageEnhance.Color(im).enhance(1.14)
-    im = ImageEnhance.Contrast(im).enhance(1.06)
+    """The reference look (study of two Rick's Clips shorts, Dec 2026): a little more colour and contrast, bloom that
+    makes the sun, lamps, LEDs and chrome glow, cool blue-ish shadows against warm highlights, a soft vignette."""
+    im = ImageEnhance.Color(im).enhance(1.12)
+    im = ImageEnhance.Contrast(im).enhance(1.05)
+    W, H = im.size
     if im.size not in _VIG:
-        W, H = im.size
         yy, xx = np.mgrid[0:H, 0:W]
         r = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2) / 1.414
         _VIG[im.size] = (1 - 0.28 * np.clip((r - 0.45) / 0.55, 0, 1) ** 1.6)[..., None].astype(np.float32)
-    a = np.asarray(im, dtype=np.float32) * _VIG[im.size]
+    a = np.asarray(im, dtype=np.float32)
+    # bloom: only the brightest parts, blurred wide at quarter size and added back
+    hi = np.clip((a - 196.0) / 59.0, 0, 1) ** 1.5 * a
+    small = Image.fromarray(np.clip(hi, 0, 255).astype(np.uint8)).resize((W // 4, H // 4), Image.BILINEAR)
+    glow = np.asarray(small.filter(ImageFilter.GaussianBlur(7)).resize((W, H), Image.BILINEAR), dtype=np.float32)
+    a = a + 0.42 * glow
+    # split tone: shadows lean cool, highlights lean warm
+    lum = (a[..., 0] * 0.299 + a[..., 1] * 0.587 + a[..., 2] * 0.114)[..., None] / 255.0
+    sh, hl = np.clip(1 - lum / 0.45, 0, 1), np.clip((lum - 0.55) / 0.45, 0, 1)
+    a = a + sh * np.array([-5.0, 0.0, 9.0], dtype=np.float32) + hl * np.array([6.0, 3.0, -5.0], dtype=np.float32)
+    a = a * _VIG[im.size]
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 

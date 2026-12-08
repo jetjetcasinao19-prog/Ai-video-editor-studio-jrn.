@@ -218,7 +218,29 @@ const EMO = {
   tired: { lid: 0.6, brow: [0, 0], mouth: 'line' },
   confused: { lid: 0.1, brow: [0.55, -0.25], mouth: 'smirk' },
   think: { lid: 0.3, brow: [0.45, -0.1], mouth: 'line' },
+  // the big cartoon reactions (Dec 2026)
+  starstruck: { lid: 0, brow: [0.7, 0.7], mouth: 'grin', eye: 'star', blush: 0.5 },
+  love: { lid: 0, brow: [0.45, 0.45], tilt: 0.3, mouth: 'smile', eye: 'heart', blush: 0.85 },
+  greedy: { lid: 0, brow: [-0.2, 0.5], mouth: 'grin', eye: 'dollar' },
+  dizzy: { lid: 0, brow: [0.4, -0.2], mouth: 'wobble', eye: 'spiral' },
+  crying: { lid: 0.25, brow: [0.3, 0.3], tilt: 0.7, mouth: 'wail', tears: 1 },
+  shout: { lid: 0, brow: [-0.45, -0.45], mouth: 'shout', eye: 'wide' },
+  proud: { lid: 0, brow: [0.5, 0.5], mouth: 'smirk', eye: 'arc', blush: 0.35 },
+  mischief: { lid: 0.45, brow: [-0.35, 0.45], mouth: 'grin' },
+  disgust: { lid: 0.35, brow: [-0.45, 0.25], mouth: 'wobble', blush: 0.15 },
+  awe: { lid: 0, brow: [0.8, 0.8], mouth: 'o', eye: 'wide', blush: 0.3 },
 };
+function star5(ctx, x, y, R, rr, col) {
+  ctx.beginPath();
+  for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, q = k % 2 ? rr : R; ctx[k ? 'lineTo' : 'moveTo'](x + Math.cos(a) * q, y + Math.sin(a) * q); }
+  ctx.closePath(); fs(ctx, col, 2.4);
+}
+function heart(ctx, x, y, s, col) {
+  ctx.beginPath(); ctx.moveTo(x, y + s * 0.9);
+  ctx.bezierCurveTo(x - s * 1.4, y - s * 0.1, x - s * 0.7, y - s * 1.1, x, y - s * 0.35);
+  ctx.bezierCurveTo(x + s * 0.7, y - s * 1.1, x + s * 1.4, y - s * 0.1, x, y + s * 0.9);
+  ctx.closePath(); fs(ctx, col, 2.4);
+}
 function faceOf(ctx, r, o, em) {
   const E = EMO[em] || EMO.neutral, gaze = (o.gaze || 0) * 3, fx = 7;   // the face turns a little toward where they look
   const lid = o.lids ?? E.lid, blink = o.blink > 0.5;
@@ -227,6 +249,10 @@ function faceOf(ctx, r, o, em) {
     if (blink || E.eye === 'shut') { ctx.beginPath(); ctx.arc(ex, ey + 1, 6, Math.PI * 1.1, Math.PI * 1.9); line(ctx, [], 0); ctx.lineWidth = 3.6; ctx.strokeStyle = INK; ctx.stroke(); return; }
     if (E.eye === 'wide') { ell(ctx, ex, ey, 9, 10.5, 0, '#ffffff', 3); ell(ctx, ex + gaze, ey + 1, 3.2, 3.6, 0, INK, 0); return; }
     if (E.eye === 'arc') { ctx.beginPath(); ctx.arc(ex, ey + 4, 6.5, Math.PI * 1.15, Math.PI * 1.85); ctx.lineWidth = 3.8; ctx.strokeStyle = INK; ctx.lineCap = 'round'; ctx.stroke(); return; }
+    if (E.eye === 'star') { star5(ctx, ex, ey, 11, 4.8, '#ffd23a'); return; }
+    if (E.eye === 'heart') { heart(ctx, ex, ey, 9, '#e8324a'); return; }
+    if (E.eye === 'dollar') { ell(ctx, ex, ey, 9, 10, 0, '#ffffff', 2.6); ctx.save(); ctx.font = 'bold 17px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#1f8a3e'; ctx.fillText('$', ex, ey + 1); ctx.restore(); return; }
+    if (E.eye === 'spiral') { ctx.beginPath(); for (let k = 0; k <= 40; k++) { const a = k * 0.42 + i * Math.PI, q = 0.25 * k; ctx[k ? 'lineTo' : 'moveTo'](ex + Math.cos(a) * q, ey + Math.sin(a) * q); } ctx.lineWidth = 2.6; ctx.strokeStyle = INK; ctx.lineCap = 'round'; ctx.stroke(); return; }
     ell(ctx, ex + gaze, ey, 5.4, 7.4, 0, E.eye === 'red' ? '#d0281c' : INK, 0);
     ell(ctx, ex + gaze + 1.6, ey - 2.6, 1.5, 1.8, 0, '#ffffff', 0); // a tiny highlight
     if (lid > 0.02) { // half-closed: the lid comes down flat (the deadpan look)
@@ -260,11 +286,16 @@ function faceOf(ctx, r, o, em) {
   else if (kind === 'frown') { ctx.beginPath(); ctx.arc(mx, my + 9, 9, 1.2 * Math.PI, 1.8 * Math.PI); ctx.lineWidth = 3.8; ctx.strokeStyle = INK; ctx.stroke(); }
   else if (kind === 'o') ell(ctx, mx, my + 2, 5.5, 7.5, 0, '#5a1a14', 3);
   else if (kind === 'teeth') { path(ctx, [[mx - 11, my - 3], [mx + 11, my - 3], [mx + 9, my + 7], [mx - 9, my + 7]]); fs(ctx, '#ffffff', 3); line(ctx, [[mx - 10, my + 2], [mx + 10, my + 2]], 2); }
+  else if (kind === 'wail') { ctx.beginPath(); ctx.moveTo(mx - 11, my + 8); ctx.quadraticCurveTo(mx, my - 10, mx + 11, my + 8); ctx.quadraticCurveTo(mx, my + 4, mx - 11, my + 8); fs(ctx, '#5a1a14', 3); }
+  else if (kind === 'shout') { ctx.beginPath(); ctx.ellipse(mx, my + 4, 11, 12, 0, 0, TAU); fs(ctx, '#5a1a14', 3); ctx.save(); ctx.clip(); ell(ctx, mx, my + 14, 9, 6, 0, '#e0605a', 0); path(ctx, [[mx - 11, my - 8], [mx + 11, my - 8], [mx + 11, my - 3], [mx - 11, my - 3]]); fs(ctx, '#ffffff', 0); ctx.restore(); }
   else if (kind === 'wobble') { ctx.beginPath(); ctx.moveTo(mx - 9, my + 2); for (let i = 1; i <= 6; i++) ctx.lineTo(mx - 9 + i * 3, my + 2 + (i % 2 ? -2.5 : 2.5)); ctx.lineWidth = 3.2; ctx.strokeStyle = INK; ctx.stroke(); }
   blushSweat(ctx, E, fx);
 }
 function blushSweat(ctx, E, fx) {
   if (E.blush) for (const bx of [fx - 22, fx + 26]) ell(ctx, bx, 12, 7, 4, 0, `rgba(240,110,100,${E.blush * 0.7})`, 0);
+  if (E.tears) for (const tx of [fx - 15, fx + 17]) { // two streams of tears down the cheeks
+    ctx.beginPath(); ctx.moveTo(tx - 3, 2); ctx.quadraticCurveTo(tx - 6, 18, tx - 2, 34); ctx.lineTo(tx + 4, 34); ctx.quadraticCurveTo(tx + 1, 18, tx + 3, 2); ctx.closePath(); fs(ctx, '#8fd0f4', 2);
+  }
   if (E.sweat) { ctx.beginPath(); ctx.moveTo(fx + 40, -26); ctx.quadraticCurveTo(fx + 48, -12, fx + 42, -8); ctx.quadraticCurveTo(fx + 34, -10, fx + 40, -26); fs(ctx, '#9fd6f2', 2.4); }
 }
 

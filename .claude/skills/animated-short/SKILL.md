@@ -200,9 +200,11 @@ node transcribe.mjs projects/<slug>/voice.mp3 projects/<slug> --fix "Mark=Marc"
 **2b. Only a script, no recording?** Save it as `projects/<slug>/script.txt`
 (blank line = paragraph pause, "..." = dramatic pause), then:
 ```bash
-node voice.mjs projects/<slug>/script.txt projects/<slug> --voice af_heart --speed 1.1
+node voice.mjs projects/<slug>/script.txt projects/<slug> --speed 1.1
 ```
-Kokoro voices: `af_heart` (best, warm female), `af_bella`, `am_michael`,
+**The narrator is Kokoro "Michael" (`am_michael`, the default)** — the owner's
+choice (Dec 2026): if the owner sends a voice-over, use their recording; if not,
+always use Michael. Other Kokoro voices: `af_heart`, `af_bella`,
 `am_fenrir`, `bm_george`. Groq voices (after the owner accepts the Orpheus
 terms once at console.groq.com): `daniel`, `troy`, `austin`, `diana`, `hannah`,
 `autumn`. Tell the owner it is an AI voice and that their own recording or

@@ -12,6 +12,7 @@ from mathutils import Vector, noise
 
 import paint2d
 import toon3d as T
+from cars3d import sedan, drive, seat, put_in, car_paint, car_glass, chrome, WHEELS, SEATS  # noqa: F401  (K.sedan, K.drive …)
 
 
 def _grid(w, h, nx, ny, height=None, off=(0, 0, 0), tri=False):
@@ -68,17 +69,63 @@ def ground_z(x, y):
     return max(zs + [0.0])
 
 
-def tree(loc, s=1.0, kind='round', color=(80, 140, 60), seed=0):
+def tree(loc, s=1.0, kind='round', color=(80, 140, 60), seed=0, snow=False):
+    """A cartoon tree: a tapered trunk with a root flare and two or three limbs, and a lumpy crown of clustered
+    leaf puffs, darker underneath and sunlit on top (vertex colours); kind 'pine': stacked jagged tiers."""
     rnd = random.Random(seed)
-    trunk = T.prop('trunk', T._cyl(0.14 * s, 1.6 * s, 10, r2=0.1 * s, off=(0, 0, 0.8 * s)), (110, 75, 45), loc=loc, ol=0.012)
-    c2 = tuple(v * 0.7 for v in color)
+    gz = loc[2] if len(loc) > 2 else 0.0
+    bark = T.paint('bark', (104, 72, 46), rough=0.9, tex='noise', color2=(78, 52, 34), scale=8)
+    trunk = T.prop('trunk', T._cyl(0.16 * s, 2.1 * s, 12, r2=0.09 * s, off=(0, 0, 1.05 * s)), (104, 72, 46), loc=loc, ol=0.012 * s, mat=bark)
+    T.prop('flare', T._cyl(0.28 * s, 0.3 * s, 12, r2=0.15 * s, off=(0, 0, 0.15 * s)), (104, 72, 46), loc=loc, ol=0.01 * s, mat=bark)
+    base = tuple(color)
     if kind == 'pine':
-        for i in range(3):
-            T.prop('pine', T._cyl(1.1 * s * (1 - i * 0.25), 1.6 * s, 10, r2=0.0, off=(0, 0, 1.6 * s + i * 0.9 * s)), color, loc=loc, tex='noise', color2=c2, scale=3, ol=0.02)
-    else:
-        for i in range(3):
-            o = (rnd.uniform(-0.5, 0.5) * s, rnd.uniform(-0.5, 0.5) * s, (2.1 + rnd.uniform(0, 0.8)) * s)
-            T.prop('crown', T._ico(1.0 * s * rnd.uniform(0.8, 1.15), 2, 0.12, seed=rnd.randint(0, 99)), color, loc=(loc[0] + o[0], loc[1] + o[1], loc[2] + o[2]), tex='noise', color2=c2, scale=2.5, ol=0.025)
+        def pine(bm):
+            col = bm.loops.layers.color.new('Col')
+            tiers = rnd.randint(4, 5)
+            for j in range(tiers):
+                k = 1 - j / (tiers + 0.6)
+                r1, z0, dep = 1.35 * s * k, (1.3 + j * 0.78) * s, 1.25 * s
+                g = bmesh.ops.create_cone(bm, cap_ends=True, segments=16, radius1=r1, radius2=0.0, depth=dep)
+                for i, v in enumerate(g['verts']):
+                    if v.co.z < -dep * 0.4:  # a jagged, drooping rim
+                        a = math.atan2(v.co.y, v.co.x)
+                        j2 = 1 + 0.16 * (1 if (int((a + 3.2) / 0.393) % 2) else -1)
+                        v.co.x, v.co.y, v.co.z = v.co.x * j2, v.co.y * j2, v.co.z - 0.12 * s * (j2 > 1)
+                    v.co += Vector((0, 0, z0 + dep / 2))
+                T.paint_verts(bm, g['verts'], lambda v, j=j: tuple(min(255, c * (0.62 + 0.38 * (j / tiers) + (0.3 if snow and v.normal.z > 0.45 else 0)) +
+                                                                       (120 if snow and v.normal.z > 0.45 else 0)) for c in base), col)
+        ob = T.mesh('pine', pine, T.vcol('leafvcol'), loc=loc)
+        T.outline(ob, 0.02 * s)
+        return trunk
+    for k in range(rnd.randint(2, 3)):  # limbs reaching into the crown
+        a = rnd.uniform(0, 2 * math.pi) + k * 2.1
+        T.prop('limb', T._cyl(0.06 * s, 1.1 * s, 8, r2=0.03 * s, off=(0, 0, 0.55 * s)), (104, 72, 46),
+               loc=(loc[0], loc[1], gz + rnd.uniform(1.4, 1.9) * s), rot=(math.sin(a) * 0.8, -math.cos(a) * 0.8, 0), ol=0.008 * s, mat=bark)
+    cz = 3.0 * s
+
+    def crown(bm):
+        col = bm.loops.layers.color.new('Col')
+        n = rnd.randint(8, 12)
+        for i in range(n):
+            th, ph = rnd.uniform(0, 2 * math.pi), rnd.uniform(-0.5, 1.2)
+            d = rnd.uniform(0.4, 1.0)
+            o = Vector((math.cos(th) * math.cos(ph) * 1.15 * d * s, math.sin(th) * math.cos(ph) * 1.15 * d * s, math.sin(ph) * 0.85 * d * s + cz))
+            pr = s * rnd.uniform(0.55, 0.9) * (1.15 if i == 0 else 1.0)
+            if i == 0:
+                o = Vector((0, 0, cz))
+            g = bmesh.ops.create_icosphere(bm, subdivisions=2, radius=pr)
+            tint = rnd.uniform(0.9, 1.1)
+            for v in g['verts']:
+                j = 1 + rnd.uniform(-0.09, 0.09)
+                v.co = v.co * j + o
+            def c_of(v, tint=tint):
+                up = max(-1.0, min(1.0, (v.co.z - cz) / (1.4 * s)))
+                nz = v.normal.z
+                f = (0.66 + 0.26 * up + 0.16 * nz) * tint
+                return tuple(min(255, c * f + (14 if nz > 0.6 else 0)) for c in base)
+            T.paint_verts(bm, g['verts'], c_of, col)
+    ob = T.mesh('crown', crown, T.vcol('leafvcol'), loc=loc)
+    T.outline(ob, 0.022 * s)
     return trunk
 
 
@@ -579,34 +626,166 @@ def town(yaw=0.0, radius=150, spread=30, n=16, seed=1, steeple=True, silo=True):
         T.mesh('elevator', T._box((4, 4, 30), off=(-4.5, 0, 15)), sm, loc=tuple(p), rot=(0, 0, rot), smooth=False)
 
 
-def farmhouse(loc, yaw=0.0, color=(245, 240, 228), roof=(90, 70, 65), seed=1):
-    """A two-storey farmhouse with a pitched roof, a porch and a chimney."""
-    root = T._link(bpy.data.objects.new('farmhouse', None))
-    root.location = (loc[0], loc[1], ground_z(loc[0], loc[1]) - 0.2)
-    root.rotation_euler = (0, 0, yaw)
-    wm = T.paint('fhwall', color, rough=0.85, tex='siding', color2=tuple(v * 0.9 for v in color), scale=5)
-    T.outline(T.mesh('fhbody', T._box((7, 6, 5), off=(0, 0, 2.5)), wm, parent=root, smooth=False), 0.025)
-    rm = T.paint('fhroof', roof, rough=0.85, tex='shingles', color2=tuple(v * 0.82 for v in roof), scale=4)
+def _window_unit(root, x, z, y, w=0.9, h=1.25, shutters=(46, 84, 62), box=False, rnd=None, tag='w', lite=False):
+    """A detailed sash window on a wall whose face is at y (facing -Y): white casing with a crown and sill, light
+    sky-tinted glass with two glints, a cross of muntins, lace curtains, louvred shutters, an optional flower box."""
+    rnd = rnd or random.Random(int(x * 10 + z * 7))
+    trim = T.paint('wtrim', (250, 249, 244), rough=0.6)
+    glass = T.paint('wglass', (150, 182, 208), rough=0.04, spec=0.95)
+    glint = T.flat('wglint', (236, 246, 255), 0.55)
+    lace = T.paint('wlace', (246, 244, 236), rough=0.95)
+    T.mesh(tag + 'glass', T._box((w, 0.04, h), off=(x, y - 0.02, z)), glass, parent=root, smooth=False)
+    for k, (dx, ww) in enumerate(((-0.12, 0.09), (0.12, 0.04)) if not lite else ()):  # two slanted glints across the upper pane
+        T.mesh(tag + 'glint', T._box((ww, 0.01, h * 0.42), off=(0, 0, 0)), glint, loc=(x + dx - w * 0.12, y - 0.045, z + h * 0.2),
+               rot=(0, math.radians(-32), 0), parent=root, smooth=False)
+    for side in ((-1, 1) if not lite else ()):
+        T.mesh(tag + 'lace', T._box((w * 0.26, 0.015, h * 0.9), off=(x + side * w * 0.36, y + 0.01, z)), lace, parent=root, smooth=False)
+    case = T.mesh(tag + 'case', T._box((w + 0.22, 0.08, h + 0.22), off=(x, y - 0.03, z)), trim, parent=root, smooth=False)
+    T.outline(case, 0.012)
+    T.mesh(tag + 'inner', T._box((w, 0.1, h), off=(x, y - 0.03, z)), glass, parent=root, smooth=False)
+    T.mesh(tag + 'mv', T._box((0.045, 0.1, h), off=(x, y - 0.06, z)), trim, parent=root, smooth=False)
+    T.mesh(tag + 'mh', T._box((w, 0.1, 0.06), off=(x, y - 0.06, z)), trim, parent=root, smooth=False)
+    T.prop(tag + 'crown', T._box((w + 0.42, 0.2, 0.12), off=(x, y - 0.08, z + h / 2 + 0.17), bevel=0.02), (250, 249, 244), parent=root, ol=0.01, mat=trim)
+    T.prop(tag + 'sill', T._box((w + 0.36, 0.24, 0.07), off=(x, y - 0.1, z - h / 2 - 0.14), bevel=0.015), (250, 249, 244), parent=root, ol=0.008, mat=trim)
+    if shutters:
+        sm = T.paint('shutter%d%d%d' % shutters, shutters, rough=0.55)
+        dark = T.paint('shutterln%d%d%d' % shutters, tuple(int(v * 0.6) for v in shutters), rough=0.6)
+        for side in (-1, 1):
+            sx = x + side * (w / 2 + 0.11 + 0.21)
+            T.prop(tag + 'shutter', T._box((0.4, 0.05, h + 0.18), off=(sx, y - 0.04, z), bevel=0.01), shutters, parent=root, ol=0.01, mat=sm)
+            for k in range(7 if not lite else 0):
+                T.mesh(tag + 'louvre', T._box((0.32, 0.02, 0.025), off=(sx, y - 0.07, z - h * 0.4 + k * h * 0.133)), dark, parent=root, smooth=False)
+    if box and not lite:
+        fb = T.paint('fhbox', (250, 249, 244), rough=0.7)
+        T.prop(tag + 'fbox', T._box((w + 0.3, 0.26, 0.22), off=(x, y - 0.24, z - h / 2 - 0.3), bevel=0.02), (250, 249, 244), parent=root, ol=0.008, mat=fb)
+        leaf = T.paint('fhleaf', (64, 128, 52), rough=0.8)
+        blooms = [T.paint('fhbloom%d' % i, c, rough=0.6) for i, c in enumerate(((222, 40, 52), (246, 90, 120), (250, 246, 240)))]
+        for k in range(12):
+            px, py = x + rnd.uniform(-w / 2, w / 2), y - 0.24 + rnd.uniform(-0.08, 0.06)
+            T.mesh(tag + 'fl', T._ico(rnd.uniform(0.07, 0.1), 1, 0.25, seed=k), leaf, loc=(px, py, z - h / 2 - 0.16), parent=root)
+            T.mesh(tag + 'fb', T._ico(rnd.uniform(0.045, 0.06), 1, 0.1, seed=k), blooms[k % 3], loc=(px, py - 0.05, z - h / 2 - 0.08 + rnd.uniform(0, 0.06)), parent=root)
 
-    def gable(bm):
-        vs = [bm.verts.new(v) for v in ((-3.8, -3.4, 5), (3.8, -3.4, 5), (3.8, 3.4, 5), (-3.8, 3.4, 5), (-3.8, 0, 7.4), (3.8, 0, 7.4))]
-        for f in ((0, 1, 5, 4), (3, 4, 5, 2), (0, 4, 3), (1, 2, 5)):
-            bm.faces.new([vs[k] for k in f])
-    T.outline(T.mesh('fhroof', gable, rm, parent=root, smooth=False), 0.025)
-    glass = T.paint('fhglass', (45, 60, 85), rough=0.08, spec=0.9)
-    trim = T.paint('fhtrim', (250, 250, 245), rough=0.7)
-    for x in (-2.2, 0, 2.2):
-        for z in (1.6, 3.8):
-            if x == 0 and z < 2:
-                T.mesh('fhdoor', T._box((1.0, 0.08, 2.1), off=(0, -3.02, 1.05)), T.paint('fhdoorm', (140, 50, 40), rough=0.7), parent=root, smooth=False)
-                continue
-            T.mesh('fhwin', T._box((0.9, 0.06, 1.2), off=(x, -3.02, z)), glass, parent=root, smooth=False)
-            T.mesh('fhwinf', T._box((1.1, 0.05, 1.4), off=(x, -3.0, z)), trim, parent=root, smooth=False)
-    T.prop('fhporch', T._box((7.4, 2.0, 0.12), off=(0, -1.0, 2.6)), roof, loc=(0, -3, 0), rot=(math.radians(-10), 0, 0), parent=root, ol=0.015)
-    for x in (-3.4, 3.4):
-        T.prop('fhpost', T._box((0.12, 0.12, 2.6), off=(0, 0, 1.3)), (250, 250, 245), loc=(x, -4.9, 0), parent=root, ol=0.006)
-    T.outline(T.mesh('fhchim', T._box((0.6, 0.6, 2.0), off=(2.2, 1.2, 7.0)), T.paint('fhbrick', (150, 70, 55), rough=0.9, tex='brick', color2=(125, 58, 45)),
-                     parent=root, smooth=False), 0.01)
+
+def farmhouse(loc, yaw=0.0, color=(245, 240, 228), roof=(90, 70, 65), seed=1, shutters=(46, 84, 62), door=(150, 42, 36),
+              smoke=False, chair=True, porch=2.0, detail=True):
+    """A two-storey New England farmhouse, front wall at loc.y - 3 facing -Y: a fieldstone foundation, clapboard walls
+    with corner boards and a frieze, a thick gabled roof with deep eaves, fascia, rake boards and gutters; six sash
+    windows with crowns, sills, muntins, lace and louvred shutters (flower boxes downstairs); a four-panel door with a
+    transom and lamps; a raised porch with turned columns, railings, steps, a lattice skirt and a rocking chair; a
+    brick chimney with a cap. porch: its depth in metres (the steps add 0.9). detail=False: a lighter build for the
+    distance (no louvres, lace, glints, flower boxes, balusters or porch furniture)."""
+    rnd = random.Random(seed)
+    lite = not detail
+    root = T._link(bpy.data.objects.new('farmhouse', None))
+    root.location = (loc[0], loc[1], ground_z(loc[0], loc[1]) - 0.05)
+    root.rotation_euler = (0, 0, yaw)
+    W, D, H0, H = 7.0, 6.0, 0.6, 5.2  # width, depth, top of the foundation, top of the walls
+    white = T.paint('fhtrim', (250, 249, 244), rough=0.6)
+    stone = T.paint('fhstone', (150, 146, 138), rough=0.95, tex='brick', color2=(118, 114, 108), scale=3.0)
+    T.outline(T.mesh('fhfound', T._box((W + 0.24, D + 0.24, H0), off=(0, 0, H0 / 2)), stone, parent=root, smooth=False), 0.02)
+    wm = T.paint('fhwall', color, rough=0.85, tex='siding', color2=tuple(v * 0.88 for v in color), scale=7)
+    T.outline(T.mesh('fhbody', T._box((W, D, H - H0), off=(0, 0, (H + H0) / 2)), wm, parent=root, smooth=False), 0.025)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            T.mesh('fhcorner', T._box((0.2, 0.2, H - H0), off=(sx * W / 2, sy * D / 2, (H + H0) / 2)), white, parent=root, smooth=False)
+    T.mesh('fhfrieze', T._box((W + 0.06, D + 0.06, 0.32), off=(0, 0, H - 0.16)), white, parent=root, smooth=False)
+    T.mesh('fhbelt', T._box((W + 0.06, D + 0.06, 0.1), off=(0, 0, 2.95)), white, parent=root, smooth=False)
+    T.mesh('fhwater', T._box((W + 0.1, D + 0.1, 0.1), off=(0, 0, H0 + 0.02)), white, parent=root, smooth=False)
+    # the roof: two thick slabs with deep eaves, gable walls, rake boards, fascia and gutters
+    rise, run, ov = 2.5, D / 2, 0.55
+    a = math.atan2(rise, run)
+    L = math.hypot(run, rise) + ov / math.cos(a) + 0.1
+    rm = T.paint('fhroof', roof, rough=0.85, tex='shingles', color2=tuple(v * 0.8 for v in roof), scale=5)
+    for sy in (-1, 1):
+        cy = sy * (L / 2 - 0.1) * math.cos(a)
+        cz = H + rise - (L / 2 - 0.1) * math.sin(a) + 0.12
+        T.outline(T.mesh('fhslab', T._box((W + 0.9, L, 0.2)), rm, loc=(0, cy, cz), rot=(-sy * a, 0, 0), parent=root, smooth=False), 0.025)
+        ey, ez = sy * (run + ov), H + rise - (run + ov) * math.tan(a) + 0.02
+        T.mesh('fhfascia', T._box((W + 0.92, 0.06, 0.26), off=(0, ey, ez)), white, parent=root, smooth=False)
+        T.mesh('fhgutter', T._cyl(0.08, W + 0.9, 12, axis='X', off=(0, ey + sy * 0.08, ez - 0.08)), T.paint('fhgut', (236, 236, 232), rough=0.4), parent=root)
+
+    def gable(bm, sx):
+        x = sx * W / 2
+        vs = [bm.verts.new(v) for v in ((x, -D / 2, H), (x, D / 2, H), (x, 0, H + rise))]
+        bm.faces.new(vs if sx > 0 else vs[::-1])
+    for sx in (-1, 1):
+        T.mesh('fhgable', lambda bm, sx=sx: gable(bm, sx), wm, parent=root, smooth=False)
+        for sy in (-1, 1):
+            T.mesh('fhrake', T._box((0.12, L, 0.22)), white, loc=(sx * (W / 2 + 0.42), sy * (L / 2 - 0.1) * math.cos(a), H + rise - (L / 2 - 0.1) * math.sin(a) + 0.02),
+                   rot=(-sy * a, 0, 0), parent=root, smooth=False)
+    # a round attic window on each gable end
+    for sx in (-1, 1):
+        T.mesh('fhoculus', T._cyl(0.32, 0.08, 24, axis='X', off=(sx * (W / 2 + 0.02), 0, H + 1.0)), white, parent=root)
+        T.mesh('fhoculusg', T._cyl(0.24, 0.1, 24, axis='X', off=(sx * (W / 2 + 0.03), 0, H + 1.0)), T.paint('wglass', (150, 182, 208), rough=0.04, spec=0.95), parent=root)
+    # windows: three upstairs, two downstairs beside the door
+    fy = -D / 2
+    for x in (-2.3, 0, 2.3):
+        _window_unit(root, x, 3.95, fy, 0.9, 1.25, shutters, box=False, rnd=rnd, tag='up', lite=lite)
+    for x in (-2.3, 2.3):
+        _window_unit(root, x, 1.75, fy, 0.95, 1.35, shutters, box=True, rnd=rnd, tag='dn', lite=lite)
+    for x in (-1.6, 1.6):  # side windows
+        for sx in (-1, 1):
+            g = T.mesh('sidewin', T._box((0.04, 0.9, 1.2), off=(sx * (W / 2 + 0.01), x, 3.95)), T.paint('wglass', (150, 182, 208), rough=0.04, spec=0.95), parent=root, smooth=False)
+            T.mesh('sidecase', T._box((0.06, 1.1, 1.4), off=(sx * (W / 2 + 0.0), x, 3.95)), white, parent=root, smooth=False)
+            T.mesh('sidewin2', T._box((0.04, 0.9, 1.2), off=(sx * (W / 2 + 0.04), x, 3.95)), T.paint('wglass', (150, 182, 208), rough=0.04, spec=0.95), parent=root, smooth=False)
+    # the front door: casing, a transom, four raised panels, a brass knob, two lamps
+    dm = T.paint('fhdoor', door, rough=0.45)
+    T.outline(T.mesh('fhdoorcase', T._box((1.5, 0.1, 2.85), off=(0, fy - 0.03, H0 + 1.42)), white, parent=root, smooth=False), 0.012)
+    T.mesh('fhdoorleaf', T._box((1.05, 0.1, 2.05), off=(0, fy - 0.05, H0 + 1.03)), dm, parent=root, smooth=False)
+    for px in (-0.24, 0.24):
+        for pz, ph in ((0.55, 0.7), (1.45, 0.75)):
+            T.prop('fhpanel', T._box((0.34, 0.04, ph), off=(px, fy - 0.11, H0 + pz), bevel=0.015), door, parent=root, ol=0.004, mat=dm)
+    T.mesh('fhknob', T._sphere(0.05), T.paint('brass', (222, 182, 70), rough=0.25, spec=0.8), loc=(0.4, fy - 0.15, H0 + 1.0), parent=root)
+    T.mesh('fhtransom', T._box((1.05, 0.06, 0.4), off=(0, fy - 0.06, H0 + 2.38)), T.paint('wglass', (150, 182, 208), rough=0.04, spec=0.95), parent=root, smooth=False)
+    for k in range(4):
+        T.mesh('fhtbar', T._box((0.03, 0.08, 0.4), off=(-0.39 + k * 0.26, fy - 0.08, H0 + 2.38)), white, parent=root, smooth=False)
+    T.prop('fhpedim', T._box((1.75, 0.22, 0.14), off=(0, fy - 0.1, H0 + 2.92), bevel=0.02), (250, 249, 244), parent=root, ol=0.01, mat=white)
+    for sx in (-1, 1):
+        T.prop('fhlampcap', T._cyl(0.1, 0.08, 8, r2=0.03), (40, 40, 42), loc=(sx * 0.98, fy - 0.2, H0 + 2.25), parent=root, ol=0.004)
+        T.mesh('fhlamp', T._cyl(0.075, 0.24, 8), T.flat('fhlampglow', (255, 222, 150), 1.5), loc=(sx * 0.98, fy - 0.2, H0 + 2.06), parent=root)
+    # the porch: raised floor, lattice skirt, steps, turned columns, railings, a low roof with a beam
+    py0, py1, pz = fy, fy - porch, H0 - 0.04
+    wood = T.paint('fhporchfloor', (156, 118, 82), rough=0.8, tex='wood', color2=(130, 96, 64), scale=6)
+    T.outline(T.mesh('fhporchfloor', T._box((W + 0.6, porch, 0.12), off=(0, (py0 + py1) / 2, pz)), wood, parent=root, smooth=False), 0.012)
+    lat = T.paint('fhlattice', (232, 230, 222), rough=0.8, tex='checker', color2=(132, 134, 124), scale=26)
+    T.mesh('fhskirt', T._box((W + 0.56, 0.04, pz - 0.06), off=(0, py1 + 0.02, (pz - 0.06) / 2)), lat, parent=root, smooth=False)
+    stm = T.paint('fhsteps', (236, 232, 222), rough=0.75)
+    for k in range(3):
+        T.outline(T.mesh('fhstep', T._box((1.7, 0.3, 0.06), off=(0, py1 - 0.15 - k * 0.3, pz - 0.18 * (k + 1) + 0.04)), stm, parent=root, smooth=False), 0.006)
+        T.mesh('fhriser', T._box((1.7, 0.04, 0.18), off=(0, py1 - k * 0.3 - 0.02, pz - 0.18 * (k + 1) + 0.1)), white, parent=root, smooth=False)
+    cols = (-3.55, -1.05, 1.05, 3.55)
+    for x in cols:
+        T.prop('fhcol', T._cyl(0.1, 2.5, 16, r2=0.085, off=(0, 0, 1.25)), (250, 249, 244), loc=(x, py1 + 0.15, pz), parent=root, ol=0.008, mat=white)
+        T.prop('fhcolbase', T._box((0.3, 0.3, 0.14), off=(0, 0, 0.07)), (250, 249, 244), loc=(x, py1 + 0.15, pz), parent=root, ol=0.006, mat=white)
+        T.prop('fhcolcap', T._box((0.3, 0.3, 0.12), off=(0, 0, 2.5)), (250, 249, 244), loc=(x, py1 + 0.15, pz), parent=root, ol=0.006, mat=white)
+    for a0, a1 in ((cols[0], cols[1]), (cols[2], cols[3])):
+        mid, span = (a0 + a1) / 2, abs(a1 - a0) - 0.2
+        for zz in (0.12, 0.85):
+            T.mesh('fhrail', T._box((span, 0.08, 0.06), off=(mid, py1 + 0.15, pz + zz)), white, parent=root, smooth=False)
+        n = int(span / 0.17) if detail else 0
+        if not detail:
+            T.mesh('fhrailpanel', T._box((span, 0.04, 0.7), off=(mid, py1 + 0.15, pz + 0.48)), white, parent=root, smooth=False)
+        for k in range(n):
+            T.mesh('fhbal', T._box((0.04, 0.04, 0.72), off=(a0 + 0.1 + (k + 0.5) * span / n, py1 + 0.15, pz + 0.48)), white, parent=root, smooth=False)
+    T.mesh('fhbeam', T._box((W + 0.6, 0.18, 0.26), off=(0, py1 + 0.15, pz + 2.65)), white, parent=root, smooth=False)
+    pa = math.radians(14)
+    T.outline(T.mesh('fhporchroof', T._box((W + 1.0, porch + 0.6, 0.14)), rm, loc=(0, (py0 + py1) / 2 - 0.25, pz + 3.02), rot=(pa, 0, 0), parent=root, smooth=False), 0.02)
+    T.mesh('fhporchfascia', T._box((W + 1.02, 0.06, 0.2), off=(0, py1 - 0.52, pz + 2.72)), white, parent=root, smooth=False)
+    T.mesh('fhporchceil', T._box((W + 0.5, porch, 0.04), off=(0, (py0 + py1) / 2, pz + 2.78)), T.paint('fhceil', (170, 205, 220), rough=0.7), parent=root, smooth=False)
+    if chair and detail:
+        rocking_chair((-2.3, py1 + 0.75, pz + 0.06), yaw=math.radians(-10), color=(250, 249, 244)).parent = root
+        plant((2.6, py1 + 0.5, pz + 0.06), 0.8, seed=seed + 2).parent = root
+    # the chimney: brick with a corbelled band and a cap
+    brick = T.paint('fhbrick', (158, 72, 56), rough=0.9, tex='brick', color2=(126, 56, 44), scale=4)
+    cx, cy = 2.3, 1.1
+    T.outline(T.mesh('fhchim', T._box((0.7, 0.7, 3.2), off=(cx, cy, H + rise + 0.2 - 1.0)), brick, parent=root, smooth=False), 0.012)
+    T.prop('fhchimband', T._box((0.84, 0.84, 0.14), off=(cx, cy, H + rise + 0.62)), (158, 72, 56), parent=root, ol=0.008, mat=brick)
+    T.prop('fhchimcap', T._box((0.9, 0.9, 0.08), off=(cx, cy, H + rise + 0.76)), (90, 86, 82), parent=root, ol=0.008)
+    for k in (-0.15, 0.15):
+        T.prop('fhflue', T._cyl(0.08, 0.3, 10, off=(cx + k, cy, H + rise + 0.92)), (110, 90, 80), parent=root, ol=0.004)
+    if smoke:
+        c_, s_ = math.cos(yaw), math.sin(yaw)
+        smoke_puffs((loc[0] + cx * c_ - cy * s_, loc[1] + cx * s_ + cy * c_, root.location[2] + H + rise + 1.1))
     return root
 
 
@@ -621,25 +800,139 @@ def gas_pump(loc, color=(200, 40, 35), yaw=0.0):
     return root
 
 
-def car(loc, color=(60, 110, 160), yaw=0.0, s=1.0):
-    """A rounded 1930s car (generic, no badge)."""
+def car(loc, color=(60, 110, 160), yaw=0.0, s=1.0, fenders=(28, 28, 32), open_window=None):
+    """A 1930s sedan (generic, no badge), nose toward -Y: a long louvred hood, a tall chrome grille, bucket headlamps,
+    black sweeping fenders over white-wall tyres, running boards, a boxy cabin with framed glass, chrome bumpers and a
+    spare wheel on the back. open_window: 'driver' or 'passenger' leaves that front window wound down."""
     root = T._link(bpy.data.objects.new('car', None))
     root.location = loc
     root.rotation_euler = (0, 0, yaw)
     root.scale = (s, s, s)
-    c2 = tuple(v * 0.8 for v in color)
-    T.prop('carbody', T._box((1.7, 4.0, 0.7), off=(0, 0, 0.75), bevel=0.25), color, parent=root, ol=0.02, rough=0.35)
-    T.prop('cabin', T._sphere(1, (0.8, 1.1, 0.55), off=(0, 0.35, 1.1)), color, parent=root, ol=0.02, rough=0.35)
-    T.mesh('windows', T._sphere(1, (0.82, 0.9, 0.42), off=(0, 0.35, 1.2)), T.paint('cglass', (40, 55, 80), rough=0.05, spec=0.9), parent=root)
-    for x in (-0.85, 0.85):
-        T.prop('fender', T._sphere(1, (0.28, 0.75, 0.32), off=(x, -1.2, 0.55)), c2, parent=root, ol=0.015, rough=0.35)
-        T.prop('fenderb', T._sphere(1, (0.28, 0.75, 0.32), off=(x, 1.25, 0.55)), c2, parent=root, ol=0.015, rough=0.35)
-        for y in (-1.25, 1.25):
-            T.prop('wheel', T._cyl(0.38, 0.25, 24, axis='X', off=(x, y, 0.38)), (25, 25, 28), parent=root, ol=0.012, rough=0.6)
-            T.mesh('hub', T._cyl(0.15, 0.27, 16, axis='X', off=(x, y, 0.38)), T.paint('chrome', (220, 220, 225), rough=0.2), parent=root)
+    body = car_paint('vint%d%d%d' % color, color, rough=0.28, metal=0.15)
+    fend = car_paint('vfend%d%d%d' % fenders, fenders, rough=0.3, metal=0.1)
+    chrome_ = chrome()
+    glass = car_glass((60, 74, 88))
+    rubber = T.paint('tyre', (26, 26, 28), rough=0.7)
+    white = T.paint('whitewall', (246, 244, 236), rough=0.5)
+    P = lambda n, b, m, ol=0.012, **kw: T.prop(n, b, (0, 0, 0), parent=root, ol=ol, mat=m, **kw)
+    # chassis and running boards
+    P('chassis', T._box((1.3, 3.9, 0.22), off=(0, 0.05, 0.5)), fend, 0.0)
+    for x in (-0.78, 0.78):
+        P('runboard', T._box((0.26, 1.9, 0.05), off=(x, 0.05, 0.46), bevel=0.02), fend, 0.006)
+    # hood (slightly tapered toward the nose) with louvres, the cowl, the cabin
+    def hood(bm):
+        g = bmesh.ops.create_cube(bm, size=1.0)
+        for v in g['verts']:
+            front = v.co.y < 0
+            w = 0.92 if front else 1.06
+            v.co = Vector((v.co.x * w, -1.32 + v.co.y * 1.36, 0.95 + v.co.z * 0.46))
+        bmesh.ops.bevel(bm, geom=list(bm.edges), offset=0.08, segments=3, affect='EDGES')
+    P('hood', hood, body, 0.012)
     for x in (-0.5, 0.5):
-        T.prop('lamp', T._sphere(0.16), (250, 240, 200), loc=(x, -2.0, 0.95), parent=root, ol=0.01, rough=0.2)
-    T.prop('grille', T._box((0.7, 0.1, 0.5), off=(0, -2.02, 0.8), bevel=0.05), (200, 200, 205), parent=root, ol=0.01, rough=0.25)
+        for k in range(5):
+            P('louvre', T._box((0.02, 0.07, 0.22), off=(x * 1.02, -1.62 + k * 0.13, 0.98)), fend, 0.0)
+    P('cowl', T._box((1.3, 0.4, 0.62), off=(0, -0.48, 1.0), bevel=0.08), body, 0.012)
+    # the cabin is open above the door line, so a driver shows through the glass: doors, then pillars
+    # and panels framing the windows, then the roof
+    P('cabin', T._box((1.42, 2.0, 0.54), off=(0, 0.62, 0.99), bevel=0.1), body, 0.014)
+    for x in (-0.69, 0.69):
+        for (yc, dy) in ((-0.245, 0.3), (0.59, 0.17), (1.455, 0.36)):  # A quarter, B pillar, C quarter
+            P('pillar', T._box((0.06, dy, 0.44), off=(x, yc, 1.45)), body, 0.008)
+        P('rail', T._box((0.07, 2.0, 0.07), off=(x, 0.62, 1.635)), body, 0.006)
+        P('sill', T._box((0.08, 2.0, 0.04), off=(x, 0.62, 1.245)), fend, 0.0)
+    for x in (-0.535, 0.535):
+        P('rearpanel', T._box((0.37, 0.06, 0.44), off=(x, 1.6, 1.45)), body, 0.008)
+    P('rearband', T._box((0.7, 0.06, 0.09), off=(0, 1.6, 1.28)), body, 0.0)
+    P('rearband', T._box((0.7, 0.06, 0.08), off=(0, 1.6, 1.62)), body, 0.0)
+    P('roof', T._box((1.36, 1.9, 0.08), off=(0, 0.66, 1.68), bevel=0.04), fend, 0.008)
+    P('trunk', T._box((1.3, 0.62, 0.66), off=(0, 1.86, 0.94), bevel=0.18), body, 0.012)
+    # glass: a framed windscreen, two side windows a side, the rear window
+    P('windscreen', T._box((1.22, 0.04, 0.42), off=(0, -0.37, 1.42)), glass, 0.0, rot=(math.radians(-8), 0, 0))
+    P('wsframe', T._box((1.3, 0.05, 0.5), off=(0, -0.355, 1.42)), chrome_, 0.0, rot=(math.radians(-8), 0, 0))
+    for x in (-0.715, 0.715):
+        for y in (0.2, 0.98):
+            if open_window is not None and y == 0.2 and (x > 0) == (open_window == 'driver'):
+                continue  # wound down: a driver can lean out and wave
+            P('sidewin', T._box((0.03, 0.62, 0.36), off=(x, y, 1.43), bevel=0.04), glass, 0.0)
+        P('doorline', T._box((0.03, 0.012, 0.66), off=(x * 1.004, 0.6, 1.08)), fend, 0.0)
+        P('doorhandle', T._box((0.05, 0.12, 0.025), off=(x * 1.03, 0.45, 1.18)), chrome_, 0.0)
+    P('rearwin', T._box((0.7, 0.03, 0.26), off=(0, 1.62, 1.45), bevel=0.04), glass, 0.0)
+    # fenders: curved mudguards hugging the top of each wheel, flaring out at the front, sweeping into the running board
+    def guard(cx, cy, r=0.5, w=0.34, th=0.07, a0=-8, a1=188, flare=0.0):
+        def b(bm):
+            n = 22
+            rings = []
+            for i in range(n + 1):
+                a = math.radians(a0 + (a1 - a0) * i / n)
+                ca, sa = math.cos(a), math.sin(a)
+                ww = w * (1.0 + flare * max(0.0, -ca))  # wider toward the front (-Y)
+                ring = []
+                for (rr, xx) in ((r, -ww / 2), (r, ww / 2), (r + th, ww / 2 + 0.02), (r + th, -ww / 2 - 0.02)):
+                    ring.append(bm.verts.new((cx + xx, cy - rr * ca, 0.42 + rr * sa)))
+                rings.append(ring)
+            for i in range(n):
+                for k in range(4):
+                    bm.faces.new((rings[i][k], rings[i][(k + 1) % 4], rings[i + 1][(k + 1) % 4], rings[i + 1][k]))
+            bm.faces.new(rings[0][::-1])
+            bm.faces.new(rings[-1])
+        return b
+    for x in (-0.82, 0.82):
+        P('fender', guard(x, -1.32, flare=0.25), fend, 0.012)
+        P('fenderr', guard(x, 1.25, a0=-6, a1=186), fend, 0.012)
+        P('fenderlip', T._box((0.36, 0.5, 0.06), off=(x, -0.68, 0.47), bevel=0.02), fend, 0.0)
+        P('fenderlipr', T._box((0.36, 0.3, 0.06), off=(x, 0.82, 0.47), bevel=0.02), fend, 0.0)
+    # wheels (each on its own empty so K.drive can spin it): black tyre, a thin white wall, a wheel disc in the body
+    # colour with chrome spokes, a chrome hub cap
+    wl = []
+    for x in (-0.82, 0.82):
+        for y in (-1.32, 1.25):
+            w = T._link(bpy.data.objects.new('vwheel', None), root)
+            w.location = (x, y, 0.42)
+            T.prop('tyre', T._cyl(0.42, 0.24, 28, axis='X'), (0, 0, 0), parent=w, ol=0.012, mat=rubber)
+            T.prop('wwall', T._cyl(0.33, 0.25, 28, axis='X'), (0, 0, 0), parent=w, ol=0.0, mat=white)
+            T.prop('rim', T._cyl(0.27, 0.26, 24, axis='X'), (0, 0, 0), parent=w, ol=0.0, mat=body)
+            for k in range(6):
+                T.mesh('vspoke', T._box((0.27, 0.025, 0.22), off=(0, 0, 0.11)), chrome_, rot=(k * math.pi / 3, 0, 0), parent=w)
+            T.prop('hub', T._cyl(0.1, 0.29, 16, axis='X', r2=0.06), (0, 0, 0), parent=w, ol=0.004, mat=chrome_)
+            wl.append((w, 0.42))
+    WHEELS[root.name] = wl
+    # the grille shell with vertical bars, the bumpers, the lamps, an ornament
+    P('grille', T._box((0.62, 0.08, 0.66), off=(0, -2.04, 0.95), bevel=0.1), chrome_, 0.008)
+    P('grillein', T._box((0.5, 0.06, 0.54), off=(0, -2.07, 0.95), bevel=0.06), fend, 0.0)
+    for k in range(7):
+        P('gbar', T._box((0.02, 0.05, 0.5), off=(-0.21 + k * 0.07, -2.1, 0.95)), chrome_, 0.0)
+    for y in (-2.32, 2.3):
+        P('bumper', T._cyl(0.05, 1.7, 14, axis='X', off=(0, y, 0.52)), chrome_, 0.004)
+        for x in (-0.45, 0.45):
+            P('bumpbracket', T._box((0.05, abs(abs(y) - 1.9) + 0.05, 0.05), off=(x, (y + (-1.9 if y < 0 else 1.9)) / 2, 0.52)), chrome_, 0.0)
+    lens = T.flat('carlamp', (255, 248, 226), 4.0)
+    for x in (-0.6, 0.6):
+        P('lampstalk', T._cyl(0.025, 0.3, 8, off=(x, -1.92, 1.05)), chrome_, 0.0)
+        P('lampbucket', T._sphere(0.16, (1, 1.15, 1), off=(x, -1.98, 1.24)), chrome_, 0.008)
+        T.mesh('lamplens', T._cyl(0.13, 0.02, 20, axis='Y', off=(x, -2.15, 1.24)), lens, parent=root)
+    P('ornament', T._sphere(0.05, (0.6, 1.6, 0.8), off=(0, -1.95, 1.43)), chrome_, 0.003)
+    P('radcap', T._cyl(0.04, 0.05, 10, off=(0, -1.88, 1.42)), chrome_, 0.0)
+    for x in (-0.5, 0.5):
+        T.mesh('taillamp', T._sphere(0.05, off=(x, 2.16, 1.0)), T.flat('tail', (230, 40, 30), 0.8), parent=root)
+    # the cabin through the glass: a bench seat, a dash, a big thin steering wheel on the left; mirrors; plates
+    seatm = T.paint('vseat', (110, 70, 50), rough=0.8)
+    P('vbench', T._box((1.1, 0.45, 0.14), off=(0, 0.42, 1.0), bevel=0.04), seatm, 0.0)
+    P('vbenchback', T._box((1.1, 0.12, 0.5), off=(0, 0.62, 1.25), bevel=0.04), seatm, 0.0)
+    P('vdash', T._box((1.2, 0.2, 0.2), off=(0, -0.2, 1.22), bevel=0.04), T.paint('vdashm', (96, 60, 40), rough=0.4, tex='wood', scale=8), 0.0)
+    P('vwheelring', T._cyl(0.2, 0.025, 24, axis='Y'), fend, 0.0, loc=(0.32, 0.0, 1.32), rot=(math.radians(-35), 0, 0))
+    for x in (-0.74, 0.74):
+        P('vmirror', T._cyl(0.06, 0.03, 16, axis='X', off=(x * 1.04, -0.32, 1.42)), chrome_, 0.004)
+    pimg = paint2d.sign('MASS 1938', 520, 260, bg=(30, 50, 40), fg=(240, 230, 190), border=(240, 230, 190))
+    T.picture('vplate', pimg, 0.34, 0.17, loc=(0, -2.36, 0.62), parent=root, thick=0.008)
+    T.picture('vplateb', pimg, 0.34, 0.17, loc=(0, 2.4, 0.66), rot=(0, 0, math.pi), parent=root, thick=0.008)
+    SEATS[root.name] = {'driver': (0.32, 0.22, 0.42), 'passenger': (-0.32, 0.22, 0.42), 'back': (0.3, 1.0, 0.42), 'roof': 1.66, 'belt': 1.24}
+    blob = T.mesh('carshadow', T._plane(2, 2), T._blob_mat(), loc=(0, 0, 0.012), parent=root, smooth=False)
+    blob.scale = (1.0, 2.6, 1)
+    for v in ('visible_shadow', 'visible_glossy', 'visible_diffuse'):
+        setattr(blob, v, False)
+    P('spare', T._cyl(0.38, 0.2, 24, axis='Y', off=(0, 2.25, 1.0)), rubber, 0.01)
+    P('sparecover', T._cyl(0.33, 0.24, 24, axis='Y', off=(0, 2.26, 1.0)), body, 0.006)
+    P('sparehub', T._cyl(0.08, 0.27, 16, axis='Y', off=(0, 2.27, 1.0)), chrome_, 0.0)
     return root
 
 
@@ -1106,12 +1399,15 @@ def framed(loc, w=0.7, h=0.55, kind='hills', seed=2, yaw=0.0, frame=(110, 70, 40
 
 def plant(loc, s=1.0, pot=(190, 95, 60), color=(70, 130, 60), seed=1):
     rnd = random.Random(seed)
-    T.prop('pot', T._cyl(0.22 * s, 0.4 * s, 16, r2=0.17 * s, off=(0, 0, 0.2 * s)), pot, loc=loc, ol=0.008, rough=0.7)
+    root = T._link(bpy.data.objects.new('plant', None))
+    root.location = loc
+    T.prop('pot', T._cyl(0.22 * s, 0.4 * s, 16, r2=0.17 * s, off=(0, 0, 0.2 * s)), pot, parent=root, ol=0.008, rough=0.7)
     for i in range(7):
         a = i / 7 * math.tau + rnd.uniform(-0.3, 0.3)
         tilt = rnd.uniform(0.3, 0.7)
-        T.prop('leaf', T._sphere(1, (0.07 * s, 0.07 * s, 0.38 * s), off=(0, 0, 0.35 * s)), color, loc=(loc[0], loc[1], loc[2] + 0.36 * s),
+        T.prop('leaf', T._sphere(1, (0.07 * s, 0.07 * s, 0.38 * s), off=(0, 0, 0.35 * s)), color, loc=(0, 0, 0.36 * s), parent=root,
                rot=(tilt * math.cos(a), tilt * math.sin(a), 0), ol=0.006, tex='noise', color2=tuple(v * 0.7 for v in color), scale=5)
+    return root
 
 
 def desk_lamp(loc, color=(40, 110, 70), energy=25):

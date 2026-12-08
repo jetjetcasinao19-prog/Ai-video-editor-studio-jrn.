@@ -1,8 +1,10 @@
 // Script → voice-over (voice.mp3) for an animated short, when the owner sends
 // a script instead of a recording.
 //
-//   node voice.mjs <script.txt> <project-folder> [--voice af_heart] [--speed 1] [--engine auto|groq|kokoro]
+//   node voice.mjs <script.txt> <project-folder> [--voice am_michael] [--speed 1] [--engine auto|groq|kokoro]
 //
+// The channel's narrator is Kokoro "Michael" (am_michael), the owner's pick (Dec 2026): it is the default
+// whenever a short has no recorded voice-over. A Kokoro voice id (with an underscore) goes to Kokoro first.
 // Engines, in order (auto):
 //   groq   — Groq Orpheus TTS (canopylabs/orpheus-v1-english; voices: autumn, diana,
 //            hannah, austin, daniel, troy). Needs the model's terms accepted once at
@@ -119,9 +121,11 @@ export function trim(a, sr, th = 0.01) {
   return a.subarray(Math.max(0, s - pad), Math.min(a.length, e + pad));
 }
 
-export async function speak(text, { voice = 'af_heart', speed = 1, engine = 'auto' } = {}) {
+export const NARRATOR = 'am_michael';
+
+export async function speak(text, { voice = NARRATOR, speed = 1, engine = 'auto' } = {}) {
   const chunks = chunkScript(text);
-  const order = engine === 'auto' ? ['groq', 'kokoro'] : [engine];
+  const order = engine === 'auto' ? (voice.includes('_') ? ['kokoro', 'groq'] : ['groq', 'kokoro']) : [engine];
   let lastErr;
   for (const name of order) {
     try {
@@ -139,9 +143,9 @@ export async function speak(text, { voice = 'af_heart', speed = 1, engine = 'aut
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   const opt = (k, d) => { const i = args.indexOf('--' + k); if (i < 0) return d; const v = args[i + 1]; args.splice(i, 2); return v; };
-  const voice = opt('voice', 'af_heart'), speed = +opt('speed', 1), engine = opt('engine', 'auto');
+  const voice = opt('voice', NARRATOR), speed = +opt('speed', 1), engine = opt('engine', 'auto');
   const [script, project] = args;
-  if (!script || !project) { console.error('usage: node voice.mjs <script.txt> <project-folder> [--voice af_heart] [--speed 1] [--engine auto|groq|kokoro]'); process.exit(2); }
+  if (!script || !project) { console.error('usage: node voice.mjs <script.txt> <project-folder> [--voice am_michael] [--speed 1] [--engine auto|groq|kokoro]'); process.exit(2); }
   const text = fs.readFileSync(script, 'utf8');
   const r = await speak(text, { voice, speed, engine });
   fs.mkdirSync(project, { recursive: true });

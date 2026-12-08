@@ -127,7 +127,7 @@ def cafe_lot(T, closed=False, seed=3, bld=None, evening=False, dressing=True, fe
     K.water_tower((-22, 40, 0), s=1.0, text='CORBIN')
     K.barn((24, 30, 0), yaw=math.radians(-25))
     K.windmill((20.5, 15, 0), 0, 60, s=0.9)
-    K.farmhouse((-34, 52, 0), yaw=math.radians(20), seed=seed)
+    K.farmhouse((-34, 52, 0), yaw=math.radians(20), seed=seed, detail=False)
     K.fields((-90, 90, 30, 110), n=10, seed=seed, keep=lambda x, y: math.hypot(x, y - 6) > 41 and math.hypot(x + 34, y - 52) > 10
              and abs(x + 12.5) > 2 and math.hypot(x, y) < 115)
     for x, y, yw in ((27.5, 24, 0.3), (29.2, 25.2, 1.2), (26.0, 26.4, 2.0)):
@@ -504,7 +504,7 @@ def s_instead(T, S):
 def _car_with(T, who, loc, yaw, name='driver'):
     car = K.car(loc, yaw=yaw, color=(235, 235, 228))
     for o in list(T.bpy.data.objects):
-        if o.parent == car and o.name.startswith(('cabin', 'windows')):
+        if o.parent == car and o.name.startswith(('pillar', 'rail', 'rearpanel', 'rearband', 'roof', 'sidewin', 'rearwin', 'windscreen', 'wsframe')):
             o.hide_render = True
             for ch in o.children:
                 ch.hide_render = True
@@ -537,7 +537,7 @@ def s_road(T, S):
     T.flowers('flowers', 500, (-70, 50, -26, 26), seed=5, keep=lambda x, y: abs(y) > 6.2)
     K.pole_line([(-105, -7.5), (-75, -7.5), (-45, -7.5), (-15, -7.5), (15, -7.5), (45, -7.5), (75, -7.5)], birds=9, seed=14)
     K.forest((-120, 80, 24, 80), 120, seed=14, s=(1.3, 2.3))
-    K.farmhouse((-28, 34, 0), yaw=math.radians(-8), seed=2)
+    K.farmhouse((-28, 34, 0), yaw=math.radians(-8), seed=2, detail=False)
     K.barn((-12, 40, 0), yaw=math.radians(10))
     for x, y, yw in ((-44, 14, 0.2), (-40, 17, 1.1), (-36, 13.5, 2.3), (6, 15, 0.6)):
         K.hay_bale((x, y, 0), yaw=yw)
@@ -710,7 +710,7 @@ def s_sunset(T, S):
     T.sun_disc(yaw=32, elev=12, size=11, color=(255, 205, 140), glow=(255, 160, 105))  # on the side the light comes from; the orbit brings it into frame
     K.hills(600, 25, 20, 0.009, (110, 140, 70), (80, 110, 50), center=(0, 0))
     far(T, 9, evening=True, town_yaw=-40, keep=lambda x, y: abs(y - 3.2) > 12)
-    K.farmhouse((22, 48, 0), yaw=math.radians(-25), seed=9)
+    K.farmhouse((22, 48, 0), yaw=math.radians(-25), seed=9, detail=False)
     K.flock((-60, 120, 30), (60, 140, 40), n=9, period=12.0, seed=9, color=(40, 30, 40))
     T.ground(120, (120, 150, 75), (90, 120, 55), 'ground', 0.08)
     K.road([(-100, 3.2), (100, 3.2)], width=9, color=(172, 146, 108), dashes=False, z=0.01)
@@ -740,7 +740,7 @@ def s_billboard(T, S):
     T.tufts('tufts', 3200, (-30, 30, -24, 40), color=(165, 165, 80), color2=(60, 95, 40), seed=11, keep=lambda x, y: abs(y + 4) > 5.6)
     T.flowers('flowers', 500, (-30, 30, -24, 40), seed=12, keep=lambda x, y: abs(y + 4) > 6.0)
     K.pole_line([(-75, 14), (-45, 14), (-15, 14), (15, 14), (45, 14), (75, 14)], birds=8, seed=11)
-    K.farmhouse((-26, 40, 0), yaw=math.radians(12), seed=11)
+    K.farmhouse((-26, 40, 0), yaw=math.radians(12), seed=11, detail=False)
     K.fields((-90, 90, 20, 90), n=8, seed=11, keep=lambda x, y: not (abs(x) < 31 and y < 41) and abs(y - 14) > 2 and math.hypot(x + 26, y - 40) > 9)
     K.flock((-70, 70, 30), (70, 90, 44), n=7, period=10.0, seed=11)
     for i, (x, y) in enumerate([(-12, 9), (-17, 16), (13, 11), (19, 18), (-6, 24), (7, 28)]):

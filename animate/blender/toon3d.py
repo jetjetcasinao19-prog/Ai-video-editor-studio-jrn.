@@ -321,12 +321,15 @@ def paint(name, color, rough=0.75, tex=None, color2=None, scale=4.0, spec=0.25, 
         L.new(nz.outputs['Fac'], bump.inputs['Height'])
         L.new(bump.outputs[0], bs.inputs['Normal'])
     elif tex == 'wood':
+        # grain running along X on every face (tops and fronts alike): bands of y + z, barely touched by x
         wv = nt.nodes.new('ShaderNodeTexWave')
         wv.wave_type = 'BANDS'
-        wv.bands_direction = 'X'
+        wv.bands_direction = 'DIAGONAL'
         wv.inputs['Scale'].default_value = scale
-        wv.inputs['Distortion'].default_value = 4
-        mp.inputs['Scale'].default_value = (1, 6, 1)
+        wv.inputs['Distortion'].default_value = 1.6
+        wv.inputs['Detail'].default_value = 3.0
+        wv.inputs['Detail Scale'].default_value = 1.2
+        mp.inputs['Scale'].default_value = (0.08, 1, 1)
         L.new(mp.outputs[0], wv.inputs[0])
         L.new(wv.outputs['Fac'], ramp.inputs[0])
     else:  # noise / brush
@@ -1177,7 +1180,11 @@ def sky(zenith=(120, 170, 230), horizon=(250, 220, 180), strength=1.0, ambient=N
     L.new(sep.outputs['Z'], neg.inputs[0])
     ramp = n.new('ShaderNodeValToRGB')
     ramp.color_ramp.elements[0].color = _rgba(horizon)
-    ramp.color_ramp.elements[1].color = _rgba(zenith)
+    ramp.color_ramp.elements[1].color = _rgba(tuple(max(0, v * 0.82) for v in zenith))
+    mid = ramp.color_ramp.elements.new(0.16)  # a pale band just over the horizon, then the deep blue overhead
+    mid.color = _rgba(tuple(h * 0.45 + z * 0.55 + 18 for h, z in zip(horizon, zenith)))
+    mid2 = ramp.color_ramp.elements.new(0.42)
+    mid2.color = _rgba(zenith)
     L.new(neg.outputs[0], ramp.inputs[0])
     bg_cam = n.new('ShaderNodeBackground')
     bg_cam.inputs[1].default_value = strength
@@ -1319,41 +1326,99 @@ def apply_haze():
     return n
 
 
-def clouds(n=18, seed=3, color=(255, 255, 255), glow=0.4, radius=(70, 160), z=(14, 42), size=(6, 14), arc=(-180, 180)):
-    """Puffy cartoon clouds in a ring around the set: rows of round puffs with flat bottoms, lit by the sun
-    (they throw no shadow). arc: degrees around the set, 0 = straight ahead (+Y)."""
-    rnd = random.Random(seed)
-    m, nt, out = _nodes('clouds')
+def vcol(name='vcol', rough=0.85, glow=0.0, sheen=0.0):
+    """A material painted by the mesh's vertex colours ('Col'): one shared material for many tinted parts."""
+    m = bpy.data.materials.get(name)
+    if m is not None:
+        return m
+    m, nt, out = _nodes(name)
+    at = nt.nodes.new('ShaderNodeAttribute')
+    at.attribute_name = 'Col'
     bs = nt.nodes.new('ShaderNodeBsdfPrincipled')
-    bs.inputs['Base Color'].default_value = _rgba(color)
+    bs.inputs['Roughness'].default_value = rough
+    try:
+        bs.inputs['Specular IOR Level'].default_value = 0.2
+        if sheen:
+            bs.inputs['Sheen Weight'].default_value = sheen
+        if glow:
+            nt.links.new(at.outputs['Color'], bs.inputs['Emission Color'])
+            bs.inputs['Emission Strength'].default_value = glow
+    except KeyError:
+        pass
+    nt.links.new(at.outputs['Color'], bs.inputs['Base Color'])
+    nt.links.new(bs.outputs[0], out.inputs[0])
+    return m
+
+
+def paint_verts(bm, verts, col_fn, layer=None):
+    """Colour every face corner of the faces around `verts` with col_fn(vert) → (r, g, b) 0–255."""
+    col = layer or bm.loops.layers.color.get('Col') or bm.loops.layers.color.new('Col')
+    vs = set(verts)
+    for f in {f for v in vs for f in v.link_faces}:
+        for lp in f.loops:
+            c = col_fn(lp.vert)
+            lp[col] = _rgba(c)
+    return col
+
+
+def clouds(n=18, seed=3, color=(255, 255, 255), glow=0.4, radius=(70, 160), z=(14, 42), size=(6, 14), arc=(-180, 180), shade=None):
+    """Big puffy cartoon cumulus in a ring around the set: a flat-bottomed base row of puffs, a second row and a
+    domed crown, white on top and a soft blue-grey underneath (vertex colours), lit by the sun (they throw no
+    shadow). arc: degrees around the set, 0 = straight ahead (+Y)."""
+    rnd = random.Random(seed)
+    under = shade or tuple(int(c * f) for c, f in zip(color, (0.78, 0.82, 0.92)))
+    m, nt, out = _nodes('clouds%d' % seed)
+    N, L = nt.nodes, nt.links
+    at = N.new('ShaderNodeAttribute')
+    at.attribute_name = 'Col'
+    bs = N.new('ShaderNodeBsdfPrincipled')
     bs.inputs['Roughness'].default_value = 1.0
+    L.new(at.outputs['Color'], bs.inputs['Base Color'])
     try:
         bs.inputs['Specular IOR Level'].default_value = 0.0
-        bs.inputs['Emission Color'].default_value = _rgba(color)
+        L.new(at.outputs['Color'], bs.inputs['Emission Color'])
         bs.inputs['Emission Strength'].default_value = glow
     except KeyError:
         pass
-    nt.links.new(bs.outputs[0], out.inputs[0])
+    L.new(bs.outputs[0], out.inputs[0])
     m['nohaze'] = 1
     m.cycles.emission_sampling = 'NONE'  # their glow is for looks; the sun lights the set
+    top_c, low_c = _rgba(color), _rgba(under)
 
     def build(bm):
+        col = bm.loops.layers.color.new('Col')
         for i in range(n):
             a = math.radians(arc[0] + (arc[1] - arc[0]) * (i + rnd.uniform(0.1, 0.9)) / n)
             r, h, s = rnd.uniform(*radius), rnd.uniform(*z), rnd.uniform(*size)
             c = Vector((r * math.sin(a), r * math.cos(a), h))
             tang = Vector((math.cos(a), -math.sin(a), 0))
             rad = Vector((math.sin(a), math.cos(a), 0))
+            puffs = []
             k = rnd.randint(5, 8)
-            for j in range(k):
+            for j in range(k):  # the base row
                 u = j / (k - 1) * 2 - 1
-                pr = s * (0.62 - 0.32 * abs(u)) * rnd.uniform(0.8, 1.15)
-                o = tang * u * s * 0.95 + rad * rnd.uniform(-0.25, 0.25) * s + Vector((0, 0, pr * 0.25 + rnd.uniform(0, 0.12) * s))
-                g = bmesh.ops.create_icosphere(bm, subdivisions=2, radius=pr)
+                pr = s * (0.5 - 0.22 * abs(u)) * rnd.uniform(0.85, 1.15)
+                puffs.append((tang * u * s * 1.05 + rad * rnd.uniform(-0.3, 0.3) * s + Vector((0, 0, pr * 0.3)), pr))
+            k2 = max(2, k - 3)
+            for j in range(k2):  # the second row
+                u = (j / max(1, k2 - 1) * 2 - 1) * 0.7 + rnd.uniform(-0.1, 0.1)
+                pr = s * (0.48 - 0.15 * abs(u)) * rnd.uniform(0.85, 1.1)
+                puffs.append((tang * u * s * 0.85 + rad * rnd.uniform(-0.2, 0.2) * s + Vector((0, 0, s * 0.42 + pr * 0.2)), pr))
+            if rnd.random() < 0.8:  # a domed crown
+                pr = s * rnd.uniform(0.42, 0.55)
+                puffs.append((tang * rnd.uniform(-0.3, 0.3) * s + Vector((0, 0, s * 0.78)), pr))
+            for o, pr in puffs:
+                g = bmesh.ops.create_icosphere(bm, subdivisions=3 if pr > 4 else 2, radius=pr)
                 for v in g['verts']:
                     co = v.co.copy()
-                    co.z = max(co.z, -pr * 0.25) * 0.85
+                    co.z = max(co.z, -pr * 0.3) * 0.9
                     v.co = c + o + co
+                fs = {f for v in g['verts'] for f in v.link_faces}
+                for f in fs:
+                    for lp in f.loops:
+                        hz = (lp.vert.co.z - c.z) / (s * 1.1)  # 0 at the flat base, 1 at the crown
+                        kk = max(0.0, min(1.0, 0.25 + hz * 1.4))
+                        lp[col] = tuple(low_c[q] + (top_c[q] - low_c[q]) * kk for q in range(3)) + (1.0,)
     ob = mesh('clouds', build, m, smooth=True)
     ob.visible_shadow = False
     # drift: the whole ring turns slowly, so clouds glide behind the set in every shot
@@ -1614,7 +1679,40 @@ SPRITE_UNITS = dict(w=480, h=460, footX=240, footY=420, height=282)
 # the 3D rig's names → the 2D sheet's names (either kind works in a story)
 POSE2D = {'pointup': 'pointUp', 'holdwide': 'beg', 'holdup': 'raise', 'carry': 'hold', 'reach': 'point',
           'work': 'write', 'headhold': 'cower', 'stop': 'halt', 'count': 'pointUp'}
-MOOD2D = {'grin': 'laugh', 'shock': 'surprised', 'grumpy': 'angry'}
+MOOD2D = {'grin': 'laugh', 'shock': 'surprised', 'grumpy': 'angry', 'stars': 'starstruck', 'heart': 'love', 'money': 'greedy',
+          'cry': 'crying', 'yell': 'shout', 'smirk': 'mischief', 'yuck': 'disgust'}
+
+
+def _blob_mat():
+    """A soft dark disc that fades to nothing at its rim (object space, radius 1)."""
+    if 'contactblob' in bpy.data.materials:
+        return bpy.data.materials['contactblob']
+    m, nt, out = _nodes('contactblob')
+    L = nt.links
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    gr = nt.nodes.new('ShaderNodeTexGradient')
+    gr.gradient_type = 'SPHERICAL'
+    L.new(tc.outputs['Object'], gr.inputs[0])
+    ramp = nt.nodes.new('ShaderNodeValToRGB')
+    ramp.color_ramp.elements[0].position = 0.0
+    ramp.color_ramp.elements[0].color = (0, 0, 0, 1)
+    ramp.color_ramp.elements[1].position = 0.75
+    ramp.color_ramp.elements[1].color = (0.5, 0.5, 0.5, 1)
+    L.new(gr.outputs['Fac'], ramp.inputs[0])
+    dark = nt.nodes.new('ShaderNodeEmission')
+    dark.inputs['Color'].default_value = (0.02, 0.015, 0.02, 1)
+    dark.inputs['Strength'].default_value = 0.0
+    tr = nt.nodes.new('ShaderNodeBsdfTransparent')
+    mix = nt.nodes.new('ShaderNodeMixShader')
+    L.new(ramp.outputs['Color'], mix.inputs[0])
+    L.new(tr.outputs[0], mix.inputs[1])
+    L.new(dark.outputs[0], mix.inputs[2])
+    L.new(mix.outputs[0], out.inputs[0])
+    try:
+        m.blend_method = 'BLEND'
+    except (AttributeError, TypeError):
+        pass
+    return m
 
 
 class Actor:
@@ -1646,6 +1744,12 @@ class Actor:
         self.shadow = mesh(name + '.shadow', _plane(self.W, self.H, off=off, vertical=True), None, parent=self.root, smooth=False)
         for v in ('visible_camera', 'visible_diffuse', 'visible_glossy', 'visible_transmission', 'visible_volume_scatter'):
             setattr(self.shadow, v, False)
+        if not back:  # a soft contact shadow on the floor, so the card stands in the set instead of floating over it
+            r = 0.17 * h
+            self.blob = mesh(name + '.blob', _plane(2, 2), _blob_mat(), loc=(0, 0, 0.008), parent=self.root, smooth=False)
+            self.blob.scale = (r * 1.15, r * 0.8, 1)
+            for v in ('visible_shadow', 'visible_glossy', 'visible_diffuse'):
+                setattr(self.blob, v, False)
         ACTORS.append(self)
 
     # ---- acting ----

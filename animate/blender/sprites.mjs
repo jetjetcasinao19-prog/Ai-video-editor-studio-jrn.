@@ -175,6 +175,39 @@ export const PROPS = {
   knife: (c, a) => { c.save(); c.rotate(-a + Math.PI * 0.9); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // a chef's knife, blade up
     c.fillStyle = '#3a2a1e'; c.fillRect(-5, -6, 10, 34); c.strokeRect(-5, -6, 10, 34);
     c.fillStyle = '#d8dde2'; c.beginPath(); c.moveTo(-7, 28); c.lineTo(9, 28); c.lineTo(5, 104); c.lineTo(-7, 88); c.closePath(); c.fill(); c.stroke(); c.restore(); },
+  shovel: (c, a) => { c.save(); c.rotate(-a + Math.PI * 0.95); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // a coal shovel, a heap of coal on the blade
+    c.fillStyle = '#a87a46'; c.fillRect(-5, -40, 10, 120); c.strokeRect(-5, -40, 10, 120); c.fillRect(-14, -52, 28, 12); c.strokeRect(-14, -52, 28, 12);
+    c.fillStyle = '#5a5e64'; c.beginPath(); c.moveTo(-26, 80); c.lineTo(26, 80); c.lineTo(22, 132); c.quadraticCurveTo(0, 142, -22, 132); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#1e1c1c'; for (const [x, y, r] of [[-10, 100, 9], [6, 96, 10], [-2, 112, 9], [12, 114, 7], [-14, 118, 7]]) { c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); }
+    c.restore(); },
+  putty: (c) => { c.save(); unmirror(c, 0); c.translate(24, -32); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // a lumpy ball of off-white putty
+    c.fillStyle = '#efe4c8'; c.beginPath(); for (let i = 0; i <= 14; i++) { const t = i / 14 * TAU, r = 30 * (1 + Math.sin(i * 2.7) * 0.07); c.lineTo(Math.cos(t) * r, Math.sin(t) * r); } c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = 'rgba(60,50,40,0.5)'; c.beginPath(); c.ellipse(8, 10, 12, 6, 0.4, 0, TAU); c.fill(); // the soot it picked up
+    c.fillStyle = 'rgba(255,255,255,0.6)'; c.beginPath(); c.ellipse(-10, -12, 8, 5, -0.6, 0, TAU); c.fill(); c.restore(); },
+  dough: (c) => { c.save(); unmirror(c, 0); c.translate(26, -40); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // a tub of bright modelling dough, a red ball on top
+    c.fillStyle = '#f2c230'; c.beginPath(); c.moveTo(-26, -16); c.lineTo(26, -16); c.lineTo(22, 30); c.lineTo(-22, 30); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#e84a3a'; c.fillRect(-24, -2, 48, 14); c.strokeRect(-24, -2, 48, 14);
+    c.beginPath(); c.arc(0, -24, 18, 0, TAU); c.fill(); c.stroke(); c.restore(); },
+  presscam: (c) => { c.save(); unmirror(c, 0); c.translate(30, -44); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // an old press camera with a flash dish
+    c.fillStyle = '#2a2a30'; c.beginPath(); c.roundRect(-26, -18, 52, 38, 5); c.fill(); c.stroke();
+    c.fillStyle = '#4a4a52'; c.fillRect(-10, -26, 20, 8); c.strokeRect(-10, -26, 20, 8);
+    c.fillStyle = '#6a6e76'; c.beginPath(); c.arc(6, 2, 13, 0, TAU); c.fill(); c.stroke();
+    c.fillStyle = '#9ac2e0'; c.beginPath(); c.arc(6, 2, 7, 0, TAU); c.fill();
+    c.fillStyle = '#d8dce2'; c.beginPath(); c.arc(-26, -34, 17, 0, TAU); c.fill(); c.stroke(); // the flash reflector
+    c.fillStyle = '#fff8d8'; c.beginPath(); c.arc(-26, -34, 6, 0, TAU); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(-26, -17); c.lineTo(-20, -16); c.stroke(); c.restore(); },
+  megaphone: (c) => { c.save(); unmirror(c, 0); c.translate(26, -34); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // a director's megaphone
+    c.fillStyle = '#f2ede0'; c.beginPath(); c.moveTo(-8, -8); c.lineTo(46, -26); c.lineTo(46, 26); c.lineTo(-8, 8); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#c8302a'; c.beginPath(); c.moveTo(22, -17); c.lineTo(32, -21); c.lineTo(32, 21); c.lineTo(22, 17); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.ellipse(46, 0, 6, 26, 0, 0, TAU); c.fillStyle = '#d8d2c2'; c.fill(); c.stroke(); c.restore(); },
+  guitar: (c) => { c.save(); unmirror(c, 0); c.translate(14, -8); c.rotate(-0.75); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // a red electric guitar
+    c.fillStyle = '#7a4a26'; c.fillRect(-5, -96, 10, 70); c.strokeRect(-5, -96, 10, 70);
+    c.fillStyle = '#2a2420'; c.beginPath(); c.roundRect(-8, -114, 16, 20, 4); c.fill(); c.stroke();
+    c.fillStyle = '#d0302a'; c.beginPath(); c.ellipse(0, 18, 28, 26, 0, 0, TAU); c.fill(); c.stroke();
+    c.beginPath(); c.ellipse(0, -14, 20, 18, 0, 0, TAU); c.fill(); c.stroke();
+    c.fillStyle = '#d0302a'; c.fillRect(-18, -6, 36, 14); // smooth the waist
+    c.fillStyle = '#f4f0e6'; c.beginPath(); c.ellipse(6, 10, 12, 16, 0.3, 0, TAU); c.fill();
+    c.fillStyle = '#d8d8dc'; c.fillRect(-9, -4, 18, 5); c.fillRect(-9, 16, 18, 5); c.restore(); },
 };
 
 // ---- the acting: what a timeline says at time t ----

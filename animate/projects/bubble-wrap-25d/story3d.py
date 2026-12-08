@@ -131,7 +131,7 @@ def s_town(T, S):
     W.street(T, seed=5, length=70, sign_at=('HAWTHORNE, N.J.', (3.6, -1.5)))
     T.picture('banner', paint2d.sign('HAWTHORNE  1957', 1600, 260, bg=(200, 50, 40), fg=(255, 245, 225), border=(255, 245, 225)), 6.0, 0.98,
               loc=(0, 22, 5.6))
-    car = K.car((-1.6, 40, 0), color=(200, 60, 50), yaw=-math.pi / 2)
+    car = K.car((-1.6, 40, 0), color=(200, 60, 50), yaw=0.0)
     T.key(car, 'location', S.t0, (-1.6, 40, 0), 'LINEAR')
     T.key(car, 'location', S.t1, (-1.6, 18, 0), 'LINEAR')
     for i, (x, y) in enumerate(((-5.6, 6.0), (5.4, 9.0))):
