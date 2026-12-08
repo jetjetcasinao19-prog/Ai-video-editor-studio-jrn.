@@ -1117,9 +1117,10 @@ def prop(name, build, color, loc=(0, 0, 0), rot=(0, 0, 0), parent=None, ol=0.02,
     return ob
 
 
-def picture(name, path, w, h, loc=(0, 0, 0), rot=(0, 0, 0), parent=None, emit=0.0, frame=None, thick=0.03, rough=0.7):
-    """A flat painted board (sign, poster, check, newspaper) facing -Y; optional frame colour."""
-    m = image_mat(name, path, rough=rough, emit=emit)
+def picture(name, path, w, h, loc=(0, 0, 0), rot=(0, 0, 0), parent=None, emit=0.0, frame=None, thick=0.03, rough=0.7, alpha=False):
+    """A flat painted board (sign, poster, check, newspaper) facing -Y; optional frame colour; alpha=True cuts the
+    image's transparent parts out (a torn map, a flag's shape, bunting)."""
+    m = image_mat(name, path, rough=rough, emit=emit, alpha=alpha)
     ob = mesh(name, _plane(w, h, vertical=True), m, loc=loc, rot=rot, parent=parent, smooth=False)
     if frame:
         fm = paint(name + '.fr', frame, rough=0.8, tex='wood', scale=3)

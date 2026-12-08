@@ -1,2 +1,2 @@
-# run 9 (Nintendo 2.5D: Rick camera grammar + loop)
-nintendo-25d
+# run 10 (Thanksgiving 2.5D: Rick camera grammar + loop)
+thanksgiving-25d

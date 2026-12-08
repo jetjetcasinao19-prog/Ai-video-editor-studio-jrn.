@@ -115,6 +115,21 @@ export const PROPS = {
   rice: (c) => { c.save(); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; c.fillStyle = '#f8f6ee'; c.beginPath(); c.arc(20, -30, 22, Math.PI, 0); c.fill(); c.stroke();
     c.fillStyle = '#c4371f'; c.beginPath(); c.moveTo(-4, -30); c.lineTo(44, -30); c.quadraticCurveTo(40, -2, 20, -2); c.quadraticCurveTo(0, -2, -4, -30); c.fill(); c.stroke(); c.restore(); },
   pen: (c, a) => { c.save(); c.rotate(-a + Math.PI * 0.85); c.fillStyle = '#26221e'; c.fillRect(-3, 0, 6, 46); c.fillStyle = '#e8c34a'; c.fillRect(-3, 40, 6, 6); c.restore(); },
+  quill: (c, a) => { c.save(); c.rotate(-a + Math.PI * 0.85); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // a feather pen, nib down
+    c.fillStyle = '#f4efe4'; c.beginPath(); c.moveTo(0, 6); c.quadraticCurveTo(-20, 46, -6, 96); c.quadraticCurveTo(16, 52, 0, 6); c.fill(); c.stroke();
+    c.strokeStyle = '#8a7a5a'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, -4); c.lineTo(-4, 94); c.stroke(); c.fillStyle = INK; c.fillRect(-2, -12, 4, 9); c.restore(); },
+  letter: (c, a) => { c.save(); c.rotate(-a + 0.15 + Math.PI / 2); unmirror(c, 44); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // a sealed envelope
+    c.fillStyle = '#f2e6c6'; c.fillRect(-6, -70, 100, 64); c.strokeRect(-6, -70, 100, 64); c.beginPath(); c.moveTo(-6, -70); c.lineTo(44, -36); c.lineTo(94, -70); c.stroke();
+    c.fillStyle = '#b01e24'; c.beginPath(); c.arc(44, -36, 8, 0, TAU); c.fill(); c.restore(); },
+  scroll: (c) => { c.save(); unmirror(c, 0); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // the proclamation, held up
+    c.fillStyle = '#f2e6c6'; c.fillRect(-50, -132, 100, 120); c.strokeRect(-50, -132, 100, 120);
+    c.fillStyle = '#c9a24a'; c.fillRect(-56, -142, 112, 12); c.strokeRect(-56, -142, 112, 12); c.fillRect(-56, -18, 112, 12); c.strokeRect(-56, -18, 112, 12);
+    c.fillStyle = RED; c.font = '15px Luckiest'; c.textAlign = 'center'; c.fillText('PROCLAMATION', 0, -110); c.fillStyle = 'rgba(27,22,18,0.5)'; for (let i = 0; i < 5; i++) c.fillRect(-36, -94 + i * 13, 72, 4);
+    c.fillStyle = '#b01e24'; c.beginPath(); c.arc(28, -34, 9, 0, TAU); c.fill(); c.restore(); },
+  magazine: (c, a) => { c.save(); c.rotate(-a + 0.2); unmirror(c, 18); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // a 19th-century magazine
+    c.fillStyle = '#f4ead2'; c.fillRect(-12, -86, 62, 84); c.strokeRect(-12, -86, 62, 84); c.strokeStyle = '#c43c46'; c.strokeRect(-6, -80, 50, 72);
+    c.fillStyle = '#3c221e'; c.font = '11px Luckiest'; c.textAlign = 'center'; c.fillText("LADY'S", 19, -66); c.fillText('BOOK', 19, -54);
+    c.fillStyle = '#c43c46'; c.beginPath(); c.moveTo(13, -44); c.lineTo(25, -44); c.lineTo(32, -16); c.lineTo(6, -16); c.closePath(); c.fill(); c.fillStyle = '#f0d6be'; c.beginPath(); c.arc(19, -48, 6, 0, TAU); c.fill(); c.restore(); },
 };
 
 // ---- the acting: what a timeline says at time t ----
