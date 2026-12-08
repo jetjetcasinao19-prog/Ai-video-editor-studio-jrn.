@@ -2101,7 +2101,7 @@ def rice_bowl(loc, steam=True, parent=None):
         K.steam((loc[0], loc[1], loc[2] + 0.2), n=4, size=0.05, rise=0.4)
 
 
-def factory(T, seed=1, length=24, cards=True):
+def factory(T, seed=1, length=24, cards=True, label='CARDS'):
     """A 1960s card factory: a long conveyor down the middle (top z 0.9, x -0.4…0.4) carrying printed card sheets,
     printing presses on both sides, stacked card cartons, hanging lamps, high windows; back wall at y = length - 4."""
     T.sky((140, 180, 230), (240, 230, 210), 0.7)
@@ -2122,7 +2122,7 @@ def factory(T, seed=1, length=24, cards=True):
             y = 1 + k * 5.5
             T.prop('press', T._box((1.6, 1.4, 1.8), off=(0, 0, 0.9), bevel=0.05), (80, 120, 100), loc=(sx * 3.2, y, 0), ol=0.01, rough=0.4)
             T.prop('pressroll', T._cyl(0.25, 1.5, 18, axis='Y'), (60, 64, 70), loc=(sx * 3.2, y, 1.95), rot=(0, 0, math.pi / 2), ol=0.006)
-            carton_stack((sx * 5.4, y + 1.0, 0), 2, 1, 3, seed=seed + k, labels=('CARDS',))
+            carton_stack((sx * 5.4, y + 1.0, 0), 2, 1, 3, seed=seed + k, labels=(label,))
     for k in range(4):
         K.pendant((0, k * 5.0, 4.0), color=(70, 90, 80), energy=60, ceiling=4.95)
     for sx in (-1, 1):
@@ -2800,7 +2800,7 @@ def wastebasket(T, loc, n=6, seed=1):
         T.prop('crumple', T._ico(r, 1, 0.35, seed=k + seed * 10), (242, 234, 212), loc=p, ol=0.003, rough=0.9)
 
 
-def presidents_office(T, seed=1, name='TAYLOR', year='1849', basket=1, letter=True):
+def presidents_office(T, seed=1, name='TAYLOR', year='1849', basket=1, letter=True, title='PRESIDENT', month='NOV', flag=True):
     """An 1850s president's office; back wall at y = 6 (room 9 × 10 from y = -4): gold-green wallpaper, two tall windows
     with red drapes (x ±2.4) and the flag between them, a big desk (top z 1.05) at y = 2.8 with a nameplate PRESIDENT
     <name>, an inkstand and Sarah's letter, a wastebasket at (1.45, 2.1) holding `basket` crumpled letters, a
@@ -2817,14 +2817,15 @@ def presidents_office(T, seed=1, name='TAYLOR', year='1849', basket=1, letter=Tr
         for sx in (-1, 1):
             T.prop('drape', T._box((0.4, 0.12, 3.2), off=(0, 0, -1.6), bevel=0.04), (120, 26, 34), loc=(x + sx * 0.82, 5.78, 3.4), ol=0.006, mat=velvet)
         T.prop('valance', T._box((2.2, 0.16, 0.34), bevel=0.04), (120, 26, 34), loc=(x, 5.76, 3.25), ol=0.006, mat=velvet)
-    T.prop('flagpole', T._cyl(0.025, 2.9, 10, off=(0, 0, 1.45)), (200, 160, 70), loc=(0.85, 5.3, 0), ol=0.003, mat=shared('brass', (200, 160, 70), rough=0.25))
-    T.prop('flagknob', T._sphere(0.05), (200, 160, 70), loc=(0.85, 5.3, 2.93), ol=0.002, mat=shared('brass', (200, 160, 70), rough=0.25))
-    T.picture('flag', flag_img(), 1.25, 0.66, loc=(0.85 - 0.64, 5.3, 2.45), rot=(0, 0, 0.12), thick=0.004)
-    T.prop('flagbase', T._cyl(0.18, 0.08, 16), (200, 160, 70), loc=(0.85, 5.3, 0.04), ol=0.003, mat=shared('brass', (200, 160, 70), rough=0.25))
+    if flag:
+        T.prop('flagpole', T._cyl(0.025, 2.9, 10, off=(0, 0, 1.45)), (200, 160, 70), loc=(0.85, 5.3, 0), ol=0.003, mat=shared('brass', (200, 160, 70), rough=0.25))
+        T.prop('flagknob', T._sphere(0.05), (200, 160, 70), loc=(0.85, 5.3, 2.93), ol=0.002, mat=shared('brass', (200, 160, 70), rough=0.25))
+        T.picture('flag', flag_img(), 1.25, 0.66, loc=(0.85 - 0.64, 5.3, 2.45), rot=(0, 0, 0.12), thick=0.004)
+        T.prop('flagbase', T._cyl(0.18, 0.08, 16), (200, 160, 70), loc=(0.85, 5.3, 0.04), ol=0.003, mat=shared('brass', (200, 160, 70), rough=0.25))
     K.framed((-0.6, 5.88, 2.3), 0.8, 1.0, 'hills', seed=seed + 9, frame=(200, 160, 70))
     wood = shared('deskwood', (104, 64, 38), rough=0.45, tex='wood', scale=6)
     K.desk((0, 2.8, 0), w=2.4)
-    T.picture('nameplate', paint2d.sign(f'PRESIDENT\n{name}', 1200, 380, bg=(206, 166, 76), fg=(40, 28, 16), border=(120, 90, 40)), 1.0, 0.32,
+    T.picture('nameplate', paint2d.sign(f'{title}\n{name}', 1200, 380, bg=(206, 166, 76), fg=(40, 28, 16), border=(120, 90, 40)), 1.0, 0.32,
               loc=(0, 2.22, 0.72), thick=0.012)
     dz = 1.05
     T.prop('inkstand', T._box((0.4, 0.2, 0.05), bevel=0.01), (200, 160, 70), loc=(-0.6, 2.95, dz + 0.025), ol=0.003, mat=shared('brass', (200, 160, 70), rough=0.25))
@@ -2836,7 +2837,7 @@ def presidents_office(T, seed=1, name='TAYLOR', year='1849', basket=1, letter=Tr
     if letter:
         T.picture('presletter', letter_img('THE PRESIDENT', 'WASHINGTON'), 0.3, 0.19, loc=(0.1, 2.6, dz + 0.004), rot=(math.radians(-90), 0, -0.15), thick=0.002)
     wastebasket(T, (1.45, 2.1, 0), n=basket, seed=seed)
-    K.calendar((-3.6, 5.88, 1.9), 'NOV', '', year=year)
+    K.calendar((-3.6, 5.88, 1.9), month, '', year=year)
     T.prop('pedestal', T._cyl(0.2, 1.1, 16, off=(0, 0, 0.55)), (236, 232, 226), loc=(-3.4, 4.4, 0), ol=0.005, rough=0.3)
     T.prop('bust', T._sphere(0.16, scale=(0.9, 0.9, 1.1)), (236, 232, 226), loc=(-3.4, 4.4, 1.42), ol=0.004, rough=0.3)
     T.prop('bustchest', T._sphere(0.24, scale=(1.2, 0.7, 0.6)), (236, 232, 226), loc=(-3.4, 4.4, 1.18), ol=0.004, rough=0.3)
@@ -3176,3 +3177,1131 @@ def village(T, seed=1, evening=False, banners=None, length=40, school=True):
             T.prop('bpole', T._cyl(0.04, 2.6, 8, off=(0, 0, 1.3)), (110, 80, 50), loc=(x + d * math.cos(a), y + d * math.sin(a), 0), ol=0.003)
         T.picture('banner', paint2d.sign(text, 1200, 360, bg=(246, 238, 214), fg=(150, 40, 30), border=(150, 40, 30)), 2.2, 0.66,
                   loc=(x, y, 2.1), rot=(0, 0, a), thick=0.01)
+
+
+# ---------------------------------------------------------------- basketball: the 1891 Springfield gym, snow, Canada, a modern arena, Earth
+BB_RIM = 3.05  # ten feet: the rail the peach baskets were nailed to
+BB_HOOP = (6.25, 5.0)  # the two baskets hang inside the side balconies' rails at (±6.25, 5.0), rim z 3.05
+BB_BAL_Z = 2.15  # top of the running-track balcony
+
+
+def _tube(r1, r2, depth, seg=28, off=(0, 0, 0)):
+    """An open-ended tapered tube (r1 at the bottom, r2 at the top): a basket you can drop a ball into."""
+    def b(bm):
+        bmesh.ops.create_cone(bm, cap_ends=False, cap_tris=False, segments=seg, radius1=r1, radius2=r2, depth=depth)
+        for v in bm.verts:
+            v.co = v.co + Vector(off)
+    return b
+
+
+def _torus(R, r, seg=32, rs=8, off=(0, 0, 0)):
+    def b(bm):
+        rings = []
+        for i in range(seg):
+            a = 2 * math.pi * i / seg
+            ring = []
+            for j in range(rs):
+                c = 2 * math.pi * j / rs
+                ring.append(bm.verts.new(((R + r * math.cos(c)) * math.cos(a) + off[0], (R + r * math.cos(c)) * math.sin(a) + off[1], r * math.sin(c) + off[2])))
+            rings.append(ring)
+        for i in range(seg):
+            for j in range(rs):
+                bm.faces.new((rings[i][j], rings[(i + 1) % seg][j], rings[(i + 1) % seg][(j + 1) % rs], rings[i][(j + 1) % rs]))
+    return b
+
+
+def leather_ball(T, loc=(0, 0, 0), r=0.11, parent=None, name='lball'):
+    """An 1890s leather soccer ball: brown hide, dark seams, a laced slit. Returns the ball (key its location)."""
+    m = shared('leatherball', (150, 88, 44), rough=0.45, tex='noise', color2=(118, 66, 32), scale=9)
+    ob = T.prop(name, T._sphere(r, seg=24, rings=12), (150, 88, 44), loc=loc, parent=parent, ol=0.004, mat=m)
+    seam = shared('ballseam', (64, 36, 18), rough=0.6)
+    for rot in ((0, 0, 0), (math.pi / 2, 0, 0), (0, math.pi / 2, 0)):
+        T.prop(name + '.seam', T._cyl(r * 1.012, r * 0.05, 32), (64, 36, 18), rot=rot, parent=ob, ol=0.0, mat=seam)
+    T.prop(name + '.lace', T._box((r * 0.5, r * 0.14, r * 0.06)), (236, 222, 190), loc=(0, -r * 0.25, r * 0.95), parent=ob, ol=0.0)
+    return ob
+
+
+def basketball(T, loc=(0, 0, 0), r=0.12, parent=None, name='bball'):
+    """A modern orange basketball with black seams."""
+    ob = T.prop(name, T._sphere(r, seg=24, rings=12), (226, 104, 34), loc=loc, parent=parent, ol=0.004, mat=shared('bballskin', (226, 104, 34), rough=0.55, tex='noise',
+                                                                                                                 color2=(200, 86, 26), scale=30))
+    seam = shared('bballseam', (24, 20, 18), rough=0.6)
+    for rot in ((0, 0, 0), (math.pi / 2, 0, 0), (0, math.pi / 2, 0)):
+        T.prop(name + '.seam', T._cyl(r * 1.012, r * 0.045, 32), (24, 20, 18), rot=rot, parent=ob, ol=0.0, mat=seam)
+    return ob
+
+
+def peach_basket(T, loc, s=1.0, parent=None, name='pbasket', yaw=0.0, nailed=False):
+    """A woven peach basket, open at the top (its rim at loc) with the bottom still in, as in 1891. nailed: a board
+    behind it and two nail heads."""
+    root = T._link(bpy.data.objects.new(name, None), parent)
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    root.scale = (s, s, s)
+    weave = shared('peachweave', (214, 168, 98), rough=0.85, tex='stripes', color2=(170, 122, 62), scale=40)
+    T.prop(name + '.body', _tube(0.19, 0.235, 0.42, off=(0, 0, -0.21)), (214, 168, 98), parent=root, ol=0.0, mat=weave)
+    T.prop(name + '.bottom', T._cyl(0.19, 0.012, 28, off=(0, 0, -0.414)), (170, 122, 62), parent=root, ol=0.003, mat=weave)
+    band = shared('peachband', (186, 136, 74), rough=0.7, tex='wood', scale=8)
+    for z, rr in ((0.0, 0.243), (-0.17, 0.225), (-0.36, 0.204)):
+        T.prop(name + '.band', _torus(rr, 0.014, 32, 6), (186, 136, 74), loc=(0, 0, z), parent=root, ol=0.002, mat=band)
+    if nailed:
+        T.prop(name + '.board', T._box((0.34, 0.04, 0.3)), (150, 108, 64), loc=(0, 0.27, -0.12), parent=root, ol=0.004, tex='wood', scale=6)
+        for x in (-0.1, 0.1):
+            T.prop(name + '.nail', T._cyl(0.012, 0.012, 8, axis='Y'), (90, 90, 96), loc=(x, 0.23, -0.04), parent=root, ol=0.0, rough=0.3)
+    return root
+
+
+def basket_stack(T, loc, n=4, s=1.0, seed=1, name='pstack'):
+    """Empty peach baskets nested in a leaning stack, the stencilled PEACHES crate beside them."""
+    rnd = random.Random(seed)
+    for k in range(n):
+        peach_basket(T, (loc[0] + rnd.uniform(-0.02, 0.02), loc[1] + rnd.uniform(-0.02, 0.02), loc[2] + 0.42 * s + k * 0.09 * s), s=s, name=f'{name}{k}', yaw=rnd.uniform(0, 6))
+    T.prop(name + '.crate', T._box((0.7, 0.5, 0.42), off=(0, 0, 0.21)), (196, 150, 92), loc=(loc[0] + 0.62 * s, loc[1] + 0.05, loc[2]), rot=(0, 0, 0.1), ol=0.005, tex='wood', scale=5)
+    T.picture(name + '.label', paint2d.sign('PEACHES', 600, 220, bg=(196, 150, 92), fg=(150, 50, 30), border=(196, 150, 92)), 0.5, 0.18,
+              loc=(loc[0] + 0.62 * s + 0.025, loc[1] - 0.205, loc[2] + 0.25), rot=(0, 0, 0.1), thick=0.002)
+
+
+def snowfall(T, t0, t1, area, z=(0.0, 5.0), n=220, size=0.022, seed=1, speed=0.9):
+    """Flakes drifting down through area (x0, x1, y0, y1) from t0 to t1, each wrapping to the top when it lands."""
+    rnd = random.Random(seed)
+    mat = bpy.data.materials.get('snowflake') or T.flat('snowflake', (250, 252, 255), 1.4)
+    H = z[1] - z[0]
+    for i in range(n):
+        x, y = rnd.uniform(area[0], area[1]), rnd.uniform(area[2], area[3])
+        v = speed * rnd.uniform(0.7, 1.3)
+        zs = z[0] + rnd.uniform(0, H)
+        ob = T.mesh('flake', T._ico(size * rnd.uniform(0.6, 1.4), 1), mat, loc=(x, y, zs))
+        sway = rnd.uniform(0.05, 0.18)
+        tw = t0 + (zs - z[0]) / v  # lands
+        def P(t, z0):
+            return (x + math.sin(t * 2.1 + i) * sway, y + math.cos(t * 1.7 + i) * sway * 0.5, z0)
+        T.key(ob, 'location', t0, P(t0, zs), 'LINEAR')
+        if tw < t1:
+            T.key(ob, 'location', tw, P(tw, z[0]), 'CONSTANT')
+            T.key(ob, 'location', tw + 1 / 30, P(tw, z[1]), 'LINEAR')
+            T.key(ob, 'location', t1, P(t1, z[1] - (t1 - tw) * v), 'LINEAR')
+        else:
+            T.key(ob, 'location', t1, P(t1, zs - (t1 - t0) * v), 'LINEAR')
+
+
+def snow_view_img(seed=1, w=600, h=1000, dusk=False):
+    """The view out of a gym window in a Massachusetts winter: a pale sky, snowy roofs and chimneys, falling snow."""
+    def draw(im, d):
+        rnd = random.Random(seed)
+        top, low = ((150, 160, 200), (250, 200, 160)) if dusk else ((176, 190, 212), (236, 238, 242))
+        for yy in range(h):
+            k = yy / h
+            d.line([(0, yy), (w, yy)], fill=tuple(int(top[i] + (low[i] - top[i]) * k) for i in range(3)) + (255,))
+        for row, (base, col) in enumerate(((0.62, (150, 120, 120)), (0.74, (130, 84, 70)))):
+            x = -40
+            while x < w:
+                bw, bh = rnd.randint(110, 200), rnd.randint(90, 220)
+                y0 = int(h * base) - bh
+                d.rectangle([x, y0, x + bw, h], fill=col + (255,))
+                d.polygon([(x - 10, y0), (x + bw / 2, y0 - bw * 0.35), (x + bw + 10, y0)], fill=(246, 248, 252, 255))
+                for wx in range(x + 16, x + bw - 20, 36):
+                    for wy in range(y0 + 24, h, 52):
+                        d.rectangle([wx, wy, wx + 16, wy + 26], fill=(255, 214, 140, 255) if rnd.random() < 0.3 else (70, 60, 70, 255))
+                if rnd.random() < 0.5:
+                    d.rectangle([x + bw * 0.7, y0 - bw * 0.3, x + bw * 0.7 + 18, y0], fill=(110, 70, 60, 255))
+                x += bw + rnd.randint(4, 30)
+        d.rectangle([0, int(h * 0.86), w, h], fill=(244, 246, 250, 255))
+        for k in range(260):
+            fx, fy, r = rnd.uniform(0, w), rnd.uniform(0, h), rnd.uniform(2, 6)
+            d.ellipse([fx - r, fy - r, fx + r, fy + r], fill=(255, 255, 255, 230))
+    return _canvas('snowview', [seed, w, h, dusk, 1], w, h, draw)
+
+
+def snow_window(loc, w=1.3, h=2.2, yaw=0.0, seed=1, frame=(236, 232, 220), emit=1.1, dusk=False):
+    """A tall window onto the snow (faces -Y unless yawed): painted view, white sash bars, a snowy sill outside."""
+    root = T._link(bpy.data.objects.new('swindow', None))
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    T.picture('sview', snow_view_img(seed, dusk=dusk), w, h, parent=root, emit=emit)
+    fm = shared('swinfr', frame, rough=0.5)
+    for (sx, sz, ox, oz) in ((w + 0.2, 0.12, 0, h / 2 + 0.06), (w + 0.2, 0.14, 0, -h / 2 - 0.07), (0.1, h, -w / 2 - 0.05, 0), (0.1, h, w / 2 + 0.05, 0),
+                             (0.05, h, 0, 0), (w, 0.05, 0, h / 6), (w, 0.05, 0, -h / 6)):
+        T.mesh('swbar', T._box((sx, 0.08, sz), off=(ox, -0.04, oz)), fm, parent=root, smooth=False)
+    T.prop('swarch', T._cyl(w / 2 + 0.1, 0.08, 24, axis='Y', off=(0, -0.04, h / 2 + 0.06)), frame, parent=root, ol=0.004, mat=fm)
+    T.prop('swsill', T._box((w + 0.4, 0.24, 0.07), off=(0, -0.12, -h / 2 - 0.13)), frame, parent=root, ol=0.004, mat=fm)
+    return root
+
+
+def chalk_img(lines, w=900, h=640):
+    """A blackboard in chalk (a scoreboard, a teacher's name)."""
+    def draw(im, d):
+        d.rectangle([0, 0, w, h], fill=(36, 52, 46, 255))
+        rnd = random.Random(len(''.join(lines)))
+        for k in range(40):  # old smudges
+            x, y = rnd.uniform(0, w), rnd.uniform(0, h)
+            d.ellipse([x - 60, y - 20, x + 60, y + 20], fill=(52, 68, 62, 255))
+        n = len(lines)
+        for i, t in enumerate(lines):
+            size = 150 if len(t) <= 6 else (110 if len(t) <= 10 else 74)
+            d.text((w / 2, h * (i + 0.5) / n), t, font=paint2d._font(paint2d.FONT_SIGN, size), fill=(238, 236, 226, 255), anchor='mm')
+        d.rectangle([0, 0, w - 1, h - 1], outline=(130, 88, 54, 255), width=34)
+        d.rectangle([34, h - 60, w - 34, h - 34], fill=(150, 104, 66, 255))
+        for k in range(3):
+            d.rectangle([120 + k * 70, h - 74, 160 + k * 70, h - 62], fill=(244, 242, 236, 255))
+    return _canvas('chalk2', list(lines) + [w, h], w, h, draw)
+
+
+def rules_img(w=600, h=800):
+    """The typed page of thirteen rules, pinned up in the gym: BASKET BALL, thirteen numbered lines, a signature."""
+    def draw(im, d):
+        d.rectangle([0, 0, w, h], fill=(246, 240, 224, 255))
+        d.text((w / 2, 70), 'BASKET BALL', font=paint2d._font(paint2d.FONT_SIGN, 64), fill=(30, 26, 22, 255), anchor='mm')
+        d.line([(120, 112), (w - 120, 112)], fill=(30, 26, 22, 255), width=3)
+        rnd = random.Random(13)
+        for i in range(13):
+            y = 150 + i * 44
+            d.text((60, y), f'{i + 1}.', font=paint2d._font(paint2d.FONT_SIGN, 26), fill=(30, 26, 22, 255), anchor='lm')
+            x = 104
+            while x < w - 60:
+                L = rnd.randint(18, 70)
+                d.rectangle([x, y - 5, min(x + L, w - 60), y + 5], fill=(70, 64, 58, 255))
+                x += L + 12
+        d.text((w - 70, h - 50), 'J. NAISMITH', font=paint2d._font(paint2d.FONT_HAND if hasattr(paint2d, 'FONT_HAND') else paint2d.FONT_SIGN, 34),
+               fill=(40, 50, 110, 255), anchor='rm')
+        d.ellipse([w / 2 - 12, 8, w / 2 + 12, 32], fill=(200, 40, 40, 255))
+    return _canvas('rules13', [w, h, 1], w, h, draw)
+
+
+def tape_img(w=120, h=1240, feet=10):
+    """A yellow measuring tape from the floor to ten feet, the 10 FT mark in red at the top."""
+    def draw(im, d):
+        d.rectangle([0, 0, w, h], fill=(246, 206, 60, 255))
+        px = (h - 40) / feet
+        for k in range(feet * 12 + 1):
+            y = h - 20 - k * px / 12
+            L = w * (0.6 if k % 12 == 0 else (0.35 if k % 6 == 0 else 0.18))
+            d.line([(0, y), (L, y)], fill=(30, 26, 22, 255), width=4 if k % 12 == 0 else 2)
+            if k % 12 == 0 and k:
+                d.text((w * 0.92, y), str(k // 12), font=paint2d._font(paint2d.FONT_SIGN, 40), fill=(30, 26, 22, 255), anchor='rm')
+        d.rectangle([0, 0, w, 64], fill=(214, 40, 40, 255))
+        d.text((w / 2, 32), f'{feet} FT', font=paint2d._font(paint2d.FONT_SIGN, 38), fill=(255, 250, 240, 255), anchor='mm')
+    return _canvas('tape10', [w, h, feet], w, h, draw)
+
+
+def ladder(T, loc, h=3.0, yaw=0.0, lean=0.18, name='ladder', parent=None):
+    """A wooden step ladder leaning back (toward +Y before yaw) by `lean` radians; rungs every 30 cm."""
+    root = T._link(bpy.data.objects.new(name, None), parent)
+    root.location = loc
+    root.rotation_euler = (lean, 0, yaw)
+    wood = shared('ladderwood', (196, 150, 94), rough=0.6, tex='wood', scale=6)
+    for x in (-0.24, 0.24):
+        T.prop(name + '.rail', T._box((0.06, 0.05, h), off=(0, 0, h / 2)), (196, 150, 94), loc=(x, 0, 0), parent=root, ol=0.004, mat=wood)
+    z = 0.3
+    while z < h - 0.1:
+        T.prop(name + '.rung', T._cyl(0.022, 0.48, 8, axis='X'), (196, 150, 94), loc=(0, 0, z), parent=root, ol=0.003, mat=wood)
+        z += 0.3
+    return root
+
+
+def gym_1891(T, seed=1, baskets=(True, True), board=('HOME  ?', 'VISITORS  ?'), cal_ring=None, flag=True, dusk=False, ball_crate=True, stack=True, rope=True):
+    """The gym of the YMCA training school in Springfield, Massachusetts, December 1891; room 16 × 15 (x ±8, the floor
+    from y = -4, back wall y = 11), 6.4 m high: brick walls, a maple floor, a running-track balcony (top z 2.15, its
+    rail ten feet up) on iron posts along both sides and the back, the peach baskets nailed to the side rails at
+    (±6.25, 5.0) (rim z 3.05), tall snowy windows above the balcony, gas globes, wall bars, a climbing rope, a pommel
+    horse, medicine balls, a pot-belly stove (5.6, 8.6), a chalk scoreboard on an easel at (3.0, 8.8) (board = its
+    lines), a cork board with the typed 13 rules on the back wall at (-2.6, 10.88, 1.3), a DECEMBER 1891 calendar at
+    (-0.95, 10.88, 1.35) (cal_ring = t: the red ring is drawn round the 21st), stacked peach baskets at (-5.3, 9.7),
+    a crate of balls at (4.6, 9.6). baskets = (left, right): which are up yet."""
+    if dusk:
+        T.sky((90, 100, 150), (240, 180, 140), 0.6)
+        T.sun(8, -60, 1.0, (255, 190, 140))
+    else:
+        T.sky((170, 186, 210), (236, 238, 242), 0.8)
+        T.sun(25, -60, 1.2, (240, 244, 255))
+    K.room(16, 15, 6.4, wall=(170, 96, 72), floor=(222, 178, 116), floor_tex='wood', at=(0, -3, 0))
+    restyle_room(mat=shared('gymbrick', (168, 94, 70), rough=0.9, tex='brick', color2=(136, 74, 56), scale=6))
+    K.wainscot(16, 15, at=(0, -3, 0), color=(120, 78, 48), rail=(230, 214, 176), height=1.0)
+    soft_light(T, 11, 6.4, warm=(255, 230, 196), fill=1.25)
+    iron = shared('gymiron', (52, 54, 58), rough=0.4)
+    oak = shared('gymoak', (150, 100, 58), rough=0.55, tex='wood', scale=6)
+    # the running-track balcony: slabs, iron posts, balusters and the ten-foot rail
+    z0 = BB_BAL_Z
+    for sx in (-1, 1):
+        T.prop('balslab', T._box((1.4, 14.9, 0.22)), (150, 100, 58), loc=(sx * 7.2, 3.45, z0 - 0.11), ol=0.006, mat=oak)
+        T.prop('balfascia', T._box((0.06, 14.9, 0.32)), (230, 214, 176), loc=(sx * 6.5, 3.45, z0 - 0.2), ol=0.004)
+        for y in (-2.5, 0.5, 3.5, 6.5, 9.5):
+            T.prop('balpost', T._cyl(0.06, z0 - 0.22, 10, off=(0, 0, (z0 - 0.22) / 2)), (52, 54, 58), loc=(sx * 6.55, y, 0), ol=0.004, mat=iron)
+        y = -3.9
+        while y < 9.5:
+            T.prop('baluster', T._box((0.035, 0.035, 0.86), off=(0, 0, 0.43)), (52, 54, 58), loc=(sx * 6.5, y, z0), ol=0.0, mat=iron)
+            y += 0.3
+        T.prop('balrail', T._box((0.1, 13.6, 0.08)), (150, 100, 58), loc=(sx * 6.5, 2.85, BB_RIM - 0.04), ol=0.004, mat=oak)
+        T.prop('balrail2', T._box((0.06, 13.6, 0.05)), (52, 54, 58), loc=(sx * 6.5, 2.85, z0 + 0.12), ol=0.0, mat=iron)
+    T.prop('balslabb', T._box((13.0, 1.4, 0.22)), (150, 100, 58), loc=(0, 10.2, z0 - 0.11), ol=0.006, mat=oak)
+    T.prop('balfasciab', T._box((13.0, 0.06, 0.32)), (230, 214, 176), loc=(0, 9.5, z0 - 0.2), ol=0.004)
+    x = -6.5
+    while x <= 6.5:
+        T.prop('baluster', T._box((0.035, 0.035, 0.86), off=(0, 0, 0.43)), (52, 54, 58), loc=(x, 9.5, z0), ol=0.0, mat=iron)
+        x += 0.3
+    T.prop('balrailb', T._box((13.1, 0.1, 0.08)), (150, 100, 58), loc=(0, 9.5, BB_RIM - 0.04), ol=0.004, mat=oak)
+    for x in (-3.3, 0.0, 3.3):
+        T.prop('balpost', T._cyl(0.06, z0 - 0.22, 10, off=(0, 0, (z0 - 0.22) / 2)), (52, 54, 58), loc=(x, 9.55, 0), ol=0.004, mat=iron)
+    # the peach baskets, nailed to the rail
+    for k, sx in enumerate((-1, 1)):
+        if baskets[k]:
+            peach_basket(T, (sx * BB_HOOP[0], BB_HOOP[1], BB_RIM), name='hoop' + 'LR'[k], nailed=True, yaw=-math.pi / 2 * sx)  # board toward the rail
+    # tall windows of snow above the balcony
+    for x in (-5.0, -2.5, 0.0, 2.5, 5.0):
+        snow_window((x, 10.88, 4.35), seed=seed + int(x * 2), dusk=dusk)
+    for sx in (-1, 1):
+        for y in (-1.5, 1.5, 4.5, 7.5):
+            snow_window((sx * 7.88, y, 4.35), yaw=math.radians(-90 * sx), seed=seed + int(y * 3) + sx, dusk=dusk)
+    K.beams(16, 15, 6.4, at=(0, -3, 0), every=2.2, color=(120, 80, 50))
+    glass = T.flat('gasglobe', (255, 226, 170), 3.5)
+    for x in (-3.2, 3.2):
+        for y in (0.5, 5.0, 9.0):
+            T.prop('gaspipe', T._cyl(0.015, 1.1, 6, off=(0, 0, 0.55)), (52, 54, 58), loc=(x, y, 5.3), ol=0.0, mat=iron)
+            T.mesh('gasglobe', T._sphere(0.14, (1, 1, 1.1)), glass, loc=(x, y, 5.2))
+            T.lamp((x, y, 5.0), 60, (255, 214, 160), 0.2)
+    # the wall bars, rope, horse, medicine balls, benches
+    for x in (0.9, 1.6, 2.3, 3.0, 3.7):
+        T.prop('wbpost', T._box((0.07, 0.06, 1.9), off=(0, 0, 0.95)), (196, 150, 94), loc=(x, 10.8, 0), ol=0.003, mat=shared('ladderwood', (196, 150, 94), rough=0.6, tex='wood', scale=6))
+    for k in range(12):
+        T.prop('wbrung', T._cyl(0.02, 2.9, 8, axis='X'), (196, 150, 94), loc=(2.3, 10.76, 0.15 + k * 0.15), ol=0.0, mat=shared('ladderwood', (196, 150, 94), rough=0.6, tex='wood', scale=6))
+    if rope:
+        T.prop('rope', T._cyl(0.022, 5.6, 8, off=(0, 0, -2.8)), (200, 176, 130), loc=(4.6, 7.4, 6.35), ol=0.003, tex='stripes', color2=(170, 146, 100), scale=40)
+    T.prop('horse', T._box((1.5, 0.4, 0.36), bevel=0.12), (110, 70, 44), loc=(-1.6, 9.0, 1.1), ol=0.006, tex='noise', color2=(90, 56, 34), scale=6, rough=0.5)
+    for sx in (-0.4, 0.4):
+        T.prop('handle', _torus(0.08, 0.02, 16, 6), (150, 100, 58), loc=(-1.6 + sx, 9.0, 1.3), rot=(math.pi / 2, 0, 0), ol=0.0, mat=oak)
+    for sx, sy in ((-0.5, -0.14), (0.5, 0.14)):
+        T.prop('horseleg', T._cyl(0.05, 0.95, 8, off=(0, 0, 0.47)), (52, 54, 58), loc=(-1.6 + sx, 9.0 + sy, 0), rot=(0, sx * 0.2, 0), ol=0.003, mat=iron)
+    for k, (x, y) in enumerate(((5.6, 9.9), (5.95, 10.1), (5.75, 10.35))):
+        T.prop('medball', T._sphere(0.2), (100, 62, 36), loc=(x, y, 0.2), ol=0.005, tex='stripes', color2=(80, 48, 28), scale=8, rough=0.5)
+    for sx in (-1, 1):
+        for y in (0.0, 3.0, 6.5):
+            K.bench((sx * 7.35, y, 0), yaw=math.radians(90 * -sx), w=2.2)
+    # the stove, the easel scoreboard, the cork board, the calendar
+    T.prop('stovebase', T._cyl(0.36, 0.9, 20, off=(0, 0, 0.6)), (36, 36, 40), loc=(5.6, 8.6, 0), ol=0.006, mat=iron)
+    T.prop('stovebelly', T._sphere(0.42, (1, 1, 0.8)), (36, 36, 40), loc=(5.6, 8.6, 0.85), ol=0.006, mat=iron)
+    T.prop('stovepipe', T._cyl(0.09, 5.4, 12, off=(0, 0, 2.7)), (36, 36, 40), loc=(5.6, 8.6, 1.0), ol=0.004, mat=iron)
+    T.mesh('stoveglow', T._box((0.22, 0.02, 0.14)), T.flat('stovefire', (255, 140, 50), 6.0), loc=(5.6, 8.19, 0.62))
+    T.lamp((5.6, 8.0, 0.7), 40, (255, 150, 70), 0.3)
+    for sx in (-1, 1):
+        T.prop('easelleg', T._box((0.05, 0.05, 2.2), off=(0, 0, 1.1)), (150, 100, 58), loc=(3.0 + sx * 0.55, 8.82, 0), rot=(-0.06, sx * -0.12, 0), ol=0.003, mat=oak)
+    T.prop('easelback', T._box((0.05, 0.05, 2.0), off=(0, 0, 1.0)), (150, 100, 58), loc=(3.0, 9.5, 0), rot=(0.3, 0, 0), ol=0.003, mat=oak)
+    if board:
+        T.picture('scoreboard', chalk_img(board), 1.4, 1.0, loc=(3.0, 8.74, 1.45), thick=0.02)
+    T.prop('cork', T._box((1.3, 0.04, 0.9)), (186, 140, 96), loc=(-2.6, 10.9, 1.3), ol=0.004, tex='noise', color2=(160, 116, 76), scale=20)
+    T.picture('rulespage', rules_img(), 0.42, 0.56, loc=(-2.78, 10.875, 1.3), thick=0.002)
+    T.picture('notice', paint2d.sign('GYM CLASS\n11:30', 600, 420, bg=(240, 232, 210), fg=(40, 40, 60), border=(240, 232, 210)), 0.36, 0.25,
+              loc=(-2.2, 10.875, 1.48), rot=(0, 0.06, 0), thick=0.002)
+    T.picture('notice2', paint2d.sign('Y.M.C.A.', 600, 300, bg=(230, 60, 50), fg=(250, 246, 236), border=(250, 246, 236)), 0.34, 0.17,
+              loc=(-2.2, 10.875, 1.1), rot=(0, -0.05, 0), thick=0.002)
+    T.picture('calendar', month_img('DECEMBER', 1891), 0.45, 0.5, loc=(-0.95, 10.88, 1.35), thick=0.003)
+    if cal_ring is not None:
+        cx, cz = month_cell('DECEMBER', 1891, 21, 0.45, 0.5)
+        ring = T.picture('calring', ring_img(), 0.1, 0.08, loc=(-0.95 + cx, 10.86, 1.35 + cz), thick=0.001, alpha=True)
+        T.key(ring, 'scale', cal_ring - 0.01, (0, 0, 0), 'CONSTANT')
+        T.key(ring, 'scale', cal_ring + 0.12, (1.2, 1.2, 1.2))
+        T.key(ring, 'scale', cal_ring + 0.22, (1, 1, 1))
+    if flag:
+        T.picture('gymflag', flag_img(stars=44), 1.7, 0.9, loc=(0, 9.44, 2.5), thick=0.004)
+    if stack:
+        basket_stack(T, (-5.3, 9.7, 0), n=5, seed=seed)
+    if ball_crate:
+        T.prop('ballcrate', T._box((0.8, 0.6, 0.5), off=(0, 0, 0.25)), (176, 130, 78), loc=(4.6, 9.6, 0), ol=0.005, tex='wood', scale=5)
+        for k, (x, y) in enumerate(((-0.2, -0.1), (0.15, 0.08), (0.0, 0.12))):
+            leather_ball(T, (4.6 + x, 9.6 + y, 0.56 + (k == 2) * 0.12), name=f'crateball{k}')
+    T.prop('door', T._box((0.08, 1.6, 2.4), off=(0, 0, 1.2)), (110, 70, 44), loc=(7.86, 1.2, 0), ol=0.005, tex='wood', scale=5)
+    T.prop('doorframe', T._box((0.1, 1.9, 0.12)), (230, 214, 176), loc=(7.84, 1.2, 2.46), ol=0.004)
+    K.motes((-6, 6, -2, 10, 0.5, 5.5), n=80, seed=seed)
+
+
+def snow_street(T, seed=1, length=36, carriage_t=None, signpost=True, flakes=None):
+    """Springfield, Massachusetts in December 1891: a snowy main street along +Y (x 0, 6 m of slush with wheel ruts),
+    brick shops with snow on the roofs both sides (fronts at x ±4.6), gas lamps, snowbanks, snowy trees, smoking
+    chimneys, the Y.M.C.A. TRAINING SCHOOL across the end of the street (front at y = length + 4), a SPRINGFIELD, MASS.
+    signpost at (3.4, 2.5); carriage_t = (t0, t1): a horse and carriage drives toward the camera; flakes = (t0, t1)."""
+    T.sky((150, 168, 200), (232, 236, 242), 0.95)
+    T.sun(20, -40, 2.0, (255, 240, 226), angle=4)
+    T.clouds(12, seed, color=(236, 238, 244), glow=0.3)
+    T.haze(14, 220, 0.75)
+    T.ground(300, (240, 243, 248), (222, 228, 238), tex='ground', scale=0.15, z=-0.02)
+    K.hills(500, 60, 14, 0.012, (238, 242, 248), (206, 214, 228), center=(0, 30))
+    K.road([(0, -12), (0, length + 6)], width=6.0, color=(178, 170, 164), dashes=False)
+    ruts(T, [(x, y) for x, y in ((0.0, -12), (0.0, length + 4))], gap=1.6, color=(132, 120, 112))
+    snowmat = shared('snowbank', (246, 248, 252), rough=0.9, tex='noise', color2=(226, 232, 242), scale=3)
+    rnd = random.Random(seed)
+    shops = ['DRY GOODS', 'BAKERY', 'HARDWARE', 'POST OFFICE', 'TAILOR', 'DRUGS', 'BOOKS', 'HATS']
+    k = 0
+    for side in (-1, 1):
+        y = -4.0
+        while y < length - 4:
+            w = rnd.uniform(6.5, 8.5)
+            K.building(at=(side * 4.6, y + w / 2, 0), w=w, d=7, h=rnd.uniform(5.5, 8.5), walls='brick',
+                       wall=rnd.choice(((168, 92, 70), (150, 80, 62), (186, 110, 84))), trim=rnd.choice(((236, 228, 210), (60, 70, 60), (120, 40, 36))),
+                       roof=(244, 246, 250), windows=3, sign=shops[k % len(shops)], sign_color=((40, 50, 60), (240, 230, 200)), yaw=math.radians(90 * -side),
+                       chimney=True, smoke=rnd.random() < 0.6, flowers=False, seed=seed + k)
+            k += 1
+            y += w + 0.4
+        for y in range(-6, length, 3):
+            T.prop('bank', T._ico(rnd.uniform(0.45, 0.8), 2, 0.25, scale=(1.4, 1.0, 0.45), seed=y + side), (246, 248, 252), loc=(side * 3.2, y + rnd.uniform(-0.8, 0.8), 0), ol=0.006,
+                   mat=snowmat)
+        for y in range(-2, length, 7):
+            K.lamp_post((side * 3.7, y, 0), h=3.4, glow=True)
+            T.prop('lpsnow', T._sphere(0.2, (1.1, 1.1, 0.5)), (246, 248, 252), loc=(side * 3.7, y, 3.98), ol=0.003, mat=snowmat)
+    for i in range(10):
+        sx = 1 if i % 2 else -1
+        K.tree((sx * rnd.uniform(9, 16), rnd.uniform(-4, length + 10), 0), s=rnd.uniform(0.9, 1.3), color=(236, 240, 246), seed=i)
+    K.building(at=(0, length + 4, 0), w=16, d=10, h=10, walls='brick', wall=(160, 88, 66), trim=(236, 228, 210), roof=(244, 246, 250), windows=5,
+               sign='Y.M.C.A. TRAINING SCHOOL', sign_color=((30, 60, 110), (250, 246, 236)), chimney=True, smoke=True, flowers=False, seed=seed + 40)
+    if signpost:
+        K.signpost((3.4, 2.5, 0), 'SPRINGFIELD\nMASS.', yaw=-0.35, color=(40, 70, 50))
+    if carriage_t:
+        c = carriage((1.5, length - 6, 0), yaw=-math.pi / 2, color=(40, 40, 46), name='sleigh')
+        T.key(c, 'location', carriage_t[0], (1.5, length - 6, 0), 'LINEAR')
+        T.key(c, 'location', carriage_t[1], (1.5, length - 6 - (carriage_t[1] - carriage_t[0]) * 2.6, 0), 'LINEAR')
+    if flakes:
+        snowfall(T, flakes[0], flakes[1], (-6, 6, -2, 14), z=(0, 7), n=260, seed=seed)
+
+
+def log_cabin(T, loc, yaw=0.0, s=1.0):
+    """A log cabin with a snowy gable roof, a glowing window, a door and a smoking stone chimney (faces -Y)."""
+    root = T._link(bpy.data.objects.new('cabin', None))
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    root.scale = (s, s, s)
+    logs = shared('cabinlogs', (130, 84, 50), rough=0.8, tex='stripes', color2=(96, 60, 34), scale=7)
+    T.prop('cabinbody', T._box((4.6, 3.6, 2.5), off=(0, 0, 1.25)), (130, 84, 50), parent=root, ol=0.012, mat=logs)
+    T.prop('cabingable', _prism([(-2.4, 2.5), (2.4, 2.5), (0, 4.1)], 3.6, off=(0, -1.8, 0)), (130, 84, 50), parent=root, ol=0.012, mat=logs)
+    snow = shared('snowbank', (246, 248, 252), rough=0.9, tex='noise', color2=(226, 232, 242), scale=3)
+    for sx in (-1, 1):
+        a = math.atan2(1.6, 2.4)
+        T.prop('cabinroof', T._box((2.95, 4.2, 0.2)), (246, 248, 252), loc=(sx * 1.25, 0, 3.35), rot=(0, -sx * a, 0), parent=root, ol=0.01, mat=snow)
+    T.prop('cabindoor', T._box((0.9, 0.06, 1.8), off=(0, 0, 0.9)), (90, 56, 30), loc=(-0.8, -1.82, 0), parent=root, ol=0.006, tex='wood', scale=5)
+    T.mesh('cabinwin', T._box((0.9, 0.06, 0.7)), T.flat('cabinglow', (255, 200, 120), 3.0), loc=(1.1, -1.82, 1.4), parent=root)
+    T.prop('cabinsill', T._box((1.1, 0.16, 0.08)), (246, 248, 252), loc=(1.1, -1.88, 1.02), parent=root, ol=0.004, mat=snow)
+    T.prop('chimney', T._box((0.6, 0.6, 4.6), off=(0, 0, 2.3)), (130, 128, 124), loc=(2.0, 0.8, 0), parent=root, ol=0.008, tex='noise', color2=(100, 98, 96), scale=6)
+    K.smoke_puffs((loc[0] + 2.0 * s, loc[1] + 0.8 * s, 4.7 * s), n=6, size=0.5)
+    return root
+
+
+def snow_woods(T, seed=1, sign='ALMONTE\nONTARIO', flakes=None, cabin=True):
+    """The snowy pine woods of Ontario: a log cabin at (-2.6, 9) with smoke, a frozen pond at (3.6, 11), pines with
+    snow on every tier, a red signpost at (1.6, 3.2), a fence of split rails, snow drifting down."""
+    T.sky((110, 160, 220), (236, 240, 246), 1.0)
+    T.sun(18, -35, 3.0, (255, 236, 214), angle=3)
+    T.clouds(10, seed, color=(250, 250, 255), glow=0.4)
+    T.haze(16, 260, 0.7)
+    T.ground(300, (242, 245, 250), (220, 228, 240), tex='ground', scale=0.15, z=-0.02)
+    K.hills(600, 50, 18, 0.012, (240, 244, 250), (196, 208, 226), center=(0, 30))
+    K.ridge(230, 30, 70, (120, 150, 170), seed=seed)
+    snow = shared('snowbank', (246, 248, 252), rough=0.9, tex='noise', color2=(226, 232, 242), scale=3)
+    rnd = random.Random(seed)
+    spots = []
+    for i in range(70):
+        x, y = rnd.uniform(-26, 26), rnd.uniform(5, 60)
+        if abs(x) < 4.5 and y < 16:
+            continue
+        spots.append((x, y))
+    for (x, y) in [(-4.8, 6.0), (5.4, 6.8), (-6.5, 12.5), (7.0, 14)] + spots:
+        s = rnd.uniform(0.9, 1.6)
+        K.tree((x, y, 0), s=s, kind='pine', color=(36, 84, 58), seed=int(x * 7 + y))
+        for i in range(3):
+            T.prop('pinesnow', T._cyl(0.7 * s * (1 - i * 0.25), 0.55 * s, 10, r2=0.0, off=(0, 0, 2.3 * s + i * 0.9 * s)), (246, 248, 252), loc=(x, y, 0), ol=0.0, mat=snow)
+    if cabin:
+        log_cabin(T, (-2.6, 9.0, 0), yaw=0.25)
+    T.prop('pond', T._cyl(2.4, 0.03, 32), (180, 214, 236), loc=(3.6, 11.0, 0.0), rot=(0, 0, 0), ol=0.006, rough=0.08)
+    for k in range(5):
+        T.prop('rail', T._box((2.0, 0.08, 0.08)), (120, 86, 56), loc=(-1.2 - k * 1.9, 4.2 + k * 0.4, 0.55 + (k % 2) * 0.25), rot=(0, 0, 0.2), ol=0.004, tex='wood')
+    if sign:
+        K.signpost((1.6, 3.2, 0), sign, yaw=-0.3, color=(170, 40, 34))
+    if flakes:
+        snowfall(T, flakes[0], flakes[1], (-5, 5, -1, 10), z=(0, 6), n=160, seed=seed)
+
+
+def court_img(w=1500, h=2800):
+    """A modern court seen from above (top = the far basket): maple, red keys, white lines, a centre circle."""
+    def draw(im, d):
+        rnd = random.Random(3)
+        d.rectangle([0, 0, w, h], fill=(222, 170, 106, 255))
+        for x in range(0, w, 30):
+            d.line([(x, 0), (x, h)], fill=(206, 154, 92, 255), width=2)
+        for k in range(400):
+            x, y = rnd.randrange(0, w, 30), rnd.uniform(0, h)
+            d.line([(x, y), (x + 30, y)], fill=(200, 148, 88, 255), width=2)
+        white, red = (250, 248, 240, 255), (196, 44, 40, 255)
+        d.rectangle([20, 20, w - 20, h - 20], outline=white, width=10)
+        for top in (True, False):
+            y0 = 20 if top else h - 20
+            sgn = 1 if top else -1
+            kx0, kx1 = w / 2 - 245, w / 2 + 245
+            ky1 = y0 + sgn * 580
+            d.rectangle([kx0, min(y0, ky1), kx1, max(y0, ky1)], fill=red, outline=white, width=8)
+            d.ellipse([w / 2 - 180, ky1 - 180, w / 2 + 180, ky1 + 180], outline=white, width=8)
+            cy = y0 + sgn * 160
+            d.arc([w / 2 - 675, cy - 675, w / 2 + 675, cy + 675], 0 if top else 180, 180 if top else 360, fill=white, width=8)
+            d.line([(w / 2 - 675, y0), (w / 2 - 675, cy)], fill=white, width=8)
+            d.line([(w / 2 + 675, y0), (w / 2 + 675, cy)], fill=white, width=8)
+        d.line([(20, h / 2), (w - 20, h / 2)], fill=white, width=8)
+        d.ellipse([w / 2 - 180, h / 2 - 180, w / 2 + 180, h / 2 + 180], fill=red, outline=white, width=8)
+    return _canvas('court', [w, h, 1], w, h, draw)
+
+
+def crowd_img(seed=1, w=1600, h=500, rows=6):
+    """Packed seats seen from the court: rows of fans in team colours, heads and waving hands."""
+    def draw(im, d):
+        rnd = random.Random(seed)
+        d.rectangle([0, 0, w, h], fill=(40, 36, 44, 255))
+        rh = h / rows
+        for r in range(rows):
+            y = r * rh
+            d.rectangle([0, y + rh * 0.78, w, y + rh], fill=(120, 30, 36, 255))
+            x = rnd.uniform(0, 20)
+            while x < w:
+                col = rnd.choice(((214, 60, 50), (250, 246, 236), (40, 80, 160), (240, 180, 40), (214, 60, 50), (60, 60, 70)))
+                skin = rnd.choice(((250, 220, 190), (230, 180, 140), (170, 110, 70), (120, 80, 50)))
+                d.rectangle([x, y + rh * 0.45, x + rh * 0.5, y + rh * 0.85], fill=col + (255,))
+                d.ellipse([x + rh * 0.08, y + rh * 0.15, x + rh * 0.42, y + rh * 0.5], fill=skin + (255,))
+                if rnd.random() < 0.25:
+                    d.line([(x + rh * 0.45, y + rh * 0.5), (x + rh * 0.6, y + rh * 0.05)], fill=skin + (255,), width=6)
+                x += rh * rnd.uniform(0.52, 0.7)
+    return _canvas('crowd', [seed, w, h, rows], w, h, draw)
+
+
+def backboard_img(w=720, h=420):
+    def draw(im, d):
+        d.rectangle([0, 0, w, h], fill=(220, 236, 248, 70))
+        d.rectangle([0, 0, w - 1, h - 1], outline=(250, 250, 250, 255), width=22)
+        d.rectangle([w / 2 - 120, h - 200, w / 2 + 120, h - 40], outline=(250, 250, 250, 255), width=14)
+    return _canvas('backboard', [w, h], w, h, draw)
+
+
+def modern_hoop(T, y=18.8, side=1, ball_t=None):
+    """A modern basket at the end y (the board faces the court): padded stanchion, glass board, orange rim, white net."""
+    b = y + side * 0.0
+    T.prop('stanbase', T._box((1.4, 2.0, 1.0), off=(0, 0, 0.5), bevel=0.08), (30, 60, 140), loc=(0, b + side * 2.8, 0), ol=0.008, rough=0.5)
+    T.prop('stanpole', T._box((0.3, 0.3, 3.0), off=(0, 0, 1.5)), (40, 44, 52), loc=(0, b + side * 2.6, 0.9), ol=0.006)
+    T.prop('stanarm', T._box((0.26, 2.4, 0.26)), (40, 44, 52), loc=(0, b + side * 1.3, 3.75), rot=(side * -0.25, 0, 0), ol=0.006)
+    T.picture('board', backboard_img(), 1.83, 1.07, loc=(0, b, 3.35), rot=(0, 0, 0 if side > 0 else math.pi), thick=0.01, alpha=True, rough=0.05)
+    T.prop('boardframe', T._box((1.9, 0.05, 0.06)), (40, 44, 52), loc=(0, b + side * 0.04, 2.82), ol=0.004)
+    rc = (0, b - side * 0.38, BB_RIM)
+    T.prop('rim', _torus(0.23, 0.012, 40, 8), (240, 90, 30), loc=rc, ol=0.003, rough=0.35)
+    T.prop('rimbracket', T._box((0.16, 0.16, 0.04)), (240, 90, 30), loc=(0, b - side * 0.08, BB_RIM), ol=0.003)
+    T.prop('net', _tube(0.15, 0.23, 0.42, off=(0, 0, -0.21)), (250, 250, 250), loc=rc, ol=0.0, tex='checker', color2=(200, 200, 205), scale=26, rough=0.9)
+    return rc
+
+
+def arena(T, seed=1, crowd=True):
+    """A modern arena at game time, court along +Y (x ±7.5, y -8…20; the basket at the far end, rim (0, 18.42, 3.05)):
+    a glossy court, stands of fans on three sides, a jumbotron, banners, bright lights."""
+    T.sky((16, 18, 28), (30, 30, 44), 0.25)
+    T.picture('court', court_img(), 15, 28, loc=(0, 6, 0.005), rot=(-math.pi / 2, 0, 0), thick=0.01, rough=0.18)
+    T.prop('apron', T._box((24, 40, 0.02)), (40, 40, 52), loc=(0, 6, -0.01), ol=0.0, rough=0.4)
+    modern_hoop(T, 18.8, 1)
+    for k in range(7):  # stands rise behind the baseline and along both sides
+        z, step = 0.5 + k * 0.75, k * 0.9
+        T.prop('tierb', T._box((22, 0.9, 0.75)), (60, 40, 50), loc=(0, 22.4 + step, z - 0.37), ol=0.003)
+        for sx in (-1, 1):
+            T.prop('tiers', T._box((0.9, 30, 0.75)), (60, 40, 50), loc=(sx * (10.0 + step), 6, z - 0.37), ol=0.003)
+    if crowd:
+        a = math.atan2(0.75, 0.9)
+        T.picture('crowdb', crowd_img(seed, rows=7), 22, 7.4, loc=(0, 25.0, 2.9), rot=(-a, 0, 0), thick=0.01, emit=0.35)
+        for sx in (-1, 1):
+            T.picture('crowds', crowd_img(seed + 1 + sx, w=2400, rows=7), 30, 7.4, loc=(sx * 12.6, 6, 2.9), rot=(-a, 0, math.radians(90 * -sx)), thick=0.01, emit=0.35)
+    T.prop('jumbo', T._box((4, 4, 2.4)), (30, 30, 36), loc=(0, 6, 11), ol=0.006)
+    for k in range(4):
+        r = k * math.pi / 2
+        T.picture('jumboscreen', paint2d.sign('13 RULES\nSINCE 1891', 900, 540, bg=(20, 24, 40), fg=(255, 210, 80), border=(214, 60, 50)), 3.6, 2.1,
+                  loc=(2.02 * math.sin(r), 6 - 2.02 * math.cos(r), 11), rot=(0, 0, r), emit=2.0, thick=0.01)
+    for k, x in enumerate((-6, -2, 2, 6)):
+        T.picture('banner', paint2d.sign(('CHAMPIONS', 'HALL OF FAME', 'SINCE 1891', 'SPRINGFIELD')[k], 400, 900, bg=(30, 60, 140), fg=(250, 246, 236),
+                                         border=(240, 180, 40)), 1.2, 2.7, loc=(x, 26.5, 9.5), thick=0.01)
+    T.prop('arenaroof', T._box((44, 52, 0.3)), (26, 26, 34), loc=(0, 6, 15.2), ol=0.0, rough=0.8)
+    glow = T.flat('ceillight', (255, 250, 236), 6.0)
+    for x in range(-12, 13, 3):
+        T.prop('truss', T._box((0.25, 46, 0.4)), (60, 62, 70), loc=(x, 6, 14.6), ol=0.003, rough=0.4)
+        for y in range(-10, 26, 4):
+            T.mesh('ceillight', T._cyl(0.38, 0.06, 14), glow, loc=(x + 1.5, y, 14.75))
+    for x in (-6, 0, 6):
+        for y in (-2, 6, 14):
+            T.lamp((x, y, 13), 1500, (255, 250, 240), 3.0, kind='AREA')
+    T.lamp((0, 16, 7), 600, (255, 244, 230), 4.0, kind='AREA')
+
+
+def earth_mat(r):
+    """Oceans, green and tan continents (noise through a hard ramp) and white polar caps, in object space."""
+    m, nt, out = T._nodes('earthskin')
+    L = nt.links
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    nz = nt.nodes.new('ShaderNodeTexNoise')
+    nz.inputs['Scale'].default_value = 1.8 / r
+    nz.inputs['Detail'].default_value = 7.0
+    nz.inputs['Roughness'].default_value = 0.6
+    ramp = nt.nodes.new('ShaderNodeValToRGB')
+    ramp.color_ramp.interpolation = 'CONSTANT'
+    els = ramp.color_ramp.elements
+    els[0].position, els[0].color = 0.0, T._rgba((28, 78, 176))
+    els[1].position, els[1].color = 0.53, T._rgba((72, 150, 66))
+    for pos, col in ((0.5, (46, 112, 206)), (0.6, (120, 160, 70)), (0.66, (196, 172, 112))):
+        e = els.new(pos)
+        e.color = T._rgba(col)
+    sep = nt.nodes.new('ShaderNodeSeparateXYZ')
+    ab = nt.nodes.new('ShaderNodeMath')
+    ab.operation = 'ABSOLUTE'
+    gt = nt.nodes.new('ShaderNodeMath')
+    gt.operation = 'GREATER_THAN'
+    gt.inputs[1].default_value = 0.84 * r
+    mix = nt.nodes.new('ShaderNodeMix')
+    mix.data_type = 'RGBA'
+    mix.inputs[7].default_value = T._rgba((246, 248, 252))
+    bs = nt.nodes.new('ShaderNodeBsdfPrincipled')
+    bs.inputs['Roughness'].default_value = 0.5
+    L.new(tc.outputs['Object'], nz.inputs['Vector'])
+    L.new(nz.outputs['Fac'], ramp.inputs['Fac'])
+    L.new(tc.outputs['Object'], sep.inputs[0])
+    L.new(sep.outputs['Z'], ab.inputs[0])
+    L.new(ab.outputs[0], gt.inputs[0])
+    L.new(gt.outputs[0], mix.inputs[0])
+    L.new(ramp.outputs['Color'], mix.inputs[6])
+    L.new(mix.outputs[2], bs.inputs['Base Color'])
+    L.new(bs.outputs[0], out.inputs[0])
+    return m
+
+
+def atmos_mat():
+    """A see-through blue glow that only shows at the planet's rim (Layer Weight facing → transparent/emission)."""
+    m, nt, out = T._nodes('atmos')
+    L = nt.links
+    lw = nt.nodes.new('ShaderNodeLayerWeight')
+    lw.inputs['Blend'].default_value = 0.35
+    pw = nt.nodes.new('ShaderNodeMath')
+    pw.operation = 'POWER'
+    pw.inputs[1].default_value = 2.2
+    tr = nt.nodes.new('ShaderNodeBsdfTransparent')
+    em = nt.nodes.new('ShaderNodeEmission')
+    em.inputs['Color'].default_value = T._rgba((110, 170, 255))
+    em.inputs['Strength'].default_value = 2.5
+    mx = nt.nodes.new('ShaderNodeMixShader')
+    L.new(lw.outputs['Facing'], pw.inputs[0])
+    L.new(pw.outputs[0], mx.inputs[0])
+    L.new(tr.outputs[0], mx.inputs[1])
+    L.new(em.outputs[0], mx.inputs[2])
+    L.new(mx.outputs[0], out.inputs[0])
+    return m
+
+
+def planet_earth(T, t0, t1, loc=(0, 8, 1.6), r=2.2, balls=10, seed=1):
+    """The whole planet turning in space, a ring of basketballs orbiting it; stars behind."""
+    T.sky((4, 6, 16), (8, 10, 26), 0.2)
+    rnd = random.Random(seed)
+    star = T.flat('star', (255, 255, 255), 2.0)
+    def stars(bm):
+        for k in range(500):
+            th, ph = rnd.uniform(0, 2 * math.pi), rnd.uniform(-1.2, 1.2)
+            R = 70
+            p = Vector((R * math.cos(ph) * math.cos(th), R * math.cos(ph) * math.sin(th) + 30, R * math.sin(ph)))
+            m = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=rnd.uniform(0.06, 0.18))
+            for v in m['verts']:
+                v.co += p
+    T.mesh('stars', stars, star)
+    root = T._link(bpy.data.objects.new('earth', None))
+    root.location = loc
+    root.rotation_euler = (0.4, 0, 0)
+    T.mesh('earthball', T._sphere(r, seg=64, rings=32), earth_mat(r), parent=root)
+    T.mesh('atmos', T._sphere(r * 1.05, seg=48, rings=24), atmos_mat(), loc=loc)
+    T.key(root, 'rotation_euler', t0, (0.4, 0, 0), 'LINEAR')
+    T.key(root, 'rotation_euler', t1, (0.4, 0, 0.9), 'LINEAR')
+    for k in range(balls):
+        piv = T._link(bpy.data.objects.new('orbit', None))
+        piv.location = loc
+        piv.rotation_euler = (0.35 + rnd.uniform(-0.15, 0.15), rnd.uniform(-0.2, 0.2), 0)
+        a0 = k * 2 * math.pi / balls
+        basketball(T, (r * 1.45 * math.cos(a0), r * 1.45 * math.sin(a0), 0), r=0.24, parent=piv, name=f'orb{k}')
+        T.key(piv, 'rotation_euler', t0, (piv.rotation_euler[0], piv.rotation_euler[1], 0), 'LINEAR')
+        T.key(piv, 'rotation_euler', t1, (piv.rotation_euler[0], piv.rotation_euler[1], 1.4), 'LINEAR')
+    T.sun(20, -70, 4.0, (255, 246, 236), angle=1)
+
+
+# ---------------------------------------------------------------- chocolate chip cookie: the Toll House Inn, Whitman, Massachusetts, 1930s
+def cookie(T, loc, r=0.045, parent=None, name='cookie', seed=0, rot=0.0):
+    """A golden chocolate chip cookie: a lumpy domed disc with dark chunks on top. Returns its root (key location)."""
+    rnd = random.Random(seed)
+    root = T._link(bpy.data.objects.new(name, None), parent)
+    root.location = loc
+    root.rotation_euler = (0, 0, rot)
+    dough = shared('cookiedough', (214, 156, 84), rough=0.85, tex='noise', color2=(170, 106, 48), scale=70)
+    choc = shared('chocchunk', (58, 32, 20), rough=0.3)
+
+    def body(bm):
+        bmesh.ops.create_uvsphere(bm, u_segments=22, v_segments=10, radius=r)
+        for v in bm.verts:
+            a = math.atan2(v.co.y, v.co.x)
+            k = 1 + 0.07 * math.sin(a * 5 + seed) + 0.04 * math.sin(a * 9 + seed * 2)
+            v.co = Vector((v.co.x * k, v.co.y * k, v.co.z * (0.3 if v.co.z > 0 else 0.12)))
+
+    def chips(bm):
+        for k in range(8):
+            a, d = rnd.uniform(0, 2 * math.pi), r * math.sqrt(rnd.uniform(0.0, 0.62))
+            cr = r * rnd.uniform(0.12, 0.18)
+            g = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=cr)
+            zt = 0.3 * r * math.sqrt(max(0.0, 1 - (d / r) ** 2))
+            for v in g['verts']:
+                v.co = Vector((v.co.x + d * math.cos(a), v.co.y + d * math.sin(a), v.co.z * 0.75 + zt - cr * 0.15))
+    T.prop(name + '.body', body, (214, 156, 84), parent=root, ol=0.0015, mat=dough)
+    T.mesh(name + '.chips', chips, choc, parent=root, smooth=False)
+    return root
+
+
+def cookie_tray(T, loc, cols=3, rows=2, r=0.045, skip=(), seed=1, name='tray', parent=None):
+    """A blackened-tin cookie sheet (rim raised) with cols × rows cookies; skip: (i, j) slots left empty.
+    Returns the world spot of each slot {(i, j): (x, y, z)} (z = the sheet's top)."""
+    x0, y0, z0 = loc
+    w, d = cols * r * 2.7 + 0.04, rows * r * 2.7 + 0.04
+    tin = shared('tin', (120, 124, 132), rough=0.32, tex='noise', color2=(88, 90, 96), scale=20)
+    T.prop(name, T._box((w, d, 0.008), off=(0, 0, 0.004)), (120, 124, 132), loc=loc, ol=0.002, mat=tin, parent=parent)
+    for sx in (-1, 1):
+        T.prop(name + 'rim', T._box((0.008, d, 0.016), off=(sx * w / 2, 0, 0.008)), (120, 124, 132), loc=loc, ol=0.0, mat=tin, parent=parent)
+    spots = {}
+    for i in range(cols):
+        for j in range(rows):
+            p = (x0 + (i - (cols - 1) / 2) * r * 2.7, y0 + (j - (rows - 1) / 2) * r * 2.7, z0 + 0.008)
+            spots[(i, j)] = p
+            if (i, j) not in skip:
+                cookie(T, (p[0], p[1], p[2] + r * 0.12), r=r, seed=seed * 7 + i * 3 + j, rot=i + j, name=f'{name}c', parent=parent)
+    return spots
+
+
+def choc_bar(T, loc, yaw=0.0, chops=(), seed=1, name='bar'):
+    """A semi-sweet bar (6 × 3 squares) on its torn paper wrapper and foil; at each time in `chops` the knife falls
+    through the next column and those squares break into chunks that skid apart."""
+    rnd = random.Random(seed)
+    root = T._link(bpy.data.objects.new(name, None))
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    choc = shared('chocbar', (66, 36, 22), rough=0.28)
+    T.prop('foil', T._box((0.2, 0.11, 0.002)), (200, 204, 210), parent=root, loc=(0.03, 0.0, 0.001), rot=(0, 0, 0.06), ol=0.0, rough=0.25, tex='noise',
+           color2=(150, 154, 160), scale=40)
+    T.picture('wrapper', wrapper_img('front'), 0.17, 0.085, loc=(0.16, 0.04, 0.003), rot=(math.radians(-90), 0, -0.3), parent=root, thick=0.002)
+    cs, ch = 0.026, 0.012
+    for i in range(6):
+        t = chops[i] if i < len(chops) else None
+        for j in range(3):
+            p = ((i - 2.5) * cs, (j - 1) * cs, 0.004 + ch / 2)
+            sq = T.prop('square', T._box((cs * 0.94, cs * 0.94, ch), bevel=0.002), (66, 36, 22), parent=root, loc=p, ol=0.001, mat=choc)
+            if t is not None:
+                q = (p[0] + rnd.uniform(-0.018, 0.018) + 0.01 * (i - 2.5), p[1] + rnd.uniform(-0.02, 0.02) + 0.012 * (j - 1), p[2])
+                T.key(sq, 'location', t, p, 'CONSTANT')
+                T.key(sq, 'location', t + 0.12, q)
+                T.key(sq, 'rotation_euler', t, (0, 0, 0), 'CONSTANT')
+                T.key(sq, 'rotation_euler', t + 0.12, (rnd.uniform(-0.3, 0.3), rnd.uniform(-0.3, 0.3), rnd.uniform(-0.8, 0.8)))
+    return root
+
+
+def chef_knife(T, loc, yaw=0.0, chops=(), step=0.026, name='knife'):
+    """A chef's knife held over the board; for each time in `chops` it lifts and drops, one bar column further on."""
+    root = T._link(bpy.data.objects.new(name, None))
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    steel = shared('steel', (214, 218, 224), rough=0.15)
+    T.prop('blade', T._box((0.006, 0.26, 0.055), off=(0, 0.0, 0.0275), bevel=0.002), (214, 218, 224), parent=root, ol=0.0015, mat=steel)
+    T.prop('handle', T._box((0.02, 0.12, 0.028), off=(0, 0.19, 0.035), bevel=0.006), (54, 34, 24), parent=root, ol=0.002, tex='wood')
+    for k, t in enumerate(chops):
+        x = loc[0] + (k - 2.5) * step
+        T.key(root, 'location', t - 0.16, (x, loc[1], loc[2] + 0.09))
+        T.key(root, 'location', t, (x, loc[1], loc[2]))
+        T.key(root, 'location', t + 0.06, (x, loc[1], loc[2]))
+    return root
+
+
+def mixing_bowl(T, loc, r=0.17, drops=None, n=12, stir=None, seed=1, name='bowl'):
+    """A cream enamel mixing bowl with a blue band, pale dough inside; drops=(t0, t1): chocolate chunks rain into the
+    dough; stir=(t0, t1): a wooden spoon circles through it."""
+    rnd = random.Random(seed)
+    root = T._link(bpy.data.objects.new(name, None))
+    root.location = loc
+    enamel = shared('enamel', (242, 238, 226), rough=0.25)
+    T.prop('bowlwall', _tube(r * 0.55, r, r * 0.72, seg=36, off=(0, 0, r * 0.36)), (242, 238, 226), parent=root, ol=0.004, mat=enamel)
+    T.prop('bowlfoot', T._cyl(r * 0.55, 0.012, 28, off=(0, 0, 0.006)), (242, 238, 226), parent=root, ol=0.003, mat=enamel)
+    T.prop('bowlband', _torus(r * 0.99, 0.008, 40, 6, off=(0, 0, r * 0.7)), (40, 80, 160), parent=root, ol=0.0, rough=0.25)
+    dough = shared('rawdough', (232, 198, 146), rough=0.9, tex='noise', color2=(214, 176, 120), scale=30)
+    T.mesh('dough', T._sphere(r * 0.86, scale=(1, 1, 0.34), seg=28, rings=14, off=(0, 0, r * 0.5)), dough, parent=root)
+    choc = shared('chocchunk', (58, 32, 20), rough=0.3)
+    for k in range(n):
+        a, d = rnd.uniform(0, 2 * math.pi), r * math.sqrt(rnd.uniform(0.02, 0.5))
+        rest = (d * math.cos(a), d * math.sin(a), r * 0.5 + r * 0.28 * math.sqrt(max(0, 1 - (d / (r * 0.86)) ** 2)))
+        g = T.prop('chunk', T._box((0.018, 0.016, 0.012), bevel=0.002), (58, 32, 20), parent=root, loc=rest, rot=(rnd.uniform(0, 1), rnd.uniform(0, 1), rnd.uniform(0, 3)),
+                   ol=0.001, mat=choc)
+        if drops:
+            t = drops[0] + (drops[1] - drops[0]) * k / max(1, n - 1)
+            T.key(g, 'location', drops[0] - 0.05, (rest[0], rest[1], rest[2] + 0.5), 'CONSTANT')
+            T.key(g, 'location', t, (rest[0] * 0.6, rest[1] * 0.6, rest[2] + 0.45), 'LINEAR')
+            T.key(g, 'location', t + 0.18, rest)
+    if stir:
+        piv = T._link(bpy.data.objects.new('stir', None), root)
+        piv.location = (0, 0, r * 0.6)
+        sp = T._link(bpy.data.objects.new('spoon', None), piv)
+        sp.location = (r * 0.4, 0, 0)
+        sp.rotation_euler = (0, -0.35, 0)
+        wood = shared('spoonwood', (200, 150, 90), rough=0.6, tex='wood', scale=12)
+        T.prop('spoonh', T._cyl(0.008, 0.32, 10, off=(0, 0, 0.16)), (200, 150, 90), parent=sp, ol=0.0015, mat=wood)
+        T.prop('spoonb', T._sphere(0.028, scale=(0.8, 1, 0.35)), (200, 150, 90), parent=sp, ol=0.0015, mat=wood)
+        T.key(piv, 'rotation_euler', stir[0], (0, 0, 0), 'LINEAR')
+        T.key(piv, 'rotation_euler', stir[1], (0, 0, 2 * math.pi * (stir[1] - stir[0]) / 0.9), 'LINEAR')
+    return root
+
+
+def wrapper_img(side='front', w=640, h=320):
+    """The chocolate bar's paper wrapper. front: SEMI-SWEET CHOCOLATE; back: the cookie recipe printed on it."""
+    def draw(im, d):
+        if side == 'front':
+            d.rectangle([0, 0, w - 1, h - 1], fill=(36, 52, 112, 255), outline=(220, 186, 96, 255), width=10)
+            d.rectangle([24, 24, w - 25, h - 25], outline=(220, 186, 96, 255), width=3)
+            d.text((w / 2, h * 0.36), 'SEMI-SWEET', font=paint2d._fit(d, 'SEMI-SWEET', paint2d.FONT_SIGN, w * 0.8, 96), fill=(246, 236, 210, 255), anchor='mm')
+            d.text((w / 2, h * 0.68), 'CHOCOLATE', font=paint2d._fit(d, 'CHOCOLATE', paint2d.FONT_SIGN, w * 0.7, 80), fill=(220, 186, 96, 255), anchor='mm')
+        else:
+            d.rectangle([0, 0, w - 1, h - 1], fill=(36, 52, 112, 255))
+            d.rectangle([18, 18, w - 19, h - 19], fill=(246, 238, 216, 255), outline=(170, 40, 34, 255), width=6)
+            d.text((w / 2, 62), 'TOLL HOUSE COOKIES', font=paint2d._fit(d, 'TOLL HOUSE COOKIES', paint2d.FONT_SIGN, w * 0.84, 60), fill=(170, 40, 34, 255), anchor='mm')
+            for k, line in enumerate(('1 CUP BUTTER   3/4 CUP SUGAR', '2 EGGS   2 1/4 CUPS FLOUR', 'CHOP THIS BAR INTO BITS', 'BAKE AT 375°F')):
+                d.text((w / 2, 128 + k * 44), line, font=paint2d._font(paint2d.FONT_SIGN, 34), fill=(40, 30, 26, 255), anchor='mm')
+    return _canvas('wrapper', [side, w, h, 1], w, h, draw)
+
+
+def diploma_img(w=1000, h=740):
+    def draw(im, d):
+        d.rectangle([0, 0, w - 1, h - 1], fill=(248, 242, 224, 255), outline=(170, 130, 60, 255), width=16)
+        d.rectangle([34, 34, w - 35, h - 35], outline=(170, 130, 60, 255), width=4)
+        d.text((w / 2, 110), 'FRAMINGHAM STATE NORMAL SCHOOL', font=paint2d._fit(d, 'FRAMINGHAM STATE NORMAL SCHOOL', paint2d.FONT_SIGN, w * 0.8, 54),
+               fill=(60, 44, 30, 255), anchor='mm')
+        d.text((w / 2, 200), 'HOUSEHOLD ARTS', font=paint2d._font(paint2d.FONT_SIGN, 44), fill=(120, 90, 50, 255), anchor='mm')
+        d.text((w / 2, 360), 'DIETITIAN', font=paint2d._fit(d, 'DIETITIAN', paint2d.FONT_SIGN, w * 0.7, 170), fill=(150, 36, 30, 255), anchor='mm')
+        d.text((w / 2, 520), 'RUTH GRAVES  ·  1924', font=paint2d._font(paint2d.FONT_SIGN, 50), fill=(60, 44, 30, 255), anchor='mm')
+        d.ellipse([w - 250, h - 230, w - 90, h - 70], fill=(200, 40, 34, 255), outline=(150, 26, 22, 255), width=6)
+        d.ellipse([w - 222, h - 202, w - 118, h - 98], outline=(250, 220, 160, 255), width=4)
+        for k in range(3):
+            d.line([(110, h - 120 + k * 22), (420, h - 120 + k * 22)], fill=(120, 100, 70, 255), width=3)
+    return _canvas('diploma', [w, h, 1], w, h, draw)
+
+
+def cookbook_img(w=600, h=820):
+    def draw(im, d):
+        d.rectangle([0, 0, w - 1, h - 1], fill=(142, 36, 20, 255), outline=(90, 20, 12, 255), width=12)
+        d.rectangle([60, 70, w - 61, 360], fill=(246, 236, 214, 255), outline=(60, 34, 24, 255), width=5)
+        d.text((w / 2, 140), 'TOLL HOUSE', font=paint2d._fit(d, 'TOLL HOUSE', paint2d.FONT_SIGN, w * 0.72, 100), fill=(60, 34, 24, 255), anchor='mm')
+        d.text((w / 2, 240), 'TRIED AND TRUE', font=paint2d._fit(d, 'TRIED AND TRUE', paint2d.FONT_SIGN, w * 0.66, 56), fill=(142, 36, 20, 255), anchor='mm')
+        d.text((w / 2, 310), 'RECIPES', font=paint2d._font(paint2d.FONT_SIGN, 52), fill=(142, 36, 20, 255), anchor='mm')
+        cx, cy, r = w / 2, 560, 130
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(216, 160, 88, 255), outline=(60, 34, 24, 255), width=6)
+        rnd = random.Random(4)
+        for k in range(9):
+            a, q = rnd.uniform(0, 6.28), rnd.uniform(0, 0.75) * r
+            x, y = cx + q * math.cos(a), cy + q * math.sin(a)
+            d.polygon([(x - 16, y + 11), (x, y - 16), (x + 16, y + 11)], fill=(62, 34, 20, 255))
+        d.text((w / 2, h - 70), 'RUTH WAKEFIELD  ·  1938', font=paint2d._font(paint2d.FONT_SIGN, 34), fill=(246, 220, 170, 255), anchor='mm')
+    return _canvas('cookbook', [w, h, 1], w, h, draw)
+
+
+def recipe_page_img(w=700, h=900):
+    def draw(im, d):
+        d.rectangle([0, 0, w - 1, h - 1], fill=(250, 244, 228, 255))
+        d.text((w / 2, 90), 'TOLL HOUSE', font=paint2d._font(paint2d.FONT_SIGN, 60), fill=(142, 36, 20, 255), anchor='mm')
+        d.text((w / 2, 170), 'CHOCOLATE CRUNCH COOKIES', font=paint2d._fit(d, 'CHOCOLATE CRUNCH COOKIES', paint2d.FONT_SIGN, w * 0.86, 56), fill=(60, 40, 30, 255), anchor='mm')
+        for k, line in enumerate(('1 CUP BUTTER', '3/4 CUP BROWN SUGAR', '3/4 CUP WHITE SUGAR', '2 EGGS, BEATEN', '2 1/4 CUPS FLOUR', '1 TSP SODA, 1 TSP SALT',
+                                  '1 CUP CHOPPED NUTS', '2 BARS SEMI-SWEET CHOCOLATE,', 'CUT IN PIECES')):
+            d.text((90, 260 + k * 62), line, font=paint2d._font(paint2d.FONT_SIGN, 38), fill=(50, 40, 34, 255), anchor='lm')
+    return _canvas('recipepage', [w, h, 1], w, h, draw)
+
+
+def contract_img(w=760, h=980):
+    def draw(im, d):
+        d.rectangle([0, 0, w - 1, h - 1], fill=(250, 246, 234, 255), outline=(150, 140, 120, 255), width=4)
+        d.text((w / 2, 90), 'AGREEMENT', font=paint2d._font(paint2d.FONT_SIGN, 84), fill=(30, 30, 40, 255), anchor='mm')
+        for k, (line, hot) in enumerate((('1.  THE RECIPE', True), ('2.  THE TOLL HOUSE NAME', True), ('PRINTED ON EVERY PACKAGE', False),
+                                         ('PAYMENT:  $1', False), ('', False), ('SIGNED', False))):
+            y = 230 + k * 110
+            d.text((80, y), line, font=paint2d._font(paint2d.FONT_SIGN, 54), fill=(30, 30, 40, 255), anchor='lm')
+            if hot:
+                d.ellipse([56, y - 52, w - 70, y + 52], outline=(200, 30, 30, 255), width=7)
+        d.line([(80, 900), (360, 900)], fill=(30, 30, 40, 255), width=3)
+        d.line([(420, 900), (700, 900)], fill=(30, 30, 40, 255), width=3)
+    return _canvas('contract', [w, h, 1], w, h, draw)
+
+
+def bill_img(w=780, h=330):
+    """A plain one-dollar note (not a copy of a real banknote): green guilloche border, 1s, ONE DOLLAR."""
+    def draw(im, d):
+        d.rectangle([0, 0, w - 1, h - 1], fill=(214, 228, 200, 255), outline=(48, 92, 52, 255), width=10)
+        for k in range(14):
+            d.rectangle([24 + k * 2, 24 + k * 2, w - 25 - k * 2, h - 25 - k * 2], outline=(150, 186, 140, 255), width=1)
+        d.ellipse([w / 2 - 90, 70, w / 2 + 90, h - 70], fill=(170, 200, 160, 255), outline=(48, 92, 52, 255), width=5)
+        d.text((w / 2, h / 2), '1', font=paint2d._font(paint2d.FONT_SIGN, 150), fill=(48, 92, 52, 255), anchor='mm')
+        for x in (90, w - 90):
+            for y in (80, h - 80):
+                d.text((x, y), '1', font=paint2d._font(paint2d.FONT_SIGN, 70), fill=(48, 92, 52, 255), anchor='mm')
+        d.text((w * 0.27, h / 2), 'ONE', font=paint2d._font(paint2d.FONT_SIGN, 60), fill=(48, 92, 52, 255), anchor='mm')
+        d.text((w * 0.73, h / 2), 'DOLLAR', font=paint2d._font(paint2d.FONT_SIGN, 60), fill=(48, 92, 52, 255), anchor='mm')
+    return _canvas('bill', [w, h, 1], w, h, draw)
+
+
+def chipbag_img(w=420, h=600):
+    def draw(im, d):
+        d.rectangle([0, 0, w - 1, h - 1], fill=(196, 52, 34, 255), outline=(120, 26, 18, 255), width=8)
+        d.rectangle([40, 50, w - 41, 230], fill=(246, 238, 216, 255), outline=(60, 34, 24, 255), width=4)
+        d.text((w / 2, 110), 'CHOCOLATE', font=paint2d._fit(d, 'CHOCOLATE', paint2d.FONT_SIGN, w * 0.74, 70), fill=(60, 34, 24, 255), anchor='mm')
+        d.text((w / 2, 185), 'CHIPS', font=paint2d._font(paint2d.FONT_SIGN, 70), fill=(196, 52, 34, 255), anchor='mm')
+        rnd = random.Random(3)
+        for k in range(16):
+            x, y = rnd.uniform(60, w - 60), rnd.uniform(290, h - 70)
+            d.polygon([(x - 18, y + 13), (x, y - 18), (x + 18, y + 13)], fill=(62, 34, 20, 255), outline=(30, 16, 10, 255))
+        d.text((w / 2, h - 40), 'SEMI-SWEET', font=paint2d._font(paint2d.FONT_SIGN, 34), fill=(250, 226, 170, 255), anchor='mm')
+    return _canvas('chipbag', [w, h, 1], w, h, draw)
+
+
+def chip_bag(T, loc, yaw=0.0, s=1.0, name='chipbag', parent=None):
+    """A standing bag of chocolate chips (front printed, facing -Y before yaw)."""
+    root = T._link(bpy.data.objects.new(name, None), parent)
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    root.scale = (s, s, s)
+    T.prop('bagbody', T._box((0.14, 0.06, 0.2), off=(0, 0, 0.1), bevel=0.012), (196, 52, 34), parent=root, ol=0.002, rough=0.4)
+    T.picture('bagfront', chipbag_img(), 0.13, 0.186, loc=(0, -0.0315, 0.1), parent=root, thick=0.002)
+    T.prop('bagfold', T._box((0.15, 0.03, 0.02), off=(0, 0, 0.205), bevel=0.004), (170, 40, 26), parent=root, ol=0.002, rough=0.4)
+    return root
+
+
+def cookbook3d(T, loc, yaw=0.0, t_close=None, closed=False, name='cookbook', parent=None):
+    """The red 1938 cookbook lying on a table, open at the cookie recipe; at t_close its cover swings shut (cover up)."""
+    root = T._link(bpy.data.objects.new(name, None), parent)
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    red = shared('bookred', (142, 36, 20), rough=0.6)
+    T.prop('bookback', T._box((0.22, 0.3, 0.008), off=(0, 0, 0.004)), (142, 36, 20), parent=root, ol=0.002, mat=red)
+    T.prop('bookpages', T._box((0.21, 0.29, 0.03), off=(0, 0, 0.023)), (246, 240, 224), parent=root, ol=0.002, tex='stripes', color2=(226, 220, 200), scale=200)
+    T.picture('recipepage', recipe_page_img(), 0.19, 0.25, loc=(0, 0, 0.0385), rot=(math.radians(-90), 0, 0), parent=root, thick=0.001)
+    hinge = T._link(bpy.data.objects.new('bookhinge', None), root)
+    hinge.location = (-0.11, 0, 0.04)
+    T.prop('bookcover', T._box((0.22, 0.3, 0.008), off=(0.11, 0, 0.004)), (142, 36, 20), parent=hinge, ol=0.002, mat=red)
+    T.picture('bookcoverimg', cookbook_img(), 0.2, 0.28, loc=(0.11, 0, 0.0085), rot=(math.radians(-90), 0, 0), parent=hinge, thick=0.001)
+    shut, open_ = (0, 0, 0), (0, -math.pi, 0)
+    if t_close is not None:
+        T.key(hinge, 'rotation_euler', t_close, open_)
+        T.key(hinge, 'rotation_euler', t_close + 0.4, shut)
+    else:
+        hinge.rotation_euler = shut if closed else open_
+    return root
+
+
+def inn_kitchen(T, seed=1, diploma=True, year='1937', evening=False):
+    """The Toll House Inn's 1930s kitchen; back wall at y = 6 (room 9 × 10 from y = -4): cream walls over white tile,
+    a black-and-white checker floor, a black cast-iron range with a stovepipe (x -2.7), the window over the cooling
+    counter (x 1.1, counter top z 0.95 at y 5.3), jars on shelves, hanging pans, a calendar with the year, Ruth's
+    framed dietitian diploma (x -0.65, z 1.95). The cooling counter's top is z 1.12. The work table (enamel top z 0.92) stands at (0, 2.6): a chopping
+    board, flour sack, sugar, eggs, butter, a scale. Returns the cooling-tray slots (see cookie_tray)."""
+    T.sky((150, 190, 235), (250, 230, 200), 0.8)
+    T.sun(30 if not evening else 8, -60, 2.6 if not evening else 1.2, (255, 236, 210) if not evening else (255, 170, 110))
+    K.room(9, 10, 3.3, wall=(240, 230, 204), floor=(240, 240, 236), floor_tex='wood', at=(0, -3, 0))
+    restyle_room(wall=(242, 232, 206), stripe=(232, 220, 190), tex='stripes', scale=14, floor=((240, 240, 236), (34, 34, 38)), floor_tex='checker', tiles=0.9)
+    K.wainscot(9, 10, at=(0, -3, 0), color=(244, 244, 238), rail=(60, 120, 90), height=1.2)
+    soft_light(T, 6, 3.3, warm=(255, 230, 196), fill=1.05)
+    # the window and the cooling counter under it
+    K.window((1.1, 5.88, 1.95), 1.6, 1.2, 'hills', seed=seed + 2, emit=1.2)
+    gingham = shared('gingham', (220, 70, 60), rough=0.9, tex='checker', color2=(250, 246, 236), scale=40)
+    for sx in (-1, 1):
+        T.prop('curtain', T._box((0.36, 0.06, 0.8), off=(0, 0, -0.4), bevel=0.02), (220, 70, 60), loc=(1.1 + sx * 0.7, 5.8, 2.62), ol=0.004, mat=gingham)
+    T.prop('valance', T._box((1.9, 0.08, 0.2), bevel=0.02), (220, 70, 60), loc=(1.1, 5.8, 2.66), ol=0.004, mat=gingham)
+    K.counter((1.4, 5.3, 0), w=3.2, color=(70, 120, 92), top=(236, 232, 222))
+    spots = cookie_tray(T, (1.05, 5.25, 1.12), cols=3, rows=2, skip=((2, 0),), seed=seed, name='cooltray')
+    cookie_tray(T, (2.25, 5.32, 1.12), cols=2, rows=2, seed=seed + 3, name='cooltray2')
+    T.prop('rack', T._box((0.5, 0.36, 0.012), off=(0, 0, 0.03)), (190, 190, 196), loc=(0.15, 5.32, 1.12), ol=0.002, rough=0.3)
+    for sx in (-1, 1):
+        T.prop('rackfoot', T._box((0.012, 0.36, 0.03), off=(0, 0, 0.015)), (190, 190, 196), loc=(0.15 + sx * 0.23, 5.32, 1.12), ol=0.0, rough=0.3)
+    for k in range(3):
+        cookie(T, (0.02 + k * 0.13, 5.32, 1.163), seed=40 + k, name='rackcookie')
+    K.pot((2.85, 5.45, 1.12))
+    # the range
+    iron = shared('rangeiron', (34, 34, 38), rough=0.3)
+    chrome = shared('chrome', (220, 222, 228), rough=0.15)
+    T.prop('range', T._box((1.6, 0.8, 0.9), off=(0, 0, 0.45), bevel=0.03), (34, 34, 38), loc=(-2.7, 5.4, 0), ol=0.006, mat=iron)
+    T.prop('rangeback', T._box((1.6, 0.12, 0.5), off=(0, 0, 0.25)), (34, 34, 38), loc=(-2.7, 5.78, 0.9), ol=0.005, mat=iron)
+    T.prop('ovendoor', T._box((0.7, 0.04, 0.5), bevel=0.02), (236, 236, 230), loc=(-3.05, 4.99, 0.42), ol=0.004, rough=0.25)
+    T.prop('ovenhandle', T._cyl(0.015, 0.5, 10, axis='X'), (220, 222, 228), loc=(-3.05, 4.95, 0.62), ol=0.002, mat=chrome)
+    T.prop('ovendoor2', T._box((0.6, 0.04, 0.5), bevel=0.02), (236, 236, 230), loc=(-2.25, 4.99, 0.42), ol=0.004, rough=0.25)
+    for x in (-3.15, -2.75, -2.35):
+        T.prop('burner', T._cyl(0.13, 0.02, 20), (20, 20, 22), loc=(x, 5.35, 0.91), ol=0.002)
+    T.prop('pipe', T._cyl(0.09, 2.4, 16, off=(0, 0, 1.2)), (34, 34, 38), loc=(-3.2, 5.75, 1.4), ol=0.004, mat=iron)
+    T.prop('kettle', T._sphere(0.14, scale=(1, 1, 0.8)), (200, 60, 50), loc=(-2.35, 5.35, 1.02), ol=0.004, rough=0.25)
+    T.prop('spout', T._cyl(0.02, 0.16, 8, r2=0.012, axis='X', off=(0.16, 0, 0)), (200, 60, 50), loc=(-2.35, 5.35, 1.04), rot=(0, -0.5, 0), ol=0.002)
+    # shelves, jars, hanging pans
+    K.shelf((3.4, 5.88, 0), w=1.8, levels=(1.5, 2.0, 2.5), seed=seed + 6, items='jars')
+    T.prop('panrail', T._cyl(0.015, 1.6, 8, axis='X'), (60, 60, 64), loc=(-2.7, 5.8, 2.45), ol=0.002)
+    for k in range(4):
+        x = -3.3 + k * 0.42
+        T.prop('pan', T._cyl(0.13 + 0.02 * (k % 2), 0.03, 20, axis='Y'), (180, 100, 60) if k % 2 else (60, 60, 64), loc=(x, 5.76, 2.15), ol=0.003, rough=0.3)
+        T.prop('panhandle', T._box((0.025, 0.02, 0.22), off=(0, 0, 0.11)), (60, 60, 64), loc=(x, 5.76, 2.2), ol=0.001)
+    if diploma:
+        T.picture('diploma', diploma_img(), 0.68, 0.5, loc=(-0.65, 5.88, 1.95), frame=(60, 40, 26), thick=0.025)
+    K.calendar((-1.55, 5.88, 2.0), 'MARCH', '', year=year)
+    K.wall_clock((0.0, 5.88, 2.75))
+    # the work table
+    T.prop('worktop', T._box((2.2, 1.0, 0.05), off=(0, 0, 0.895)), (242, 240, 232), loc=(0, 2.6, 0), ol=0.004, rough=0.25)
+    T.prop('worktrim', T._box((2.24, 1.04, 0.025), off=(0, 0, 0.86)), (40, 80, 150), loc=(0, 2.6, 0), ol=0.003, rough=0.3)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            T.prop('workleg', T._box((0.07, 0.07, 0.86), off=(0, 0, 0.43)), (236, 234, 226), loc=(sx * 1.0, 2.6 + sy * 0.43, 0), ol=0.003)
+    T.prop('workshelf', T._box((2.0, 0.9, 0.03)), (236, 234, 226), loc=(0, 2.6, 0.22), ol=0.003)
+    T.prop('flour', T._sphere(0.18, scale=(1, 0.8, 1.4), off=(0, 0, 0.2)), (246, 242, 230), loc=(-0.85, 2.85, 0.92), ol=0.004, tex='noise', color2=(226, 220, 204), scale=10)
+    T.prop('flourtie', T._cyl(0.06, 0.04, 10), (180, 140, 90), loc=(-0.85, 2.85, 1.42), ol=0.002)
+    T.prop('sugar', T._cyl(0.08, 0.2, 20, off=(0, 0, 0.1)), (240, 240, 236), loc=(-0.55, 2.95, 0.92), ol=0.003, rough=0.25)
+    T.prop('sugarlid', T._cyl(0.085, 0.03, 20), (40, 80, 150), loc=(-0.55, 2.95, 1.13), ol=0.002)
+    T.prop('eggbowl', T._sphere(0.09, scale=(1, 1, 0.45)), (210, 230, 240), loc=(0.75, 2.92, 0.95), ol=0.003, rough=0.25)
+    for k in range(3):
+        T.prop('egg', T._sphere(0.028, scale=(1, 1, 1.3)), (246, 236, 214), loc=(0.72 + k * 0.03, 2.92 + (k % 2) * 0.03, 0.99), ol=0.0015)
+    T.prop('butter', T._box((0.12, 0.06, 0.05), off=(0, 0, 0.025), bevel=0.005), (250, 232, 150), loc=(0.95, 2.7, 0.92), ol=0.002, rough=0.4)
+    T.prop('scale', T._box((0.2, 0.16, 0.08), off=(0, 0, 0.04), bevel=0.01), (200, 50, 40), loc=(-0.95, 2.5, 0.92), ol=0.003, rough=0.3)
+    T.prop('scaledish', T._cyl(0.11, 0.02, 20), (220, 222, 228), loc=(-0.95, 2.5, 1.01), ol=0.002, mat=chrome)
+    T.prop('board', T._box((0.42, 0.28, 0.02), off=(0, 0, 0.01), bevel=0.004), (190, 140, 90), loc=(-0.2, 2.5, 0.92), ol=0.003, tex='wood', scale=14)
+    T.lamp((0, 2.6, 3.1), 90, (255, 226, 180), 0.6)
+    K.pendant((0, 2.6, 2.6), color=(40, 80, 150), energy=40, ceiling=3.25)
+    K.motes((-3.5, 3.5, 0.5, 5.5, 0.9, 2.8), n=40, seed=seed)
+    return spots
+
+
+def hanging_sign(T, loc, text='TOLL HOUSE\nINN', swing=None, name='innsign'):
+    """A painted inn sign hanging from an iron arm on a white post (post at loc, the sign at x + 0.75);
+    swing=(t0, t1): it rocks on its hooks."""
+    x, y, z = loc
+    T.prop('signpost', T._box((0.14, 0.14, 3.0), off=(0, 0, 1.5)), (246, 244, 236), loc=(x, y, 0), ol=0.005)
+    T.prop('signarm', T._box((1.3, 0.06, 0.06), off=(0.6, 0, 0)), (40, 40, 44), loc=(x, y, 2.8), ol=0.003)
+    T.prop('signbrace', T._box((0.7, 0.04, 0.04), off=(0.3, 0, 0)), (40, 40, 44), loc=(x, y, 2.45), rot=(0, -0.55, 0), ol=0.002)
+    piv = T._link(bpy.data.objects.new(name, None))
+    piv.location = (x + 0.75, y, 2.77)
+    for dx in (-0.45, 0.45):
+        T.prop('signchain', T._cyl(0.008, 0.16, 6, off=(0, 0, -0.08)), (40, 40, 44), loc=(dx, 0, 0), parent=piv, ol=0.0)
+    T.picture('innsignboard', paint2d.sign(text, 1100, 620, bg=(246, 238, 214), fg=(130, 30, 24), border=(40, 70, 50)), 1.15, 0.65, loc=(0, 0, -0.5), parent=piv,
+              frame=(40, 70, 50), thick=0.03)
+    if swing:
+        t0, t1 = swing
+        n = max(2, int((t1 - t0) / 0.45))
+        for k in range(n + 1):
+            T.key(piv, 'rotation_euler', t0 + k * (t1 - t0) / n, (0.16 * (1 - k / (n + 1)) * (1 if k % 2 else -1), 0, 0))
+    return piv
+
+
+def toll_house(T, seed=1, sign_swing=None, car=None, truck=False, crates=0, evening=False):
+    """The Toll House Inn on a New England roadside: a white clapboard farmhouse (front wall y 5.0, door at x 0) with a
+    porch, the hanging sign by the gate (post at (2.4, 1.4), board at x 3.15), a white picket fence along y 1.0 with
+    a gate gap (|x| < 0.8), a stone path, autumn maples, a dirt road along X at y -1.6, a mailbox; car: (t0, t1) a 1930s
+    car drives along the road (x -14 → 14); truck: a delivery truck parked at the right (x 5.5) with `crates` crates
+    of chocolate stacked by it."""
+    day(T, seed=seed, evening=evening)
+    K.hills(600, 60, 20, 0.012, (130, 150, 80), (90, 116, 56), center=(0, 20))
+    T.ground(300, (122, 152, 70), (98, 128, 56), tex='ground', scale=0.15, z=-0.02)
+    K.farmhouse((0, 8.0, 0), yaw=0.0, color=(246, 244, 236), roof=(66, 58, 58), seed=seed)
+    T.prop('road', T._box((60, 3.2, 0.03)), (150, 128, 100), loc=(0, -1.6, 0.0), ol=0.0, tex='noise', color2=(128, 108, 84), scale=2)
+    T.prop('path', T._box((1.2, 4.2, 0.03)), (196, 192, 184), loc=(0, 3.0, 0.005), ol=0.0, tex='checker', color2=(176, 172, 164), scale=2.5)
+    K.fence((-9, 1.0, 0), (-0.8, 1.0, 0), n=10)
+    K.fence((0.8, 1.0, 0), (9, 1.0, 0), n=10)
+    hanging_sign(T, (2.4, 1.4, 0), swing=sign_swing)
+    K.mailbox((-1.3, 0.6, 0))
+    rnd = random.Random(seed)
+    for k, (x, y) in enumerate(((-5.6, 3.0), (-8.0, 6.5), (6.4, 3.6), (8.6, 7.0), (-4.2, 11.5), (5.2, 12.0))):
+        K.tree((x, y, 0), s=rnd.uniform(1.0, 1.3), color=rnd.choice(((220, 110, 40), (240, 170, 50), (190, 60, 40))), seed=seed + k)
+    for x in (-3.0, -2.2, 2.2, 3.0):
+        K.bush((x, 4.4, 0), 0.7, color=(70, 120, 56), seed=seed + int(x * 10))
+    leaves = [(220, 110, 40), (240, 170, 50), (190, 60, 40)]
+    for k, c in enumerate(leaves):
+        def lf(bm, k=k):
+            for i in range(80):
+                g = bmesh.ops.create_circle(bm, cap_ends=True, segments=5, radius=rnd.uniform(0.05, 0.08))
+                px, py = rnd.uniform(-8, 8), rnd.uniform(-3.2, 6)
+                for v in g['verts']:
+                    v.co = Vector((v.co.x + px, v.co.y + py, 0.02))
+        T.mesh('leaves', lf, T.paint('leaf%d' % k, c, rough=0.8), smooth=False)
+    if car:
+        cr = K.car((-14, -1.0, 0), color=(40, 70, 110), yaw=math.radians(-90))
+        T.key(cr, 'location', car[0], (-14, -1.0, 0), 'LINEAR')
+        T.key(cr, 'location', car[1], (14, -1.0, 0), 'LINEAR')
+    if truck:
+        box_truck((5.6, 3.0, 0), yaw=0.0, color=(244, 238, 222), cab=(120, 40, 30), text='CHOCOLATE', open_back=True)
+    if crates:
+        carton_stack((3.9, 2.3, 0), 2, 2, crates, seed=seed + 5, labels=('CHOCOLATE',))
+    K.motes((-4, 4, -1, 5, 0.5, 3.0), n=30, seed=seed)
+
+
+def inn_dining(T, seed=1, tables=True, plates='cookies'):
+    """The Toll House Inn's dining room; back wall at y = 6 (room 10 × 10 from y = -4): colonial cream wallpaper,
+    white wainscot, ceiling beams, two windows with gingham curtains, a fireplace (x 3.4), framed prints.
+    tables: four tables with red-check cloths (top z 0.78) at (±1.6, 1.8) and (±1.6, 4.2), each set with plates of
+    cookies and glasses of milk; diners stand behind them (their legs hidden by the cloth)."""
+    T.sky((150, 190, 235), (250, 230, 200), 0.8)
+    T.sun(30, -60, 2.6, (255, 236, 210))
+    K.room(10, 10, 3.2, wall=(236, 222, 190), floor=(120, 80, 50), floor_tex='wood', at=(0, -3, 0))
+    restyle_room(wall=(238, 224, 192), stripe=(222, 200, 160), tex='stripes', scale=16)
+    K.wainscot(10, 10, at=(0, -3, 0), color=(246, 244, 236), rail=(120, 60, 40), height=1.05)
+    K.beams(10, 10, 3.2, at=(0, -3, 0), color=(110, 72, 44))
+    soft_light(T, 6, 3.2, warm=(255, 228, 190), fill=1.05)
+    gingham = shared('gingham', (220, 70, 60), rough=0.9, tex='checker', color2=(250, 246, 236), scale=40)
+    for x in (-3.2, -0.4):
+        K.window((x, 5.88, 1.8), 1.3, 1.3, 'hills', seed=seed + int(x * 3), emit=1.15)
+        for sx in (-1, 1):
+            T.prop('curtain', T._box((0.3, 0.06, 1.0), off=(0, 0, -0.5), bevel=0.02), (220, 70, 60), loc=(x + sx * 0.62, 5.8, 2.6), ol=0.004, mat=gingham)
+    T.prop('chimney', T._box((1.6, 0.5, 1.3), off=(0, 0, 0.65)), (150, 70, 52), loc=(3.4, 5.75, 0), ol=0.008, tex='brick', color2=(120, 56, 40), scale=5)
+    T.prop('hearth', T._box((0.9, 0.1, 0.7), off=(0, 0, 0.35)), (26, 20, 18), loc=(3.4, 5.48, 0), ol=0.0)
+    T.prop('mantel', T._box((1.9, 0.36, 0.08)), (246, 244, 236), loc=(3.4, 5.6, 1.35), ol=0.005)
+    for k, c in enumerate(((255, 130, 40), (255, 190, 70))):
+        T.mesh('fire', T._sphere(0.1 - k * 0.02, scale=(1, 0.6, 2.0), taper=0.7), T.flat('fire%d' % k, c, 5.0), loc=(3.35 + k * 0.1, 5.45, 0.2))
+    T.lamp((3.4, 5.0, 0.45), 60, (255, 150, 70), 0.3)
+    K.framed((1.4, 5.88, 2.0), 0.7, 0.55, 'hills', seed=seed + 4, frame=(110, 70, 40))
+    K.framed((-1.8, 5.88, 2.2), 0.5, 0.4, 'sunset', seed=seed + 5, frame=(110, 70, 40))
+    K.plant((-4.4, 5.3, 0), 1.0, seed=seed)
+    check = shared('tablecheck', (220, 60, 50), rough=0.9, tex='checker', color2=(250, 246, 236), scale=14)
+    spots = []
+    if tables:
+        for (x, y) in ((-1.6, 1.8), (1.6, 1.8), (-1.6, 4.2), (1.6, 4.2)):
+            T.prop('cloth', T._box((1.1, 1.1, 0.76), off=(0, 0, 0.39), bevel=0.02), (220, 60, 50), loc=(x, y, 0), ol=0.004, mat=check)
+            T.prop('plate', T._cyl(0.14, 0.015, 24), (250, 250, 246), loc=(x, y - 0.1, 0.785), ol=0.002, rough=0.2)
+            if plates == 'cookies':
+                for k in range(3):
+                    cookie(T, (x - 0.05 + k * 0.05, y - 0.12 + (k % 2) * 0.06, 0.805), r=0.04, seed=seed * 3 + k + int(x * 10), name='platecookie')
+            for gx in (-0.35, 0.35):
+                T.prop('milk', T._cyl(0.035, 0.12, 16, off=(0, 0, 0.06)), (250, 250, 248), loc=(x + gx, y + 0.15, 0.78), ol=0.002, rough=0.15)
+            candle(T, (x + 0.2, y + 0.3, 0.78), h=0.12)
+            spots.append((x, y))
+    for x in (-2.2, 2.2):
+        K.pendant((x, 3.0, 2.4), color=(120, 60, 40), energy=40, ceiling=3.15)
+    K.motes((-3.6, 3.6, 0.0, 5.0, 0.8, 2.8), n=40, seed=seed)
+    return spots
+
+
+def bar_conveyor(T, t0, t1, n=16, y0=-3.0, y1=19.0, speed=1.6, seed=1):
+    """Chocolate bars riding the factory belt (top z 0.9) toward -Y… +Y, the recipe printed on each wrapper's back."""
+    back = wrapper_img('back')
+    bars = []
+    span = y1 - y0
+    for k in range(n):
+        y = y0 + k * span / n
+        b = T._link(bpy.data.objects.new('beltbar', None))
+        T.prop('beltbarbody', T._box((0.34, 0.17, 0.03), off=(0, 0, 0.015), bevel=0.006), (36, 52, 112), parent=b, ol=0.0015, rough=0.4)
+        T.picture('beltbarback', back, 0.32, 0.16, loc=(0, 0, 0.0315), rot=(math.radians(-90), 0, math.pi), parent=b, thick=0.001)
+        T.key(b, 'location', t0, (0, y, 0.905), 'LINEAR')
+        T.key(b, 'location', t1, (0, y - speed * (t1 - t0), 0.905), 'LINEAR')
+        bars.append(b)
+    return bars
+
+
+def cookie_map(T, t0, t1, seed=1, n=26):
+    """A big US map lying on a wooden floor under warm light; chocolate chip cookies pop up across it one after
+    another between t0 and t1 (state by state); a flag on the back wall."""
+    T.sky((150, 190, 235), (250, 230, 200), 0.6)
+    T.sun(50, -40, 2.0, (255, 236, 210))
+    K.room(14, 12, 4.0, wall=(236, 222, 190), floor=(150, 104, 62), floor_tex='wood', at=(0, -3, 0))
+    K.wainscot(14, 12, at=(0, -3, 0), color=(246, 244, 236), rail=(120, 60, 40), height=1.05)
+    soft_light(T, 8, 4.0, warm=(255, 230, 196), fill=1.2)
+    T.picture('flagwall', flag_img(48), 2.4, 1.28, loc=(0, 7.88, 2.4), thick=0.01)
+    T.picture('usmap', us_map_img(), 6.4, 4.0, loc=(0, 3.0, 0.012), rot=(math.radians(-90), 0, 0), thick=0.004)
+    rnd = random.Random(seed)
+    for k in range(n):
+        x, y = rnd.uniform(-2.6, 2.6), rnd.uniform(1.6, 4.4)
+        c = cookie(T, (x, y, 0.03), r=0.16, seed=seed + k, rot=rnd.uniform(0, 6), name='mapcookie')
+        t = t0 + (t1 - t0) * k / n
+        T.key(c, 'scale', t0 - 0.05, (0, 0, 0), 'CONSTANT')
+        T.key(c, 'scale', t, (0.01, 0.01, 0.01))
+        T.key(c, 'scale', t + 0.12, (1.25, 1.25, 1.25))
+        T.key(c, 'scale', t + 0.22, (1, 1, 1))
+    K.motes((-4, 4, 0, 6, 0.5, 3.5), n=40, seed=seed)

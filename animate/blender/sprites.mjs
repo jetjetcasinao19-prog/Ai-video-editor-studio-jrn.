@@ -62,6 +62,13 @@ function soakerShape(c, x, y, s = 1) { // the pump-action water gun: neon body, 
   c.fillStyle = '#ffd43b'; c.fillRect(6, 8, 50, 16); c.strokeRect(6, 8, 50, 16);
   c.restore();
 }
+function cookieShape(c, x, y, r, seed = 0) { // a golden chocolate chip cookie: lumpy rim, darker crust, dark chunks
+  c.save(); c.translate(x, y); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath();
+  for (let i = 0; i <= 18; i++) { const a = i / 18 * TAU, k = r * (1 + 0.06 * Math.sin(a * 5 + seed)); i ? c.lineTo(Math.cos(a) * k, Math.sin(a) * k) : c.moveTo(Math.cos(a) * k, Math.sin(a) * k); }
+  c.closePath(); c.fillStyle = '#d9a35a'; c.fill(); c.stroke(); c.fillStyle = 'rgba(160,96,40,0.35)'; c.beginPath(); c.arc(r * 0.15, r * 0.15, r * 0.7, 0, TAU); c.fill();
+  c.fillStyle = '#3e2214'; for (const [px, py] of [[-0.45, -0.3], [0.2, -0.5], [0.5, 0.1], [-0.1, 0.15], [-0.5, 0.4], [0.25, 0.55]]) { c.beginPath(); c.moveTo((px - 0.13) * r, (py + 0.09) * r); c.lineTo(px * r, (py - 0.13) * r); c.lineTo((px + 0.13) * r, (py + 0.09) * r); c.closePath(); c.fill(); }
+  c.restore();
+}
 const tulipProp = (col, o = {}) => c => { c.save(); c.rotate(0.12); tulipShape(c, 0, -66, 96, col, o); c.restore(); }; // upright from the hand
 export const PROPS = {
   tulip: tulipProp('#d8382a'),
@@ -130,6 +137,44 @@ export const PROPS = {
     c.fillStyle = '#f4ead2'; c.fillRect(-12, -86, 62, 84); c.strokeRect(-12, -86, 62, 84); c.strokeStyle = '#c43c46'; c.strokeRect(-6, -80, 50, 72);
     c.fillStyle = '#3c221e'; c.font = '11px Luckiest'; c.textAlign = 'center'; c.fillText("LADY'S", 19, -66); c.fillText('BOOK', 19, -54);
     c.fillStyle = '#c43c46'; c.beginPath(); c.moveTo(13, -44); c.lineTo(25, -44); c.lineTo(32, -16); c.lineTo(6, -16); c.closePath(); c.fill(); c.fillStyle = '#f0d6be'; c.beginPath(); c.arc(19, -48, 6, 0, TAU); c.fill(); c.restore(); },
+  ball: (c) => { c.save(); c.translate(26, -30); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // an 1890s leather soccer ball: brown panels, a laced seam
+    c.fillStyle = '#9a5a2e'; c.beginPath(); c.arc(0, 0, 34, 0, TAU); c.fill(); c.stroke();
+    c.strokeStyle = '#5a321a'; c.lineWidth = 2.5; for (const a of [0.3, 1.9, 3.5, 5.0]) { c.beginPath(); c.arc(Math.cos(a) * 46, Math.sin(a) * 46, 36, a + Math.PI - 0.7, a + Math.PI + 0.7); c.stroke(); }
+    c.strokeStyle = '#f0e2c0'; c.lineWidth = 2; for (let i = -2; i <= 2; i++) { c.beginPath(); c.moveTo(-6, -20 + i * 6); c.lineTo(6, -17 + i * 6); c.stroke(); }
+    c.fillStyle = 'rgba(255,240,210,0.45)'; c.beginPath(); c.ellipse(-12, -14, 9, 5, -0.6, 0, TAU); c.fill(); c.restore(); },
+  hammer: (c, a) => { c.save(); c.rotate(-a + Math.PI * 0.95); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // a claw hammer, head up
+    c.fillStyle = '#b07a46'; c.fillRect(-5, -6, 10, 84); c.strokeRect(-5, -6, 10, 84);
+    c.fillStyle = '#6a6e74'; c.beginPath(); c.moveTo(-30, 70); c.lineTo(20, 70); c.lineTo(20, 92); c.lineTo(-30, 92); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(20, 74); c.quadraticCurveTo(40, 76, 44, 96); c.lineTo(36, 96); c.quadraticCurveTo(32, 84, 20, 88); c.fill(); c.stroke(); c.restore(); },
+  basket: (c) => { c.save(); unmirror(c, 0); c.translate(0, -40); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // a woven peach basket, open side up
+    c.fillStyle = '#d8a860'; c.beginPath(); c.moveTo(-58, -34); c.lineTo(58, -34); c.lineTo(42, 34); c.lineTo(-42, 34); c.closePath(); c.fill(); c.stroke();
+    c.strokeStyle = '#a8763a'; c.lineWidth = 2.5; for (let i = -4; i <= 4; i++) { c.beginPath(); c.moveTo(i * 13, -34); c.lineTo(i * 10, 34); c.stroke(); }
+    for (const y of [-14, 6, 24]) { c.beginPath(); c.moveTo(-54 + (y + 34) * 0.23, y); c.lineTo(54 - (y + 34) * 0.23, y); c.stroke(); }
+    c.fillStyle = '#c4924a'; c.strokeStyle = INK; c.lineWidth = 3; c.fillRect(-62, -40, 124, 10); c.strokeRect(-62, -40, 124, 10); c.restore(); },
+  rules: (c) => { c.save(); unmirror(c, 0); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // the typed page of 13 rules, held up
+    c.fillStyle = '#f6f0e0'; c.fillRect(-50, -140, 100, 132); c.strokeRect(-50, -140, 100, 132);
+    c.fillStyle = '#1b1612'; c.font = '13px Luckiest'; c.textAlign = 'center'; c.fillText('BASKET BALL', 0, -122);
+    c.fillStyle = 'rgba(27,22,18,0.55)'; for (let i = 0; i < 13; i++) c.fillRect(-38, -110 + i * 7.6, (i * 37) % 3 ? 76 : 58, 3); c.restore(); },
+  cookie: (c) => { c.save(); unmirror(c, 0); c.translate(22, -30); cookieShape(c, 0, 0, 30, 1); c.restore(); }, // one chocolate chip cookie
+  tray: (c) => { c.save(); unmirror(c, 0); c.translate(0, -26); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // a cookie sheet held flat, cookies on it
+    c.fillStyle = '#9aa3ad'; c.beginPath(); c.moveTo(-92, 0); c.lineTo(92, 0); c.lineTo(80, 16); c.lineTo(-80, 16); c.closePath(); c.fill(); c.stroke();
+    for (const x of [-62, -21, 20, 61]) { c.save(); c.translate(x, -4); c.scale(1, 0.55); cookieShape(c, 0, 0, 19, x); c.restore(); } c.restore(); },
+  cookbook: (c) => { c.save(); unmirror(c, 0); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // the red 1938 cookbook, cover out
+    c.fillStyle = '#8e2414'; c.fillRect(-46, -134, 92, 124); c.strokeRect(-46, -134, 92, 124); c.fillStyle = '#f4ecd8'; c.fillRect(-36, -122, 72, 44); c.strokeRect(-36, -122, 72, 44);
+    c.fillStyle = '#3c221e'; c.font = '12px Luckiest'; c.textAlign = 'center'; c.fillText('TOLL HOUSE', 0, -104); c.font = '9px Luckiest'; c.fillText('TRIED AND TRUE', 0, -92); c.fillText('RECIPES', 0, -83);
+    cookieShape(c, 0, -46, 20, 2); c.restore(); },
+  dollar: (c, a) => { c.save(); c.rotate(-a + 0.15 + Math.PI / 2); unmirror(c, 40); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // a one-dollar bill
+    c.fillStyle = '#cfe0c0'; c.fillRect(-4, -48, 92, 40); c.strokeRect(-4, -48, 92, 40); c.strokeStyle = '#3a6a3a'; c.lineWidth = 2; c.strokeRect(2, -42, 80, 28);
+    c.fillStyle = '#2f5a2f'; c.font = '16px Luckiest'; c.textAlign = 'center'; c.fillText('1', 12, -22); c.fillText('1', 72, -22); c.beginPath(); c.ellipse(42, -28, 13, 10, 0, 0, TAU); c.fill(); c.restore(); },
+  chipbag: (c) => { c.save(); unmirror(c, 0); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // a bag of chocolate chips, held up
+    c.fillStyle = '#c4371f'; c.beginPath(); c.moveTo(-40, -132); c.lineTo(40, -132); c.lineTo(46, -10); c.lineTo(-46, -10); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#f7f2e6'; c.fillRect(-32, -118, 64, 34); c.strokeRect(-32, -118, 64, 34); c.fillStyle = '#3c221e'; c.font = '11px Luckiest'; c.textAlign = 'center'; c.fillText('CHOCOLATE', 0, -104); c.fillText('CHIPS', 0, -91);
+    c.fillStyle = '#4a2a18'; for (const [x, y] of [[-20, -60], [4, -66], [22, -52], [-8, -40], [16, -30], [-24, -28]]) { c.beginPath(); c.moveTo(x - 7, y + 5); c.lineTo(x, y - 7); c.lineTo(x + 7, y + 5); c.closePath(); c.fill(); } c.restore(); },
+  spoon: (c, a) => { c.save(); c.rotate(-a + Math.PI * 0.9); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // a wooden spoon, bowl up
+    c.fillStyle = '#c89a5a'; c.fillRect(-4, -4, 8, 70); c.strokeRect(-4, -4, 8, 70); c.beginPath(); c.ellipse(0, 82, 13, 18, 0, 0, TAU); c.fill(); c.stroke(); c.restore(); },
+  knife: (c, a) => { c.save(); c.rotate(-a + Math.PI * 0.9); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // a chef's knife, blade up
+    c.fillStyle = '#3a2a1e'; c.fillRect(-5, -6, 10, 34); c.strokeRect(-5, -6, 10, 34);
+    c.fillStyle = '#d8dde2'; c.beginPath(); c.moveTo(-7, 28); c.lineTo(9, 28); c.lineTo(5, 104); c.lineTo(-7, 88); c.closePath(); c.fill(); c.stroke(); c.restore(); },
 };
 
 // ---- the acting: what a timeline says at time t ----
