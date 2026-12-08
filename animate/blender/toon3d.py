@@ -254,7 +254,11 @@ def paint(name, color, rough=0.75, tex=None, color2=None, scale=4.0, spec=0.25, 
     'wood' (planks along X), 'brush' (stretched painterly strokes), 'ground' (soil patches + grain),
     'checker' (floor tiles), 'stripes' (wallpaper), and for buildings 'siding' (lapped wooden boards,
     `scale` boards a metre), 'brick', 'shingles' (roof), 'rows' (crop rows on a field). Walls ('siding',
-    'brick') get darker toward the ground (dirt and rain splash)."""
+    'brick') get darker toward the ground (dirt and rain splash).
+    Painted surfaces (Dec 2026, from the Rick's Clips study): 'stone' (irregular stones with drawn mortar, `scale`
+    stones a metre), 'cobble' (a cobbled street), 'plaster' (old plaster: patches, stains, a few cracks),
+    'carpet' (an ornate repeating rug pattern; color2 = [field, motif, accent]), 'asphalt' (a road: speckled
+    tar, repair patches, cracks), 'velvet' (tufted upholstery with buttons and a soft sheen)."""
     m, nt, out = _nodes(name)
     bs = nt.nodes.new('ShaderNodeBsdfPrincipled')
     bs.inputs['Roughness'].default_value = rough
@@ -303,6 +307,9 @@ def paint(name, color, rough=0.75, tex=None, color2=None, scale=4.0, spec=0.25, 
         return m
     if tex in ('siding', 'brick', 'shingles', 'rows'):
         _pattern(nt, tc, bs, tex, cols, scale)
+        return m
+    if tex in SURFACES:
+        _surface(nt, tc, bs, tex, cols, scale)
         return m
     if tex == 'strata':
         ramp.color_ramp.interpolation = 'CONSTANT'
@@ -443,6 +450,145 @@ def _pattern(nt, tc, bs, tex, cols, scale):
         L.new(cv.outputs[0], gm.inputs['B'])
         col = gm.outputs['Result']
     L.new(col, bs.inputs['Base Color'])
+
+
+SURFACES = ('stone', 'cobble', 'plaster', 'carpet', 'asphalt', 'velvet')
+
+
+def _surface(nt, tc, bs, tex, cols, scale):
+    """The painted surfaces: stone, cobble, plaster, carpet, asphalt, velvet (see paint)."""
+    B = _NB(nt)
+    a, b = cols[0], cols[-1]
+    pos = tc.outputs['Object']
+    x, y, z = B.sep(pos)
+    bump = B.n.new('ShaderNodeBump')
+    bump.inputs['Distance'].default_value = 0.02
+    B.L.new(bump.outputs[0], bs.inputs['Normal'])
+
+    def vor(vec, sc, feature='F1', rnd=0.85):
+        v = B.n.new('ShaderNodeTexVoronoi')
+        v.voronoi_dimensions = '3D'
+        v.feature = feature
+        v.inputs['Scale'].default_value = sc
+        v.inputs['Randomness'].default_value = rnd
+        B._in(v.inputs['Vector'], vec)
+        return v
+
+    def ramp(fac, colors, constant=False):
+        r = B.n.new('ShaderNodeValToRGB')
+        if constant:
+            r.color_ramp.interpolation = 'CONSTANT'
+        el = r.color_ramp.elements
+        el[0].position, el[0].color = 0.0, _rgba(colors[0])
+        el[1].position, el[1].color = 1.0, _rgba(colors[-1])
+        for i, c in enumerate(colors[1:-1]):
+            e = el.new((i + 1) / (len(colors) - 1))
+            e.color = _rgba(c)
+        B._in(r.inputs[0], fac)
+        return r.outputs[0]
+
+    if tex in ('stone', 'cobble'):
+        # stones: laid in rough courses (wider than tall); cobbles: rounder, smaller, on the ground
+        vec = B.vec(x, y, B.math('MULTIPLY', z, 1.7)) if tex == 'stone' else B.vec(x, y, B.math('MULTIPLY', z, 0.3))
+        sc = scale * 0.6 if tex == 'stone' else scale * 1.6
+        cell = vor(vec, sc)
+        edge = vor(vec, sc, 'DISTANCE_TO_EDGE')
+        r, g, _ = B.sep(cell.outputs['Color'])
+        col = ramp(r, cols if len(cols) > 2 else [a, _mix(a, b, 0.5), b])
+        col = B.mul(col, B.gray(B.mr(g, 0.0, 1.0, 0.86, 1.1, smooth=False)))  # no two stones the same shade
+        col = B.mul(col, B.gray(B.mr(cell.outputs['Distance'], 0.1, 0.55, 1.06, 0.84)))  # rounded: darker toward the joints
+        grain = B.noise(pos, scale * 9, 4.0, 0.6)
+        col = B.mix(0.35, col, B.gray(grain), 'OVERLAY')
+        e = edge.outputs['Distance']
+        mortar = (220, 210, 192) if tex == 'stone' else tuple(v * 0.45 for v in b)
+        joint = B.mr(e, 0.05, 0.03)
+        col = B.mix(joint, col, mortar)
+        line = B.math('MULTIPLY', B.mr(e, 0.075, 0.055), B.mr(e, 0.03, 0.045))  # the painted ink line round each stone
+        col = B.mix(B.math('MULTIPLY', line, 0.55), col, (40, 34, 30))
+        B.L.new(B.mr(e, 0.0, 0.16), bump.inputs['Height'])
+        bump.inputs['Strength'].default_value = 0.55
+    elif tex == 'plaster':
+        big = B.noise(pos, scale * 0.25, 3.0, 0.55)
+        col = ramp(B.mr(big, 0.35, 0.65), [b, a, _mix(a, (255, 255, 255), 0.12)])
+        stroke = B.noise(B.vec(B.math('MULTIPLY', x, 1.0), B.math('MULTIPLY', y, 1.0), B.math('MULTIPLY', z, 0.25)), scale * 2.0, 3.0, 0.5, 1.2)
+        col = B.mix(0.25, col, B.gray(stroke), 'OVERLAY')
+        stain = B.math('MULTIPLY', B.mr(z, 0.9, 0.0), B.mr(B.noise(pos, scale * 0.6, 3.0, 0.6), 0.45, 0.7))
+        col = B.mix(B.math('MULTIPLY', stain, 0.32), col, tuple(v * 0.66 for v in b))
+        crack = vor(pos, scale * 0.9, 'DISTANCE_TO_EDGE', 1.0)
+        where = B.mr(B.noise(pos, scale * 0.35, 2.0, 0.5), 0.6, 0.66)
+        cr = B.math('MULTIPLY', B.mr(crack.outputs['Distance'], 0.012, 0.0), where)
+        col = B.mix(B.math('MULTIPLY', cr, 0.8), col, tuple(v * 0.4 for v in b))
+        B.L.new(B.math('SUBTRACT', stroke, B.math('MULTIPLY', cr, 0.6)), bump.inputs['Height'])
+        bump.inputs['Strength'].default_value = 0.12
+    elif tex == 'carpet':
+        field, motif, accent = (cols + [a, b, b])[:3] if len(cols) >= 3 else (a, b, _mix(a, (20, 30, 70), 0.6))
+        k = scale / 2.0
+        u, v = B.math('MULTIPLY', x, k), B.math('MULTIPLY', y, k)
+        fu, fv = B.math('SUBTRACT', B.math('FRACT', u), 0.5), B.math('SUBTRACT', B.math('FRACT', v), 0.5)
+        dd = B.math('ADD', B.math('ABSOLUTE', fu), B.math('ABSOLUTE', fv))  # diamond distance from the medallion
+        rr = B.math('SQRT', B.math('ADD', B.math('MULTIPLY', fu, fu), B.math('MULTIPLY', fv, fv)))
+        cu, cv = B.math('SUBTRACT', 0.5, B.math('ABSOLUTE', fu)), B.math('SUBTRACT', 0.5, B.math('ABSOLUTE', fv))
+        corner = B.math('SQRT', B.math('ADD', B.math('MULTIPLY', cu, cu), B.math('MULTIPLY', cv, cv)))
+        th = B.math('ARCTAN2', fv, fu)
+        lattice = B.mr(B.math('ABSOLUTE', B.math('SUBTRACT', dd, 0.5)), 0.012, 0.0)  # a fine diamond lattice
+        col = B.mix(B.math('MULTIPLY', lattice, 0.7), field, tuple(v * 0.6 for v in field))
+        frame = B.math('MULTIPLY', B.mr(dd, 0.36, 0.375), B.mr(dd, 0.42, 0.405))  # a diamond frame
+        col = B.mix(frame, col, motif)
+        flower = B.math('MULTIPLY_ADD', B.math('COSINE', B.math('MULTIPLY', th, 8.0)), 0.06, 0.24)  # an 8-petal medallion
+        col = B.mix(B.mr(B.math('SUBTRACT', rr, flower), 0.01, -0.01), col, motif)
+        inner = B.math('MULTIPLY_ADD', B.math('COSINE', B.math('MULTIPLY', B.math('ADD', th, 0.39), 8.0)), 0.035, 0.15)
+        col = B.mix(B.mr(B.math('SUBTRACT', rr, inner), 0.008, -0.008), col, accent)
+        col = B.mix(B.mr(rr, 0.055, 0.04), col, motif)  # a gold eye
+        dots = B.math('MULTIPLY', B.mr(B.math('ABSOLUTE', B.math('SUBTRACT', rr, 0.31)), 0.018, 0.008),
+                      B.mr(B.math('COSINE', B.math('MULTIPLY', th, 16.0)), 0.6, 0.8))  # a ring of beads
+        col = B.mix(dots, col, motif)
+        petal = B.mr(corner, 0.13, 0.11)  # quarter rosettes in the corners
+        col = B.mix(petal, col, _mix(motif, accent, 0.4))
+        col = B.mix(B.mr(corner, 0.05, 0.035), col, field)
+        fib = B.noise(pos, scale * 60, 2.0, 0.5)
+        col = B.mix(0.3, col, B.gray(fib), 'OVERLAY')
+        wear = B.noise(pos, 0.8, 2.0, 0.5)
+        col = B.mul(col, B.gray(B.mr(wear, 0.3, 0.7, 0.88, 1.04)))
+        B.L.new(fib, bump.inputs['Height'])
+        bump.inputs['Strength'].default_value = 0.15
+        try:
+            bs.inputs['Sheen Weight'].default_value = 0.4
+        except KeyError:
+            pass
+    elif tex == 'asphalt':
+        speck = vor(pos, scale * 40)
+        r, _, _ = B.sep(speck.outputs['Color'])
+        col = B.mix(B.math('MULTIPLY', B.mr(r, 0.82, 0.9), 0.6), a, _mix(a, (200, 200, 196), 0.55))
+        patch = B.mr(B.noise(pos, scale * 0.12, 2.0, 0.4), 0.6, 0.605)
+        col = B.mix(B.math('MULTIPLY', patch, 0.8), col, tuple(v * 0.7 for v in a))
+        tone = B.noise(pos, scale * 0.4, 3.0, 0.6)
+        col = B.mul(col, B.gray(B.mr(tone, 0.3, 0.7, 0.85, 1.12)))
+        crack = vor(pos, scale * 0.35, 'DISTANCE_TO_EDGE', 1.0)
+        where = B.mr(B.noise(pos, scale * 0.2, 2.0, 0.5), 0.58, 0.64)
+        cr = B.math('MULTIPLY', B.mr(crack.outputs['Distance'], 0.01, 0.0), where)
+        col = B.mix(cr, col, tuple(v * 0.35 for v in a))
+        B.L.new(B.math('SUBTRACT', B.math('MULTIPLY', r, 0.3), cr), bump.inputs['Height'])
+        bump.inputs['Strength'].default_value = 0.3
+    else:  # velvet: diamond-tufted upholstery
+        k = scale / 2.0
+        u = B.math('ADD', x, y)  # along any wall (like the board patterns), z up
+        rot_u = B.math('MULTIPLY', B.math('ADD', u, z), k)
+        rot_v = B.math('MULTIPLY', B.math('SUBTRACT', u, z), k)
+        fu, fv = B.math('SUBTRACT', B.math('FRACT', rot_u), 0.5), B.math('SUBTRACT', B.math('FRACT', rot_v), 0.5)
+        rr = B.math('SQRT', B.math('ADD', B.math('MULTIPLY', fu, fu), B.math('MULTIPLY', fv, fv)))
+        pillow = B.mr(rr, 0.0, 0.7, 1.0, 0.0, smooth=False)
+        col = B.mix(pillow, tuple(v * 0.55 for v in a), _mix(a, (255, 255, 255), 0.06))
+        button = B.mr(rr, 0.07, 0.05)
+        col = B.mix(button, col, tuple(v * 0.35 for v in a))
+        B.L.new(pillow, bump.inputs['Height'])
+        bump.inputs['Strength'].default_value = 0.6
+        bump.inputs['Distance'].default_value = 0.05
+        try:
+            bs.inputs['Sheen Weight'].default_value = 0.9
+            bs.inputs['Sheen Tint'].default_value = _rgba(_mix(a, (255, 255, 255), 0.5))
+        except KeyError:
+            pass
+    B.L.new(col, bs.inputs['Base Color'])
 
 
 def _ground_color(nt, vec, ramp, scale, bs, out_socket=None):
@@ -1163,9 +1309,31 @@ def scatter(name, n, area, rmin, rmax, colors, seed=1, z=0.0, ol=0.008, flat=0.5
 # light & world
 # --------------------------------------------------------------------------
 
-def sky(zenith=(120, 170, 230), horizon=(250, 220, 180), strength=1.0, ambient=None):
-    """A painted gradient sky; lights the scene with `ambient` (defaults to a mix)."""
+def sky(zenith=(120, 170, 230), horizon=(250, 220, 180), strength=1.0, ambient=None, clouds=True, cover=0.62, seed=None, wind=0.0,
+        moon=None, stars=None, backdrop=None, backdrop_seed=1):
+    """A painted gradient sky; lights the scene with `ambient` (defaults to a mix).
+
+    clouds: a painted cloud layer (the Dec 2026 study of three Rick's Clips shorts: soft, brushy clouds in
+    perspective — big overhead, thin streaks toward the pale horizon — lit on the sun side, grey-blue
+    underneath). Their colours follow the sky: white on a day sky, peach-pink at sunset, moonlit blue at night.
+    cover 0..1: how much of the sky they fill; seed: another cloudscape; wind: drift in metres a second.
+
+    moon: a painted moon with craters and a wide soft halo that lights the clouds round it. None = on for a
+    night sky, placed in the upper part of the shot's opening frame (sky_finish does it once the camera is
+    set); (yaw, elev[, size]) in degrees like sun_disc; dict(at=(x, y, z), r=radius) = where a moon that size
+    would hang in the set, seen from the shot's camera; False = none. stars: None = on for a night sky (off
+    when the set has its own 'stars' mesh).
+    backdrop: a painted panorama far behind the set, drawn in the sky itself (no geometry, no render cost):
+    'mountains' (snow-capped ranges in three hazy layers, lit on the sun side), 'city' (a skyline whose
+    windows light up at night), 'sea' (the open sea below the horizon with waves, a glitter path toward the
+    sun or moon, and far headlands), 'hills' (rolling hills), or a list of those. It shows wherever the set
+    leaves the horizon open."""
+    for k in ('nodes', 'moon_auto', 'moon_dir', 'moon_size', 'moon_at'):
+        SKY.pop(k, None)
     SKY.update(zenith=zenith, horizon=horizon, strength=strength)
+    lum = lambda c: c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11
+    mode = 'night' if lum(zenith) < 45 else ('sunset' if horizon[0] > horizon[2] + 50 else 'day')
+    SKY['mode'] = mode
     w = bpy.data.worlds.new('sky')
     bpy.context.scene.world = w
     w.use_nodes = True
@@ -1190,7 +1358,50 @@ def sky(zenith=(120, 170, 230), horizon=(250, 220, 180), strength=1.0, ambient=N
     L.new(neg.outputs[0], ramp.inputs[0])
     bg_cam = n.new('ShaderNodeBackground')
     bg_cam.inputs[1].default_value = strength
-    L.new(ramp.outputs[0], bg_cam.inputs[0])
+    col = ramp.outputs[0]
+    B = _NB(nt)
+    ray = B.vmath('SCALE', geo.outputs['Incoming'], scale=-1.0)  # the ray's direction, out into the sky
+    rx, ry, rz = B.sep(ray)
+    # the light the painted backdrop and the sea glitter answer to (sky_finish points it at the sun / moon)
+    lx, ly = n.new('ShaderNodeValue'), n.new('ShaderNodeValue')
+    lx.outputs[0].default_value, ly.outputs[0].default_value = 0.0, -1.0
+    SKY['nodes'] = dict(lx=lx.name, ly=ly.name)
+    night = mode == 'night'
+    if stars if stars is not None else night:
+        st = n.new('ShaderNodeValue')
+        st.outputs[0].default_value = 1.0
+        SKY['nodes']['stars_on'] = st.name
+        col = _stars(B, ray, rz, col, strength, st.outputs[0])
+    moon_k = None
+    if moon is not False and (moon is not None or night):
+        md = n.new('ShaderNodeCombineXYZ')
+        on = n.new('ShaderNodeValue')
+        on.outputs[0].default_value = 1.0
+        SKY['nodes'].update(moon=md.name, moon_on=on.name)
+        if moon is None:
+            SKY['moon_auto'] = True
+            on.outputs[0].default_value = 0.0  # sky_finish switches it on once it knows where the camera looks
+            yaw, elev, size = 0.0, 30.0, 3.2
+        elif isinstance(moon, dict):
+            p = Vector(moon['at'])
+            SKY['moon_at'] = tuple(p)
+            yaw, elev = math.degrees(math.atan2(-p.x, p.y)), math.degrees(math.atan2(p.z, p.xy.length))
+            size = math.degrees(math.atan2(moon.get('r', 6.0), p.length))
+        else:
+            yaw, elev = moon[0], moon[1]
+            size = moon[2] if len(moon) > 2 else 3.2
+        SKY['moon_size'] = size
+        set_moon(yaw, elev, md)
+        moon_k = (md.outputs[0], on.outputs[0], size)
+        col = _moon_halo(B, ray, col, *moon_k, strength, zenith)
+    alpha = None
+    if clouds:
+        col, alpha = _cloud_layer(nt, geo, col, zenith, horizon, cover, seed, wind)
+    if moon_k:
+        col = _moon_disc(B, ray, col, *moon_k, strength, alpha)
+    for kind in ([backdrop] if isinstance(backdrop, str) else (backdrop or [])):
+        col = _backdrop(B, kind, ray, rx, ry, rz, col, zenith, horizon, mode, lx.outputs[0], ly.outputs[0], backdrop_seed, strength)
+    L.new(col, bg_cam.inputs[0])
     amb = ambient or tuple((a + b) / 2 for a, b in zip(zenith, horizon))
     bg_light = n.new('ShaderNodeBackground')
     bg_light.inputs[0].default_value = _rgba(amb)
@@ -1202,6 +1413,484 @@ def sky(zenith=(120, 170, 230), horizon=(250, 220, 180), strength=1.0, ambient=N
     L.new(bg_cam.outputs[0], mx.inputs[2])
     L.new(mx.outputs[0], out.inputs[0])
     return w
+
+
+class _NB:
+    """A small node builder for the painted sky: math on sockets or plain numbers."""
+
+    def __init__(self, nt):
+        self.nt, self.n, self.L = nt, nt.nodes, nt.links
+
+    def _in(self, sock, v):
+        if isinstance(v, (int, float)):
+            sock.default_value = v
+        elif isinstance(v, tuple):
+            sock.default_value = v if len(v) != 3 or sock.type == 'VECTOR' else _rgba(v)
+        else:
+            self.L.new(v, sock)
+
+    def math(self, op, a, b=None, c=None, clamp=False):
+        m = self.n.new('ShaderNodeMath')
+        m.operation = op
+        m.use_clamp = clamp
+        self._in(m.inputs[0], a)
+        if b is not None:
+            self._in(m.inputs[1], b)
+        if c is not None:
+            self._in(m.inputs[2], c)
+        return m.outputs[0]
+
+    def mr(self, v, a, b, c=0.0, d=1.0, smooth=True):
+        m = self.n.new('ShaderNodeMapRange')
+        m.interpolation_type = 'SMOOTHSTEP' if smooth else 'LINEAR'
+        self._in(m.inputs['Value'], v)
+        for k, x in zip(('From Min', 'From Max', 'To Min', 'To Max'), (a, b, c, d)):
+            self._in(m.inputs[k], x)
+        return m.outputs['Result']
+
+    def mix(self, fac, a, b, blend='MIX'):
+        m = self.n.new('ShaderNodeMix')
+        m.data_type = 'RGBA'
+        m.blend_type = blend
+        self._in(m.inputs[0], fac)
+        self._in(m.inputs[6], a if not isinstance(a, tuple) else _rgba(a))
+        self._in(m.inputs[7], b if not isinstance(b, tuple) else _rgba(b))
+        return m.outputs[2]
+
+    def add(self, a, b, fac=1.0):
+        return self.mix(fac, a, b, 'ADD')
+
+    def mul(self, a, b, fac=1.0):
+        return self.mix(fac, a, b, 'MULTIPLY')
+
+    def vmath(self, op, a, b=None, scale=None):
+        m = self.n.new('ShaderNodeVectorMath')
+        m.operation = op
+        self._in(m.inputs[0], a)
+        if b is not None:
+            self._in(m.inputs[1], b)
+        if scale is not None:
+            self._in(m.inputs['Scale'], scale)
+        return m.outputs['Value'] if op in ('DOT_PRODUCT', 'LENGTH', 'DISTANCE') else m.outputs['Vector']
+
+    def sep(self, v):
+        s = self.n.new('ShaderNodeSeparateXYZ')
+        self._in(s.inputs[0], v)
+        return s.outputs['X'], s.outputs['Y'], s.outputs['Z']
+
+    def vec(self, x, y, z):
+        c = self.n.new('ShaderNodeCombineXYZ')
+        for i, v in enumerate((x, y, z)):
+            self._in(c.inputs[i], v)
+        return c.outputs[0]
+
+    def noise(self, vec, scale, detail=3.0, rough=0.5, dist=0.0):
+        z = self.n.new('ShaderNodeTexNoise')
+        z.noise_dimensions = '3D'
+        self._in(z.inputs['Vector'], vec)
+        z.inputs['Scale'].default_value = scale
+        z.inputs['Detail'].default_value = detail
+        z.inputs['Roughness'].default_value = rough
+        z.inputs['Distortion'].default_value = dist
+        return z.outputs['Fac']
+
+    def white(self, v):
+        z = self.n.new('ShaderNodeTexWhiteNoise')
+        z.noise_dimensions = '1D'
+        self._in(z.inputs['W'], v)
+        return z.outputs['Value']
+
+    def gray(self, v):  # a float as a colour
+        c = self.n.new('ShaderNodeCombineColor')
+        for k in ('Red', 'Green', 'Blue'):
+            self._in(c.inputs[k], v)
+        return c.outputs[0]
+
+
+def set_moon(yaw, elev, node=None):
+    """Point the painted moon (degrees: yaw from straight ahead (+Y), positive to the left; elev up)."""
+    if node is None:
+        nm = SKY.get('nodes', {}).get('moon')
+        w = bpy.context.scene.world
+        if not nm or not w:
+            return
+        node = w.node_tree.nodes[nm]
+    a, e = math.radians(yaw), math.radians(elev)
+    d = (-math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), math.sin(e))
+    for i in range(3):
+        node.inputs[i].default_value = d[i]
+    SKY['moon_dir'] = d
+
+
+def sky_finish():
+    """Once a shot is built (render.py): put the automatic moon in the upper part of the opening frame and turn
+    the painted backdrop's light toward the sun (or the moon at night)."""
+    w = bpy.context.scene.world
+    nodes = SKY.get('nodes')
+    if not w or not w.use_nodes or not nodes:
+        return
+    N = w.node_tree.nodes
+    sc = bpy.context.scene
+    cam = sc.camera
+    if 'stars_on' in nodes and any(o.name.startswith('stars') for o in sc.objects):
+        N[nodes['stars_on']].outputs[0].default_value = 0.0  # the set brought its own
+    if SKY.get('moon_at') and cam is not None:
+        sc.frame_set(sc.frame_start)
+        d = Vector(SKY['moon_at']) - cam.matrix_world.translation
+        set_moon(math.degrees(math.atan2(-d.x, d.y)), math.degrees(math.atan2(d.z, d.xy.length)))
+    if SKY.get('moon_auto') and cam is not None and not any(o.name.startswith('moon') for o in sc.objects):
+        sc.frame_set(sc.frame_start)
+        f = cam.matrix_world.to_quaternion() @ Vector((0, 0, -1))
+        yaw = math.degrees(math.atan2(-f.x, f.y))
+        elev = math.degrees(math.asin(max(-1.0, min(1.0, f.z))))
+        side = 1 if (sc.frame_start // 7) % 2 else -1  # left or right of centre, the same on every run
+        set_moon(yaw + side * 13.0, max(12.0, min(70.0, elev + 17.0)))
+        N[nodes['moon_on']].outputs[0].default_value = 1.0
+    if SKY.get('mode') == 'night' and SKY.get('moon_dir') and N.get(nodes.get('moon_on', ''), None) is not None \
+            and N[nodes['moon_on']].outputs[0].default_value > 0:
+        d = SKY['moon_dir']
+        lxy = (d[0], d[1])
+    elif SUNS:
+        a = SUNS[0]  # where the sun stands: opposite the way its light travels
+        lxy = (math.sin(a), -math.cos(a))
+    else:
+        lxy = (0.0, 1.0)
+    k = math.hypot(*lxy) or 1.0
+    N[nodes['lx']].outputs[0].default_value = lxy[0] / k
+    N[nodes['ly']].outputs[0].default_value = lxy[1] / k
+
+
+def _stars(B, ray, rz, col, strength, on):
+    """Stars: a sparse field of tiny points of different brightness, fading out toward the horizon."""
+    vo = B.n.new('ShaderNodeTexVoronoi')
+    vo.voronoi_dimensions = '3D'
+    vo.inputs['Scale'].default_value = 70.0
+    B._in(vo.inputs['Vector'], ray)
+    r, _, _ = B.sep(vo.outputs['Color'])
+    pt = B.mr(vo.outputs['Distance'], 0.1, 0.016)
+    # about half the cells hold a star; a few of them big and bright, most small and dim
+    br = B.math('MULTIPLY', B.math('GREATER_THAN', r, 0.5), B.mr(r, 0.5, 1.0, 0.3, 1.0, smooth=False))
+    s = B.math('MULTIPLY', pt, br)
+    s = B.math('MULTIPLY', s, B.mr(rz, 0.03, 0.25))
+    s = B.math('MULTIPLY', s, 1.7 / max(strength, 0.05))
+    s = B.math('MULTIPLY', s, on)
+    return B.add(col, B.mix(s, (0, 0, 0), (255, 250, 236)))
+
+
+def _moon_halo(B, ray, col, md, on, size, strength, zenith):
+    """The moon's wide halo (painted before the clouds, so the clouds near it are lit)."""
+    r = math.radians(size)
+    dot = B.vmath('DOT_PRODUCT', ray, md)
+    wide = B.math('POWER', B.mr(dot, math.cos(r * 9), 1.0, smooth=False), 3.0)
+    ring = B.math('POWER', B.mr(dot, math.cos(r * 2.6), math.cos(r), smooth=False), 2.0)
+    # a flat painted glow disc round the moon: the crisp cartoon ring that makes it read from across the room
+    flat = B.mr(dot, math.cos(r * 1.42), math.cos(r * 1.34))
+    g = B.math('ADD', B.math('MULTIPLY', wide, 0.55), B.math('MULTIPLY', ring, 0.8))
+    g = B.math('ADD', g, B.math('MULTIPLY', flat, 0.3))
+    g = B.math('MULTIPLY', g, on)
+    g = B.math('MULTIPLY', g, 1.0 / max(strength, 0.05))
+    glow = _mix(zenith, (150, 168, 235), 0.7)
+    return B.add(col, B.mix(g, (0, 0, 0), glow))
+
+
+def _moon_disc(B, ray, col, md, on, size, strength, cloud_alpha):
+    """The moon itself: a pale disc with soft grey seas (maria), a little darker at the rim, half hidden by
+    passing clouds."""
+    r = math.radians(size)
+    dot = B.vmath('DOT_PRODUCT', ray, md)
+    disc = B.mr(dot, math.cos(r * 1.05), math.cos(r * 0.95))
+    rel = B.vmath('SCALE', B.vmath('SUBTRACT', ray, md), scale=1.0 / r)
+    maria = B.mr(B.noise(rel, 1.3, 3.0, 0.55), 0.42, 0.62, 0.78, 1.0)
+    limb = B.mr(dot, math.cos(r), 1.0, 0.86, 1.0, smooth=False)
+    shade = B.math('MULTIPLY', maria, limb)
+    k = 1.15 / max(strength, 0.05)
+    face = B.mul(B.gray(shade), (255, 248, 226))
+    bright = B.n.new('ShaderNodeMix')
+    bright.data_type = 'RGBA'
+    bright.blend_type = 'MULTIPLY'
+    bright.inputs[0].default_value = 1.0
+    B.L.new(face, bright.inputs[6])
+    bright.inputs[7].default_value = (k, k, k, 1.0)
+    f = B.math('MULTIPLY', disc, on)
+    if cloud_alpha is not None:
+        f = B.math('MULTIPLY', f, B.math('SUBTRACT', 1.0, B.math('MULTIPLY', cloud_alpha, 0.75)))
+    return B.mix(f, col, bright.outputs[2])
+
+
+BACKDROPS = {
+    # layers back to front: (kind, base, amp, ring scale, detail, roughness, colour key, haze, extra)
+    'mountains': [('peaks', 0.03, 0.24, 2.0, 7.0, 0.6, 'far', 0.42, dict(snow=True)),
+                  ('peaks', 0.02, 0.12, 3.2, 6.0, 0.56, 'mid', 0.26, dict(snow=False)),
+                  ('peaks', 0.008, 0.05, 5.5, 4.0, 0.5, 'near', 0.12, dict(snow=False))],
+    'hills': [('peaks', 0.02, 0.09, 1.6, 3.0, 0.42, 'mid', 0.38, dict(snow=False, rock=0.4)),
+              ('peaks', 0.006, 0.05, 2.8, 2.5, 0.38, 'near', 0.16, dict(snow=False, rock=0.4))],
+    'city': [('peaks', 0.012, 0.07, 1.6, 5.0, 0.55, 'far', 0.6, dict(snow=False)),
+             ('city', 0.01, 0.05, 230, 0, 0, 'cityfar', 0.45, {}),
+             ('city', 0.016, 0.09, 115, 0, 0, 'city', 0.16, {})],
+    'sea': [('sea', 0, 0, 0, 0, 0, 'sea', 0, {}),
+            ('peaks', 0.0, 0.07, 2.4, 6.0, 0.6, 'far', 0.5, dict(snow=False, islands=True))],
+}
+
+
+def _palette(key, zenith, horizon, mode):
+    if mode == 'night':
+        base = {'far': (44, 52, 96), 'mid': (28, 34, 64), 'near': (16, 22, 40), 'city': (12, 14, 28), 'cityfar': (22, 26, 48),
+                'sea': (22, 32, 70)}[key]
+        return _mix(base, zenith, 0.2), (150, 168, 230), (255, 205, 120)
+    if mode == 'sunset':
+        base = {'far': (140, 104, 158), 'mid': (92, 92, 104), 'near': (70, 86, 58), 'city': (80, 66, 96), 'cityfar': (130, 100, 140),
+                'sea': (90, 80, 140)}[key]
+        return _mix(base, horizon, 0.18), _mix(horizon, (255, 200, 150), 0.5), (255, 214, 140)
+    base = {'far': (108, 128, 176), 'mid': (84, 116, 122), 'near': (84, 120, 72), 'city': (122, 132, 152), 'cityfar': (150, 162, 186),
+            'sea': (40, 110, 160)}[key]
+    return base, _mix(horizon, (255, 246, 226), 0.6), (60, 70, 90)
+
+
+def _backdrop(B, kind, ray, rx, ry, rz, col, zenith, horizon, mode, lx, ly, seed, strength):
+    for spec in BACKDROPS.get(kind, []):
+        col = _bd_layer(B, spec, ray, rx, ry, rz, col, zenith, horizon, mode, lx, ly, seed)
+    return col
+
+
+def _bd_layer(B, spec, ray, rx, ry, rz, col, zenith, horizon, mode, lx, ly, seed):
+    what, base, amp, R, detail, rough, key, haze, extra = spec
+    body, lit_tint, win = _palette(key, zenith, horizon, mode)
+    # the horizontal direction on the unit circle (continuous all the way round)
+    flat = B.vmath('NORMALIZE', B.vec(rx, ry, 0.0))
+    cx, cy, _ = B.sep(flat)
+    # which way the light is: sin(light angle - this angle); > 0 = the light is counter-clockwise of here
+    s_l = B.math('SUBTRACT', B.math('MULTIPLY', ly, cx), B.math('MULTIPLY', lx, cy))
+    zseed = seed * 3.7 + base * 50 + R
+    if what == 'sea':
+        return _sea(B, ray, rx, ry, rz, col, body, lit_tint, cx, cy, lx, ly, horizon, mode, seed)
+    if what == 'city':
+        return _city(B, rx, ry, rz, col, base, amp, R, body, lit_tint, win, haze, s_l, horizon, mode, zseed, zenith)
+    d = 0.02
+
+    def height(qx, qy, det):
+        p = B.vec(B.math('MULTIPLY', qx, R), B.math('MULTIPLY', qy, R), zseed)
+        f = B.noise(p, 1.0, det, rough)
+        f = B.mr(f, 0.3 if not extra.get('islands') else 0.55, 0.7, 0.0, 1.0, smooth=False)
+        f = B.math('POWER', f, 1.2)
+        return B.math('MULTIPLY_ADD', f, amp, base)
+    h = height(cx, cy, detail)
+    # faces: below the ridge, read the big form's slope a little toward the light, so the edge between the lit
+    # and the shaded face runs down diagonally, like the spurs of a real range
+    sgn = B.math('SIGN', s_l)
+    depth = B.math('MAXIMUM', B.math('SUBTRACT', h, rz), 0.0)
+    ang = B.math('MULTIPLY', B.math('MULTIPLY', depth, 1.6), sgn)
+    ca, sa = B.math('COSINE', ang), B.math('SINE', ang)
+    qx = B.math('SUBTRACT', B.math('MULTIPLY', cx, ca), B.math('MULTIPLY', cy, sa))
+    qy = B.math('ADD', B.math('MULTIPLY', cx, sa), B.math('MULTIPLY', cy, ca))
+    h1 = height(qx, qy, 2.0)
+    h2 = height(B.math('SUBTRACT', qx, B.math('MULTIPLY', qy, d)), B.math('ADD', qy, B.math('MULTIPLY', qx, d)), 2.0)
+    slope = B.math('SUBTRACT', h2, h1)
+    lit = B.mr(B.math('MULTIPLY', B.math('MULTIPLY', slope, s_l), -1.0), -amp * 0.012, amp * 0.012)
+    shade_c = tuple(c * 0.72 for c in _mix(body, zenith, 0.22))
+    lit_c = _mix(body, lit_tint, 0.36)
+    c = B.mix(lit, shade_c, lit_c)
+    # rock: an embossed noise lit from the same side (crags, gullies, forest patches)
+    rk = extra.get('rock', 1.0)
+    P = B.vec(B.math('MULTIPLY', cx, R * 7), B.math('MULTIPLY', cy, R * 7), B.math('MULTIPLY', rz, 30.0))
+    tx = B.math('MULTIPLY', B.math('MULTIPLY', cy, -0.09), sgn)
+    ty = B.math('MULTIPLY', B.math('MULTIPLY', cx, 0.09), sgn)
+    P2 = B.vmath('ADD', P, B.vec(tx, ty, 0.09))
+    e = B.math('SUBTRACT', B.noise(P2, 1.0, 3.0, 0.55), B.noise(P, 1.0, 3.0, 0.55))
+    c = B.mul(c, B.gray(B.mr(e, -0.07, 0.07, 1 - 0.14 * rk, 1 + 0.1 * rk)))
+    if extra.get('snow'):
+        line = base + amp * 0.5
+        wob = B.math('MULTIPLY_ADD', B.noise(P, 0.5, 3.0, 0.6), 0.05, line - 0.025)
+        snow = B.mr(B.math('SUBTRACT', rz, wob), 0.0, 0.006)
+        snow_c = B.mix(lit, _mix((200, 212, 240), zenith, 0.25 if mode != 'night' else 0.5), _mix((255, 255, 255), lit_tint, 0.2))
+        c = B.mix(snow, c, snow_c)
+    # aerial perspective: the whole layer leans toward the horizon colour, the foot of it most
+    c = B.mix(haze, c, _mix(horizon, zenith, 0.3))  # far away: toward the pale sky just over the horizon
+    foot = B.mr(rz, -0.01, base + amp * 0.5, 1.0, 0.0)
+    c = B.mix(B.math('MULTIPLY', foot, (1 - haze) * 0.35), c, horizon)
+    inside = B.mr(B.math('SUBTRACT', h, rz), -0.0012, 0.0012)
+    if extra.get('islands'):
+        inside = B.math('MULTIPLY', inside, B.mr(rz, -0.004, 0.0))
+    return B.mix(inside, col, c)
+
+
+def _city(B, rx, ry, rz, col, base, amp, K, body, lit_tint, win, haze, s_l, horizon, mode, zseed, zenith):
+    """A skyline: blocks of random height (a few towers), a lit and a shaded face on each, rows of windows."""
+    ang = B.math('ARCTAN2', ry, rx)
+    u = B.math('MULTIPLY', ang, K / (2 * math.pi))
+    bid = B.math('FLOOR', u)
+    r1 = B.white(B.math('ADD', bid, zseed))
+    r2 = B.white(B.math('ADD', bid, zseed + 51.3))
+    tall = B.math('MULTIPLY_ADD', B.mr(r2, 0.86, 0.9, 0.0, 1.0, smooth=False), 0.8, 1.0)
+    h = B.math('MULTIPLY_ADD', B.math('MULTIPLY', B.math('POWER', r1, 1.6), tall), amp, base)
+    fu = B.math('FRACT', u)
+    gap = B.math('MULTIPLY', B.mr(fu, 0.05, 0.0), B.mr(r2, 0.32, 0.3, smooth=False))  # sky between some blocks
+    side = B.mr(fu, 0.3, 0.32, 1.0, 0.0, smooth=False)  # the left third of each block is its side face
+    lit_side = B.mr(s_l, -0.05, 0.05)  # the side faces the light when the light is clockwise of it
+    face_lit = B.math('MULTIPLY_ADD', side, B.math('SUBTRACT', B.math('MULTIPLY', lit_side, 2.0), 1.0), 0.0)
+    tint = B.n.new('ShaderNodeValToRGB')  # each block its own paint: stone, brick, concrete, glass
+    tint.color_ramp.interpolation = 'CONSTANT'
+    pal = [(1.0, 1.0, 1.0), (1.12, 1.0, 0.86), (0.92, 0.98, 1.1), (1.1, 0.88, 0.8), (0.82, 0.86, 0.95)]
+    el = tint.color_ramp.elements
+    el[0].position, el[0].color = 0.0, (*pal[0], 1.0)
+    el[1].position, el[1].color = 0.8, (*pal[-1], 1.0)
+    for i, t in enumerate(pal[1:-1]):
+        e = el.new(0.2 * (i + 1))
+        e.color = (*t, 1.0)
+    B._in(tint.inputs[0], B.white(B.math('ADD', bid, zseed + 7.7)))
+    shade_c, lit_c = tuple(c * 0.68 for c in body), _mix(body, lit_tint, 0.34 if mode != 'night' else 0.12)
+    c = B.mix(B.mr(face_lit, -1.0, 1.0, 0.0, 1.0, smooth=False), shade_c, lit_c)
+    c = B.mul(c, tint.outputs[0])
+    # windows: a grid on each block; at night a random half of them glow
+    wu = B.math('FRACT', B.math('MULTIPLY', u, 5.0))
+    rows = 9.0 / max(amp, 0.03)
+    wv = B.math('FRACT', B.math('MULTIPLY', rz, rows))
+    pane = B.math('MULTIPLY', B.mr(B.math('ABSOLUTE', B.math('SUBTRACT', wu, 0.5)), 0.3, 0.22),
+                  B.mr(B.math('ABSOLUTE', B.math('SUBTRACT', wv, 0.5)), 0.32, 0.22))
+    pane = B.math('MULTIPLY', pane, B.mr(B.math('SUBTRACT', h, rz), 0.002, 0.004))
+    if mode == 'night':
+        on = B.mr(B.white(B.math('ADD', B.math('ADD', B.math('FLOOR', B.math('MULTIPLY', u, 5.0)), B.math('MULTIPLY', B.math('FLOOR', B.math('MULTIPLY', rz, rows)), 97.0)), zseed)),
+                  0.55, 0.57, 0.0, 1.0, smooth=False)
+        c = B.mix(B.math('MULTIPLY', pane, on), c, tuple(min(255, v * 1.6) for v in win))
+    else:
+        c = B.mix(B.math('MULTIPLY', pane, 0.8), c, _mix(body, (36, 46, 66), 0.6))
+    c = B.mix(haze, c, _mix(horizon, zenith, 0.3))
+    foot = B.mr(rz, -0.01, base + amp * 0.5, 1.0, 0.0)
+    c = B.mix(B.math('MULTIPLY', foot, (1 - haze) * 0.45), c, horizon)
+    inside = B.math('MULTIPLY', B.mr(B.math('SUBTRACT', h, rz), -0.0008, 0.0008), B.math('SUBTRACT', 1.0, gap))
+    return B.mix(inside, col, c)
+
+
+def _sea(B, ray, rx, ry, rz, col, body, lit_tint, cx, cy, lx, ly, horizon, mode, seed):
+    """The open sea under the horizon: paler and hazier far off, deeper near; painted wave strokes that shrink
+    toward the horizon; a glittering path toward the sun or moon."""
+    down = B.math('MAXIMUM', B.math('MULTIPLY', rz, -1.0), 0.004)
+    px = B.math('DIVIDE', rx, down)
+    py = B.math('DIVIDE', ry, down)
+    deep = B.mr(down, 0.004, 0.25)
+    c = B.mix(deep, _mix(horizon, body, 0.45), tuple(v * 0.8 for v in body))
+    wv = B.noise(B.vec(B.math('MULTIPLY', px, 0.35), B.math('MULTIPLY', py, 1.4), seed * 1.7), 1.0, 4.0, 0.55)
+    crest = B.mr(wv, 0.56, 0.66)
+    c = B.mix(B.math('MULTIPLY', crest, 0.35), c, _mix(horizon, (255, 255, 255), 0.4))
+    trough = B.mr(wv, 0.42, 0.3)
+    c = B.mix(B.math('MULTIPLY', trough, 0.3), c, tuple(v * 0.6 for v in body))
+    toward = B.math('ADD', B.math('MULTIPLY', cx, lx), B.math('MULTIPLY', cy, ly))
+    path = B.mr(toward, 0.94, 0.995)
+    glint = B.math('MULTIPLY', B.math('MULTIPLY', path, B.mr(wv, 0.5, 0.62)), 1.0 if mode != 'day' else 0.5)
+    c = B.mix(glint, c, (255, 236, 200) if mode != 'night' else (220, 230, 255))
+    below = B.mr(rz, 0.0, -0.002)
+    return B.mix(below, col, c)
+
+
+def _mix(a, b, u):
+    return tuple(x + (y - x) * u for x, y in zip(a, b))
+
+
+def _cloud_layer(nt, geo, under, zenith, horizon, cover=0.5, seed=None, wind=0.0):
+    """Painted clouds on a plane high over the set, seen from below: the ray (x, y) / z gives the point on the
+    plane, so clouds are big overhead and thin out into streaks toward the horizon, where they fade into the haze.
+    Two noise lookups — one shifted toward the light — shade each cloud: lit tops, soft grey-blue bellies."""
+    n, L = nt.nodes, nt.links
+    lum = lambda c: c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11
+    if lum(zenith) < 45:  # night: moonlit, blue-grey
+        light, shade, op = _mix(zenith, (170, 190, 245), 0.45), _mix(zenith, (40, 50, 90), 0.4), 0.8
+    elif horizon[0] > horizon[2] + 50:  # golden hour / sunset: peach tops, mauve bellies
+        light, shade, op = _mix(horizon, (255, 250, 240), 0.45), _mix(zenith, horizon, 0.35), 0.9
+    else:  # day: white tops, blue-grey bellies
+        light, shade, op = _mix(horizon, (255, 255, 255), 0.85), _mix(zenith, (176, 186, 206), 0.6), 0.95
+    rnd = random.Random(seed if seed is not None else 11)
+    off = (rnd.uniform(-50, 50), rnd.uniform(-50, 50), rnd.uniform(0, 30))
+    d = n.new('ShaderNodeVectorMath')  # the ray's direction (Incoming points back at the camera)
+    d.operation = 'SCALE'
+    d.inputs['Scale'].default_value = -1.0
+    L.new(geo.outputs['Incoming'], d.inputs[0])
+    sp = n.new('ShaderNodeSeparateXYZ')
+    L.new(d.outputs[0], sp.inputs[0])
+    zc = n.new('ShaderNodeMath')
+    zc.operation = 'MAXIMUM'
+    zc.inputs[1].default_value = 0.035
+    L.new(sp.outputs['Z'], zc.inputs[0])
+
+    def plane(axis, k, add):
+        dv = n.new('ShaderNodeMath')
+        dv.operation = 'DIVIDE'
+        L.new(sp.outputs[axis], dv.inputs[0])
+        L.new(zc.outputs[0], dv.inputs[1])
+        ma = n.new('ShaderNodeMath')
+        ma.operation = 'MULTIPLY_ADD'
+        L.new(dv.outputs[0], ma.inputs[0])
+        ma.inputs[1].default_value = k
+        ma.inputs[2].default_value = add
+        return ma
+
+    def density(dx, dy):
+        cx, cy = plane('X', 0.6, off[0] + dx), plane('Y', 1.0, off[1] + dy)
+        cb = n.new('ShaderNodeCombineXYZ')
+        L.new(cx.outputs[0], cb.inputs[0])
+        L.new(cy.outputs[0], cb.inputs[1])
+        cb.inputs[2].default_value = off[2]
+        if wind:  # drift: the plane slides along x over the shot (driven by the frame number)
+            fr = n.new('ShaderNodeValue')
+            fc = fr.outputs[0].driver_add('default_value')
+            fc.driver.expression = f'frame * {wind / FPS / 40.0:.6f}'
+            ad = n.new('ShaderNodeVectorMath')
+            ad.operation = 'ADD'
+            cmb = n.new('ShaderNodeCombineXYZ')
+            L.new(fr.outputs[0], cmb.inputs[0])
+            L.new(cb.outputs[0], ad.inputs[0])
+            L.new(cmb.outputs[0], ad.inputs[1])
+            src = ad.outputs[0]
+        else:
+            src = cb.outputs[0]
+        nz = n.new('ShaderNodeTexNoise')
+        nz.noise_dimensions = '3D'
+        nz.inputs['Scale'].default_value = 1.5
+        nz.inputs['Detail'].default_value = 4.5
+        nz.inputs['Roughness'].default_value = 0.52
+        nz.inputs['Distortion'].default_value = 0.22
+        L.new(src, nz.inputs['Vector'])
+        mr = n.new('ShaderNodeMapRange')
+        mr.interpolation_type = 'SMOOTHSTEP'
+        lo = 0.57 - 0.18 * cover
+        mr.inputs['From Min'].default_value = lo
+        mr.inputs['From Max'].default_value = lo + 0.24
+        L.new(nz.outputs['Fac'], mr.inputs['Value'])
+        return mr.outputs['Result']
+
+    dens = density(0.0, 0.0)
+    ahead = density(-0.07, 0.12)  # toward the light (up-left in the plane): what shades this point
+    sub = n.new('ShaderNodeMath')
+    sub.operation = 'SUBTRACT'
+    L.new(dens, sub.inputs[0])
+    L.new(ahead, sub.inputs[1])
+    lit = n.new('ShaderNodeMapRange')
+    lit.inputs['From Min'].default_value = -0.35
+    lit.inputs['From Max'].default_value = 0.25
+    L.new(sub.outputs[0], lit.inputs['Value'])
+    cm = n.new('ShaderNodeMix')
+    cm.data_type = 'RGBA'
+    cm.inputs[6].default_value = _rgba(shade)
+    cm.inputs[7].default_value = _rgba(light)
+    L.new(lit.outputs['Result'], cm.inputs[0])
+    # fade into the haze toward the horizon, thinner straight overhead
+    hz = n.new('ShaderNodeMapRange')
+    hz.interpolation_type = 'SMOOTHSTEP'
+    hz.inputs['From Min'].default_value = 0.03
+    hz.inputs['From Max'].default_value = 0.3
+    L.new(sp.outputs['Z'], hz.inputs['Value'])
+    a = n.new('ShaderNodeMath')
+    a.operation = 'MULTIPLY'
+    L.new(dens, a.inputs[0])
+    L.new(hz.outputs['Result'], a.inputs[1])
+    a2 = n.new('ShaderNodeMath')
+    a2.operation = 'MULTIPLY'
+    a2.inputs[1].default_value = op
+    L.new(a.outputs[0], a2.inputs[0])
+    mx = n.new('ShaderNodeMix')
+    mx.data_type = 'RGBA'
+    L.new(a2.outputs[0], mx.inputs[0])
+    L.new(under, mx.inputs[6])
+    L.new(cm.outputs[2], mx.inputs[7])
+    return mx.outputs[2], a2.outputs[0]
 
 
 def sun(elev=40, azim=-35, energy=4.0, color=(255, 240, 220), angle=2.0):
@@ -1394,6 +2083,88 @@ def direct_light(interior=None, key=True):
         tc.up_axis = 'UP_Y'
     print('light pass:', 'interior' if interior else 'exterior', ', '.join(f"{o.data.type.lower()} {o.data.energy:.0f}" for o in bpy.data.objects if o.type == 'LIGHT'), flush=True)
     return interior
+
+
+def weather(ao=False, grime=0.16):
+    """The surface pass (render.py runs it once a shot is built, before the haze): every painted surface gets
+    a slow tonal variation (no wall or floor is one flat colour) laid out in world space, so walls built from
+    several pieces still match, and a fine grain. `ao` adds dirt in corners and where things touch (ambient
+    occlusion) — it costs about 60% more render time a frame (measured Dec 2026), so it is off unless a shot
+    asks. Skips glass, glows, outlines and the 2D cut-outs. A shot can opt out: S.keep_surfaces = True."""
+    n_done = 0
+    for m in list(bpy.data.materials):
+        if not m.use_nodes or m.get('weathered') or m.get('nohaze') or m.name.startswith('ink'):
+            continue
+        N, L = m.node_tree.nodes, m.node_tree.links
+        if any(x.type in ('BSDF_TRANSPARENT', 'EMISSION', 'BSDF_GLASS') for x in N):
+            continue
+        bs = next((x for x in N if x.type == 'BSDF_PRINCIPLED'), None)
+        if bs is None:
+            continue
+        try:
+            if bs.inputs['Transmission Weight'].default_value > 0.3 or bs.inputs['Emission Strength'].default_value > 0.0:
+                continue
+        except KeyError:
+            pass
+        bc = bs.inputs['Base Color']
+        src = bc.links[0].from_socket if bc.links else None
+        tc = N.new('ShaderNodeTexCoord')
+        gp = N.new('ShaderNodeNewGeometry')
+        big = N.new('ShaderNodeTexNoise')
+        big.inputs['Scale'].default_value = 0.9
+        big.inputs['Detail'].default_value = 3.0
+        L.new(gp.outputs['Position'], big.inputs['Vector'])
+        fine = N.new('ShaderNodeTexNoise')
+        fine.inputs['Scale'].default_value = 38.0
+        fine.inputs['Detail'].default_value = 2.0
+        L.new(tc.outputs['Object'], fine.inputs['Vector'])
+        # factor = (1 - grime) + grime * big, a touch of grain on top
+        mr = N.new('ShaderNodeMapRange')
+        mr.inputs['From Min'].default_value = 0.3
+        mr.inputs['From Max'].default_value = 0.7
+        mr.inputs['To Min'].default_value = 1 - grime
+        mr.inputs['To Max'].default_value = 1.0
+        L.new(big.outputs['Fac'], mr.inputs['Value'])
+        mg = N.new('ShaderNodeMapRange')
+        mg.inputs['From Min'].default_value = 0.3
+        mg.inputs['From Max'].default_value = 0.7
+        mg.inputs['To Min'].default_value = 0.95
+        mg.inputs['To Max'].default_value = 1.03
+        L.new(fine.outputs['Fac'], mg.inputs['Value'])
+        k = N.new('ShaderNodeMath')
+        k.operation = 'MULTIPLY'
+        L.new(mr.outputs['Result'], k.inputs[0])
+        L.new(mg.outputs['Result'], k.inputs[1])
+        fac = k.outputs[0]
+        if ao:
+            a = N.new('ShaderNodeAmbientOcclusion')
+            a.samples = 6
+            a.inputs['Distance'].default_value = 0.35
+            ar = N.new('ShaderNodeMapRange')
+            ar.inputs['To Min'].default_value = 0.55
+            ar.inputs['To Max'].default_value = 1.0
+            L.new(a.outputs['AO'], ar.inputs['Value'])
+            k2 = N.new('ShaderNodeMath')
+            k2.operation = 'MULTIPLY'
+            L.new(fac, k2.inputs[0])
+            L.new(ar.outputs['Result'], k2.inputs[1])
+            fac = k2.outputs[0]
+        mx = N.new('ShaderNodeMix')
+        mx.data_type = 'RGBA'
+        mx.blend_type = 'MULTIPLY'
+        mx.inputs['Factor'].default_value = 1.0
+        if src is not None:
+            L.new(src, mx.inputs['A'])
+        else:
+            mx.inputs['A'].default_value = bc.default_value
+        cc = N.new('ShaderNodeCombineColor')
+        for ch in ('Red', 'Green', 'Blue'):
+            L.new(fac, cc.inputs[ch])
+        L.new(cc.outputs[0], mx.inputs['B'])
+        L.new(mx.outputs['Result'], bc)
+        m['weathered'] = 1
+        n_done += 1
+    return n_done
 
 
 def vcol(name='vcol', rough=0.85, glow=0.0, sheen=0.0):
@@ -1791,6 +2562,7 @@ class Actor:
         a = T.Actor('sanders', SANDERS, at=(0, 0, 0), h=1.75)      # who: character.mjs options
         a.pose(t, 'hips').mood(t, 'smug').look(t, 0.3).hold(t, 'check').talk(S.span())
         a.react(t, 'jump')  # jump | pop | shake | nod | tremble | flinch | lean | fist
+        a.react(t, 'sweat')  # cartoon effects: sweat | steam | speed | zzz | shock | idea | hearts | anger
         a.walk(t0, t1, [(x, y), (x2, y2)])  # moves the card; the legs scissor, it faces the way it goes
         T.Actor('back', SANDERS, at=(0.4, -1.2, 0), back=True)  # from behind: the foreground of an OTS shot
     Times are seconds on the voice's clock. h = height (feet to the top of the head) in metres."""

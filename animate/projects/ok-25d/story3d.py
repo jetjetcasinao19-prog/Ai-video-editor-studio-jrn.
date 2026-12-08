@@ -783,7 +783,7 @@ def s_runs(T, S):
     run_banner(T, (2.0, 2.9, 0))
     tr = at(S, 'runs', S.t0 + 0.4)
     v = T.Actor('van', VAN, at=(-4.6, 0.0, 0), h=2.0, face=1)
-    v.pose(S.t0, 'idle').mood(S.t0, 'surprised').pose(tr, 'march').mood(tr, 'determined').walk(tr, S.t1 + 0.3, [(-4.6, 0.0), (4.4, 0.2)])
+    v.pose(S.t0, 'idle').mood(S.t0, 'surprised').react(S.t0 + 0.1, 'shock').pose(tr, 'march').mood(tr, 'determined').react(tr, 'speed').walk(tr, S.t1 + 0.3, [(-4.6, 0.0), (4.4, 0.2)])
     # track with him: the camera keeps pace just inside the near fence, looking a step ahead of him
     x1 = -4.6 + 9.0 * (S.t1 - tr) / (S.t1 + 0.3 - tr)
     cam = T.Cam(lens=18, fstop=2.8)
@@ -871,7 +871,7 @@ def s_loses(T, S):
     W.village(T, seed=8, length=34, evening=True)
     tl = at(S, 'loses,', S.t0 + 0.5)
     v = T.Actor('van', VAN, at=(0.2, 7.0, 0), face=-1, h=2.0)
-    v.pose(S.t0, 'idle').mood(S.t0, 'worried').pose(tl, 'facepalm').mood(tl, 'sad').react(tl, 'flinch')
+    v.pose(S.t0, 'idle').mood(S.t0, 'worried').pose(tl, 'facepalm').mood(tl, 'sad').react(tl, 'flinch').react(S.t0 + 0.2, 'sweat')
     T.prop('spole', T._cyl(0.05, 3.2, 8, off=(0, 0, 1.6)), (110, 80, 50), loc=(-1.6, 8.0, 0), rot=(0, 0.12, 0), ol=0.004)
     T.picture('sagbanner', kinderhook_img(), 2.2, 0.66, loc=(-0.65, 7.98, 2.35), rot=(0, 0.42, 0.1), thick=0.01)
     rain(T, S.t0, S.t1, (-3.0, 3.0, 2.0, 11.0), n=170)

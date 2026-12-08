@@ -130,6 +130,33 @@ from the start of **that shot**.
   Each look adds light shafts from the sky, bloom on lamps and windows, cool shadows and warm highlights.
   `T.direct_light()` warms the sun and cools the sky fill. Inside a room it dims the ambient and adds a
   warm pool of light on the action. A shot can opt out with `S.keep_light = True`.
+- **Sky, backdrop and surfaces (Blender 2.5D, round 2, Dec 2026):**
+  - `T.sky` paints its own clouds: big and soft overhead, thin streaks near the horizon, lit on the sun side.
+    They are white by day, peach at sunset and moonlit blue at night.
+  - A night sky gets stars and a moon with craters and a wide halo. The moon goes in the upper part of the
+    shot by itself, or where you put it: `moon=(yaw, elev, size)` or `moon=dict(at=(x, y, z), r=8)`.
+    `moon=False` turns it off.
+  - `backdrop='mountains' | 'city' | 'sea' | 'hills'` paints a panorama far behind the set. It costs no
+    render time and shows wherever the horizon is open. Mountains come in three hazy layers with snow caps,
+    lit on the sun side. A city's windows light up at night. The sea gets waves and a glitter path. The
+    shared `W.day(T, backdrop=…)` passes it on.
+  - New paints: `tex='stone' | 'cobble' | 'plaster' | 'carpet' | 'asphalt' | 'velvet'`. A grey `K.road` is
+    asphalt by itself, and `K.road(..., tex='cobble')` cobbles a street.
+  - `T.weather()` runs on every shot. It gives each surface a slow tonal variation laid out in world space,
+    plus a fine grain. `S.keep_surfaces = True` opts a shot out. The corner shading (`ao=True`) is off,
+    because it made frames about 60% slower.
+- **Cartoon effects on the cut-outs:** `a.react(t, 'sweat' | 'steam' | 'speed' | 'zzz' | 'shock' | 'idea' |
+  'hearts' | 'anger')`:
+  - sweat: drops fly off
+  - steam: a red face and puffs
+  - speed: motion lines and dust behind
+  - zzz: floating Zs
+  - shock: lines burst round the head
+  - idea: a light bulb pops up
+  - hearts
+  - anger: a red vein mark
+
+  Use them on the emotional beats.
 - **Sfx:** one on most cuts:
   - boing, pop, squeak, zip, honk, slideup, slidedown for comedy
   - flop, buzzer, glass, crack for failures

@@ -286,6 +286,90 @@ export function stateAt(a, t, words) {
   return { fig, xf: { sx, sy, rot, lift } };
 }
 
+// ---- cartoon effects drawn round the figure (Dec 2026, from the Rick's Clips study) ----
+// a.react(t, kind): sweat (drops fly off), steam (red face, puffs from the head), speed (motion lines behind),
+// zzz (floating Zs), shock (lines burst round the head), idea (a light bulb pops up), hearts, anger (a red vein mark)
+export const FX = { sweat: 0.9, steam: 1.2, speed: 0.8, zzz: 2.4, shock: 0.6, idea: 1.1, hearts: 1.5, anger: 1.0 };
+const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+function inkFill(c, fill, w = 3.5) { c.fillStyle = fill; c.fill(); c.strokeStyle = INK; c.lineWidth = w; c.stroke(); }
+function drop(c, x, y, s, ang) {
+  c.save(); c.translate(x, y); c.rotate(ang); c.beginPath(); c.moveTo(0, -s * 1.5);
+  c.quadraticCurveTo(s * 1.1, 0, 0, s); c.quadraticCurveTo(-s * 1.1, 0, 0, -s * 1.5); inkFill(c, '#9fd6f2', 2.6);
+  c.fillStyle = 'rgba(255,255,255,0.9)'; c.beginPath(); c.ellipse(-s * 0.3, -s * 0.1, s * 0.18, s * 0.32, 0, 0, TAU); c.fill(); c.restore();
+}
+function heart(c, x, y, s) {
+  c.beginPath(); c.moveTo(x, y + s * 0.9);
+  c.bezierCurveTo(x - s * 1.4, y - s * 0.1, x - s * 0.6, y - s * 1.2, x, y - s * 0.45);
+  c.bezierCurveTo(x + s * 0.6, y - s * 1.2, x + s * 1.4, y - s * 0.1, x, y + s * 0.9); inkFill(c, '#e8374a', 3);
+}
+export function drawFx(ctx, a, t, fig) {
+  const f = Math.sign(fig.face || 1) || 1, hy = fig.kneel ? -182 : -224, hr = 58;
+  for (const [t0, kind, amt0] of a.reacts || []) {
+    const d = t - t0, dur = FX[kind]; if (!dur || d < 0 || d > dur) continue;
+    const k = d / dur, amt = amt0 ?? 1, fade = k > 0.7 ? 1 - (k - 0.7) / 0.3 : 1;
+    ctx.save(); ctx.globalAlpha = fade; ctx.lineJoin = ctx.lineCap = 'round';
+    if (kind === 'sweat') {
+      for (let i = 0; i < 3; i++) {
+        const ang = (i - 1) * 0.55 + f * 0.25, r = hr + 8 + 110 * k;
+        const x = Math.sin(ang) * r, y = hy - Math.cos(ang) * r * 0.85 + 170 * k * k;
+        drop(ctx, x, y, 11 * amt, ang + k * 1.2);
+      }
+    } else if (kind === 'steam') {
+      ctx.save(); ctx.globalCompositeOperation = 'source-atop'; ctx.globalAlpha = 0.42 * fade * amt;
+      ctx.fillStyle = '#ff3b2a'; ctx.beginPath(); ctx.arc(0, hy, hr + 2, 0, TAU); ctx.fill(); ctx.restore();
+      for (const side of [-1, 1]) for (let i = 0; i < 3; i++) {
+        const p = (d * 1.8 + i / 3) % 1, x = side * (34 + 26 * p) + Math.sin(p * 9 + i) * 6, y = hy - hr - 6 - 95 * p;
+        ctx.globalAlpha = fade * Math.sin(Math.PI * Math.min(1, p * 1.2));
+        ctx.beginPath(); ctx.arc(x, y, (9 + 18 * p) * amt, 0, TAU); inkFill(ctx, '#f4f4f2', 3);
+      }
+    } else if (kind === 'speed') {
+      const g = Math.floor(t * 15);
+      for (let i = 0; i < 8; i++) {
+        const y = -40 - 230 * rnd(i + 3), len = (70 + 110 * rnd(i + g * 7)) * amt, x0 = -f * (56 + 18 * rnd(i + 9));
+        ctx.strokeStyle = INK; ctx.lineWidth = 3 + 3 * rnd(i + 1); ctx.globalAlpha = fade * (0.6 + 0.4 * rnd(g + i));
+        ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 - f * len, y); ctx.stroke();
+      }
+      ctx.globalAlpha = fade * 0.9;
+      for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(-f * (40 + i * 34 + k * 40), -8 - i * 4, (16 - i * 3) * (1 - k * 0.5), 0, TAU); inkFill(ctx, '#e9e2d2', 2.5); }
+    } else if (kind === 'zzz') {
+      ctx.font = '40px Luckiest'; ctx.textAlign = 'center';
+      for (let i = 0; i < 3; i++) {
+        const p = (d * 0.55 + i / 3) % 1, x = f * (38 + 60 * p), y = hy - hr - 6 - 66 * p, sz = 0.55 + 0.55 * p;
+        ctx.save(); ctx.translate(x, y); ctx.scale(sz, sz); ctx.rotate(-0.2 * f); ctx.globalAlpha = fade * Math.sin(Math.PI * p);
+        ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.strokeText('Z', 0, 0); ctx.fillStyle = '#ffffff'; ctx.fillText('Z', 0, 0); ctx.restore();
+      }
+    } else if (kind === 'shock') {
+      const pop = ease.outBack(Math.min(1, k * 3));
+      for (let i = 0; i < 9; i++) {
+        const ang = -Math.PI / 2 + (i - 4) * 0.36, r0 = hr + 14 + 6 * pop, r1 = r0 + (20 + 12 * (i % 2)) * pop * amt;
+        ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath();
+        ctx.moveTo(Math.cos(ang) * r0, hy + Math.sin(ang) * r0); ctx.lineTo(Math.cos(ang) * r1, hy + Math.sin(ang) * r1); ctx.stroke();
+      }
+    } else if (kind === 'idea') {
+      const pop = ease.outBack(Math.min(1, k * 4)) * amt, y = hy - hr - 64;
+      ctx.save(); ctx.translate(f * 6, y); ctx.scale(pop, pop);
+      const glow = 0.5 + 0.5 * Math.sin(d * 18);
+      ctx.strokeStyle = '#ffd84a'; ctx.lineWidth = 5;
+      for (let i = 0; i < 8; i++) { const ang = i / 8 * TAU, r0 = 40, r1 = 52 + 8 * glow; ctx.beginPath(); ctx.moveTo(Math.cos(ang) * r0, Math.sin(ang) * r0 - 6); ctx.lineTo(Math.cos(ang) * r1, Math.sin(ang) * r1 - 6); ctx.stroke(); }
+      ctx.beginPath(); ctx.arc(0, -8, 26, Math.PI * 0.8, Math.PI * 2.2); ctx.lineTo(10, 22); ctx.lineTo(-10, 22); ctx.closePath(); inkFill(ctx, '#fff2a0', 4);
+      ctx.beginPath(); ctx.roundRect(-11, 22, 22, 14, 3); inkFill(ctx, '#9a9a9a', 3);
+      ctx.restore();
+    } else if (kind === 'hearts') {
+      for (let i = 0; i < 3; i++) {
+        const p = Math.min(1, Math.max(0, (d - i * 0.18) / (dur - 0.36))); if (p <= 0) continue;
+        const x = (i - 1) * 34 + Math.sin(p * 8 + i) * 10, y = hy - hr - 10 - 110 * p;
+        ctx.globalAlpha = fade * Math.min(1, (1 - p) * 3); heart(ctx, x, y, (12 + 6 * Math.sin(p * 14)) * amt);
+      }
+    } else if (kind === 'anger') {
+      const pulse = 1 + 0.18 * Math.sin(d * 22), x = f * 36, y = hy - 40;
+      ctx.save(); ctx.translate(x, y); ctx.scale(pulse * amt, pulse * amt); ctx.strokeStyle = '#d8231f'; ctx.lineWidth = 6;
+      for (let q = 0; q < 4; q++) { ctx.save(); ctx.rotate(q * Math.PI / 2); ctx.beginPath(); ctx.moveTo(5, -16); ctx.quadraticCurveTo(5, -5, 16, -5); ctx.stroke(); ctx.restore(); }
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+}
+
 export function drawActor(ctx, a, t, words, scale) {
   const { fig, xf } = stateAt(a, t, words);
   ctx.save();
@@ -294,6 +378,7 @@ export function drawActor(ctx, a, t, words, scale) {
   ctx.rotate(xf.rot);
   ctx.scale(xf.sx, xf.sy);
   toon(ctx, 0, 0, fig);
+  drawFx(ctx, a, t, fig);
   ctx.restore();
 }
 

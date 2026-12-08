@@ -531,21 +531,9 @@ def santa_here(T, S, mood='happy'):
 
 
 def night_sky(T, moon=(-6.0, 70.0, 22.0), r=8.0, seed=4, stars=360):
-    """A deep blue night with a big glowing moon and stars."""
-    T.sky((10, 14, 40), (44, 50, 96), 0.35)
+    """A deep blue night with a big glowing moon (painted: craters, a wide halo lighting the clouds) and stars."""
+    T.sky((10, 14, 40), (44, 50, 96), 0.35, moon=dict(at=moon, r=r), cover=0.4, seed=seed)
     T.sun(35, -60, 0.45, (160, 180, 255), angle=1)
-    T.mesh('moon', T._cyl(r, 0.2, 48, axis='Y'), T.flat('moonm', (255, 246, 214), 2.4), loc=moon)
-    T.mesh('moonglow', T._cyl(r * 1.35, 0.1, 48, axis='Y'), T.flat('moonglowm', (70, 80, 130), 0.9), loc=(moon[0], moon[1] + 1.0, moon[2]))
-    rnd = random.Random(seed)
-    star = T.flat('starm', (255, 255, 255), 3.0)
-
-    def stars_bm(bm):
-        for _ in range(stars):
-            p = Vector((rnd.uniform(-90, 90), rnd.uniform(60, 120), rnd.uniform(4, 70)))
-            m = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=rnd.uniform(0.07, 0.2))
-            for v in m['verts']:
-                v.co += p
-    T.mesh('stars', stars_bm, star)
 
 
 def house(T, loc, w=3.0, d=3.0, h=2.6, color=(150, 80, 60), seed=1, name='house'):
@@ -888,7 +876,7 @@ def s_jolly(T, S):
 def s_reindeer(T, S):
     """…flying a sleigh with eight reindeer. — the whole team gallops across the huge moon over the snowy town; a gold 8
     pops in the sky on "eight"."""
-    night_sky(T, moon=(1.0, 64.0, 15.0), r=10.0)
+    night_sky(T, moon=(1.0, 64.0, 19.0), r=10.0)  # high enough that the team gallops right across its face
     T.ground(400, (226, 232, 244), (200, 210, 228), tex='ground', scale=0.15, z=-0.02)
     K.hills(600, 60, 16, 0.012, (220, 228, 242), (180, 192, 214), center=(0, 50))
     rnd = random.Random(9)

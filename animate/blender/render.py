@@ -170,6 +170,9 @@ def main(argv):
             sprites(dirp, meta, p['i'], f0, f1, want, preview)
         if not getattr(S, 'keep_light', False):
             T.direct_light()
+        if not getattr(S, 'keep_surfaces', False):
+            T.weather()
+        T.sky_finish()
         T.apply_haze()
         d = os.path.join(out, f's{p["i"]:02d}')
         os.makedirs(d, exist_ok=True)

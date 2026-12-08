@@ -232,6 +232,51 @@ if bpy:
     check('clouds are left out of the haze', not any(x.type == 'CAMERA' for x in cl.data.materials[0].node_tree.nodes))
     check('haze is applied once', T.apply_haze() == 0)
 
+    # painted sky (Dec 2026): moon with a halo, stars, backdrops; the surface pass
+    def sky_render(**kw):
+        T.reset((48, 64), samples=2)
+        T.sky((14, 20, 50), (56, 56, 96), 0.35, clouds=False, **kw)
+        c = T.Cam(lens=50, dof=False)
+        c.key(0.0, (0, 0, 1.6), (0, 30, 1.6 + 30 * math.tan(math.radians(20))))
+        bpy.context.scene.frame_start = bpy.context.scene.frame_end = 1
+        T.sky_finish()
+        bpy.context.scene.frame_set(1)
+        out = os.path.join(tempfile.mkdtemp(), 'sky.png')
+        bpy.context.scene.render.filepath = out
+        bpy.ops.render.render(write_still=True)
+        return Image.open(out).convert('RGB')
+    lum = lambda im, x, y: sum(im.getpixel((x, y)))
+    lit = sky_render(moon=(0.0, 20.0, 4.0))
+    dark = sky_render(moon=False, stars=False)
+    check('the painted moon shines where it was put', lum(lit, 24, 32) > 600 and lum(dark, 24, 32) < 200)
+    check('the moon has a halo round it', lum(lit, 24, 8) > lum(dark, 24, 8) + 15)
+    T.reset((48, 64), samples=1)
+    T.sky((14, 20, 50), (56, 56, 96), 0.35, clouds=False)
+    c = T.Cam(lens=28, dof=False)
+    c.key(0.0, (3, -2, 1.6), (3, 30, 1.6))
+    T.sky_finish()
+    d = Vector(T.SKY['moon_dir'])
+    check('a night sky hangs its own moon in the upper part of the opening shot', d.y > 0.6 and 0.2 < d.z < 0.6
+          and bpy.context.scene.world.node_tree.nodes[T.SKY['nodes']['moon_on']].outputs[0].default_value == 1.0)
+    T.reset((48, 64), samples=1)
+    T.sky((14, 20, 50), (56, 56, 96), 0.35, clouds=False, moon=dict(at=(10, 60, 20), r=5))
+    c = T.Cam(lens=28, dof=False)
+    c.key(0.0, (10, 0, 2), (10, 30, 2))
+    T.sky_finish()
+    d = Vector(T.SKY['moon_dir'])
+    check('a moon given as a place in the set is seen from the shot\'s camera', abs(d.x) < 1e-6 and abs(d.z / d.y - 18 / 60) < 1e-6)
+    n0 = len(bpy.data.worlds['sky'].node_tree.nodes)
+    for kind in ('mountains', 'city', 'sea', 'hills'):
+        T.reset((48, 64), samples=1)
+        T.sky((105, 160, 230), (250, 222, 180), clouds=False, backdrop=kind)
+        check(f'the {kind} backdrop is painted into the sky', len(bpy.context.scene.world.node_tree.nodes) > n0 + 20)
+    T.reset((48, 64), samples=1)
+    m = T.paint('wall', (200, 180, 150))
+    T.mesh('w', T._box((2, 0.2, 2)), m)
+    T.weather()
+    check('the surface pass varies every wall in world space, without the slow corner shading', m.get('weathered') == 1
+          and any(x.type == 'NEW_GEOMETRY' for x in m.node_tree.nodes) and not any(x.type == 'AMBIENT_OCCLUSION' for x in m.node_tree.nodes))
+
     # faster renders: light tree off, Fast GI after 2 bounces, few samples + denoiser
     sc = T.reset((64, 96), samples=6)
     check('reset turns on the fast render settings', sc.cycles.use_fast_gi and not sc.cycles.use_light_tree and sc.cycles.ao_bounces_render == 2 and sc.cycles.samples == 6)
@@ -242,6 +287,13 @@ if bpy:
     for tex, node in (('siding', 'TEX_WAVE'), ('rows', 'TEX_WAVE'), ('brick', 'TEX_BRICK'), ('shingles', 'TEX_BRICK')):
         m = T.paint('p_' + tex, (200, 180, 150), tex=tex, color2=(150, 120, 90))
         check(f'paint tex={tex!r} builds its pattern', any(x.type == node for x in m.node_tree.nodes))
+    for tex in T.SURFACES:  # Dec 2026: stone, cobble, plaster, carpet, asphalt, velvet
+        m = T.paint('s_' + tex, (150, 40, 40), tex=tex, color2=[(150, 40, 40), (220, 170, 70), (30, 40, 80)])
+        bs = next(x for x in m.node_tree.nodes if x.type == 'BSDF_PRINCIPLED')
+        check(f'paint tex={tex!r} paints the colour and the bump', bs.inputs['Base Color'].is_linked and bs.inputs['Normal'].is_linked)
+    check('a grey road gets the asphalt paint, a dirt road does not',
+          K.road([(0, 0), (0, 10)], color=(70, 70, 75)).active_material.name.startswith('roadasphalt')
+          and K.road([(5, 0), (5, 10)], color=(150, 110, 70), dashes=False).active_material.name.startswith('roadnoise'))
     h = K.hen((0, 0, 0), seed=3)
     piv = next(c for c in h.children if c.name.startswith('henpivot'))
     fcs = T.fcurves(piv)

@@ -26,19 +26,20 @@ import toon3d as T
 # light, sky, horizon
 # ---------------------------------------------------------------------------
 
-def day(T, evening=False, seed=3, clouds=True, night=False):
-    """Sky, sun, puffy clouds and the distance haze that layers the far hills."""
+def day(T, evening=False, seed=3, clouds=True, night=False, backdrop=None):
+    """Sky, sun, puffy clouds and the distance haze that layers the far hills. backdrop: a painted panorama
+    in the sky behind everything (toon3d.sky: 'mountains', 'city', 'sea', 'hills')."""
     if night:
-        T.sky((18, 24, 52), (60, 60, 96), 0.35)
+        T.sky((18, 24, 52), (60, 60, 96), 0.35, backdrop=backdrop)
         T.sun(30, -50, 0.5, (150, 170, 255), angle=1)
     elif evening:
-        T.sky((95, 120, 190), (255, 180, 120), 0.9)
+        T.sky((95, 120, 190), (255, 180, 120), 0.9, backdrop=backdrop)
         T.sun(14, -55, 3.4, (255, 190, 130), angle=3)
         if clouds:
             T.clouds(22, seed, color=(255, 214, 196), glow=0.55, radius=(60, 150), z=(16, 46), size=(9, 18), shade=(196, 150, 170))
             T.clouds(16, seed + 50, color=(255, 226, 212), glow=0.5, radius=(55, 120), z=(40, 90), size=(9, 20), shade=(200, 160, 180))
     else:
-        T.sky((105, 160, 230), (250, 222, 180), 1.0)
+        T.sky((105, 160, 230), (250, 222, 180), 1.0, backdrop=backdrop)
         T.sun(42, -38, 4.2, (255, 238, 210))
         if clouds:
             T.clouds(24, seed, color=(255, 255, 252), glow=0.45, radius=(60, 150), z=(16, 46), size=(9, 18), shade=(196, 212, 236))
@@ -262,8 +263,8 @@ def armchair(loc, yaw=0.0, color=(200, 90, 60)):
     root = T._link(bpy.data.objects.new('chair', None))
     root.location = loc
     root.rotation_euler = (0, 0, yaw)
-    T.prop('chseat', T._box((0.8, 0.8, 0.2), off=(0, 0, 0.42), bevel=0.06), color, parent=root, ol=0.01, tex='brush', scale=10)
-    T.prop('chback', T._box((0.8, 0.2, 0.65), off=(0, 0.32, 0.82), bevel=0.08), color, parent=root, ol=0.01, tex='brush', scale=10)
+    T.prop('chseat', T._box((0.8, 0.8, 0.2), off=(0, 0, 0.42), bevel=0.06), color, parent=root, ol=0.01, tex='velvet', scale=9)
+    T.prop('chback', T._box((0.8, 0.2, 0.65), off=(0, 0.32, 0.82), bevel=0.08), color, parent=root, ol=0.01, tex='velvet', scale=9)
     for sx in (-1, 1):
         T.prop('charm', T._box((0.14, 0.78, 0.26), off=(sx * 0.45, 0, 0.6), bevel=0.06), color, parent=root, ol=0.01)
         for sy in (-0.3, 0.3):
@@ -3526,7 +3527,8 @@ def snow_street(T, seed=1, length=36, carriage_t=None, signpost=True, flakes=Non
     T.haze(14, 220, 0.75)
     T.ground(300, (240, 243, 248), (222, 228, 238), tex='ground', scale=0.15, z=-0.02)
     K.hills(500, 60, 14, 0.012, (238, 242, 248), (206, 214, 228), center=(0, 30))
-    K.road([(0, -12), (0, length + 6)], width=6.0, color=(178, 170, 164), dashes=False)
+    K.road([(0, -12), (0, length + 6)], width=6.0, color=(160, 152, 146), dashes=False, tex='cobble',
+           color2=[(150, 142, 136), (178, 170, 162), (128, 122, 118)])
     ruts(T, [(x, y) for x, y in ((0.0, -12), (0.0, length + 4))], gap=1.6, color=(132, 120, 112))
     snowmat = shared('snowbank', (246, 248, 252), rough=0.9, tex='noise', color2=(226, 232, 242), scale=3)
     rnd = random.Random(seed)

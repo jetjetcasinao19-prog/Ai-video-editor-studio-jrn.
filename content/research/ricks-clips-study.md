@@ -224,6 +224,23 @@ Three more Rick's Clips shorts sent by the owner (a jar, railroads, a job in Jap
   purple-blue sky fill. Inside rooms the ambient is dimmer and a warm spot follows the action, making a pool
   of light. Camera motion blur is on.
 
+**Round 2 (Dec 8 2026, after the owner asked for more):** made with our own code-painted skies and surfaces.
+None of their images or textures were copied.
+- Painted clouds in perspective, and night skies with stars and a moon with craters and a halo.
+- Backdrop panoramas drawn in the sky: mountain ranges with snow and sun-side light, a city skyline whose
+  windows light at night, the open sea with a glitter path, rolling hills.
+- New surfaces:
+  - stone with drawn mortar
+  - cobbles
+  - cracked plaster
+  - an ornate carpet
+  - asphalt with patches and cracks
+  - tufted velvet
+
+  Every wall and floor also gets a slow tonal variation.
+- Cartoon effects on the characters: sweat drops, steam, speed lines, Zs, shock lines, an idea bulb, hearts and
+  an anger mark.
+
 ## Sources
 
 - Channel data and thumbnails: youtube.com/@ricksclips3000 (yt-dlp list, i.ytimg.com covers)

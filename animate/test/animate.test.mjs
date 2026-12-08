@@ -748,3 +748,21 @@ test('sound effects: a name lib/audio.py cannot make is caught before rendering'
   assert.match(bad[0], /"crash"/);
   assert.match(bad[1], /"hammer"/);
 });
+
+test('2.5D sprites: the cartoon effects (sweat, steam, speed lines, Zs, shock, idea, hearts, anger) draw round the figure and fade out', async () => {
+  const { drawActor, FX, UNITS } = await import('../blender/sprites.mjs');
+  const ink = (kind, t) => {
+    const c = createCanvas(UNITS.w, UNITS.h), ctx = c.getContext('2d');
+    drawActor(ctx, { who: {}, face: 1, reacts: kind ? [[0, kind, 1]] : [] }, t, [], 1);
+    const d = ctx.getImageData(0, 0, UNITS.w, UNITS.h).data;
+    let n = 0; for (let i = 3; i < d.length; i += 4) n += d[i] > 40;
+    return n;
+  };
+  const bare = ink(null, 0.4);
+  assert.deepEqual(Object.keys(FX).sort(), ['anger', 'hearts', 'idea', 'shock', 'speed', 'steam', 'sweat', 'zzz']);
+  for (const k of Object.keys(FX)) {
+    const t = k === 'zzz' ? 1.1 : k === 'shock' ? 0.2 : 0.4;
+    assert.ok(ink(k, t) > bare + 150, `${k} draws something`);
+    assert.ok(Math.abs(ink(k, FX[k] + 0.05) - ink(null, FX[k] + 0.05)) < 5, `${k} is gone once it is over`);
+  }
+});

@@ -129,8 +129,11 @@ def tree(loc, s=1.0, kind='round', color=(80, 140, 60), seed=0, snow=False):
     return trunk
 
 
-def road(points, width=6.0, color=(70, 70, 75), line=(240, 220, 120), z=0.02, dashes=True):
-    """A ribbon road through 2D points."""
+def road(points, width=6.0, color=(70, 70, 75), line=(240, 220, 120), z=0.02, dashes=True, tex=None, color2=None, scale=None):
+    """A ribbon road through 2D points. tex: None = 'asphalt' for a grey road (speckled tar, patches, cracks),
+    'noise' for a dirt or coloured one; or 'cobble', 'stone', … (toon3d.paint)."""
+    grey = max(color) - min(color) < 18 and sum(color) / 3 < 120
+    tex = tex or ('asphalt' if grey else 'noise')
     pts = [Vector((p[0], p[1], z)) for p in points]
 
     def b(bm):
@@ -143,7 +146,8 @@ def road(points, width=6.0, color=(70, 70, 75), line=(240, 220, 120), z=0.02, da
             vs.append((bm.verts.new(p - nrm), bm.verts.new(p + nrm)))
         for i in range(len(vs) - 1):
             bm.faces.new((vs[i][0], vs[i + 1][0], vs[i + 1][1], vs[i][1]))
-    r = T.mesh('road', b, T.paint('asphalt', color, rough=0.9, tex='noise', color2=tuple(v * 0.8 for v in color), scale=3), smooth=False)
+    sc = scale or {'asphalt': 1.2, 'cobble': 4.0, 'stone': 3.0}.get(tex, 3)
+    r = T.mesh('road', b, T.paint('road' + tex, color, rough=0.9, tex=tex, color2=color2 or tuple(v * 0.8 for v in color), scale=sc), smooth=False)
     if dashes:
         lm = T.paint('roadline', line, rough=0.6)
         for i in range(len(pts) - 1):

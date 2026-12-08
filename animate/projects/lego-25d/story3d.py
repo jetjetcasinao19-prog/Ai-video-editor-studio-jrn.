@@ -517,18 +517,8 @@ def lego_hall(T, loc=(0, 5, 0), w=9.0, h=3.6, glow=False, letters=True, seed=4):
 
 
 def night(T, seed=4):
-    T.sky((10, 12, 30), (36, 36, 70), 0.3)
+    T.sky((10, 12, 30), (36, 36, 70), 0.3, cover=0.4, seed=seed)  # painted stars and a moon with a halo
     T.sun(30, -60, 0.35, (150, 170, 255), angle=1)
-    rnd = random.Random(seed)
-    star = T.flat('starm', (255, 255, 255), 3.0)
-
-    def stars_bm(bm):
-        for _ in range(300):
-            p = Vector((rnd.uniform(-90, 90), rnd.uniform(60, 120), rnd.uniform(8, 70)))
-            m = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=rnd.uniform(0.07, 0.18))
-            for v in m['verts']:
-                v.co += p
-    T.mesh('stars', stars_bm, star)
 
 
 def outdoors(T, seed=4, dark=False):
@@ -666,7 +656,7 @@ def s_outofwork(T, S):
     tw = at(S, 'work.', S.t0 + 0.5)
     T.picture('ledger', ledger_img(), 0.6, 0.4, loc=(0.25, 4.36, BENCH_Z + 0.004), rot=(math.radians(-90), 0, 0.04), thick=0.006)
     o = T.Actor('ole', OLE, at=OLE_AT, h=1.95, face=-1)
-    o.pose(S.t0, 'think').mood(S.t0, 'worried').look(S.t0, -0.3).pose(tw, 'facepalm').mood(tw, 'sad').react(tw, 'flinch')
+    o.pose(S.t0, 'think').mood(S.t0, 'worried').look(S.t0, -0.3).pose(tw, 'facepalm').mood(tw, 'sad').react(tw, 'flinch').react(S.t0 + 0.25, 'sweat')
     cam = T.Cam(lens=26, fstop=2.4)
     cam.key(S.t0, (0.25, 3.3, 1.62), (0.25, 4.7, 1.3)).key(S.t1, (0.25, 3.62, 1.56), (0.25, 4.7, 1.32))
     cam.focus(S.t0, (0.25, 4.5, 1.2))
@@ -732,7 +722,7 @@ def s_depression(T, S):
     for i in range(5):
         x, y = -0.9 - i * 0.75, 4.7 - i * 0.45
         a = T.Actor(f'queue{i}', FOLK(i), at=(x, y, 0), h=1.95, face=1)
-        a.pose(S.t0, 'fold' if i % 2 else 'idle').mood(S.t0, 'worried').mood(th, 'scared').react(th + 0.03 * i, 'jump')
+        a.pose(S.t0, 'fold' if i % 2 else 'idle').mood(S.t0, 'worried').mood(th, 'scared').react(th + 0.03 * i, 'jump').react(th + 0.03 * i, 'shock')
     pts = [(-0.45, 2.4), (0.45, 2.4), (0.45, 1.1), (1.05, 1.1), (0.0, 0.0), (-1.05, 1.1), (-0.45, 1.1)]
     arrow = T.prop('arrow', W._prism(pts, 0.4), (200, 30, 30), loc=(2.0, 3.4, 0), ol=0.03, rough=0.35)
     T.key(arrow, 'location', S.t0, (2.0, 3.4, 9.0))
@@ -787,7 +777,7 @@ def s_carving(T, S):
     W.falling(T, S.t0 + 0.3, tt, (-0.1, 0.25, 4.3, 4.55), n=36, size=(0.015, 0.035), seed=4, colors=((236, 206, 160), (220, 186, 136)),
               z0=1.25, z1=BENCH_Z + 0.01, name='chip', spin=6)
     o = T.Actor('ole', OLE, at=OLE_AT, h=1.95, face=-1)
-    o.pose(S.t0, 'hold').hold(S.t0, 'knife').mood(S.t0, 'think').mood(tc, 'determined').mood(tt, 'happy').react(tt, 'pop').pose(ti, 'present')
+    o.pose(S.t0, 'hold').hold(S.t0, 'knife').mood(S.t0, 'think').mood(tc, 'determined').mood(tt, 'happy').react(tt, 'pop').react(tt, 'idea').pose(ti, 'present')
     cam = T.Cam(lens=26, fstop=2.4)
     cam.key(S.t0, (-0.55, 3.2, 1.55), (0.25, 4.7, 1.2)).key(S.t1, (-0.05, 3.62, 1.42), (0.15, 4.55, 1.12))
     cam.focus(S.t0, (0.1, 4.45, 1.1))
@@ -915,7 +905,7 @@ def s_burns(T, S):
     poof(T, tg + 0.1, (0.0, 4.6, 0.6), n=16, r=2.6, seed=6, color=(80, 74, 72))
     sparkles(T, tg + 0.15, (0.0, 4.4, 1.2), n=24, r=2.0, seed=8, color=(255, 170, 70))
     o = T.Actor('ole', OLE, at=(-1.6, 1.0, 0), h=1.95, face=1)
-    o.pose(S.t0, 'cower').mood(S.t0, 'scared').pose(tg, 'kneel').mood(tg, 'crying').react(tg, 'flinch')
+    o.pose(S.t0, 'cower').mood(S.t0, 'scared').pose(tg, 'kneel').mood(tg, 'crying').react(tg, 'flinch').react(S.t0 + 0.2, 'sweat')
     T.lamp((-1.0, 2.6, 1.6), 300, (255, 140, 60), 1.0)
     cam = T.Cam(lens=24, fstop=3.2)
     cam.key(S.t0, (-2.6, -1.0, 1.3), (0.0, 4.5, 2.0)).key(S.t1, (-2.1, -0.35, 1.35), (-0.2, 4.5, 1.8))
@@ -1009,7 +999,7 @@ def s_british(T, S):
     tf = table_flag(T, (0.35, 1.45, 1.05), 'uk')
     pop_in(T, tf, tb)
     o = T.Actor('ole', OLE, at=(0.25, 2.45, 0), h=1.95, face=-1)
-    o.pose(S.t0, 'think').mood(S.t0, 'think').pose(ti, 'present').mood(ti, 'wow').react(ti, 'pop').pose(tb, 'point')
+    o.pose(S.t0, 'think').mood(S.t0, 'think').pose(ti, 'present').mood(ti, 'wow').react(ti, 'pop').react(ti, 'idea').pose(tb, 'point')
     cam = T.Cam(lens=26, fstop=2.6)
     cam.key(S.t0, (0.1, -0.2, 1.6), (0.0, 1.8, 1.3)).key(S.t1, (0.0, 0.25, 1.55), (0.0, 1.8, 1.32))
     cam.focus(S.t0, (-0.2, 1.6, 1.2))

@@ -87,15 +87,15 @@ def at(S, word, fb=None):
 
 def sky(T, kind='day', seed=3):
     if kind == 'grey':
-        T.sky((150, 156, 168), (206, 200, 190), 0.85)
+        T.sky((150, 156, 168), (206, 200, 190), 0.85, backdrop='mountains')  # the San Gabriels behind the hills
         T.sun(30, -40, 1.8, (232, 232, 236))
         T.clouds(26, seed, color=(196, 198, 204), glow=0.25, radius=(60, 150), z=(16, 46), size=(10, 20), shade=(150, 154, 166))
         T.haze(16, 260, 0.75)
     elif kind == 'night':
-        W.day(T, night=True)
+        W.day(T, night=True, backdrop='mountains')
         stars(T, seed=seed)
     else:
-        W.day(T, evening=(kind == 'dusk'), seed=seed)
+        W.day(T, evening=(kind == 'dusk'), seed=seed, backdrop='mountains')
 
 
 def stars(T, n=420, seed=5):
@@ -761,9 +761,9 @@ def s_donor(T, S):
 def s_rock(T, S):
     """Rock star Alice Cooper pays for an O. — a rock star in shades and black leather struts in with his guitar; at
     "O" he throws his arms up in front of the giant O; the camera cranes up the letter."""
-    mount_lee(T, S, houses=0, seed=9)
     L = sign(T, 'wreck')
     x = lx(L, 7)
+    mount_lee(T, S, houses=0, seed=9, clear=[(x - 0.6, SIGN_Y - 4.2, 2.6)])  # no bush between him and the camera
     r = T.Actor('rock', ROCK, at=on(x, SIGN_Y - 2.4), h=2.0, face=-1)
     to = at(S, 'O.', S.t0 + 2.2)
     r.pose(S.t0, 'hold').hold(S.t0, 'guitar').mood(S.t0, 'smug').react(at(S, 'star', S.t0 + 0.2), 'pop')
