@@ -1,2 +1,2 @@
-# run 6 (Post-it notes 2.5D: Rick camera grammar + loop)
-post-it-notes-25d
+# run 7 (Tulip Mania 2.5D: Rick camera grammar + loop)
+tulip-mania-25d

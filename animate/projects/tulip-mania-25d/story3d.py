@@ -158,7 +158,7 @@ def s_wore(T, S):
     s = T.Actor('sultan', SULTAN, at=(0.4, 3.0, 0), face=-1)
     s.pose(S.t0, 'present').mood(S.t0, 'smug').pose(S.at('wore'), 'pointUp')
     eye, at = (-0.4, 0.9, 1.85), (0.4, 3.0, 1.95)
-    back = W.ots(T, 'vizierback', VIZIER(1), eye, at, side=-1)
+    back = W.ots(T, 'vizierback', VIZIER(1), eye, at, side=-1, dist=1.6, off=0.66, h=2.0)
     cam = T.Cam(lens=35, fstop=1.6)
     cam.key(S.t0, eye, at).key(S.t1, (-0.3, 1.15, 1.85), at)
     cam.focus(S.t0, tuple(back.root.location)[:2] + (1.95,)).focus(S.t0 + 0.5, (0.4, 3.0, 1.95))
@@ -171,10 +171,10 @@ def s_1550(T, S):
               loc=(4.6, 8.75, 3.2))
     s = T.Actor('sultan', SULTAN, at=(4.6, 7.0, 0.35), face=-1)
     s.pose(S.t0, 'hips').mood(S.t0, 'smug')
-    b = T.Actor('busbecq', BUSBECQ, at=(3.0, 5.4, 0), face=1)
+    b = T.Actor('busbecq', BUSBECQ, at=(2.3, 5.7, 0), face=1)
     b.pose(S.t0, 'bow').mood(S.t0, 'happy').pose(S.at('ambassador'), 'present')
-    cam = T.Cam(lens=26, fstop=3.2)
-    cam.key(S.t0, (1.4, 2.6, 1.2), (4.0, 6.6, 1.6), roll=-12).key(S.t1, (1.8, 3.0, 1.15), (4.0, 6.6, 1.6), roll=-16)
+    cam = T.Cam(lens=22, fstop=3.2)
+    cam.key(S.t0, (2.2, 1.9, 1.2), (3.6, 6.6, 1.7), roll=-12).key(S.t1, (2.6, 2.3, 1.15), (3.6, 6.6, 1.7), roll=-16)
 
 
 def s_sent(T, S):
@@ -195,7 +195,9 @@ def s_sent(T, S):
 def s_road(T, S):
     """…from Istanbul to Vienna — a drone tracks the ambassador's coach on a dusty road; the signpost says VIENNA."""
     W.day(T, seed=6)
-    W.meadow(T, keep=lambda x, y: abs(x) > 3.2, n=2400, area=(-40, 40, -30, 60), seed=6, flowers=True)
+    T.ground(400, (120, 165, 80), (92, 140, 60), tex='ground', scale=0.08, z=-0.02)
+    K.hills(600, 60, 22, 0.01, (120, 165, 80), (80, 125, 55), center=(0, 20))
+    W.meadow(T, keep=lambda x, y: abs(x) > 3.2, n=2400, area=(-40, 40, -30, 60), seed=6, flowers=True, center=(0, 15))
     K.road([(0, -30), (0, 80)], width=4.0, color=(190, 160, 112), line=None, dashes=False)
     W.ruts(T, [(0, -30), (0, 80)])
     c = W.carriage((0.5, -6, 0), yaw=math.pi / 2)
@@ -271,11 +273,11 @@ def s_1637(T, S):
     W.tavern(T, seed=5, board=('SEMPER AUGUSTUS', '1637'))
     a = T.Actor('auctioneer', AUCTIONEER, at=(0.6, 4.6, 0), face=-1)
     a.pose(S.t0, 'raise').hold(S.t0, 'gavel').mood(S.t0, 'determined').react(S.at('1637'), 'fist')
-    for i, x in enumerate((-1.5, -0.6)):
-        d = T.Actor(f'bidder{i}', DUTCH(i + 1), at=(x, 1.6, 0), face=1)
+    for i, x in enumerate((-1.7, 1.5)):
+        d = T.Actor(f'bidder{i}', DUTCH(i + 1), at=(x, 1.9, 0), face=1 if x < 0 else -1)
         d.pose(S.t0, 'raise').mood(S.t0, 'wow')
     cam = T.Cam(lens=24, fstop=2.8)
-    cam.key(S.t0, (-0.6, -1.4, 1.6), (0.3, 4.8, 1.7)).key(S.t1, (-0.3, 0.6, 1.65), (0.3, 4.8, 1.8))
+    cam.key(S.t0, (-0.4, -1.6, 1.6), (0.3, 4.8, 1.75)).key(S.t1, (-0.2, 0.1, 1.65), (0.3, 4.8, 1.85))
 
 
 def s_bulb(T, S):
@@ -308,7 +310,9 @@ def s_canal(T, S):
 def s_amsterdam(T, S):
     """…in Amsterdam — over a buyer's shoulder: one bulb held up against a whole canal house (SOLD for a bulb)."""
     W.canal(T, seed=4)
-    W.gabled_house((-7.2, 6.0, 0), w=4.2, d=8, h=8.0, kind='bell', color=(150, 60, 40), yaw=math.radians(90), seed=77, sign='10,000')
+    T.prop('salepost', T._cyl(0.04, 1.6, 8, off=(0, 0, 0.8)), (90, 64, 40), loc=(-5.2, 5.4, 0), ol=0.004, tex='wood')
+    T.picture('salesign', paint2d.sign('FOR SALE', 900, 520, bg=(244, 236, 214), fg=(150, 40, 30), border=(90, 64, 40), sub='10,000 GUILDERS'), 0.9, 0.52,
+              loc=(-5.2, 5.38, 1.55), rot=(0, 0, math.radians(30)))
     b = T.Actor('buyer', DUTCH(0), at=(-4.6, 4.0, 0), face=1)
     b.pose(S.t0, 'raise').hold(S.t0, 'bulb').mood(S.t0, 'smug')
     cam = T.Cam(lens=24, fstop=3.2)
@@ -321,8 +325,8 @@ def s_february(T, S):
     a = T.Actor('auctioneer', AUCTIONEER, at=(0.6, 4.6, 0), face=-1)
     a.pose(S.t0, 'hold').hold(S.t0, 'bulb').mood(S.t0, 'worried').look(S.t0, 0.3)
     cam = T.Cam(lens=28, fstop=2.4)
-    cam.key(S.t0, (1.6, 0.2, 1.6), (2.4, 5.8, 2.0)).key(S.t1, (1.9, 1.2, 1.65), (2.5, 5.8, 2.0))
-    cam.focus(S.t0, (2.6, 5.86, 2.0))
+    cam.key(S.t0, (1.9, -0.2, 1.6), (1.6, 5.6, 1.8)).key(S.t1, (2.0, 0.9, 1.62), (1.7, 5.6, 1.85))
+    cam.focus(S.t0, (0.6, 4.6, 1.7))
 
 
 def s_vanished(T, S):

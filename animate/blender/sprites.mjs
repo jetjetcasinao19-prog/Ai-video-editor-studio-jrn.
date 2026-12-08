@@ -47,6 +47,13 @@ function tulipShape(c, x, y, s, col, o = {}) { // a 2D tulip: stem, two leaves, 
   c.fillStyle = col; c.fill(); if (o.stripes) { c.save(); c.clip(); c.strokeStyle = o.stripes; c.lineWidth = s * 0.05; for (let i = -3; i <= 3; i++) { c.beginPath(); c.moveTo(i * s * 0.1, s * 0.2); c.quadraticCurveTo(i * s * 0.13, -s * 0.1, i * s * 0.08, -s * 0.45); c.stroke(); } c.restore(); }
   c.strokeStyle = INK; c.lineWidth = 3; c.stroke(); c.restore();
 }
+function soakerShape(c, x, y, s = 1) { // the pump-action water gun: neon body, orange tank on top, yellow pump under the barrel
+  c.save(); c.translate(x, y); c.scale(s, s); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 4;
+  c.fillStyle = '#ff8a2a'; c.beginPath(); c.ellipse(-6, -34, 44, 22, 0, 0, TAU); c.fill(); c.stroke();
+  c.fillStyle = '#5ad84a'; c.beginPath(); c.moveTo(-70, -14); c.lineTo(70, -14); c.lineTo(84, -4); c.lineTo(70, 6); c.lineTo(-20, 6); c.lineTo(-30, 40); c.lineTo(-56, 40); c.lineTo(-50, 6); c.lineTo(-70, 6); c.closePath(); c.fill(); c.stroke();
+  c.fillStyle = '#ffd43b'; c.fillRect(6, 8, 50, 16); c.strokeRect(6, 8, 50, 16);
+  c.restore();
+}
 const tulipProp = (col, o = {}) => c => { c.save(); c.rotate(0.12); tulipShape(c, 0, -66, 96, col, o); c.restore(); }; // upright from the hand
 export const PROPS = {
   tulip: tulipProp('#d8382a'),
@@ -82,6 +89,12 @@ export const PROPS = {
   flask: (c, a) => { c.save(); c.rotate(-a + 0.2); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // a lab flask of green liquid
     c.fillStyle = 'rgba(220,240,245,0.9)'; c.beginPath(); c.moveTo(-6, -80); c.lineTo(10, -80); c.lineTo(10, -54); c.lineTo(34, 0); c.lineTo(-30, 0); c.lineTo(-6, -54); c.closePath(); c.fill(); c.stroke();
     c.fillStyle = '#5ac878'; c.beginPath(); c.moveTo(-18, -26); c.lineTo(22, -26); c.lineTo(34, 0); c.lineTo(-30, 0); c.closePath(); c.fill(); c.stroke(); c.restore(); },
+  soaker: (c) => { c.save(); unmirror(c, 0); c.rotate(0.05); soakerShape(c, 30, -16, 0.9); c.restore(); },
+  proto: (c) => { c.save(); c.rotate(0.05); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3; // PVC pipe + a soda bottle
+    c.fillStyle = '#f4f4f0'; c.fillRect(-40, -22, 120, 16); c.strokeRect(-40, -22, 120, 16); c.fillRect(-36, -6, 14, 40); c.strokeRect(-36, -6, 14, 40);
+    c.fillStyle = 'rgba(120,200,140,0.9)'; c.beginPath(); c.ellipse(10, -46, 30, 18, 0, 0, TAU); c.fill(); c.stroke(); c.fillRect(36, -52, 12, 12); c.strokeRect(36, -52, 12, 12); c.restore(); },
+  wrench: (c, a) => { c.save(); c.rotate(-a + 0.4); c.lineJoin = 'round'; c.fillStyle = '#b8bec4'; c.strokeStyle = INK; c.lineWidth = 3;
+    c.fillRect(-5, -60, 10, 56); c.strokeRect(-5, -60, 10, 56); c.beginPath(); c.arc(0, -66, 14, 0.9, Math.PI * 2 + 0.25); c.closePath(); c.fill(); c.stroke(); c.restore(); },
   pen: (c, a) => { c.save(); c.rotate(-a + Math.PI * 0.85); c.fillStyle = '#26221e'; c.fillRect(-3, 0, 6, 46); c.fillStyle = '#e8c34a'; c.fillRect(-3, 40, 6, 6); c.restore(); },
 };
 

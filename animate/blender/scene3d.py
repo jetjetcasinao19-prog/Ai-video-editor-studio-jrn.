@@ -1314,9 +1314,12 @@ def canal(T, seed=1, length=60, evening=False, boats=2):
     facing the water (fronts at x = ±7.2), trees on the quays, a humped bridge at y = 14, boats."""
     T.sky((120, 160, 220) if not evening else (100, 90, 150), (240, 222, 196) if not evening else (255, 160, 110), 0.8)
     T.sun(30 if not evening else 7, -60, 3.2 if not evening else 2.0, (255, 236, 210) if not evening else (255, 160, 100))
-    T.ground(200, (176, 170, 160), (150, 146, 138), tex='checker', scale=20, z=-0.01)
+    street = shared('canalstreet', (176, 170, 160), rough=0.9, tex='checker', color2=(150, 146, 138), scale=20)
+    for sx in (-1, 1):  # cobbled streets on both banks; the canal between them stays open down to the water
+        T.prop('bank', T._box((60, length + 80, 0.2), off=(0, 0, -0.11)), (176, 170, 160), loc=(sx * 33.9, length / 2 - 8, 0), ol=0.0, mat=street)
+    T.prop('farbank', T._box((128, 60, 0.2), off=(0, 0, -0.11)), (176, 170, 160), loc=(0, length + 60, 0), ol=0.0, mat=street)
     wm = shared('canalwater', (40, 80, 90), rough=0.08)
-    T.prop('water', T._box((7.0, length, 0.02)), (40, 80, 90), loc=(0, length / 2 - 8, -0.6), ol=0.0, mat=wm)
+    T.prop('water', T._box((7.0, length + 30, 0.02)), (40, 80, 90), loc=(0, length / 2 + 7, -0.6), ol=0.0, mat=wm)
     for sx in (-1, 1):
         T.prop('quay', T._box((0.4, length, 0.62), off=(0, 0, -0.3)), (130, 120, 108), loc=(sx * 3.7, length / 2 - 8, 0), ol=0.008, tex='brick', color2=(110, 100, 90), scale=6)
     rnd = random.Random(seed)
@@ -1423,3 +1426,363 @@ def ots(T, name, who, eye, target, side=1, dist=1.15, off=0.42, h=2.2):
     dx, dy = dx / n, dy / n
     px, py = dy * side, -dx * side
     return T.Actor(name, who, at=(ex + dx * dist + px * off, ey + dy * dist + py * off, 0), back=True, h=h)
+
+
+# ---- Super Soaker: a bathroom, a water blast, a rocket pad, a heat pump, toy boxes, a backyard ----
+def fish_border_img(w=2400, h=120):
+    """The bathroom's tile border: a blue band of little yellow fish."""
+    from PIL import Image, ImageDraw
+    import os
+    key = paint2d._key(['fishband', w, h, 1])
+    os.makedirs(paint2d.CACHE, exist_ok=True)
+    path = os.path.join(paint2d.CACHE, f'fish-{key}.png')
+    if os.path.exists(path):
+        return path
+    im = Image.new('RGB', (w, h), (63, 143, 216))
+    d = ImageDraw.Draw(im)
+    for x in range(60, w, 200):
+        y = h // 2
+        d.ellipse((x - 34, y - 20, x + 34, y + 20), fill=(255, 212, 59), outline=(27, 22, 18), width=4)
+        d.polygon([(x + 28, y), (x + 58, y - 22), (x + 58, y + 22)], fill=(255, 212, 59), outline=(27, 22, 18))
+        d.ellipse((x - 20, y - 8, x - 10, y + 2), fill=(27, 22, 18))
+    d.line((0, 6, w, 6), fill=(244, 250, 255), width=8)
+    d.line((0, h - 6, w, h - 6), fill=(244, 250, 255), width=8)
+    im.save(path)
+    return path
+
+
+def water_mat():
+    return shared('jetwater', (150, 214, 255), rough=0.04)
+
+
+def faucet(loc, nozzle=False, parent=None, yaw=0.0):
+    """A chrome faucet (spout toward -Y); nozzle=True: Lonnie's homemade orange nozzle screwed onto the spout."""
+    root = T._link(bpy.data.objects.new('faucet', None), parent)
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    chrome = shared('chrome', (210, 216, 222), rough=0.12)
+    T.prop('fbase', T._cyl(0.035, 0.18, 14, off=(0, 0, 0.09)), (210, 216, 222), parent=root, ol=0.004, mat=chrome)
+    T.prop('fspout', T._cyl(0.022, 0.2, 12, axis='Y', off=(0, -0.1, 0.17)), (210, 216, 222), parent=root, ol=0.004, mat=chrome)
+    for sx in (-1, 1):
+        T.prop('ftap', T._cyl(0.025, 0.05, 10, off=(sx * 0.11, 0, 0.03)), (210, 216, 222), parent=root, ol=0.003, mat=chrome)
+        T.prop('ftapcap', T._sphere(0.018), (216, 56, 42) if sx < 0 else (63, 143, 216), loc=(sx * 0.11, 0, 0.075), parent=root, ol=0.002)
+    if nozzle:
+        T.prop('nozzle', T._cyl(0.032, 0.08, 14, r2=0.012, off=(0, 0, -0.04)), (255, 138, 42), loc=(0, -0.19, 0.17), parent=root, ol=0.004)
+        T.prop('nozband', T._cyl(0.036, 0.022, 14, off=(0, 0, 0)), (255, 212, 59), loc=(0, -0.19, 0.17), parent=root, ol=0.003)
+        T.prop('noztip', T._cyl(0.014, 0.03, 10, off=(0, 0, -0.015)), (255, 212, 59), loc=(0, -0.19, 0.09), parent=root, ol=0.002)
+    return root
+
+
+def bathroom(T, seed=1, nozzle=False, wet=False, evening=False):
+    """A 1980s bathroom; back wall at y = 4 (room 7 × 8 from y = -4): pastel tiles with a fish border, a pedestal sink
+    and mirror (x -1.2), a bathtub with a striped curtain (x 1.7), towels, a toolbox on the floor.
+    The sink rim is at z 0.86, its faucet at (-1.2, 3.72); nozzle=True fits Lonnie's nozzle; wet: puddles."""
+    T.sky((120, 170, 230), (250, 225, 190), 0.7)
+    T.sun(32, -130, 2.6, (255, 235, 210))
+    K.room(7, 8, 2.9, wall=(214, 239, 248), floor=(240, 244, 246), floor_tex='wood', at=(0, -3, 0))
+    restyle_room(mat=shared('bathtile', (206, 234, 246), rough=0.25, tex='checker', color2=(222, 243, 250), scale=26),
+                 floor=((242, 246, 248), (150, 196, 222)), floor_tex='checker', tiles=3.0)
+    soft_light(T, 4, 2.9, warm=(250, 248, 240), fill=0.9)
+    T.lamp((0, 2.2, 2.8), 120, (255, 244, 225), 1.5, kind='AREA')
+    band = fish_border_img()
+    T.picture('fishband', band, 7.0, 0.32, loc=(0, 3.88, 1.32), thick=0.005)
+    for sx in (-1, 1):
+        T.picture('fishside', band, 8.0, 0.32, loc=(sx * 3.38, 0, 1.32), rot=(0, 0, math.radians(-90 * sx)), thick=0.005)
+    # the sink and mirror
+    white = shared('porcelain', (246, 246, 242), rough=0.2)
+    T.prop('pedestal', T._cyl(0.11, 0.78, 16, r2=0.15, off=(0, 0, 0.39)), (246, 246, 242), loc=(-1.2, 3.6, 0), ol=0.008, mat=white)
+    T.prop('basin', T._box((0.82, 0.52, 0.16), off=(0, 0, 0.78), bevel=0.04), (246, 246, 242), loc=(-1.2, 3.6, 0), ol=0.008, mat=white)
+    T.prop('bowl', T._sphere(0.27, scale=(1.2, 0.8, 0.35)), (214, 236, 246), loc=(-1.2, 3.55, 0.94), ol=0.0, rough=0.15)
+    faucet((-1.2, 3.8, 0.94), nozzle=nozzle)
+    T.prop('mirrorframe', T._box((0.8, 0.04, 0.95), off=(0, 0, 0)), (201, 162, 39), loc=(-1.2, 3.97, 1.75), ol=0.008, rough=0.3)
+    T.prop('mirror', T._box((0.68, 0.02, 0.83)), (170, 205, 225), loc=(-1.2, 3.94, 1.75), ol=0.0, mat=shared('mirror', (190, 215, 230), rough=0.02))
+    T.prop('shelfglass', T._box((0.7, 0.14, 0.02)), (220, 236, 240), loc=(-1.2, 3.9, 1.22), ol=0.003, rough=0.1)
+    rnd = random.Random(seed)
+    for i, x in enumerate((-1.45, -1.3, -1.12, -0.95)):
+        T.prop('bottle', T._cyl(0.025, rnd.uniform(0.08, 0.15), 10, off=(0, 0, 0.06)), ((240, 110, 120), (90, 200, 140), (120, 170, 240), (250, 200, 60))[i],
+               loc=(x, 3.9, 1.23), ol=0.003)
+    T.prop('cup', T._cyl(0.035, 0.09, 12, off=(0, 0, 0.045)), (255, 212, 59), loc=(-0.85, 3.7, 0.94), ol=0.003)
+    for k in range(2):
+        T.prop('brush', T._box((0.008, 0.008, 0.15)), ((216, 56, 42), (63, 143, 216))[k], loc=(-0.86 + k * 0.02, 3.7, 1.03), rot=(0.2 - k * 0.4, 0, 0), ol=0.002)
+    # the tub and its curtain
+    T.prop('tub', T._box((1.8, 0.82, 0.56), off=(0, 0, 0.28), bevel=0.06), (246, 246, 242), loc=(1.75, 3.55, 0), ol=0.01, mat=white)
+    T.prop('tubwater', T._box((1.6, 0.66, 0.02)), (150, 214, 255), loc=(1.75, 3.55, 0.5), ol=0.0, mat=water_mat())
+    T.prop('rod', T._cyl(0.012, 1.9, 8, axis='X'), (210, 216, 222), loc=(1.75, 3.1, 2.15), ol=0.003, mat=shared('chrome', (210, 216, 222), rough=0.12))
+    T.prop('curtain', T._box((0.6, 0.02, 1.6), off=(0, 0, -0.8)), (240, 240, 236), loc=(2.35, 3.1, 2.12), ol=0.006, tex='stripes', color2=(63, 143, 216), scale=14)
+    for k in range(3):
+        T.prop('duck', T._sphere(0.06, scale=(1.2, 1, 0.8)), (255, 212, 59), loc=(1.1 + k * 0.5, 3.4, 0.6), ol=0.004)
+        T.prop('duckhead', T._sphere(0.035), (255, 212, 59), loc=(1.04 + k * 0.5, 3.4, 0.67), ol=0.003)
+        T.prop('duckbill', T._box((0.03, 0.02, 0.012)), (255, 138, 42), loc=(1.0 + k * 0.5, 3.4, 0.665), ol=0.002)
+    # towels, a toolbox, a mat
+    T.prop('towelrail', T._cyl(0.012, 1.0, 8, axis='Y'), (210, 216, 222), loc=(3.38, 1.6, 1.3), ol=0.003, mat=shared('chrome', (210, 216, 222), rough=0.12))
+    for k, (c, y) in enumerate((((240, 120, 150), 1.35), ((255, 212, 59), 1.85))):
+        T.prop('towel', T._box((0.06, 0.42, 0.7), off=(0, 0, -0.32), bevel=0.02), c, loc=(3.36, y, 1.32), ol=0.006, tex='stripes', color2=tuple(int(v * 0.85) for v in c), scale=10)
+    T.prop('toolbox', T._box((0.5, 0.26, 0.24), off=(0, 0, 0.12), bevel=0.01), (200, 40, 35), loc=(-2.4, 2.4, 0), rot=(0, 0, 0.3), ol=0.006, rough=0.4)
+    T.prop('toolhandle', T._box((0.3, 0.03, 0.06)), (40, 40, 44), loc=(-2.4, 2.4, 0.28), rot=(0, 0, 0.3), ol=0.003)
+    T.prop('wrench', T._box((0.28, 0.035, 0.012)), (180, 186, 192), loc=(-1.9, 2.0, 0.006), rot=(0, 0, 1.1), ol=0.003, rough=0.2)
+    T.prop('pvc', T._cyl(0.025, 0.6, 10, axis='X'), (244, 244, 240), loc=(-2.2, 1.6, 0.025), rot=(0, 0, 0.5), ol=0.003)
+    T.prop('bathmat', T._box((1.2, 0.6, 0.012)), (63, 143, 216), loc=(1.6, 2.6, 0.006), ol=0.003, tex='stripes', color2=(90, 170, 230), scale=12)
+    T.prop('toilet', T._box((0.42, 0.6, 0.42), off=(0, 0, 0.21), bevel=0.08), (246, 246, 242), loc=(-2.75, 3.4, 0), ol=0.008, mat=white)
+    T.prop('cistern', T._box((0.5, 0.2, 0.5), off=(0, 0, 0.25), bevel=0.03), (246, 246, 242), loc=(-2.75, 3.85, 0.4), ol=0.008, mat=white)
+    T.prop('lid', T._box((0.44, 0.5, 0.04), bevel=0.02), (246, 246, 242), loc=(-2.75, 3.35, 0.44), ol=0.006, mat=white)
+    K.window((3.38, 0.0, 1.9), 1.0, 0.9, 'sky', yaw=math.radians(-90), seed=seed + 3)
+    if wet:
+        for k in range(7):
+            T.prop('puddle', T._cyl(rnd.uniform(0.15, 0.4), 0.004, 20, off=(0, 0, 0.002)), (150, 214, 255), loc=(rnd.uniform(-2.5, 2.5), rnd.uniform(0.5, 3.0), 0),
+                   ol=0.0, mat=water_mat())
+    K.motes((-2.6, 2.6, 0.0, 3.6, 0.8, 2.4), n=20, seed=seed)
+
+
+def water_jet(T, t0, t1, a, b, r=0.03, sag=0.25, n=14, grow=0.3, name='jet'):
+    """A jet of water from a to b, shooting out over `grow` seconds from t0 and gone at t1 (a sagging chain of
+    glossy segments, so the front of the water travels)."""
+    a, b = Vector(a), Vector(b)
+    wm = water_mat()
+    pts = [a.lerp(b, i / n) + Vector((0, 0, -4 * sag * (i / n) * (1 - i / n))) for i in range(n + 1)]
+    for i in range(n):
+        p, q = pts[i], pts[i + 1]
+        d = q - p
+        ob = T.mesh(f'{name}{i}', T._cyl(r * (1 + 0.5 * i / n), d.length * 1.1, 12, axis='Z', off=(0, 0, d.length * 0.55)), wm, loc=p)
+        ob.rotation_mode = 'QUATERNION'
+        ob.rotation_quaternion = d.to_track_quat('Z', 'Y')
+        ts = t0 + grow * i / n
+        T.key(ob, 'scale', min(ts, t0) - 0.04 if i == 0 else ts - 0.04, (0.001, 0.001, 0.001), 'CONSTANT')
+        T.key(ob, 'scale', ts, (1, 1, 1), 'CONSTANT')
+        T.key(ob, 'scale', t1, (1, 1, 1), 'CONSTANT')
+        T.key(ob, 'scale', t1 + 0.04, (0.001, 0.001, 0.001), 'CONSTANT')
+    splash(T, t0 + grow, b, n=18, name=name + 'sp')
+
+
+def splash(T, t, loc, n=16, speed=1.6, size=0.03, seed=3, name='splash', dur=0.7):
+    """Droplets bursting out of loc at t and falling (a splash on a wall, a face, the floor)."""
+    rnd = random.Random(seed)
+    wm = water_mat()
+    loc = Vector(loc)
+    for i in range(n):
+        v = Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 0.4), rnd.uniform(0.2, 1.2))).normalized() * speed * rnd.uniform(0.5, 1.0)
+        ob = T.mesh(f'{name}{i}', T._sphere(size * rnd.uniform(0.6, 1.4), seg=10, rings=6), wm, loc=loc)
+        T.key(ob, 'scale', t - 0.02, (0.001,) * 3, 'CONSTANT')
+        T.key(ob, 'scale', t, (1, 1, 1), 'CONSTANT')
+        for k in range(5):
+            u = dur * k / 4
+            T.key(ob, 'location', t + u, loc + v * u + Vector((0, 0, -4.9 * u * u)), 'LINEAR')
+        T.key(ob, 'scale', t + dur, (0.001,) * 3, 'CONSTANT')
+
+
+def soaker3d(loc, s=1.0, yaw=0.0, parent=None, name='soaker'):
+    """The pump-action water gun in 3D: a neon-green body, an orange tank on top, a yellow pump under the barrel.
+    The muzzle points along +X; s = 1 is life-size (about 0.6 m long)."""
+    root = T._link(bpy.data.objects.new(name, None), parent)
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    root.scale = (s, s, s)
+    T.prop('sbody', T._box((0.5, 0.07, 0.09), bevel=0.03), (90, 216, 74), parent=root, ol=0.006, rough=0.3)
+    T.prop('sbarrel', T._cyl(0.026, 0.22, 14, axis='X', off=(0.33, 0, 0.01)), (90, 216, 74), parent=root, ol=0.005, rough=0.3)
+    T.prop('smuzzle', T._cyl(0.02, 0.03, 12, axis='X', off=(0.455, 0, 0.01)), (255, 212, 59), parent=root, ol=0.003)
+    T.prop('stank', T._sphere(0.1, scale=(1.5, 0.75, 0.75)), (255, 138, 42), loc=(-0.02, 0, 0.11), parent=root, ol=0.006, rough=0.25)
+    T.prop('scap', T._cyl(0.025, 0.03, 12, off=(0, 0, 0.015)), (255, 212, 59), loc=(-0.08, 0, 0.18), parent=root, ol=0.003)
+    T.prop('spump', T._box((0.16, 0.06, 0.05), bevel=0.015), (255, 212, 59), loc=(0.27, 0, -0.06), parent=root, ol=0.004, rough=0.3)
+    T.prop('sgrip', T._box((0.06, 0.06, 0.16), bevel=0.02), (90, 216, 74), loc=(-0.13, 0, -0.1), rot=(0, 0.35, 0), parent=root, ol=0.005, rough=0.3)
+    T.prop('strig', T._box((0.012, 0.02, 0.05)), (255, 212, 59), loc=(-0.07, 0, -0.07), parent=root, ol=0.002)
+    T.prop('sstock', T._box((0.14, 0.06, 0.1), bevel=0.03), (90, 216, 74), loc=(-0.3, 0, -0.03), parent=root, ol=0.005, rough=0.3)
+    return root
+
+
+def heat_pump(loc, yaw=0.0, parent=None):
+    """Lonnie's water-run cooling system: a steel cabinet with three gauges and an H2O COOLER plate, copper pipes and a
+    clear tube of blue water. Faces -Y."""
+    from PIL import Image, ImageDraw
+    import os
+    key = paint2d._key(['heatpump', 1])
+    os.makedirs(paint2d.CACHE, exist_ok=True)
+    path = os.path.join(paint2d.CACHE, f'heatpump-{key}.png')
+    if not os.path.exists(path):
+        im = Image.new('RGB', (800, 600), (154, 170, 180))
+        d = ImageDraw.Draw(im)
+        for x in (160, 400, 640):
+            d.ellipse((x - 90, 90, x + 90, 270), fill=(244, 244, 240), outline=(27, 22, 18), width=10)
+            for k in range(9):
+                a = math.radians(210 - k * 30)
+                d.line((x + 70 * math.cos(a), 180 - 70 * math.sin(a), x + 84 * math.cos(a), 180 - 84 * math.sin(a)), fill=(27, 22, 18), width=5)
+            a = math.radians(150 - x / 6)
+            d.line((x, 180, x + 64 * math.cos(a), 180 - 64 * math.sin(a)), fill=(216, 56, 42), width=9)
+        d.rectangle((90, 370, 710, 520), fill=(63, 143, 216), outline=(27, 22, 18), width=10)
+        f = paint2d._font(paint2d.FONT_SIGN, 96)
+        d.text((400, 445), 'H2O COOLER', font=f, fill=(255, 255, 255), anchor='mm')
+        d.rectangle((6, 6, 794, 594), outline=(27, 22, 18), width=12)
+        im.save(path)
+    root = T._link(bpy.data.objects.new('heatpump', None), parent)
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    T.prop('hpbox', T._box((1.0, 0.6, 0.75), off=(0, 0, 0.375), bevel=0.02), (154, 170, 180), loc=(0, 0, 0.6), parent=root, ol=0.01, rough=0.35)
+    T.picture('hpface', path, 0.92, 0.69, loc=(0, -0.305, 0.975), parent=root, thick=0.005)
+    T.prop('hplegs', T._box((0.9, 0.5, 0.6), off=(0, 0, 0.3)), (90, 96, 104), parent=root, ol=0.008, rough=0.5)
+    copper = shared('copper', (200, 120, 70), rough=0.25)
+    for dx in (-0.35, 0.35):
+        T.prop('hppipe', T._cyl(0.04, 0.7, 10, off=(0, 0, 0.35)), (200, 120, 70), loc=(dx, 0, 1.35), parent=root, ol=0.004, mat=copper)
+    T.prop('hptop', T._cyl(0.04, 0.74, 10, axis='X'), (200, 120, 70), loc=(0, 0, 2.05), parent=root, ol=0.004, mat=copper)
+    T.mesh('hptube', T._cyl(0.05, 0.9, 16, axis='X'), glass_mat(), loc=(0, -0.36, 0.45), parent=root)
+    T.prop('hpwater', T._cyl(0.042, 0.88, 16, axis='X'), (90, 170, 240), loc=(0, -0.36, 0.45), parent=root, ol=0.0, mat=water_mat())
+    for dx in (-0.47, 0.47):
+        T.prop('hpvalve', T._cyl(0.07, 0.04, 12, axis='Y'), (216, 56, 42), loc=(dx, -0.36, 0.45), parent=root, ol=0.004)
+    return root
+
+
+def rocket(loc, s=1.0, name='rocket', parent=None):
+    """A white launch rocket with black roll stripes, a red nose cone and four fins (generic, no agency badge)."""
+    root = T._link(bpy.data.objects.new(name, None), parent)
+    root.location = loc
+    root.scale = (s, s, s)
+    T.prop('rbody', T._cyl(0.55, 7.0, 24, off=(0, 0, 4.0)), (244, 244, 240), parent=root, ol=0.02, rough=0.35)
+    for z in (2.2, 5.6):
+        T.prop('rband', T._cyl(0.56, 0.35, 24, off=(0, 0, z)), (30, 30, 34), parent=root, ol=0.0, tex='checker', color2=(244, 244, 240), scale=3)
+    T.prop('rnose', T._cyl(0.55, 1.8, 24, r2=0.02, off=(0, 0, 8.4)), (216, 56, 42), parent=root, ol=0.02, rough=0.3)
+    T.prop('rengine', T._cyl(0.35, 0.6, 18, r2=0.5, off=(0, 0, 0.2)), (60, 60, 66), parent=root, ol=0.01, rough=0.3)
+    for k in range(4):
+        a = k * math.pi / 2
+        T.prop('rfin', T._box((0.06, 0.9, 1.4), off=(0, 0, 0)), (216, 56, 42), loc=(math.sin(a) * 0.95, math.cos(a) * 0.95, 1.4),
+               rot=(0, 0, -a), parent=root, ol=0.01, rough=0.3)
+    T.picture('rlabel', paint2d.sign('USA', 600, 1400, bg=(244, 244, 240), fg=(30, 30, 34), border=(244, 244, 240)), 0.4, 0.95, loc=(0, -0.56, 4.0), parent=root, thick=0.003)
+    return root
+
+
+def launch_pad(T, seed=1, lift=None, evening=False):
+    """A rocket on its pad at the edge of the sea: a red service tower, a concrete apron, a flame trench, floodlight
+    poles and a sign. lift=(t0, t1): the rocket climbs out on smoke and flame."""
+    day(T, seed=seed, evening=evening)
+    K.hills(600, 70, 18, 0.01, (140, 170, 90), (100, 135, 70), center=(0, 20))
+    T.prop('apron', T._box((24, 24, 0.2), off=(0, 0, -0.08)), (196, 192, 184), loc=(0, 8, 0), ol=0.0, tex='checker', color2=(176, 172, 164), scale=10)
+    T.prop('pad', T._box((6, 6, 1.2), off=(0, 0, 0.6), bevel=0.1), (170, 166, 158), loc=(0, 10, 0), ol=0.02, tex='noise', color2=(150, 146, 138), scale=4)
+    r = rocket((0, 10, 1.2), s=1.0)
+    red = shared('tower', (200, 60, 40), rough=0.5)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            T.prop('tpost', T._box((0.18, 0.18, 12), off=(0, 0, 6)), (200, 60, 40), loc=(2.6 + sx * 0.8, 10.6 + sy * 0.8, 0), ol=0.006, mat=red)
+    for z in range(1, 12):
+        for sy in (-1, 1):
+            T.prop('trung', T._box((1.76, 0.1, 0.1)), (200, 60, 40), loc=(2.6, 10.6 + sy * 0.8, z), ol=0.004, mat=red)
+            T.prop('tdiag', T._box((0.08, 0.08, 1.9)), (200, 60, 40), loc=(2.6, 10.6 + sy * 0.8, z - 0.5), rot=(0, math.radians(58), 0), ol=0.003, mat=red)
+    for z in (4.0, 7.5):
+        T.prop('tarm', T._box((1.6, 0.4, 0.3)), (200, 60, 40), loc=(1.4, 10.0, z), ol=0.005, mat=red)
+    for x in (-9, 9):
+        T.prop('flood', T._cyl(0.1, 8, 8, off=(0, 0, 4)), (150, 150, 156), loc=(x, 4, 0), ol=0.004)
+        T.prop('floodhead', T._box((0.9, 0.3, 0.5)), (60, 60, 66), loc=(x, 4, 8.1), ol=0.006)
+    T.prop('signpost', T._box((0.12, 0.12, 1.4), off=(0, 0, 0.7)), (90, 90, 96), loc=(-4.2, 2.0, 0), ol=0.004)
+    T.picture('padsign', paint2d.sign('LAUNCH COMPLEX', 1200, 300, bg=(30, 60, 120), fg=(250, 250, 240), border=(250, 250, 240)), 2.2, 0.55, loc=(-4.2, 1.95, 1.6))
+    if lift:
+        t0, t1 = lift
+        T.key(r, 'location', t0, (0, 10, 1.2), 'BEZIER')
+        T.key(r, 'location', t1, (0, 10, 1.2 + 9 * (t1 - t0) ** 2), 'BEZIER')
+        fl = T.mesh('flame', T._cyl(0.45, 2.4, 16, r2=0.05, off=(0, 0, -1.2)), T.flat('flame', (255, 170, 60), 6.0), loc=(0, 0, 0), parent=r)
+        T.key(fl, 'scale', t0 - 0.3, (0.001,) * 3, 'CONSTANT')
+        T.key(fl, 'scale', t0 - 0.2, (1, 1, 1))
+        K.smoke_puffs((0, 10, 0.8), n=10, period=1.6, size=1.6, rise=3.0, seed=seed)
+        T.lamp((0, 10, 0.4), 4000, (255, 170, 80), 1.5)
+
+
+def toybox_img(name='SUPER SOAKER', color=(255, 212, 59), fg=(63, 143, 216), w=512, h=640):
+    """A toy box front: a bright card with sunburst rays, the water gun and the name."""
+    from PIL import Image, ImageDraw
+    import os
+    key = paint2d._key(['toybox', name, list(color), list(fg), 2])
+    os.makedirs(paint2d.CACHE, exist_ok=True)
+    path = os.path.join(paint2d.CACHE, f'toybox-{key}.png')
+    if os.path.exists(path):
+        return path
+    im = Image.new('RGB', (w, h), color)
+    d = ImageDraw.Draw(im)
+    cx, cy = w / 2, h * 0.62
+    for k in range(14):
+        a = k * 2 * math.pi / 14
+        d.polygon([(cx, cy), (cx + 600 * math.cos(a - 0.1), cy + 600 * math.sin(a - 0.1)), (cx + 600 * math.cos(a + 0.1), cy + 600 * math.sin(a + 0.1))],
+                  fill=tuple(min(255, int(v * 1.12 + 20)) for v in color))
+    ink = (27, 22, 18)
+    d.ellipse((cx - 110, cy - 110, cx + 70, cy - 30), fill=(255, 138, 42), outline=ink, width=6)  # the tank
+    d.polygon([(cx - 170, cy - 40), (cx + 150, cy - 40), (cx + 180, cy - 15), (cx + 150, cy + 10), (cx - 40, cy + 10), (cx - 60, cy + 90),
+               (cx - 120, cy + 90), (cx - 110, cy + 10), (cx - 170, cy + 10)], fill=(90, 216, 74), outline=ink)
+    d.rectangle((cx + 20, cy + 14, cx + 130, cy + 44), fill=(255, 212, 59), outline=ink, width=5)
+    for k in range(5):
+        d.arc((cx + 160, cy - 80 - k * 6, cx + 330 + k * 30, cy + 60), 200, 290, fill=(150, 214, 255), width=10)
+    words = name.split(' ')
+    f = paint2d._font(paint2d.FONT_SIGN, 104 if len(name) < 14 else 84)
+    for i, wd in enumerate(words):
+        y = 80 + i * 104
+        for dx in range(-7, 8, 7):
+            for dy in range(-7, 8, 7):
+                d.text((cx + dx, y + dy), wd, font=f, fill=ink, anchor='mm')
+        d.text((cx, y), wd, font=f, fill=fg, anchor='mm')
+    d.rectangle((5, 5, w - 6, h - 6), outline=ink, width=10)
+    im.save(path)
+    return path
+
+
+def toy_shelf(loc, name='SUPER SOAKER', w=2.4, levels=(0.25, 0.95, 1.65), yaw=0.0, color=(255, 212, 59), fg=(63, 143, 216), parent=None, gap=0.02):
+    """A white store shelf unit stacked with boxes of the water gun (box fronts face -Y)."""
+    root = T._link(bpy.data.objects.new('toyshelf', None), parent)
+    root.location = loc
+    root.rotation_euler = (0, 0, yaw)
+    T.prop('tsback', T._box((w, 0.05, 2.3), off=(0, 0.22, 1.15)), (240, 238, 232), parent=root, ol=0.006, rough=0.6)
+    for sx in (-1, 1):
+        T.prop('tsside', T._box((0.05, 0.5, 2.3), off=(sx * w / 2, 0, 1.15)), (240, 238, 232), parent=root, ol=0.006, rough=0.6)
+    img = toybox_img(name, color, fg)
+    bw, bh = 0.4, 0.5
+    for z in levels:
+        T.prop('tsboard', T._box((w, 0.5, 0.03), off=(0, 0, z - 0.015)), (240, 238, 232), parent=root, ol=0.005)
+        T.prop('tsedge', T._box((w, 0.02, 0.07), off=(0, -0.25, z - 0.03)), (216, 56, 42), parent=root, ol=0.003)
+        n = int((w - 0.1) // (bw + gap))
+        x0 = -(n - 1) * (bw + gap) / 2
+        for i in range(n):
+            x = x0 + i * (bw + gap)
+            T.prop('tbox', T._box((bw, 0.16, bh), off=(0, 0, bh / 2)), color, loc=(x, -0.05, z), parent=root, ol=0.004, rough=0.5)
+            T.picture('tboxface', img, bw * 0.98, bh * 0.98, loc=(x, -0.131, z + bh / 2), parent=root, thick=0.002)
+    return root
+
+
+def toy_store(T, seed=1, name='SUPER SOAKER', banner='NEW!', color=(255, 212, 59), fg=(63, 143, 216), lamp=True):
+    """A bright 1990 toy store; back wall at y = 6 (room 10 × 10 from y = -4): shelves of the water gun along the back
+    wall (fronts at y 5.5) and down both sides, a hanging banner, a checkout counter at the front right."""
+    T.sky((120, 170, 230), (250, 225, 190), 0.7)
+    T.sun(30, -60, 2.6, (255, 235, 205))
+    K.room(10, 10, 3.4, wall=(236, 240, 246), floor=(230, 230, 226), floor_tex='wood', at=(0, -3, 0))
+    restyle_room((236, 240, 246), stripe=(220, 228, 240), scale=10, floor=((236, 236, 232), (90, 160, 220)), floor_tex='checker', tiles=2.0)
+    soft_light(T, 6, 3.4, warm=(250, 250, 255), fill=1.1 if lamp else 0.6)
+    for x in (-2.6, 0.0, 2.6):
+        toy_shelf((x, 5.65, 0), name, w=2.5, color=color, fg=fg)
+    for sx in (-1, 1):
+        for y in (1.2, 3.6):
+            toy_shelf((sx * 4.65, y, 0), name if y > 2 else 'WATER FUN', w=2.3, yaw=math.radians(90 * sx), color=color if y > 2 else (90, 216, 74),
+                      fg=fg if y > 2 else (255, 138, 42))
+    T.picture('banner', paint2d.sign(banner, 1600, 360, bg=(216, 56, 42), fg=(255, 240, 120), border=(255, 212, 59)), 3.6, 0.8, loc=(0, 4.9, 2.75), thick=0.01)
+    for x in (-1.7, 1.7):
+        T.prop('bannercord', T._cyl(0.006, 0.6, 6, off=(0, 0, 0.3)), (40, 40, 44), loc=(x, 4.9, 3.1), ol=0.0)
+    K.counter((3.0, 0.4, 0), w=2.4, color=(216, 56, 42))
+    K.cash_register((3.0, 0.4, 1.12))
+    for x in (-2.0, 0.0, 2.0):
+        T.prop('tube', T._box((1.4, 0.12, 0.05)), (250, 250, 255), loc=(x, 2.6, 3.35), ol=0.003, mat=T.flat('tubelight', (250, 250, 255), 3.0))
+    K.motes((-3.6, 3.6, 0.0, 5.0, 0.8, 2.8), n=24, seed=seed)
+
+
+def kiddie_pool(loc, r=1.1):
+    T.prop('pool', T._cyl(r, 0.32, 28, off=(0, 0, 0.16)), (63, 143, 216), loc=loc, ol=0.01, tex='stripes', color2=(244, 244, 240), scale=10, rough=0.3)
+    T.prop('poolwater', T._cyl(r * 0.92, 0.02, 28), (150, 214, 255), loc=(loc[0], loc[1], loc[2] + 0.27), ol=0.0, mat=water_mat())
+
+
+def backyard(T, seed=1, evening=False):
+    """A sunny suburban backyard: lawn, a white picket fence, a two-storey house at the back (y 14), trees, a kiddie
+    pool, a sprinkler and a garden hose: room to run and soak."""
+    day(T, seed=seed, evening=evening)
+    T.ground(300, (118, 170, 72), (96, 150, 58), tex='ground', scale=0.15, z=-0.02)
+    K.hills(600, 60, 18, 0.01, (120, 165, 80), (80, 125, 55), center=(0, 10))
+    meadow(T, lambda x, y: abs(x) < 14 and -6 < y < 12, n=2600, area=(-14, 14, -6, 12), seed=seed, evening=evening, center=(0, 3), radius=20)
+    K.farmhouse((0, 15.5, 0), color=(244, 236, 214), roof=(70, 90, 120), seed=seed)
+    K.fence((-9, 11.5), (9, 11.5), n=20)
+    K.fence((-9, -4), (-9, 11.5), n=16)
+    K.fence((9, -4), (9, 11.5), n=16)
+    for i, (x, y) in enumerate(((-7.0, 8.0), (7.4, 9.0), (-7.8, 1.0), (6.8, -1.0))):
+        K.tree((x, y, 0), s=1.1, seed=seed + i)
+    for i, x in enumerate((-4.5, 3.5, 5.2)):
+        K.bush((x, 10.6, 0), s=0.8, seed=i)
+    kiddie_pool((3.2, 4.6, 0))
+    T.prop('sprinkler', T._cyl(0.08, 0.1, 10, off=(0, 0, 0.05)), (255, 212, 59), loc=(-2.4, 6.0, 0), ol=0.004)
+    T.prop('hose', T._cyl(0.02, 4.0, 8, axis='X'), (90, 216, 74), loc=(-4.4, 6.4, 0.02), rot=(0, 0, 0.3), ol=0.003)
+    T.prop('bucket', T._cyl(0.14, 0.24, 14, r2=0.11, off=(0, 0, 0.12)), (216, 56, 42), loc=(1.2, 7.6, 0), ol=0.004)
