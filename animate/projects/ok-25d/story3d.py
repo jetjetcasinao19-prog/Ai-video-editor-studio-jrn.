@@ -587,7 +587,10 @@ def s_papers(T, S):
     townsfolk read the same page and laugh."""
     boston(T, S)
     tt = at(S, 'trend.', S.t0 + 1.1)
-    W.blowing_paper(T, S.t0, S.t1, (-3.2, 6.2, 0), (3.4, 2.4, 0), seed=3, head='BOSTON MORNING POST')  # a page loose in the wind
+    # pages loose in the wind: one tumbles across in front of the newsboy (the camera sits low at y = 1), one
+    # drifts over the cobbles behind the crowd
+    W.blowing_paper(T, S.t0, S.t1, (-2.8, 3.1, 0), (3.0, 2.5, 0), seed=3, period=3.2, head='BOSTON MORNING POST')
+    W.blowing_paper(T, S.t0, S.t1, (-3.4, 9.5, 0), (3.2, 7.4, 0), seed=5, period=3.8, head='BOSTON MORNING POST', name='paper2')
     n = T.Actor('newsboy', NEWSBOY, at=(0.5, 3.6, 0), h=1.45, face=-1)
     n.pose(S.t0, 'present').hold(S.t0, 'paper').mood(S.t0, 'shout').react(tt, 'jump')
     for i, (x, y) in enumerate(((-1.4, 5.6), (1.8, 6.4), (-0.2, 7.6))):

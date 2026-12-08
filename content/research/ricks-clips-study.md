@@ -251,6 +251,10 @@ their pictures:
 - Houses dotted over the hills: Spanish, colonial, Nordic and snowy, with lit windows and smoking chimneys.
 - Life in the sky: birds, and a biplane, blimp, airliner, helicopter or hot-air balloon that fits the year.
 - Living air: dust motes indoors, pollen outdoors. The sun glows, and wildflowers grow in the grass.
+- Scale and framing: the city starts right behind the set (no lawn between the shops and the towers),
+  clouds float above the tallest roofs, village churches stay village-sized, and when a shot looks straight
+  at a long building, big trees break its roofline. Background objects only count if they rise into the
+  part of the frame the camera actually sees.
 
 ## Sources
 
