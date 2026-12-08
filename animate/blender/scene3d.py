@@ -1775,9 +1775,9 @@ def backyard(T, seed=1, evening=False):
     K.hills(600, 60, 18, 0.01, (120, 165, 80), (80, 125, 55), center=(0, 10))
     meadow(T, lambda x, y: abs(x) < 14 and -6 < y < 12, n=2600, area=(-14, 14, -6, 12), seed=seed, evening=evening, center=(0, 3), radius=20)
     K.farmhouse((0, 15.5, 0), color=(244, 236, 214), roof=(70, 90, 120), seed=seed)
-    K.fence((-9, 11.5), (9, 11.5), n=20)
-    K.fence((-9, -4), (-9, 11.5), n=16)
-    K.fence((9, -4), (9, 11.5), n=16)
+    K.fence((-9, 11.5, 0), (9, 11.5, 0), n=20)
+    K.fence((-9, -4, 0), (-9, 11.5, 0), n=16)
+    K.fence((9, -4, 0), (9, 11.5, 0), n=16)
     for i, (x, y) in enumerate(((-7.0, 8.0), (7.4, 9.0), (-7.8, 1.0), (6.8, -1.0))):
         K.tree((x, y, 0), s=1.1, seed=seed + i)
     for i, x in enumerate((-4.5, 3.5, 5.2)):

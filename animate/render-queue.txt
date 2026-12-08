@@ -1,2 +1,2 @@
-# run 7 (Tulip Mania 2.5D: Rick camera grammar + loop)
-tulip-mania-25d
+# run 8 (Super Soaker 2.5D: Rick camera grammar + loop)
+super-soaker-25d
