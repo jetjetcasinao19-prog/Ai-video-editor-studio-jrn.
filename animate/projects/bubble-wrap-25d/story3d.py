@@ -104,7 +104,7 @@ LOOP_EYE, LOOP_AT, LOOP_LENS = (0.95, 5.42, 1.98), (0.05, 5.8, 1.9), 50
 
 def home_set(T, S):
     W.home(T, wallpaper=W.bubble_wall)
-    h = T.Actor('wife', HOUSEWIFE, at=(1.6, 4.25, 0), face=-1, seed=2.0)
+    h = T.Actor('wife', HOUSEWIFE, at=(-1.5, 4.3, 0), face=1, seed=2.0)  # left of the end shot's push-in
     h.pose(S.t0, 'present').mood(S.t0, 'smug').look(S.t0, -0.3)
     return h
 
@@ -220,8 +220,8 @@ def s_air(T, S):
         T.key(sh, 'scale', t0 + 0.45, (1, 1, 1.15))
         T.key(sh, 'scale', t0 + 0.65, (1, 1, 1.0))
         rows.append(sh)
-    cam = T.Cam(lens=55, fstop=1.6)
-    cam.key(S.t0, (0.7, 3.9, 1.06), (0.0, 4.6, 0.97)).key(S.t1, (0.2, 3.95, 1.05), (-0.45, 4.6, 0.97))
+    cam = T.Cam(lens=50, fstop=2.4)
+    cam.key(S.t0, (0.7, 3.85, 1.2), (0.0, 4.55, 0.97)).key(S.t1, (0.2, 3.9, 1.18), (-0.45, 4.55, 0.97))
 
 
 def s_tiny(T, S):
@@ -276,7 +276,11 @@ def s_nobody(T, S):
             W.roll((x - 0.4 + k * 0.4, 2.8, 0.85), r=0.1, length=0.6, yaw=math.pi / 2 + 0.1 * k)
     f = T.Actor('fielding', FIELDING, at=(-0.4, 3.6, 0))
     f.pose(S.t0, 'hold').mood(S.t0, 'sad').look(S.t0, -0.3).react(S.at('bought'), 'flinch')
-    K.frame_through((0.2, -1.6, 0.9), w=6.0, h=3.4, hole=(1.6, 1.3), sill=0.9, color=(60, 90, 70), wall=(205, 196, 176))
+    front = W.shared('shopfront', (64, 96, 74), rough=0.7, tex='siding', color2=(50, 78, 60), scale=10)
+    K.frame_through((0.2, -1.6, 0.9), w=6.0, h=3.4, hole=(1.6, 1.3), sill=0.9, color=(236, 226, 200), wall=front)
+    T.picture('fascia', paint2d.sign('FIELDING & CHAVANNES  WALLCOVERINGS', 1600, 240, bg=(30, 50, 40), fg=(245, 230, 180), border=(200, 170, 100)),
+              2.6, 0.38, loc=(0.2, -1.69, 2.62))
+    K.sidewalk(-4, 4, -6.5, -1.65)
     T.picture('sale', paint2d.sign('SALE', 500, 220, bg=(250, 245, 230), fg=(190, 35, 30), border=(190, 35, 30)), 0.5, 0.22,
               loc=(0.7, -1.66, 1.2), rot=(0, math.radians(6), 0))
     cam = T.Cam(lens=30, fstop=3.5)

@@ -1350,7 +1350,7 @@ def frame_through(loc, yaw=0.0, w=3.4, h=3.0, hole=(1.1, 2.1), sill=0.0, color=(
     root.location = loc
     root.rotation_euler = (0, 0, yaw)
     ow, oh = hole
-    wm = T.paint('through.wall', wall or (70, 58, 50), rough=0.9, tex='noise', scale=3)
+    wm = wall if hasattr(wall, 'node_tree') else T.paint('through.wall', wall or (70, 58, 50), rough=0.9, tex='noise', scale=3)  # a colour or a ready material
     fm = T.paint('through.frame', color, rough=0.6, tex='wood', scale=3)
     z0 = -sill
     side = (w - ow) / 2
