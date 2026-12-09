@@ -7,6 +7,7 @@
 """
 import math
 import os
+import random
 import sys
 import tempfile
 
@@ -68,6 +69,39 @@ check('whip keeps the frame size', finish.whip(A, B, 0.5, 90).size == (90, 160))
 check('whip starts on A and ends on B', finish.whip(A, B, 0.0, 90).getpixel((45, 80))[0] > 200 and finish.whip(A, B, 0.99, 90).getpixel((45, 80))[2] > 200)
 check('zoom-through keeps the frame size', finish.zoomthrough(A, B, 0.3).size == (90, 160))
 check('grade keeps the frame size', finish.grade(A).size == (90, 160))
+
+# the look (study of three Rick's Clips shorts, Dec 2026): each shot gets one, picked from its own picture
+night = Image.new('RGB', (90, 160), (12, 14, 30))
+day = Image.new('RGB', (90, 160), (90, 150, 60))
+day.paste((110, 165, 235), (0, 0, 90, 60))
+room = Image.new('RGB', (90, 160), (150, 100, 60))
+check('a dark shot gets the night look', finish.auto_look(night)['tint'] == 'night')
+check('a shot with sky gets the day look', finish.auto_look(day)['tint'] == 'day')
+check('a shot with no sky gets the interior look', finish.auto_look(room)['tint'] == 'interior')
+check('every look keeps the frame size', all(finish.grade(day, {'tint': k}).size == (90, 160) for k in finish.TINTS))
+sky = Image.new('RGB', (90, 160), (40, 60, 40))
+sky.paste((255, 255, 255), (30, 0, 60, 30))
+lit = finish.grade(sky, {'tint': 'day', 'rays': (0.5, -0.2), 'vignette': 0})
+flat = finish.grade(sky, {'tint': 'day', 'rays': False, 'vignette': 0})
+check('light shafts fall from the bright sky', sum(lit.getpixel((45, 60))) > sum(flat.getpixel((45, 60))) + 6)
+face = Image.new('RGB', (90, 160), (30, 30, 30))
+face.paste((248, 248, 248), (25, 60, 65, 100))
+lamp = Image.new('RGB', (90, 160), (30, 30, 30))
+lamp.paste((255, 190, 60), (25, 60, 65, 100))
+glow = lambda im: sum(finish.grade(im, {'tint': 'neutral', 'vignette': 0}).getpixel((45, 108))) - sum(finish.grade(Image.new('RGB', (90, 160), (30, 30, 30)), {'tint': 'neutral', 'vignette': 0}).getpixel((45, 108)))
+check('a lamp blooms more than a white face', glow(lamp) > glow(face) * 1.5)
+
+# the 2.5D score: a continuous bed (no silent holes under the voice), the old cartoon kit on request
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'lib'))
+import numpy as np  # noqa: E402
+import audio  # noqa: E402
+cfg = {'bpm': 110, 'root': 'C', 'scale': 'major', 'sections': [{'from': 0, 'to': 5, 'mood': 'groove'}, {'from': 5, 'to': 8, 'mood': 'sad'},
+                                                                 {'from': 8, 'to': 11, 'mood': 'drive'}, {'from': 11, 'to': 12, 'mood': 'end'}]}
+cl, cr = audio.score_cine(cfg, 12.0)
+w = audio.SR // 4
+rms = [float(np.sqrt(np.mean(cl[i:i + w] ** 2))) for i in range(0, len(cl) - w, w)]
+check('the cine score has no silent holes', min(rms[1:]) > 0.12 * float(np.median(rms)))
+check('the cine score is stereo and as long as the film', len(cl) == len(cr) == int(12.0 * audio.SR) and not np.allclose(cl, cr))
 
 # finish: frames are built on all cores; the encoder gets exactly what building them one by one gives
 import hashlib  # noqa: E402
@@ -199,6 +233,51 @@ if bpy:
     check('clouds are left out of the haze', not any(x.type == 'CAMERA' for x in cl.data.materials[0].node_tree.nodes))
     check('haze is applied once', T.apply_haze() == 0)
 
+    # painted sky (Dec 2026): moon with a halo, stars, backdrops; the surface pass
+    def sky_render(**kw):
+        T.reset((48, 64), samples=2)
+        T.sky((14, 20, 50), (56, 56, 96), 0.35, clouds=False, **kw)
+        c = T.Cam(lens=50, dof=False)
+        c.key(0.0, (0, 0, 1.6), (0, 30, 1.6 + 30 * math.tan(math.radians(20))))
+        bpy.context.scene.frame_start = bpy.context.scene.frame_end = 1
+        T.sky_finish()
+        bpy.context.scene.frame_set(1)
+        out = os.path.join(tempfile.mkdtemp(), 'sky.png')
+        bpy.context.scene.render.filepath = out
+        bpy.ops.render.render(write_still=True)
+        return Image.open(out).convert('RGB')
+    lum = lambda im, x, y: sum(im.getpixel((x, y)))
+    lit = sky_render(moon=(0.0, 20.0, 4.0))
+    dark = sky_render(moon=False, stars=False)
+    check('the painted moon shines where it was put', lum(lit, 24, 32) > 600 and lum(dark, 24, 32) < 200)
+    check('the moon has a halo round it', lum(lit, 24, 8) > lum(dark, 24, 8) + 15)
+    T.reset((48, 64), samples=1)
+    T.sky((14, 20, 50), (56, 56, 96), 0.35, clouds=False)
+    c = T.Cam(lens=28, dof=False)
+    c.key(0.0, (3, -2, 1.6), (3, 30, 1.6))
+    T.sky_finish()
+    d = Vector(T.SKY['moon_dir'])
+    check('a night sky hangs its own moon in the upper part of the opening shot', d.y > 0.6 and 0.2 < d.z < 0.6
+          and bpy.context.scene.world.node_tree.nodes[T.SKY['nodes']['moon_on']].outputs[0].default_value == 1.0)
+    T.reset((48, 64), samples=1)
+    T.sky((14, 20, 50), (56, 56, 96), 0.35, clouds=False, moon=dict(at=(10, 60, 20), r=5))
+    c = T.Cam(lens=28, dof=False)
+    c.key(0.0, (10, 0, 2), (10, 30, 2))
+    T.sky_finish()
+    d = Vector(T.SKY['moon_dir'])
+    check('a moon given as a place in the set is seen from the shot\'s camera', abs(d.x) < 1e-6 and abs(d.z / d.y - 18 / 60) < 1e-6)
+    n0 = len(bpy.data.worlds['sky'].node_tree.nodes)
+    for kind in ('mountains', 'city', 'sea', 'hills'):
+        T.reset((48, 64), samples=1)
+        T.sky((105, 160, 230), (250, 222, 180), clouds=False, backdrop=kind)
+        check(f'the {kind} backdrop is painted into the sky', len(bpy.context.scene.world.node_tree.nodes) > n0 + 20)
+    T.reset((48, 64), samples=1)
+    m = T.paint('wall', (200, 180, 150))
+    T.mesh('w', T._box((2, 0.2, 2)), m)
+    T.weather()
+    check('the surface pass varies every wall in world space, without the slow corner shading', m.get('weathered') == 1
+          and any(x.type == 'NEW_GEOMETRY' for x in m.node_tree.nodes) and not any(x.type == 'AMBIENT_OCCLUSION' for x in m.node_tree.nodes))
+
     # faster renders: light tree off, Fast GI after 2 bounces, few samples + denoiser
     sc = T.reset((64, 96), samples=6)
     check('reset turns on the fast render settings', sc.cycles.use_fast_gi and not sc.cycles.use_light_tree and sc.cycles.ao_bounces_render == 2 and sc.cycles.samples == 6)
@@ -209,6 +288,13 @@ if bpy:
     for tex, node in (('siding', 'TEX_WAVE'), ('rows', 'TEX_WAVE'), ('brick', 'TEX_BRICK'), ('shingles', 'TEX_BRICK')):
         m = T.paint('p_' + tex, (200, 180, 150), tex=tex, color2=(150, 120, 90))
         check(f'paint tex={tex!r} builds its pattern', any(x.type == node for x in m.node_tree.nodes))
+    for tex in T.SURFACES:  # Dec 2026: stone, cobble, plaster, carpet, asphalt, velvet
+        m = T.paint('s_' + tex, (150, 40, 40), tex=tex, color2=[(150, 40, 40), (220, 170, 70), (30, 40, 80)])
+        bs = next(x for x in m.node_tree.nodes if x.type == 'BSDF_PRINCIPLED')
+        check(f'paint tex={tex!r} paints the colour and the bump', bs.inputs['Base Color'].is_linked and bs.inputs['Normal'].is_linked)
+    check('a grey road gets the asphalt paint, a dirt road does not',
+          K.road([(0, 0), (0, 10)], color=(70, 70, 75)).active_material.name.startswith('roadasphalt')
+          and K.road([(5, 0), (5, 10)], color=(150, 110, 70), dashes=False).active_material.name.startswith('roadnoise'))
     h = K.hen((0, 0, 0), seed=3)
     piv = next(c for c in h.children if c.name.startswith('henpivot'))
     fcs = T.fcurves(piv)
@@ -273,6 +359,145 @@ if bpy:
     bpy.context.view_layer.update()
     pieces = [o for o in bpy.data.objects if o.type == 'MESH' and o.parent == win]
     check('a window frame has a wall under the sill', not blocks((0, 6, 1.5)) and blocks((0, 6, 0.5)))
+
+    # round 3 (Dec 2026): vistas — cities, houses and aircraft behind the sets; the living-air pass
+    import vista3d as V  # noqa: E402
+    import scene3d as W  # noqa: E402
+    T.reset((48, 64), samples=1)
+    T.sky((105, 160, 230), (250, 222, 180))
+    check('a warm-cream day sky counts as day (its city windows stay dark)', T.SKY['mode'] == 'day' and V.auto_lights() == 0.0)
+    T.sky((95, 120, 190), (255, 180, 120))
+    check('a sunset sky lights about half the windows', T.SKY['mode'] == 'sunset' and 0.4 < V.auto_lights() < 0.7)
+    T.sky((14, 20, 50), (56, 56, 96), 0.35, clouds=False)
+    cl = T.clouds(10, 2, radius=(60, 120), z=(14, 30))
+    tops = V.skyline(center=(0, 0), arc=(-40, 40), radius=(60, 130), era='1920s', seed=3, name='tcity')
+    city = bpy.data.objects['tcity']
+    check('a skyline is built as one mesh of many buildings', len(tops) > 20 and len(city.data.polygons) > 100)
+    check('every building stands inside the asked ring and arc',
+          all(55 < math.hypot(x, y) < 140 and abs(math.degrees(math.atan2(-x, y))) < 48 for x, y, _ in tops))
+    fac = city.data.materials[0]
+    check('a night city has lit windows that are added after the haze', fac.get('lights') == 1 and 'lights' in fac.node_tree.nodes)
+    check('the facade paints from the faces\' UVs and corner colours',
+          all(a in city.data.attributes for a in ('Col', 'Info')) and 'UVMap' in city.data.uv_layers)
+    T.haze(10, 200, 0.7)
+    T.apply_haze()
+    out = next(x for x in fac.node_tree.nodes if x.type == 'OUTPUT_MATERIAL')
+    check('the lights are added back on top of the hazed facade', out.inputs['Surface'].links[0].from_node.type == 'ADD_SHADER')
+    me = cl.data
+    low = [v.co.z for v in me.vertices if math.hypot(v.co.x, v.co.y) < 140 and abs(math.degrees(math.atan2(-v.co.x, v.co.y))) < 30]
+    check('clouds over a city are lifted above its roofs', not low or min(low) > min(t for _, _, t in tops))
+    sn = V.skyline(center=(0, 0), arc=(150, 200), radius=(60, 90), era='1830s', seed=2, name='tsnow', snow=True, lights=0.0)
+    check('a snowy town is built with white roofs', sn and bpy.data.objects['tsnowsnow'].data.materials[0].name.startswith('tsnowsnowfac'))
+    V.homes([(0, 50), (12, 60, 30), (-14, 58)], style='nordic', seed=1, name='thomes', lights=1.0)
+    check('houses are built as walls and roofs', 'thomes' in bpy.data.objects and 'thomesroofs' in bpy.data.objects)
+    n0 = len(bpy.data.objects)
+    for kind in ('biplane', 'blimp', 'airliner', 'helicopter', 'balloon'):
+        V.aircraft(kind, (-50, 80, 30), (50, 80, 32), period=12.0, seed=2)
+    check('every aircraft is built and flies on a loop', len(bpy.data.objects) - n0 > 15
+          and all(any(md.type == 'CYCLES' for fc in T.fcurves(o) for md in fc.modifiers)
+                  for o in bpy.data.objects if o.name.split('.')[0] in ('biplane', 'blimp', 'airliner', 'helicopter')))
+    T.reset((48, 64), samples=1)
+    T.sky((105, 160, 230), (250, 222, 180))
+    c = T.Cam(lens=28, dof=False)
+    c.key(0.0, (0, -4, 1.6), (0, 2, 1.4))
+    a1 = T.air(False)
+    check('the air pass floats specks between the camera and the action', a1 is not None and a1.name == 'air'
+          and all(-6 < (a1.matrix_world @ v.co).y < 5 for v in list(a1.data.vertices)[::40]))
+    check('the air pass runs once (it leaves a shot with its own particles alone)', T.air(False) is None)
+    T.reset((48, 64), samples=1)
+    T.sky((14, 20, 50), (56, 56, 96), 0.35, clouds=False)
+    c = T.Cam(lens=28, dof=False)
+    c.key(0.0, (0, -4, 1.6), (0, 2, 1.4))
+    check('no specks in the night air outside', T.air(False) is None)
+
+    # round 4 (Dec 2026): a bigger camera, busy streets, time-lapses, real windows, foreground depth, wet streets
+    T.reset((48, 64), samples=1)
+    T.sky((105, 160, 230), (250, 222, 180), wind=1.5)
+    T.sun(40, -35, 4.0)
+    sc = bpy.context.scene
+    c = T.Cam(lens=28, dof=False)
+    c.key(0.0, (0, -6, 1.6), (0, 0, 1.4))
+    c.orbit(0.0, 2.0, (0, 0, 1.4), a1=-40.0, start=(0, -6, 1.6), radius1=4.0, height1=2.0)
+    sc.frame_set(T.F(0.0)); e0 = c.rig.location.copy()
+    sc.frame_set(T.F(2.0)); e1 = c.rig.location.copy(); t1 = c.tgt.location.copy()
+    check('an orbit opens exactly on its start (the loop frame stays)', (e0 - Vector((0, -6, 1.6))).length < 1e-3)
+    check('an orbit swings round the subject, ending at radius1 and height1, still looking at it',
+          abs(Vector((e1.x, e1.y)).length - 4.0) < 1e-2 and abs(e1.z - 2.0) < 1e-3 and abs(math.degrees(math.atan2(e1.y, e1.x)) + 40.0) < 0.5
+          and (t1 - Vector((0, 0, 1.4))).length < 1e-3)
+    f = T.Cam(lens=24, dof=False)
+    f.fly(3.0, 6.0, [(-10, -20, 18), (-2, -8, 6), (0, 0, 1.6)], look=[(0, 40, 0), (0, 10, 2)])
+    sc.frame_set(T.F(3.0)); a0 = f.rig.location.copy()
+    sc.frame_set(T.F(4.5)); am = f.rig.location.copy()
+    sc.frame_set(T.F(6.0)); a1 = f.rig.location.copy(); lk = f.tgt.location.copy()
+    check('a drone flight starts and lands on its path ends', (a0 - Vector((-10, -20, 18))).length < 1e-2 and (a1 - Vector((0, 0, 1.6))).length < 1e-2)
+    check('a drone flight descends smoothly between them, its gaze travelling along', 1.6 < am.z < 18 and (lk - Vector((0, 10, 2))).length < 1e-2)
+    T.live_lights()
+    tops = V.skyline(center=(0, 0), arc=(-40, 40), radius=(40, 140), era='1970s', seed=3, name='busy')
+    cars = [o for o in bpy.data.objects if o.name.startswith('busytrafficcar') and o.type == 'EMPTY']
+    walkers = [o for o in bpy.data.objects if o.name.startswith('busytrafficwalker') and o.type == 'EMPTY']
+    check('a city\'s streets fill with cars and people', len(cars) >= 6 and len(walkers) >= 10)
+    check('every car and walker goes round and round its street (looped)',
+          all(any(md.type == 'CYCLES' for fc in T.fcurves(o) for md in fc.modifiers) for o in cars + walkers))
+    fac = bpy.data.materials['busyfac_1970s_0_live']
+    check('a time-lapse city hangs its window lights on one animated value', 'lightsv' in fac.node_tree.nodes)
+    check('in a time-lapse the cars carry head lights that start dark', any(m.get('live_glow') for m in bpy.data.materials if m.name.startswith('busytrafficglow')))
+    sl = V.street_traffic((-30, 20, 0), (30, 20, 0), n=4, era='1830s', seed=2, name='tcarts')
+    cr = V.crowd((-10, 5, 0), (10, 5, 0), n=6, era='1890s', seed=2, name='tpeople')
+    check('a straight street gets its own traffic (carriages before 1900) and walkers',
+          len(sl) == 4 and len(cr) == 6 and V._era_traffic('1830s')[0] == 'carriage' and V._era_traffic('1975')[0] == '1970s')
+    T.direct_light()
+    T.haze(20, 200, 0.6)
+    T.apply_haze()
+    T.timelapse(1.0, 3.0)
+    sun = next(o for o in bpy.data.objects if o.type == 'LIGHT' and o.data.type == 'SUN')
+    sc.frame_set(T.F(1.0)); r0, en0 = sun.rotation_euler.copy(), sun.data.energy
+    sc.frame_set(T.F(3.0)); r1, en1 = sun.rotation_euler.copy(), sun.data.energy
+    lv = fac.node_tree.nodes['lightsv'].outputs[0]
+    sc.frame_set(T.F(1.2)); lv0 = lv.default_value
+    sc.frame_set(T.F(3.0)); lv1 = lv.default_value
+    check('a time-lapse sinks and swings the sun (shadows sweep and stretch) and weakens it',
+          r1.x > r0.x + 0.3 and abs(r1.z - r0.z - math.radians(70)) < 1e-3 and en1 < en0 * 0.4)
+    check('a time-lapse switches the city windows on (from none to all lit)', lv0 < 0.05 and lv1 > 0.95)
+    check('a time-lapse turns the sky to dusk and races the painted clouds',
+          'duskmix' in sc.world.node_tree.nodes and any('min(max(frame' in d.driver.expression for d in sc.world.node_tree.animation_data.drivers))
+    sc = T.reset((48, 64), samples=1)
+    T.sky((20, 24, 52), (64, 56, 96), 0.3)
+    K.room(9, 9, 3.2, at=(0, -3, 0))
+    K.wainscot(9, 9, at=(0, -3, 0))
+    W.real_window((-0.75, 4.9, 1.75), w=1.15, h=1.8, view='snowtown', t=(0.0, 2.0), seed=3)
+    cut = bpy.data.objects['wincut']
+    holed = [o.name for o in bpy.data.objects if any(md.type == 'BOOLEAN' and md.object == cut for md in o.modifiers)]
+    check('a real window cuts a hole through the wall and the panelling (the cutter never renders)',
+          cut.hide_render and any(n.startswith('back') for n in holed) and any(n.startswith('wpanel') for n in holed))
+    check('outside the real window stands the town: houses across the street, the city, falling snow, a lamp',
+          'rwhomes' in bpy.data.objects and any(o.name.startswith('rwtown') for o in bpy.data.objects) and any(o.name.startswith('flake') for o in bpy.data.objects)
+          and any(o.name.startswith('lphead') for o in bpy.data.objects))
+    m = T.paint('twetroad', (90, 90, 96), rough=0.8)
+    T.wet(m, amount=0.6)
+    bs = next(x for x in m.node_tree.nodes if x.type == 'BSDF_PRINCIPLED')
+    check('a wet street: puddles turn the ground dark and mirror-smooth', m.get('wet') == 1 and bs.inputs['Roughness'].links
+          and bs.inputs['Roughness'].links[0].from_node.type == 'MAP_RANGE')
+    from bpy_extras.object_utils import world_to_camera_view  # noqa: E402
+    c = T.Cam(lens=28, dof=False)
+    c.key(0.0, (0, -3, 1.6), (0, 3, 1.5))
+    for kind, side in (('leaves', -1), ('post', 1), ('lamp', 1)):
+        root = W.edge_dressing(T, c, 0.0, kind, side=side, dist=1.3, seed=2)
+        sc.frame_set(T.F(0.0))
+        bpy.context.view_layer.update()
+        p = world_to_camera_view(sc, c.ob, root.matrix_world.translation)
+        check(f'foreground {kind} stands close to the lens at the {"left" if side < 0 else "right"} edge of the frame',
+              p.z < 2.0 and ((p.x < 0.35) if side < 0 else (p.x > 0.65)))
+    lr = W.edge_dressing(T, c, 0.0, 'leaves', side=1, dist=1.3, seed=4, tree=2.5)
+    bpy.context.view_layer.update()
+    lv = [world_to_camera_view(sc, c.ob, o.matrix_world.translation) for o in lr.children if o.name.startswith('nearleafp')]
+    check('foreground leaves keep to their corner of the frame (never float across the middle)',
+          lv and all(q.y > 0.5 for q in lv) and sum(q.x > 0.5 for q in lv) >= len(lv) * 0.7)
+    check('leaves on a moving camera hang from a real tree outside the frame (trunk, limb, crown)',
+          all(any(o.name.startswith(n) for o in bpy.data.objects) for n in ('neartrunk', 'nearlimb', 'nearcrown')))
+    rnd = random.Random(5)
+    phs = [V._phase(rnd, 12.0, (20.0, 22.0)) for _ in range(200)]
+    check('walkers and cars never jump back to the start of their street while the shot is on screen',
+          all(not any(20.0 - 0.1 <= p + k * 12.0 <= 22.0 + 0.1 for k in range(-3, 4)) for p in phs))
 
     # many machines: --part K/N shares every frame once and evenly
     import render  # noqa: E402

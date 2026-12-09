@@ -121,6 +121,92 @@ from the start of **that shot**.
 
 - **Music:** `kit: 'toon'` with moods intro, groove, sad, tense, drive, triumph, end. Follow the
   story's turns (the flop = `sad`, the comeback = `drive`, the payoff = `triumph`).
+  In the Blender 2.5D pipeline (`animate/blender/`), `blender/finish.py` plays these moods on the
+  `cine` kit (since Dec 8 2026). It is a continuous underscore, as in the reference shorts: pads, bass,
+  piano/bell arpeggios, spiccato strings, light drums, and a riser + hit into each big turn. Put
+  `keepToon: true` in `music` to get the old plucked cartoon score.
+- **Look (Blender 2.5D):** each shot gets a grade (`day`, `golden`, `sunset`, `night`, `interior`,
+  `neutral`). It is picked from the shot's picture, or set with `shot(..., look={'tint': 'golden'})`.
+  Each look adds light shafts from the sky, bloom on lamps and windows, cool shadows and warm highlights.
+  `T.direct_light()` warms the sun and cools the sky fill. Inside a room it dims the ambient and adds a
+  warm pool of light on the action. A shot can opt out with `S.keep_light = True`.
+- **Sky, backdrop and surfaces (Blender 2.5D, round 2, Dec 2026):**
+  - `T.sky` paints its own clouds: big and soft overhead, thin streaks near the horizon, lit on the sun side.
+    They are white by day, peach at sunset and moonlit blue at night.
+  - A night sky gets stars and a moon with craters and a wide halo. The moon goes in the upper part of the
+    shot by itself, or where you put it: `moon=(yaw, elev, size)` or `moon=dict(at=(x, y, z), r=8)`.
+    `moon=False` turns it off.
+  - `backdrop='mountains' | 'city' | 'sea' | 'hills'` paints a panorama far behind the set. It costs no
+    render time and shows wherever the horizon is open. Mountains come in three hazy layers with snow caps,
+    lit on the sun side. A city's windows light up at night. The sea gets waves and a glitter path. The
+    shared `W.day(T, backdrop=…)` passes it on.
+  - New paints: `tex='stone' | 'cobble' | 'plaster' | 'carpet' | 'asphalt' | 'velvet'`. A grey `K.road` is
+    asphalt by itself, and `K.road(..., tex='cobble')` cobbles a street.
+  - `T.weather()` runs on every shot. It gives each surface a slow tonal variation laid out in world space,
+    plus a fine grain. `S.keep_surfaces = True` opts a shot out. The corner shading (`ao=True`) is off,
+    because it made frames about 60% slower.
+- **Backgrounds that are alive (Blender 2.5D, round 3, Dec 2026)** — the owner: "don't make the background
+  boring and flat". Every outdoor shot gets something to look at behind the actors (`blender/vista3d.py`,
+  `import vista3d as V` or `W.V`):
+  - `V.skyline(center, arc, radius, era)` builds a 3D city all round the set. The eras are `1830s`,
+    `1890s`, `1920s`, `1940s`, `1970s`, `modern` and `village`. Each one brings its own buildings:
+    - brick rowhouses with chimneys and white steeples;
+    - water towers;
+    - art-deco towers with setbacks and spires;
+    - neon blade signs and rooftop billboards;
+    - glass towers with blinking aviation lights;
+    - domes and factory stacks with smoke.
+
+    One shader paints every window (no window geometry), so a whole city costs a few meshes. By day the
+    glass is dark. At dusk about half the windows light up warm (a few TV-blue), and most of them at night.
+    The lights are added after the haze, so a far city still sparkles. Other options: `snow=True` gives
+    white roofs, `keep(x, y)` leaves a street or a hill clear, and `tall` scales the towers. Puffy clouds
+    that would hang in front of the roofs (any tower within 90 m) are lifted over them (`V.lift_clouds`).
+    Start a city close behind the set (`radius=(28, …)` with a `keep` that spares the street). A ring that
+    starts far out leaves a bare lawn between the shops and the towers, and the town looks like a toy in a
+    field. Village churches are a modest tower in front of a long nave. City steeples stay tall. Every
+    belfry has a dark opening and a clock facing the town, and the opening glows at night.
+  - When a shot looks straight at a long building, only what rises over its roof shows. Plant big old
+    trees (`K.tree(s≈2–3)`, two dark spruces at the ends) 10–16 m behind it, so their crowns break the
+    roofline (Lego `hall_grove`). By night they become silhouettes against the moon.
+  - `V.homes(spots, style)` dots little houses over the hills. The styles are `spanish`, `colonial`,
+    `nordic` and `snowy`. The windows light at dusk, and the chimneys smoke on a cold night. Palms or trees
+    stand beside some of the houses.
+  - `V.aircraft(kind, a, b, period)` flies a `biplane`, `blimp`, `airliner` (with a contrail), `helicopter`
+    or `balloon` across the sky. `V.life(kind, era=…)` picks birds plus one machine that fits the era.
+  - `V.city_lights(area)` is a city seen from high above: a street grid by day, the carpet of lights at
+    night. Use it only for far, elevated views.
+  - The shared sets already use them:
+    - `W.snow_street(town='1890s')` puts the snowy town behind the street.
+    - `W.village(town=True)` and `W.village_round(...)` add colonial houses over the fields, the church
+      past the end of the street, autumn woods (`W.AUTUMN`) and a balloon.
+    - `W.far(foliage=…)` colours the woods.
+  - The sky's sun glows: a wide warm halo round the sun, white by day and orange at sunset. Grass grounds
+    get darker clumps and drifts of wildflowers. A sky counts as `sunset` only when its horizon is really
+    warm (red more than 90 above blue), so the cream-horizon day skies keep their city windows dark.
+- **Living air (round 3):** `T.air()` runs on every shot (render.py). Dust motes drift in the lamp light
+  indoors, and specks of pollen float in the sun outdoors. It is off at night and in shots that already have
+  snow, rain, confetti or motes. `S.keep_air = True` opts a shot out. On a street, use
+  `W.blowing_paper(T, S.t0, S.t1, a, b, head='…')` for a loose newspaper page tumbling past in the wind.
+- **More acting (round 3):**
+  - A `jump` is full squash and stretch: a wide crouch, stretched tall going up and coming down, a flat squash
+    on landing, then a settle.
+  - Characters who share a shot glance at the nearest one for a beat, then look back at the camera, again
+    and again (`Actor._eye_contact`). While a character talks, it looks at us.
+  - `a.gaze(t, v)` sets the eyes by hand: 0 = at the camera, +1.5 = the way the character faces, −1.5 = back.
+    Hand-set gaze keys turn the automatic glances off.
+- **Cartoon effects on the cut-outs:** `a.react(t, 'sweat' | 'steam' | 'speed' | 'zzz' | 'shock' | 'idea' |
+  'hearts' | 'anger')`:
+  - sweat: drops fly off
+  - steam: a red face and puffs
+  - speed: motion lines and dust behind
+  - zzz: floating Zs
+  - shock: lines burst round the head
+  - idea: a light bulb pops up
+  - hearts
+  - anger: a red vein mark
+
+  Use them on the emotional beats.
 - **Sfx:** one on most cuts:
   - boing, pop, squeak, zip, honk, slideup, slidedown for comedy
   - flop, buzzer, glass, crack for failures
@@ -129,6 +215,32 @@ from the start of **that shot**.
 
   Transitions add their own (pop → pop, boom → boom, smack → slam, circle → whoosh). Punch
   words add a light hit.
+
+- **A bigger camera, busy streets, time-lapses, real windows, depth (round 4, Dec 2026):**
+  - `cam.orbit(t0, t1, center, a1=…, start=LOOP_EYE, radius1=…, height1=…)` swings round the subject (the hero
+    arc). Start it from the loop eye on a hook so the opening frame still matches the last one.
+  - `cam.fly(t0, t1, [p0, p1, p2…], look=[q0, q1…])`: a drone flight along a smooth curve at an even speed;
+    the gaze travels along the look points (or looks ahead when there are none). Use it for "Boston.",
+    "Billund.", "Los Angeles." — in high over the roofs, banking down into the street.
+  - Cities are busy: `V.skyline` puts cars of the era (carriages before 1900, streetcars in the 1920s–40s,
+    buses later) and people on its nearer streets; their head and tail lights glow at night.
+    `V.street_traffic(a, b, …)` and `V.crowd(a, b, …)` do the same along one straight street or pavement;
+    pass `t=(S.t0, S.t1)` so nobody jumps back to the start of the street while the shot is on screen. The
+    walkers are simple 3D extras: keep them 4 m or more from the lens (close up they read as dark blocks).
+  - Time-lapse ("years later", "for 30 years", "it never comes down"): call `T.live_lights()` before the
+    cities and houses are built and set `S.timelapse = dict(t0=…, t1=…)`. The sun sinks and swings (the
+    shadows sweep), the sky turns to dusk, the clouds blush and race, and the windows switch on one by one.
+  - A real window: `W.real_window(loc, w, h, yaw, view='snowtown' | 'oldtown', snow=…, era=…)` cuts a hole
+    through the wall and builds the street outside — houses across it with lit windows, a cross street to
+    the town beyond, a lamp, people, carriages or cars, falling snow.
+  - Depth in the foreground: `W.edge_dressing(T, cam, t, 'leaves' | 'post' | 'lamp' | 'grass', side=±1)`
+    puts something out of focus at the edge of the frame, close to the lens, so it slides past as the camera
+    moves. One per shot at most, and only where the camera moves. On a drone flight add `tree=3` to leaves so
+    they hang from a real tree outside the frame; never put leaves on a descent down the middle of a road
+    (whatever ends at the frame edge floats through the middle on the way down — let the palms or lamps there
+    give the depth).
+  - Wet ground after rain or at a night gala: `T.wet(material)` — dark, mirror-smooth puddles that the lamps,
+    windows and neon shine out of.
 
 ## Remaking an older short in this style
 

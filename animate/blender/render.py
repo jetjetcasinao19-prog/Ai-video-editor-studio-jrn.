@@ -80,8 +80,10 @@ def sprites(dirp, meta, i, f0, f1, only, preview):
     sc.frame_set(f0)
 
 
-def shot(t0, build, trans='cut', sfx=None, samples=None):
-    return dict(t0=t0, build=build, trans=trans, sfx=sfx or [], samples=samples)
+def shot(t0, build, trans='cut', sfx=None, samples=None, look=None):
+    """look: the shot's grade in finish.py — {'tint': day|golden|sunset|night|interior|neutral, 'rays': (x, y) or False,
+    'bloom', 'rayk', 'vignette'}; left out, it is picked from the shot's own picture."""
+    return dict(t0=t0, build=build, trans=trans, sfx=sfx or [], samples=samples, look=look)
 
 
 def load(dirp):
@@ -135,7 +137,7 @@ def main(argv):
     for i, s in enumerate(shots):
         t1 = shots[i + 1]['t0'] if i + 1 < len(shots) else meta.get('until', meta['duration'])
         nxt = shots[i + 1]['trans'] if i + 1 < len(shots) else 'cut'
-        plan.append(dict(i=i, t0=s['t0'], t1=t1, trans=s['trans'], handle=TRANS_FRAMES.get(nxt, 0) if nxt == 'dissolve' else 0, sfx=s['sfx']))
+        plan.append(dict(i=i, t0=s['t0'], t1=t1, trans=s['trans'], handle=TRANS_FRAMES.get(nxt, 0) if nxt == 'dissolve' else 0, sfx=s['sfx'], look=s.get('look')))
     ranges = {}  # shot → frame ranges this machine renders (all of it when not split)
     if '--part' in argv:
         k, n = (int(x) for x in argv[argv.index('--part') + 1].split('/'))
@@ -166,7 +168,17 @@ def main(argv):
         if T.ACTORS:
             want = [T.F(x) for x in mine] if stills else ([f for a, b in todo for f in range(a, b + 1)] if p['i'] in ranges else None)
             sprites(dirp, meta, p['i'], f0, f1, want, preview)
+        inside = None
+        if not getattr(S, 'keep_light', False):
+            inside = T.direct_light()
+        if not getattr(S, 'keep_air', False):
+            T.air(inside, seed=p['i'] + 3)
+        if not getattr(S, 'keep_surfaces', False):
+            T.weather()
+        T.sky_finish()
         T.apply_haze()
+        if getattr(S, 'timelapse', None):  # round 4: the day races to dusk (after the light and haze passes)
+            T.timelapse(**S.timelapse)
         d = os.path.join(out, f's{p["i"]:02d}')
         os.makedirs(d, exist_ok=True)
         sc.render.filepath = os.path.join(d, '')

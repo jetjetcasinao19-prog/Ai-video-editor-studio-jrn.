@@ -739,6 +739,26 @@ test('toon: the zoom rhythm snaps in or out on caption beats, lands every cut zo
   assert.equal(typeof fd.frame, 'function');
 });
 
+test('2.5D sprites: a jump squashes and stretches, and the eyes follow gaze keys (round 3)', async () => {
+  const { drawActor, stateAt, UNITS } = await import('../blender/sprites.mjs');
+  const xf = (t) => stateAt({ who: {}, face: 1, reacts: [[0.3, 'jump', 1]] }, t, []).xf;
+  const crouch = xf(0.335), rise = xf(0.42), land = xf(0.92), after = xf(1.3);
+  assert.ok(crouch.sy < 0.9 && crouch.sx > 1.08, 'it crouches wide before take-off');
+  assert.ok(rise.sy > 1.06 && rise.sx < 0.96 && rise.lift > 20, 'it stretches tall on the way up');
+  assert.ok(land.sy < 0.9 && land.sx > 1.08 && land.lift < 1e-6, 'it squashes flat when it lands');
+  assert.ok(Math.abs(after.sy - 1) < 1e-9 && Math.abs(after.sx - 1) < 1e-9, 'then it settles back to its shape');
+  const eyes = (g) => {
+    const c = createCanvas(UNITS.w, UNITS.h), ctx = c.getContext('2d');
+    drawActor(ctx, { who: {}, face: 1, gazes: [[0, g]] }, 0.5, [], 1);
+    return ctx.getImageData(0, 0, UNITS.w, UNITS.h).data;
+  };
+  const a = eyes(0), b = eyes(1.5);
+  let diff = 0; for (let i = 0; i < a.length; i += 4) diff += Math.abs(a[i] - b[i]) > 60;
+  assert.ok(diff > 20, 'a gaze key moves the eyes');
+  assert.equal(stateAt({ who: {}, gazes: [[0, 0], [1, 1.5]] }, 0.5, []).fig.gaze ?? 0, 0, 'before a key the eyes stay put');
+  assert.ok(stateAt({ who: {}, gazes: [[0, 0], [1, 1.5]] }, 1.2, []).fig.gaze > 1.4, 'after a key they have moved');
+});
+
 test('sound effects: a name lib/audio.py cannot make is caught before rendering', () => {
   const kinds = sfxKinds();
   for (const k of ['boing', 'pop', 'whoosh', 'slideup', 'slidedown', 'taps1', 'rain', 'drone']) assert.ok(kinds.has(k), k);
@@ -747,4 +767,22 @@ test('sound effects: a name lib/audio.py cannot make is caught before rendering'
   assert.equal(bad.length, 2);
   assert.match(bad[0], /"crash"/);
   assert.match(bad[1], /"hammer"/);
+});
+
+test('2.5D sprites: the cartoon effects (sweat, steam, speed lines, Zs, shock, idea, hearts, anger) draw round the figure and fade out', async () => {
+  const { drawActor, FX, UNITS } = await import('../blender/sprites.mjs');
+  const ink = (kind, t) => {
+    const c = createCanvas(UNITS.w, UNITS.h), ctx = c.getContext('2d');
+    drawActor(ctx, { who: {}, face: 1, reacts: kind ? [[0, kind, 1]] : [] }, t, [], 1);
+    const d = ctx.getImageData(0, 0, UNITS.w, UNITS.h).data;
+    let n = 0; for (let i = 3; i < d.length; i += 4) n += d[i] > 40;
+    return n;
+  };
+  const bare = ink(null, 0.4);
+  assert.deepEqual(Object.keys(FX).sort(), ['anger', 'hearts', 'idea', 'shock', 'speed', 'steam', 'sweat', 'zzz']);
+  for (const k of Object.keys(FX)) {
+    const t = k === 'zzz' ? 1.1 : k === 'shock' ? 0.2 : 0.4;
+    assert.ok(ink(k, t) > bare + 150, `${k} draws something`);
+    assert.ok(Math.abs(ink(k, FX[k] + 0.05) - ink(null, FX[k] + 0.05)) < 5, `${k} is gone once it is over`);
+  }
 });
