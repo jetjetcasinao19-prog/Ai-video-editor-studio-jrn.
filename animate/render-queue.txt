@@ -1,5 +1,7 @@
-# run 13 (Hollywood Sign, Big Bang and OK 2.5D remakes; Post-it Notes again with its church stained glass)
+# run 14 (round-4 upgrade approved: drone fly-ins, busy streets, time-lapses, real windows, foreground depth)
 hollywood-sign-25d
 big-bang-25d
 post-it-notes-25d
 ok-25d
+santa-25d
+lego-25d
