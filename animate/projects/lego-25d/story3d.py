@@ -91,12 +91,14 @@ def pop_out(T, ob, t, s=(1, 1, 1), dur=0.2):
 
 def show(T, ob, t0, t1=None, s=(1, 1, 1)):
     """Hidden (scale 0) until t0, shown until t1 (keys only at the switches: new keys are Bézier)."""
+    # whole frames (round 4 fix): t0 - 0.01 and t0 can round to the same frame, which left the switch-on key
+    # alone and the object showing from the start of the shot (three year plates fought in the same spot)
     if t0 > -0.5:
-        T.key(ob, 'scale', t0 - 0.01, (0.001, 0.001, 0.001))
-    T.key(ob, 'scale', t0, s)
+        T.keyf(ob, 'scale', T.F(t0) - 1, (0.001, 0.001, 0.001))
+    T.keyf(ob, 'scale', T.F(t0), s)
     if t1 is not None:
-        T.key(ob, 'scale', t1 - 0.01, s)
-        T.key(ob, 'scale', t1, (0.001, 0.001, 0.001))
+        T.keyf(ob, 'scale', T.F(t1) - 1, s)
+        T.keyf(ob, 'scale', T.F(t1), (0.001, 0.001, 0.001))
 
 
 def bounce(T, ob, t, s=1.0):
@@ -646,7 +648,10 @@ def s_hook(T, S):
     kid = T.Actor('kid', KID, at=(-0.8, 2.45, 0), h=1.25, face=1)
     kid.pose(S.t0, 'idle').mood(S.t0, 'happy').pose(at(S, 'with', 0.88), 'cheer').react(at(S, 'with', 0.88), 'jump')
     cam = T.Cam(lens=LOOP_LENS, fstop=2.4)
-    cam.key(S.t0, LOOP_EYE, LOOP_AT).key(S.t1, (0.3, 0.9, 0.55), (0.0, 1.7, 0.62), lens=28)
+    cam.key(S.t0, LOOP_EYE, LOOP_AT)  # round 4: the hero arc round the growing tower, from the loop frame
+    cam.orbit(S.t0, S.t1, LOOP_AT, a1=math.degrees(math.atan2(LOOP_EYE[1] - LOOP_AT[1], LOOP_EYE[0] - LOOP_AT[0])) + 24.0, start=LOOP_EYE,
+              radius1=1.0, height1=0.55)
+    cam.zoom(S.t0, LOOP_LENS).zoom(S.t1, 28)
     cam.focus(S.t0, (TOWER[0], TOWER[1], 0.5))
 
 
@@ -723,8 +728,13 @@ def s_billund(T, S):
     for i, (x, y) in enumerate(((-0.9, 5.0), (1.0, 7.5))):
         a = T.Actor(f'villager{i}', FOLK(i + 1), at=(x, y, 0), h=1.95, face=1 if x < 0 else -1)
         a.pose(S.t0, 'wave').mood(S.t0, 'happy').react(td + i * 0.1, 'jump')
+    for sx in (-1, 1):  # round 4: villagers out on the street
+        W.V.crowd((sx * 1.7, 4.5, 0.0), (sx * 1.7, 24.0, 0.0), n=5, era='1920s', width=0.6, seed=21 + sx, name='bilwalk', t=(S.t0, S.t1))
     cam = T.Cam(lens=24, fstop=4)
-    cam.key(S.t0, (0.5, -2.2, 1.5), (0.0, 10.0, 2.4)).key(S.t1, (0.3, 0.4, 1.65), (0.0, 12.0, 2.6))
+    # round 4: a drone flight — down out of the sky over the step-gabled roofs, into the street
+    cam.key(S.t0, (-7.0, -16.0, 18.0), (0, 26, 0.0))
+    cam.fly(S.t0, S.t1, [(-7.0, -16.0, 18.0), (-1.6, -6.0, 6.2), (0.3, 0.4, 1.65)], look=[(0, 26, 0.0), (0, 14, 2.0), (0.0, 12.0, 2.6)])
+    W.edge_dressing(T, cam, S.t1, 'leaves', side=1, dist=1.3, seed=7, tree=2.5)
     cam.focus(S.t0, (1.9, 1.2, 2.2)).focus(S.t1, (0, 6, 2))
 
 

@@ -308,6 +308,10 @@ def post_office(T, S, seed=2, letters=True, press=True, desk=True, t_press=None,
     T.picture('masthead', paint2d.sign('BOSTON MORNING POST', 1600, 300, bg=(30, 30, 34), fg=(240, 214, 150), border=(200, 160, 70)), 3.3, 0.62,
               loc=(-1.75, 5.86, 2.8), thick=0.02)
     K.window((-3.88, 1.0, 1.8), 1.6, 1.4, 'city', yaw=math.radians(90), seed=seed + 2, emit=1.1)
+    # round 4: a real window in the back wall, under the masthead — Boston's snowy street outside, people and
+    # sleighs going by, the town beyond (the hook and the loop frame look straight at it)
+    W.real_window((-2.25, 5.9, 1.45), w=1.1, h=1.2, view='oldtown', snow=True, era='1830s', t=(S.t0 - 0.5, S.t1 + 0.5),
+                  seed=seed + 2, gap=11.0)
     T.lamp((-3.3, 1.0, 1.9), 110, (236, 240, 255), 1.4, kind='AREA')
     K.wall_clock((1.75, 5.86, 2.75))
     K.calendar(CAL_AT, 'MARCH', '', year='1839')
@@ -526,7 +530,9 @@ def s_hook(T, S):
     e = editor(T)
     e.pose(S.t0, 'present').mood(S.t0, 'smug').react(0.08, 'pop')
     cam = T.Cam(lens=LOOP_LENS, fstop=2.8)
-    cam.key(S.t0, LOOP_EYE, LOOP_AT).key(S.t1, (-1.15, -0.95, 1.5), (-0.05, 4.0, 1.6))
+    cam.key(S.t0, LOOP_EYE, LOOP_AT)  # round 4: the hero arc round the editor and his OK, from the loop frame
+    cam.orbit(S.t0, S.t1, LOOP_AT, a1=math.degrees(math.atan2(LOOP_EYE[1] - LOOP_AT[1], LOOP_EYE[0] - LOOP_AT[0])) + 13.0, start=LOOP_EYE,
+              radius1=5.0, height1=1.5)
     cam.focus(S.t0, (ED_AT[0], ED_AT[1], 1.7))
 
 
@@ -578,8 +584,10 @@ def s_boston(T, S):
         a = T.Actor(f'walker{i}', FOLK(i * 3), at=(x, y, 0), h=1.95)
         a.walk(S.t0, S.t1 + 0.4, [(x, y), (x, y + dy)])
     cam = T.Cam(lens=22, fstop=8, dof=False)
-    cam.key(S.t0, (2.0, -8.0, 11.0), (0, 22, 1.0)).key(at(S, 'Boston.', S.t0 + 1.1), (2.2, -3.6, 4.2), (1.2, 10, 2.0))
-    cam.key(S.t1, (2.3, -2.4, 2.4), (2.4, 6.0, 1.9))
+    # round 4: a real drone flight — in high over the snowy roofs, banking down into the street
+    cam.key(S.t0, (-7.0, -17.0, 19.0), (0, 30, 0.0))
+    cam.fly(S.t0, S.t1, [(-7.0, -17.0, 19.0), (-1.0, -8.0, 9.5), (2.2, -3.6, 4.2), (2.3, -2.4, 2.4)],
+            look=[(0, 30, 0.0), (0.6, 22, 1.0), (1.2, 10, 2.0), (2.4, 6.0, 1.9)])
 
 
 def s_papers(T, S):
@@ -877,6 +885,7 @@ def s_loses(T, S):
     """Van Buren loses, — the same street at dusk in the rain: he stands alone with his face in his hand, his soaked
     OLD KINDERHOOK banner sagging off its pole."""
     W.village(T, seed=8, length=34, evening=True)
+    T.wet('dirtroad', amount=0.8, scale=0.45)  # round 4: the rain has pooled in the ruts — the dusk sky and lamps shine in the puddles
     tl = at(S, 'loses,', S.t0 + 0.5)
     v = T.Actor('van', VAN, at=(0.2, 7.0, 0), face=-1, h=2.0)
     v.pose(S.t0, 'idle').mood(S.t0, 'worried').pose(tl, 'facepalm').mood(tl, 'sad').react(tl, 'flinch').react(S.t0 + 0.2, 'sweat')

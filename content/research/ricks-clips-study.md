@@ -255,6 +255,11 @@ their pictures:
   clouds float above the tallest roofs, village churches stay village-sized, and when a shot looks straight
   at a long building, big trees break its roofline. Background objects only count if they rise into the
   part of the frame the camera actually sees.
+- Movement (round 4): the camera does what a drone and a crane would do — it flies in over the roofs and
+  banks down into the street, and on the hook it swings round the subject. The streets are busy with
+  people and the cars or carriages of the year. Time passing is shown as a time-lapse (the sun sweeps the
+  shadows round, the clouds race, the windows come on). Windows look out onto the real street, and
+  something close to the lens (a branch, a post) slides past to show depth.
 
 ## Sources
 

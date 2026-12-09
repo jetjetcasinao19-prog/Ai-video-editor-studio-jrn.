@@ -216,6 +216,27 @@ from the start of **that shot**.
   Transitions add their own (pop → pop, boom → boom, smack → slam, circle → whoosh). Punch
   words add a light hit.
 
+- **A bigger camera, busy streets, time-lapses, real windows, depth (round 4, Dec 2026):**
+  - `cam.orbit(t0, t1, center, a1=…, start=LOOP_EYE, radius1=…, height1=…)` swings round the subject (the hero
+    arc). Start it from the loop eye on a hook so the opening frame still matches the last one.
+  - `cam.fly(t0, t1, [p0, p1, p2…], look=[q0, q1…])`: a drone flight along a smooth curve at an even speed;
+    the gaze travels along the look points (or looks ahead when there are none). Use it for "Boston.",
+    "Billund.", "Los Angeles." — in high over the roofs, banking down into the street.
+  - Cities are busy: `V.skyline` puts cars of the era (carriages before 1900, streetcars in the 1920s–40s,
+    buses later) and people on its nearer streets; their head and tail lights glow at night.
+    `V.street_traffic(a, b, …)` and `V.crowd(a, b, …)` do the same along one straight street or pavement.
+  - Time-lapse ("years later", "for 30 years", "it never comes down"): call `T.live_lights()` before the
+    cities and houses are built and set `S.timelapse = dict(t0=…, t1=…)`. The sun sinks and swings (the
+    shadows sweep), the sky turns to dusk, the clouds blush and race, and the windows switch on one by one.
+  - A real window: `W.real_window(loc, w, h, yaw, view='snowtown' | 'oldtown', snow=…, era=…)` cuts a hole
+    through the wall and builds the street outside — houses across it with lit windows, a cross street to
+    the town beyond, a lamp, people, carriages or cars, falling snow.
+  - Depth in the foreground: `W.edge_dressing(T, cam, t, 'leaves' | 'post' | 'lamp' | 'grass', side=±1)`
+    puts something out of focus at the edge of the frame, close to the lens, so it slides past as the camera
+    moves. One per shot at most, and only where the camera moves.
+  - Wet ground after rain or at a night gala: `T.wet(material)` — dark, mirror-smooth puddles that the lamps,
+    windows and neon shine out of.
+
 ## Remaking an older short in this style
 
 Keep its voice (if 30–59 s), copy `words.json`, write a new storyboard with the same scene

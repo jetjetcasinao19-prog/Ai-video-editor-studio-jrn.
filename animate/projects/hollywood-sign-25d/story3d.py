@@ -85,7 +85,7 @@ def at(S, word, fb=None):
     return t if t is not None else (S.t0 + 0.3 if fb is None else fb)
 
 
-def sky(T, kind='day', seed=3):
+def sky(T, kind='day', seed=3, wind=0.0):
     if kind == 'grey':
         T.sky((150, 156, 168), (206, 200, 190), 0.85, backdrop='mountains')  # the San Gabriels behind the hills
         T.sun(30, -40, 1.8, (232, 232, 236))
@@ -95,7 +95,7 @@ def sky(T, kind='day', seed=3):
         W.day(T, night=True, backdrop='mountains')
         stars(T, seed=seed)
     else:
-        W.day(T, evening=(kind == 'dusk'), seed=seed, backdrop='mountains')
+        W.day(T, evening=(kind == 'dusk'), seed=seed, backdrop='mountains', wind=wind)
 
 
 def stars(T, n=420, seed=5):
@@ -159,12 +159,12 @@ def sky_life(T, S, era, kind, seed):
         W.V.aircraft('helicopter', (150, 90, 44), (-150, 110, 50), period=26.0, seed=seed, s=1.3)
 
 
-def mount_lee(T, S, kind='day', seed=3, houses=0, bushes=True, clear=(), era=None, life=True):
+def mount_lee(T, S, kind='day', seed=3, houses=0, bushes=True, clear=(), era=None, life=True, wind=0.0):
     """The hillside, the flats in front, the far ridges; houses = n Spanish bungalows on the lower slope; clear =
     [(x, y, r)] spots kept free of bushes and houses (where the camera stands). era (default from the shot's
     time): how built-up the hills around are and what flies over them."""
     era = era or era_of(S)
-    sky(T, kind, seed)
+    sky(T, kind, seed, wind)
     T.ground(500, (176, 164, 116), (146, 138, 94), tex='ground', scale=0.08, z=-0.06)
     m = T.paint('mtlee', (164, 146, 104), rough=0.95, tex='ground', color2=(112, 120, 74), scale=0.1)
     T.mesh('mtlee', K._grid(260, 150, 130, 75, hz, off=(0, 65, -0.04), tri=True), m)
@@ -452,7 +452,14 @@ def s_hook(T, S):
     for dt, a in ((-0.25, 0.0), (0.0, -0.2), (0.18, 0.08), (0.36, -0.03), (0.52, 0.0)):
         T.key(H, 'rotation_euler', td + dt, (a, 0, 0))
     cam = T.Cam(lens=LOOP_LENS, fstop=8)
-    cam.key(S.t0, LOOP_EYE, LOOP_AT).key(S.t1, (-19.5, 8.2, hz(-19.5, 8.2) + 1.5), (-3.0, SIGN_Y, 10.6), roll=-3)
+    # round 4: the hero arc — from the loop frame the camera swings low round the letters, which tower up
+    cam.key(S.t0, LOOP_EYE, LOOP_AT, roll=0)
+    a0 = math.degrees(math.atan2(LOOP_EYE[1] - LOOP_AT[1], LOOP_EYE[0] - LOOP_AT[0]))
+    r0 = math.hypot(LOOP_EYE[0] - LOOP_AT[0], LOOP_EYE[1] - LOOP_AT[1])
+    a1 = a0 + 16.0
+    ex, ey = LOOP_AT[0] + r0 * 0.9 * math.cos(math.radians(a1)), LOOP_AT[1] + r0 * 0.9 * math.sin(math.radians(a1))
+    cam.orbit(S.t0, S.t1, LOOP_AT, a1=a1, start=LOOP_EYE, radius1=r0 * 0.9, height1=hz(ex, ey) + 1.3)
+    T.key(cam.ob, 'rotation_euler', S.t1, (0, 0, math.radians(-3)))
     cam.focus(S.t0, (lx(L, 0), SIGN_Y, 9.0))
 
 
@@ -502,6 +509,9 @@ def s_la(T, S):
     W.day(T, seed=5)
     W.street(T, signs=('HOTEL', 'DINER', 'BANK', 'CINEMA', 'DRUGS', 'GROCER', 'THEATER', 'TAILOR'), seed=5, length=110)
     downtown(T, seed=5, near=(28, 230), arc=(-80, 80), keep=lambda x, y: not (abs(x) < 19 and y < 114))  # the city all round the boulevard, low blocks filling the lots behind the shops
+    for a in ((80, 168), (-168, -80)):  # round 4: the drone sees the lots beside the near end too — no bare grass
+        W.V.skyline(center=(0, 40), arc=a, radius=(30, 96), era='1920s', seed=5 + a[0], downtown=0, name='lalots',
+                    keep=lambda x, y: not (abs(x) < 19 and y < 114))
     W.V.aircraft('biplane', (-120, 150, 34), (120, 130, 40), period=14.0, t0=S.t0 - 5.0, seed=5, s=1.2)
     K.flock((-40, 60, 22), (40, 50, 24), n=5, period=8.0, s=2.4, seed=5)
     for y in range(0, 100, 9):
@@ -512,8 +522,13 @@ def s_la(T, S):
     for x0, y0, y1, col in ((-1.6, -6, 30, (40, 70, 110)), (1.6, 40, 8, (160, 40, 36)), (-1.6, 10, 46, (230, 200, 90))):
         c = K.car((x0, y0, 0), color=col, yaw=math.radians(90 if y1 > y0 else -90))
         K.drive(c, S.t0, S.t1, (x0, y0, 0), (x0, y1, 0))
+    for sx in (-1, 1):  # round 4: people on both sidewalks
+        W.V.crowd((sx * 4.9, 4.0, 0.15), (sx * 4.9, 70, 0.15), n=16, era='1920s', width=1.2, seed=11 + sx, name='lawalk', t=(S.t0, S.t1))
     cam = T.Cam(lens=22, fstop=8)
-    cam.key(S.t0, (0.0, -10.0, 17.0), (0, 40, 2.0)).key(S.t1, (0.6, 1.0, 4.2), (0, 30, 4.4))
+    # round 4: a real drone sweep — from high over the city it banks down onto the boulevard
+    cam.key(S.t0, (-16.0, -30.0, 36.0), (0, 70, 0.0))
+    cam.fly(S.t0, S.t1, [(-16.0, -30.0, 36.0), (-5.0, -13.0, 17.0), (0.6, 1.0, 4.2)], look=[(0, 70, 0.0), (0, 44, 1.5), (0, 30, 4.4)])
+    # (no edge leaves here: on a descent down the middle of the road they float through the frame; the palms give the depth)
 
 
 def s_dev(T, S):
@@ -631,12 +646,14 @@ def s_night(T, S):
 def s_never(T, S):
     """But it never comes down. — the TEMPORARY sign: its calendar flips 1924, 1925, 1927, 1931…; the workman who
     came to take the letters down shrugs and sits."""
+    T.live_lights()  # round 4: a time-lapse — the years race by, day sinks to dusk, the windows below come on
     L = sign(T, 'new23')
     x = lx(L, 2)
-    mount_lee(T, S, houses=8, seed=4, clear=[(x - 1.6, 6.6, 3.5)])
+    mount_lee(T, S, houses=8, seed=4, clear=[(x - 1.6, 6.6, 3.5)], wind=3.0)
     p = on(x - 1.6, 9.4)
     stake_sign(T, 'TEMPORARY AD', p, w=2.2, h=1.0, sub='UP FOR 18 MONTHS')
     tn = at(S, 'never', S.t0 + 0.35)
+    S.timelapse = dict(t0=tn, t1=S.t1 + 0.1, sweep=75.0, low=3.0, dusk=0.95, race=60.0)
     pg = dict(bg=(250, 248, 240), fg=(30, 30, 35), border=(200, 40, 35), font='sign')
     yrs = ['1924', '1925', '1927', '1931', '1936', '1940', '1947']
     cx, cy, cz = p[0] + 1.5, p[1] - 0.05, p[2]
@@ -760,7 +777,8 @@ def s_stars(T, S):
     and a man in a tuxedo step out and wave; flashbulbs pop."""
     W.day(T, night=True)
     stars(T)
-    T.ground(300, (60, 64, 60), (40, 44, 40), tex='ground', scale=0.15, z=-0.02)
+    gr = T.ground(300, (60, 64, 60), (40, 44, 40), tex='ground', scale=0.15, z=-0.02)
+    T.wet(gr.data.materials[0], amount=0.7, scale=0.28)  # round 4: it has just rained — the lights shine back out of the puddles
     K.building((0, 9.0, 0), w=14, d=8, h=6.0, wall=(236, 226, 206), trim=(60, 50, 40), roof=(80, 70, 60), windows=4, walls='plain', signs=0, glow=True, seed=3)
     # 1978 Hollywood at night behind the gala: lit office blocks, neon, a tower or two with blinking red lights
     W.V.skyline(center=(0, -6), arc=(-55, 55), radius=(34, 190), era='1970s', seed=7, tall=0.7, name='nightcity')

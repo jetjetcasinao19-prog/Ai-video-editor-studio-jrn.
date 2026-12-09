@@ -97,12 +97,14 @@ def pop_in(T, ob, t, s=(1, 1, 1), dur=0.22):
 def show(T, ob, t0, t1=None, s=(1, 1, 1)):
     """Hidden (scale 0) until t0, shown until t1. Only keys right at the switches: a key long before t0 would ramp
     the scale up over the whole shot (new keys are Bézier in background Blender)."""
+    # whole frames (round 4 fix): t0 - 0.01 and t0 can round to the same frame, which left the switch-on key
+    # alone and the object showing from the start of the shot (three year plates fought in the same spot)
     if t0 > -0.5:
-        T.key(ob, 'scale', t0 - 0.01, (0.001, 0.001, 0.001))
-    T.key(ob, 'scale', t0, s)
+        T.keyf(ob, 'scale', T.F(t0) - 1, (0.001, 0.001, 0.001))
+    T.keyf(ob, 'scale', T.F(t0), s)
     if t1 is not None:
-        T.key(ob, 'scale', t1 - 0.01, s)
-        T.key(ob, 'scale', t1, (0.001, 0.001, 0.001))
+        T.keyf(ob, 'scale', T.F(t1) - 1, s)
+        T.keyf(ob, 'scale', T.F(t1), (0.001, 0.001, 0.001))
 
 
 def hide(ob):
@@ -509,7 +511,8 @@ def parlour(T, S, seed=1, poster=True, fire=True):
     W.soft_light(T, 4.9, 3.2, warm=(255, 196, 140), fill=0.72)
     fireplace(T, FIRE_X, fire=fire)
     xmas_tree(T, TREE_AT, s=1.05, seed=seed)
-    W.snow_window((-0.75, 4.88, 1.75), w=1.15, h=1.8, dusk=True, seed=seed + 2)
+    # round 4: a real window — the snowy 1930s street, the houses across it, the town and its traffic beyond
+    W.real_window((-0.75, 4.9, 1.75), w=1.15, h=1.8, view='snowtown', era='1920s', t=(S.t0 - 0.5, S.t1 + 0.5), seed=seed + 2)
     W.armchair((3.25, 2.5, 0), yaw=math.radians(-40), color=(150, 40, 40))
     K.rug((0.4, 2.4, 0), 3.8, 2.4, seed=seed + 3)
     W.floor_lamp((-1.75, 4.45, 0), on=True)
@@ -705,9 +708,9 @@ def art_studio(T, S, seed=7, canvas=None, warm=True):
     return easel(T, (-0.5, 2.5, 0), canvas, name='easel')
 
 
-def road(T, seed=4, near=True):
+def road(T, seed=4, near=True, wind=0.0):
     """A sunny country road along X at y = 0: rail fences, maples, the woods beyond (December: bare-ish and frosty)."""
-    W.day(T, seed=seed, backdrop='hills')
+    W.day(T, seed=seed, backdrop='hills', wind=wind)
     K.hills(600, 60, 20, 0.012, (200, 210, 190), (160, 176, 150), center=(0, 20), seed=seed)
     T.ground(300, (200, 208, 190), (176, 188, 166), tex='ground', scale=0.15, z=-0.02)
     W.far(T, seed, False, town_yaw=None, woods=140, foliage=((128, 104, 80), (150, 118, 84), (70, 100, 70), (110, 96, 84)))
@@ -799,7 +802,10 @@ def s_hook(T, S):
     s = santa_here(T, S)
     s.mood(tr - 0.1, 'mischief').react(tr, 'pop')
     cam = T.Cam(lens=LOOP_LENS, fstop=2.8)
-    cam.key(S.t0, LOOP_EYE, LOOP_AT).key(S.t1, (-0.3, 0.3, 1.58), (0.4, 3.6, 1.55), lens=32)
+    # round 4: the hero arc — from the loop frame the camera swings round Santa and pushes in on "red?"
+    cam.key(S.t0, LOOP_EYE, LOOP_AT)
+    cam.orbit(S.t0, S.t1, LOOP_AT, a1=-80.0, start=LOOP_EYE, radius1=4.5, height1=1.58)
+    cam.zoom(S.t0, LOOP_LENS).zoom(S.t1, 32)
     cam.focus(S.t0, (SANTA_AT[0], SANTA_AT[1], 1.6))
 
 
@@ -913,7 +919,9 @@ def s_reindeer(T, S):
     base, _ = gilded(T, '8', (4.2, 18.0, 6.4), h=3.0, depth=0.5, name='eight', glow=1.6)
     pop_in(T, base, te, dur=0.25)
     cam = T.Cam(lens=28, fstop=8)
-    cam.key(S.t0, (-3.2, -2.2, 1.4), (-4.5, 11.0, 5.4)).key(S.t1, (0.6, -2.4, 1.5), (3.0, 11.0, 6.8))
+    # round 4: a drone rise — from the street up over the snowy roofs, the gaze riding with the team
+    cam.key(S.t0, (-3.2, -2.2, 1.4), (-4.5, 11.0, 5.4))
+    cam.fly(S.t0, S.t1, [(-3.2, -2.2, 1.4), (-1.3, -1.5, 2.7), (0.5, -1.1, 3.9)], look=[(-4.5, 11.0, 5.0), (-0.6, 11.0, 5.8), (3.0, 11.0, 6.8)])
 
 
 def s_1860s(T, S):
@@ -1051,6 +1059,7 @@ def s_1931(T, S):
     cam = T.Cam(lens=24, fstop=3.2)
     cam.key(S.t0, (1.8, 0.4, 0.9), (0.4, 9.0, 1.8)).key(S.t1, (1.6, 1.4, 1.0), (0.4, 9.0, 1.7))
     cam.focus(S.t0, (0.6, 8.5, 1.2))
+    W.edge_dressing(T, cam, S.t0, 'lamp', side=1, dist=2.0, seed=3)  # round 4: depth — a lamp-post slides past the lens
     shake_at(T, cam, ty)
 
 
@@ -1115,8 +1124,11 @@ def s_board(T, S):
 
 def s_runs30(T, S):
     """…runs for over 30 years, — the same billboard from down by the road: cars go by, one era after another, while
-    the plate under the board counts the years from 1931 to 1964."""
-    road(T, near=False)
+    the plate under the board counts the years from 1931 to 1964. Round 4: a time-lapse — the sun swings low,
+    the shadows sweep, the clouds race and the farm windows switch on one by one as the decades go by."""
+    T.live_lights()
+    road(T, near=False, wind=3.0)
+    S.timelapse = dict(t0=S.t0 + 0.05, t1=S.t1 + 0.1, sweep=80.0, low=3.0, dusk=1.0, race=60.0)
     K.billboard(BOARD_AT, billboard_img(T), w=7.0, h=3.5)
     for sx in (-0.6, 0.6):
         T.prop('yrpost', T._box((0.1, 0.1, 1.3), off=(0, 0, 0.65)), (110, 80, 55), loc=(3.1 + sx, 2.05, 0), ol=0.006, tex='wood')

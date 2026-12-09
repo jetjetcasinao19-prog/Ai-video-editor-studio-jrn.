@@ -27,20 +27,21 @@ import vista3d as V  # noqa: E402  (the far backgrounds: cities, homes on the hi
 # light, sky, horizon
 # ---------------------------------------------------------------------------
 
-def day(T, evening=False, seed=3, clouds=True, night=False, backdrop=None):
+def day(T, evening=False, seed=3, clouds=True, night=False, backdrop=None, wind=0.0):
     """Sky, sun, puffy clouds and the distance haze that layers the far hills. backdrop: a painted panorama
-    in the sky behind everything (toon3d.sky: 'mountains', 'city', 'sea', 'hills')."""
+    in the sky behind everything (toon3d.sky: 'mountains', 'city', 'sea', 'hills'). wind: the painted clouds
+    drift (and race in a time-lapse, T.timelapse)."""
     if night:
-        T.sky((18, 24, 52), (60, 60, 96), 0.35, backdrop=backdrop)
+        T.sky((18, 24, 52), (60, 60, 96), 0.35, backdrop=backdrop, wind=wind)
         T.sun(30, -50, 0.5, (150, 170, 255), angle=1)
     elif evening:
-        T.sky((95, 120, 190), (255, 180, 120), 0.9, backdrop=backdrop)
+        T.sky((95, 120, 190), (255, 180, 120), 0.9, backdrop=backdrop, wind=wind)
         T.sun(14, -55, 3.4, (255, 190, 130), angle=3)
         if clouds:
             T.clouds(22, seed, color=(255, 214, 196), glow=0.55, radius=(60, 150), z=(16, 46), size=(9, 18), shade=(196, 150, 170))
             T.clouds(16, seed + 50, color=(255, 226, 212), glow=0.5, radius=(55, 120), z=(40, 90), size=(9, 20), shade=(200, 160, 180))
     else:
-        T.sky((105, 160, 230), (250, 222, 180), 1.0, backdrop=backdrop)
+        T.sky((105, 160, 230), (250, 222, 180), 1.0, backdrop=backdrop, wind=wind)
         T.sun(42, -38, 4.2, (255, 238, 210))
         if clouds:
             T.clouds(24, seed, color=(255, 255, 252), glow=0.45, radius=(60, 150), z=(16, 46), size=(9, 18), shade=(196, 212, 236))
@@ -3416,6 +3417,202 @@ def snow_window(loc, w=1.3, h=2.2, yaw=0.0, seed=1, frame=(236, 232, 220), emit=
         T.mesh('swbar', T._box((sx, 0.08, sz), off=(ox, -0.04, oz)), fm, parent=root, smooth=False)
     T.prop('swarch', T._cyl(w / 2 + 0.1, 0.08, 24, axis='Y', off=(0, -0.04, h / 2 + 0.06)), frame, parent=root, ol=0.004, mat=fm)
     T.prop('swsill', T._box((w + 0.4, 0.24, 0.07), off=(0, -0.12, -h / 2 - 0.13)), frame, parent=root, ol=0.004, mat=fm)
+    return root
+
+
+def _cut_hole(cutter, keep=('room', 'wains', 'back', 'side', 'wall', 'wpanel', 'wrail', 'paper')):
+    """Boolean the cutter box out of every wall-like mesh it overlaps (walls, wainscot, rails), first in each
+    one's modifier stack; the cutter itself never renders."""
+    bpy.context.view_layer.update()
+    cw = [cutter.matrix_world @ Vector(c) for c in cutter.bound_box]
+    lo = Vector((min(v.x for v in cw), min(v.y for v in cw), min(v.z for v in cw)))
+    hi = Vector((max(v.x for v in cw), max(v.y for v in cw), max(v.z for v in cw)))
+    cutter.hide_render = True
+    cutter.display_type = 'WIRE'
+    for k in ('visible_camera', 'visible_shadow', 'visible_diffuse', 'visible_glossy', 'visible_transmission'):
+        setattr(cutter, k, False)
+    n = 0
+    for ob in list(bpy.data.objects):
+        if ob.type != 'MESH' or ob is cutter:
+            continue
+        if not (ob.name.startswith(keep) or (ob.parent is not None and ob.parent.name.startswith(('room', 'wains')))):
+            continue
+        ow = [ob.matrix_world @ Vector(c) for c in ob.bound_box]
+        if any(max(getattr(v, a) for v in ow) < getattr(lo, a) or min(getattr(v, a) for v in ow) > getattr(hi, a) for a in 'xyz'):
+            continue
+        md = ob.modifiers.new('hole', 'BOOLEAN')
+        md.operation = 'DIFFERENCE'
+        md.solver = 'EXACT'
+        md.object = cutter
+        if len(ob.modifiers) > 1:
+            ob.modifiers.move(len(ob.modifiers) - 1, 0)
+        n += 1
+    return n
+
+
+def real_window(loc, w=1.15, h=1.8, yaw=0.0, view='snowtown', seed=1, frame=(236, 232, 220), era='1920s', t=(0.0, 60.0),
+                wall=0.3, lights=None, street=True, gap=9.0, snow=None):
+    """A real window (round 4): a hole cut through the wall it sits in, with sash bars, a reveal, a sill, and the
+    actual 3D world outside instead of a painted picture — the street, the houses across it with their own
+    lit windows, the town beyond with its traffic, a street lamp, snow falling past (view='snowtown', a 1930s
+    winter night) or a busy old brick street by day (view='oldtown'). Faces -Y (into the room) unless yawed:
+    the outside is local +Y. wall = how thick the wall is (the reveal). t = the shot's time span (falling snow,
+    walkers). gap: the width of the cross street straight ahead. snow: a winter view (default: the night view
+    is snowy, the day view is not). Returns the window's root empty."""
+    rnd = random.Random(seed)
+    yr = math.radians(yaw) if abs(yaw) > 2 * math.pi else yaw
+    root = T._link(bpy.data.objects.new('rwindow', None))
+    root.location = loc
+    root.rotation_euler = (0, 0, yr)
+    cut = T.mesh('wincut', T._box((w, wall + 0.9, h)), None, loc=(0, (wall + 0.9) / 2 - 0.35, 0), parent=root, smooth=False)
+    _cut_hole(cut)
+    fm = shared('rwinfr', frame, rough=0.5)
+    for (sx, sz, ox, oz) in ((w + 0.24, 0.12, 0, h / 2 + 0.06), (w + 0.24, 0.12, 0, -h / 2 - 0.06),
+                             (0.12, h, -w / 2 - 0.06, 0), (0.12, h, w / 2 + 0.06, 0)):  # the casing round the hole
+        T.mesh('rwcase', T._box((sx, 0.06, sz), off=(ox, -0.05, oz)), fm, parent=root, smooth=False)
+    for (sx, sz, ox, oz) in ((w, 0.03, 0, h / 2), (w, 0.03, 0, -h / 2), (0.03, h, -w / 2, 0), (0.03, h, w / 2, 0)):  # the reveal
+        T.mesh('rwreveal', T._box((max(sx, 0.03), wall, max(sz, 0.03)), off=(ox, wall / 2 - 0.02, oz)), fm, parent=root, smooth=False)
+    sash = wall * 0.55
+    for (sx, sz, ox, oz) in ((0.045, h, 0, 0), (w, 0.045, 0, h / 6), (w, 0.045, 0, -h / 6), (w, 0.07, 0, 0.0)):
+        T.mesh('rwbar', T._box((sx, 0.05, sz), off=(ox, sash, oz)), fm, parent=root, smooth=False)
+    T.prop('rwsill', T._box((w + 0.42, 0.26, 0.06), off=(0, -0.1, -h / 2 - 0.1)), frame, parent=root, ol=0.004, mat=fm)
+    bpy.context.view_layer.update()
+    M = root.matrix_world.copy()
+
+    def P(lx, ly, lz=None):  # local (outside = +y) → world, on the ground unless lz is given
+        v = M @ Vector((lx, ly, 0.0))
+        return (v.x, v.y, V._ground_at(v.x, v.y) if lz is None else lz)
+
+    deg = math.degrees(yr)
+    gz = loc[2] - h / 2 - 0.95  # the floor the window stands over
+    night = view == 'snowtown'
+    snow = night if snow is None else snow
+    lights = (1.0 if night else 0.0) if lights is None else lights
+    if snow:
+        snowm = T.paint('rwsnow', (236, 240, 250), rough=0.9, tex='noise', color2=(214, 222, 240), scale=3)
+        road = T.paint('rwroad', (206, 212, 228), rough=0.8, tex='noise', color2=(150, 156, 172), scale=1.2)
+    else:
+        snowm = T.paint('rwyard', (150, 140, 118), rough=0.95, tex='noise', color2=(120, 112, 92), scale=3)
+        road = T.paint('rwcobble', (128, 118, 106), rough=0.7, tex='noise', color2=(92, 84, 76), scale=6)
+    T.mesh('rwground', T._plane(400, 400, off=(0, 200 + wall, 0)), snowm, loc=(loc[0], loc[1], gz - 0.02), rot=(0, 0, yr), smooth=False)
+    T.mesh('rwstreet', T._plane(400, 7.0, off=(0, wall + 9.0, 0.01)), road, loc=(loc[0], loc[1], gz - 0.02), rot=(0, 0, yr), smooth=False)
+    for sx in (-1, 1):  # tyre ruts in the snow / the kerbs
+        T.mesh('rwrut', T._plane(400, 0.35, off=(0, wall + 9.0 + sx * 1.6, 0.015)),
+               T.paint('rwrutm', (150, 156, 176) if snow else (100, 94, 86), rough=0.6), loc=(loc[0], loc[1], gz - 0.02), rot=(0, 0, yr), smooth=False)
+    # the houses across the street (their windows light at night), trees between them
+    # (a cross street opens straight ahead, so the window looks past the houses to the lit town and the sky)
+    spots = []
+    for sx in (-1, 1):
+        x = gap / 2 + 5.5 + rnd.uniform(0, 1.5)
+        while x < 40:
+            spots.append(P(sx * x, wall + 20.0 + rnd.uniform(-1, 2))[:2] + (deg + rnd.uniform(-4, 4),))
+            x += rnd.uniform(10.5, 13.0)
+    V.homes(spots, style='snowy' if snow else 'colonial', seed=seed + 4, lights=lights, name='rwhomes', smoke=snow, sink=0.3)
+    for k in range(5):  # trees down the cross street
+        lx = rnd.choice((-1, 1)) * rnd.uniform(gap / 2 - 1.0, gap / 2 + 1.5)
+        K.tree(P(lx, wall + rnd.uniform(26, 44)), s=rnd.uniform(1.1, 1.6), kind='pine', color=(50, 90, 70), seed=seed + 20 + k, snow=snow)
+    if street:
+        if night:
+            for lx, ly in ((0.9, wall + 13.6), (-gap / 2 - 1.0, wall + 30.0)):  # lamps on the far kerb and up the cross street
+                lp = P(lx, ly)
+                K.lamp_post(lp, h=3.8, color=(30, 34, 36), glow=True)
+                T.lamp((lp[0], lp[1], lp[2] + 3.9), 160, (255, 196, 120), 0.2)
+        V.crowd(P(-24, wall + 5.2), P(24, wall + 5.2), n=6 if night else 10, era=era, width=1.4, seed=seed + 6, name='rwwalk', t=t)
+        if not night:
+            V.crowd(P(-24, wall + 13.2), P(24, wall + 13.2), n=8, era=era, width=1.4, seed=seed + 7, name='rwwalk2', t=t)
+        V.street_traffic(P(-40, wall + 9.0), P(40, wall + 9.0), n=3 if night else 4, era=era, lights=lights, seed=seed + 8, name='rwcars', t=t)
+    V.skyline(center=(loc[0], loc[1]), arc=(deg - 42, deg + 42), radius=(48, 170), era=era if era in V.ERAS else '1920s',
+              seed=seed + 9, lights=lights, snow=snow, name='rwtown')
+    if snow:
+        snowfall(T, t[0], t[1], area=(P(-3, 0.6)[0] - 3, P(3, 0.6)[0] + 3, min(P(0, 0.6)[1], P(0, 9)[1]), max(P(0, 0.6)[1], P(0, 9)[1])),
+                          z=(gz, gz + 6.0), n=260, size=0.03, seed=seed + 3, speed=0.7)
+    if night:
+        T.lamp(P(0, wall + 10.0, gz + 16.0), 2600, (170, 196, 255), 30.0, kind='AREA')  # moonlight on the snow
+    return root
+
+
+LEAF_GREENS = [(58, 112, 52), (76, 132, 58), (44, 92, 46), (96, 146, 64), (66, 120, 70)]
+LEAF_AUTUMN = [(196, 92, 36), (214, 140, 44), (170, 60, 34), (230, 176, 70), (140, 96, 40)]
+
+
+def edge_dressing(T, cam, t, kind='leaves', side=-1, dist=1.3, seed=1, colors=None, up=0.0, snow=False, tree=0.0):
+    """Depth in the foreground (round 4): something close to the lens at the edge of the frame — a branch of
+    leaves hanging in from the top corner ('leaves'), a fence post with its rails ('post'), a lamp-post rising
+    out of the frame ('lamp'), tall grass along the bottom ('grass'). Placed where the camera is at t, `dist`
+    metres out, at the left (side=-1) or right (+1) edge, so it is out of focus and slides past as the camera
+    moves: the parallax that makes a set feel deep. up: lift it (fraction of the frame height). tree: for leaves on a
+    moving camera, hang them from a real tree standing this many metres outside the frame, so they never float."""
+    sc = bpy.context.scene
+    sc.frame_set(T.F(t))
+    bpy.context.view_layer.update()
+    m = cam.ob.matrix_world
+    R = m.to_3x3()
+    eye, fwd = m.translation.copy(), -(R @ Vector((0, 0, 1))).normalized()
+    right, upv = (R @ Vector((1, 0, 0))).normalized(), (R @ Vector((0, 1, 0))).normalized()
+    rx, ry = sc.render.resolution_x, sc.render.resolution_y
+    hh = dist * 18.0 / cam.ob.data.lens  # half the frame height at dist (the sensor fits the tall side)
+    hw = hh * rx / ry
+    rnd = random.Random(seed)
+    root = T._link(bpy.data.objects.new('near' + kind, None))
+    if kind == 'leaves':
+        p = eye + fwd * dist + right * side * hw * 1.02 + upv * hh * (1.0 + up)  # the frame's top corner
+        root.location = p
+        root.rotation_euler = R.to_euler()  # local x = screen right, y = screen up, z = toward the lens
+        k = hh / 1.1  # leaves and twig follow the frame size
+        cols = colors or LEAF_GREENS
+        T.prop('nearbranch', T._cyl(0.02 * k, 1.4 * k, 8, r2=0.012 * k, axis='X', off=(side * 0.55 * k, 0, 0)), (70, 50, 36),
+               parent=root, ol=0.0)
+        for i in range(46):  # densest in the corner, thinning toward the middle of the frame
+            ux = rnd.random() ** 1.5
+            loc = Vector((-side * ux * hw * 0.58, -(rnd.random() ** 1.3) * hh * (0.44 - 0.22 * ux), rnd.uniform(-0.22, 0.22) * k))
+            sz = rnd.uniform(0.06, 0.12) * k
+            ob = T.mesh('nearleafp', T._sphere(sz, (1.0, 0.55, 0.12), seg=10, rings=6), None, loc=loc, parent=root,
+                        rot=(rnd.uniform(-0.8, 0.8), rnd.uniform(-0.8, 0.8), rnd.uniform(-3, 3)))
+            ob.data.materials.append(T.paint(f'nearleaf{i % 5}', rnd.choice(cols) if not snow else (236, 240, 248), rough=0.55))
+        T.key(root, 'delta_rotation_euler', 0.0, (0, 0, 0))  # it sways in the breeze
+        for fc in T.fcurves(root):
+            if fc.data_path == 'delta_rotation_euler' and fc.array_index in (0, 2):
+                md = fc.modifiers.new('NOISE')
+                md.scale = T.FPS * 1.6
+                md.strength = 0.05
+                md.phase = rnd.uniform(0, 50)
+        if tree:  # the branch belongs to a real tree standing just outside the frame (seen whole as the camera flies in)
+            out = Vector((right.x, right.y, 0)).normalized() * side
+            q = Vector((p.x, p.y, 0)) + out * (hw * 0.4 + tree)
+            gz = V._ground_at(q.x, q.y)
+            top = Vector((q.x, q.y, p.z + 0.6 * k))
+            bark = (92, 70, 52)
+            T.prop('neartrunk', T._cyl(0.16, top.z - gz + 0.3, 10, r2=0.1, off=(0, 0, (top.z - gz + 0.3) / 2)), bark,
+                   loc=(q.x, q.y, gz), ol=0.006, tex='wood', scale=3)
+            d = p - top
+            T.prop('nearlimb', T._cyl(0.09, d.length, 8, r2=0.02, off=(0, 0, d.length / 2)), bark, loc=top,
+                   rot=Vector((0, 0, 1)).rotation_difference(d.normalized()).to_euler(), ol=0.004)
+            for j in range(7):  # the crown above the frame
+                c = top + Vector((rnd.uniform(-1.4, 1.4), rnd.uniform(-1.4, 1.4), rnd.uniform(0.4, 1.8)))
+                T.prop('nearcrown', T._sphere(rnd.uniform(0.9, 1.4), (1.0, 1.0, 0.8), seg=12, rings=8), rnd.choice(cols), loc=c, ol=0.01)
+    elif kind in ('post', 'lamp'):
+        p = eye + fwd * dist + right * side * hw * (0.86 if kind == 'post' else 0.8)
+        gz = V._ground_at(p.x, p.y)
+        root.location = (p.x, p.y, gz)
+        if kind == 'post':
+            wood = (196, 180, 150) if colors is None else colors[0]
+            T.prop('nearpost', T._box((0.13, 0.13, 1.25), off=(0, 0, 0.62), bevel=0.01), wood, parent=root, ol=0.006, tex='wood', scale=6)
+            T.prop('nearcap', T._box((0.17, 0.17, 0.05), off=(0, 0, 1.27)), wood, parent=root, ol=0.004)
+            d = Vector((fwd.x, fwd.y, 0)).normalized()  # the rails run away from us, into the shot
+            ang = math.atan2(d.y, d.x)
+            for z in (0.48, 0.98):
+                T.prop('nearrail', T._box((3.0, 0.05, 0.1), off=(1.5, 0, z)), wood, parent=root, ol=0.004, tex='wood', scale=6,
+                       rot=(0, 0, ang))
+            if snow:
+                T.prop('nearsnowcap', T._sphere(0.1, (1.0, 1.0, 0.45)), (240, 244, 250), loc=(0, 0, 1.3), parent=root, ol=0.0)
+        else:
+            K.lamp_post((p.x, p.y, gz), h=4.4, color=(34, 38, 40), glow=V.auto_lights() > 0.3)
+    elif kind == 'grass':
+        p = eye + fwd * dist + right * side * hw * 0.5
+        gz = V._ground_at(p.x, p.y)
+        root.location = (p.x, p.y, gz)
+        T.tufts('neargrass', 30, (p.x - hw * 0.9, p.x + hw * 0.9, p.y - 0.3, p.y + 0.3), h=(0.35, 0.7), seed=seed, blades=8, z=gz)
+    root['near'] = 1
     return root
 
 

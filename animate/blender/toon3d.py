@@ -2064,6 +2064,7 @@ def apply_haze():
         L.new(mr.outputs['Result'], mu.inputs[0])
         L.new(lp.outputs['Is Camera Ray'], mu.inputs[1])
         em = N.new('ShaderNodeEmission')
+        em.name = 'hazeem'  # timelapse() dims it toward dusk
         em.inputs[0].default_value = col
         em.inputs[1].default_value = HAZE['strength']
         mx = N.new('ShaderNodeMixShader')
@@ -2086,6 +2087,127 @@ def apply_haze():
             L.new(tr.outputs[0], out.inputs['Surface'])
         if not m.get('light'):  # the haze glow is for the camera only: don't make every surface a mesh light
             m.cycles.emission_sampling = 'NONE'
+    return n
+
+
+def live_lights():
+    """Call at the top of a time-lapse shot, before its cities and houses are built: their window lights (and
+    street lamps, head lights) then hang on animated values that timelapse() turns up, so the windows switch
+    on one by one as the day goes."""
+    SKY['live'] = True
+
+
+def timelapse(t0, t1, sweep=70.0, low=3.0, dusk=1.0, race=40.0, lights=True):
+    """A time-lapse from t0 to t1 seconds (round 4, for lines like "years later"): the sun sinks to `low`
+    degrees and swings `sweep` degrees round, so every shadow sweeps across the set and stretches; it turns
+    orange and weak; the sky darkens from the top to dusk (dusk 0..1 = how far), the haze cools, the 3D
+    clouds race round (race = degrees they turn) and a windy painted sky races too; with live_lights() on,
+    the city's windows, lamps and car lights switch on one by one through the second half. render.py runs
+    it last, after the light and haze passes (the shot sets S.timelapse = dict(t0=…, t1=…))."""
+    sc = bpy.context.scene
+    f0, f1 = F(t0), F(t1)
+
+    def key2(owner, path, a, b, kind='BEZIER', at=(f0, f1)):
+        interp(kind)
+        setattr(owner, path, a)
+        owner.keyframe_insert(path, frame=at[0])
+        setattr(owner, path, b)
+        owner.keyframe_insert(path, frame=at[1])
+        interp('BEZIER')
+        setattr(owner, path, a)
+
+    n = 0
+    for ob in bpy.data.objects:
+        if ob.type == 'LIGHT' and ob.data.type == 'SUN':
+            r = tuple(ob.rotation_euler)
+            key2(ob, 'rotation_euler', r, (math.radians(90 - low), r[1], r[2] + math.radians(sweep)))
+            d = ob.data
+            key2(d, 'energy', d.energy, d.energy * (1 - 0.72 * dusk))
+            c = tuple(d.color)
+            key2(d, 'color', c, (c[0], c[1] * (1 - 0.45 * dusk), c[2] * (1 - 0.68 * dusk)))
+            n += 1
+        elif ob.name.startswith('clouds') and ob.type == 'MESH':
+            key2(ob, 'delta_rotation_euler', (0, 0, 0), (0, 0, math.radians(race)), 'LINEAR')
+    w = sc.world
+    if w is not None and w.use_nodes:
+        nt = w.node_tree
+        N, L = nt.nodes, nt.links
+        bgs = [x for x in N if x.type == 'BACKGROUND']
+        cam_bg = next((x for x in bgs if x.inputs[0].links), None)
+        if cam_bg is not None:  # the sky: multiplied toward a dusk gradient, warm low down, violet-blue overhead
+            src = cam_bg.inputs[0].links[0].from_socket
+            geo = N.new('ShaderNodeNewGeometry')
+            sep = N.new('ShaderNodeSeparateXYZ')
+            L.new(geo.outputs['Incoming'], sep.inputs[0])
+            k = N.new('ShaderNodeMath')
+            k.operation = 'MULTIPLY'
+            k.inputs[1].default_value = -2.2
+            L.new(sep.outputs['Z'], k.inputs[0])
+            rp = N.new('ShaderNodeValToRGB')
+            rp.color_ramp.elements[0].color = (1.16, 0.56, 0.36, 1)
+            rp.color_ramp.elements[1].color = (0.17, 0.16, 0.42, 1)
+            L.new(k.outputs[0], rp.inputs[0])
+            mx = N.new('ShaderNodeMix')
+            mx.name = 'duskmix'
+            mx.data_type = 'RGBA'
+            mx.blend_type = 'MULTIPLY'
+            L.new(src, mx.inputs[6])
+            L.new(rp.outputs[0], mx.inputs[7])
+            L.new(mx.outputs[2], cam_bg.inputs[0])
+            key2(mx.inputs[0], 'default_value', 0.0, dusk)
+        for b in bgs:
+            if b is not cam_bg:  # the ambient light
+                key2(b.inputs[1], 'default_value', b.inputs[1].default_value, b.inputs[1].default_value * (1 - 0.6 * dusk))
+                if not b.inputs[0].links:
+                    c = tuple(b.inputs[0].default_value)
+                    key2(b.inputs[0], 'default_value', c, (c[0] * 0.8, c[1] * 0.66, c[2] * 0.9, 1))
+        el = SKY.get('nodes', {}).get('sun_el')
+        if el and el in N:
+            v = N[el].outputs[0]
+            key2(v, 'default_value', v.default_value, math.radians(low))
+        ad = nt.animation_data
+        for fc in (ad.drivers if ad else []):  # a windy painted sky: the clouds race through the time-lapse
+            e = fc.driver.expression
+            if e.startswith('frame * '):
+                kk = float(e.split('*')[1])
+                fc.driver.expression = f'frame * {kk:.6f} + min(max(frame - {f0}, 0), {f1 - f0}) * {kk * 24:.6f}'
+    for m in bpy.data.materials:
+        if not m.use_nodes:
+            continue
+        N = m.node_tree.nodes
+        if m.name.startswith('clouds'):  # the 3D clouds blush pink-orange and lose their glow as the sun goes
+            at = next((x for x in N if x.type == 'ATTRIBUTE'), None)
+            bs = next((x for x in N if x.type == 'BSDF_PRINCIPLED'), None)
+            if at is not None and bs is not None:
+                L = m.node_tree.links
+                mx = N.new('ShaderNodeMix')
+                mx.data_type = 'RGBA'
+                mx.blend_type = 'MULTIPLY'
+                mx.inputs[0].default_value = 1.0
+                L.new(at.outputs['Color'], mx.inputs[6])
+                for sk in ('Base Color', 'Emission Color'):
+                    if sk in bs.inputs:
+                        L.new(mx.outputs[2], bs.inputs[sk])
+                key2(mx.inputs[7], 'default_value', (1, 1, 1, 1), (1.0, 1 - 0.42 * dusk, 1 - 0.5 * dusk, 1))
+                if 'Emission Strength' in bs.inputs:
+                    e = bs.inputs['Emission Strength']
+                    key2(e, 'default_value', e.default_value, e.default_value * (1 - 0.55 * dusk))
+        hz = N.get('hazeem')
+        if hz is not None:  # the far haze cools and dims with the light
+            c = tuple(hz.inputs[0].default_value)
+            key2(hz.inputs[0], 'default_value', c, (c[0] * (1 - 0.25 * dusk), c[1] * (1 - 0.42 * dusk), c[2] * (1 - 0.3 * dusk), 1))
+            key2(hz.inputs[1], 'default_value', hz.inputs[1].default_value, hz.inputs[1].default_value * (1 - 0.5 * dusk))
+        if not lights:
+            continue
+        mid = F(t0 + (t1 - t0) * 0.35)
+        lv = N.get('lightsv')
+        if lv is not None:  # window lights come on one by one (each window has its own threshold)
+            key2(lv.outputs[0], 'default_value', 0.0, dusk, 'LINEAR', (mid, f1))
+        if m.get('live_glow'):  # street lamps and car lights
+            em = next((x for x in N if x.type == 'EMISSION'), None)
+            if em is not None:
+                key2(em.inputs[1], 'default_value', 0.0, float(m['live_glow']), 'BEZIER', (F(t0 + (t1 - t0) * 0.55), f1))
+    print(f'time-lapse {t0:.2f}-{t1:.2f} s: {n} sun(s), dusk {dusk}', flush=True)
     return n
 
 
@@ -2275,6 +2397,61 @@ def weather(ao=False, grime=0.16):
         m['weathered'] = 1
         n_done += 1
     return n_done
+
+
+def wet(mat, amount=0.55, scale=0.32, dark=0.62, seed=0.0):
+    """Wet ground after rain (round 4): puddles laid out in world space where the surface turns dark and
+    mirror-smooth — the street lamps, shop windows and neon shine back out of them — and a damp sheen
+    everywhere else. amount 0..1: how much of the ground is under water; scale: puddles per metre."""
+    if isinstance(mat, str):
+        mat = bpy.data.materials.get(mat)
+    if mat is None or not mat.use_nodes or mat.get('wet'):
+        return mat
+    N, L = mat.node_tree.nodes, mat.node_tree.links
+    bs = next((x for x in N if x.type == 'BSDF_PRINCIPLED'), None)
+    if bs is None:
+        return mat
+    gp = N.new('ShaderNodeNewGeometry')
+    nz = N.new('ShaderNodeTexNoise')
+    nz.inputs['Scale'].default_value = scale
+    nz.inputs['Detail'].default_value = 4.0
+    nz.inputs['Roughness'].default_value = 0.62
+    if 'W' in nz.inputs:
+        nz.noise_dimensions = '4D'
+        nz.inputs['W'].default_value = seed
+    L.new(gp.outputs['Position'], nz.inputs['Vector'])
+    ramp = N.new('ShaderNodeValToRGB')  # the puddles' edges: soft, then a hard rim
+    ramp.color_ramp.elements[0].position = 0.62 - 0.22 * amount
+    ramp.color_ramp.elements[0].color = (0, 0, 0, 1)
+    ramp.color_ramp.elements[1].position = 0.62 - 0.22 * amount + 0.05
+    ramp.color_ramp.elements[1].color = (1, 1, 1, 1)
+    L.new(nz.outputs['Fac'], ramp.inputs['Fac'])
+    bc = bs.inputs['Base Color']
+    mx = N.new('ShaderNodeMix')
+    mx.data_type = 'RGBA'
+    mx.blend_type = 'MULTIPLY'
+    if bc.links:
+        L.new(bc.links[0].from_socket, mx.inputs[6])
+    else:
+        mx.inputs[6].default_value = bc.default_value
+    mx.inputs[7].default_value = (dark, dark, dark * 1.06, 1)
+    L.new(ramp.outputs['Color'], mx.inputs[0])
+    L.new(mx.outputs[2], bc)
+    rg = bs.inputs['Roughness']
+    damp = min(rg.default_value, 0.45)  # the damp sheen between the puddles
+    mr = N.new('ShaderNodeMapRange')
+    mr.inputs['To Min'].default_value = damp
+    mr.inputs['To Max'].default_value = 0.03
+    L.new(ramp.outputs['Color'], mr.inputs['Value'])
+    if rg.links:
+        L.remove(rg.links[0])
+    L.new(mr.outputs['Result'], rg)
+    try:
+        bs.inputs['Specular IOR Level'].default_value = max(bs.inputs['Specular IOR Level'].default_value, 0.6)
+    except KeyError:
+        pass
+    mat['wet'] = 1
+    return mat
 
 
 def vcol(name='vcol', rough=0.85, glow=0.0, sheen=0.0):
@@ -2586,6 +2763,81 @@ class Cam:
             key(self.rig, 'location', t, target + way * d0 * lens / lens0, 'LINEAR')
             key(self.tgt, 'location', t, target, 'LINEAR')
             self.zoom(t, lens, 'LINEAR')
+        return self
+
+    # ---- bigger camera (round 4 of the Rick's Clips upgrade): moves that travel through the set ----
+    def orbit(self, t0, t1, center, radius=None, a0=None, a1=0.0, height=None, look_h=None, ease=True, start=None, radius1=None,
+              height1=None):
+        """Circle the subject: from t0 to t1 the camera swings round `center` from angle a0 to a1 (degrees round
+        the vertical; a1 - a0 > 0 turns counter-clockwise seen from above), keeping it framed. radius / height
+        default to where the camera starts; `start` = an eye point to begin from (its angle, radius and height are
+        used, so an orbit can open on the loop frame exactly). look_h: the height it looks at (center's z).
+        radius1 / height1: where the swing ends (an arc that also pushes in or rises: the hero move)."""
+        c = Vector(center)
+        if start is not None:
+            s = Vector(start)
+            d = s - c
+            radius = d.xy.length if radius is None else radius
+            a0 = math.degrees(math.atan2(d.y, d.x)) if a0 is None else a0
+            height = s.z if height is None else height
+        radius = 6.0 if radius is None else radius
+        a0 = -90.0 if a0 is None else a0
+        height = c.z + 1.6 if height is None else height
+        tg = Vector((c.x, c.y, c.z if look_h is None else look_h))
+        n = max(8, int((t1 - t0) * 8))
+        for i in range(n + 1):
+            u = i / n
+            e = u * u * (3 - 2 * u) if ease else u
+            a = math.radians(a0 + (a1 - a0) * e)
+            t = t0 + (t1 - t0) * u
+            r = radius + ((radius if radius1 is None else radius1) - radius) * e
+            z = height + ((height if height1 is None else height1) - height) * e
+            key(self.rig, 'location', t, Vector((c.x + r * math.cos(a), c.y + r * math.sin(a), z)), 'LINEAR')
+            key(self.tgt, 'location', t, tg, 'LINEAR')
+        return self
+
+    def fly(self, t0, t1, path, look=None, ease=True, ahead=0.2, dip=0.18):
+        """A drone flight: the camera glides along a smooth curve through `path` (2+ points) from t0 to t1 at an
+        even speed, easing in and out. look = a point to keep framed, a list of points (the gaze travels along
+        them as it flies), or None = look ahead along the flight (`ahead` of the way further on, tipped down by
+        `dip` of the height)."""
+        P = [Vector(p) for p in path]
+        if len(P) == 2:
+            P = [P[0], P[0].lerp(P[1], 0.5), P[1]]
+        ext = [P[0] * 2 - P[1]] + P + [P[-1] * 2 - P[-2]]
+
+        def cr(seg, u):  # Catmull-Rom through the points
+            p0, p1, p2, p3 = ext[seg], ext[seg + 1], ext[seg + 2], ext[seg + 3]
+            return 0.5 * ((2 * p1) + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (-p0 + 3 * p1 - 3 * p2 + p3) * u ** 3)
+        pts = [cr(min(len(P) - 2, int(k / 40)), (k / 40) % 1.0 if k < 40 * (len(P) - 1) else 1.0) for k in range(40 * (len(P) - 1) + 1)]
+        acc = [0.0]
+        for a, b in zip(pts, pts[1:]):
+            acc.append(acc[-1] + (b - a).length)
+        total = acc[-1] or 1.0
+
+        def at(f):  # the point a fraction f of the way along (by distance)
+            f = max(0.0, min(1.0, f)) * total
+            j = max(0, min(len(acc) - 2, next((k for k in range(len(acc) - 1) if acc[k + 1] >= f), len(acc) - 2)))
+            seg = acc[j + 1] - acc[j] or 1.0
+            return pts[j].lerp(pts[j + 1], (f - acc[j]) / seg)
+        looks = [Vector(p) for p in look] if isinstance(look, (list, tuple)) and look and hasattr(look[0], '__len__') else None
+        n = max(10, int((t1 - t0) * 8))
+        for i in range(n + 1):
+            u = i / n
+            e = u * u * (3 - 2 * u) if ease else u
+            t = t0 + (t1 - t0) * u
+            eye = at(e)
+            if looks:
+                k = e * (len(looks) - 1)
+                j = min(len(looks) - 2, int(k))
+                tg = looks[j].lerp(looks[j + 1], k - j) if len(looks) > 1 else looks[0]
+            elif look is not None:
+                tg = Vector(look)
+            else:
+                fw = at(e + ahead) if e + ahead <= 1.0 else eye + (at(1.0) - at(0.98)).normalized() * ahead * total
+                tg = fw - Vector((0, 0, max(0.0, fw.z) * dip))
+            key(self.rig, 'location', t, eye, 'LINEAR')
+            key(self.tgt, 'location', t, tg, 'LINEAR')
         return self
 
     def focus(self, t, point, kind='BEZIER'):

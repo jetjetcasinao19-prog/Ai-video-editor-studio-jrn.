@@ -361,6 +361,7 @@ if bpy:
 
     # round 3 (Dec 2026): vistas — cities, houses and aircraft behind the sets; the living-air pass
     import vista3d as V  # noqa: E402
+    import scene3d as W  # noqa: E402
     T.reset((48, 64), samples=1)
     T.sky((105, 160, 230), (250, 222, 180))
     check('a warm-cream day sky counts as day (its city windows stay dark)', T.SKY['mode'] == 'day' and V.auto_lights() == 0.0)
@@ -407,6 +408,84 @@ if bpy:
     c = T.Cam(lens=28, dof=False)
     c.key(0.0, (0, -4, 1.6), (0, 2, 1.4))
     check('no specks in the night air outside', T.air(False) is None)
+
+    # round 4 (Dec 2026): a bigger camera, busy streets, time-lapses, real windows, foreground depth, wet streets
+    T.reset((48, 64), samples=1)
+    T.sky((105, 160, 230), (250, 222, 180), wind=1.5)
+    T.sun(40, -35, 4.0)
+    sc = bpy.context.scene
+    c = T.Cam(lens=28, dof=False)
+    c.key(0.0, (0, -6, 1.6), (0, 0, 1.4))
+    c.orbit(0.0, 2.0, (0, 0, 1.4), a1=-40.0, start=(0, -6, 1.6), radius1=4.0, height1=2.0)
+    sc.frame_set(T.F(0.0)); e0 = c.rig.location.copy()
+    sc.frame_set(T.F(2.0)); e1 = c.rig.location.copy(); t1 = c.tgt.location.copy()
+    check('an orbit opens exactly on its start (the loop frame stays)', (e0 - Vector((0, -6, 1.6))).length < 1e-3)
+    check('an orbit swings round the subject, ending at radius1 and height1, still looking at it',
+          abs(Vector((e1.x, e1.y)).length - 4.0) < 1e-2 and abs(e1.z - 2.0) < 1e-3 and abs(math.degrees(math.atan2(e1.y, e1.x)) + 40.0) < 0.5
+          and (t1 - Vector((0, 0, 1.4))).length < 1e-3)
+    f = T.Cam(lens=24, dof=False)
+    f.fly(3.0, 6.0, [(-10, -20, 18), (-2, -8, 6), (0, 0, 1.6)], look=[(0, 40, 0), (0, 10, 2)])
+    sc.frame_set(T.F(3.0)); a0 = f.rig.location.copy()
+    sc.frame_set(T.F(4.5)); am = f.rig.location.copy()
+    sc.frame_set(T.F(6.0)); a1 = f.rig.location.copy(); lk = f.tgt.location.copy()
+    check('a drone flight starts and lands on its path ends', (a0 - Vector((-10, -20, 18))).length < 1e-2 and (a1 - Vector((0, 0, 1.6))).length < 1e-2)
+    check('a drone flight descends smoothly between them, its gaze travelling along', 1.6 < am.z < 18 and (lk - Vector((0, 10, 2))).length < 1e-2)
+    T.live_lights()
+    tops = V.skyline(center=(0, 0), arc=(-40, 40), radius=(40, 140), era='1970s', seed=3, name='busy')
+    cars = [o for o in bpy.data.objects if o.name.startswith('busytrafficcar') and o.type == 'EMPTY']
+    walkers = [o for o in bpy.data.objects if o.name.startswith('busytrafficwalker') and o.type == 'EMPTY']
+    check('a city\'s streets fill with cars and people', len(cars) >= 6 and len(walkers) >= 10)
+    check('every car and walker goes round and round its street (looped)',
+          all(any(md.type == 'CYCLES' for fc in T.fcurves(o) for md in fc.modifiers) for o in cars + walkers))
+    fac = bpy.data.materials['busyfac_1970s_0_live']
+    check('a time-lapse city hangs its window lights on one animated value', 'lightsv' in fac.node_tree.nodes)
+    check('in a time-lapse the cars carry head lights that start dark', any(m.get('live_glow') for m in bpy.data.materials if m.name.startswith('busytrafficglow')))
+    sl = V.street_traffic((-30, 20, 0), (30, 20, 0), n=4, era='1830s', seed=2, name='tcarts')
+    cr = V.crowd((-10, 5, 0), (10, 5, 0), n=6, era='1890s', seed=2, name='tpeople')
+    check('a straight street gets its own traffic (carriages before 1900) and walkers',
+          len(sl) == 4 and len(cr) == 6 and V._era_traffic('1830s')[0] == 'carriage' and V._era_traffic('1975')[0] == '1970s')
+    T.direct_light()
+    T.haze(20, 200, 0.6)
+    T.apply_haze()
+    T.timelapse(1.0, 3.0)
+    sun = next(o for o in bpy.data.objects if o.type == 'LIGHT' and o.data.type == 'SUN')
+    sc.frame_set(T.F(1.0)); r0, en0 = sun.rotation_euler.copy(), sun.data.energy
+    sc.frame_set(T.F(3.0)); r1, en1 = sun.rotation_euler.copy(), sun.data.energy
+    lv = fac.node_tree.nodes['lightsv'].outputs[0]
+    sc.frame_set(T.F(1.2)); lv0 = lv.default_value
+    sc.frame_set(T.F(3.0)); lv1 = lv.default_value
+    check('a time-lapse sinks and swings the sun (shadows sweep and stretch) and weakens it',
+          r1.x > r0.x + 0.3 and abs(r1.z - r0.z - math.radians(70)) < 1e-3 and en1 < en0 * 0.4)
+    check('a time-lapse switches the city windows on (from none to all lit)', lv0 < 0.05 and lv1 > 0.95)
+    check('a time-lapse turns the sky to dusk and races the painted clouds',
+          'duskmix' in sc.world.node_tree.nodes and any('min(max(frame' in d.driver.expression for d in sc.world.node_tree.animation_data.drivers))
+    T.reset((48, 64), samples=1)
+    T.sky((20, 24, 52), (64, 56, 96), 0.3)
+    K.room(9, 9, 3.2, at=(0, -3, 0))
+    K.wainscot(9, 9, at=(0, -3, 0))
+    W.real_window((-0.75, 4.9, 1.75), w=1.15, h=1.8, view='snowtown', t=(0.0, 2.0), seed=3)
+    cut = bpy.data.objects['wincut']
+    holed = [o.name for o in bpy.data.objects if any(md.type == 'BOOLEAN' and md.object == cut for md in o.modifiers)]
+    check('a real window cuts a hole through the wall and the panelling (the cutter never renders)',
+          cut.hide_render and any(n.startswith('back') for n in holed) and any(n.startswith('wpanel') for n in holed))
+    check('outside the real window stands the town: houses across the street, the city, falling snow, a lamp',
+          'rwhomes' in bpy.data.objects and any(o.name.startswith('rwtown') for o in bpy.data.objects) and any(o.name.startswith('flake') for o in bpy.data.objects)
+          and any(o.name.startswith('lphead') for o in bpy.data.objects))
+    m = T.paint('twetroad', (90, 90, 96), rough=0.8)
+    T.wet(m, amount=0.6)
+    bs = next(x for x in m.node_tree.nodes if x.type == 'BSDF_PRINCIPLED')
+    check('a wet street: puddles turn the ground dark and mirror-smooth', m.get('wet') == 1 and bs.inputs['Roughness'].links
+          and bs.inputs['Roughness'].links[0].from_node.type == 'MAP_RANGE')
+    from bpy_extras.object_utils import world_to_camera_view  # noqa: E402
+    c = T.Cam(lens=28, dof=False)
+    c.key(0.0, (0, -3, 1.6), (0, 3, 1.5))
+    for kind, side in (('leaves', -1), ('post', 1), ('lamp', 1)):
+        root = W.edge_dressing(T, c, 0.0, kind, side=side, dist=1.3, seed=2)
+        sc.frame_set(T.F(0.0))
+        bpy.context.view_layer.update()
+        p = world_to_camera_view(sc, c.ob, root.matrix_world.translation)
+        check(f'foreground {kind} stands close to the lens at the {"left" if side < 0 else "right"} edge of the frame',
+              p.z < 2.0 and ((p.x < 0.35) if side < 0 else (p.x > 0.65)))
 
     # many machines: --part K/N shares every frame once and evenly
     import render  # noqa: E402

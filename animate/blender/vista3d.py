@@ -94,6 +94,9 @@ def facade_mat(name, cfg, lights=0.0, glass=False):
     are glass catching the sky (darker below, lighter at the top, now and then a curtain); at dusk and night a
     share of them glow warm (a few TV-blue), the shopfronts on the ground floor all glow, and the light is
     added after the haze so a far city still sparkles."""
+    live = bool(T.SKY.get('live'))
+    if live:  # a time-lapse shot (round 4): the lights hang on one animated value, see timelapse()
+        name += '_live'
     m = bpy.data.materials.get(name)
     if m is not None:
         return m
@@ -178,19 +181,29 @@ def facade_mat(name, cfg, lights=0.0, glass=False):
     roofc = B.mix(B.noise(B.vec(u, v, rnd), 0.6, 3.0), cfg['roof_col'], tuple(int(c * 0.8) for c in cfg['roof_col']))
     col = B.mix(top, col, roofc)
     L.new(col, bs.inputs['Base Color'])
-    if lights > 0:
-        litf = cfg['lit'] * min(1.0, lights)
-        # the share of lit windows differs a little from building to building
-        thr = B.math('ADD', litf - 0.12, B.math('MULTIPLY', rnd, 0.24))
+    if lights > 0 or live:
+        if live:  # one value drives it all, so a time-lapse can switch the windows on one by one
+            lvn = n.new('ShaderNodeValue')
+            lvn.name = 'lightsv'
+            lvn.outputs[0].default_value = lights
+            lv = lvn.outputs[0]
+        else:
+            lv = min(1.0, lights)
+        litf = B.math('MULTIPLY', lv, cfg['lit'])
+        # the share of lit windows differs a little from building to building (none at all while lv is 0)
+        thr = B.math('MULTIPLY', B.math('ADD', B.math('SUBTRACT', litf, 0.12), B.math('MULTIPLY', rnd, 0.24)), B.math('GREATER_THAN', lv, 0.02))
         lit = B.math('MULTIPLY', B.math('LESS_THAN', wv, thr), win_up)
         warm = B.mix(B.mr(wid.outputs['Color'], 0.0, 1.0), cfg['lamp'], (255, 214, 150))
         tv = B.mix(B.math('LESS_THAN', wv, 0.05), warm, (170, 200, 255))
-        glow = B.mul(B.gray(B.math('ADD', B.math('MULTIPLY', lit, 1.0 + 0.6 * lights), B.math('MULTIPLY', shop, B.math(
-            'MULTIPLY', B.math('SUBTRACT', 1.0, above), 1.2 * lights)))), tv)
+        glow = B.mul(B.gray(B.math('ADD', B.math('MULTIPLY', lit, B.math('ADD', 1.0, B.math('MULTIPLY', lv, 0.6))), B.math('MULTIPLY', shop, B.math(
+            'MULTIPLY', B.math('SUBTRACT', 1.0, above), B.math('MULTIPLY', lv, 1.2))))), tv)
         glow = B.mul(glow, B.gray(B.math('SUBTRACT', 1.0, top)))
         em = n.new('ShaderNodeEmission')
         em.name = 'lights'
-        em.inputs['Strength'].default_value = 1.35 * (0.6 + 0.4 * lights)
+        if live:
+            L.new(B.math('MULTIPLY', B.math('ADD', 0.6, B.math('MULTIPLY', lv, 0.4)), 1.35), em.inputs['Strength'])
+        else:
+            em.inputs['Strength'].default_value = 1.35 * (0.6 + 0.4 * lights)
         L.new(glow, em.inputs['Color'])
         add = n.new('ShaderNodeAddShader')
         L.new(bs.outputs[0], add.inputs[0])
@@ -203,12 +216,18 @@ def facade_mat(name, cfg, lights=0.0, glass=False):
     return m
 
 
-def _glow_mat(name, color, strength=3.0):
+def _glow_mat(name, color, strength=3.0, live=False):
+    """A glow that shines through the haze. live (a time-lapse shot, T.live_lights()): it starts dark and
+    T.timelapse() turns it up to `strength`."""
+    if live:
+        name += '_live'
     m = bpy.data.materials.get(name)
     if m is None:
-        m = T.flat(name, color, strength)
+        m = T.flat(name, color, 0.0 if live else strength)
         m['nohaze'] = 1  # a light shines through the haze
         m.cycles.emission_sampling = 'NONE'
+        if live:
+            m['live_glow'] = strength
     return m
 
 
@@ -328,13 +347,14 @@ def _deg_xy(center, r, a):
 # ---------------------------------------------------------------------------
 
 def skyline(center=(0, 0), arc=(-60, 60), radius=(120, 260), era='1920s', seed=1, downtown=None, lights=None,
-            street=12.0, gap=3.0, name='city', sink=0.6, keep=None, tall=1.0, lamps=True, life=True, snow=False):
+            street=12.0, gap=3.0, name='city', sink=0.6, keep=None, tall=1.0, lamps=True, life=True, snow=False, busy=None):
     """A city standing round `center` from radius[0] to radius[1] metres, across `arc` (degrees from +Y, positive
     = left), in rows of buildings separated by streets, every building facing the centre. era: a key of ERAS.
     downtown: the yaw (degrees) where the towers cluster (default the middle of the arc). lights: 0 day … 1 night
     (default from the sky). keep(x, y) → False leaves a spot empty (a hill, a river). tall scales the towers.
     lamps: street lights between the rows at night. life: smoke from chimneys and stacks, blinking aviation
-    lights on the tallest roofs, neon on the shop signs. snow: white roofs (a winter town).
+    lights on the tallest roofs, neon on the shop signs. snow: white roofs (a winter town). busy (default = life):
+    cars of the era and people on the nearer streets, see traffic().
     Returns the list of (x, y, top) of each building."""
     cfg = ERAS[era]
     if snow:
@@ -349,6 +369,7 @@ def skyline(center=(0, 0), arc=(-60, 60), radius=(120, 260), era='1920s', seed=1
     a_dt = math.radians(downtown if downtown is not None else (arc[0] + arc[1]) / 2)
     out = []
     r = radius[0]
+    rings = [(r - street / 2, street)] if r > street * 1.5 else []  # the street in front of the first row too
     while r < radius[1]:
         row_d = rnd.uniform(*cfg['depth'])
         rr = r + row_d / 2
@@ -440,6 +461,7 @@ def skyline(center=(0, 0), arc=(-60, 60), radius=(120, 260), era='1920s', seed=1
                 nc = rnd.choice(NEON)
                 glow_parts.append(('neon', (nx, ny, gz + cfg['fh'] * 1.2), (0.25, 0.9, min(h - cfg['fh'] * 1.3, 6.0)), nc, a))
             out.append((x, y, top))
+        rings.append((r + row_d + street / 2, street))
         r += row_d + street
     # churches, domes and chimney stacks: landmarks that make a skyline readable
     lm = [o for o in out]
@@ -494,10 +516,304 @@ def skyline(center=(0, 0), arc=(-60, 60), radius=(120, 260), era='1920s', seed=1
     pm['haze_k'] = 0.78
     parts.finish(name + 'parts', pm)
     _glows(name, glow_parts, lights)
-    if lamps and lights > 0:
+    if lamps and (lights > 0 or T.SKY.get('live')):
         street_lamps(center, arc, radius, street, cfg['lamp'], seed=seed + 5, name=name + 'lamps', sink=sink, keep=keep)
+    if (life if busy is None else busy) and rings:
+        near = [rg for rg in rings if rg[0] < radius[0] + 170]
+        traffic(center, near, arc, era, keep=keep, seed=seed + 7, lights=lights, name=name + 'traffic',
+                walk_within=radius[0] + 90)
     lift_clouds(out)
     return out
+
+
+# ---------------------------------------------------------------------------
+# busy streets (round 4): traffic and people moving through the far city
+# ---------------------------------------------------------------------------
+
+CAR_COLS = {
+    'old': [(34, 34, 38), (70, 32, 28), (30, 44, 64), (96, 84, 64), (26, 62, 44), (120, 30, 30)],
+    '1970s': [(204, 168, 56), (150, 42, 36), (62, 100, 150), (232, 226, 212), (112, 140, 70), (196, 112, 40), (90, 60, 40)],
+    'modern': [(232, 234, 238), (30, 30, 34), (140, 146, 154), (176, 30, 34), (40, 70, 130), (90, 96, 104)],
+    'carriage': [(40, 34, 30), (70, 36, 30), (36, 40, 52), (60, 50, 36)],
+}
+COATS = [(52, 58, 74), (96, 60, 44), (150, 40, 40), (60, 90, 70), (180, 150, 110), (70, 70, 76), (200, 180, 140), (46, 46, 52),
+         (120, 96, 150), (200, 120, 60)]
+SKIN = [(246, 214, 182), (226, 182, 144), (186, 128, 90), (128, 86, 60)]
+
+
+def _era_traffic(era):
+    """(vehicle kind, speed m/s, share of streetcars/buses) for a city of that era."""
+    yr = int(era[:4]) if era[:4].isdigit() else 2000
+    if era == 'village' or yr < 1900:
+        return 'carriage', 3.4, 0.0
+    if yr < 1950:
+        return 'old', 8.0, 0.14
+    if yr < 1990:
+        return '1970s', 11.0, 0.1
+    return 'modern', 12.0, 0.1
+
+
+def _vehicle(kind, col, rnd, bus=False):
+    """A tiny vehicle (it is seen from 25 m and more) pointing along +Y, as a _Parts mesh; returns (parts, lamp
+    spots [(x, y, z, colour)]) for the head and tail lights."""
+    P = _Parts()
+    dark, glass = (24, 24, 26), (60, 74, 90)
+    if kind == 'carriage':
+        P.cube((0, -0.6, 1.25), (1.4, 2.2, 1.3), col)
+        P.cube((0, -0.6, 1.95), (1.55, 2.35, 0.1), dark)
+        for y in (-1.4, 0.2):
+            for x in (-0.75, 0.75):
+                P.cube((x, y, 0.55), (0.1, 1.05, 1.05), dark)
+        horse = rnd.choice(((110, 72, 44), (60, 40, 30), (180, 150, 110), (40, 34, 30)))
+        P.cube((0, 1.9, 1.35), (0.6, 1.7, 0.75), horse)
+        P.cube((0, 2.8, 1.95), (0.34, 0.55, 0.8), horse)
+        for x in (-0.2, 0.2):
+            for y in (1.3, 2.5):
+                P.cube((x, y, 0.55), (0.14, 0.14, 1.1), horse)
+        return P, [(0, -1.65, 1.0, (255, 196, 110))]
+    if bus:
+        L = 9.0 if kind == 'old' else 10.5
+        body = rnd.choice(((214, 60, 44), (236, 214, 160), (60, 120, 80))) if kind == 'old' else rnd.choice(((236, 196, 40), (60, 110, 170), (230, 230, 226)))
+        P.cube((0, 0, 1.55), (2.5, L, 2.5), body)
+        P.cube((0, 0, 2.05), (2.56, L - 0.6, 0.75), glass)
+        P.cube((0, 0, 2.9), (2.3, L - 0.4, 0.22), (200, 196, 188))
+        for y in (-L / 2 + 1.5, L / 2 - 1.5):
+            for x in (-1.15, 1.15):
+                P.cube((x, y, 0.42), (0.3, 0.84, 0.84), dark)
+        if kind == 'old':  # a streetcar: the trolley pole on the roof
+            P.cube((0, -1.0, 3.6), (0.08, 3.6, 0.08), dark)
+        return P, [(x, L / 2 + 0.02, 0.9, (255, 236, 190)) for x in (-0.9, 0.9)] + [(x, -L / 2 - 0.02, 0.9, (255, 40, 30)) for x in (-0.9, 0.9)]
+    if kind == 'old':  # 1920s-40s: tall cab, long bonnet, running boards
+        P.cube((0, 0.4, 0.75), (1.7, 4.2, 0.6), col)
+        P.cube((0, -0.5, 1.4), (1.6, 2.0, 0.85), col)
+        P.cube((0, -0.5, 1.5), (1.64, 1.7, 0.45), glass)
+        P.cube((0, 1.5, 0.95), (1.2, 1.8, 0.5), col)
+        P.cube((0, 0.4, 0.42), (2.0, 3.0, 0.08), dark)
+        wy = (-1.2, 1.6)
+    else:  # 1970s and later: long and low
+        P.cube((0, 0, 0.7), (1.85, 4.6 if kind == '1970s' else 4.4, 0.6), col)
+        P.cube((0, -0.4, 1.25), (1.7, 2.2, 0.55), col)
+        P.cube((0, -0.4, 1.28), (1.74, 1.9, 0.38), glass)
+        wy = (-1.4, 1.4)
+    for y in wy:
+        for x in (-0.86, 0.86):
+            P.cube((x, y, 0.36), (0.24, 0.72, 0.72), dark)
+    return P, [(x, 2.15, 0.8, (255, 236, 190)) for x in (-0.6, 0.6)] + [(x, -2.25, 0.85, (255, 40, 30)) for x in (-0.6, 0.6)]
+
+
+def _person(rnd, era):
+    """A little passer-by (1.75 m) as a _Parts mesh: legs, coat, head, a hat of the era now and then."""
+    P = _Parts()
+    yr = int(era[:4]) if era[:4].isdigit() else 2000
+    coat = rnd.choice(COATS)
+    legs = rnd.choice(((40, 40, 46), (70, 60, 50), (50, 60, 80)))
+    skirt = rnd.random() < 0.45
+    if skirt:
+        P.cube((0, 0, 0.62), (0.5, 0.42, 0.72), coat)
+        P.cube((0, 0, 0.17), (0.26, 0.18, 0.34), legs)
+    else:
+        P.cube((0, 0, 0.44), (0.36, 0.24, 0.88), legs)
+    P.cube((0, 0, 1.2), (0.52, 0.32, 0.68), coat)
+    P.cyl((0, 0, 1.52), 0.14, 0.27, rnd.choice(SKIN), seg=8)
+    hat = rnd.random()
+    if yr < 1900 and hat < 0.5:
+        P.cyl((0, 0, 1.76), 0.2, 0.03, (30, 30, 34), seg=8)
+        P.cyl((0, 0, 1.78), 0.12, 0.22 if not skirt else 0.08, (30, 30, 34) if not skirt else coat, seg=8)
+    elif yr < 1960 and hat < 0.55:
+        P.cyl((0, 0, 1.76), 0.21, 0.03, (56, 50, 46), seg=8)
+        P.cyl((0, 0, 1.78), 0.12, 0.11, (56, 50, 46), seg=8)
+    return P
+
+
+def _mover(parts, lamps, pivot_at, offset, yaw, a0, a1, period, phase, name, lamps_on, glow, bob=0.0):
+    """Hang a mover on a pivot at the city centre that turns from a0 to a1 (radians round z) every `period`
+    seconds, again and again: the mover rides round its street."""
+    piv = T._link(bpy.data.objects.new(name + 'piv', None))
+    piv.location = pivot_at
+    ob = parts.finish(name)
+    ob.parent = piv
+    ob.location = offset
+    ob.rotation_euler = (0, 0, yaw)
+    ob.visible_shadow = True
+    if lamps_on and lamps:  # head lights (white) and tail lights (red), one mesh with two materials
+        bm = bmesh.new()
+        for x, y, z, c in lamps:
+            g = bmesh.ops.create_cube(bm, size=0.26, matrix=Matrix.Translation((x, y, z)))
+            for f in {f for v in g['verts'] for f in v.link_faces}:
+                f.material_index = 1 if c[1] < 100 else 0
+        me = bpy.data.meshes.new(name + 'lamps')
+        bm.to_mesh(me)
+        bm.free()
+        lo = T._link(bpy.data.objects.new(name + 'lamps', me))
+        me.materials.append(glow[0])
+        me.materials.append(glow[1])
+        lo.parent = ob
+        lo.visible_shadow = False
+    T.key(piv, 'rotation_euler', phase, (0, 0, a0), 'LINEAR')
+    T.key(piv, 'rotation_euler', phase + period, (0, 0, a1), 'LINEAR')
+    T.loop(piv)
+    if bob:  # a walker's step
+        T.key(ob, 'location', 0.0, tuple(offset))
+        for fc in T.fcurves(ob):
+            if fc.data_path == 'location' and fc.array_index == 2:
+                md = fc.modifiers.new('NOISE')
+                md.scale = T.FPS / 4.0
+                md.strength = bob
+                md.phase = random.uniform(0, 100)
+    return piv
+
+
+def _runs(center, r, arc, keep, step=1.5):
+    """The stretches (a0, a1) in radians of the circle of radius r round center, inside `arc` (degrees), that
+    `keep` leaves open — where a car or a walker may go."""
+    out, cur = [], None
+    a = math.radians(arc[0])
+    end = math.radians(arc[1])
+    da = math.radians(step) if r < 1 else min(math.radians(step), 2.0 / r)
+    while a <= end:
+        ok = keep is None or keep(*_deg_xy(center, r, a))
+        if ok and cur is None:
+            cur = a
+        elif not ok and cur is not None:
+            out.append((cur, a - da))
+            cur = None
+        a += da
+    if cur is not None:
+        out.append((cur, end))
+    return [(a, b) for a, b in out if (b - a) * r > 12.0]
+
+
+def traffic(center, rings, arc, era='1920s', keep=None, seed=1, lights=None, cars=1 / 34.0, people=1 / 11.0, name='traffic',
+            walk_within=1e9):
+    """Life on a city's streets (round 4): cars (carriages before 1900, streetcars in the 1920s-40s, buses later)
+    drive both ways along each street ring at radius r (rings: [(r, street width)]), people walk the pavements
+    with a little step, headlights and tail lights glow at dusk and night. `keep(x, y)` → False marks ground
+    they never enter (the set): each mover keeps to an open stretch of its street and starts again at its far
+    end. cars / people: how many per metre of street; nobody walks the rings past walk_within (they would be
+    specks). Returns (cars, people)."""
+    rnd = random.Random(seed)
+    lights = auto_lights() if lights is None else lights
+    kind, speed, bus_p = _era_traffic(era)
+    live = bool(T.SKY.get('live'))
+    glow = _glow_mat(name + 'glow', (255, 226, 170), 6.0, live=live)
+    tail = _glow_mat(name + 'tail', (255, 40, 26), 5.0, live=live)
+    cols = CAR_COLS[kind]
+    gz = _ground_at(*center)
+    n_car = n_ppl = 0
+    for k, (r, street) in enumerate(rings):
+        for lane, sgn in ((-street * 0.18, 1), (street * 0.18, -1)):
+            rl = r + lane
+            for a0, a1 in _runs(center, rl, arc, keep):
+                L = (a1 - a0) * rl
+                for j in range(max(0, int(L * cars / 2 + rnd.random()))):
+                    bus = rnd.random() < bus_p
+                    parts, lamps = _vehicle(kind, rnd.choice(cols), rnd, bus=bus)
+                    sp = speed * rnd.uniform(0.8, 1.2) * (0.8 if bus else 1.0)
+                    per = L / sp
+                    _mover(parts, lamps, (center[0], center[1], gz), (0, rl, _ground_at(*_deg_xy(center, rl, (a0 + a1) / 2)) - gz),
+                           math.pi / 2 if sgn > 0 else -math.pi / 2, a0 if sgn > 0 else a1, a1 if sgn > 0 else a0, per, rnd.uniform(0, per),
+                           f'{name}car{k}', lights > 0.3 or live, (glow, tail))
+                    n_car += 1
+        for side in ((-1, 1) if r < walk_within else ()):  # the pavements, by the house fronts (too small to see far off)
+            rl = r + side * (street / 2 - 1.1)
+            for a0, a1 in _runs(center, rl, arc, keep):
+                L = (a1 - a0) * rl
+                for j in range(int(L * people / 2 + rnd.random())):
+                    way = rnd.choice((1, -1))
+                    per = L / rnd.uniform(1.1, 1.6)
+                    o = rnd.uniform(-0.5, 0.5)
+                    _mover(_person(rnd, era), [], (center[0], center[1], gz), (0, rl + o, _ground_at(*_deg_xy(center, rl, (a0 + a1) / 2)) - gz),
+                           math.pi / 2 if way > 0 else -math.pi / 2, a0 if way > 0 else a1, a1 if way > 0 else a0, per, rnd.uniform(0, per),
+                           f'{name}walker{k}', False, (glow, tail), bob=0.05)
+                    n_ppl += 1
+    return n_car, n_ppl
+
+
+def _phase(rnd, per, t):
+    """Where in its loop a mover starts. t = (t0, t1), the seconds on screen: then nobody wraps round (jumps from
+    the end of its street back to the start) while the shot is on screen."""
+    if t is not None and per > (t[1] - t[0]) + 0.5:
+        return t[0] - rnd.uniform(0.15, per - (t[1] - t[0]) - 0.25)
+    return rnd.uniform(0, per)
+
+
+def street_traffic(a, b, n=4, era='1920s', lights=None, seed=1, lanes=1.6, name='cars', t=None):
+    """Vehicles of the era driving a straight street from a to b (world points), both ways (one lane each side
+    of the middle, `lanes` metres out), each starting again at its end: the street outside a window, the
+    boulevard behind a scene. t = (t0, t1): the seconds on screen, so no car pops back to its start in view."""
+    rnd = random.Random(seed)
+    lights = auto_lights() if lights is None else lights
+    live = bool(T.SKY.get('live'))
+    kind, speed, bus_p = _era_traffic(era)
+    glow = _glow_mat(name + 'glow', (255, 226, 170), 6.0, live=live)
+    tail = _glow_mat(name + 'tail', (255, 40, 26), 5.0, live=live)
+    A, B_ = Vector(a), Vector(b)
+    d = B_ - A
+    L = d.length
+    ang = math.atan2(d.y, d.x) - math.pi / 2
+    side = Vector((-d.y, d.x, 0)).normalized()
+    obs = []
+    for i in range(n):
+        way = 1 if i % 2 == 0 else -1
+        parts, lamps = _vehicle(kind, rnd.choice(CAR_COLS[kind]), rnd, bus=rnd.random() < bus_p)
+        ob = parts.finish(f'{name}{i}')
+        ob.rotation_euler = (0, 0, ang if way > 0 else ang + math.pi)
+        if lamps and (lights > 0.3 or live):
+            bm = bmesh.new()
+            for x, y, z, c in lamps:
+                g = bmesh.ops.create_cube(bm, size=0.26, matrix=Matrix.Translation((x, y, z)))
+                for f in {f for v in g['verts'] for f in v.link_faces}:
+                    f.material_index = 1 if c[1] < 100 else 0
+            me = bpy.data.meshes.new(f'{name}{i}lamps')
+            bm.to_mesh(me)
+            bm.free()
+            lo = T._link(bpy.data.objects.new(f'{name}{i}lamps', me))
+            me.materials.append(glow)
+            me.materials.append(tail)
+            lo.parent = ob
+            lo.visible_shadow = False
+        o = side * (-lanes * way)  # keep to the right
+        per = L / (speed * rnd.uniform(0.8, 1.2))
+        ph = _phase(rnd, per, t)
+        p0, p1 = (A + o, B_ + o) if way > 0 else (B_ + o, A + o)
+        T.key(ob, 'location', ph, tuple(p0), 'LINEAR')
+        T.key(ob, 'location', ph + per, tuple(p1), 'LINEAR')
+        T.loop(ob)
+        obs.append(ob)
+    return obs
+
+
+def crowd(a, b, n=8, era='1920s', width=2.0, seed=1, speed=(1.1, 1.6), name='crowd', t=None):
+    """Passers-by walking up and down a straight pavement from a to b (world points), spread over `width`
+    metres across it, each starting again at the other end — background extras for a street set.
+    t = (t0, t1): the seconds on screen, so nobody pops back to the start of the pavement in view."""
+    rnd = random.Random(seed)
+    A, B_ = Vector(a), Vector(b)
+    d = B_ - A
+    L = d.length
+    ang = math.atan2(d.y, d.x) - math.pi / 2
+    side = Vector((-d.y, d.x, 0)).normalized()
+    obs = []
+    for i in range(n):
+        way = 1 if i % 2 == 0 else -1
+        o = side * rnd.uniform(-width / 2, width / 2)
+        P = _person(rnd, era)
+        ob = P.finish(f'{name}{i}')
+        ob.rotation_euler = (0, 0, ang if way > 0 else ang + math.pi)
+        per = L / rnd.uniform(*speed)
+        ph = _phase(rnd, per, t)
+        p0, p1 = (A + o, B_ + o) if way > 0 else (B_ + o, A + o)
+        T.key(ob, 'location', ph, tuple(p0), 'LINEAR')
+        T.key(ob, 'location', ph + per, tuple(p1), 'LINEAR')
+        T.loop(ob)
+        for fc in T.fcurves(ob):
+            if fc.data_path == 'location' and fc.array_index == 2:
+                md = fc.modifiers.new('NOISE')
+                md.scale = T.FPS / 4.0
+                md.strength = 0.05
+                md.phase = rnd.uniform(0, 100)
+        obs.append(ob)
+    return obs
 
 
 def lift_clouds(tops, margin=6.0, cap=75.0, near=90.0):
@@ -608,7 +924,7 @@ def _glows(name, items, lights):
 def street_lamps(center, arc, radius, street=12.0, color=(255, 176, 96), seed=1, name='lamps', every=14.0, sink=0.6, keep=None):
     """Glowing street lights along the streets of a skyline (a string of pearls between the rows at night)."""
     rnd = random.Random(seed)
-    mat = _glow_mat(name, color, 5.0)
+    mat = _glow_mat(name, color, 5.0, live=bool(T.SKY.get('live')))
     bm = bmesh.new()
     r = radius[0] - street / 2
     while r < radius[1] + street:

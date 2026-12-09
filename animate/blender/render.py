@@ -177,6 +177,8 @@ def main(argv):
             T.weather()
         T.sky_finish()
         T.apply_haze()
+        if getattr(S, 'timelapse', None):  # round 4: the day races to dusk (after the light and haze passes)
+            T.timelapse(**S.timelapse)
         d = os.path.join(out, f's{p["i"]:02d}')
         os.makedirs(d, exist_ok=True)
         sc.render.filepath = os.path.join(d, '')
