@@ -32,3 +32,21 @@ always works. Downloads stay in `study/.cache/`, which is not committed.
 Tested by `test/animate.test.mjs` ("study tool"): a synthetic three-shot video
 gives two cuts at 1 s and 2 s. On a CINEMA 2 render with a known shot list, it
 found 18 of 19 transitions with one false cut.
+
+## extra/ — frame-by-frame measures (added for the five-video Rick's Clips study)
+
+Run `study.py video` first; these read its `report.json` (for the cut list and word
+timings). Run from `animate/`:
+
+```bash
+python3 -I study/extra/camera.py   <file> <report.json> <out.json>  # per shot: pan, tilt, zoom, roll, speed, easing; caption band
+python3 -I study/extra/cuts.py     <file> <report.json>             # each cut: dissolve (and its frames), whip/blur or hard
+python3 -I study/extra/sound.py    <file> <report.json>             # stereo width, bass/treble, peak, the bed under the voice
+python3 -I study/extra/cutsheet.py <file> <report.json> <out.png>   # picture: frames around every cut
+python3 -I study/extra/startend.py <file> <report.json> <out.png>   # picture: first and last frame of every shot
+```
+
+`camera.py` needs `pip install opencv-python-headless`, `sound.py` needs `scipy`.
+Its zoom totals are rough when characters or parallax move a lot, so check them against
+`startend.py`'s picture. Keep the outputs in `study/.cache/` (not committed): they show
+other creators' frames.

@@ -17,6 +17,12 @@ Studied 2026-12-07 with `animate/study/study.py` (the new video-study tool) for 
   Dec 7, 2026:** the owner uploaded three of the top videos as files, so they were
   measured frame by frame — see "Frame-level study" below. Where the two disagree,
   the measurements win.
+- **Update, Dec 8, 2026:** five videos measured (the three above plus *The Spike
+  Effect*, his newest, and *The Instinct That Makes You Crash*), with new per-frame
+  camera, cut, caption and sound measurements — see "Five-video deep study" below. It
+  replaces the older numbers and corrects the cuts: most shot changes are dissolves.
+  YouTube still blocks downloads from the cloud (Dec 8: 152 uploads, 70 original
+  animations); more videos sent as files can be added the same way.
 
 ## The numbers
 
@@ -130,8 +136,10 @@ All three are 720×1280 at 30 fps.
 - **No loop endings.** All three end on the payoff line (the reveal), not on a line that
   leads back to the start.
 - **Every shot moves**, smoothly: push-ins, pull-outs, tilts, slow drifts, drone-like
-  fly-throughs. No punch-zooms or shakes. Cuts are hard cuts, whip pans with motion
-  blur, and the odd cross-dissolve for a time jump.
+  fly-throughs. No punch-zooms or shakes. ~~Cuts are hard cuts, whip pans with motion
+  blur, and the odd cross-dissolve for a time jump.~~ **Corrected Dec 8:** measured
+  frame by frame, ~78% of shot changes are short cross-dissolves (8–11 frames); see
+  "Five-video deep study".
 - **Camera angles:** a worm's-eye low angle on a character, top-down bird's-eye, a
   dutch tilt, over-the-shoulder with a blurred head in the foreground, framed through
   a door or window, macro close-ups of the key object (a dragon head, a rail joint),
@@ -163,6 +171,180 @@ sunbursts, hook card, big cartoon captions) and the punch-zoom camera. So a real
 renderer was added: `animate/blender/` (Blender's Cycles on the CPU, no GPU needed),
 with stickmen built to this genre's rules but drawn our own way, painted 3D sets,
 smooth camera moves, whip pans and small plain captions.
+
+## Five-video deep study (Dec 8, 2026)
+
+Five videos, sent as files by the owner and not kept in the repository: *The Ancient Jar
+That Warned an Empire* (36M), *Why Perfect Railroads Don't Work* (33M), *The Job Nobody
+Wants in Japan* (19M), *The Instinct That Makes You Crash* (13M) and *The Spike Effect*
+(his newest upload). 125 shots and 120 cuts in all. Each went through
+`python3 animate/study/study.py video <file>`, then through the frame-by-frame scripts in
+`animate/study/extra/` (camera motion between every pair of frames, cut types, caption
+position, sound mix). Every shot was also looked at by eye (one frame per shot, and the
+first and last frame of every shot). Labelled "by eye" below = counted by looking, so
+±2–3 shots.
+
+### Per video
+
+| | Jar | Railroads | Japan | Instinct | Spike |
+|---|---|---|---|---|---|
+| length | 64.9 s | 65.3 s | 60.6 s | 59.5 s | 60.3 s |
+| shots · cuts a minute | 25 · 22.2 | 21 · 18.4 | 25 · 23.8 | 25 · 24.2 | 29 · 27.9 |
+| average / median / longest shot | 2.6 / 2.5 / 6.6 s | 3.1 / 2.3 / 11.4 s | 2.4 / 2.4 / 6.5 s | 2.4 / 2.4 / 5.5 s | 2.1 / 1.6 / 7.1 s |
+| dissolves · hard · whip | 21 · 2 · 1 | 16 · 4 · 0 | 22 · 2 · 0 | 12 · 12 · 0 | 23 · 5 · 0 |
+| words · words a minute | 235 · 217 | 213 · 197 | 224 · 223 | 218 · 220 | 224 · 223 |
+| hook | 19 words, 5.3 s | 9 words, 3.1 s | 13 words, 4.3 s | 15 words, 4.1 s | 14 words, 3.9 s |
+| brightness · contrast · saturation | 0.43 · 0.21 · 0.41 | 0.44 · 0.22 · 0.49 | 0.51 · 0.24 · 0.44 | 0.43 · 0.24 · 0.29 | 0.43 · 0.25 · 0.32 |
+| loudness · sound hits a second | −14.1 LUFS · 3.1 | −14.2 · 2.9 | −14.0 · 3.0 | −14.0 · 3.1 | −14.1 · 2.8 |
+
+Averages (study.py `summary`): 62 s, 23 cuts a minute, 2.5 s a shot, 216 words a minute,
+223 words, the hook spoken in 4.1 s, −14.1 LUFS, 3.0 sound hits a second, brightness 0.45,
+saturation 0.39. Every shot moves (125 of 125).
+
+### Video quality (the files)
+
+- All five: **720×1280, 30 fps (constant), H.264 Main, 4:2:0, BT.709**; video
+  1.0–1.6 Mbit/s; sound **AAC-LC stereo, 44.1 kHz, 128 kbit/s**.
+- These are YouTube's re-encodes as downloaded, so they say what viewers get, not what he
+  uploads. His master is at least 720p and probably 1080×1920. In dark night shots
+  (Instinct) the low bitrate shows as banding and blocks. That is YouTube's encoding,
+  not the look.
+- **Render quality:** a real-time game-engine look, not hand animation. Physically based
+  materials (metal, glass, car paint and wet roads with reflections), soft global
+  light, bloom on lamps and neon, light shafts, haze over distance, weather (rain, storm
+  clouds, lightning), particles (dust, debris, smoke, steam), motion blur on fast moves,
+  shallow depth of field with bokeh on close-ups (the dragon's head over firelight).
+  Some textures are low resolution (building windows in the city wides), so he uses
+  ready-made asset packs and does not polish every surface.
+- **Two generations:** Jar, Japan and Railroads (older) have toon sets: painted
+  textures, ink outlines on the walls and furniture (Japan), bright storybook skies.
+  Spike and Instinct (newest) put the same stickmen into **near-realistic 3D sets**
+  (modern cars, city blocks, highways, a police SUV), so the channel is moving toward
+  realistic worlds with cartoon people.
+- **Characters on top of 3D:** in the newest two the stickmen look like flat 2D
+  drawings with slightly wobbly hand-drawn outlines (brown hair lines, black limbs),
+  placed in the 3D world and lit by it: warm at night by a lamp, cool in shadow. Faces
+  change on a beat inside a shot (sweat drop → sunglasses, shock → determined).
+
+### Camera: angles and framing (by eye, 125 shots)
+
+| shot size | share |
+|---|---|
+| wide / establishing (location, aerial, deep vanishing point) | ~40% |
+| full or medium (whole character in the set) | ~23% |
+| close-up / medium close-up (head and shoulders, often from very near) | ~26% |
+| insert of an object or a screen (spike, dragon head, calendar, phone, sign) | ~11% |
+
+| angle | share |
+|---|---|
+| eye level | ~40% |
+| low, looking up (often from the ground or the dashboard) | ~35% |
+| high, looking down (incl. ~5 straight top-down shots) | ~18% |
+| clear dutch tilt | ~8% |
+
+- **Lens:** wide angle almost always. Close-ups are shot from very near with a wide lens,
+  so heads loom and car interiors stretch at the edges; wides run to a deep vanishing
+  point (a road, rails, a street, a hall of soldiers).
+- **Camera height:** at the character's level or below; inside cars the camera sits on
+  the dashboard or the passenger seat.
+- **Framing devices:** frame in a frame (window blinds, a train window, prison bars, a
+  doorway, ~6%), something blurred in the foreground (a head, a jar lid, a car door),
+  points of view through a windscreen (the driver's view, 3 shots), a cross-section of
+  the earth (Jar).
+- **Scale jumps:** tiny figures in huge places (a character on a pole above a canyon,
+  shot from straight above) cut against near faces.
+
+### Camera: movement
+
+- **Every shot moves**, smooth and steady, with no handheld shake and no punch zooms.
+  Dominant motion, from the per-frame tracking: forward push or zoom in ~48%, pull back
+  ~18%, sideways (pan or truck) ~18%, up or down (tilt or crane) ~14%, a near-still
+  drift ~3%. Many shots add a slight roll (a degree or two) while moving.
+- **Two kinds of moves:**
+  1. **Short shots (under 1.5 s, 36%)** are a gentle push or slide, about 1% of the
+     frame width a frame.
+  2. **Long shots (3 s and more, 32%)** are journeys through the set at about twice that
+     speed: the camera flies from a city aerial down to a man on the street (Spike,
+     6.5 s), from a wide street to the hero by a taxi, from a sign into its numbers and
+     back out to the crowd, from a driver's face back to the whole building (the last
+     shot). They establish the place and land on the character, or start on a detail and
+     pull back to reveal where it is.
+- **Shot lengths:** under 1 s 19% · 1–2 s 27% · 2–3 s 22% · 3–5 s 22% · 5 s+ 10%.
+- **Words drive the edit:** a new shot lands on a key word, and the caption word is often
+  the thing on screen.
+
+### Cuts
+
+- **~78% of shot changes are quick cross-dissolves** (94 of 120), usually 8–11 frames
+  (0.3 s), from 3 to 22 frames; the camera keeps moving through them, so the shots
+  flow into each other.
+- **Hard cuts ~21%:** for a shock, a snap to a reaction or a time jump. *Instinct*, one of the
+  newest, uses half hard cuts.
+- **Whips** with motion blur are rare (1 measured, plus a couple of fast swish moves in
+  Railroads).
+- 0–2 cuts in the first 3 s: the first shot can be under a second (Jar, Spike) or a
+  5.5 s drift (Instinct).
+
+### Light and colour
+
+- **Time of day tells the story:** each video changes light once to three times, and the
+  last act is in a different light from the opening.
+  - Jar: daylight hall → sunset → moonlit night → hazy day of rubble.
+  - Instinct: summer day → storm → night with rain.
+  - Spike: day → night → office → day.
+  - Railroads: hard noon sun → golden sunset at the end.
+  - Japan: fluorescent office → night tower → warm lamplight.
+- Hard sun with long shadows, blue skies with puffy clouds, golden hour, moon blue, neon,
+  headlight glare; close-ups lit from one side.
+- Average brightness 0.45, contrast 0.23, saturation 0.39, and it varies: realistic sets
+  are less saturated (0.29–0.32) than the toon sets (0.41–0.49).
+
+### Captions and text on screen
+
+- On screen in almost every frame, **one or two words** at a time (a new caption about
+  every 0.3–0.5 s at 220 words a minute), the caption row centred at **~70% of the
+  height** (the text band measured from 69% to 72%) in all five videos.
+- Heavy, slightly rounded white sans with a thin dark outline and a soft dark shadow,
+  about 2.5% of the frame tall, so small next to most shorts. Never a box, colour change
+  or animation beyond the swap.
+- Nothing else is laid over the picture: no title, logo, progress bar or end card.
+  Information is written on things in the world: "DAYS SINCE LAST CRASH" with flip
+  numbers, a "YOUR SPEED 15" sign, a "HIT THIS TREE" neon arrow, a box marked
+  "STEEL SPIKES QTY 5,000", a phone lock screen, a calendar.
+
+### Sound
+
+- One voice from the first frame to the last: 197–223 words a minute, 0–1 pauses over
+  0.3 s; the video ends 0.03–0.37 s after the last word (no outro).
+- **Mix:** almost mono (the stereo difference is 24–31 dB under the centre), loud and
+  flat: −14 LUFS, loudness range 1.5–2.5 LU, peaks about −2 dBFS. A quiet bed sits ~7–11 dB
+  under the voice where there is a gap to hear it (Spike, Railroads). Sound effects
+  land about 3 times a second. Telling music from effects needs listening, which the
+  measurements can't do.
+
+### Script
+
+- **Hook:** one sentence, 9–19 words, 3–5 s, a strange claim or act said plainly, often
+  "If …" or "He …": "If every car had a spike on the steering wheel, fewer people would
+  die." / "If you plant a tree beside an empty road, cars will steer right into it."
+- **"You see," comes at 5–11%** in four of five: right after the hook it opens the
+  backstory (the problem), and Spike uses it again at 66% for the explanation.
+- **Exactly one question** in each, spoken by a character as doubt or a reaction ("Are
+  you insane?"), between 33% and 73%.
+- Order: hook → backstory → the strange fix and the people's reaction → time passes
+  (calendars, counters) → why it works → a last line that is a concrete picture, a joke
+  to see ("and his seat pushed all the way back"), not a moral and not a loop.
+- Short sentences (11–16 words), "So …" and "But …" turns, plain numbers ("every 39
+  feet", "one, then two, then thirty").
+
+### What this changes for us
+
+The house numbers to hit if we want this kind of pace: ~23 shots a minute, ~78%
+dissolves of about 0.3 s, every shot moving, one or two long "journey" moves per video,
+wide lenses and low cameras, a light change in the last act, captions one or two words
+at ~70% of the height, and −14 LUFS. Our own choices from "How the new style uses this"
+still apply: our cast, our host, our loop endings. Study for style only: no frames,
+characters or art of his are copied.
 
 ## How the new style uses this, and what makes it ours
 
