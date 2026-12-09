@@ -7,6 +7,7 @@
 """
 import math
 import os
+import random
 import sys
 import tempfile
 
@@ -459,7 +460,7 @@ if bpy:
     check('a time-lapse switches the city windows on (from none to all lit)', lv0 < 0.05 and lv1 > 0.95)
     check('a time-lapse turns the sky to dusk and races the painted clouds',
           'duskmix' in sc.world.node_tree.nodes and any('min(max(frame' in d.driver.expression for d in sc.world.node_tree.animation_data.drivers))
-    T.reset((48, 64), samples=1)
+    sc = T.reset((48, 64), samples=1)
     T.sky((20, 24, 52), (64, 56, 96), 0.3)
     K.room(9, 9, 3.2, at=(0, -3, 0))
     K.wainscot(9, 9, at=(0, -3, 0))
@@ -486,6 +487,17 @@ if bpy:
         p = world_to_camera_view(sc, c.ob, root.matrix_world.translation)
         check(f'foreground {kind} stands close to the lens at the {"left" if side < 0 else "right"} edge of the frame',
               p.z < 2.0 and ((p.x < 0.35) if side < 0 else (p.x > 0.65)))
+    lr = W.edge_dressing(T, c, 0.0, 'leaves', side=1, dist=1.3, seed=4, tree=2.5)
+    bpy.context.view_layer.update()
+    lv = [world_to_camera_view(sc, c.ob, o.matrix_world.translation) for o in lr.children if o.name.startswith('nearleafp')]
+    check('foreground leaves keep to their corner of the frame (never float across the middle)',
+          lv and all(q.y > 0.5 for q in lv) and sum(q.x > 0.5 for q in lv) >= len(lv) * 0.7)
+    check('leaves on a moving camera hang from a real tree outside the frame (trunk, limb, crown)',
+          all(any(o.name.startswith(n) for o in bpy.data.objects) for n in ('neartrunk', 'nearlimb', 'nearcrown')))
+    rnd = random.Random(5)
+    phs = [V._phase(rnd, 12.0, (20.0, 22.0)) for _ in range(200)]
+    check('walkers and cars never jump back to the start of their street while the shot is on screen',
+          all(not any(20.0 - 0.1 <= p + k * 12.0 <= 22.0 + 0.1 for k in range(-3, 4)) for p in phs))
 
     # many machines: --part K/N shares every frame once and evenly
     import render  # noqa: E402

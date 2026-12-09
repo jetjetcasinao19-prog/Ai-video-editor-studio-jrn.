@@ -224,7 +224,9 @@ from the start of **that shot**.
     "Billund.", "Los Angeles." — in high over the roofs, banking down into the street.
   - Cities are busy: `V.skyline` puts cars of the era (carriages before 1900, streetcars in the 1920s–40s,
     buses later) and people on its nearer streets; their head and tail lights glow at night.
-    `V.street_traffic(a, b, …)` and `V.crowd(a, b, …)` do the same along one straight street or pavement.
+    `V.street_traffic(a, b, …)` and `V.crowd(a, b, …)` do the same along one straight street or pavement;
+    pass `t=(S.t0, S.t1)` so nobody jumps back to the start of the street while the shot is on screen. The
+    walkers are simple 3D extras: keep them 4 m or more from the lens (close up they read as dark blocks).
   - Time-lapse ("years later", "for 30 years", "it never comes down"): call `T.live_lights()` before the
     cities and houses are built and set `S.timelapse = dict(t0=…, t1=…)`. The sun sinks and swings (the
     shadows sweep), the sky turns to dusk, the clouds blush and race, and the windows switch on one by one.
@@ -233,7 +235,10 @@ from the start of **that shot**.
     the town beyond, a lamp, people, carriages or cars, falling snow.
   - Depth in the foreground: `W.edge_dressing(T, cam, t, 'leaves' | 'post' | 'lamp' | 'grass', side=±1)`
     puts something out of focus at the edge of the frame, close to the lens, so it slides past as the camera
-    moves. One per shot at most, and only where the camera moves.
+    moves. One per shot at most, and only where the camera moves. On a drone flight add `tree=3` to leaves so
+    they hang from a real tree outside the frame; never put leaves on a descent down the middle of a road
+    (whatever ends at the frame edge floats through the middle on the way down — let the palms or lamps there
+    give the depth).
   - Wet ground after rain or at a night gala: `T.wet(material)` — dark, mirror-smooth puddles that the lamps,
     windows and neon shine out of.
 

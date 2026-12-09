@@ -509,9 +509,13 @@ def s_la(T, S):
     W.day(T, seed=5)
     W.street(T, signs=('HOTEL', 'DINER', 'BANK', 'CINEMA', 'DRUGS', 'GROCER', 'THEATER', 'TAILOR'), seed=5, length=110)
     downtown(T, seed=5, near=(28, 230), arc=(-80, 80), keep=lambda x, y: not (abs(x) < 19 and y < 114))  # the city all round the boulevard, low blocks filling the lots behind the shops
-    for a in ((80, 168), (-168, -80)):  # round 4: the drone sees the lots beside the near end too — no bare grass
-        W.V.skyline(center=(0, 40), arc=a, radius=(30, 96), era='1920s', seed=5 + a[0], downtown=0, name='lalots',
-                    keep=lambda x, y: not (abs(x) < 19 and y < 114))
+    def lot(x, y):  # round 4: the lots behind the shops, out to where downtown starts — the drone sees no bare grass
+        if abs(x) < 13.5 and y < 114:
+            return False  # the boulevard and its shops
+        r, a = math.hypot(x, y - 40), math.degrees(math.atan2(-x, y - 40))
+        return not (r >= 28 and abs(a) <= 80 and not (abs(x) < 19 and y < 114))  # downtown stands there already
+    for a in ((20, 170), (-170, -20)):
+        W.V.skyline(center=(0, 40), arc=a, radius=(16, 96), era='1920s', seed=5 + a[0], downtown=0, name='lalots', keep=lot)
     W.V.aircraft('biplane', (-120, 150, 34), (120, 130, 40), period=14.0, t0=S.t0 - 5.0, seed=5, s=1.2)
     K.flock((-40, 60, 22), (40, 50, 24), n=5, period=8.0, s=2.4, seed=5)
     for y in range(0, 100, 9):
