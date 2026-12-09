@@ -168,9 +168,12 @@ print('ok', len(kinds))
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /^ok/);
 });
-function await_sfx() { // the sfx lists without importing the stories twice
+function await_sfx() { // the sfx lists without importing the stories twice (2D stories and the 2.5D Blender ones)
   const src = PROJECTS.map(d => fs.readFileSync(path.join(d, 'story.mjs'), 'utf8')).join('\n');
-  return [...src.matchAll(/type: '([a-z]+)'/g)].map(m => ({ type: m[1] }));
+  const root = path.join(HERE, '..', 'projects');
+  const py = fs.readdirSync(root).map(d => path.join(root, d, 'story3d.py')).filter(f => fs.existsSync(f))
+    .map(f => fs.readFileSync(f, 'utf8')).join('\n');
+  return [...src.matchAll(/type: '([a-z0-9]+)'/g), ...py.matchAll(/'type': '([a-z0-9]+)'/g)].map(m => ({ type: m[1] }));
 }
 
 test('renders a 1-second MP4 with picture and sound', { skip: process.env.NODE_TEST_QUICK === '1' }, async () => {

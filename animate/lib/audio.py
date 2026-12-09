@@ -1120,6 +1120,34 @@ def sfx_signal(kind, pitch=1.0):
         hit = drum_dum(0.5) * 1.2 + bandnoise(int(0.5 * SR), 300, 7000) * np.exp(-np.arange(int(0.5 * SR)) / SR * 12) * 0.6
         out = np.concatenate([roll, np.zeros(len(hit))]); out[len(roll) - 200:len(roll) - 200 + len(hit)] += hit
         return out
+    if kind == 'whistle':  # a cheerful whistled tune (an original 2-bar ditty, not a song), × pitch
+        e = 0.16; mel = [(76, 1), (79, 1), (81, 2), (79, 1), (76, 1), (72, 2), (74, 1), (76, 1), (79, 3)]
+        out = np.zeros(int(sum(d for _, d in mel) * e * SR + SR * 0.4)); at = 0
+        for m, d in mel:
+            f = 440 * 2 ** ((m - 69) / 12) * pitch; n = int((d * e + 0.05) * SR); tt = np.arange(n) / SR
+            ff = f * (1 + 0.018 * np.sin(2 * np.pi * 6.5 * tt)) * (1 - 0.03 * np.exp(-tt * 40))  # vibrato, a little scoop
+            env = np.minimum(1, tt / 0.015) * np.clip((tt[-1] - tt) / 0.04, 0, 1)
+            tone = (np.sin(2 * np.pi * np.cumsum(ff) / SR) + bandnoise(n, f * 0.9, f * 1.2) * 0.12) * env
+            j = int(at * e * SR); out[j:j + n] += tone[:len(out) - j]; at += d
+        return out * 0.32
+    if kind == 'train':  # a steam train going by: chuffs speeding up, wheels on rail joints, a two-note whistle
+        tt = t(2.4); n = len(tt); out = np.zeros(n); at, gap = 0.0, 0.2
+        while at < 2.3:
+            j = int(at * SR); m = int(0.14 * SR); w = np.exp(-np.arange(m) / SR * 22)
+            out[j:j + m] += (bandnoise(m, 120, 2400) * w)[:n - j] * 0.7
+            at += gap; gap = max(0.11, gap * 0.95)
+        for k in range(6):
+            j = int((0.3 + k * 0.36) * SR); m = int(0.06 * SR)
+            out[j:j + m] += (drum_dum(0.06)[:m] * 0.4)[:n - j]
+        wt = tt[(tt > 0.9) & (tt < 2.0)] - 0.9
+        wh = sum(np.sin(2 * np.pi * f * pitch * wt) for f in (440, 554)) * np.clip(wt / 0.05, 0, 1) * np.clip((1.1 - wt) / 0.2, 0, 1)
+        j = int(0.9 * SR); out[j:j + len(wt)] += lowpass(np.tanh(wh * 0.9), 2600)[:n - j] * 0.35
+        return out * np.clip(tt / 0.2, 0, 1) * np.clip((tt[-1] - tt) / 0.4, 0, 1) * 0.6
+    if kind == 'projector':  # a film projector running: a fast shutter clatter and the motor's hum
+        tt = t(2.0); n = len(tt)
+        clatter = (np.sin(2 * np.pi * 24 * tt) > 0.6) * bandnoise(n, 1500, 7000) * 0.35
+        hum = np.sin(2 * np.pi * 120 * tt) * 0.06 + bandnoise(n, 200, 800) * 0.08
+        return (clatter + hum) * np.clip(tt / 0.1, 0, 1) * np.clip((tt[-1] - tt) / 0.3, 0, 1)
     if kind == 'horn':  # a war horn / herald's horn
         tt = t(1.8); f = 196 * pitch * (1 + 0.006 * np.sin(2 * np.pi * 5.5 * tt)) * (1 - 0.04 * np.exp(-tt * 12))
         ph = np.cumsum(f) / SR; s = sum(g * np.sin(2 * np.pi * k * ph) for k, g in ((1, 1), (2, 0.7), (3, 0.5), (4, 0.3), (5, 0.18)))
@@ -1128,6 +1156,12 @@ def sfx_signal(kind, pitch=1.0):
         tt = t(3.0); f0 = 55 * pitch
         s = np.sin(2 * np.pi * f0 * tt) + np.sin(2 * np.pi * f0 * 1.007 * tt) * 0.8 + np.sin(2 * np.pi * f0 * 1.5 * tt) * 0.4 + bandnoise(len(tt), 80, 400) * 0.3
         return s * np.sin(np.pi * tt / tt[-1]) ** 0.6 * 0.35
+    if kind == 'card':  # a stiff card flicked or dealt: a short papery snap
+        tt = t(0.14)
+        return bandnoise(len(tt), 1800, 9000) * np.exp(-tt * 45) * 0.8 + np.sin(2 * np.pi * 1200 * pitch * tt) * np.exp(-tt * 80) * 0.2
+    if kind in AMBIENCES:  # a place's bed used as a one-off cue (a gust of street, a room tone): 2.5 s, faded in and out
+        n = int(2.5 * SR); tt = np.arange(n) / SR
+        return amb_signal(kind, n, seed=int(pitch * 1000) % 97) * 3.0 * np.clip(tt / 0.3, 0, 1) * np.clip((tt[-1] - tt) / 0.6, 0, 1)
     raise ValueError('unknown sfx ' + kind)
 
 
