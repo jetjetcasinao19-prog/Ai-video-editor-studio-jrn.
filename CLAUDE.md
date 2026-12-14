@@ -93,6 +93,14 @@ Test: `cd animate && npm test`. Examples: `animate/projects/bubble-wrap/`
 (Ottoman), `animate/projects/zeigarnik-effect/` (INKBLOT).
 Like `pipeline/`, it is not part of the phone app and is left out of Pages.
 
+**Remotion + Three.js toon 3D** (`animate/remotion3d/`): a second way to make the 2.5D/3D cartoon look —
+inked toon characters in painted 3D sets, beat camera, captions, rendered in Remotion with React Three
+Fiber. From the open-source starter k4878337-lang/inkbeat-shorts (MIT, notices kept); its guide is the
+`inkbeat-shorts` skill (`.claude/skills/inkbeat-shorts/`). Setup: `cd animate/remotion3d && npm ci`.
+Check: `npx remotion still src/index.ts Demo out/demo.jpg --scale=0.5 --gl=angle --timeout=240000`
+(cloud: add `--browser-executable=/opt/pw-browsers/chromium`). Remotion is free for individuals and
+companies of up to 3 people. Style only: never copy Rick's Clips characters, frames or art.
+
 ## Google Flow MCP (merged repo)
 `google-flow-mcp/` is the owner's fork of google-flow-browser-mcp, merged with
 its history. It is a separate Node.js MCP server that drives the Google Flow
