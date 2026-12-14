@@ -403,6 +403,13 @@ older shorts still render; don't start new videos there.)
 - Every render prints a motion check, a frame check and writes `out/<slug>-review.jpg`; `origin3d/compare.py`
   measures it against the reference shorts. Fix what they flag before sending.
 - Projects are named `<topic>-o3d`. Remakes reuse the old short's voice-over (tightened) and checked facts.
+- **Quality gate before every full render** (learned from the first nine remakes — STYLE.md → "Lessons"):
+  1. `make.py --shots` → no "three shots in a row" / "same angle" notes left that you didn't choose on purpose.
+  2. `make.py --sheet` → look at every frame: no camera inside a prop or a crowd, every face whole, no empty
+     close-up, captions clear of faces, graphics readable, stamps short.
+  3. Stills of the risky moments (drones, close-ups, split screens, the loop shot) at full size.
+  4. After the render: motion ≥ 12 % (15 % is Rick's level), still frames < 3 %, loop seam < 15 — then look at
+     `out/<slug>-review.jpg` and redraw only the frames of a bad shot (delete them from `build/frames`, run make.py again).
 
 ### The older stickman engine (styles/toon — old shorts only)
 Everything is in `styles/toon/STYLE.md`; in short:

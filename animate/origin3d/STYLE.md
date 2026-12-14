@@ -131,3 +131,39 @@ Voices here are English only (Kokoro); for other languages use the owner's or an
 - Split screen: `{ at, split: [{ set, A, B }, { set, A, B }] }` shows two places at once, one above the other.
 - `meta.fx` can throw things at the viewer: `fly:bag`, `fly:coin`, `fly:paper`, `fly:star`.
 - Rooms keep every camera inside their walls (`inside: false` on a shot turns it off).
+
+
+## Lessons from the first nine remakes (Dec 2026) — read before every new short
+These are the mistakes that cost a re-render. Check each one on the sheet before rendering.
+
+**Camera**
+- Never put a camera inside or right behind something: a tree, a hill, a tower, a fence, a crowd, a sign's pole.
+  Before a close shot, check what stands between the camera and the subject (people stand at their `pos`; crowds fill
+  `center` ± `spread`). Drone paths must stay above hills (the Great Wall's hills are up to ~2.4 m).
+- In a 9:16 frame the horizontal view is narrow (about 25° at fov 44): at 5 m only ~2.3 m across fits. Put a group
+  within ±1 m of the centre, or pull the camera back.
+- Aim close-ups at a face (y ≈ 1.5 for a 2.4 m character, ~3.5 for a rider on an elephant), never at the space between
+  two people. Automatic angles aim where the shot looks; give `subject: [x, y, z]` when that's empty ground.
+- Fast drones over open ground blur into one colour. Keep drone legs short (≤ 10 m in 2–3 s) or use `speed: 1`.
+- Turn `cover: false` on drones, maps-like wides and the loop shot; let the automatic coverage cut the talky shots.
+- The loop shot: start where the first shot starts (same target, direction and distance) and move the same way.
+
+**Overlays and text**
+- Stamps, confetti and flying things now stop at the next change of place automatically; keep stamp words short
+  (≤ 10 letters) so they don't run off the screen.
+- Speech bubbles wrap onto three lines, but keep them to a few words — the captions carry the full line.
+- Graphics: keep titles in the middle 80 % of the width; the top-left corner is the place tag's, the bottom third is
+  the caption's. Don't repeat in a graphic what the place tag already says.
+- Hold a graphic 1.5–2.5 s. Longer graphics are what pull "pixels moving" below 15 % — cut back to 3D.
+
+**Script and sound**
+- A word used as a cue (`at: 'word'`) that is spoken twice picks the first one; make.py prints a note — use seconds.
+- Sound names are checked before rendering (make.py stops on an unknown name). `wind`, `night`, `room`… are
+  ambience beds for sets, not sound effects. New sounds go in `audio.py` → `S(kind)`.
+- 30–59 s: if tightening (`tighten.py --speed 1.08`) leaves a voice under 30 s, run `--speed 1.0 --pause .35`.
+
+**People**
+- Keep real people generic (no portraits of real faces); draw the costume of the era instead (crown, top hat).
+- Animals: horse (with `rider`), elephant (with `rider`, `armor`), reindeer, dog, cat, bird — `animals: [{ kind, pos, h, act }]`.
+- Crowd looks: `old`, `1600s`, `1930s`, `modern`, `roman`, `legion`, `punic`, `persian`, `hoplite`, `runners`.
+- Arms `bow` draws an archery bow — for bowing use `pose: 'bow'` with `arm: 'hang'`.
