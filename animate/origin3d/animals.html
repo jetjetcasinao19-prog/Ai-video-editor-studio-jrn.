@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0}</style><canvas id=c></canvas>
+<script type=module>
+import { drawAnimal } from './animals.js';
+const L = [['horse', {}], ['horse', { walk: 1.2, rider: 'host' }], ['reindeer', { rudolph: true, expr: 'happy' }], ['dog', { expr: 'happy' }], ['cat', { expr: 'deadpan' }], ['bird', { expr: 'shock' }], ['dog', { walk: 2, expr: 'shock', color: '#5a4a3a' }], ['cat', { expr: 'sleepy', color: '#3a3a3a' }]];
+const c = document.getElementById('c'); c.width = 4 * 512; c.height = 2 * 384; const g = c.getContext('2d'); g.fillStyle = '#f6efe2'; g.fillRect(0, 0, c.width, c.height);
+L.forEach(([k, o], i) => { g.save(); g.translate((i % 4) * 512, Math.floor(i / 4) * 384); g.scale(.5, .5); drawAnimal(g, k, { t: .3, ...o }); g.restore(); });
+window.done = true;
+</script>

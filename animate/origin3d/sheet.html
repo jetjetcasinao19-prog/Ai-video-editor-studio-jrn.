@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf-8>
+<style>@font-face{font-family:"Archivo Black";src:url(../node_modules/@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2)}body{margin:0;background:#fff}</style>
+<canvas id=c></canvas>
+<script type=module>
+import { drawPerson, EXPR } from './chars.js';
+await document.fonts.load('40px "Archivo Black"');
+const Q = new URLSearchParams(location.search), who = Q.get('who') || 'host';
+const WHO = { host: 'host', guy: { jacket: '#2f5d8a', hair: '#5a3a22' }, santa: { jacket: '#c8202c', fur: '#f7f4ee', plump: 40, hat: 'santa', bigBeard: '#f7f4ee', belt: '#1d1816' } }[who];
+const names = Object.keys(EXPR), cols = 8, cw = 300, ch = 330, c = document.getElementById('c');
+c.width = cols * cw; c.height = Math.ceil(names.length / cols) * ch; const g = c.getContext('2d');
+g.fillStyle = '#f6efe2'; g.fillRect(0, 0, c.width, c.height);
+names.forEach((n, i) => {
+  const x = (i % cols) * cw, y = Math.floor(i / cols) * ch;
+  g.save(); g.beginPath(); g.rect(x + 4, y + 4, cw - 8, ch - 50); g.clip(); g.translate(x + cw / 2, y + 4); g.scale(.5, .5); g.translate(-384, -60); drawPerson(g, WHO, { expr: n, t: 1.3, arm: 'hang' }); g.restore();
+  g.font = '30px "Archivo Black"'; g.textAlign = 'center'; g.fillStyle = '#17110f'; g.fillText(n, x + cw / 2, y + ch - 20);
+});
+window.done = true;
+</script>

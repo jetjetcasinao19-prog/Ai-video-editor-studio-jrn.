@@ -1,0 +1,132 @@
+# Renders the 2.5D STICKMAN CARTOON shorts (animate/origin3d, projects/<slug>/story.js) on many GitHub machines at once.
+# Each video is cut into pieces of about 4 s; every machine draws its piece, the last job joins them, makes the
+# soundtrack, encodes the MP4, runs the checks and keeps the MP4 and its review sheet with the run for 30 days.
+# Free for public repositories. Start it by:
+#   - pushing a change to animate/render-queue-o3d.txt (one project folder per line), or
+#   - Actions tab → "Render stickman shorts" → Run workflow.
+# Then open the run → Artifacts → video--<project>.
+name: Render stickman shorts
+on:
+  push:
+    paths: [animate/render-queue-o3d.txt]
+  workflow_dispatch:
+    inputs:
+      projects:
+        description: Project folders in animate/projects, separated by spaces
+        required: true
+      seconds:
+        description: Seconds of video per machine
+        default: '4'
+permissions:
+  contents: read
+  actions: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      parts: ${{ steps.p.outputs.parts }}
+      projects: ${{ steps.p.outputs.projects }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - id: p
+        env:
+          IN_PROJECTS: ${{ github.event.inputs.projects }}
+          IN_SECONDS: ${{ github.event.inputs.seconds }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          names = os.environ.get('IN_PROJECTS') or ' '.join(l.strip() for l in open('animate/render-queue-o3d.txt') if l.strip() and not l.lstrip().startswith('#'))
+          step = float(os.environ.get('IN_SECONDS') or 4)
+          names = [x for x in names.split() if os.path.exists(f'animate/projects/{x}/story.js')]
+          parts = []
+          for p in names:
+              d = float(subprocess.run(['node', '-e', f"import('./animate/projects/{p}/story.js').then(m => console.log(m.meta.duration))"], capture_output=True, text=True).stdout or 0)
+              t = 0.0
+              while t < d - 1e-6: parts.append(dict(project=p, a=round(t, 3), b=round(min(d, t + step), 3))); t += step
+          parts = parts[:250]
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f: f.write(f'parts={json.dumps(parts)}\nprojects={json.dumps(names)}\n')
+          print('projects:', names, 'pieces:', len(parts))
+          PY
+  render:
+    needs: plan
+    if: needs.plan.outputs.projects != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.parts) }}
+    name: draw ${{ matrix.project }} ${{ matrix.a }}–${{ matrix.b }} s
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: animate/package-lock.json}
+      - run: npm ci --no-audit --no-fund
+        working-directory: animate
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - name: Browser and tools
+        run: |
+          pip install playwright numpy scipy soundfile pillow
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y -qq ffmpeg
+      - name: Draw this machine's piece
+        working-directory: animate
+        run: python3 origin3d/make.py projects/${{ matrix.project }} --frames-only --from ${{ matrix.a }} --to ${{ matrix.b }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames--${{ matrix.project }}--${{ matrix.a }}
+          path: animate/projects/${{ matrix.project }}/build/frames
+          retention-days: 1
+          compression-level: 0
+  finish:
+    needs: [plan, render]
+    if: always() && needs.plan.outputs.projects != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ${{ fromJSON(needs.plan.outputs.projects) }}
+    name: finish ${{ matrix.project }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: animate/package-lock.json}
+      - run: npm ci --no-audit --no-fund
+        working-directory: animate
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: |
+          pip install playwright numpy scipy soundfile pillow
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames--${{ matrix.project }}--*
+          merge-multiple: true
+          path: animate/projects/${{ matrix.project }}/build/frames
+      - name: Join, soundtrack, encode, checks (frames already drawn are kept)
+        working-directory: animate
+        run: |
+          python3 origin3d/make.py projects/${{ matrix.project }} | tee build.log
+          { echo "### ${{ matrix.project }}"; grep -E "done|nearly still|median pixels|loop seam|frame check|review sheet" build.log; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the MP4 and its review sheet with this run (30 days)
+        uses: actions/upload-artifact@v4
+        with:
+          name: video--${{ matrix.project }}
+          path: animate/projects/${{ matrix.project }}/out
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - name: Delete this video's frame artifacts
+        if: success()
+        run: |
+          for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq '.artifacts[] | select(.name | startswith("frames--${{ matrix.project }}--")) | .id'); do
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"; done
