@@ -1,0 +1,616 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "Before dog tags, soldiers had to make their own. 1860s, the American Civil War. Before big battles, many soldiers pin paper notes with their names to their coats, so they can be identified if they don't come home. Some buy metal ID badges from camp merchants with their own money. In 1862, a New Yorker offers to make ID discs for every soldier. The War Department says no. Finally, in 1906, the U.S. Army orders an aluminum disc about the size of a half dollar stamped with each soldier's details. In 1916, they add a second tag. One stays with the soldier, one goes to the records. A homemade paper note became a tradition every soldier wears. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "Before",
+   "start": 0.0,
+   "end": 0.324
+  },
+  {
+   "w": "dog",
+   "start": 0.324,
+   "end": 0.657
+  },
+  {
+   "w": "tags,",
+   "start": 0.657,
+   "end": 1.509
+  },
+  {
+   "w": "soldiers",
+   "start": 1.509,
+   "end": 1.62
+  },
+  {
+   "w": "had",
+   "start": 1.62,
+   "end": 1.861
+  },
+  {
+   "w": "to",
+   "start": 1.861,
+   "end": 1.991
+  },
+  {
+   "w": "make",
+   "start": 1.991,
+   "end": 2.194
+  },
+  {
+   "w": "their",
+   "start": 2.194,
+   "end": 2.361
+  },
+  {
+   "w": "own.",
+   "start": 2.361,
+   "end": 2.898
+  },
+  {
+   "w": "1860s,",
+   "start": 2.898,
+   "end": 3.88
+  },
+  {
+   "w": "the",
+   "start": 3.88,
+   "end": 4.046
+  },
+  {
+   "w": "American",
+   "start": 4.046,
+   "end": 4.528
+  },
+  {
+   "w": "Civil",
+   "start": 4.528,
+   "end": 4.954
+  },
+  {
+   "w": "War.",
+   "start": 4.954,
+   "end": 5.176
+  },
+  {
+   "w": "Before",
+   "start": 5.352,
+   "end": 5.593
+  },
+  {
+   "w": "big",
+   "start": 5.593,
+   "end": 5.852
+  },
+  {
+   "w": "battles,",
+   "start": 5.852,
+   "end": 6.546
+  },
+  {
+   "w": "many",
+   "start": 6.546,
+   "end": 6.713
+  },
+  {
+   "w": "soldiers",
+   "start": 6.713,
+   "end": 7.139
+  },
+  {
+   "w": "pin",
+   "start": 7.139,
+   "end": 7.454
+  },
+  {
+   "w": "paper",
+   "start": 7.454,
+   "end": 7.806
+  },
+  {
+   "w": "notes",
+   "start": 7.806,
+   "end": 8.12
+  },
+  {
+   "w": "with",
+   "start": 8.12,
+   "end": 8.343
+  },
+  {
+   "w": "their",
+   "start": 8.343,
+   "end": 8.509
+  },
+  {
+   "w": "names",
+   "start": 8.509,
+   "end": 8.88
+  },
+  {
+   "w": "to",
+   "start": 8.88,
+   "end": 9.083
+  },
+  {
+   "w": "their",
+   "start": 9.083,
+   "end": 9.213
+  },
+  {
+   "w": "coats,",
+   "start": 9.213,
+   "end": 9.741
+  },
+  {
+   "w": "so",
+   "start": 9.796,
+   "end": 9.907
+  },
+  {
+   "w": "they",
+   "start": 9.907,
+   "end": 10.037
+  },
+  {
+   "w": "can",
+   "start": 10.037,
+   "end": 10.148
+  },
+  {
+   "w": "be",
+   "start": 10.148,
+   "end": 10.259
+  },
+  {
+   "w": "identified",
+   "start": 10.259,
+   "end": 10.87
+  },
+  {
+   "w": "if",
+   "start": 10.87,
+   "end": 11.111
+  },
+  {
+   "w": "they",
+   "start": 11.111,
+   "end": 11.241
+  },
+  {
+   "w": "don't",
+   "start": 11.241,
+   "end": 11.444
+  },
+  {
+   "w": "come",
+   "start": 11.444,
+   "end": 11.648
+  },
+  {
+   "w": "home.",
+   "start": 11.648,
+   "end": 12.12
+  },
+  {
+   "w": "Some",
+   "start": 12.12,
+   "end": 12.269
+  },
+  {
+   "w": "buy",
+   "start": 12.269,
+   "end": 12.565
+  },
+  {
+   "w": "metal",
+   "start": 12.565,
+   "end": 12.954
+  },
+  {
+   "w": "ID",
+   "start": 12.954,
+   "end": 13.324
+  },
+  {
+   "w": "badges",
+   "start": 13.324,
+   "end": 13.694
+  },
+  {
+   "w": "from",
+   "start": 13.694,
+   "end": 13.972
+  },
+  {
+   "w": "camp",
+   "start": 13.972,
+   "end": 14.287
+  },
+  {
+   "w": "merchants",
+   "start": 14.287,
+   "end": 14.694
+  },
+  {
+   "w": "with",
+   "start": 14.528,
+   "end": 15.102
+  },
+  {
+   "w": "their",
+   "start": 15.102,
+   "end": 15.269
+  },
+  {
+   "w": "own",
+   "start": 15.269,
+   "end": 15.454
+  },
+  {
+   "w": "money.",
+   "start": 15.454,
+   "end": 15.833
+  },
+  {
+   "w": "In",
+   "start": 15.833,
+   "end": 15.926
+  },
+  {
+   "w": "1862,",
+   "start": 15.926,
+   "end": 16.991
+  },
+  {
+   "w": "a",
+   "start": 16.991,
+   "end": 17.139
+  },
+  {
+   "w": "New",
+   "start": 17.139,
+   "end": 17.306
+  },
+  {
+   "w": "Yorker",
+   "start": 17.306,
+   "end": 17.676
+  },
+  {
+   "w": "offers",
+   "start": 17.676,
+   "end": 17.954
+  },
+  {
+   "w": "to",
+   "start": 17.954,
+   "end": 18.102
+  },
+  {
+   "w": "make",
+   "start": 18.102,
+   "end": 18.306
+  },
+  {
+   "w": "ID",
+   "start": 18.306,
+   "end": 18.731
+  },
+  {
+   "w": "discs",
+   "start": 18.731,
+   "end": 19.046
+  },
+  {
+   "w": "for",
+   "start": 19.046,
+   "end": 19.269
+  },
+  {
+   "w": "every",
+   "start": 19.269,
+   "end": 19.713
+  },
+  {
+   "w": "soldier.",
+   "start": 19.713,
+   "end": 20.278
+  },
+  {
+   "w": "The",
+   "start": 20.296,
+   "end": 20.426
+  },
+  {
+   "w": "War",
+   "start": 20.426,
+   "end": 20.574
+  },
+  {
+   "w": "Department",
+   "start": 20.574,
+   "end": 20.889
+  },
+  {
+   "w": "says",
+   "start": 20.889,
+   "end": 21.426
+  },
+  {
+   "w": "no.",
+   "start": 21.426,
+   "end": 21.87
+  },
+  {
+   "w": "Finally,",
+   "start": 21.954,
+   "end": 22.491
+  },
+  {
+   "w": "in",
+   "start": 22.491,
+   "end": 22.583
+  },
+  {
+   "w": "1906,",
+   "start": 22.583,
+   "end": 23.435
+  },
+  {
+   "w": "the",
+   "start": 23.435,
+   "end": 23.852
+  },
+  {
+   "w": "U.S.",
+   "start": 23.852,
+   "end": 24.185
+  },
+  {
+   "w": "Army",
+   "start": 24.185,
+   "end": 24.481
+  },
+  {
+   "w": "orders",
+   "start": 24.481,
+   "end": 24.889
+  },
+  {
+   "w": "an",
+   "start": 24.889,
+   "end": 25.074
+  },
+  {
+   "w": "aluminum",
+   "start": 25.074,
+   "end": 25.519
+  },
+  {
+   "w": "disc",
+   "start": 25.519,
+   "end": 25.87
+  },
+  {
+   "w": "about",
+   "start": 25.87,
+   "end": 26.204
+  },
+  {
+   "w": "the",
+   "start": 26.204,
+   "end": 26.352
+  },
+  {
+   "w": "size",
+   "start": 26.352,
+   "end": 26.611
+  },
+  {
+   "w": "of",
+   "start": 26.611,
+   "end": 26.741
+  },
+  {
+   "w": "a",
+   "start": 26.741,
+   "end": 26.833
+  },
+  {
+   "w": "half",
+   "start": 26.833,
+   "end": 27.056
+  },
+  {
+   "w": "dollar",
+   "start": 27.056,
+   "end": 27.333
+  },
+  {
+   "w": "stamped",
+   "start": 27.185,
+   "end": 27.861
+  },
+  {
+   "w": "with",
+   "start": 27.861,
+   "end": 28.065
+  },
+  {
+   "w": "each",
+   "start": 28.065,
+   "end": 28.398
+  },
+  {
+   "w": "soldier's",
+   "start": 28.398,
+   "end": 28.972
+  },
+  {
+   "w": "details.",
+   "start": 28.972,
+   "end": 29.287
+  },
+  {
+   "w": "In",
+   "start": 29.648,
+   "end": 29.759
+  },
+  {
+   "w": "1916,",
+   "start": 29.759,
+   "end": 30.843
+  },
+  {
+   "w": "they",
+   "start": 30.843,
+   "end": 30.935
+  },
+  {
+   "w": "add",
+   "start": 30.935,
+   "end": 31.157
+  },
+  {
+   "w": "a",
+   "start": 31.157,
+   "end": 31.324
+  },
+  {
+   "w": "second",
+   "start": 31.324,
+   "end": 31.694
+  },
+  {
+   "w": "tag.",
+   "start": 31.694,
+   "end": 32.148
+  },
+  {
+   "w": "One",
+   "start": 32.231,
+   "end": 32.417
+  },
+  {
+   "w": "stays",
+   "start": 32.417,
+   "end": 32.731
+  },
+  {
+   "w": "with",
+   "start": 32.731,
+   "end": 32.898
+  },
+  {
+   "w": "the",
+   "start": 32.898,
+   "end": 32.972
+  },
+  {
+   "w": "soldier,",
+   "start": 32.972,
+   "end": 33.556
+  },
+  {
+   "w": "one",
+   "start": 33.556,
+   "end": 33.741
+  },
+  {
+   "w": "goes",
+   "start": 33.741,
+   "end": 34.056
+  },
+  {
+   "w": "to",
+   "start": 34.056,
+   "end": 34.185
+  },
+  {
+   "w": "the",
+   "start": 34.185,
+   "end": 34.278
+  },
+  {
+   "w": "records.",
+   "start": 34.278,
+   "end": 34.63
+  },
+  {
+   "w": "A",
+   "start": 34.861,
+   "end": 34.972
+  },
+  {
+   "w": "homemade",
+   "start": 34.972,
+   "end": 35.62
+  },
+  {
+   "w": "paper",
+   "start": 35.62,
+   "end": 36.083
+  },
+  {
+   "w": "note",
+   "start": 36.083,
+   "end": 36.38
+  },
+  {
+   "w": "became",
+   "start": 36.38,
+   "end": 36.787
+  },
+  {
+   "w": "a",
+   "start": 36.787,
+   "end": 36.954
+  },
+  {
+   "w": "tradition",
+   "start": 36.954,
+   "end": 37.324
+  },
+  {
+   "w": "every",
+   "start": 37.324,
+   "end": 37.907
+  },
+  {
+   "w": "soldier",
+   "start": 37.907,
+   "end": 38.352
+  },
+  {
+   "w": "wears.",
+   "start": 38.352,
+   "end": 38.954
+  },
+  {
+   "w": "Every",
+   "start": 39.009,
+   "end": 39.306
+  },
+  {
+   "w": "legend",
+   "start": 39.306,
+   "end": 39.75
+  },
+  {
+   "w": "has",
+   "start": 39.75,
+   "end": 40.111
+  },
+  {
+   "w": "a",
+   "start": 40.111,
+   "end": 40.185
+  },
+  {
+   "w": "beginning.",
+   "start": 40.185,
+   "end": 40.75
+  }
+ ]
+}
