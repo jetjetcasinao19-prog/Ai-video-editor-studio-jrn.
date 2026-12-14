@@ -167,3 +167,23 @@ These are the mistakes that cost a re-render. Check each one on the sheet before
 - Animals: horse (with `rider`), elephant (with `rider`, `armor`), reindeer, dog, cat, bird — `animals: [{ kind, pos, h, act }]`.
 - Crowd looks: `old`, `1600s`, `1930s`, `modern`, `roman`, `legion`, `punic`, `persian`, `hoplite`, `runners`.
 - Arms `bow` draws an archery bow — for bowing use `pose: 'bow'` with `arm: 'hang'`.
+
+## Viral kit (Dec 2026) — use on every new short
+- `meta.hook: 'IT NEVER HAPPENED?'` — a big bold question over the first 1.6 s (2–6 words; it splits into two even
+  lines and fades in, so the loop still matches). `meta.hookB` — a second opening for an A/B test:
+  `make.py projects/<slug> --variant B` redraws only the first 3 s and reuses the rest (about a minute).
+- `meta.rehook: [seconds or word, 'BUT…']` — at the twist, about 40 % in: a white flash, a punch-in and a slanted red
+  banner (2–3 words).
+- `meta.pops: [[seconds or word, '490 BC', 1.3], …]` — key numbers and names pop up as chunky 3D letters, top third.
+- `meta.look: 'ancient' | 'war' | 'cold' | 'fifties' | 'night' | 'warm'` — one colour grade for the whole short.
+- Risers and impacts are added by themselves before each graphic, split screen, title scroll, re-hook and pop
+  (`meta.autoHits: false` turns them off; hand-placed sounds within 0.3 s win).
+- Every full render also writes `out/<slug>-thumb.jpg` (`meta.thumbAt`, `meta.thumbText`, else the hook) and
+  `out/<slug>-post.md`: title, description (`meta.description`), the pinned-comment question (`meta.question` —
+  always set one: it brings comments without breaking the loop), sources and the channel's hashtags. Never posted
+  automatically.
+- Voice pace: remakes are tightened with `tighten.py --speed 1.12` (about 3.4 words a second, Rick's pace); if that
+  leaves under 30 s, use `--speed 1.0 --pause .35`.
+- The loop sounds seamless too: music loops on whole beats, every sound wraps round the end, ambience doesn't dip.
+- After a short is posted: the owner's retention graph → `python3 origin3d/retention.py projects/<slug> <drop times>`
+  → fix the cause and add the lesson to "Lessons" above.

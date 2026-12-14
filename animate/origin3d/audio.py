@@ -266,7 +266,7 @@ ambBus = np.zeros(N); segs = A.get('amb') or []
 for i, (t0, kind, *_r) in enumerate(segs):
     t1 = segs[i + 1][0] if i + 1 < len(segs) else T; d = t1 - t0 + .3
     if not kind or d <= 0: continue
-    s1 = amb(kind, d); f = np.minimum(1, np.minimum(tt(d) / .15, (d - tt(d)) / .15)); j = int(t0 * SR); s1 = (s1 * f)[:N - j]; ambBus[j:j + len(s1)] += s1
+    s1 = amb(kind, d); f = np.minimum(1, np.minimum(tt(d) / .15 if t0 > .01 else 1, (d - tt(d)) / .15 if t0 + d < T - .01 else 1));   # no dip at the loop point j = int(t0 * SR); s1 = (s1 * f)[:N - j]; ambBus[j:j + len(s1)] += s1
 
 env = np.sqrt(np.convolve(voice ** 2, np.ones(2205) / 2205, 'same')); duck = 1 - .5 * np.clip(env / .08, 0, 1)
 # a licensed song instead of the generated score: music.song = 'brand/music/<file>.mp3' (path from the repo root), music.songGain

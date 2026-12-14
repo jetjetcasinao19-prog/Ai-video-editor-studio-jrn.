@@ -278,7 +278,44 @@ function finish(t, set) {
   o.fillStyle = o.createPattern(grain, 'repeat'); o.save(); o.translate(-gx, -gy); o.fillRect(gx, gy, Wn, H); o.restore();
   o.globalCompositeOperation = 'source-over'; o.globalAlpha = 1;
   if (PAL) { const id = o.getImageData(0, 0, Wn, H), d = id.data; for (let i = 0; i < d.length; i += 4) { const k = ((d[i] >> 3) << 10) | ((d[i + 1] >> 3) << 5) | (d[i + 2] >> 3); d[i] = PAL[k * 3]; d[i + 1] = PAL[k * 3 + 1]; d[i + 2] = PAL[k * 3 + 2]; } o.putImageData(id, 0, 0); }
-  const g = o.createRadialGradient(Wn / 2, H * .47, H * .28, Wn / 2, H / 2, H * .66); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(20,8,6,.40)'); o.fillStyle = g; o.fillRect(0, 0, Wn, H);
+  // [tint, tint strength, vignette, saturation, sepia]
+  const LOOK = { ancient: ['#c8904a', .3, .5, .82, .38], war: ['#6a8aa8', .32, .56, .55, .1], cold: ['#5a8ad0', .3, .48, .75, 0], fifties: ['#f0a070', .26, .42, 1.3, .18], night: ['#3a4a9a', .34, .56, .7, 0], warm: ['#f0b060', .24, .42, 1.12, .12] }[meta.look];
+  if (LOOK) { spd.filter = `saturate(${LOOK[3]}) sepia(${LOOK[4]})`; spd.drawImage(out, 0, 0); spd.filter = 'none'; o.drawImage(spdC, 0, 0);
+    o.globalCompositeOperation = 'soft-light'; o.globalAlpha = LOOK[1]; o.fillStyle = LOOK[0]; o.fillRect(0, 0, Wn, H); o.globalCompositeOperation = 'source-over'; o.globalAlpha = 1; }
+  const g = o.createRadialGradient(Wn / 2, H * .47, H * .28, Wn / 2, H / 2, H * .66); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(20,8,6,${LOOK ? LOOK[2] : .40})`); o.fillStyle = g; o.fillRect(0, 0, Wn, H);
+}
+// ---- viral kit (Dec 2026) ----
+// (1) meta.hook = 'IT NEVER HAPPENED?' — a big bold question over the first 1.6 s (variant B: meta.hookB)
+// (2) meta.rehook = [when, 'BUT…'] — at the twist (~40 % in): a flash, a punch-in and a slanted banner for 1.2 s
+// (6) meta.pops = [[when, '490 BC', seconds?], …] — a key number or name pops up as chunky 3D letters
+const HOOKTXT = VARIANT === 'B' && meta.hookB ? meta.hookB : meta.hook, HOOKD = meta.hookDur ?? 1.6;
+const REH = meta.rehook ? [typeof meta.rehook[0] === 'string' ? at(meta.rehook[0]) : meta.rehook[0], meta.rehook[1]] : null;
+const POPS = (meta.pops || []).map(([w, txt, d = 1.3]) => [typeof w === 'string' ? at(w) : w, txt, d]);
+function bigWords(txt, x, y, size, { fill = '#fff', hot = HOTC, depth = 0, maxW = Wn * .86 } = {}) {
+  const lines = String(txt).split('\n'); o.textAlign = 'center'; o.textBaseline = 'middle';
+  let fs = size; o.font = `${fs}px "Archivo Black"`; while (lines.some(l => o.measureText(l).width > maxW) && fs > 20 * S) o.font = `${fs -= 4 * S}px "Archivo Black"`;
+  lines.forEach((l, i) => { const yy = y + (i - (lines.length - 1) / 2) * fs * 1.05;
+    for (let k = depth; k > 0; k--) { o.fillStyle = k === depth ? INK : '#3a2a20'; o.fillText(l, x + k * 1.6 * S, yy + k * 2.2 * S); }   // extruded sides
+    o.lineWidth = 14 * S; o.strokeStyle = INK; o.lineJoin = 'round'; o.strokeText(l, x, yy); o.fillStyle = i === lines.length - 1 && lines.length > 1 ? hot : fill; o.fillText(l, x, yy); });
+}
+// two lines of about equal length (a hook reads as one punchy block)
+const balance = txt => { if (txt.includes('\n')) return txt; const w = txt.split(' '); if (w.length < 3) return txt; let best = 1, bd = 1e9; for (let i = 1; i < w.length; i++) { const d = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (d < bd) { bd = d; best = i; } } return w.slice(0, best).join(' ') + '\n' + w.slice(best).join(' '); };
+function hookCard(t) {
+  if (!HOOKTXT || t > HOOKD) return; const k = eo(clamp(t / .18)), out_ = smooth(clamp((t - HOOKD + .2) / .2)), sh = t < .35 ? Math.sin(t * 90) * 5 * S * (1 - t / .35) : 0;
+  o.save(); o.globalAlpha = Math.min(1, t / .12) * (1 - out_); o.translate(Wn / 2 + sh, H * .3);   // fades in, so frame 0 still matches the loop's last frame o.rotate(-.035); o.scale(1.25 - .25 * k, 1.25 - .25 * k);
+  bigWords(balance(HOOKTXT), 0, 0, 118 * S, { depth: 6 }); o.restore();
+}
+function rehook(t) {
+  if (!REH) return; const u = t - REH[0]; if (u < 0 || u > 1.2) return;
+  if (u < .1) { o.fillStyle = `rgba(255,255,255,${.75 * (1 - u / .1)})`; o.fillRect(0, 0, Wn, H); }
+  const k = eo(clamp(u / .2)), e = smooth(clamp((u - 1) / .2)); o.save(); o.globalAlpha = 1 - e; o.translate(Wn / 2 + (1 - k) * Wn, H * .24); o.rotate(-.06);
+  o.font = `${84 * S}px "Archivo Black"`; const w = Math.min(Wn * .9, o.measureText(REH[1]).width + 80 * S); o.fillStyle = '#d0202c'; o.strokeStyle = INK; o.lineWidth = 8 * S; o.fillRect(-w / 2, -70 * S, w, 140 * S); o.strokeRect(-w / 2, -70 * S, w, 140 * S);
+  bigWords(REH[1], 0, 4 * S, 84 * S, { maxW: w - 50 * S }); o.restore();
+}
+function pops(t) {
+  for (const [a, txt, d] of POPS) { const u = t - a; if (u < 0 || u > d) continue; const k = eo(clamp(u / .22)), e = smooth(clamp((u - d + .2) / .2)), bob = Math.sin(u * 5) * 6 * S;
+    o.save(); o.globalAlpha = 1 - e; o.translate(Wn / 2, H * .2 + (1 - k) * 160 * S + bob); o.rotate(-.05 + .05 * k); o.transform(1, 0, -.12 * (1 - k), 1, 0, 0); o.scale(.4 + .6 * k + .08 * Math.sin(clamp(u / .35) * Math.PI), .4 + .6 * k);
+    bigWords(txt, 0, 0, 120 * S, { fill: HOTC, depth: 10 }); o.restore(); }
 }
 // era tags: [start (s or word), end, big, small]
 const TAGS = (S0.tags || []).map(([s, e, h, sub]) => [typeof s === 'string' ? at(s) : s, typeof e === 'string' ? at(e) : e, h, sub]);
@@ -384,8 +421,12 @@ const FXL = (meta.fx || []).map(([w, kind, d = 1.6]) => { const t0 = typeof w ==
   if (j < 0) return [t0, kind, d]; const edge = SEG[j].t - (SEG[j].tr ? (SEG[j].tr[1] || .3) / 2 : 0) - .03; return [t0, kind, Math.max(.3, Math.min(d, edge - t0))]; });
 for (const [t0] of FREEZE) SFX.push([t0, 'scratch', .9]);
 for (const w of [].concat(meta.follow || [])) { const a = typeof w === 'string' ? at(w) : w; SFX.push([a, 'pop', .8], [a + .62, 'tick', 1], [a + .9, 'ding', .6]); }
+if (meta.autoHits !== false) { let last = -9; const near = t => SFX.some(x => Math.abs(x[0] - t) < .3);
+  const marks = [...SEG.slice(1).filter(s => s.graphic || s.split || (s.tr && ['scroll', 'zoom', 'flash'].includes(s.tr[0]))).map(s => s.t), ...(REH ? [REH[0]] : []), ...POPS.map(p => p[0])].sort((a, b) => a - b);
+  for (const m of marks) { if (m - last < 3.5 || m < .8) continue; last = m; if (!near(m - .8)) SFX.push([m - .8, 'riser', .45, .8]); if (!near(m)) SFX.push([m, 'impact', .5]); } }
 for (const [t0, kind] of FXL) { const k = kind.split(':')[0]; SFX.push([t0, { money: 'coins', confetti: 'cheer', stamp: 'stamp', bulb: 'ding', punch: 'hit', shake: 'thud', hearts: 'sparkle', sparkle: 'sparkle' }[k] || 'pop', .8]); }
 const VFX = (meta.voiceFx || []).map(([a, b, k]) => [typeof a === 'string' ? at(a) : a, typeof b === 'string' ? Wd.find(w => w.start >= at(b) - .01).end : b, k]);
+window.META = { title: meta.title, hook: meta.hook, hookB: meta.hookB, thumbAt: meta.thumbAt, thumbText: meta.thumbText, question: meta.question, description: meta.description, sources: (meta.sources || []).map(x => x[1]), brandKit: meta.brandKit || '' };
 window.AUDIO = { voiceFx: VFX, T, cuts: SEG.slice(1).map(s => [s.t, s.tr ? s.tr[0] : 'move']), loop: LOOPAT, sfx: SFX, music: MUS, amb: SEG.map((s, i) => [s.t, setOf(i).amb, setOf(i).reverb || null]) };
 const [frzC, frz] = mk(Wn, H);
 function freezeLook(t) {
@@ -413,10 +454,11 @@ function fxOver(t) {
   let dx = 0, dy = 0, z = 1;
   if (PULSE) { let j = CHUNKS.length - 1; while (j > 0 && CHUNKS[j][1] > t) j--; const u = t - CHUNKS[j][1]; if (u >= 0 && u < .4) { const hot = meta.hot && meta.hot.test(CHUNKS[j][0]); z *= 1 + PULSE * (hot ? 1.4 : 1) * Math.exp(-u / .11) + (hot ? PUNCH * Math.min(1, u / .05) * Math.exp(-Math.max(0, u - .05) / .14) : 0); } }
   for (const [a, kind, d] of FXL) { const u = t - a; if (u < 0 || u > d) continue; const [sx, sy] = FX_SHAKE(kind, u); dx += sx * S; dy += sy * S; z *= FX_PUNCH(kind, u); }
+  if (REH) { const u = t - REH[0]; if (u >= 0 && u < .6) z *= 1 + .14 * Math.min(1, u / .06) * Math.exp(-Math.max(0, u - .06) / .2); }
   if (dx || dy || z !== 1) { frz.drawImage(out, 0, 0); o.save(); o.translate(Wn / 2 + dx, H / 2 + dy); o.scale(z, z); o.drawImage(frzC, -Wn / 2, -H / 2); o.restore(); }
   for (const [a, kind, d] of FXL) { const u = t - a; if (u >= 0 && u <= d && !['shake', 'punch'].includes(kind)) overlayFx(o, Wn, H, kind, u, S); }
 }
-window.frame = (n, q = .93) => { const t = n / FPS; const fz = FREEZE.find(([a, , , d]) => t >= a && t < a + d); const set = composite(fz ? fz[0] : t); if (!fz) speedFx(t); finish(fz ? fz[0] : t, set); freezeLook(t); fxOver(t); tags(t); if (S0.overlay) S0.overlay(o, t, { W: Wn, H, S, INK, at, eo, smooth, clamp }); narrator(t); brand(t); sources(t); caption(t); return out.toDataURL('image/jpeg', q); };
+window.frame = (n, q = .93) => { const t = n / FPS; const fz = FREEZE.find(([a, , , d]) => t >= a && t < a + d); const set = composite(fz ? fz[0] : t); if (!fz) speedFx(t); finish(fz ? fz[0] : t, set); freezeLook(t); fxOver(t); tags(t); hookCard(t); rehook(t); pops(t); if (S0.overlay) S0.overlay(o, t, { W: Wn, H, S, INK, at, eo, smooth, clamp }); narrator(t); brand(t); sources(t); caption(t); return out.toDataURL('image/jpeg', q); };
 // ---- automatic check of one frame: faces cut by the frame edge, captions over faces, dark frames ----
 window.check = n => {
   const t = n / FPS, issues = [];

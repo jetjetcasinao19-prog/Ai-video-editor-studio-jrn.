@@ -11,7 +11,7 @@
            --platform youtube|tiktok|reels|square (caption height), --w 1080, --from S --to S
 A stopped render picks up where it stopped (frames already drawn are kept, per version).
 """
-import argparse, base64, json, os, socket, subprocess, sys, time
+import shutil, argparse, base64, json, os, socket, subprocess, sys, time
 from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
@@ -91,6 +91,14 @@ try:
         if _bad: raise SystemExit('unknown sound name(s) in sfx: ' + ', '.join(_bad) + '\n  known: ' + ' '.join(sorted(_known)))
         for c in g.evaluate('window.CUEWARN || []'): print(f"note: the cue word '{c['w']}' is spoken {len(c['times'])} times {c['times']} — the first is used; give a number of seconds if you meant another")
         fd = os.path.join(build, 'frames' + tag); os.makedirs(fd, exist_ok=True)
+        if A.variant != 'A' and not A.draft:   # a hook variant: copy the A frames after the first 3 s, draw only the opening
+            fa = os.path.join(build, 'frames' + tag.replace('-' + A.variant, '')); keep = round(3.0 * fps)
+            if os.path.isdir(fa):
+                for f in os.listdir(fa):
+                    if f.endswith('.jpg') and int(f[:5]) >= keep and not os.path.exists(os.path.join(fd, f)):
+                        try: os.link(os.path.join(fa, f), os.path.join(fd, f))
+                        except OSError: shutil.copy(os.path.join(fa, f), os.path.join(fd, f))
+        story_meta2 = g.evaluate('window.META'); json.dump(story_meta2, open(os.path.join(build, 'meta' + tag + '.json'), 'w'))
         n0, n1 = round(A.t0 * fps), round(A.t1 * fps) if A.t1 else total
         t = time.time(); done = 0
         for n in range(n0, n1):
@@ -129,3 +137,17 @@ if pick:
         im = Image.open(f).resize((tw, th)); sheet.paste(im, ((i % cols) * tw, (i // cols) * th)); dr.text(((i % cols) * tw + 6, (i // cols) * th + 4), f'{i * 2} s', fill='yellow', font=font)
     for j, l in enumerate(lines): dr.text((10, rows * th + 12 + j * 22), l.strip(), fill='white', font=font)
     rv = P('out', story_meta['slug'] + tag + '-review.jpg'); sheet.save(rv, quality=85); print('review sheet →', rv)
+# (10) the thumbnail and (11) the post copy, made with every full render
+if not A.draft:
+    M = json.load(open(os.path.join(build, 'meta' + tag + '.json'))) if os.path.exists(os.path.join(build, 'meta' + tag + '.json')) else {}
+    txt = M.get('thumbText') or (M.get('hookB') if A.variant == 'B' else None) or M.get('hook') or ''
+    subprocess.run([sys.executable, os.path.abspath(__file__), A.project, '--thumb', str(M.get('thumbAt') or 1.0), '--text', txt, '--variant', A.variant], capture_output=True)
+    kit = os.path.join(ROOT, '..', 'brand', M['brandKit'], 'brand.json') if M.get('brandKit') else os.path.join(ROOT, '..', 'brand', 'brand.json')
+    try: B = json.load(open(kit))
+    except Exception: B = {}
+    tags_ = B.get('hashtags') or []; tags_ = tags_ if isinstance(tags_, list) else str(tags_).split()
+    post = [f"# {M.get('title', story_meta['slug'])}", '', f"**Title:** {M.get('title', '')}", f"**Hook on screen:** {txt}", '',
+            f"**Description:** {M.get('description') or M.get('title', '')} {B.get('handle', '')}", '', f"**Pinned comment:** {M.get('question') or ''}", '',
+            '**Sources:** ' + ' · '.join(M.get('sources') or []), '', '**Hashtags:** ' + ' '.join(t if t.startswith('#') else '#' + t for t in tags_), '',
+            '_Never posted automatically: the owner posts._']
+    pp = P('out', story_meta['slug'] + tag + '-post.md'); open(pp, 'w').write('\n'.join(post) + '\n'); print('post copy →', pp)
