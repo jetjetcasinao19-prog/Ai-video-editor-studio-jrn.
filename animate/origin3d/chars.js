@@ -2,7 +2,7 @@
 // drawPerson(c, who, o): who is a preset name (host, rider, envoy, noble, noble2, king, woman) or your own
 // outfit: { jacket, inner, leg, shoe, belt, robe, trim, heel, cape, dress, plump, hat, hair, wig, bob,
 //   beard, bigBeard, mustache, glasses, blush, skin }
-//   hat:  helmet | turban | santa | tophat | bowler | cap | beret | crown | hood | none
+//   hat:  helmet | pickel | brodie | turban | santa | tophat | bowler | cap | beret | crown | hood | none
 //   hair: a colour (short hair under/without a hat); wig / bob: a colour; beard / bigBeard: a colour
 // o: { expr: deadpan|smug|happy|smile|grin|angry|shock|closed, arm: hang|point|scroll|up|hips|chin|shrug|bow|reins|wave|hold|paint,
 //   talk 0..1, blink, look:[x,y], walk, lean, tilt, t, hold: (c) => {...} drawing in the front hand }
@@ -196,6 +196,8 @@ const HEADS = {
   tophat(c, col = '#1d1816') { c.beginPath(); c.ellipse(0, -118, 250, 46, 0, 0, TAU); paint(c, col, 9); poly(c, [[-140, -122], [-150, -470], [150, -470], [140, -122]], col, 9); poly(c, [[-142, -150], [142, -150], [141, -200], [-143, -200]], '#8e2a30', 7); },
   bowler(c, col = '#2a221e') { c.beginPath(); c.ellipse(0, -112, 236, 40, 0, 0, TAU); paint(c, col, 9); c.beginPath(); c.moveTo(-160, -116); c.bezierCurveTo(-160, -330, 160, -330, 160, -116); c.closePath(); paint(c, col, 9); },
   cap(c, col = '#4a5a6a') { c.beginPath(); c.moveTo(-200, -70); c.bezierCurveTo(-200, -250, 200, -250, 200, -70); c.closePath(); paint(c, col, 9); poly(c, [[60, -96], [300, -80], [290, -46], [60, -60]], col, 9); },
+  pickel(c, col = '#2a2a2a') { c.beginPath(); c.moveTo(-205, -60); c.bezierCurveTo(-210, -290, 210, -290, 205, -60); c.closePath(); paint(c, col, 9); poly(c, [[-26, -238], [0, -350], [26, -238]], '#c9a24a', 8); poly(c, [[-230, -70], [230, -70], [215, -40], [-215, -40]], col, 8); circle(c, 0, -150, 26, '#c9a24a', 6); },   // German spiked helmet, 1914
+  brodie(c, col = '#6a6a4a') { c.beginPath(); c.ellipse(0, -110, 290, 60, 0, 0, TAU); paint(c, col, 9); c.beginPath(); c.moveTo(-170, -110); c.bezierCurveTo(-170, -260, 170, -260, 170, -110); c.closePath(); paint(c, col, 9); },   // British steel helmet
   beret(c, col = '#2a2a3a') { c.beginPath(); c.ellipse(-20, -170, 230, 90, -.12, 0, TAU); paint(c, col, 9); circle(c, -20, -262, 16, col, 6); },
   crown(c) { poly(c, [[-170, -110], [-190, -300], [-90, -200], [0, -320], [90, -200], [190, -300], [170, -110]], '#e2b64a', 9); for (const x of [-100, 0, 100]) circle(c, x, -150, 18, '#b5232f', 6); },
   pilgrim(c, col = '#1d1816') { c.beginPath(); c.ellipse(0, -116, 260, 44, 0, 0, TAU); paint(c, col, 9); poly(c, [[-150, -120], [-120, -420], [120, -420], [150, -120]], col, 9); poly(c, [[-146, -150], [146, -150], [143, -205], [-143, -205]], '#3a3330', 6); c.beginPath(); c.roundRect(-40, -210, 80, 66, 6); paint(c, '#d8b84a', 7); c.beginPath(); c.roundRect(-20, -192, 40, 30, 4); paint(c, '#3a3330', 5); },
