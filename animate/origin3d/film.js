@@ -22,7 +22,8 @@ const LOGO = await new Promise(r => { const im = new Image(); im.onload = () => 
 
 const norm = s => s.toLowerCase().replace(/[^a-z0-9']/g, '');
 /** time of the n-th spoken word that starts with w */
-const at = (w, n = 0, after = 0) => { const hits = Wd.filter(x => x.start >= after - .01 && norm(x.w).startsWith(norm(w))); if (!hits[n]) throw new Error('word not found: ' + w); return hits[n].start; };
+const at = (w, n = 0, after = 0) => { let hits = Wd.filter(x => x.start >= after - .01 && norm(x.w) === norm(w)); if (!hits[n]) hits = Wd.filter(x => x.start >= after - .01 && norm(x.w).startsWith(norm(w)));   // the whole word first, then a word that starts with it
+  if (!hits[n]) throw new Error('word not found: ' + w); return hits[n].start; };
 // spk: in a dialogue (words carry spk) only that speaker's mouth moves
 const wordAt = (t, spk) => { const x = Wd.find(w => t >= w.start && t < w.end); return x && (!spk || !x.spk || x.spk === spk) ? x : null; };
 const talk = (t, spk) => { const x = wordAt(t, spk); return x ? .35 + .65 * Math.abs(Math.sin((t - x.start) * 22)) : 0; };
@@ -59,6 +60,20 @@ const cam = {
   ots: ({ over, at: face, side = 1, d = 1.4, fov = 36, drift = .15 }) => ({ path: k => { const a = v3(over), b = v3(face), back = a.clone().sub(b).setY(0).normalize(), sideV = V(-back.z, 0, back.x).multiplyScalar(side * .55);
     return { p: a.clone().addScaledVector(back, d - k * drift).add(sideV).add(V(0, .25, 0)), l: b, fov, roll: 0 }; } }),
 };
+// named angles round a subject (also used by the automatic coverage): yaw in degrees from the front, d = distance
+const ANGLE = {
+  wide:  (T, y, d) => k => ({ p: ring(T, y + 28 - 22 * k, Math.max(6, d * 2.3) * (1 - .12 * k), 1.6), l: T.clone().add(V(0, -.35, 0)), fov: 66, roll: 0 }),
+  low:   (T, y, d) => k => ({ p: ring(T, y - 38 + 14 * k, d * (.95 - .2 * k), .32 - T.y), l: T.clone().add(V(0, .3, 0)), fov: 60, roll: 0 }),
+  macro: (T, y, d) => k => ({ p: ring(T, y + 10 - 6 * k, Math.max(1.05, d * .42) * (1 - .1 * k), .03), l: T.clone().add(V(0, .02, 0)), fov: 32, roll: .02 }),
+  high:  (T, y, d) => k => ({ p: ring(T, y + 52 - 18 * k, d * 1.35, 3.1 - .4 * k), l: T, fov: 50, roll: 0 }),
+  dutch: (T, y, d) => k => ({ p: ring(T, y - 18, d * (.9 - .25 * k), .05), l: T, fov: 42, roll: .21 - .06 * k }),
+  side:  (T, y, d) => k => ({ p: ring(T, y + 74 - 24 * k, d * 1.05, .1), l: T, fov: 44, roll: 0 }),
+  pull:  (T, y, d) => k => ({ p: ring(T, y - 6, d * (.6 + 1.1 * (1 - (1 - k) ** 3)), .2 + .9 * k), l: T, fov: 50, roll: 0 }),
+  spin:  (T, y, d) => k => ({ p: ring(T, y - 90 + 180 * smooth(k), d * 1.1, .6), l: T, fov: 46, roll: .05 * Math.sin(k * Math.PI) }),
+  fpv:   (T, y, d) => k => ({ p: ring(T, y + 4, Math.max(4, d * 2.6) * (1 - .72 * k), .45 - T.y + 1.0 * k), l: T.clone().add(V(0, -.2 + .2 * k, 0)), fov: 72 - 22 * k, roll: .06 * Math.sin(k * 6) }),
+};
+function ring(T, yawDeg, d, h) { const a = yawDeg * Math.PI / 180; return T.clone().add(V(Math.sin(a) * d, h, Math.cos(a) * d)); }
+for (const [name, f] of Object.entries(ANGLE)) cam[name] = ({ target, yaw = 0, d = 3.5 }) => ({ path: f(v3(target), yaw, d) });
 const story = { at, talk, viseme, W, THREE, V, clamp, smooth, eo, TAU, cam, variant: VARIANT, lang: LANG, meta, G, INSERT };
 const SETS = {}; for (const [k, f] of Object.entries(S0.sets)) SETS[k] = f(W, story);
 const FLAT = { grade: ['#ffffff', 0], people: [], amb: null };   // a 2D graphic shot (no 3D set)
@@ -72,6 +87,22 @@ const SEG = S0.shots(story).map(s => { const t = typeof s.at === 'string' ? at(s
   if (s.graphic) return { ...s, t, A: P([[0, 0, 5], [0, 0, 0]]), B: P([[0, 0, 5], [0, 0, 0]]), fast: 0 };
   return s.path ? { ...s, t, A: s.path(0), B: s.path(1), fast: s.fast || 0 } : { ...s, t, A: P(s.A), B: P(s.B || s.A), fast: s.fast || 0 }; });
 SEG[0].t = 0;
+// ---- coverage: meta.pace = seconds per shot (Rick's clips cut every ~1.2–1.8 s). Every longer shot is cut on spoken words
+// into quicker shots of the same moment from new angles: wide, low, extreme close-up, side, dutch, high, pull-back.
+// A shot keeps its own camera for its first part; cover: false keeps a shot whole; angles: [...] picks the order.
+const PACE = meta.pace ?? 0, ORDER = meta.angles || ['wide', 'macro', 'low', 'side', 'dutch', 'high', 'pull'], SIZE = { wide: 3, low: 2, macro: 1, side: 2, dutch: 1, high: 3, pull: 2, spin: 2, fpv: 3 };
+if (PACE > 0) { let turn = 0; const outS = [];
+  SEG.forEach((s, i) => { outS.push(s); const end = i + 1 < SEG.length ? SEG[i + 1].t : T, dur = end - s.t, n = Math.round(dur / PACE);
+    if (s.graphic || s.cover === false || n < 2) return;
+    const Tg = s.subject ? v3(s.subject) : s.A.l.clone(), d = clamp(s.A.p.distanceTo(s.A.l), 1.6, 9), y0 = Math.atan2(s.A.p.x - s.A.l.x, s.A.p.z - s.A.l.z) * 180 / Math.PI;
+    const face = Tg.y > 1.0 && Tg.y < 2.3 && d < 5.5; let prev = 'orig', last = s.t;
+    for (let j = 1; j < n; j++) { let tj = s.t + dur * j / n; const w = Wd.filter(x => Math.abs(x.start - tj) < .35).sort((a, b) => Math.abs(a.start - tj) - Math.abs(b.start - tj))[0]; if (w) tj = w.start - .04;
+      if (tj - last < .7 || end - tj < .7) continue;
+      const pick = (s.angles || ORDER).filter(a => (face || a !== 'macro') && a !== prev && SIZE[a] !== SIZE[prev]);
+      const name = pick[turn++ % pick.length], path = ANGLE[name](Tg, y0, d);
+      outS.push({ ...s, t: tj, path, A: path(0), B: path(1), auto: name, tr: undefined, rack: undefined, fast: (j + turn) % 2 ? .16 : 0, dof: name === 'wide' || name === 'high' ? .5 : s.dof });
+      prev = name; last = tj; } });
+  SEG.length = 0; SEG.push(...outS); }
 SEG.forEach((s, i) => { if (i && !s.tr && !s.fast && (s.set !== SEG[i - 1].set || s.graphic || SEG[i - 1].graphic)) s.tr = [s.graphic || SEG[i - 1].graphic ? 'match' : 'whip', .3]; if (i && SEG[i].t <= SEG[i - 1].t) throw new Error('shot ' + i + ' starts before shot ' + (i - 1)); });
 const LOOP = meta.loop || ['zoom', .5], LOOPAT = T - LOOP[1] / 2;
 const mix = (a, b, k) => ({ p: a.p.clone().lerp(b.p, k), l: a.l.clone().lerp(b.l, k), fov: a.fov + (b.fov - a.fov) * k, roll: a.roll + (b.roll - a.roll) * k });
@@ -87,7 +118,9 @@ function pose(i, t) {
 function render3d(i, t) {
   const s = SEG[i], set = SETS[s.set], p = pose(i, t); ctx.shot = i;
   camera.position.copy(p.p); camera.fov = p.fov; camera.updateProjectionMatrix();
-  const hand = s.handheld ?? 1; camera.position.x += (Math.sin(t * 2.3) * .012 + Math.sin(t * 5.1) * .006) * hand; camera.position.y += Math.sin(t * 2.9) * .012 * hand;
+  if (set.bounds && s.auto) { const B = set.bounds; camera.position.x = clamp(camera.position.x, -B.x, B.x); camera.position.y = clamp(camera.position.y, B.y[0], B.y[1]); camera.position.z = clamp(camera.position.z, B.z[0], B.z[1]); }
+  else if (camera.position.y < .2) camera.position.y = .2;
+  const hand = s.handheld ?? (s.auto ? 1.7 : 1); camera.position.x += (Math.sin(t * 2.3) * .012 + Math.sin(t * 5.1) * .006) * hand; camera.position.y += Math.sin(t * 2.9) * .012 * hand;
   if (s.shake) { const [t0, d, a] = s.shake; if (t > t0 && t < t0 + d) camera.position.y += Math.sin(t * 95) * a * (t0 + d - t) / d; }
   camera.lookAt(p.l); camera.rotateZ(p.roll);
   set.update(t, camera, ctx); renderer.render(set.scene, camera);
@@ -125,7 +158,8 @@ function depthMask(set, strength) {
 const out = document.getElementById('c'); out.width = Wn; out.height = H; const o = out.getContext('2d');
 const [layA, a] = mk(Wn, H), [layB, b] = mk(Wn, H), [small, sm] = mk(Wn / 6, H / 6);
 function view(g, i, t, blur) {
-  if (SEG[i].graphic) { const u = t - SEG[i].t; g.save(); g.fillStyle = '#000'; g.fillRect(0, 0, Wn, H); const z = 1 + Math.max(0, u) * .012; g.translate(Wn / 2, H / 2); g.scale(z, z); g.translate(-Wn / 2, -H / 2); SEG[i].graphic(g, Wn, H, Math.max(0, u)); g.restore(); return; }
+  if (SEG[i].graphic) { const u = t - SEG[i].t; g.save(); g.fillStyle = '#000'; g.fillRect(0, 0, Wn, H); const end = i + 1 < SEG.length ? SEG[i + 1].t : T, kq = clamp(u / Math.max(.5, end - SEG[i].t)), z = 1.03 + .11 * (1 - (1 - kq) ** 2), dir = i % 2 ? 1 : -1;
+    g.translate(Wn / 2 + dir * Wn * .025 * (kq - .5), H / 2 - H * .012 * kq); g.rotate(dir * .012 * (kq - .5)); g.scale(z, z); g.translate(-Wn / 2, -H / 2); SEG[i].graphic(g, Wn, H, Math.max(0, u)); g.restore(); return; }
   let subs = 1;
   if (blur) { const p0 = pose(i, t - .5 / FPS), p1 = pose(i, t + .5 / FPS); const v = p0.p.distanceTo(p1.p) + p0.l.distanceTo(p1.l); subs = v > 1.0 ? 5 : v > .3 ? 3 : 1; }
   for (let k = 0; k < subs; k++) { render3d(i, t + (subs > 1 ? (k / (subs - 1) - .5) * .6 / FPS : 0)); g.globalAlpha = 1 / (k + 1); g.drawImage(renderer.domElement, 0, 0, Wn, H); }
@@ -346,8 +380,10 @@ function freezeLook(t) {
   o.fillStyle = INK; o.textAlign = 'left'; o.textBaseline = 'middle'; o.fillText(name, 40 * S, 62 * S); if (sub) { o.font = `${30 * S}px "Archivo Black"`; o.fillStyle = '#8e2a30'; o.fillText(sub, 40 * S, 128 * S); }
   o.restore(); return true;
 }
+const PULSE = meta.pulse ?? .022;
 function fxOver(t) {
   let dx = 0, dy = 0, z = 1;
+  if (PULSE) { let j = CHUNKS.length - 1; while (j > 0 && CHUNKS[j][1] > t) j--; const u = t - CHUNKS[j][1]; if (u >= 0 && u < .4) z *= 1 + PULSE * (meta.hot && meta.hot.test(CHUNKS[j][0]) ? 2.2 : 1) * Math.exp(-u / .11); }
   for (const [a, kind, d] of FXL) { const u = t - a; if (u < 0 || u > d) continue; const [sx, sy] = FX_SHAKE(kind, u); dx += sx * S; dy += sy * S; z *= FX_PUNCH(kind, u); }
   if (dx || dy || z !== 1) { frz.drawImage(out, 0, 0); o.save(); o.translate(Wn / 2 + dx, H / 2 + dy); o.scale(z, z); o.drawImage(frzC, -Wn / 2, -H / 2); o.restore(); }
   for (const [a, kind, d] of FXL) { const u = t - a; if (u >= 0 && u <= d && !['shake', 'punch'].includes(kind)) overlayFx(o, Wn, H, kind, u, S); }
@@ -386,11 +422,11 @@ window.check = n => {
 window.shotReport = () => {
   const rows = [], notes = [];
   SEG.forEach((s, i) => { const end = i + 1 < SEG.length ? SEG[i + 1].t : T, mid = (s.t + end) / 2, len = end - s.t;
-    if (s.graphic) { rows.push({ i, t: s.t, len, size: 'graphic', yaw: null }); return; }
+    if (s.graphic) { rows.push({ i, t: s.t, len, size: 'graphic', yaw: null, moving: true }); return; }   // graphics push in and drift
     render3d(i, mid); let big = 0; for (const p of setOf(i).people) { if (!p.mesh.visible) continue; const hh = p.mesh.geometry.parameters.height, c = p.mesh.position.clone().add(V(0, hh * .6, 0)), top = c.clone().add(V(0, hh * .15, 0)), pc = c.clone().project(camera), pt = top.project(camera); if (pc.z > 1 || Math.abs(pc.x) > 1.2) continue; big = Math.max(big, Math.abs(pt.y - pc.y) / 2); }
     const size = big > .12 ? 'close' : big > .045 ? 'medium' : 'wide', d = pose(i, mid), yaw = Math.round(Math.atan2(d.p.x - d.l.x, d.p.z - d.l.z) * 180 / Math.PI);
     const moving = s.path || s.A.p.distanceTo(s.B.p) + s.A.l.distanceTo(s.B.l) > .4 || Math.abs(s.A.fov - s.B.fov) > 3;
-    rows.push({ i, t: s.t, len, size, yaw, set: s.set, moving }); });
+    rows.push({ i, t: s.t, len, size, yaw, set: s.set, moving, auto: s.auto || "" }); });
   rows.forEach((r, k) => { const p = rows[k - 1], q = rows[k - 2];
     if (q && p && r.size !== 'graphic' && r.size === p.size && p.size === q.size) notes.push(`${r.t.toFixed(1)} s: three ${r.size} shots in a row — change the size (wide / medium / close)`);
     if (p && r.set === p.set && r.size === p.size && r.yaw !== null && p.yaw !== null && Math.abs(((r.yaw - p.yaw + 540) % 360) - 180) < 15) notes.push(`${r.t.toFixed(1)} s: the same angle as the shot before — move the camera at least 15°`);

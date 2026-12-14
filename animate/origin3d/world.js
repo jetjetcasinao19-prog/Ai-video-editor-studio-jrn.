@@ -219,6 +219,7 @@ export function room(o = {}) {
   for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(d + 6, h), wm); m.rotation.y = -s * Math.PI / 2; m.position.set(s * w / 2, h / 2, 3); m.receiveShadow = true; scene.add(m); box(scene, .08, .35, d + 6, 0x5a361e, [s * (w / 2 - .04), .17, 3], .02); }
   box(scene, w, .35, .08, 0x5a361e, [0, .17, -d / 2 + .04], .02);
   box(scene, w, .3, d + 6, o.ceiling || 0x3a2a24, [0, h + .15, 3], 0);
+  set.bounds = { x: w / 2 - .35, y: [.25, h - .35], z: [-d / 2 + .5, d / 2 + 8] };   // the camera stays inside the room
   if (o.window) { const [x, y] = o.windowAt || [w * .22, h * .55]; set.window = windowCard(scene, o.window, [x, y, -d / 2 + .05]); set.cards.push(set.window);
     if (o.shaft !== false && o.window === 'day') { const sh = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.6, 7), new THREE.MeshBasicMaterial({ color: 0xfff0c8, transparent: true, opacity: .09, depthWrite: false, blending: THREE.AdditiveBlending })); sh.position.set(x + 1.2, y - 1.4, -d / 2 + 3.4); sh.rotation.set(-.42, .2, 0); scene.add(sh); } }
   life(scene, o, set);
