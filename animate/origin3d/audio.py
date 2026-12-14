@@ -189,6 +189,7 @@ def S(kind):
     if kind == 'camera': x = tt(.28); r = np.random.default_rng(5).standard_normal(len(x)); return r * (np.exp(-x * 90) + np.exp(-np.clip(x - .09, 0, None) * 90) * (x > .09)) * .5
     if kind == 'buzzer': x = tt(.6); return np.sign(np.sin(2 * np.pi * 110 * x)) * .3 * np.minimum(1, (.6 - x) * 25) * np.minimum(1, x * 100)
     if kind == 'stone': x = tt(.8); r = np.cumsum(np.random.default_rng(9).standard_normal(len(x))); r = r - np.convolve(r, np.ones(400) / 400, 'same'); return r / (np.abs(r).max() + 1e-9) * np.exp(-x * 3.5) * .7
+    if kind == 'trumpet': x = tt(1.1); f = 320 + 260 * np.minimum(1, x * 4) + 30 * np.sin(2 * np.pi * 9 * x); ph = 2 * np.pi * np.cumsum(f) / SR; return (2 * ((ph / (2 * np.pi)) % 1) - 1) * .22 * np.minimum(1, x * 12) * np.minimum(1, (1.1 - x) * 4)   # an elephant's trumpet
     if kind == 'honk': x = tt(.5); return np.sign(np.sin(2 * np.pi * 415 * x)) * .3 * np.minimum(1, (.5 - x) * 20) + np.sign(np.sin(2 * np.pi * 523 * x)) * .25 * np.minimum(1, (.5 - x) * 20)
     if kind == 'whistle': x = tt(.7); return np.sin(2 * np.pi * (2800 + 300 * np.sign(np.sin(2 * np.pi * 18 * x))) * x) * np.sin(np.pi * x / .7) ** .3 * .5
     if kind == 'clink': return Mx(chime(3500, .4) * .6, chime(4200, .3) * .4)

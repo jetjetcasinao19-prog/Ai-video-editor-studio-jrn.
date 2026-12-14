@@ -1,0 +1,611 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "Rome's greatest enemy made his promise when he was nine years old. Carthage, North Africa. Hannibal begs his father, the general Hamilcar, to take him to war. As Hannibal later told it, his father agreed on one condition, swear never to be a friend of Rome. He keeps that promise. 218 BC. Now a general, Hannibal marches an army from Spain over the snowy Alps into Italy, with dozens of war elephants. Many soldiers and elephants don't survive the crossing. Two years later, at Cannae, he crushes a Roman army about twice the size of his own, but he never takes the city of Rome itself. A child's promise that nearly brought Rome to its knees. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "Rome's",
+   "start": 0.0,
+   "end": 0.454
+  },
+  {
+   "w": "greatest",
+   "start": 0.454,
+   "end": 0.898
+  },
+  {
+   "w": "enemy",
+   "start": 0.898,
+   "end": 1.343
+  },
+  {
+   "w": "made",
+   "start": 1.343,
+   "end": 1.694
+  },
+  {
+   "w": "his",
+   "start": 1.694,
+   "end": 1.917
+  },
+  {
+   "w": "promise",
+   "start": 1.917,
+   "end": 2.306
+  },
+  {
+   "w": "when",
+   "start": 2.306,
+   "end": 2.648
+  },
+  {
+   "w": "he",
+   "start": 2.648,
+   "end": 2.741
+  },
+  {
+   "w": "was",
+   "start": 2.741,
+   "end": 2.926
+  },
+  {
+   "w": "nine",
+   "start": 2.926,
+   "end": 3.278
+  },
+  {
+   "w": "years",
+   "start": 3.278,
+   "end": 3.704
+  },
+  {
+   "w": "old.",
+   "start": 3.704,
+   "end": 4.222
+  },
+  {
+   "w": "Carthage,",
+   "start": 4.315,
+   "end": 4.991
+  },
+  {
+   "w": "North",
+   "start": 4.991,
+   "end": 5.157
+  },
+  {
+   "w": "Africa.",
+   "start": 5.157,
+   "end": 5.63
+  },
+  {
+   "w": "Hannibal",
+   "start": 5.796,
+   "end": 5.963
+  },
+  {
+   "w": "begs",
+   "start": 5.963,
+   "end": 6.463
+  },
+  {
+   "w": "his",
+   "start": 6.463,
+   "end": 6.611
+  },
+  {
+   "w": "father,",
+   "start": 6.611,
+   "end": 7.176
+  },
+  {
+   "w": "the",
+   "start": 7.176,
+   "end": 7.269
+  },
+  {
+   "w": "general",
+   "start": 7.269,
+   "end": 7.62
+  },
+  {
+   "w": "Hamilcar,",
+   "start": 7.62,
+   "end": 8.287
+  },
+  {
+   "w": "to",
+   "start": 8.287,
+   "end": 8.361
+  },
+  {
+   "w": "take",
+   "start": 8.361,
+   "end": 8.62
+  },
+  {
+   "w": "him",
+   "start": 8.62,
+   "end": 8.769
+  },
+  {
+   "w": "to",
+   "start": 8.769,
+   "end": 8.917
+  },
+  {
+   "w": "war.",
+   "start": 8.917,
+   "end": 9.352
+  },
+  {
+   "w": "As",
+   "start": 9.407,
+   "end": 9.556
+  },
+  {
+   "w": "Hannibal",
+   "start": 9.556,
+   "end": 9.796
+  },
+  {
+   "w": "later",
+   "start": 9.796,
+   "end": 10.074
+  },
+  {
+   "w": "told",
+   "start": 10.074,
+   "end": 10.352
+  },
+  {
+   "w": "it,",
+   "start": 10.352,
+   "end": 10.593
+  },
+  {
+   "w": "his",
+   "start": 10.593,
+   "end": 10.685
+  },
+  {
+   "w": "father",
+   "start": 10.685,
+   "end": 10.981
+  },
+  {
+   "w": "agreed",
+   "start": 10.981,
+   "end": 11.389
+  },
+  {
+   "w": "on",
+   "start": 11.389,
+   "end": 11.667
+  },
+  {
+   "w": "one",
+   "start": 11.667,
+   "end": 11.963
+  },
+  {
+   "w": "condition,",
+   "start": 11.963,
+   "end": 12.611
+  },
+  {
+   "w": "swear",
+   "start": 12.796,
+   "end": 13.093
+  },
+  {
+   "w": "never",
+   "start": 13.093,
+   "end": 13.611
+  },
+  {
+   "w": "to",
+   "start": 13.611,
+   "end": 13.87
+  },
+  {
+   "w": "be",
+   "start": 13.87,
+   "end": 13.981
+  },
+  {
+   "w": "a",
+   "start": 13.981,
+   "end": 14.185
+  },
+  {
+   "w": "friend",
+   "start": 14.185,
+   "end": 14.333
+  },
+  {
+   "w": "of",
+   "start": 14.333,
+   "end": 14.574
+  },
+  {
+   "w": "Rome.",
+   "start": 14.574,
+   "end": 14.926
+  },
+  {
+   "w": "He",
+   "start": 15.074,
+   "end": 15.185
+  },
+  {
+   "w": "keeps",
+   "start": 15.185,
+   "end": 15.463
+  },
+  {
+   "w": "that",
+   "start": 15.463,
+   "end": 15.648
+  },
+  {
+   "w": "promise.",
+   "start": 15.648,
+   "end": 16.037
+  },
+  {
+   "w": "218",
+   "start": 16.269,
+   "end": 16.917
+  },
+  {
+   "w": "BC.",
+   "start": 16.917,
+   "end": 17.343
+  },
+  {
+   "w": "Now",
+   "start": 17.38,
+   "end": 17.852
+  },
+  {
+   "w": "a",
+   "start": 17.852,
+   "end": 18.204
+  },
+  {
+   "w": "general,",
+   "start": 18.204,
+   "end": 18.796
+  },
+  {
+   "w": "Hannibal",
+   "start": 18.796,
+   "end": 19.0
+  },
+  {
+   "w": "marches",
+   "start": 19.0,
+   "end": 19.444
+  },
+  {
+   "w": "an",
+   "start": 19.444,
+   "end": 19.611
+  },
+  {
+   "w": "army",
+   "start": 19.611,
+   "end": 19.833
+  },
+  {
+   "w": "from",
+   "start": 19.833,
+   "end": 20.037
+  },
+  {
+   "w": "Spain",
+   "start": 20.037,
+   "end": 20.444
+  },
+  {
+   "w": "over",
+   "start": 20.444,
+   "end": 20.833
+  },
+  {
+   "w": "the",
+   "start": 20.833,
+   "end": 21.0
+  },
+  {
+   "w": "snowy",
+   "start": 21.0,
+   "end": 21.37
+  },
+  {
+   "w": "Alps",
+   "start": 21.37,
+   "end": 21.722
+  },
+  {
+   "w": "into",
+   "start": 21.722,
+   "end": 22.074
+  },
+  {
+   "w": "Italy,",
+   "start": 22.074,
+   "end": 22.556
+  },
+  {
+   "w": "with",
+   "start": 22.593,
+   "end": 22.722
+  },
+  {
+   "w": "dozens",
+   "start": 22.722,
+   "end": 23.204
+  },
+  {
+   "w": "of",
+   "start": 23.204,
+   "end": 23.481
+  },
+  {
+   "w": "war",
+   "start": 23.481,
+   "end": 23.796
+  },
+  {
+   "w": "elephants.",
+   "start": 23.796,
+   "end": 24.389
+  },
+  {
+   "w": "Many",
+   "start": 24.389,
+   "end": 24.574
+  },
+  {
+   "w": "soldiers",
+   "start": 24.574,
+   "end": 25.019
+  },
+  {
+   "w": "and",
+   "start": 25.019,
+   "end": 25.259
+  },
+  {
+   "w": "elephants",
+   "start": 25.259,
+   "end": 25.667
+  },
+  {
+   "w": "don't",
+   "start": 25.667,
+   "end": 26.019
+  },
+  {
+   "w": "survive",
+   "start": 26.019,
+   "end": 26.463
+  },
+  {
+   "w": "the",
+   "start": 26.463,
+   "end": 26.685
+  },
+  {
+   "w": "crossing.",
+   "start": 26.685,
+   "end": 27.139
+  },
+  {
+   "w": "Two",
+   "start": 27.213,
+   "end": 27.343
+  },
+  {
+   "w": "years",
+   "start": 27.343,
+   "end": 27.62
+  },
+  {
+   "w": "later,",
+   "start": 27.62,
+   "end": 28.093
+  },
+  {
+   "w": "at",
+   "start": 28.093,
+   "end": 28.278
+  },
+  {
+   "w": "Cannae,",
+   "start": 28.278,
+   "end": 28.741
+  },
+  {
+   "w": "he",
+   "start": 28.741,
+   "end": 28.852
+  },
+  {
+   "w": "crushes",
+   "start": 28.852,
+   "end": 29.37
+  },
+  {
+   "w": "a",
+   "start": 29.37,
+   "end": 29.519
+  },
+  {
+   "w": "Roman",
+   "start": 29.519,
+   "end": 29.778
+  },
+  {
+   "w": "army",
+   "start": 29.778,
+   "end": 30.093
+  },
+  {
+   "w": "about",
+   "start": 30.093,
+   "end": 30.333
+  },
+  {
+   "w": "twice",
+   "start": 30.333,
+   "end": 30.769
+  },
+  {
+   "w": "the",
+   "start": 30.769,
+   "end": 30.935
+  },
+  {
+   "w": "size",
+   "start": 30.935,
+   "end": 31.269
+  },
+  {
+   "w": "of",
+   "start": 31.269,
+   "end": 31.435
+  },
+  {
+   "w": "his",
+   "start": 31.435,
+   "end": 31.528
+  },
+  {
+   "w": "own,",
+   "start": 31.528,
+   "end": 31.787
+  },
+  {
+   "w": "but",
+   "start": 31.926,
+   "end": 32.037
+  },
+  {
+   "w": "he",
+   "start": 32.037,
+   "end": 32.13
+  },
+  {
+   "w": "never",
+   "start": 32.13,
+   "end": 32.389
+  },
+  {
+   "w": "takes",
+   "start": 32.389,
+   "end": 32.759
+  },
+  {
+   "w": "the",
+   "start": 32.759,
+   "end": 32.963
+  },
+  {
+   "w": "city",
+   "start": 32.963,
+   "end": 33.167
+  },
+  {
+   "w": "of",
+   "start": 33.167,
+   "end": 33.389
+  },
+  {
+   "w": "Rome",
+   "start": 33.389,
+   "end": 33.648
+  },
+  {
+   "w": "itself.",
+   "start": 33.648,
+   "end": 34.398
+  },
+  {
+   "w": "A",
+   "start": 34.398,
+   "end": 34.472
+  },
+  {
+   "w": "child's",
+   "start": 34.472,
+   "end": 35.12
+  },
+  {
+   "w": "promise",
+   "start": 35.12,
+   "end": 35.528
+  },
+  {
+   "w": "that",
+   "start": 35.528,
+   "end": 35.824
+  },
+  {
+   "w": "nearly",
+   "start": 35.824,
+   "end": 36.231
+  },
+  {
+   "w": "brought",
+   "start": 36.231,
+   "end": 36.583
+  },
+  {
+   "w": "Rome",
+   "start": 36.583,
+   "end": 36.935
+  },
+  {
+   "w": "to",
+   "start": 36.935,
+   "end": 37.176
+  },
+  {
+   "w": "its",
+   "start": 37.176,
+   "end": 37.398
+  },
+  {
+   "w": "knees.",
+   "start": 37.435,
+   "end": 38.028
+  },
+  {
+   "w": "Every",
+   "start": 38.028,
+   "end": 38.315
+  },
+  {
+   "w": "legend",
+   "start": 38.315,
+   "end": 38.611
+  },
+  {
+   "w": "has",
+   "start": 38.611,
+   "end": 39.083
+  },
+  {
+   "w": "a",
+   "start": 39.083,
+   "end": 39.213
+  },
+  {
+   "w": "beginning.",
+   "start": 39.213,
+   "end": 39.491
+  }
+ ]
+}
