@@ -1,0 +1,551 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "In World War II, one code was never broken, and it was built by 29 Navajo Marines. 1942. Philip Johnston, a missionary's son who grew up speaking Navajo, has an idea. Use the Navajo language as a secret code. The Marines say yes. They recruit 29 young Navajo men. They build a code inside their own language. Everyday Navajo words become military terms, In battles across the Pacific, they send message after message. The enemy never breaks the code. But when they come home, they can't tell anyone. The code stays secret until 1968. Their language became the code that helped win a war. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "In",
+   "start": 0.0,
+   "end": 0.13
+  },
+  {
+   "w": "World",
+   "start": 0.13,
+   "end": 0.444
+  },
+  {
+   "w": "War",
+   "start": 0.444,
+   "end": 0.63
+  },
+  {
+   "w": "II,",
+   "start": 0.63,
+   "end": 1.213
+  },
+  {
+   "w": "one",
+   "start": 1.213,
+   "end": 1.361
+  },
+  {
+   "w": "code",
+   "start": 1.361,
+   "end": 1.694
+  },
+  {
+   "w": "was",
+   "start": 1.694,
+   "end": 2.046
+  },
+  {
+   "w": "never",
+   "start": 2.046,
+   "end": 2.398
+  },
+  {
+   "w": "broken,",
+   "start": 2.398,
+   "end": 3.019
+  },
+  {
+   "w": "and",
+   "start": 3.019,
+   "end": 3.111
+  },
+  {
+   "w": "it",
+   "start": 3.111,
+   "end": 3.204
+  },
+  {
+   "w": "was",
+   "start": 3.204,
+   "end": 3.333
+  },
+  {
+   "w": "built",
+   "start": 3.333,
+   "end": 3.537
+  },
+  {
+   "w": "by",
+   "start": 3.537,
+   "end": 3.852
+  },
+  {
+   "w": "29",
+   "start": 3.852,
+   "end": 4.565
+  },
+  {
+   "w": "Navajo",
+   "start": 4.565,
+   "end": 5.25
+  },
+  {
+   "w": "Marines.",
+   "start": 5.25,
+   "end": 5.657
+  },
+  {
+   "w": "1942.",
+   "start": 6.056,
+   "end": 7.194
+  },
+  {
+   "w": "Philip",
+   "start": 7.194,
+   "end": 7.343
+  },
+  {
+   "w": "Johnston,",
+   "start": 7.343,
+   "end": 8.0
+  },
+  {
+   "w": "a",
+   "start": 8.0,
+   "end": 8.111
+  },
+  {
+   "w": "missionary's",
+   "start": 8.111,
+   "end": 8.667
+  },
+  {
+   "w": "son",
+   "start": 8.667,
+   "end": 8.852
+  },
+  {
+   "w": "who",
+   "start": 8.852,
+   "end": 9.019
+  },
+  {
+   "w": "grew",
+   "start": 9.019,
+   "end": 9.222
+  },
+  {
+   "w": "up",
+   "start": 9.222,
+   "end": 9.426
+  },
+  {
+   "w": "speaking",
+   "start": 9.426,
+   "end": 9.796
+  },
+  {
+   "w": "Navajo,",
+   "start": 9.796,
+   "end": 10.472
+  },
+  {
+   "w": "has",
+   "start": 10.472,
+   "end": 10.546
+  },
+  {
+   "w": "an",
+   "start": 10.546,
+   "end": 10.713
+  },
+  {
+   "w": "idea.",
+   "start": 10.713,
+   "end": 11.269
+  },
+  {
+   "w": "Use",
+   "start": 11.269,
+   "end": 11.509
+  },
+  {
+   "w": "the",
+   "start": 11.509,
+   "end": 11.713
+  },
+  {
+   "w": "Navajo",
+   "start": 11.306,
+   "end": 12.176
+  },
+  {
+   "w": "language",
+   "start": 12.176,
+   "end": 12.676
+  },
+  {
+   "w": "as",
+   "start": 12.676,
+   "end": 12.935
+  },
+  {
+   "w": "a",
+   "start": 12.935,
+   "end": 13.083
+  },
+  {
+   "w": "secret",
+   "start": 13.083,
+   "end": 13.435
+  },
+  {
+   "w": "code.",
+   "start": 13.435,
+   "end": 13.972
+  },
+  {
+   "w": "The",
+   "start": 13.972,
+   "end": 14.13
+  },
+  {
+   "w": "Marines",
+   "start": 14.13,
+   "end": 14.556
+  },
+  {
+   "w": "say",
+   "start": 14.556,
+   "end": 14.944
+  },
+  {
+   "w": "yes.",
+   "start": 14.944,
+   "end": 15.5
+  },
+  {
+   "w": "They",
+   "start": 15.5,
+   "end": 15.574
+  },
+  {
+   "w": "recruit",
+   "start": 15.574,
+   "end": 15.907
+  },
+  {
+   "w": "29",
+   "start": 15.907,
+   "end": 16.481
+  },
+  {
+   "w": "young",
+   "start": 16.481,
+   "end": 16.963
+  },
+  {
+   "w": "Navajo",
+   "start": 16.963,
+   "end": 17.389
+  },
+  {
+   "w": "men.",
+   "start": 17.389,
+   "end": 17.796
+  },
+  {
+   "w": "They",
+   "start": 17.861,
+   "end": 17.917
+  },
+  {
+   "w": "build",
+   "start": 17.917,
+   "end": 18.139
+  },
+  {
+   "w": "a",
+   "start": 18.139,
+   "end": 18.287
+  },
+  {
+   "w": "code",
+   "start": 18.287,
+   "end": 18.62
+  },
+  {
+   "w": "inside",
+   "start": 18.62,
+   "end": 19.157
+  },
+  {
+   "w": "their",
+   "start": 19.157,
+   "end": 19.361
+  },
+  {
+   "w": "own",
+   "start": 19.361,
+   "end": 19.62
+  },
+  {
+   "w": "language.",
+   "start": 19.62,
+   "end": 20.324
+  },
+  {
+   "w": "Everyday",
+   "start": 20.324,
+   "end": 20.676
+  },
+  {
+   "w": "Navajo",
+   "start": 20.676,
+   "end": 21.102
+  },
+  {
+   "w": "words",
+   "start": 21.102,
+   "end": 21.509
+  },
+  {
+   "w": "become",
+   "start": 21.509,
+   "end": 21.843
+  },
+  {
+   "w": "military",
+   "start": 21.843,
+   "end": 22.25
+  },
+  {
+   "w": "terms.",
+   "start": 22.25,
+   "end": 22.861
+  },
+  {
+   "w": "In",
+   "start": 22.898,
+   "end": 23.009
+  },
+  {
+   "w": "battles",
+   "start": 23.009,
+   "end": 23.361
+  },
+  {
+   "w": "across",
+   "start": 23.361,
+   "end": 23.676
+  },
+  {
+   "w": "the",
+   "start": 23.676,
+   "end": 23.861
+  },
+  {
+   "w": "Pacific,",
+   "start": 23.861,
+   "end": 24.426
+  },
+  {
+   "w": "they",
+   "start": 24.426,
+   "end": 24.5
+  },
+  {
+   "w": "send",
+   "start": 24.5,
+   "end": 24.833
+  },
+  {
+   "w": "message",
+   "start": 24.833,
+   "end": 25.315
+  },
+  {
+   "w": "after",
+   "start": 25.315,
+   "end": 25.704
+  },
+  {
+   "w": "message.",
+   "start": 25.704,
+   "end": 26.306
+  },
+  {
+   "w": "The",
+   "start": 26.343,
+   "end": 26.454
+  },
+  {
+   "w": "enemy",
+   "start": 26.454,
+   "end": 26.75
+  },
+  {
+   "w": "never",
+   "start": 26.75,
+   "end": 27.194
+  },
+  {
+   "w": "breaks",
+   "start": 27.194,
+   "end": 27.546
+  },
+  {
+   "w": "the",
+   "start": 27.546,
+   "end": 27.713
+  },
+  {
+   "w": "code.",
+   "start": 27.713,
+   "end": 27.88
+  },
+  {
+   "w": "But",
+   "start": 28.111,
+   "end": 28.222
+  },
+  {
+   "w": "when",
+   "start": 28.222,
+   "end": 28.352
+  },
+  {
+   "w": "they",
+   "start": 28.352,
+   "end": 28.481
+  },
+  {
+   "w": "come",
+   "start": 28.481,
+   "end": 28.704
+  },
+  {
+   "w": "home,",
+   "start": 28.704,
+   "end": 29.231
+  },
+  {
+   "w": "they",
+   "start": 29.231,
+   "end": 29.324
+  },
+  {
+   "w": "can't",
+   "start": 29.324,
+   "end": 29.546
+  },
+  {
+   "w": "tell",
+   "start": 29.546,
+   "end": 29.769
+  },
+  {
+   "w": "anyone.",
+   "start": 29.769,
+   "end": 30.083
+  },
+  {
+   "w": "The",
+   "start": 30.324,
+   "end": 30.454
+  },
+  {
+   "w": "code",
+   "start": 30.454,
+   "end": 30.694
+  },
+  {
+   "w": "stays",
+   "start": 30.694,
+   "end": 31.009
+  },
+  {
+   "w": "secret",
+   "start": 31.009,
+   "end": 31.435
+  },
+  {
+   "w": "until",
+   "start": 31.435,
+   "end": 31.806
+  },
+  {
+   "w": "1968.",
+   "start": 31.806,
+   "end": 32.694
+  },
+  {
+   "w": "Their",
+   "start": 33.278,
+   "end": 33.444
+  },
+  {
+   "w": "language",
+   "start": 33.444,
+   "end": 33.981
+  },
+  {
+   "w": "became",
+   "start": 33.981,
+   "end": 34.472
+  },
+  {
+   "w": "the",
+   "start": 34.472,
+   "end": 34.75
+  },
+  {
+   "w": "code",
+   "start": 34.75,
+   "end": 35.12
+  },
+  {
+   "w": "that",
+   "start": 35.12,
+   "end": 35.426
+  },
+  {
+   "w": "helped",
+   "start": 35.426,
+   "end": 35.722
+  },
+  {
+   "w": "win",
+   "start": 35.722,
+   "end": 36.074
+  },
+  {
+   "w": "a",
+   "start": 36.074,
+   "end": 36.389
+  },
+  {
+   "w": "war.",
+   "start": 36.389,
+   "end": 36.648
+  },
+  {
+   "w": "Every",
+   "start": 36.824,
+   "end": 37.083
+  },
+  {
+   "w": "legend",
+   "start": 37.083,
+   "end": 37.472
+  },
+  {
+   "w": "has",
+   "start": 37.472,
+   "end": 37.843
+  },
+  {
+   "w": "a",
+   "start": 37.843,
+   "end": 37.917
+  },
+  {
+   "w": "beginning.",
+   "start": 37.917,
+   "end": 38.194
+  }
+ ]
+}
