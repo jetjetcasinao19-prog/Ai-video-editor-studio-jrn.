@@ -40,7 +40,7 @@ const SS = +(Q.get('ss') || meta.ss || 1.25);   // draw the 3D bigger, then shri
 renderer.setSize(Math.round(Wn * SS), Math.round(H * SS), false); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const camera = new THREE.PerspectiveCamera(45, 9 / 16, .1, 900);
 // ---- camera moves: a shot can be { set, at, ...cam.orbit({…}) } ----
-const v3 = a => V(...a), lerp = (a, b, k) => a + (b - a) * k;
+const v3 = a => V(...a), lerp = (a, b, k) => a + (b - a) * k, cl = (x, a, b) => Math.min(b, Math.max(a, x));   // clamp() is 0..1 only
 const fromDir = (target, dir, d, h = 0) => { const n = v3(dir).normalize(); return v3(target).addScaledVector(n, d).add(V(0, h, 0)); };
 const cam = {
   // circle round the subject: from / to are angles in degrees (0 = in front, +z)
@@ -73,7 +73,10 @@ const ANGLE = {
   fpv:   (T, y, d) => k => ({ p: ring(T, y + 4, Math.max(4, d * 2.6) * (1 - .72 * k), .45 - T.y + 1.0 * k), l: T.clone().add(V(0, -.2 + .2 * k, 0)), fov: 72 - 22 * k, roll: .06 * Math.sin(k * 6) }),
 };
 function ring(T, yawDeg, d, h) { const a = yawDeg * Math.PI / 180; return T.clone().add(V(Math.sin(a) * d, h, Math.cos(a) * d)); }
+const SPD = meta.camSpeed ?? 1.6;   // how far the camera travels in a shot (1 = the old gentle drift)
+for (const n of Object.keys(ANGLE)) { const f = ANGLE[n]; ANGLE[n] = (T, y, d) => { const g = f(T, y, d); return k => g(n === 'spin' || n === 'pull' || n === 'fpv' ? k : (k - .5) * SPD + .5); }; }
 for (const [name, f] of Object.entries(ANGLE)) cam[name] = ({ target, yaw = 0, d = 3.5 }) => ({ path: f(v3(target), yaw, d) });
+for (const n of ['crash', 'fpv', 'dollyZoom']) { const f = cam[n]; cam[n] = o => ({ ...f(o), kind: n }); }   // these get speed lines as they start
 const story = { at, talk, viseme, W, THREE, V, clamp, smooth, eo, TAU, cam, variant: VARIANT, lang: LANG, meta, G, INSERT };
 const SETS = {}; for (const [k, f] of Object.entries(S0.sets)) SETS[k] = f(W, story);
 const FLAT = { grade: ['#ffffff', 0], people: [], amb: null };   // a 2D graphic shot (no 3D set)
@@ -85,7 +88,10 @@ const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; 
 const P = a => ({ p: V(...a[0]), l: V(...a[1]), fov: a[2] ?? 42, roll: a[3] ?? 0 });
 const SEG = S0.shots(story).map(s => { const t = typeof s.at === 'string' ? at(s.at, s.n || 0, s.after || 0) - (s.lead ?? .08) : s.at;
   if (s.graphic) return { ...s, t, A: P([[0, 0, 5], [0, 0, 0]]), B: P([[0, 0, 5], [0, 0, 0]]), fast: 0 };
-  return s.path ? { ...s, t, A: s.path(0), B: s.path(1), fast: s.fast || 0 } : { ...s, t, A: P(s.A), B: P(s.B || s.A), fast: s.fast || 0 }; });
+  if (s.split) { const h = s.split.map(x => x.path ? { ...x, A: x.path(0), B: x.path(1) } : { ...x, A: P(x.A), B: P(x.B || x.A) }); return { ...s, t, split: h, set: h[0].set, A: h[0].A, B: h[0].B, fast: 0, cover: false, dof: 0 }; }
+  if (s.path) return { ...s, t, A: s.path(0), B: s.path(1), fast: s.fast || 0 };
+  const A0 = P(s.A), B0 = P(s.B || s.A), sp = s.speed ?? SPD, B1 = { p: A0.p.clone().lerp(B0.p, sp), l: A0.l.clone().lerp(B0.l, sp), fov: A0.fov + (B0.fov - A0.fov) * sp, roll: A0.roll + (B0.roll - A0.roll) * sp };
+  return { ...s, t, A: A0, B: B1, fast: s.fast || 0 }; });
 SEG[0].t = 0;
 // ---- coverage: meta.pace = seconds per shot (Rick's clips cut every ~1.2–1.8 s). Every longer shot is cut on spoken words
 // into quicker shots of the same moment from new angles: wide, low, extreme close-up, side, dutch, high, pull-back.
@@ -94,7 +100,7 @@ const PACE = meta.pace ?? 0, ORDER = meta.angles || ['wide', 'macro', 'low', 'si
 if (PACE > 0) { let turn = 0; const outS = [];
   SEG.forEach((s, i) => { outS.push(s); const end = i + 1 < SEG.length ? SEG[i + 1].t : T, dur = end - s.t, n = Math.round(dur / PACE);
     if (s.graphic || s.cover === false || n < 2) return;
-    const Tg = s.subject ? v3(s.subject) : s.A.l.clone(), d = clamp(s.A.p.distanceTo(s.A.l), 1.6, 9), y0 = Math.atan2(s.A.p.x - s.A.l.x, s.A.p.z - s.A.l.z) * 180 / Math.PI;
+    const Tg = s.subject ? v3(s.subject) : s.A.l.clone(), d = cl(s.A.p.distanceTo(s.A.l), 1.6, 9), y0 = Math.atan2(s.A.p.x - s.A.l.x, s.A.p.z - s.A.l.z) * 180 / Math.PI;
     const face = Tg.y > 1.0 && Tg.y < 2.3 && d < 5.5; let prev = 'orig', last = s.t;
     for (let j = 1; j < n; j++) { let tj = s.t + dur * j / n; const w = Wd.filter(x => Math.abs(x.start - tj) < .35).sort((a, b) => Math.abs(a.start - tj) - Math.abs(b.start - tj))[0]; if (w) tj = w.start - .04;
       if (tj - last < .7 || end - tj < .7) continue;
@@ -118,7 +124,7 @@ function pose(i, t) {
 function render3d(i, t) {
   const s = SEG[i], set = SETS[s.set], p = pose(i, t); ctx.shot = i;
   camera.position.copy(p.p); camera.fov = p.fov; camera.updateProjectionMatrix();
-  if (set.bounds && s.auto) { const B = set.bounds; camera.position.x = clamp(camera.position.x, -B.x, B.x); camera.position.y = clamp(camera.position.y, B.y[0], B.y[1]); camera.position.z = clamp(camera.position.z, B.z[0], B.z[1]); }
+  if (set.bounds && s.inside !== false) { const B = set.bounds; camera.position.x = cl(camera.position.x, -B.x, B.x); camera.position.y = cl(camera.position.y, B.y[0], B.y[1]); camera.position.z = cl(camera.position.z, B.z[0], B.z[1]); }
   else if (camera.position.y < .2) camera.position.y = .2;
   const hand = s.handheld ?? (s.auto ? 1.7 : 1); camera.position.x += (Math.sin(t * 2.3) * .012 + Math.sin(t * 5.1) * .006) * hand; camera.position.y += Math.sin(t * 2.9) * .012 * hand;
   if (s.shake) { const [t0, d, a] = s.shake; if (t > t0 && t < t0 + d) camera.position.y += Math.sin(t * 95) * a * (t0 + d - t) / d; }
@@ -158,6 +164,12 @@ function depthMask(set, strength) {
 const out = document.getElementById('c'); out.width = Wn; out.height = H; const o = out.getContext('2d');
 const [layA, a] = mk(Wn, H), [layB, b] = mk(Wn, H), [small, sm] = mk(Wn / 6, H / 6);
 function view(g, i, t, blur) {
+  if (SEG[i].split) { const s = SEG[i], end = i + 1 < SEG.length ? SEG[i + 1].t : T, k = clamp((t - s.t) / Math.max(.1, end - s.t)), rw = renderer.domElement.width, rh = renderer.domElement.height;
+    s.split.forEach((h, n) => { const set = SETS[h.set], p = h.path ? h.path(k) : mix(h.A, h.B, .35 * k + .65 * smooth(k)); ctx.shot = i;
+      camera.position.copy(p.p); camera.position.x += Math.sin(t * 2.3 + n) * .012; camera.fov = p.fov; camera.updateProjectionMatrix(); camera.lookAt(p.l); camera.rotateZ(p.roll);
+      set.update(t, camera, ctx); renderer.render(set.scene, camera); const sl = n ? 1 : -1, e = eo(clamp((t - s.t) / .3));
+      g.drawImage(renderer.domElement, 0, rh / 4, rw, rh / 2, sl * (1 - e) * Wn, n * H / 2, Wn, H / 2); });
+    g.fillStyle = INK; g.fillRect(0, H / 2 - 7 * S, Wn, 14 * S); g.fillStyle = '#fff4d8'; g.fillRect(0, H / 2 - 2 * S, Wn, 4 * S); return; }
   if (SEG[i].graphic) { const u = t - SEG[i].t; g.save(); g.fillStyle = '#000'; g.fillRect(0, 0, Wn, H); const end = i + 1 < SEG.length ? SEG[i + 1].t : T, kq = clamp(u / Math.max(.5, end - SEG[i].t)), z = 1.03 + .11 * (1 - (1 - kq) ** 2), dir = i % 2 ? 1 : -1;
     g.translate(Wn / 2 + dir * Wn * .025 * (kq - .5), H / 2 - H * .012 * kq); g.rotate(dir * .012 * (kq - .5)); g.scale(z, z); g.translate(-Wn / 2, -H / 2); SEG[i].graphic(g, Wn, H, Math.max(0, u)); g.restore(); return; }
   let subs = 1;
@@ -359,6 +371,7 @@ function narrator(t) {
     o.restore(); }
 }
 window.TOTAL = Math.round(T * FPS); window.FPS = FPS;
+window.camAt = t => { let i = SEG.length - 1; while (SEG[i].t > t) i--; render3d(i, t); return { i, shotT: SEG[i].t, set: SEG[i].set, auto: SEG[i].auto, p: camera.position.toArray().map(v => +v.toFixed(2)), fov: camera.fov }; };   // debugging: where the camera is
 const SFX = (S0.sfx ? S0.sfx(story) : []).map(([w, ...r]) => [typeof w === 'string' ? at(w) : w, ...r]);
 const MUS = { ...(S0.music || {}), hits: ((S0.music || {}).hits || []).map(w => typeof w === 'string' ? at(w) : w) };
 // freeze frames with a name card: meta.freeze = [[when, 'NAME', 'who they were', seconds = 1.1], …]
@@ -380,15 +393,26 @@ function freezeLook(t) {
   o.fillStyle = INK; o.textAlign = 'left'; o.textBaseline = 'middle'; o.fillText(name, 40 * S, 62 * S); if (sub) { o.font = `${30 * S}px "Archivo Black"`; o.fillStyle = '#8e2a30'; o.fillText(sub, 40 * S, 128 * S); }
   o.restore(); return true;
 }
-const PULSE = meta.pulse ?? .022;
+const PULSE = meta.pulse ?? .022, PUNCH = meta.punch ?? .09, SPEEDFX = meta.speedLines ?? 1;
+const [spdC, spd] = mk(Wn, H);
+function speedFx(t) {
+  if (!SPEEDFX) return; let i = SEG.length - 1; while (SEG[i].t > t) i--; const s = SEG[i]; if (s.graphic || s.split) return;
+  const p0 = pose(i, Math.max(s.t, t - .5 / FPS)), p1 = pose(i, t + .5 / FPS), v = p0.p.distanceTo(p1.p) + p0.l.distanceTo(p1.l) * .5 + Math.abs(p1.fov - p0.fov) * .02;
+  const crash = (/crash|fpv/.test(s.kind || '') && t < s.t + .35) || (s.fast && t < s.t + s.fast + .1), amt = clamp((v - .14) * 5) * SPEEDFX + (crash ? .6 : 0); if (amt < .05) return;
+  spd.drawImage(out, 0, 0); for (let n = 1; n <= 3; n++) { const z = 1 + n * .025 * amt; o.globalAlpha = .16 * amt; o.drawImage(spdC, Wn / 2 - Wn * z / 2, H / 2 - H * z / 2, Wn * z, H * z); } o.globalAlpha = 1;
+  o.save(); o.translate(Wn / 2, H * .45); o.globalAlpha = Math.min(.85, amt); const seed = Math.floor(t * FPS / 2);
+  for (let n = 0; n < 46; n++) { const a = n / 46 * TAU + Math.sin(seed * 7.1 + n * 3.3) * .06, r0 = H * (.34 + .12 * ((Math.sin(seed * 3.7 + n * 1.9) + 1) / 2)), w = (4 + (n % 3) * 4) * S;
+    o.fillStyle = n % 4 ? 'rgba(255,255,255,.9)' : 'rgba(23,17,15,.8)'; o.beginPath(); o.moveTo(Math.cos(a - .012) * H, Math.sin(a - .012) * H); o.lineTo(Math.cos(a) * r0, Math.sin(a) * r0); o.lineTo(Math.cos(a + .012) * H, Math.sin(a + .012) * H); o.closePath(); o.fill(); }
+  o.restore();
+}
 function fxOver(t) {
   let dx = 0, dy = 0, z = 1;
-  if (PULSE) { let j = CHUNKS.length - 1; while (j > 0 && CHUNKS[j][1] > t) j--; const u = t - CHUNKS[j][1]; if (u >= 0 && u < .4) z *= 1 + PULSE * (meta.hot && meta.hot.test(CHUNKS[j][0]) ? 2.2 : 1) * Math.exp(-u / .11); }
+  if (PULSE) { let j = CHUNKS.length - 1; while (j > 0 && CHUNKS[j][1] > t) j--; const u = t - CHUNKS[j][1]; if (u >= 0 && u < .4) { const hot = meta.hot && meta.hot.test(CHUNKS[j][0]); z *= 1 + PULSE * (hot ? 1.4 : 1) * Math.exp(-u / .11) + (hot ? PUNCH * Math.min(1, u / .05) * Math.exp(-Math.max(0, u - .05) / .14) : 0); } }
   for (const [a, kind, d] of FXL) { const u = t - a; if (u < 0 || u > d) continue; const [sx, sy] = FX_SHAKE(kind, u); dx += sx * S; dy += sy * S; z *= FX_PUNCH(kind, u); }
   if (dx || dy || z !== 1) { frz.drawImage(out, 0, 0); o.save(); o.translate(Wn / 2 + dx, H / 2 + dy); o.scale(z, z); o.drawImage(frzC, -Wn / 2, -H / 2); o.restore(); }
   for (const [a, kind, d] of FXL) { const u = t - a; if (u >= 0 && u <= d && !['shake', 'punch'].includes(kind)) overlayFx(o, Wn, H, kind, u, S); }
 }
-window.frame = (n, q = .93) => { const t = n / FPS; const fz = FREEZE.find(([a, , , d]) => t >= a && t < a + d); const set = composite(fz ? fz[0] : t); finish(fz ? fz[0] : t, set); freezeLook(t); fxOver(t); tags(t); if (S0.overlay) S0.overlay(o, t, { W: Wn, H, S, INK, at, eo, smooth, clamp }); narrator(t); brand(t); sources(t); caption(t); return out.toDataURL('image/jpeg', q); };
+window.frame = (n, q = .93) => { const t = n / FPS; const fz = FREEZE.find(([a, , , d]) => t >= a && t < a + d); const set = composite(fz ? fz[0] : t); if (!fz) speedFx(t); finish(fz ? fz[0] : t, set); freezeLook(t); fxOver(t); tags(t); if (S0.overlay) S0.overlay(o, t, { W: Wn, H, S, INK, at, eo, smooth, clamp }); narrator(t); brand(t); sources(t); caption(t); return out.toDataURL('image/jpeg', q); };
 // ---- automatic check of one frame: faces cut by the frame edge, captions over faces, dark frames ----
 window.check = n => {
   const t = n / FPS, issues = [];
@@ -399,7 +423,7 @@ window.check = n => {
   window.frame(n);
   let i = SEG.length - 1; while (SEG[i].t > t) i--;
   const inTrans = t >= LOOPAT - LOOP[1] / 2 || SEG.some(s => s.tr && Math.abs(t - s.t) < s.tr[1] / 2) || (SEG[i].fast && t < SEG[i].t + SEG[i].fast);
-  if (!inTrans && !SEG[i].graphic) {
+  if (!inTrans && !SEG[i].graphic && !SEG[i].split) {   // split screens crop each half, so the face test doesn't apply
     render3d(i, t);
     const capText = (() => { let j = CHUNKS.length - 1; while (j > 0 && CHUNKS[j][1] > t) j--; return t >= CHUNKS[j][1] - .05 ? CHUNKS[j][0] : ''; })();
     o.font = `${52 * S}px "Archivo Black"`; const cw = Math.min(Wn * .84, o.measureText(capText).width) / 2, cap = [Wn / 2 - cw, H * CAPY - 34 * S, Wn / 2 + cw, H * CAPY + 34 * S];

@@ -130,6 +130,14 @@ export function overlayFx(g, W, H, kind, u, S = 1) {
   if (k === 'money' || k === 'confetti') { const n = k === 'money' ? 26 : 70; for (let i = 0; i < n; i++) { const x = ((i * 137.1) % W) + Math.sin(u * 3 + i) * 40 * S, y = -80 * S + ((u * (380 + (i % 5) * 90) * S + i * 53) % (H + 200 * S)), r = u * 4 + i;
       g.save(); g.translate(x, y); g.rotate(r); if (k === 'money') { g.fillStyle = '#6aa85a'; g.strokeStyle = INK; g.lineWidth = 4 * S; g.fillRect(-46 * S, -22 * S, 92 * S, 44 * S); g.strokeRect(-46 * S, -22 * S, 92 * S, 44 * S); label(g, '$', 0, 2 * S, 30 * S, '#2a5a2a'); }
       else { g.fillStyle = ['#e85a5a', '#ffd23a', '#5a9ae8', '#5ac85a', '#e85ac8'][i % 5]; g.fillRect(-10 * S, -5 * S, 20 * S, 10 * S); } g.restore(); } return; }
+  if (k === 'fly') { // things flying out of the screen at the viewer: fly:bag | fly:coin | fly:paper | fly:star
+    for (let i = 0; i < 9; i++) { const q = (u * 1.4 + i / 9) % 1, a = i * 2.39996, z = .15 + q * q * 2.6, x = W / 2 + Math.cos(a) * W * .62 * q * q, y = H * .45 + Math.sin(a) * H * .45 * q * q;
+      g.save(); g.globalAlpha = Math.min(1, q * 5) * Math.min(1, (1.6 - u) * 3); g.translate(x, y); g.rotate(a + u * 3); g.scale(z * S, z * S); g.strokeStyle = INK; g.lineWidth = 6;
+      if (arg === 'coin') { g.fillStyle = '#ffd23a'; g.beginPath(); g.arc(0, 0, 40, 0, Math.PI * 2); g.fill(); g.stroke(); label(g, '$', 0, 3, 40, '#8a6a10'); }
+      else if (arg === 'paper') { g.fillStyle = '#f4efe0'; g.fillRect(-36, -48, 72, 96); g.strokeRect(-36, -48, 72, 96); g.fillStyle = RED; g.fillRect(-24, -30, 48, 7); g.fillRect(-24, -10, 36, 7); }
+      else if (arg === 'star') { g.fillStyle = '#ffd23a'; g.beginPath(); for (let n = 0; n < 10; n++) { const r = n % 2 ? 20 : 46, an = n * Math.PI / 5 - Math.PI / 2; g.lineTo(Math.cos(an) * r, Math.sin(an) * r); } g.closePath(); g.fill(); g.stroke(); }
+      else { g.fillStyle = ['#c2455c', '#2f5d8a', '#e2b64a', '#4f6b3a'][i % 4]; g.fillRect(-38, -30, 76, 70); g.strokeRect(-38, -30, 76, 70); g.beginPath(); g.arc(0, -30, 20, Math.PI, 0); g.stroke(); }
+      g.restore(); } return; }
   if (k === 'stamp') { g.save(); g.globalAlpha = Math.min(1, u / .1) * (u > 1.2 ? Math.max(0, 1 - (u - 1.2) / .3) : 1); const sc = u < .15 ? 2.4 - u / .15 * 1.4 : 1; g.translate(W / 2, H * .38); g.rotate(-.15); g.scale(sc, sc);
     font(g, 120 * S); const s = arg || 'MYTH', tw = g.measureText(s).width; g.strokeStyle = RED; g.lineWidth = 14 * S; g.strokeRect(-tw / 2 - 30 * S, -80 * S, tw + 60 * S, 160 * S); g.fillStyle = RED; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, 0, 8 * S); g.restore(); return; }
   if (k === 'bulb') { const p = eo(u / .25), a = u > 1 ? Math.max(0, 1 - (u - 1) / .3) : 1; g.save(); g.globalAlpha = a; g.translate(W * .78, H * .2); g.scale(p * S, p * S);
