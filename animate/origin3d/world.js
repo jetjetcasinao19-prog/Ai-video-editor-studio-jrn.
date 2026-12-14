@@ -229,7 +229,7 @@ export function room(o = {}) {
 // a window on a back wall with a painted, moving view
 function windowCard(scene, view, pos) {
   return card(scene, 2.4, 2.8, (g, w, h, t) => {
-    const sky = { snownight: ['#0e1640', '#2f4a8a'], day: ['#3f8fd8', '#cfe8f2'], city: ['#24285e', '#e8806a'] }[view];
+    const SKYV = { snownight: ['#0e1640', '#2f4a8a'], night: ['#0a1030', '#24306a'], day: ['#3f8fd8', '#cfe8f2'], city: ['#24285e', '#e8806a'] }, sky = SKYV[view] || SKYV.day;   // unknown names fall back to day
     const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, sky[0]); gr.addColorStop(1, sky[1]); g.fillStyle = gr; g.fillRect(0, 0, w, h);
     g.fillStyle = view === 'day' ? '#6e9a5a' : '#1a2440'; for (let i = 0; i < 6; i++) { const x = i * w / 5 - 20, bh = h * (.18 + (i * 37 % 10) / 40); g.fillRect(x, h - bh, w / 5 - 6, bh); g.beginPath(); g.moveTo(x - 6, h - bh); g.lineTo(x + w / 10 - 3, h - bh - 40); g.lineTo(x + w / 5, h - bh); g.fill(); }
     if (view !== 'day') { g.fillStyle = '#ffd88a'; for (let i = 0; i < 14; i++) g.fillRect((i * 71) % w, h - 30 - (i * 53) % (h * .3), 12, 14); }

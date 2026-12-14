@@ -170,7 +170,7 @@ function view(g, i, t, blur) {
       set.update(t, camera, ctx); renderer.render(set.scene, camera); const sl = n ? 1 : -1, e = eo(clamp((t - s.t) / .3));
       g.drawImage(renderer.domElement, 0, rh / 4, rw, rh / 2, sl * (1 - e) * Wn, n * H / 2, Wn, H / 2); });
     g.fillStyle = INK; g.fillRect(0, H / 2 - 7 * S, Wn, 14 * S); g.fillStyle = '#fff4d8'; g.fillRect(0, H / 2 - 2 * S, Wn, 4 * S); return; }
-  if (SEG[i].graphic) { const u = t - SEG[i].t; g.save(); g.fillStyle = '#000'; g.fillRect(0, 0, Wn, H); const end = i + 1 < SEG.length ? SEG[i + 1].t : T, kq = clamp(u / Math.max(.5, end - SEG[i].t)), z = 1.03 + .11 * (1 - (1 - kq) ** 2), dir = i % 2 ? 1 : -1;
+  if (SEG[i].graphic) { const u = t - SEG[i].t; g.save(); g.fillStyle = '#000'; g.fillRect(0, 0, Wn, H); const end = i + 1 < SEG.length ? SEG[i + 1].t : T, kq = clamp(u / Math.max(.5, end - SEG[i].t)), z = 1.02 + .06 * (1 - (1 - kq) ** 2), dir = i % 2 ? 1 : -1;
     g.translate(Wn / 2 + dir * Wn * .025 * (kq - .5), H / 2 - H * .012 * kq); g.rotate(dir * .012 * (kq - .5)); g.scale(z, z); g.translate(-Wn / 2, -H / 2); SEG[i].graphic(g, Wn, H, Math.max(0, u)); g.restore(); return; }
   let subs = 1;
   if (blur) { const p0 = pose(i, t - .5 / FPS), p1 = pose(i, t + .5 / FPS); const v = p0.p.distanceTo(p1.p) + p0.l.distanceTo(p1.l); subs = v > 1.0 ? 5 : v > .3 ? 3 : 1; }

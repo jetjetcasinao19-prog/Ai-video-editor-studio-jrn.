@@ -1,0 +1,596 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "The marathon is named after a battle, and its famous story probably never happened. 490 BC, Greece. A huge Persian army lands at Marathon near Athens. Athens sends a runner, Pheidippides, to Sparta to ask for help. The Athenians win the battle. Centuries later, writers add a dramatic twist. A runner races from Marathon to Athens, announces the victory, and drops dead. The oldest account, by Herodotus, never mentions that run. In 1879, a poem makes the legend famous. Rejoice, we conquer! Then a French scholar, Michel Brial, suggests a race from Marathon to Athens for the first modern Olympics in 1896. A battle legend that became the most famous race on earth. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "The",
+   "start": 0.0,
+   "end": 0.148
+  },
+  {
+   "w": "marathon",
+   "start": 0.148,
+   "end": 0.463
+  },
+  {
+   "w": "is",
+   "start": 0.463,
+   "end": 0.722
+  },
+  {
+   "w": "named",
+   "start": 0.722,
+   "end": 1.037
+  },
+  {
+   "w": "after",
+   "start": 1.037,
+   "end": 1.352
+  },
+  {
+   "w": "a",
+   "start": 1.352,
+   "end": 1.537
+  },
+  {
+   "w": "battle,",
+   "start": 1.537,
+   "end": 2.074
+  },
+  {
+   "w": "and",
+   "start": 2.074,
+   "end": 2.167
+  },
+  {
+   "w": "its",
+   "start": 2.167,
+   "end": 2.315
+  },
+  {
+   "w": "famous",
+   "start": 2.315,
+   "end": 2.63
+  },
+  {
+   "w": "story",
+   "start": 2.63,
+   "end": 3.093
+  },
+  {
+   "w": "probably",
+   "start": 3.093,
+   "end": 3.583
+  },
+  {
+   "w": "never",
+   "start": 3.583,
+   "end": 4.009
+  },
+  {
+   "w": "happened.",
+   "start": 4.009,
+   "end": 4.537
+  },
+  {
+   "w": "490",
+   "start": 4.657,
+   "end": 5.12
+  },
+  {
+   "w": "BC,",
+   "start": 5.12,
+   "end": 5.787
+  },
+  {
+   "w": "Greece.",
+   "start": 5.787,
+   "end": 6.269
+  },
+  {
+   "w": "A",
+   "start": 6.269,
+   "end": 6.309
+  },
+  {
+   "w": "huge",
+   "start": 6.306,
+   "end": 6.769
+  },
+  {
+   "w": "Persian",
+   "start": 6.769,
+   "end": 7.213
+  },
+  {
+   "w": "army",
+   "start": 7.213,
+   "end": 7.565
+  },
+  {
+   "w": "lands",
+   "start": 7.565,
+   "end": 7.972
+  },
+  {
+   "w": "at",
+   "start": 7.972,
+   "end": 8.176
+  },
+  {
+   "w": "Marathon",
+   "start": 8.176,
+   "end": 8.62
+  },
+  {
+   "w": "near",
+   "start": 8.62,
+   "end": 8.991
+  },
+  {
+   "w": "Athens.",
+   "start": 8.991,
+   "end": 9.63
+  },
+  {
+   "w": "Athens",
+   "start": 9.63,
+   "end": 9.907
+  },
+  {
+   "w": "sends",
+   "start": 9.907,
+   "end": 10.222
+  },
+  {
+   "w": "a",
+   "start": 10.222,
+   "end": 10.389
+  },
+  {
+   "w": "runner,",
+   "start": 10.389,
+   "end": 10.88
+  },
+  {
+   "w": "Pheidippides,",
+   "start": 10.88,
+   "end": 11.528
+  },
+  {
+   "w": "to",
+   "start": 11.528,
+   "end": 11.639
+  },
+  {
+   "w": "Sparta",
+   "start": 11.639,
+   "end": 12.028
+  },
+  {
+   "w": "to",
+   "start": 12.028,
+   "end": 12.287
+  },
+  {
+   "w": "ask",
+   "start": 12.287,
+   "end": 12.546
+  },
+  {
+   "w": "for",
+   "start": 12.546,
+   "end": 12.676
+  },
+  {
+   "w": "help.",
+   "start": 12.676,
+   "end": 13.056
+  },
+  {
+   "w": "The",
+   "start": 13.056,
+   "end": 13.167
+  },
+  {
+   "w": "Athenians",
+   "start": 13.167,
+   "end": 13.63
+  },
+  {
+   "w": "win",
+   "start": 13.63,
+   "end": 14.019
+  },
+  {
+   "w": "the",
+   "start": 14.019,
+   "end": 14.13
+  },
+  {
+   "w": "battle.",
+   "start": 14.13,
+   "end": 14.602
+  },
+  {
+   "w": "Centuries",
+   "start": 14.602,
+   "end": 14.935
+  },
+  {
+   "w": "later,",
+   "start": 14.935,
+   "end": 15.75
+  },
+  {
+   "w": "writers",
+   "start": 15.62,
+   "end": 15.917
+  },
+  {
+   "w": "add",
+   "start": 15.917,
+   "end": 16.157
+  },
+  {
+   "w": "a",
+   "start": 16.157,
+   "end": 16.287
+  },
+  {
+   "w": "dramatic",
+   "start": 16.287,
+   "end": 16.769
+  },
+  {
+   "w": "twist.",
+   "start": 16.769,
+   "end": 17.389
+  },
+  {
+   "w": "A",
+   "start": 17.389,
+   "end": 17.574
+  },
+  {
+   "w": "runner",
+   "start": 17.574,
+   "end": 17.796
+  },
+  {
+   "w": "races",
+   "start": 17.796,
+   "end": 18.222
+  },
+  {
+   "w": "from",
+   "start": 18.222,
+   "end": 18.519
+  },
+  {
+   "w": "Marathon",
+   "start": 18.519,
+   "end": 18.907
+  },
+  {
+   "w": "to",
+   "start": 18.907,
+   "end": 19.222
+  },
+  {
+   "w": "Athens,",
+   "start": 19.222,
+   "end": 19.935
+  },
+  {
+   "w": "announces",
+   "start": 19.935,
+   "end": 20.231
+  },
+  {
+   "w": "the",
+   "start": 20.231,
+   "end": 20.398
+  },
+  {
+   "w": "victory,",
+   "start": 20.398,
+   "end": 20.926
+  },
+  {
+   "w": "and",
+   "start": 20.769,
+   "end": 21.056
+  },
+  {
+   "w": "drops",
+   "start": 21.056,
+   "end": 21.333
+  },
+  {
+   "w": "dead.",
+   "start": 21.333,
+   "end": 21.806
+  },
+  {
+   "w": "The",
+   "start": 21.806,
+   "end": 21.88
+  },
+  {
+   "w": "oldest",
+   "start": 21.88,
+   "end": 22.157
+  },
+  {
+   "w": "account,",
+   "start": 22.157,
+   "end": 22.75
+  },
+  {
+   "w": "by",
+   "start": 22.75,
+   "end": 22.88
+  },
+  {
+   "w": "Herodotus,",
+   "start": 22.88,
+   "end": 23.685
+  },
+  {
+   "w": "never",
+   "start": 23.685,
+   "end": 23.778
+  },
+  {
+   "w": "mentions",
+   "start": 23.778,
+   "end": 24.13
+  },
+  {
+   "w": "that",
+   "start": 24.13,
+   "end": 24.5
+  },
+  {
+   "w": "run.",
+   "start": 24.5,
+   "end": 24.889
+  },
+  {
+   "w": "In",
+   "start": 24.889,
+   "end": 24.981
+  },
+  {
+   "w": "1879,",
+   "start": 24.981,
+   "end": 26.278
+  },
+  {
+   "w": "a",
+   "start": 26.278,
+   "end": 26.317999999999998
+  },
+  {
+   "w": "poem",
+   "start": 26.296,
+   "end": 26.611
+  },
+  {
+   "w": "makes",
+   "start": 26.611,
+   "end": 27.056
+  },
+  {
+   "w": "the",
+   "start": 27.056,
+   "end": 27.185
+  },
+  {
+   "w": "legend",
+   "start": 27.148,
+   "end": 27.5
+  },
+  {
+   "w": "famous.",
+   "start": 27.5,
+   "end": 28.074
+  },
+  {
+   "w": "Rejoice,",
+   "start": 28.074,
+   "end": 28.972
+  },
+  {
+   "w": "we",
+   "start": 28.972,
+   "end": 29.139
+  },
+  {
+   "w": "conquer!",
+   "start": 29.139,
+   "end": 29.769
+  },
+  {
+   "w": "Then",
+   "start": 29.769,
+   "end": 30.046
+  },
+  {
+   "w": "a",
+   "start": 30.046,
+   "end": 30.176
+  },
+  {
+   "w": "French",
+   "start": 30.176,
+   "end": 30.509
+  },
+  {
+   "w": "scholar,",
+   "start": 30.509,
+   "end": 31.102
+  },
+  {
+   "w": "Michel",
+   "start": 31.102,
+   "end": 31.361
+  },
+  {
+   "w": "Br\u00e9al,",
+   "start": 31.361,
+   "end": 31.981
+  },
+  {
+   "w": "suggests",
+   "start": 31.981,
+   "end": 32.278
+  },
+  {
+   "w": "a",
+   "start": 32.278,
+   "end": 32.574
+  },
+  {
+   "w": "race",
+   "start": 32.574,
+   "end": 32.778
+  },
+  {
+   "w": "from",
+   "start": 32.778,
+   "end": 32.944
+  },
+  {
+   "w": "Marathon",
+   "start": 32.944,
+   "end": 33.407
+  },
+  {
+   "w": "to",
+   "start": 33.407,
+   "end": 33.593
+  },
+  {
+   "w": "Athens",
+   "start": 33.593,
+   "end": 33.981
+  },
+  {
+   "w": "for",
+   "start": 33.981,
+   "end": 34.204
+  },
+  {
+   "w": "the",
+   "start": 34.204,
+   "end": 34.333
+  },
+  {
+   "w": "first",
+   "start": 34.333,
+   "end": 34.648
+  },
+  {
+   "w": "modern",
+   "start": 34.648,
+   "end": 35.074
+  },
+  {
+   "w": "Olympics",
+   "start": 35.074,
+   "end": 35.537
+  },
+  {
+   "w": "in",
+   "start": 35.537,
+   "end": 35.778
+  },
+  {
+   "w": "1896.",
+   "start": 35.778,
+   "end": 36.963
+  },
+  {
+   "w": "A",
+   "start": 36.963,
+   "end": 37.093
+  },
+  {
+   "w": "battle",
+   "start": 37.093,
+   "end": 37.407
+  },
+  {
+   "w": "legend",
+   "start": 37.407,
+   "end": 37.704
+  },
+  {
+   "w": "that",
+   "start": 37.704,
+   "end": 38.111
+  },
+  {
+   "w": "became",
+   "start": 38.111,
+   "end": 38.426
+  },
+  {
+   "w": "the",
+   "start": 38.426,
+   "end": 38.685
+  },
+  {
+   "w": "most",
+   "start": 38.685,
+   "end": 38.889
+  },
+  {
+   "w": "famous",
+   "start": 38.685,
+   "end": 39.481
+  },
+  {
+   "w": "race",
+   "start": 39.481,
+   "end": 39.889
+  },
+  {
+   "w": "on",
+   "start": 39.889,
+   "end": 40.241
+  },
+  {
+   "w": "earth.",
+   "start": 40.241,
+   "end": 40.806
+  },
+  {
+   "w": "Every",
+   "start": 40.806,
+   "end": 41.083
+  },
+  {
+   "w": "legend",
+   "start": 41.083,
+   "end": 41.417
+  },
+  {
+   "w": "has",
+   "start": 41.417,
+   "end": 41.769
+  },
+  {
+   "w": "a",
+   "start": 41.769,
+   "end": 41.843
+  },
+  {
+   "w": "beginning.",
+   "start": 41.843,
+   "end": 42.102
+  }
+ ]
+}
