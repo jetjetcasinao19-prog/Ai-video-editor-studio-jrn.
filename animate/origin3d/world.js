@@ -73,8 +73,10 @@ function paintBubble(o) {
     if (kind === 'think') { g.beginPath(); for (let i = 0; i < 10; i++) { const a = i / 10 * TAU; g.moveTo(w / 2 + Math.cos(a) * bw * .44 + bw * .1, h * .38 + Math.sin(a) * bh * .4); g.arc(w / 2 + Math.cos(a) * bw * .38, h * .38 + Math.sin(a) * bh * .36, bh * .2, 0, TAU); } g.fill(); g.stroke(); g.beginPath(); g.ellipse(w / 2, h * .38, bw * .4, bh * .38, 0, 0, TAU); g.fill(); for (const [x, y, r] of [[.42, .82, .05], [.36, .93, .03]]) { g.beginPath(); g.arc(w * x, h * y, h * r, 0, TAU); g.fill(); g.stroke(); } }
     else if (kind === 'shout') { g.beginPath(); for (let i = 0; i <= 22; i++) { const a = i / 22 * TAU, r = i % 2 ? .36 : .5; g.lineTo(w / 2 + Math.cos(a) * bw * r, h * .4 + Math.sin(a) * bh * r * .9); } g.closePath(); g.fillStyle = '#ffe14a'; g.fill(); g.stroke(); }
     else { g.beginPath(); g.roundRect(pad, h * .04, bw, bh, h * .2); g.fill(); g.stroke(); g.beginPath(); g.moveTo(w * .4, h * .04 + bh - 4); g.lineTo(w * .34, h * .96); g.lineTo(w * .54, h * .04 + bh - 4); g.fill(); g.stroke(); g.fillRect(w * .4, h * .04 + bh - 14, w * .14, 12); }
-    let fs = h * .24; g.font = `${fs}px "Archivo Black"`; while (g.measureText(o.text).width > bw * .82 && fs > 12) g.font = `${fs -= 2}px "Archivo Black"`;
-    g.fillStyle = INK; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(o.text, w / 2, h * .04 + bh / 2);
+    // big text that wraps onto up to 3 lines, so a long line stays readable on a phone
+    let fs = h * .26, lines; const wrap = () => { g.font = `${fs}px "Archivo Black"`; const out = []; let cur = ''; for (const wd of String(o.text).split(' ')) { const tr = cur ? cur + ' ' + wd : wd; if (g.measureText(tr).width > bw * .8 && cur) { out.push(cur); cur = wd; } else cur = tr; } out.push(cur); return out; };
+    for (lines = wrap(); (lines.length * fs * 1.08 > bh * .8 || lines.some(l => g.measureText(l).width > bw * .84)) && fs > 12; lines = wrap()) fs -= 2;
+    g.fillStyle = INK; g.textAlign = 'center'; g.textBaseline = 'middle'; lines.forEach((l, i) => g.fillText(l, w / 2, h * .04 + bh / 2 + (i - (lines.length - 1) / 2) * fs * 1.08));
   };
 }
 function star(g, x, y, r) { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.closePath(); g.fillStyle = '#ffd23a'; g.fill(); g.lineWidth = 6; g.stroke(); }
@@ -285,7 +287,8 @@ function base(scene, o, K) {
       setInk(1);
       if (a.bubble || a.pop) { if (!p.bubble) p.bubble = bubbleCard(scene); const b = p.bubble; b.set(a.bubble ? { ...a.bubble } : { pop: a.pop }, t);
         const k = ease(Math.min(1, (t - b.since) / .22)); b.mesh.visible = true; b.mesh.scale.setScalar(.2 + .8 * k); const hh = p.mesh.geometry.parameters.height;
-        b.mesh.position.set(p.mesh.position.x + (a.bubble ? hh * .28 : 0), p.mesh.position.y + hh * (a.bubble ? .98 : .92), p.mesh.position.z + .05); b.update(t, camera); }
+        const bs = a.bubble ? 1.2 : 1.1; b.mesh.scale.setScalar(bs);   // big enough to read on a phone
+        b.mesh.position.set(p.mesh.position.x + (a.bubble ? hh * .3 : 0), p.mesh.position.y + hh * (a.bubble ? 1.0 : .92) + (a.bubble ? .12 : 0), p.mesh.position.z + .05); b.update(t, camera); }
       else if (p.bubble) p.bubble.mesh.visible = false;
       const u = p.mesh.material.uniforms; if (u) { _right.set(1, 0, 0).applyQuaternion(camera.quaternion); u.lx.value = set.lightDir.dot(_right); u.tint.value.copy(set.tint); u.bounce.value.copy(set.bounce); }
       p.update(camera);

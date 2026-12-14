@@ -83,6 +83,13 @@ try:
             if errs: print('page errors:', errs[:5])
             sys.exit(0)
         json.dump(g.evaluate('window.AUDIO'), open(os.path.join(build, 'audio.json'), 'w'))
+        # preflight: stop now (not after a long render) on a sound name audio.py doesn't know; warn about repeated cue words
+        import re as _re
+        _src = open(os.path.join(HERE, 'audio.py')).read(); _known = set(_re.findall(r"kind == '([a-z]+)'", _src)); _pre = set(_re.findall(r"kind.startswith\('([a-z]+)", _src))
+        _sd = os.path.join(HERE, 'sfx'); _known |= {os.path.splitext(f)[0] for f in (os.listdir(_sd) if os.path.isdir(_sd) else [])}
+        _bad = sorted({x[1] for x in g.evaluate('window.AUDIO.sfx') if isinstance(x[1], str) and x[1] not in _known and x[1].split(':')[0] not in _pre})
+        if _bad: raise SystemExit('unknown sound name(s) in sfx: ' + ', '.join(_bad) + '\n  known: ' + ' '.join(sorted(_known)))
+        for c in g.evaluate('window.CUEWARN || []'): print(f"note: the cue word '{c['w']}' is spoken {len(c['times'])} times {c['times']} — the first is used; give a number of seconds if you meant another")
         fd = os.path.join(build, 'frames' + tag); os.makedirs(fd, exist_ok=True)
         n0, n1 = round(A.t0 * fps), round(A.t1 * fps) if A.t1 else total
         t = time.time(); done = 0

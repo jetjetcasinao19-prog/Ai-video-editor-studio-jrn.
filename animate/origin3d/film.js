@@ -22,7 +22,8 @@ const LOGO = await new Promise(r => { const im = new Image(); im.onload = () => 
 
 const norm = s => s.toLowerCase().replace(/[^a-z0-9']/g, '');
 /** time of the n-th spoken word that starts with w */
-const at = (w, n = 0, after = 0) => { let hits = Wd.filter(x => x.start >= after - .01 && norm(x.w) === norm(w)); if (!hits[n]) hits = Wd.filter(x => x.start >= after - .01 && norm(x.w).startsWith(norm(w)));   // the whole word first, then a word that starts with it
+const CUEWARN = []; window.CUEWARN = CUEWARN;
+const at = (w, n = 0, after = 0) => { let hits = Wd.filter(x => x.start >= after - .01 && norm(x.w) === norm(w)); if (!n && !after && hits.length > 1 && !CUEWARN.some(c => c.w === w)) CUEWARN.push({ w, times: hits.map(x => +x.start.toFixed(2)) }); if (!hits[n]) hits = Wd.filter(x => x.start >= after - .01 && norm(x.w).startsWith(norm(w)));   // the whole word first, then a word that starts with it
   if (!hits[n]) throw new Error('word not found: ' + w); return hits[n].start; };
 // spk: in a dialogue (words carry spk) only that speaker's mouth moves
 const wordAt = (t, spk) => { const x = Wd.find(w => t >= w.start && t < w.end); return x && (!spk || !x.spk || x.spk === spk) ? x : null; };
@@ -377,7 +378,10 @@ const MUS = { ...(S0.music || {}), hits: ((S0.music || {}).hits || []).map(w => 
 // freeze frames with a name card: meta.freeze = [[when, 'NAME', 'who they were', seconds = 1.1], …]
 const FREEZE = (meta.freeze || []).map(([w, name, sub, d = 1.1]) => [typeof w === 'string' ? at(w) : w, name, sub, d]);
 // visual metaphors over the picture: meta.fx = [[when, 'money' | 'confetti' | 'stamp:TEXT' | 'bulb' | 'punch' | 'shake' | 'hearts' | 'sparkle', seconds], …]
-const FXL = (meta.fx || []).map(([w, kind, d = 1.6]) => [typeof w === 'string' ? at(w) : w, kind, d]);
+const FXL = (meta.fx || []).map(([w, kind, d = 1.6]) => { const t0 = typeof w === 'string' ? at(w) : w;
+  if (meta.fxSpill) return [t0, kind, d];   // meta.fxSpill: true lets effects run across cuts
+  const j = SEG.findIndex((s, k) => k > 0 && s.t > t0 + .05 && (s.set !== SEG[k - 1].set || s.graphic || SEG[k - 1].graphic || s.split || (s.tr && s.tr[0] === 'scroll')));
+  if (j < 0) return [t0, kind, d]; const edge = SEG[j].t - (SEG[j].tr ? (SEG[j].tr[1] || .3) / 2 : 0) - .03; return [t0, kind, Math.max(.3, Math.min(d, edge - t0))]; });
 for (const [t0] of FREEZE) SFX.push([t0, 'scratch', .9]);
 for (const w of [].concat(meta.follow || [])) { const a = typeof w === 'string' ? at(w) : w; SFX.push([a, 'pop', .8], [a + .62, 'tick', 1], [a + .9, 'ding', .6]); }
 for (const [t0, kind] of FXL) { const k = kind.split(':')[0]; SFX.push([t0, { money: 'coins', confetti: 'cheer', stamp: 'stamp', bulb: 'ding', punch: 'hit', shake: 'thud', hearts: 'sparkle', sparkle: 'sparkle' }[k] || 'pop', .8]); }
