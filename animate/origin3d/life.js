@@ -19,6 +19,9 @@ export function birds(scene, { n = 7, center = [0, 0, -20], r = 12, h = 14 } = {
   return (t, camera) => list.forEach((g, i) => { const b = t * .35 + i * .9; g.position.set(center[0] + Math.cos(b) * (r + i), h + (i % 4) * .9 + Math.sin(b * 3) * .4, center[2] + Math.sin(b) * r * .6); if (camera) g.lookAt(camera.position); g.scale.y = .5 * Math.sin(t * 9 + i * 2); });
 }
 const ERA_LOOKS = {
+  persian: [{ jacket: '#3a5a8a', robe: 120, hat: 'turban', hatColor: '#e8e0c8' }, { jacket: '#6a3a5a', robe: 120, hat: 'turban', hatColor: '#e2b64a' }, { jacket: '#c8a26a', robe: 100, hat: 'turban', hatColor: '#8e2a30' }],   // Persian soldiers
+  hoplite: [{ jacket: '#a82a2a', inner: '#c8a26a', robe: 70, hat: 'helmet', belt: '#5a3a22' }, { jacket: '#c8a26a', inner: '#a82a2a', robe: 70, hat: 'helmet', belt: '#3a2a20' }],   // Greek hoplites
+  runners: [{ jacket: '#e85a8a', inner: '#e85a8a', leg: '#1d1816' }, { jacket: '#3a8ad8', inner: '#3a8ad8', leg: '#1d1816' }, { jacket: '#f5c400', inner: '#f5c400', leg: '#2a2a2a' }, { jacket: '#4f9a5a', inner: '#4f9a5a', leg: '#1d1816' }],   // marathon runners
   legion: [{ jacket: '#a82a2a', inner: '#c8a26a', robe: 70, hat: 'helmet', belt: '#5a3a22' }, { jacket: '#8e2a30', inner: '#b8b0a0', robe: 70, hat: 'helmet', belt: '#3a2a20' }],   // Roman legionaries
   punic: [{ jacket: '#c8a26a', inner: '#8a6a3a', robe: 80, hat: 'helmet', belt: '#3a2a20' }, { jacket: '#5a6a3a', inner: '#c8a26a', robe: 80, hat: 'cap', hatColor: '#5a3a22' }, { jacket: '#7a4a2a', robe: 80, hair: '#1d1816' }],   // Hannibal's army
   roman: [{ jacket: '#f4f0e6', robe: 170 }, { jacket: '#c2455c', robe: 150, hair: '#2a1c16' }, { jacket: '#e2b64a', robe: 190, dress: true, bob: '#3a2a20' }, { jacket: '#8a5a3a', robe: 120 }, { jacket: '#5a6a8a', robe: 160, hair: '#5a3a22' }],   // tunics and togas
