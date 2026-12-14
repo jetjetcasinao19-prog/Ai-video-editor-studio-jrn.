@@ -111,3 +111,16 @@ or over a busy picture, dark frames, three shots of one size in a row, the same 
 ## Limits
 Voices here are English only (Kokoro); for other languages use the owner's or another voice as `voice-es.mp3` +
 `words-es.json` and render with `--lang es`. I can't listen to audio: say so when handing over.
+
+
+## Pace and angles (Dec 2026)
+- `meta.pace: 1.45` cuts every longer shot on spoken words into quicker shots of the same moment from new angles
+  (wide, extreme close-up, low, side, dutch, high, pull-back), mixing hard cuts and whip-snaps. `cover: false` keeps a
+  shot whole; `angles: ['side', 'dutch']` picks the angles for one shot, `meta.angles` for the film; `subject: [x, y, z]`
+  says what to aim at (otherwise where the shot looks). Inside rooms the camera stays inside the walls.
+- The same angles are camera presets: `S.cam.wide | low | macro | high | dutch | side | pull | spin | fpv({ target, yaw, d })`.
+  `fpv` flies low through a crowd, `spin` swings half round the subject, `low` is the hero angle.
+- `meta.pulse: .025` bumps the picture on every caption chunk (more on `meta.hot` words). 0 turns it off.
+- Graphic shots push in and drift on their own.
+- `python3 origin3d/make.py projects/<slug> --shots` lists every shot (start, length, size, set, angle) and the notes.
+- Aim automatic angles at a character, not at empty ground: drone and map-like shots get `cover: false`.

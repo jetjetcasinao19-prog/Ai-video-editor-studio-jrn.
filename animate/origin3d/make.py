@@ -15,7 +15,7 @@ import argparse, base64, json, os, socket, subprocess, sys, time
 from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-ap = argparse.ArgumentParser(); ap.add_argument('project'); ap.add_argument('--stills'); ap.add_argument('--sheet', action='store_true'); ap.add_argument('--check', action='store_true')
+ap = argparse.ArgumentParser(); ap.add_argument('project'); ap.add_argument('--stills'); ap.add_argument('--sheet', action='store_true'); ap.add_argument('--check', action='store_true'); ap.add_argument('--shots', action='store_true')
 ap.add_argument('--draft', action='store_true'); ap.add_argument('--variant', default='A'); ap.add_argument('--lang', default=''); ap.add_argument('--platform', default='youtube')
 ap.add_argument('--frames-only', action='store_true', help='draw frames (with --from/--to) and stop: the cloud renders one piece per machine'); ap.add_argument('--thumb', type=float); ap.add_argument('--text', default='')
 ap.add_argument('--w', type=int); ap.add_argument('--from', dest='t0', type=float, default=0); ap.add_argument('--to', dest='t1', type=float)
@@ -42,6 +42,10 @@ try:
         except Exception: sys.exit('the film did not load: ' + '; '.join(errs[:5]))
         if g.evaluate('window.failed'): sys.exit('the film did not load: ' + '; '.join(errs[:5]))
         total = g.evaluate('window.TOTAL'); fps = g.evaluate('window.FPS')
+        if A.shots:   # every shot: start, length, size, set, automatic angle — then the notes
+            r = g.evaluate('window.shotReport()')
+            for x in r['rows']: print(f"{x['t']:6.2f}  {x['len']:4.1f}s  {x['size']:7} {x.get('set') or '':9} {x.get('auto') or ''}")
+            print('\n'.join(r['notes'])); sys.exit(0)
         grab = lambda js: base64.b64decode(g.evaluate(js).split(',')[1])
         save = lambda path, n: open(path, 'wb').write(grab(f'window.frame({n})'))
         if A.check:
