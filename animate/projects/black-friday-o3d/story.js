@@ -15,9 +15,9 @@ export const meta = {
   title: 'Where Black Friday Got Its Name', slug: 'black-friday-o3d', voice: 'voice.mp3', duration: 38.35,
   hot: /black|friday|profit|chaos|grumpy|big|stick|red|cop/i,
   freeze: [[32.9, 'PHILLY POLICE', 'named it first, early 1960s', .9]],
-  fx: [['profit', 'money', .5], ['not', 'stamp:MYTH', 1.4], ['chaos', 'shake', .5], ['stick', 'punch', .3], ['biggest', 'confetti', 1.6]],
+  fx: [['profit', 'money', .5], ['not', 'stamp:MYTH', 1.4], ['chaos', 'shake', .5], ['stick', 'punch', .3], ['biggest', 'confetti', 1.6], ['flood', 'fly:bag', 1.3], ['black.', 'fly:coin', 1.1], ['complaint', 'fly:paper', 1.0]],
   sources: [['Back', 'Philadelphia Inquirer · American Dialect Society'], ['1980s', 'Smithsonian Magazine']],
-  pace: 1.45, pulse: .025,
+  pace: 1.2, pulse: .025, punch: .1, camSpeed: 1.7,
   palette: ['#1d2438', '#8e2a30', '#e2b64a', '#f4ead0', '#2f5d8a', '#4a3a2a'], paletteStrength: .22,
 };
 
@@ -55,9 +55,9 @@ const STORE_PROPS = [['counter', [0, 0, -2.6], { w: 5 }], ['shelf', [-4.4, 0, -4
 export const sets = {
   store: (W, S) => W.room({ wallTex: 'wallpaper', wall: '#6a8a7a', wall2: 'rgba(255,255,255,.12)', floor: 'tiles', floorOpts: { color: '#e8e0d0', color2: '#8e2a30', n: 6 }, window: 'city', props: STORE_PROPS,
     people: [
-      { who: OWNER, pos: [.4, 0, -1.7], h: 2.4, act: t => t < 4 ? { expr: t < 2.8 ? 'grin' : 'starstruck', hold: 'coins', arm: 'hold' }
-        : t < 20.3 ? { hide: true } : t < 21.5 ? { expr: 'furious', arm: 'hips', react: [[20.5, 'shake']] } : t < 23.5 ? { expr: 'grin', hold: 'BIG FRIDAY!', arm: 'up' }
-        : t < 36 ? { expr: 'sad', pose: 'slump', hold: 'BIG FRIDAY!', arm: 'hang', react: [[23.7, 'shake']] } : { expr: 'grin', hold: 'coins', arm: 'hold' } },
+      { who: OWNER, pos: [.4, 0, -1.7], h: 2.4, act: t => t < 4 ? { expr: t < 2.8 ? 'grin' : 'starstruck', hold: 'coins', arm: t < 2.8 ? 'hold' : 'up', react: [[.2, 'hop'], [2.85, 'jump']] }
+        : t < 20.3 ? { hide: true } : t < 21.5 ? { expr: 'furious', arm: 'hips', react: [[20.5, 'shake']] } : t < 23.5 ? { expr: 'grin', hold: 'BIG FRIDAY!', arm: 'up', react: [[21.7, 'pop'], [22.6, 'hop']] }
+        : t < 36 ? { expr: 'sad', pose: 'slump', hold: 'BIG FRIDAY!', arm: 'hang', react: [[23.7, 'shake']] } : { expr: 'grin', hold: 'coins', arm: t < 37.3 ? 'up' : 'hold', react: [[36.4, 'jump']] } },   // settles into the first frame's pose for the loop
       { who: SHOPPER(0), pos: [-1.0, 0, -.9], h: 2.3, act: t => t > 36 ? { expr: 'happy', hold: 'book', arm: 'hold' } : { hide: true } },
     ] }),
   studio: (W, S) => LIB.newsroom(W, { people: [{ who: 'host', pos: [0, 0, 0], h: 2.4, talk: true, act: t => t < 5 ? { expr: 'suspicious', react: [['not', 'shake']] } : { expr: t < 31 ? 'smug' : 'wink', react: [['not', 'shake', 1]] } }] }),
@@ -78,11 +78,11 @@ export const sets = {
   station: (W, S) => LIB.office1930(W, { window: 'city', props: [['candle', [1.8, 1.06, -2.6]]],
     people: [
       { who: COP(1), pos: [-.5, 0, -.3], h: 2.4, act: t => ({ expr: t < 19.4 ? 'tired' : 'furious', bubble: t > 19.4 && t < 20.4 ? { text: 'BLACK FRIDAY!', kind: 'shout' } : t > 32.4 && t < 33.6 ? { text: 'UGH. AGAIN.', kind: 'say' } : null, hold: 'cup', arm: t < 19.4 ? 'drink' : 'point' }) },
-      { who: COP(2), pos: [.55, 0, -.6], h: 2.4, act: t => ({ expr: t < 19.4 ? 'sleepy' : 'angry', pose: t < 19.4 ? 'slump' : undefined, react: [[19.55, 'hop']] }) },
+      { who: COP(2), pos: [.55, 0, -.6], h: 2.4, act: t => ({ expr: t < 19.4 ? 'sleepy' : 'angry', pose: t < 19.4 ? 'slump' : undefined, react: [[19.55, 'doubletake'], [20.1, 'hop']] }) },
     ] }),
   eighties: (W, S) => W.room({ wallTex: 'wallpaper', wall: '#c8a8c8', wall2: 'rgba(255,255,255,.15)', floor: 'carpet', floorOpts: { color: '#3a5a8a', trim: '#e8c8e8' }, window: 'day',
     props: [['sofa', [0, 0, -3.2], { color: 0xd06a8a }], ['screen', [0, 2.6, -4.3], { w: 2.6, h: 1.6, draw: (g, w, h, t) => { g.fillStyle = '#10203a'; g.fillRect(0, 0, w, h); g.fillStyle = '#f5c400'; g.font = `${h * .16}px "Archivo Black"`; g.textAlign = 'center'; g.fillText('NEWS AT 6', w / 2, h * .3); g.fillStyle = '#fff'; g.font = `${h * .1}px "Archivo Black"`; g.fillText('STORES "IN THE BLACK"', w / 2, h * .62); g.fillStyle = (t * 2 | 0) % 2 ? '#d0202c' : '#7a1010'; g.fillRect(w * .08, h * .82, w * .84, h * .06); } }]],
-    people: [{ who: { jacket: '#e85a8a', bob: '#c9a24a', dress: true, robe: 120, blush: true }, pos: [-.5, 0, -1.6], h: 2.3, act: t => ({ expr: 'starstruck', pose: 'sit', hold: 'cup', arm: 'drink' }) },
+    people: [{ who: { jacket: '#e85a8a', bob: '#c9a24a', dress: true, robe: 120, blush: true }, pos: [-.5, 0, -1.6], h: 2.3, act: t => ({ expr: 'starstruck', pose: 'sit', hold: 'cup', arm: t > 26 ? 'cheer' : 'drink', react: [[25.3, 'hop'], [26.1, 'cheer']] }) },
       { who: { jacket: '#3a8ad8', hair: '#3a2a20', face: 'long' }, pos: [.6, 0, -1.7], h: 2.4, act: t => ({ expr: 'happy', pose: 'sit', arm: 'point' }) }] }),
   mall: (W, S) => LIB.modernCity(W, { crowds: [{ center: [0, 0, -2], n: 20, spread: [14, 4], era: 'modern', cheer: [[34.6, 36.4]] }], walkers: [{ a: [-10, 0, 1], b: [10, 0, 1], n: 8, era: 'modern', speed: 2 }],
     props: [['billboard', [-4, 0, -10], { w: 7, h: 3.4, draw: S.G.sponsor({ name: 'BLACK FRIDAY', line: 'DOORBUSTER DEALS', color: '#1d1816' }) }]] }),
@@ -112,10 +112,10 @@ export const shots = S => [
   { set: 'streets', at: 'Police', ...S.cam.low({ target: [0, H, 1.4], yaw: -10, d: 3.2 }) },   // the hero low angle
   { at: 'shifts', graphic: S.INSERT.clock({ speed: 14 }) },
   // 17.52 They give the day a grumpy nickname, Black Friday.
-  { set: 'station', at: 'They', n: 0, after: 17, tr: ['door', .45, [.5, .42]], ...S.cam.push({ target: [0, H - .1, -.4], d0: 6.2, d1: 4.8 }) },
+  { set: 'station', at: 'They', n: 0, after: 17, subject: [-.5, 1.45, -.3], tr: ['door', .45, [.5, .42]], ...S.cam.push({ target: [0, H - .1, -.4], d0: 6.2, d1: 4.8 }) },
   { set: 'station', at: 'Black', n: 1, ...S.cam.crash({ target: [-.5, H, -.3], d0: 4, d1: 2.1 }) },
   // 20.40 Store owners hate it.
-  { set: 'store', at: 20.4, tr: ['whip', .28], A: [[-.6, 1.4, 2.6], [.4, H, -1.7], 36, -.05], B: [[-.3, 1.4, 2.1], [.4, H, -1.7], 34, -.02] },
+  { at: 20.4, tr: ['whipdown', .28], split: [{ set: 'station', A: [[0, 1.5, 3.4], [0, 1.4, -.4], 40], B: [[0, 1.5, 2.8], [0, 1.4, -.4], 38] }, { set: 'store', A: [[-.4, 1.4, 2.4], [.4, H - .1, -1.7], 38, -.04], B: [[-.2, 1.4, 1.9], [.4, H - .1, -1.7], 36, -.02] }] },
   // 21.51 They try to rebrand it Big Friday.
   { set: 'streets', at: 'rebrand', fast: .4, A: [[4.2, 5.4, 1.5], [5, 5.6, -8], 40], B: [[4.6, 5.6, .6], [5, 5.6, -8], 36] },
   // 23.55 It doesn't stick.
@@ -129,11 +129,11 @@ export const shots = S => [
   { set: 'studio', at: 'nice', cover: false, tr: ['page', .45], ...S.cam.orbit({ target: [0, H, 0], r: 2.6, from: -20, to: 15 }) },
   { set: 'studio', at: 'original', ...S.cam.pull({ target: [0, 1.3, 0], yaw: 25, d: 3.6 }) },
   // 32.35 A cop's complaint that became one of America's biggest shopping days.
-  { set: 'station', at: "cop's", tr: ['whip', .28], A: [[.3, 1.4, 3.9], [0, 1.3, -.4], 44], B: [[-.2, 1.5, 3.3], [0, 1.3, -.4], 42] },
+  { set: 'station', at: "cop's", tr: ['whip', .28], A: [[.3, 1.4, 4.2], [0, 1.25, -.4], 46], B: [[-.2, 1.5, 3.7], [0, 1.25, -.4], 44], speed: 1 },
   { set: 'mall', at: 'became', tr: ['zoom', .35], ...S.cam.drone({ points: [[0, 3.6, 9], [0, 7, 12], [-3, 12, 14.5]], look: [0, 2, -6] }), cover: false },
   { set: 'mall', at: 'biggest', A: [[-3, 1.8, 4], [0, 1.1, -2], 50, -.05], B: [[-1.8, 1.5, 2.8], [0, 1.2, -2], 46, 0], fast: .16 },
   // 36.23 Every legend has a beginning.  → back into the store of the first shot
-  { set: 'store', at: 'Every', tr: ['door', .45, [.5, .45]], A: [[0, 1.8, 8], [.4, H, -1.7], 44], B: [[.2, 1.7, 6.6], [.4, H, -1.7], 42] },
+  { set: 'store', at: 'Every', cover: false, speed: 1, tr: ['door', .45, [.5, .45]], A: [[0, 1.8, 8], [.4, H, -1.7], 44], B: [[.2, 1.7, 6.6], [.4, H, -1.7], 42] },
 ];
 
 export const tags = [['Police', 'shifts', 'PHILADELPHIA', 'police, 1961']];

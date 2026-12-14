@@ -124,3 +124,10 @@ Voices here are English only (Kokoro); for other languages use the owner's or an
 - Graphic shots push in and drift on their own.
 - `python3 origin3d/make.py projects/<slug> --shots` lists every shot (start, length, size, set, angle) and the notes.
 - Aim automatic angles at a character, not at empty ground: drone and map-like shots get `cover: false`.
+- `meta.camSpeed: 1.7` makes every camera move travel further (1 = gentle); `speed: 1` on one shot calms it.
+- `meta.punch: .1` is a quick zoom punch-in on `meta.hot` words.
+- Speed lines and a zoom-blur burst appear on their own when the camera moves fast, and at the start of crash, fpv and
+  dolly-zoom moves (`meta.speedLines: 0` turns them off).
+- Split screen: `{ at, split: [{ set, A, B }, { set, A, B }] }` shows two places at once, one above the other.
+- `meta.fx` can throw things at the viewer: `fly:bag`, `fly:coin`, `fly:paper`, `fly:star`.
+- Rooms keep every camera inside their walls (`inside: false` on a shot turns it off).
