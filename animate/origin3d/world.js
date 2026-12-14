@@ -108,7 +108,7 @@ function reacting(list, t, ctx) {
 }
 /** an animal standing in 3D: kind horse | dog | cat | reindeer | bird; h = its height (m); act(t) → drawAnimal options + { x, y, z, flip, hide } */
 export function animal(scene, kind, pos, h = 2, act = () => ({}), res = .6) {
-  const [cw, ch] = ANIMAL_CANVAS, H = h * ch / ({ horse: 560, reindeer: 640, dog: 420, cat: 360, bird: 330 }[kind] || 500);
+  const [cw, ch] = ANIMAL_CANVAS, H = h * ch / ({ horse: 560, reindeer: 640, dog: 420, cat: 360, bird: 330, elephant: 470 }[kind] || 500);
   const s = sprite(scene, Math.round(cw * res), Math.round(ch * res), H, { ay: ANIMAL_FEET * res, pos, shadow: .6, lit: true, castShadow: true });
   s.home = pos; s.act = act; s.kind = kind;
   s.set = o => s.draw(g => { g.scale(res, res); if (o.flip) { g.translate(cw, 0); g.scale(-1, 1); } drawAnimal(g, kind, o); });

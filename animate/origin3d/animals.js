@@ -1,6 +1,6 @@
 // Animals in the same flat cartoon style as the cast (thick ink, round eyes, deadpan lids).
 // drawAnimal(c, kind, o) on a 1024 × 1024 canvas, feet on row 976, facing right (room above for a rider or antlers).
-//   kind: horse | dog | cat | reindeer | bird
+//   kind: horse | dog | cat | reindeer | bird | elephant (war elephant, o.rider and o.armor allowed)
 //   o: { t, walk (strides per second, 0 = standing), expr: deadpan|happy|shock|angry|sleepy, color, rider: who (horse only), rudolph: true, blink }
 import { drawPerson } from './chars.js';
 const INK = '#17110f', TAU = Math.PI * 2;
@@ -28,6 +28,7 @@ export function drawAnimal(c, kind, o = {}) {
 }
 function drawAnimal0(c, kind, o) {
   if (kind === 'bird') return drawBird(c, o);
+  if (kind === 'elephant') return drawElephant(c, o);
   const K = { ...KINDS[kind] }, col = o.color || K.color, t = o.t || 0, wk = o.walk || 0, ph = t * TAU * (wk || 0);
   c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
   const bx = 470, by = K.bodyY + (wk ? -Math.abs(Math.sin(ph)) * 10 : Math.sin(t * 2) * 3), [bw, bh] = K.body;
@@ -81,4 +82,23 @@ function drawBird(c, o) {
   c.save(); c.rotate(.3 + flap * .8); c.beginPath(); c.ellipse(-30, -60, 110, 40, -.6, 0, TAU); paint(c, shade(col, 1.1), 9); c.restore();
   if (!fly) for (const x of [-20, 30]) { c.beginPath(); c.moveTo(x, 70); c.lineTo(x, 120); c.lineTo(x + 20, 120); paint(c, null, 8); }
   c.restore();
+}
+
+// a war elephant facing right: thick legs, big ear, curling trunk, tusks; o.rider rides on its back, o.armor a red blanket
+function drawElephant(c, o) {
+  const t = o.t || 0, wk = o.walk || 0, ph = t * TAU * wk, col = o.color || '#8a8a92', dk = shade(col, .78), bob = wk ? -Math.abs(Math.sin(ph)) * 8 : Math.sin(t * 1.6) * 3;
+  c.save(); c.lineCap = 'round'; c.lineJoin = 'round'; c.translate(0, bob);
+  const leg = (x, s, far) => { const sw = wk ? Math.sin(ph + s) * 26 : 0; c.beginPath(); c.roundRect(x - 40 + sw * .4, 470, 80, 250 - (wk ? Math.max(0, Math.sin(ph + s)) * 18 : 0), 24); paint(c, far ? dk : col, 10); ell(c, x + sw * .4, 712 - (wk ? Math.max(0, Math.sin(ph + s)) * 18 : 0), 46, 14, 0, shade(col, .6), 7); };
+  leg(300, Math.PI, true); leg(560, 0, true);
+  c.beginPath(); c.moveTo(220, 440); c.quadraticCurveTo(170, 420, 150, 520); paint(c, null, 0); c.lineWidth = 12; c.strokeStyle = INK; c.stroke();   // tail
+  ell(c, 430, 420, 260, 175, 0, col, 10);   // body
+  if (o.armor !== false) { c.beginPath(); c.moveTo(300, 280); c.lineTo(560, 280); c.lineTo(590, 470); c.lineTo(270, 470); c.closePath(); paint(c, o.armor || '#8e2a30', 9); for (let x = 290; x < 580; x += 40) ell(c, x, 470, 12, 12, 0, '#e2b64a', 5); }
+  leg(360, 0, false); leg(610, Math.PI, false);
+  ell(c, 690, 370, 130, 120, 0, col, 10);   // head
+  c.beginPath(); c.moveTo(770, 420); c.bezierCurveTo(840, 470, 830, 600, 800 + Math.sin(t * 3) * 12, 660); c.bezierCurveTo(780, 690, 830, 700, 840, 670); c.lineWidth = 64; c.strokeStyle = INK; c.stroke(); c.lineWidth = 46; c.strokeStyle = col; c.stroke();   // trunk
+  c.beginPath(); c.moveTo(740, 450); c.quadraticCurveTo(810, 520, 880, 480); c.lineWidth = 22; c.strokeStyle = INK; c.stroke(); c.lineWidth = 12; c.strokeStyle = '#f4f0e6'; c.stroke();   // tusk
+  ell(c, 610, 380, 100, 130, -.2, dk, 10);   // ear
+  ell(c, 730, 340, 16, o.blink ? 3 : 18, 0, INK, 0); ell(c, 735, 334, 5, 5, 0, '#fff', 0);   // eye
+  c.restore();
+  if (o.rider) { c.save(); c.translate(430 - 384 * .55, 250 + bob - 840 * .55); c.scale(.55, .55); drawPerson(c, o.rider, { t, expr: o.riderExpr || 'determined', arm: 'point', noLegs: true }); c.restore(); }
 }
