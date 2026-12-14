@@ -1,0 +1,611 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "The Great Wall of China isn't one wall, and it wasn't built at once. Around the 600s BC, China is split into rival kingdoms at war. They build walls against each other. In 221 BC, one kingdom, Qin, conquers them all. Its ruler becomes China's first emperor. He connects many old walls into one system to keep out raiders from the north. The twist? Some of those walls were built to keep the Qin out. Most of the wall you see in photos today was built much later by the Ming dynasty. And no, you can't see it from space with just your eyes. A patchwork of enemy walls that became a symbol of a nation. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "The",
+   "start": 0.0,
+   "end": 0.13
+  },
+  {
+   "w": "Great",
+   "start": 0.13,
+   "end": 0.407
+  },
+  {
+   "w": "Wall",
+   "start": 0.407,
+   "end": 0.537
+  },
+  {
+   "w": "of",
+   "start": 0.537,
+   "end": 0.704
+  },
+  {
+   "w": "China",
+   "start": 0.704,
+   "end": 1.019
+  },
+  {
+   "w": "isn't",
+   "start": 1.019,
+   "end": 1.556
+  },
+  {
+   "w": "one",
+   "start": 1.556,
+   "end": 1.981
+  },
+  {
+   "w": "wall,",
+   "start": 1.981,
+   "end": 2.565
+  },
+  {
+   "w": "and",
+   "start": 2.565,
+   "end": 2.639
+  },
+  {
+   "w": "it",
+   "start": 2.639,
+   "end": 2.75
+  },
+  {
+   "w": "wasn't",
+   "start": 2.75,
+   "end": 2.991
+  },
+  {
+   "w": "built",
+   "start": 2.991,
+   "end": 3.231
+  },
+  {
+   "w": "at",
+   "start": 3.231,
+   "end": 3.398
+  },
+  {
+   "w": "once.",
+   "start": 3.398,
+   "end": 3.861
+  },
+  {
+   "w": "Around",
+   "start": 3.954,
+   "end": 4.176
+  },
+  {
+   "w": "the",
+   "start": 4.176,
+   "end": 4.343
+  },
+  {
+   "w": "600s",
+   "start": 4.343,
+   "end": 5.028
+  },
+  {
+   "w": "BC,",
+   "start": 5.028,
+   "end": 5.62
+  },
+  {
+   "w": "China",
+   "start": 5.62,
+   "end": 5.88
+  },
+  {
+   "w": "is",
+   "start": 5.88,
+   "end": 6.083
+  },
+  {
+   "w": "split",
+   "start": 6.083,
+   "end": 6.361
+  },
+  {
+   "w": "into",
+   "start": 6.361,
+   "end": 6.62
+  },
+  {
+   "w": "rival",
+   "start": 6.62,
+   "end": 7.046
+  },
+  {
+   "w": "kingdoms",
+   "start": 7.046,
+   "end": 7.435
+  },
+  {
+   "w": "at",
+   "start": 7.435,
+   "end": 7.806
+  },
+  {
+   "w": "war.",
+   "start": 7.806,
+   "end": 8.148
+  },
+  {
+   "w": "They",
+   "start": 8.204,
+   "end": 8.296
+  },
+  {
+   "w": "build",
+   "start": 8.296,
+   "end": 8.574
+  },
+  {
+   "w": "walls",
+   "start": 8.574,
+   "end": 8.963
+  },
+  {
+   "w": "against",
+   "start": 8.963,
+   "end": 9.333
+  },
+  {
+   "w": "each",
+   "start": 9.333,
+   "end": 9.556
+  },
+  {
+   "w": "other.",
+   "start": 9.556,
+   "end": 9.852
+  },
+  {
+   "w": "In",
+   "start": 9.935,
+   "end": 10.065
+  },
+  {
+   "w": "221",
+   "start": 10.065,
+   "end": 10.713
+  },
+  {
+   "w": "BC,",
+   "start": 10.713,
+   "end": 11.463
+  },
+  {
+   "w": "one",
+   "start": 11.463,
+   "end": 11.667
+  },
+  {
+   "w": "kingdom,",
+   "start": 11.667,
+   "end": 12.306
+  },
+  {
+   "w": "Qin,",
+   "start": 12.306,
+   "end": 12.639
+  },
+  {
+   "w": "conquers",
+   "start": 12.639,
+   "end": 13.037
+  },
+  {
+   "w": "them",
+   "start": 13.037,
+   "end": 13.259
+  },
+  {
+   "w": "all.",
+   "start": 13.259,
+   "end": 13.463
+  },
+  {
+   "w": "Its",
+   "start": 13.648,
+   "end": 13.778
+  },
+  {
+   "w": "ruler",
+   "start": 13.778,
+   "end": 14.093
+  },
+  {
+   "w": "becomes",
+   "start": 14.093,
+   "end": 14.481
+  },
+  {
+   "w": "China's",
+   "start": 14.481,
+   "end": 15.0
+  },
+  {
+   "w": "first",
+   "start": 15.0,
+   "end": 15.519
+  },
+  {
+   "w": "emperor.",
+   "start": 15.519,
+   "end": 16.083
+  },
+  {
+   "w": "He",
+   "start": 16.12,
+   "end": 16.213
+  },
+  {
+   "w": "connects",
+   "start": 16.213,
+   "end": 16.62
+  },
+  {
+   "w": "many",
+   "start": 16.62,
+   "end": 16.935
+  },
+  {
+   "w": "old",
+   "start": 16.935,
+   "end": 17.343
+  },
+  {
+   "w": "walls",
+   "start": 17.343,
+   "end": 17.694
+  },
+  {
+   "w": "into",
+   "start": 17.694,
+   "end": 17.954
+  },
+  {
+   "w": "one",
+   "start": 17.954,
+   "end": 18.287
+  },
+  {
+   "w": "system",
+   "start": 18.287,
+   "end": 18.75
+  },
+  {
+   "w": "to",
+   "start": 18.75,
+   "end": 19.0
+  },
+  {
+   "w": "keep",
+   "start": 19.0,
+   "end": 19.204
+  },
+  {
+   "w": "out",
+   "start": 19.204,
+   "end": 19.481
+  },
+  {
+   "w": "raiders",
+   "start": 19.481,
+   "end": 19.704
+  },
+  {
+   "w": "from",
+   "start": 19.704,
+   "end": 20.0
+  },
+  {
+   "w": "the",
+   "start": 20.0,
+   "end": 20.13
+  },
+  {
+   "w": "north.",
+   "start": 20.13,
+   "end": 20.352
+  },
+  {
+   "w": "The",
+   "start": 20.556,
+   "end": 20.685
+  },
+  {
+   "w": "twist?",
+   "start": 20.685,
+   "end": 21.093
+  },
+  {
+   "w": "Some",
+   "start": 21.185,
+   "end": 21.333
+  },
+  {
+   "w": "of",
+   "start": 21.333,
+   "end": 21.481
+  },
+  {
+   "w": "those",
+   "start": 21.481,
+   "end": 21.704
+  },
+  {
+   "w": "walls",
+   "start": 21.704,
+   "end": 21.963
+  },
+  {
+   "w": "were",
+   "start": 21.963,
+   "end": 22.148
+  },
+  {
+   "w": "built",
+   "start": 22.148,
+   "end": 22.352
+  },
+  {
+   "w": "to",
+   "start": 22.352,
+   "end": 22.574
+  },
+  {
+   "w": "keep",
+   "start": 22.574,
+   "end": 22.815
+  },
+  {
+   "w": "the",
+   "start": 22.815,
+   "end": 22.981
+  },
+  {
+   "w": "Qin",
+   "start": 22.981,
+   "end": 23.278
+  },
+  {
+   "w": "out.",
+   "start": 23.278,
+   "end": 23.815
+  },
+  {
+   "w": "Most",
+   "start": 23.917,
+   "end": 24.139
+  },
+  {
+   "w": "of",
+   "start": 24.139,
+   "end": 24.231
+  },
+  {
+   "w": "the",
+   "start": 24.231,
+   "end": 24.361
+  },
+  {
+   "w": "wall",
+   "start": 24.361,
+   "end": 24.546
+  },
+  {
+   "w": "you",
+   "start": 24.546,
+   "end": 24.694
+  },
+  {
+   "w": "see",
+   "start": 24.694,
+   "end": 24.898
+  },
+  {
+   "w": "in",
+   "start": 24.898,
+   "end": 25.046
+  },
+  {
+   "w": "photos",
+   "start": 25.046,
+   "end": 25.417
+  },
+  {
+   "w": "today",
+   "start": 25.417,
+   "end": 25.769
+  },
+  {
+   "w": "was",
+   "start": 25.769,
+   "end": 26.176
+  },
+  {
+   "w": "built",
+   "start": 26.176,
+   "end": 26.417
+  },
+  {
+   "w": "much",
+   "start": 26.417,
+   "end": 26.806
+  },
+  {
+   "w": "later",
+   "start": 26.806,
+   "end": 27.176
+  },
+  {
+   "w": "by",
+   "start": 27.176,
+   "end": 27.444
+  },
+  {
+   "w": "the",
+   "start": 27.444,
+   "end": 27.667
+  },
+  {
+   "w": "Ming",
+   "start": 27.667,
+   "end": 27.87
+  },
+  {
+   "w": "dynasty.",
+   "start": 27.87,
+   "end": 28.296
+  },
+  {
+   "w": "And",
+   "start": 28.593,
+   "end": 28.796
+  },
+  {
+   "w": "no,",
+   "start": 28.796,
+   "end": 29.167
+  },
+  {
+   "w": "you",
+   "start": 29.167,
+   "end": 29.241
+  },
+  {
+   "w": "can't",
+   "start": 29.241,
+   "end": 29.556
+  },
+  {
+   "w": "see",
+   "start": 29.556,
+   "end": 29.741
+  },
+  {
+   "w": "it",
+   "start": 29.741,
+   "end": 29.852
+  },
+  {
+   "w": "from",
+   "start": 29.852,
+   "end": 29.981
+  },
+  {
+   "w": "space",
+   "start": 29.981,
+   "end": 30.389
+  },
+  {
+   "w": "with",
+   "start": 30.389,
+   "end": 30.685
+  },
+  {
+   "w": "just",
+   "start": 30.685,
+   "end": 30.981
+  },
+  {
+   "w": "your",
+   "start": 30.981,
+   "end": 31.167
+  },
+  {
+   "w": "eyes.",
+   "start": 31.167,
+   "end": 31.519
+  },
+  {
+   "w": "A",
+   "start": 31.694,
+   "end": 31.824
+  },
+  {
+   "w": "patchwork",
+   "start": 31.824,
+   "end": 32.306
+  },
+  {
+   "w": "of",
+   "start": 32.306,
+   "end": 32.528
+  },
+  {
+   "w": "enemy",
+   "start": 32.528,
+   "end": 32.898
+  },
+  {
+   "w": "walls",
+   "start": 32.898,
+   "end": 33.287
+  },
+  {
+   "w": "that",
+   "start": 33.287,
+   "end": 33.639
+  },
+  {
+   "w": "became",
+   "start": 33.639,
+   "end": 33.991
+  },
+  {
+   "w": "a",
+   "start": 33.991,
+   "end": 34.231
+  },
+  {
+   "w": "symbol",
+   "start": 34.231,
+   "end": 34.583
+  },
+  {
+   "w": "of",
+   "start": 34.583,
+   "end": 34.88
+  },
+  {
+   "w": "a",
+   "start": 34.88,
+   "end": 35.009
+  },
+  {
+   "w": "nation.",
+   "start": 35.009,
+   "end": 35.287
+  },
+  {
+   "w": "Every",
+   "start": 35.574,
+   "end": 35.815
+  },
+  {
+   "w": "legend",
+   "start": 35.815,
+   "end": 36.148
+  },
+  {
+   "w": "has",
+   "start": 36.148,
+   "end": 36.481
+  },
+  {
+   "w": "a",
+   "start": 36.481,
+   "end": 36.556
+  },
+  {
+   "w": "beginning.",
+   "start": 36.556,
+   "end": 37.065
+  }
+ ]
+}

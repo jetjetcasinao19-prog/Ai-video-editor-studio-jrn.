@@ -428,6 +428,15 @@ const PROPS = {
   stones(g) { for (let i = 0; i < 5; i++) { const b = ball(g, rnd(.08, .22), [0x8a8a80, 0x7a7a72, 0x9a948a][i % 3], [rnd(-.6, .6), .05, rnd(-.4, .4)], .02, 0); b.scale.y = .6; } },
   flowerpot(g, o) { cyl(g, .2, .15, .35, 0xb0603a, [0, .17, 0], .03, 10); for (let i = 0; i < 5; i++) { cyl(g, .015, .015, .4, 0x3a8a4a, [rnd(-.1, .1), .5, rnd(-.1, .1)], 0, 4); ball(g, .07, [0xe85a6a, 0xffd23a, 0xffffff][i % 3], [rnd(-.12, .12), .72, rnd(-.12, .12)], .015, 1); } },
   lamppost(g) { cyl(g, .07, .1, 4, 0x2a2a30, [0, 2, 0], .03, 8); box(g, .45, .55, .45, 0xffe0a0, [0, 4.2, 0], .04); const l = new THREE.PointLight(0xffd090, 4, 10, 1.8); l.position.set(0, 4, 0); g.add(l); },
+  greatwall(g, o) {   // a wall snaking over green hills along o.pts [[x, z]…]; o.earth = an old rammed-earth wall (no bricks, no towers)
+    const pts = o.pts, amp = o.amp ?? 2.2, H0 = o.h || 2.6, W0 = o.w || 2.2, col = o.color || (o.earth ? 0xc8a878 : 0x9a8e7e), top = o.earth ? 0xb89868 : 0xb8ac9a, base = (x, z) => amp * (.5 + .5 * Math.sin(x * .13 + z * .09));
+    for (let i = 0; i + 1 < pts.length; i++) { const [x0, z0] = pts[i], [x1, z1] = pts[i + 1], L = Math.hypot(x1 - x0, z1 - z0), mx = (x0 + x1) / 2, mz = (z0 + z1) / 2, b = base(mx, mz), q = new THREE.Group();
+      q.position.set(mx, 0, mz); q.rotation.y = Math.atan2(x1 - x0, z1 - z0); g.add(q);
+      if (b > .3) { const hill = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 10), toon(o.hill || 0x5a8a3a)); hill.scale.set(6, b + .2, L * .75 + 2); hill.receiveShadow = true; q.add(hill); }
+      box(q, W0, b + H0, L + .12, col, [0, (b + H0) / 2, 0], .02); box(q, W0 + .1, .12, L + .14, top, [0, b + H0 + .06, 0], .01);
+      if (!o.earth) { const n = Math.max(1, Math.floor(L / .8)); for (let k = 0; k < n; k++) for (const sx of [-1, 1]) box(q, .2, .45, .42, col, [sx * (W0 / 2 - .1), b + H0 + .34, -L / 2 + (k + .5) * L / n], .01);
+        if (i % (o.every || 5) === 0) box(q, W0 + 1.4, b + H0 + 2.4, 3.2, col, [0, (b + H0 + 2.4) / 2, -L / 2], .03); } }
+    return {}; },
   colosseum(g, o) { const R = o.r || 16, n = 56, col = o.color || 0xd8c8a8, dark = 0x4a3a2a, segW = 2 * Math.PI * R / n + .05;
     for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; if (o.open && Math.abs(Math.sin(a / 2 - (o.openAt || 0))) < .1) continue;
       const q = new THREE.Group(); q.position.set(Math.sin(a) * R, 0, Math.cos(a) * R); q.rotation.y = a; g.add(q);

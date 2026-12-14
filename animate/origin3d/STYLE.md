@@ -98,7 +98,7 @@ export const music = { era: 'ragtime', moods: [[0, 'warm'], [20, 'tense']], hits
   `moods` (calm warm bright tense big), `hits` (a riser, an impact, the music drops out).
 - Effects: whoosh hit thud chime ding pop paper bells stamp coins crowd cheer applause laugh gasp pencil boing sparkle tick
   swell steps(:wood|snow|stone) door creak register shipbell splat typewriter clock thunder clink pour gulp riser impact
-  subdrop scratch honk whistle. Real recordings in `origin3d/sfx/<type>.wav` replace the synthesized ones.
+  subdrop scratch honk whistle gong gallop camera buzzer stone. Real recordings in `origin3d/sfx/<type>.wav` replace the synthesized ones.
 - Each set has its own bed (room fire birds night street city harbour rain underwater space) and reverb (`reverb:` to choose).
 - The narration gets EQ, a de-esser, a breath gate and a compressor; `meta.voiceFx` for radio phone echo whisper giant.
 
