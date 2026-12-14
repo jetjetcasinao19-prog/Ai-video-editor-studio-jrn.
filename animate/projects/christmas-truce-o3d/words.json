@@ -1,0 +1,606 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "In the middle of World War I, enemies stopped fighting for Christmas. December 1914. The Western Front. British and German soldiers face each other from muddy, freezing trenches. Earlier that month, the Pope asked for a Christmas truce. Leaders said no. But on Christmas Eve, the British hear something from the German side. Singing. Silent night. Soon soldiers climb out and meet in no man's land, the deadly ground between the trenches. They shake hands, share food, swap gifts, bury their dead together. In some places, they even play soccer. The generals are furious. They order it never to happen again. It never happens on that scale again. One silent night when enemies chose peace. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "In",
+   "start": 0.0,
+   "end": 0.12
+  },
+  {
+   "w": "the",
+   "start": 0.12,
+   "end": 0.194
+  },
+  {
+   "w": "middle",
+   "start": 0.194,
+   "end": 0.38
+  },
+  {
+   "w": "of",
+   "start": 0.38,
+   "end": 0.565
+  },
+  {
+   "w": "World",
+   "start": 0.565,
+   "end": 0.898
+  },
+  {
+   "w": "War",
+   "start": 0.898,
+   "end": 1.102
+  },
+  {
+   "w": "I,",
+   "start": 1.102,
+   "end": 1.806
+  },
+  {
+   "w": "enemies",
+   "start": 1.806,
+   "end": 2.009
+  },
+  {
+   "w": "stopped",
+   "start": 2.009,
+   "end": 2.583
+  },
+  {
+   "w": "fighting",
+   "start": 2.583,
+   "end": 2.972
+  },
+  {
+   "w": "for",
+   "start": 2.972,
+   "end": 3.306
+  },
+  {
+   "w": "Christmas.",
+   "start": 3.306,
+   "end": 3.676
+  },
+  {
+   "w": "December",
+   "start": 4.0,
+   "end": 4.37
+  },
+  {
+   "w": "1914.",
+   "start": 4.37,
+   "end": 5.056
+  },
+  {
+   "w": "The",
+   "start": 5.056,
+   "end": 5.63
+  },
+  {
+   "w": "Western",
+   "start": 5.63,
+   "end": 6.019
+  },
+  {
+   "w": "Front.",
+   "start": 6.019,
+   "end": 6.435
+  },
+  {
+   "w": "British",
+   "start": 6.537,
+   "end": 6.796
+  },
+  {
+   "w": "and",
+   "start": 6.796,
+   "end": 7.019
+  },
+  {
+   "w": "German",
+   "start": 7.019,
+   "end": 7.407
+  },
+  {
+   "w": "soldiers",
+   "start": 7.407,
+   "end": 7.796
+  },
+  {
+   "w": "face",
+   "start": 7.796,
+   "end": 8.093
+  },
+  {
+   "w": "each",
+   "start": 8.093,
+   "end": 8.296
+  },
+  {
+   "w": "other",
+   "start": 8.296,
+   "end": 8.481
+  },
+  {
+   "w": "from",
+   "start": 8.481,
+   "end": 8.704
+  },
+  {
+   "w": "muddy,",
+   "start": 8.704,
+   "end": 9.389
+  },
+  {
+   "w": "freezing",
+   "start": 9.389,
+   "end": 9.685
+  },
+  {
+   "w": "trenches.",
+   "start": 9.685,
+   "end": 10.111
+  },
+  {
+   "w": "Earlier",
+   "start": 10.463,
+   "end": 10.648
+  },
+  {
+   "w": "that",
+   "start": 10.648,
+   "end": 10.907
+  },
+  {
+   "w": "month,",
+   "start": 10.907,
+   "end": 11.333
+  },
+  {
+   "w": "the",
+   "start": 11.333,
+   "end": 11.463
+  },
+  {
+   "w": "Pope",
+   "start": 11.463,
+   "end": 11.722
+  },
+  {
+   "w": "asked",
+   "start": 11.722,
+   "end": 12.111
+  },
+  {
+   "w": "for",
+   "start": 12.111,
+   "end": 12.278
+  },
+  {
+   "w": "a",
+   "start": 12.278,
+   "end": 12.407
+  },
+  {
+   "w": "Christmas",
+   "start": 12.407,
+   "end": 12.741
+  },
+  {
+   "w": "truce.",
+   "start": 12.741,
+   "end": 13.231
+  },
+  {
+   "w": "Leaders",
+   "start": 13.389,
+   "end": 13.611
+  },
+  {
+   "w": "said",
+   "start": 13.611,
+   "end": 14.0
+  },
+  {
+   "w": "no.",
+   "start": 14.0,
+   "end": 14.278
+  },
+  {
+   "w": "But",
+   "start": 14.509,
+   "end": 14.62
+  },
+  {
+   "w": "on",
+   "start": 14.62,
+   "end": 14.769
+  },
+  {
+   "w": "Christmas",
+   "start": 14.769,
+   "end": 15.176
+  },
+  {
+   "w": "Eve,",
+   "start": 15.176,
+   "end": 15.556
+  },
+  {
+   "w": "the",
+   "start": 15.556,
+   "end": 15.611
+  },
+  {
+   "w": "British",
+   "start": 15.611,
+   "end": 15.907
+  },
+  {
+   "w": "hear",
+   "start": 15.907,
+   "end": 16.093
+  },
+  {
+   "w": "something",
+   "start": 16.093,
+   "end": 16.407
+  },
+  {
+   "w": "from",
+   "start": 16.407,
+   "end": 16.63
+  },
+  {
+   "w": "the",
+   "start": 16.63,
+   "end": 16.741
+  },
+  {
+   "w": "German",
+   "start": 16.741,
+   "end": 17.074
+  },
+  {
+   "w": "side.",
+   "start": 17.074,
+   "end": 17.463
+  },
+  {
+   "w": "Singing.",
+   "start": 17.611,
+   "end": 18.194
+  },
+  {
+   "w": "Silent",
+   "start": 18.194,
+   "end": 18.583
+  },
+  {
+   "w": "night.",
+   "start": 18.583,
+   "end": 18.917
+  },
+  {
+   "w": "Soon",
+   "start": 19.231,
+   "end": 19.435
+  },
+  {
+   "w": "soldiers",
+   "start": 19.435,
+   "end": 20.009
+  },
+  {
+   "w": "climb",
+   "start": 20.009,
+   "end": 20.343
+  },
+  {
+   "w": "out",
+   "start": 20.343,
+   "end": 20.565
+  },
+  {
+   "w": "and",
+   "start": 20.565,
+   "end": 20.843
+  },
+  {
+   "w": "meet",
+   "start": 20.843,
+   "end": 21.12
+  },
+  {
+   "w": "in",
+   "start": 21.12,
+   "end": 21.324
+  },
+  {
+   "w": "no",
+   "start": 21.324,
+   "end": 21.528
+  },
+  {
+   "w": "man's",
+   "start": 21.528,
+   "end": 21.769
+  },
+  {
+   "w": "land,",
+   "start": 21.769,
+   "end": 22.176
+  },
+  {
+   "w": "the",
+   "start": 22.176,
+   "end": 22.25
+  },
+  {
+   "w": "deadly",
+   "start": 22.25,
+   "end": 22.583
+  },
+  {
+   "w": "ground",
+   "start": 22.583,
+   "end": 22.954
+  },
+  {
+   "w": "between",
+   "start": 22.954,
+   "end": 23.324
+  },
+  {
+   "w": "the",
+   "start": 23.324,
+   "end": 23.546
+  },
+  {
+   "w": "trenches.",
+   "start": 23.546,
+   "end": 24.065
+  },
+  {
+   "w": "They",
+   "start": 24.111,
+   "end": 24.222
+  },
+  {
+   "w": "shake",
+   "start": 24.222,
+   "end": 24.407
+  },
+  {
+   "w": "hands,",
+   "start": 24.407,
+   "end": 25.028
+  },
+  {
+   "w": "share",
+   "start": 25.028,
+   "end": 25.176
+  },
+  {
+   "w": "food,",
+   "start": 25.176,
+   "end": 25.787
+  },
+  {
+   "w": "swap",
+   "start": 25.787,
+   "end": 25.954
+  },
+  {
+   "w": "gifts,",
+   "start": 25.954,
+   "end": 26.528
+  },
+  {
+   "w": "bury",
+   "start": 26.528,
+   "end": 26.731
+  },
+  {
+   "w": "their",
+   "start": 26.731,
+   "end": 26.972
+  },
+  {
+   "w": "dead",
+   "start": 26.972,
+   "end": 27.231
+  },
+  {
+   "w": "together.",
+   "start": 27.231,
+   "end": 27.843
+  },
+  {
+   "w": "In",
+   "start": 27.843,
+   "end": 27.935
+  },
+  {
+   "w": "some",
+   "start": 27.935,
+   "end": 28.139
+  },
+  {
+   "w": "places,",
+   "start": 28.139,
+   "end": 28.731
+  },
+  {
+   "w": "they",
+   "start": 28.676,
+   "end": 28.769
+  },
+  {
+   "w": "even",
+   "start": 28.769,
+   "end": 28.991
+  },
+  {
+   "w": "play",
+   "start": 28.991,
+   "end": 29.194
+  },
+  {
+   "w": "soccer.",
+   "start": 29.194,
+   "end": 29.657
+  },
+  {
+   "w": "The",
+   "start": 29.657,
+   "end": 29.806
+  },
+  {
+   "w": "generals",
+   "start": 29.806,
+   "end": 30.231
+  },
+  {
+   "w": "are",
+   "start": 30.231,
+   "end": 30.435
+  },
+  {
+   "w": "furious.",
+   "start": 30.435,
+   "end": 31.185
+  },
+  {
+   "w": "They",
+   "start": 31.185,
+   "end": 31.259
+  },
+  {
+   "w": "order",
+   "start": 31.259,
+   "end": 31.519
+  },
+  {
+   "w": "it",
+   "start": 31.519,
+   "end": 31.685
+  },
+  {
+   "w": "never",
+   "start": 31.685,
+   "end": 32.0
+  },
+  {
+   "w": "to",
+   "start": 32.0,
+   "end": 32.148
+  },
+  {
+   "w": "happen",
+   "start": 32.148,
+   "end": 32.315
+  },
+  {
+   "w": "again.",
+   "start": 32.315,
+   "end": 32.648
+  },
+  {
+   "w": "It",
+   "start": 32.806,
+   "end": 32.935
+  },
+  {
+   "w": "never",
+   "start": 32.935,
+   "end": 33.176
+  },
+  {
+   "w": "happens",
+   "start": 33.176,
+   "end": 33.528
+  },
+  {
+   "w": "on",
+   "start": 33.528,
+   "end": 33.713
+  },
+  {
+   "w": "that",
+   "start": 33.713,
+   "end": 33.917
+  },
+  {
+   "w": "scale",
+   "start": 33.917,
+   "end": 34.287
+  },
+  {
+   "w": "again.",
+   "start": 34.287,
+   "end": 34.861
+  },
+  {
+   "w": "One",
+   "start": 34.861,
+   "end": 35.139
+  },
+  {
+   "w": "silent",
+   "start": 35.139,
+   "end": 35.713
+  },
+  {
+   "w": "night",
+   "start": 35.713,
+   "end": 36.12
+  },
+  {
+   "w": "when",
+   "start": 36.12,
+   "end": 36.333
+  },
+  {
+   "w": "enemies",
+   "start": 36.333,
+   "end": 36.759
+  },
+  {
+   "w": "chose",
+   "start": 36.759,
+   "end": 37.259
+  },
+  {
+   "w": "peace.",
+   "start": 37.259,
+   "end": 37.741
+  },
+  {
+   "w": "Every",
+   "start": 37.972,
+   "end": 38.139
+  },
+  {
+   "w": "legend",
+   "start": 38.139,
+   "end": 38.454
+  },
+  {
+   "w": "has",
+   "start": 38.454,
+   "end": 38.87
+  },
+  {
+   "w": "a",
+   "start": 38.87,
+   "end": 38.963
+  },
+  {
+   "w": "beginning.",
+   "start": 38.963,
+   "end": 39.472
+  }
+ ]
+}
