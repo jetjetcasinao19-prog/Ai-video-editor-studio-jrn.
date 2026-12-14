@@ -403,6 +403,10 @@ older shorts still render; don't start new videos there.)
 - Every render prints a motion check, a frame check and writes `out/<slug>-review.jpg`; `origin3d/compare.py`
   measures it against the reference shorts. Fix what they flag before sending.
 - Projects are named `<topic>-o3d`. Remakes reuse the old short's voice-over (tightened) and checked facts.
+- **Viral kit on every new short** (STYLE.md → "Viral kit"): `meta.hook` (+ `meta.hookB` for an A/B opening),
+  `meta.rehook` at the twist, `meta.pops` for key numbers, `meta.look`, `meta.question` for the pinned comment,
+  `meta.description`; voices tightened at `--speed 1.12`. The render writes the thumbnail and `out/<slug>-post.md`.
+  When the owner sends a retention graph: `origin3d/retention.py projects/<slug> <drop times>`, then add the lesson.
 - **Quality gate before every full render** (learned from the first nine remakes — STYLE.md → "Lessons"):
   1. `make.py --shots` → no "three shots in a row" / "same angle" notes left that you didn't choose on purpose.
   2. `make.py --sheet` → look at every frame: no camera inside a prop or a crowd, every face whole, no empty
