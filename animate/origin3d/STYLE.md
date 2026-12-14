@@ -187,3 +187,21 @@ These are the mistakes that cost a re-render. Check each one on the sheet before
 - The loop sounds seamless too: music loops on whole beats, every sound wraps round the end, ambience doesn't dip.
 - After a short is posted: the owner's retention graph → `python3 origin3d/retention.py projects/<slug> <drop times>`
   → fix the cause and add the lesson to "Lessons" above.
+
+## More viral kit (Dec 2026)
+- `meta.coldOpen: [seconds, .45]` — the payoff frame flashes for a moment, then a rewind (arrows, scan lines) and the
+  story from the top. The voice is not moved. Costs a little loop seam; use it when the payoff is visual.
+- `meta.waitFor: [from, reveal, 'WAIT FOR IT']` — a corner badge (under the logo) whose bar runs down to the reveal.
+- `meta.light: [[when, 'lightning' | 'sunburst' | 'flicker' | 'dark', seconds], …]` — light that changes in a shot.
+- `meta.foreground: 'leaves' | 'grass' | 'rope' | 'crowd'` — soft shapes drift past the lens in outdoor wide shots.
+- `meta.cameo: { set, pos: [x, y, z] }` — **the channel's running gag: the same orange cat hides in one shot of every
+  short.** Put it somewhere a sharp-eyed viewer can find it (not in the middle). Mention it in the pinned comment now
+  and then ("Did you spot the cat?").
+- Music drops out for half a second before the re-hook, the first pop and the wait-for-it reveal (`meta.dropouts: false`).
+- Mouths follow the voice's real loudness (make.py writes `build/env.json`), not just the word timing.
+- New checks in `--shots`: "no big face in the first frame" and "N s with no surprise" (more than 8 s without a new
+  place, a graphic, a split screen, an effect, a pop, the re-hook, a light change or a freeze).
+- Series: every short has `meta.series` + `meta.part` (plan in `content/series.md`); every 5 parts → a long-form video:
+  `python3 origin3d/longform.py out/<name>.mp4 "Title=projects/<slug>/out/<slug>.mp4" … --title "…"` (writes the
+  chapters next to it).
+- Hook tests: `meta.hookB` + `--variant B`; log results in `content/ab-tests.md`.

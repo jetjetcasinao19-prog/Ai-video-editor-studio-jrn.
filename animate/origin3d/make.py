@@ -23,6 +23,17 @@ A = ap.parse_args()
 W = A.w or (540 if A.draft else 1080)
 proj = os.path.relpath(os.path.abspath(A.project), ROOT); P = lambda *x: os.path.join(ROOT, proj, *x)
 build = P('build'); os.makedirs(build, exist_ok=True)
+# (9) the voice's loudness, 60 values a second, so the mouths open with the real sound (build/env.json)
+def _env():
+    import numpy as _np
+    v = P('voice' + (f'-{A.lang}' if A.lang else '') + '.mp3'); e = os.path.join(build, 'env' + (f'-{A.lang}' if A.lang else '') + '.json')
+    if not os.path.exists(v) or (os.path.exists(e) and os.path.getmtime(e) > os.path.getmtime(v)): return
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', v, '-ac', '1', '-ar', '6000', '-f', 'f32le', '-'], capture_output=True).stdout
+    x = _np.frombuffer(raw, dtype=_np.float32); hop = 100; n = len(x) // hop
+    r = _np.sqrt((x[:n * hop].reshape(n, hop) ** 2).mean(1)); r = _np.convolve(r, _np.ones(3) / 3, 'same'); top = _np.percentile(r, 99.5) or 1
+    json.dump({'fps': 60, 'v': [round(float(min(1, (a / top) ** 1.3)), 3) for a in r]}, open(e, 'w'))
+try: _env()
+except Exception as ex: print('note: no voice loudness (mouths use the word timing):', ex)
 tag = ''.join(f'-{x}' for x in (('draft' if A.draft else ''), (A.variant if A.variant != 'A' else ''), A.lang, (A.platform if A.platform != 'youtube' else '')) if x)
 q = f'p={proj}&w={W}&v={A.variant}&lang={A.lang}&platform={A.platform}' + ('&ss=1&dof=0' if A.draft else '')
 

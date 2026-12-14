@@ -407,6 +407,10 @@ older shorts still render; don't start new videos there.)
   `meta.rehook` at the twist, `meta.pops` for key numbers, `meta.look`, `meta.question` for the pinned comment,
   `meta.description`; voices tightened at `--speed 1.12`. The render writes the thumbnail and `out/<slug>-post.md`.
   When the owner sends a retention graph: `origin3d/retention.py projects/<slug> <drop times>`, then add the lesson.
+- **More viral kit** (STYLE.md → "More viral kit"): `meta.series` + `meta.part` (plan: `content/series.md`), the orange
+  cat cameo (`meta.cameo`) in every short, `meta.waitFor` before the reveal, `meta.light` and `meta.foreground` for
+  depth and mood, `meta.coldOpen` when the payoff is visual. Every 5 parts of a series → `origin3d/longform.py`.
+  Hook A/B results go in `content/ab-tests.md`.
 - **Quality gate before every full render** (learned from the first nine remakes — STYLE.md → "Lessons"):
   1. `make.py --shots` → no "three shots in a row" / "same angle" notes left that you didn't choose on purpose.
   2. `make.py --sheet` → look at every frame: no camera inside a prop or a crowd, every face whole, no empty
