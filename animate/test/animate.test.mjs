@@ -786,3 +786,25 @@ test('2.5D sprites: the cartoon effects (sweat, steam, speed lines, Zs, shock, i
     assert.ok(Math.abs(ink(k, FX[k] + 0.05) - ink(null, FX[k] + 0.05)) < 5, `${k} is gone once it is over`);
   }
 });
+
+test('ottoman vox FLOW: the last frame leads into the first, captions are short, hard cuts become dissolves', async () => {
+  const project = await loadProject(VOX);
+  project.meta.flow = { host: [1] };
+  delete project.meta.outro;
+  const fd = await makeFrameDrawer(project);
+  const px = t => fd.frame(t).getContext('2d').getImageData(0, 0, 1080, 1920).data;
+  const diff = (a, b) => { let s = 0; for (let i = 0; i < a.length; i += 64) s += Math.abs(a[i] - b[i]); return s / (a.length / 64); };
+  const first = Uint8ClampedArray.from(px(0));
+  assert.ok(diff(first, px(project.meta.duration - 1 / 30)) < 12, 'the loop lands on frame 0');
+  assert.ok(diff(px(9), px(9 + 1 / 30)) > 1, 'the picture moves from one frame to the next');
+  const { createFlow } = await import('../styles/ottomanvox/flow.mjs');
+  const flow = createFlow(project.meta, project.words, []);
+  for (const line of flow.lines) assert.ok(line.length <= 2, 'one or two words a caption');
+});
+
+test('ottoman vox FLOW: the retention check asks for a fast voice and no long pauses', () => {
+  const words = [{ w: 'This', start: 0, end: 0.4 }, { w: 'flower', start: 1.4, end: 2 }];
+  const w = retentionCheck({ flow: true, duration: 4, style: 'ottomanvox' }, [{ start: 0, title: 'A' }], words).join(' | ');
+  for (const re of [/flow: the voice says/, /flow: 1 pause /, /flow: 2\.0 s after the last word/]) assert.match(w, re);
+});
+

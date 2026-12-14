@@ -20,6 +20,7 @@ import { perform, POSES } from './actor.mjs';
 import * as cin from './cinema.mjs';
 import { LAYOUT, staticPage, crumple, headerTag, captions, groupLines, progress, outroText, sourceTag } from './page.mjs';
 import { hookCard, hookUntil } from '../../lib/retention.mjs';
+import { createFlow } from './flow.mjs';
 import { createFinish } from '../../lib/finish.mjs';
 import { TRANSITIONS } from '../../lib/transitions.mjs';
 import { makeFx } from '../../lib/fx.mjs';
@@ -620,7 +621,9 @@ export async function createRenderer(project, skin = null) {
   // chapter numbers: a new number each time the header title changes
   let num = 0; scenes.forEach((s, i) => { if (!i || s.title !== scenes[i - 1].title) num++; s.num = num; });
   const findWord = (re, after = 0) => { const w = words.find(x => x.start >= after - 0.05 && re.test(x.w)); return w ? w.start : null; };
-  const finish = createFinish(CIN && meta.finish === undefined ? { ...meta, finish: (skin && skin.finish) || CINEMA_FINISH } : meta, PA.w, PA.h, meta.width, meta.height);
+  let fmeta = CIN && meta.finish === undefined ? { ...meta, finish: (skin && skin.finish) || CINEMA_FINISH } : meta;
+  if (meta.flow && fmeta.finish !== false) fmeta = { ...fmeta, finish: { ...(fmeta.finish || {}), twos: false } }; // FLOW: every frame is a new drawing
+  const finish = createFinish(fmeta, PA.w, PA.h, meta.width, meta.height);
   const creases = CIN || meta.crumple === false ? null : crumple(PA.w, PA.h, (meta.seed || 11) + 5, 16);
   const paintCv = createCanvas(PA.w, PA.h);
   const bufA = createCanvas(PA.w, PA.h), bufB = createCanvas(PA.w, PA.h);
@@ -681,21 +684,26 @@ export async function createRenderer(project, skin = null) {
   }
   const into = (buf, sc, t) => { const c = buf.getContext('2d'); c.save(); c.clearRect(0, 0, PA.w, PA.h); drawScene(c, sc, t); c.restore(); return buf; };
 
-  return function frame(main, t) {
+  const flow = skin ? null : createFlow(meta.flow ? { ...meta, flow: { paintW: PA.w, paintH: PA.h, captionY: CIN ? 1340 : 1480, hostSize: CIN ? 1.9 : 1.4, ...(meta.flow === true ? {} : meta.flow) } } : meta, words, scenes.slice(1).map(s => s.start));
+
+  function frame(main, t) {
+    if (flow) { main.save(); flow.pan(main, t); } // FLOW: the whole page floats, not only the picture
     if (page) main.drawImage(page, 0, 0); else { main.fillStyle = '#120a05'; main.fillRect(0, 0, meta.width, meta.height); }
     const rt = t, fz = freezeAt(meta, t);
     t = fz ? fz.t : finish ? finish.time(t) : t;
     const i = Math.max(0, scenes.findLastIndex(s => t >= s.start));
     const sc = scenes[i], prev = scenes[i - 1];
-    const type = sc.trans || (CIN ? (skin && skin.trans) || CINEMA_TRANS : DEFAULT_TRANS);
+    let type = sc.trans || (CIN ? (skin && skin.trans) || CINEMA_TRANS : DEFAULT_TRANS);
+    if (flow && type === 'cut') type = 'dissolve'; // no hard cuts
     const two = !OTTOMAN_OWN.includes(type) && ((skin && skin.transitions && skin.transitions[type]) || OWN_TRANSITIONS[type] || TRANSITIONS[type]);
-    const kTrans = prev ? (t - sc.start) / transLen(sc, two) : 1;
+    const kTrans = prev ? (t - sc.start) / (flow && sc.trans === 'cut' ? 0.25 : transLen(sc, two)) : 1;
 
     const ctx = paintCv.getContext('2d'); ctx.save(); ctx.clearRect(0, 0, PA.w, PA.h);
     applyShake(ctx, shakes, t, PA.w, PA.h);
     if (beats.length && hookFx.punch && !fz) beatPunch(ctx, t, beats, hookFx.punch, PA.w, PA.h);
     if (punches.length && !fz) beatPunch(ctx, t, punches, meta.punchAmt ?? 0.07, PA.w, PA.h); // meta.punch: the words that land
     if (skin && skin.camFx && !fz) skin.camFx(ctx, t, PA.w, PA.h); // a skin's own camera on top (the toon zoom rhythm)
+    if (flow && !fz) flow.camera(ctx, t, PA.w, PA.h);
     if (kTrans < 1 && prev && two) two.draw(ctx, into(bufA, prev, t), into(bufB, sc, t), clamp(kTrans), PA.w, PA.h, { ...TO, t });
     else if (kTrans < 1 && prev && type !== 'cut') {
       drawScene(ctx, prev, t);
@@ -732,10 +740,13 @@ export async function createRenderer(project, skin = null) {
     L.sourceTag(main, sc.source, (t - sc.start) / 0.3);
     if (fz) freezeLabel(main, PA, fz, t, HT);
     L.headerTag(main, sc.num, sc.title, prev && prev.title !== sc.title ? (t - sc.start) / 0.5 : 1);
+    if (flow) main.restore();
     hookCard(main, meta.hook, t, hookEnd, (skin && skin.hookBox) || (CIN ? { x: 40, y: 150, w: 1000, h: 1180 } : PA), HT);
-    const spoke = L.captions(main, lines, t);
-    if (!spoke && meta.outro && t >= meta.outro.at) L.outroText(main, meta.outro.text, t - meta.outro.at);
+    if (flow) flow.host(main, t);
+    const spoke = flow ? flow.captions(main, t) : L.captions(main, lines, t);
+    if (!spoke && !flow && meta.outro && t >= meta.outro.at) L.outroText(main, meta.outro.text, t - meta.outro.at);
     L.progress(main, t / meta.duration, t, CIN ? brand.handle : undefined);
     if (finish) finish.frame(main, t);
-  };
+  }
+  return flow ? flow.loop(frame) : frame;
 }

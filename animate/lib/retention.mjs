@@ -137,6 +137,14 @@ export function retentionCheck(meta, scenes, words) {
     const slow = all.find(s => s.start < 3 && Math.min(s.end, 3) - s.start > 1.3);
     if (slow && cuts >= 3) warn.push(`a hook shot at ${slow.start.toFixed(2)} s holds ${(Math.min(slow.end, 3) - slow.start).toFixed(1)} s of the first 3 s — keep each hook shot under 1.3 s`);
   }
+  // FLOW (meta.flow): the voice keeps running and the last frame leads into the first
+  if (meta.flow && words.length) {
+    const wps = words.length / Math.max(1, voiceEnd);
+    if (wps < 3) warn.push(`flow: the voice says ${wps.toFixed(1)} words/s — aim for 3.3–3.7 (a faster voice, --speed 1.15)`);
+    const gaps = words.slice(1).filter((w, i) => w.start - words[i].end > 0.35).length;
+    if (gaps) warn.push(`flow: ${gaps} pause${gaps === 1 ? '' : 's'} over 0.35 s — tighten the voice before transcribing (SKILL.md → FLOW)`);
+    if (meta.duration - voiceEnd > 0.8) warn.push(`flow: ${(meta.duration - voiceEnd).toFixed(1)} s after the last word — set duration to about ${(voiceEnd + 0.45).toFixed(1)} so it loops straight back`);
+  }
   const t0 = all[0]?.title || '';
   if (/\d{3,4}|·/.test(t0)) warn.push(`first header "${t0}" is a date/name — open on the thing itself (e.g. "POST-IT NOTES")`);
   if ((meta.captionChars || 18) > 22) warn.push(`captionChars ${meta.captionChars} — use 14–20 so each caption is one big line`);
