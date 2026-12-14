@@ -1,0 +1,401 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "The best comeback in history was one word. Sparta was in a region of Greece called Laconia. Spartans were famous for saying a lot with very few words. As the story goes, King Philip II, father of Alexander the Great, sends them a threat. If I invade your land, I will destroy your city. The Spartans reply with one word, if. That's where we get the word laconic. Short, sharp, and to the point. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "The",
+   "start": 0.0,
+   "end": 0.14
+  },
+  {
+   "w": "best",
+   "start": 0.14,
+   "end": 0.42
+  },
+  {
+   "w": "comeback",
+   "start": 0.42,
+   "end": 0.86
+  },
+  {
+   "w": "in",
+   "start": 0.86,
+   "end": 1.18
+  },
+  {
+   "w": "history",
+   "start": 1.18,
+   "end": 1.68
+  },
+  {
+   "w": "was",
+   "start": 1.68,
+   "end": 2.29
+  },
+  {
+   "w": "one",
+   "start": 2.29,
+   "end": 2.59
+  },
+  {
+   "w": "word.",
+   "start": 2.59,
+   "end": 3.285
+  },
+  {
+   "w": "Sparta",
+   "start": 3.57,
+   "end": 3.85
+  },
+  {
+   "w": "was",
+   "start": 3.85,
+   "end": 4.05
+  },
+  {
+   "w": "in",
+   "start": 4.05,
+   "end": 4.21
+  },
+  {
+   "w": "a",
+   "start": 4.21,
+   "end": 4.31
+  },
+  {
+   "w": "region",
+   "start": 4.31,
+   "end": 4.61
+  },
+  {
+   "w": "of",
+   "start": 4.61,
+   "end": 4.79
+  },
+  {
+   "w": "Greece",
+   "start": 4.79,
+   "end": 5.09
+  },
+  {
+   "w": "called",
+   "start": 5.09,
+   "end": 5.53
+  },
+  {
+   "w": "Laconia.",
+   "start": 5.53,
+   "end": 6.465
+  },
+  {
+   "w": "Spartans",
+   "start": 6.76,
+   "end": 7.14
+  },
+  {
+   "w": "were",
+   "start": 7.14,
+   "end": 7.28
+  },
+  {
+   "w": "famous",
+   "start": 7.28,
+   "end": 7.62
+  },
+  {
+   "w": "for",
+   "start": 7.62,
+   "end": 7.84
+  },
+  {
+   "w": "saying",
+   "start": 7.84,
+   "end": 8.14
+  },
+  {
+   "w": "a",
+   "start": 8.14,
+   "end": 8.32
+  },
+  {
+   "w": "lot",
+   "start": 8.32,
+   "end": 8.66
+  },
+  {
+   "w": "with",
+   "start": 8.66,
+   "end": 9.16
+  },
+  {
+   "w": "very",
+   "start": 9.16,
+   "end": 9.46
+  },
+  {
+   "w": "few",
+   "start": 9.46,
+   "end": 9.88
+  },
+  {
+   "w": "words.",
+   "start": 9.88,
+   "end": 10.42
+  },
+  {
+   "w": "As",
+   "start": 10.91,
+   "end": 11.05
+  },
+  {
+   "w": "the",
+   "start": 11.05,
+   "end": 11.19
+  },
+  {
+   "w": "story",
+   "start": 11.19,
+   "end": 11.47
+  },
+  {
+   "w": "goes,",
+   "start": 11.47,
+   "end": 12.25
+  },
+  {
+   "w": "King",
+   "start": 12.25,
+   "end": 12.39
+  },
+  {
+   "w": "Philip",
+   "start": 12.39,
+   "end": 12.73
+  },
+  {
+   "w": "II,",
+   "start": 12.73,
+   "end": 13.59
+  },
+  {
+   "w": "father",
+   "start": 13.59,
+   "end": 13.79
+  },
+  {
+   "w": "of",
+   "start": 13.79,
+   "end": 14.03
+  },
+  {
+   "w": "Alexander",
+   "start": 14.03,
+   "end": 14.61
+  },
+  {
+   "w": "the",
+   "start": 14.61,
+   "end": 14.85
+  },
+  {
+   "w": "Great,",
+   "start": 14.85,
+   "end": 15.49
+  },
+  {
+   "w": "sends",
+   "start": 15.49,
+   "end": 15.69
+  },
+  {
+   "w": "them",
+   "start": 15.69,
+   "end": 15.91
+  },
+  {
+   "w": "a",
+   "start": 15.91,
+   "end": 16.13
+  },
+  {
+   "w": "threat.",
+   "start": 16.13,
+   "end": 16.725
+  },
+  {
+   "w": "If",
+   "start": 16.91,
+   "end": 17.03
+  },
+  {
+   "w": "I",
+   "start": 17.03,
+   "end": 17.21
+  },
+  {
+   "w": "invade",
+   "start": 17.21,
+   "end": 17.55
+  },
+  {
+   "w": "your",
+   "start": 17.55,
+   "end": 17.75
+  },
+  {
+   "w": "land,",
+   "start": 17.75,
+   "end": 18.57
+  },
+  {
+   "w": "I",
+   "start": 18.57,
+   "end": 18.69
+  },
+  {
+   "w": "will",
+   "start": 18.69,
+   "end": 18.83
+  },
+  {
+   "w": "destroy",
+   "start": 18.83,
+   "end": 19.39
+  },
+  {
+   "w": "your",
+   "start": 19.39,
+   "end": 19.69
+  },
+  {
+   "w": "city.",
+   "start": 19.69,
+   "end": 20.01
+  },
+  {
+   "w": "The",
+   "start": 20.44,
+   "end": 20.6
+  },
+  {
+   "w": "Spartans",
+   "start": 20.6,
+   "end": 21.02
+  },
+  {
+   "w": "reply",
+   "start": 21.02,
+   "end": 21.5
+  },
+  {
+   "w": "with",
+   "start": 21.5,
+   "end": 21.82
+  },
+  {
+   "w": "one",
+   "start": 21.82,
+   "end": 22.16
+  },
+  {
+   "w": "word,",
+   "start": 22.16,
+   "end": 22.99
+  },
+  {
+   "w": "if.",
+   "start": 22.99,
+   "end": 23.23
+  },
+  {
+   "w": "That's",
+   "start": 23.71,
+   "end": 23.93
+  },
+  {
+   "w": "where",
+   "start": 23.93,
+   "end": 24.05
+  },
+  {
+   "w": "we",
+   "start": 24.05,
+   "end": 24.17
+  },
+  {
+   "w": "get",
+   "start": 24.17,
+   "end": 24.29
+  },
+  {
+   "w": "the",
+   "start": 24.29,
+   "end": 24.43
+  },
+  {
+   "w": "word",
+   "start": 24.43,
+   "end": 24.63
+  },
+  {
+   "w": "laconic.",
+   "start": 24.63,
+   "end": 25.33
+  },
+  {
+   "w": "Short,",
+   "start": 26.06,
+   "end": 26.64
+  },
+  {
+   "w": "sharp,",
+   "start": 26.64,
+   "end": 27.36
+  },
+  {
+   "w": "and",
+   "start": 27.36,
+   "end": 27.5
+  },
+  {
+   "w": "to",
+   "start": 27.5,
+   "end": 27.64
+  },
+  {
+   "w": "the",
+   "start": 27.64,
+   "end": 27.74
+  },
+  {
+   "w": "point.",
+   "start": 27.74,
+   "end": 28.0
+  },
+  {
+   "w": "Every",
+   "start": 28.41,
+   "end": 28.71
+  },
+  {
+   "w": "legend",
+   "start": 28.71,
+   "end": 29.07
+  },
+  {
+   "w": "has",
+   "start": 29.07,
+   "end": 29.59
+  },
+  {
+   "w": "a",
+   "start": 29.59,
+   "end": 29.73
+  },
+  {
+   "w": "beginning.",
+   "start": 29.73,
+   "end": 30.03
+  }
+ ]
+}
