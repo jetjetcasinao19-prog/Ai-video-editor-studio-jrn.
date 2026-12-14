@@ -416,6 +416,12 @@ Use it when a story needs **explaining** — a route, a price, a date, a word's
 origin, a rise and fall: the Ottoman cast stays 2D miniature, the evidence
 is shown Vox-style. Everything in `styles/ottomanvox/STYLE.md`; in short:
 - `meta.style: 'ottomanvox'`, `brandKit: ''`, `music: { kit: 'vox', maqam: 'hicaz', … }`.
+- **FLOW — set `meta.flow` on every new OTTOMAN VOX short** (the owner's choice,
+  Dec 2026): voice with no pauses (`python3 tighten.py projects/<slug>` after
+  transcribing, before writing scene times), 1–2 word captions, no hard cuts, a
+  camera that never stops, the logo host peeking up on 2–3 reaction words
+  (`flow: { host: ['…'] }`), a loop into frame 0 and no outro card. After the
+  render run `python3 qa.py <mp4>`. Read STYLE.md → "FLOW".
 - Scenes may set `source: 'Natural Earth'` (shown as "SOURCE: …" on the plate).
 - Draw Ottoman things with `S.k` as always, but place them with
   `S.v.cutout(ctx, x, y, { w, h, ox, oy, at, enter: 'drop' }, c => k.figure(c, 0, 0, {...}))`.

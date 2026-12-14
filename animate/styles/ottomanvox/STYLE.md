@@ -351,3 +351,40 @@ across) · `inkwash` (an ink drop spreads into the next shot) · `smoke` (a gust
    2–3 s before the outro; read it with pauses where the picture needs a beat.
 8. **Keep it true**: illustration is fine (an army that "would" march), but say so in the story's
    comment and never caption a guess as fact.
+
+## FLOW: one continuous video that loops (`meta.flow`, Dec 2026)
+**Every new OTTOMAN VOX short sets `meta.flow`.** Older stories don't have it and render as before.
+The technique was measured from three Rick's Clips shorts; the Ottoman art, cast and brand stay ours.
+
+| measured there | FLOW does |
+|---|---|
+| 3.3–3.7 words/s, no pause over 0.15 s, voice from 0.0 | `tighten.py` cuts the pauses (`--check` warns) |
+| 1–2 word captions, swapped instantly | white + ink outline on the word, `meta.punch` words gold |
+| no hard cuts | a `trans: 'cut'` becomes a 0.25 s dissolve |
+| the picture never stands still | zoom snaps on the beats, handheld drift, no animating "on twos" |
+| the end runs into the start | the last 0.5 s travels into frame 0; no outro card |
+
+```js
+export const meta = { /* … */
+  flow: { host: ['turban', 'vanished'] },   // or just  flow: true
+  punch: ['turban', '10,000', 'vanished'],   // gold caption words
+  // no outro; duration = last word end + 0.45
+};
+```
+Options (`flow.mjs` → `FLOW_DEFAULTS`): `host` (words or seconds where the logo's host peeks up, 2–3 per
+video, on a reaction), `captionY`, `loop` (seconds, 0 = off), `drift`, `page`, `zoom` (`false` = no snaps).
+
+**Voice first, then timings.** `node transcribe.mjs …`, then `python3 tighten.py projects/<slug>`
+(an AI voice: also `voice.mjs --speed 1.15`; a slow recording: `tighten.py … --speed 1.1`). Only then write
+scene times. At this pace 30 s is about 105 words.
+
+**Write it to loop:** the last line must lead into line 1 ("…and that is why" → "This flower…"), and the
+last scene should show the subject of shot 1.
+
+**Keep labels inside the middle 80%** of the picture: the camera zooms and drifts, so text at the edge gets cut.
+
+**Check the MP4:** `python3 qa.py projects/<slug>/out/<slug>.mp4` — nearly still frames under 3%,
+10%+ of pixels moving, no instant swaps, loop seam under 15. Then look at stills.
+
+**Not done by FLOW:** it does not draw new art. Rick's-level detail (expressions, acting, deep sets) comes
+from the storyboard: use CINEMA 2 (`who` + `perf`, camera director) under FLOW.
