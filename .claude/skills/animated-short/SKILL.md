@@ -391,6 +391,20 @@ the cloud: add the slug to `animate/render-queue.txt` and push (`.github/workflo
 the MP4 is the run's `video--<slug>` artifact.
 
 ## 2.5D STICKMAN CARTOON (the default for The Origin of Things)
+**Every new stickman short is made with `animate/origin3d/` — read `animate/origin3d/STYLE.md` first.**
+(The owner switched to it in Dec 2026. The older engine below, `styles/toon` + `projects/*-toon`, stays only so the
+older shorts still render; don't start new videos there.)
+- Flat 2D cast + the host from the logo in real lit 3D worlds (three.js in a headless browser): 31 expressions,
+  lip-sync, gestures on the words, reactions, walks, animals, crowds, 15 ready-made era sets, explainer graphics,
+  freeze frames, time-lapse, weather, depth of field, a camera that never stops, a seamless loop, no outro card.
+- Order: `origin3d/script.py hooks|doctor` → `origin3d/new.py <slug> --script …` → write `projects/<slug>/story.js`
+  → `origin3d/make.py projects/<slug> --sheet` and `--check` → **send the owner the sheet, wait for an OK** →
+  `--draft` → full render (locally or in the cloud: `animate/render-queue-o3d.txt`) → `--thumb` → hand-off (below).
+- Every render prints a motion check, a frame check and writes `out/<slug>-review.jpg`; `origin3d/compare.py`
+  measures it against the reference shorts. Fix what they flag before sending.
+- Projects are named `<topic>-o3d`. Remakes reuse the old short's voice-over (tightened) and checked facts.
+
+### The older stickman engine (styles/toon — old shorts only)
 Everything is in `styles/toon/STYLE.md`; in short:
 - `meta.style: 'toon'`, `brandKit: ''`, `music: { kit: 'toon', bpm: 120, root: 'F', … }`.
 - Stories `import * as T from '../../styles/toon/remake.mjs'` and write each shot in one line:

@@ -1,0 +1,113 @@
+# 2.5D STICKMAN CARTOON (origin3d) — the channel's style since Dec 2026
+
+**Trigger:** "edit this in 2.5D stickman cartoon" (any spacing or capitals). Every new stickman short is made
+here. Older stickman shorts (`projects/*-toon`, `*-25d`) stay on their old engines; don't move them.
+
+Flat 2D characters (the cast and the host from the channel logo) act inside real 3D worlds (three.js, drawn in
+a headless browser), lit like the set, with a camera that never stops. The technique is measured from three
+Rick's Clips shorts; the art, the cast and the brand are our own.
+
+## The workflow
+1. **Script.** `python3 origin3d/script.py hooks --topic … --twist …` → five opening lines. Write the script
+   (30–59 s, 80–150 words, hook in 4–9 words, the topic named by 2 s, a turn in the middle, the last line
+   leading into the first). Check it: `python3 origin3d/script.py doctor script.txt --topic …` (aim 85+).
+   Facts: use the **researcher** agent with sources; put the sources in the story's header comment and on
+   screen (`meta.sources`). Never caption a guess as fact.
+2. **Start the project:** `python3 origin3d/new.py <slug> --script script.txt --topic …`
+   (or `--audio voice.mp3 --text script.txt` for the owner's recording; `--cast "HOST=am_michael,SANTA=bm_george"`
+   for a dialogue script with `NAME:` lines). It makes the voice (Kokoro "Michael" unless the owner sends a
+   recording), the word timings (Groq Whisper; if unreachable, estimated from the script and the pauses),
+   trims the pauses (`tighten.py`), runs the doctor and writes a first `story.js`.
+3. **Storyboard** `projects/<slug>/story.js` (below). One idea per shot, a new picture every 1.5–2.5 s.
+4. **Look:** `python3 origin3d/make.py projects/<slug> --sheet` (one still per shot) and `--check`.
+   **Send the owner the sheet and wait for an OK before the full render.**
+5. **Render:** `--draft` for a quick look (≈4× faster), then the full render — locally
+   (`make.py projects/<slug>`, about 25–40 min for 45 s here) or in the cloud: add the slug to
+   `animate/render-queue-o3d.txt` and push (`.github/workflows/render-origin3d.yml`, about 15 min; the MP4 and
+   its review sheet are the run's `video--<slug>` artifact). Several at once: `origin3d/batch.py`.
+6. **Check:** the render prints the motion check, the frame check, and writes `out/<slug>-review.jpg`.
+   `python3 origin3d/compare.py out/<slug>.mp4 words.json` compares it with the reference numbers.
+7. **Hand-off:** thumbnail (`make.py … --thumb 2.4 --text "COKE LIED?"`), post copy and schedule with the
+   **publisher** agent (SKILL.md → "Hand-off"). Never post without the owner's yes.
+
+## story.js
+```js
+import { LIB } from '../../origin3d/library.js';
+export const meta = { title, slug, voice: 'voice.mp3', duration,          // duration = last word end + 0.45 (the loop)
+  hot: /coca|myth|red/i,                       // gold caption words
+  captions: 'pop',                             // pop | karaoke | typewriter | hand | comic
+  freeze: [['Nast', 'THOMAS NAST', 'cartoonist, 1860s']],   // freeze frame + name card on a word
+  fx: [['myth', 'stamp:MYTH'], ['money', 'money']],         // money confetti stamp:TEXT bulb punch shake hearts sparkle
+  sources: [[3.2, 'Library of Congress']], narrator: [['poem', 'Nicholas', 'right', 'smug', 'point']],
+  series: 'MYTH VS FACT', part: 1, follow: ['legend'], progress: false, palette: ['#…', …], voiceFx: [['Coca-Cola', 'ads.', 'radio']] };
+export const sets = { den: (W, S) => LIB.homeNight(W, { people: [...], animals: [...], props: [...] }) };
+export const shots = S => [
+  { set: 'den', at: 0, ...S.cam.crash({ target: [0, 2, 0] }) },             // at: seconds or a spoken word
+  { set: 'den', at: 'poem', tr: ['whip', .3], A: [[x, y, z], [lookX, lookY, lookZ], fov, roll], B: […] },
+  { at: '1823', graphic: S.G.timeline({ items: [[1823, 'the poem'], [1931, 'Coke']] }) },
+];
+export const tags = [['Persia', 'Louis', 'PERSIA', 'about 900 AD']];         // era tag: from, to, big, small
+export const sfx = S => [['ho', 'bells', .8], [12.4, 'steps:snow', .7, 1.6, -.5]];   // when, type, gain, seconds, pan
+export const music = { era: 'ragtime', moods: [[0, 'warm'], [20, 'tense']], hits: ['crashed'] };
+```
+
+### Sets (`W` = world.js, `LIB` = library.js)
+- Built: `W.room({ w, d, h, wallTex, wall, floor, window: 'day'|'city'|'snownight', props, people, … })`,
+  `W.outdoor({ sky: 'day'|'golden'|'dusk'|'night'|'snowday', town: 'old'|'village'|'1860s'|'1930s'|'modern'|'dutch'|'ottoman', road, trees, mountains, water, … })`,
+  `W.underwater()`, `W.space()`.
+- Ready-made (`LIB.<name>(W, extra)`): ottomanPalace, ottomanCity, dutchStreet, pilgrimVillage, street1860,
+  office1930, diner1950, lab1980, modernCity, newsroom (the host's studio), homeNight, railway, harbour,
+  underwater, moon.
+- Life: `smoke`, `birds`, `walkers: [{ a, b, n, era }]`, `traffic: [{ a, b, n, kind: carriage|car1930|car1950|car|bus|train|plane|ship }]`,
+  `crowds: [{ center, n, spread, era, cheer: [[t0, t1]] }]`, `weather: 'rain'|'snow'|'leaves'|'mist'` (or `{ kind, from }`),
+  `timelapse: [t0, t1]` (day → night, windows light up), `fx: [[t, 'explosion'|'sparks'|'smoke'|'glow'|'electric'|'confetti', [x, y, z], size]]`.
+- Props: tree pine xmastree table desk officedesk chair sofa easel shelf cabinet fireplace candle chandelier lamppost
+  crate barrel billboard frame screen bottle sign house cabin fence arch column cushion boat labbench computer
+  chalkboard counter stool jukebox neon hostdesk skyscraper books papers plant rug bush stones flowerpot branch
+  (foreground). Rooms and streets get small props along the edges by themselves (`dress: false` turns it off).
+- Sponsor slot: `['billboard', pos, { draw: S.G.sponsor({ name, line, color }) }]`.
+
+### People: `{ who, pos, h: 2.4, talk, act: t => ({ … }) }`
+- `who`: host · santa · artist · scientist · pilgrim · pilgrimWoman · dutch · sultan · suit · kid · king · woman · noble ·
+  rider · envoy, `W.HOST_AS.<pilgrim|dutch|sultan|santa|reporter|scientist|artist|king|knight>` (the host in costume —
+  the running joke), or your own `{ jacket, hair, hat, beard, face: 'long'|'wide'|'small', freckles, wrinkles, nose, age }`.
+- `talk: true` (lip-sync to the voice) or `talk: 'SANTA'` (only that speaker's lines). Talkers gesture on their words.
+- `act` returns: `expr` (31: deadpan smug happy smile grin laugh proud angry furious determined shock surprised scared
+  worried nervous sad cry confused think suspicious tired sleepy love starstruck wink kiss disgust dizzy dead
+  embarrassed closed — or `W.arc(t, [[0, 'happy'], [3, 'sad']])`), `pose` (stand lean slump run sit cower crouch jump
+  fall bow), `arm` (hang point present shrug chin hips up wave hold paint drink cheer facepalm cover scroll reins),
+  `hold` ('bottle' 'cup' 'brush' 'pen' 'paper' 'scroll2' 'phone' 'book' 'tulip' 'bulb' 'shoe' 'coins' 'sword' 'glass' or any
+  text = a sign), `react: [[word or t, 'jump'|'hop'|'doubletake'|'shake'|'nod'|'flinch'|'tremble'|'faint'|'slip'|'spin'|'pop'|'cheer']]`,
+  `...W.walk(t, [[t0, [x, z]], [t1, [x, z]]])`, `bubble: { text, kind: 'say'|'think'|'shout' }`, `pop: '!'|'?'|'stars'|'idea'`,
+  `turn` (−1…1), `back`, `flip`, `age` (0…1), `who` (a costume swap), `x y z`, `hide`.
+- Animals: `animals: [{ kind: 'horse'|'dog'|'cat'|'reindeer'|'bird', pos, h, act: t => ({ walk, expr, rider: W.HOST_AS.knight, rudolph }) }]`.
+- Automatic: expression changes fade, gestures start with a dip, hair and coats swing after a move, feet stay
+  planted on walks, ink lines keep their thickness at any distance, characters are lit by the set (shadow side,
+  rim, colour, floor bounce) and cast real shadows.
+
+### Camera
+- `A`/`B` (position, look-at, fov, roll; eased), `fast: 0.4` (a fast move from the last shot), `handheld`, `shake: [t0, d, amount]`.
+- `S.cam.orbit | dollyZoom | crash | drone | push | ots | follow({ … })`.
+- Transitions `tr: [type, seconds]`: whip, whipdown, zoom, dissolve, match, flash, door ([.5, .4] = the point),
+  ink, page, scroll ('1823', 'subtitle'). A change of set without `tr` gets a whip.
+- Per shot: `dof` (0 = sharp), `rack: [[0, [x, y, z]], [1.2, [x, y, z]]]`, `tilt: true` (miniature look), `grade: ['#hex', .15]`, `focus`.
+- Graphic shots: `graphic: S.G.map|timeline|counter|bars|split(…)` or `S.INSERT.clock|coin|signature|hand|stamp|ticket|letter|bottle|newspaper(…)`.
+
+### Sound
+- `music.era`: pluck · lute · maqam · ragtime · jazz · synth · orchestral (or `music.song: 'brand/music/x.mp3'`);
+  `moods` (calm warm bright tense big), `hits` (a riser, an impact, the music drops out).
+- Effects: whoosh hit thud chime ding pop paper bells stamp coins crowd cheer applause laugh gasp pencil boing sparkle tick
+  swell steps(:wood|snow|stone) door creak register shipbell splat typewriter clock thunder clink pour gulp riser impact
+  subdrop scratch. Real recordings in `origin3d/sfx/<type>.wav` replace the synthesized ones.
+- Each set has its own bed (room fire birds night street city harbour rain underwater space) and reverb (`reverb:` to choose).
+- The narration gets EQ, a de-esser, a breath gate and a compressor; `meta.voiceFx` for radio phone echo whisper giant.
+
+## The checks (numbers from the reference shorts)
+words/s 3.3–3.7 · no pause over 0.15 s · nearly still frames < 3 % · median pixels moving 15–23 % · average shot
+1.2–2.6 s · −14 LUFS · loop seam < 15. The frame check flags faces cut by the edge, no head room, captions on faces
+or over a busy picture, dark frames, three shots of one size in a row, the same angle twice, a still camera over
+2.5 s and shots over 4 s. Fix what it flags, or tell the owner why a flag is fine.
+
+## Limits
+Voices here are English only (Kokoro); for other languages use the owner's or another voice as `voice-es.mp3` +
+`words-es.json` and render with `--lang es`. I can't listen to audio: say so when handing over.

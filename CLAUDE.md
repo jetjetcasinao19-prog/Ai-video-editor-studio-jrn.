@@ -75,10 +75,10 @@ When the owner says **"edit this in 2.5D stickman cartoon"** (any spacing/capita
 animated short / cartoon "written from code", use the `animated-short` skill
 (`.claude/skills/animated-short/SKILL.md`). It lives in `animate/`
 (Node canvas frames → FFmpeg, Python-generated score and sound effects).
-Styles: **2.5D STICKMAN CARTOON** (`meta.style: 'toon'` — the default for The Origin of Things
-since Dec 2026: big-headed 2D stickmen acting in cel-shaded 3D sets, the host from the logo
-narrating on camera, 1–2 word captions, cartoon transitions and sound, loop endings — guide
-`animate/styles/toon/STYLE.md`, template `animate/projects/bubble-wrap-toon/`), OTTOMAN (Ottoman miniature painting), OTTOMAN VOX (the same 2D Ottoman
+Styles: **2.5D STICKMAN CARTOON** (the default for The Origin of Things; every new short is made with
+`animate/origin3d/` since Dec 2026 — 2D cast and the host from the logo in lit three.js worlds, guide
+`animate/origin3d/STYLE.md`, render `python3 animate/origin3d/make.py projects/<slug>` or in the cloud via
+`animate/render-queue-o3d.txt`; the older `styles/toon` engine stays only for the older `*-toon` shorts), OTTOMAN (Ottoman miniature painting), OTTOMAN VOX (the same 2D Ottoman
 figures explained Vox-style: paper cutouts, halftone archive prints, highlighter,
 real maps with routes, counters, charts, parallax — guide
 `animate/styles/ottomanvox/STYLE.md`, example `animate/projects/tulip-mania/`) and INKBLOT (Rorschach psychology

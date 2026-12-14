@@ -1,0 +1,29 @@
+<!doctype html><meta charset=utf-8>
+<style>@font-face{font-family:"Archivo Black";src:url(../node_modules/@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2)}body{margin:0;background:#fff}</style>
+<canvas id=c></canvas>
+<script type=module>
+import { drawPerson } from './chars.js';
+await document.fonts.load('40px "Archivo Black"');
+const mode = new URLSearchParams(location.search).get('m');
+const guy = { jacket: '#2f5d8a', hair: '#5a3a22' };
+const L = {
+  poses: [['stand', {}], ['lean', { pose: 'lean' }], ['slump', { pose: 'slump', expr: 'sad' }], ['run', { pose: 'run', expr: 'determined' }], ['sit', { pose: 'sit', expr: 'smile' }], ['cower', { pose: 'cower', expr: 'scared' }],
+    ['crouch', { pose: 'crouch', expr: 'suspicious' }], ['jump', { pose: 'jump', expr: 'happy' }], ['bow', { pose: 'bow', expr: 'closed' }], ['fall', { pose: 'fall', expr: 'dizzy' }], ['squash', { squash: .14, expr: 'shock' }], ['stretch', { squash: -.12, expr: 'surprised' }],
+    ['cheer', { arm: 'cheer', expr: 'laugh' }], ['facepalm', { arm: 'facepalm', expr: 'tired' }], ['present', { arm: 'present', expr: 'grin' }], ['turn left', { turn: -.8, expr: 'smile' }], ['turn right', { turn: .8, expr: 'smug' }], ['back', { back: true }]].map(([n, o]) => [n, guy, o]),
+  cast: [['santa', 'santa', { expr: 'happy' }], ['artist', 'artist', { expr: 'smug', arm: 'paint' }], ['scientist', 'scientist', { expr: 'think', arm: 'chin' }], ['pilgrim', 'pilgrim', { expr: 'deadpan' }], ['pilgrimWoman', 'pilgrimWoman', { expr: 'smile' }],
+    ['dutch', 'dutch', { expr: 'smug' }], ['sultan', 'sultan', { expr: 'proud' }], ['suit', 'suit', { expr: 'determined', arm: 'point' }], ['kid', 'kid', { expr: 'grin', arm: 'wave' }], ['king', 'king', { expr: 'angry' }], ['host', 'host', { expr: 'deadpan', arm: 'hold' }], ['host back', 'host', { back: true }]],
+  mouths: ['M', 'A', 'E', 'O', 'U', 'F', 'T'].flatMap(v => [['host ' + v, 'host', { viseme: v, talk: .8 }], ['sad ' + v, guy, { viseme: v, talk: .8, expr: 'sad' }]]),
+}[mode];
+const cols = 6, cw = 330, ch = mode === 'mouths' ? 330 : 560, c = document.getElementById('c');
+c.width = cols * cw; c.height = Math.ceil(L.length / cols) * ch; const g = c.getContext('2d');
+g.fillStyle = '#f6efe2'; g.fillRect(0, 0, c.width, c.height);
+L.forEach(([n, who, o], i) => {
+  const x = (i % cols) * cw, y = Math.floor(i / cols) * ch;
+  g.save(); g.beginPath(); g.rect(x + 4, y + 4, cw - 8, ch - 50); g.clip();
+  if (mode === 'mouths') { g.translate(x + cw / 2, y + 4); g.scale(.5, .5); g.translate(-384, -60); }
+  else { g.translate(x + cw / 2, y + 10); g.scale(.4, .4); g.translate(-384, 0); }
+  drawPerson(g, who, { t: 1.3, ...o }); g.restore();
+  g.font = '28px "Archivo Black"'; g.textAlign = 'center'; g.fillStyle = '#17110f'; g.fillText(n, x + cw / 2, y + ch - 18);
+});
+window.done = true;
+</script>

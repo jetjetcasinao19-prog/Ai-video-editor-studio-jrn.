@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Render a 2.5D STICKMAN CARTOON short (projects/<slug>/story.js).
+
+  python3 origin3d/make.py projects/<slug>                   frames → soundtrack → MP4 → motion check → frame check → review sheet
+  python3 origin3d/make.py projects/<slug> --draft           quick look: half size, no depth blur, no supersampling (about 4× faster)
+  python3 origin3d/make.py projects/<slug> --stills 0,4.5    stills only (seconds), into build/stills
+  python3 origin3d/make.py projects/<slug> --sheet           one still in the middle of every shot → build/sheet.jpg
+  python3 origin3d/make.py projects/<slug> --check           faces cut by the frame edge, captions on faces, dark frames
+  python3 origin3d/make.py projects/<slug> --thumb 2.4 --text "COKE LIED?"   a thumbnail → out/<slug>-thumb.jpg
+  options: --variant B (the story's other hook: S.variant), --lang es (words-es.json + voice-es.mp3),
+           --platform youtube|tiktok|reels|square (caption height), --w 1080, --from S --to S
+A stopped render picks up where it stopped (frames already drawn are kept, per version).
+"""
+import argparse, base64, json, os, socket, subprocess, sys, time
+from playwright.sync_api import sync_playwright
+
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
+ap = argparse.ArgumentParser(); ap.add_argument('project'); ap.add_argument('--stills'); ap.add_argument('--sheet', action='store_true'); ap.add_argument('--check', action='store_true')
+ap.add_argument('--draft', action='store_true'); ap.add_argument('--variant', default='A'); ap.add_argument('--lang', default=''); ap.add_argument('--platform', default='youtube')
+ap.add_argument('--frames-only', action='store_true', help='draw frames (with --from/--to) and stop: the cloud renders one piece per machine'); ap.add_argument('--thumb', type=float); ap.add_argument('--text', default='')
+ap.add_argument('--w', type=int); ap.add_argument('--from', dest='t0', type=float, default=0); ap.add_argument('--to', dest='t1', type=float)
+A = ap.parse_args()
+W = A.w or (540 if A.draft else 1080)
+proj = os.path.relpath(os.path.abspath(A.project), ROOT); P = lambda *x: os.path.join(ROOT, proj, *x)
+build = P('build'); os.makedirs(build, exist_ok=True)
+tag = ''.join(f'-{x}' for x in (('draft' if A.draft else ''), (A.variant if A.variant != 'A' else ''), A.lang, (A.platform if A.platform != 'youtube' else '')) if x)
+q = f'p={proj}&w={W}&v={A.variant}&lang={A.lang}&platform={A.platform}' + ('&ss=1&dof=0' if A.draft else '')
+
+def free_port():
+    s = socket.socket(); s.bind(('127.0.0.1', 0)); p = s.getsockname()[1]; s.close(); return p
+
+port = free_port()
+srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(port), '--bind', '127.0.0.1'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+try:
+    time.sleep(.8)
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
+        g = b.new_page(viewport={'width': 400, 'height': 700}); errs = []
+        g.on('pageerror', lambda e: errs.append(str(e))); g.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
+        g.goto(f'http://127.0.0.1:{port}/origin3d/film.html?{q}')
+        try: g.wait_for_function('window.ready || window.failed', timeout=180000)
+        except Exception: sys.exit('the film did not load: ' + '; '.join(errs[:5]))
+        if g.evaluate('window.failed'): sys.exit('the film did not load: ' + '; '.join(errs[:5]))
+        total = g.evaluate('window.TOTAL'); fps = g.evaluate('window.FPS')
+        grab = lambda js: base64.b64decode(g.evaluate(js).split(',')[1])
+        save = lambda path, n: open(path, 'wb').write(grab(f'window.frame({n})'))
+        if A.check:
+            d = os.path.join(build, 'check'); os.makedirs(d, exist_ok=True); bad = 0; report = []
+            rep = g.evaluate('window.shotReport()')
+            for x in rep['notes']: report.append('  ' + x)
+            print('shots: ' + ' · '.join(f"{r['t']:.1f}s {r['size']}" for r in rep['rows']))
+            for n in range(0, total, max(1, fps // 2)):
+                iss = g.evaluate(f'window.check({n})')
+                if iss:
+                    bad += 1; open(os.path.join(d, f'{n / fps:06.2f}.jpg'), 'wb').write(grab('document.getElementById("c").toDataURL("image/jpeg", .8)'))
+                    for x in iss: report.append(f'{n / fps:5.1f} s  {x}')
+            print('\n'.join('  ' + r for r in report))
+            print(f'frame check: {bad} of {len(range(0, total, max(1, fps // 2)))} checked frames have a problem, {len(rep["notes"])} shot notes' if bad or rep['notes'] else 'frame check: ok')
+            open(os.path.join(build, 'check.txt'), 'w').write('\n'.join(report) or 'ok')
+            sys.exit(0)
+        if A.thumb is not None:
+            os.makedirs(P('out'), exist_ok=True); out = P('out', f'{os.path.basename(proj)}{tag}-thumb.jpg')
+            open(out, 'wb').write(grab(f'window.thumb({round(A.thumb * fps)}, {json.dumps(A.text)})')); print(out); sys.exit(0)
+        if A.stills or A.sheet:
+            d = os.path.join(build, 'stills'); os.makedirs(d, exist_ok=True)
+            if A.sheet:
+                cuts = [0] + [c[0] for c in g.evaluate('window.AUDIO.cuts')] + [total / fps]
+                times = [round((a + b) / 2, 2) for a, b in zip(cuts, cuts[1:])]
+            else: times = [float(x) for x in A.stills.split(',')]
+            files = []
+            for s in times:
+                f = os.path.join(d, f'still-{s:06.2f}.jpg'); save(f, min(total - 1, round(s * fps))); files.append(f); print(f)
+            if A.sheet:
+                cols = 6; args = sum([['-i', f] for f in files], [])
+                fl = ''.join(f'[{i}]scale=270:-1,drawtext=text=\'{times[i]}s\':x=8:y=8:fontsize=26:fontcolor=yellow:borderw=2[v{i}];' for i in range(len(files)))
+                lay = '|'.join(f'{(i % cols) * 270}_{(i // cols) * 480}' for i in range(len(files)))
+                subprocess.run(['ffmpeg', '-v', 'error', '-y', *args, '-filter_complex', fl + ''.join(f'[v{i}]' for i in range(len(files))) + f'xstack=inputs={len(files)}:layout={lay}:fill=black', '-frames:v', '1', os.path.join(build, 'sheet.jpg')], check=True)
+                print(os.path.join(build, 'sheet.jpg'))
+            if errs: print('page errors:', errs[:5])
+            sys.exit(0)
+        json.dump(g.evaluate('window.AUDIO'), open(os.path.join(build, 'audio.json'), 'w'))
+        fd = os.path.join(build, 'frames' + tag); os.makedirs(fd, exist_ok=True)
+        n0, n1 = round(A.t0 * fps), round(A.t1 * fps) if A.t1 else total
+        t = time.time(); done = 0
+        for n in range(n0, n1):
+            f = os.path.join(fd, f'{n:05d}.jpg')
+            if os.path.exists(f): continue
+            save(f + '.tmp', n); os.replace(f + '.tmp', f); done += 1
+            if done % 60 == 0: print(f'  {n + 1}/{n1} frames, {time.time() - t:.0f} s', flush=True)
+        print(f'{done} frames drawn in {time.time() - t:.0f} s')
+        if errs: print('page errors:', errs[:5])
+        b.close()
+        if A.frames_only: sys.exit(0)
+finally:
+    srv.terminate()
+
+story_meta = json.loads(subprocess.run(['node', '-e', f"import('{os.path.join(ROOT, proj, 'story.js')}').then(m => console.log(JSON.stringify({{voice: m.meta.voice, slug: m.meta.slug}})))"], capture_output=True, text=True, check=True).stdout)
+voice = story_meta['voice'] if not A.lang else story_meta['voice'].replace('.mp3', f'-{A.lang}.mp3')
+subprocess.run([sys.executable, os.path.join(HERE, 'audio.py'), P(), voice], check=True)
+os.makedirs(P('out'), exist_ok=True); out = P('out', story_meta['slug'] + tag + '.mp4')
+# a clean master: YouTube re-compresses every upload, so more detail in = more detail out (animation tuning, CRF 16, slow preset)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(fps), '-start_number', str(n0), '-i', os.path.join(fd, '%05d.jpg'), '-i', os.path.join(build, 'mix.wav'),
+                '-frames:v', str(n1 - n0), '-c:v', 'libx264', '-preset', 'slow' if not A.draft else 'veryfast', '-tune', 'animation', '-crf', '16' if not A.draft else '26', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
+                '-shortest', '-movflags', '+faststart', out + '.tmp.mp4'], check=True)
+os.replace(out + '.tmp.mp4', out); print('done →', out)
+qa = subprocess.run([sys.executable, os.path.join(ROOT, 'qa.py'), out], capture_output=True, text=True).stdout; print(qa)
+ck = [] if A.draft else subprocess.run([sys.executable, os.path.abspath(__file__), A.project, '--check', '--w', '540', '--variant', A.variant, '--lang', A.lang, '--platform', A.platform], capture_output=True, text=True).stdout.strip().splitlines()
+print('\n'.join(ck))
+# the review sheet: frames every 2 s + the checks, one image to approve from a phone
+frames = sorted(os.listdir(fd)); pick = [os.path.join(fd, frames[i]) for i in range(0, len(frames), 60)][:24]
+if pick:
+    from PIL import Image, ImageDraw, ImageFont
+    cols = 6; tw, th = 180, 320; rows = (len(pick) + cols - 1) // cols; lines = (qa + '\n' + '\n'.join(ck)).strip().splitlines()[:18]
+    sheet = Image.new('RGB', (cols * tw, rows * th + 30 + 22 * len(lines)), '#17110f'); dr = ImageDraw.Draw(sheet)
+    try: font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 16)
+    except Exception: font = ImageFont.load_default()
+    for i, f in enumerate(pick):
+        im = Image.open(f).resize((tw, th)); sheet.paste(im, ((i % cols) * tw, (i // cols) * th)); dr.text(((i % cols) * tw + 6, (i // cols) * th + 4), f'{i * 2} s', fill='yellow', font=font)
+    for j, l in enumerate(lines): dr.text((10, rows * th + 12 + j * 22), l.strip(), fill='white', font=font)
+    rv = P('out', story_meta['slug'] + tag + '-review.jpg'); sheet.save(rv, quality=85); print('review sheet →', rv)
