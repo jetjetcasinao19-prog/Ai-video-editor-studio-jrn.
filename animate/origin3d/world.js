@@ -428,6 +428,14 @@ const PROPS = {
   stones(g) { for (let i = 0; i < 5; i++) { const b = ball(g, rnd(.08, .22), [0x8a8a80, 0x7a7a72, 0x9a948a][i % 3], [rnd(-.6, .6), .05, rnd(-.4, .4)], .02, 0); b.scale.y = .6; } },
   flowerpot(g, o) { cyl(g, .2, .15, .35, 0xb0603a, [0, .17, 0], .03, 10); for (let i = 0; i < 5; i++) { cyl(g, .015, .015, .4, 0x3a8a4a, [rnd(-.1, .1), .5, rnd(-.1, .1)], 0, 4); ball(g, .07, [0xe85a6a, 0xffd23a, 0xffffff][i % 3], [rnd(-.12, .12), .72, rnd(-.12, .12)], .015, 1); } },
   lamppost(g) { cyl(g, .07, .1, 4, 0x2a2a30, [0, 2, 0], .03, 8); box(g, .45, .55, .45, 0xffe0a0, [0, 4.2, 0], .04); const l = new THREE.PointLight(0xffd090, 4, 10, 1.8); l.position.set(0, 4, 0); g.add(l); },
+  colosseum(g, o) { const R = o.r || 16, n = 56, col = o.color || 0xd8c8a8, dark = 0x4a3a2a, segW = 2 * Math.PI * R / n + .05;
+    for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; if (o.open && Math.abs(Math.sin(a / 2 - (o.openAt || 0))) < .1) continue;
+      const q = new THREE.Group(); q.position.set(Math.sin(a) * R, 0, Math.cos(a) * R); q.rotation.y = a; g.add(q);
+      for (let k = 0; k < 3; k++) { box(q, segW, 3.2, 1.2, col, [0, 1.6 + k * 3.2, 0], .02); box(q, segW * .5, 2.1, .1, dark, [0, 1.35 + k * 3.2, .62], 0); box(q, segW * .5, 2.1, .1, dark, [0, 1.35 + k * 3.2, -.62], 0); }
+      box(q, segW, .6, 1.3, col, [0, 9.9, 0], .02); }
+    for (let k = 0; k < 4; k++) { const r0 = R - 6.5 + k * 1.4, y = .9 + k * 1.9, ring = new THREE.Mesh(new THREE.RingGeometry(r0, R - .6, 56).rotateX(-Math.PI / 2), toon(0xc8b898, { side: THREE.DoubleSide })); ring.position.y = y; ring.receiveShadow = true; g.add(ring);
+      const riser = new THREE.Mesh(new THREE.CylinderGeometry(r0, r0, 1.9, 56, 1, true), toon(0xb8a888, { side: THREE.DoubleSide })); riser.position.y = y - .95; g.add(riser); }
+    return {}; },   // the Colosseum: three tiers of arches round an oval of stepped seats (centre = arena floor)
   radio(g, o) { box(g, .7, .55, .4, 0x4f5a3a, [0, .28, 0], .04); box(g, .5, .22, .05, 0x2a2a24, [0, .36, .21], .01); for (const x of [-.18, 0, .18]) cyl(g, .045, .045, .05, 0xe2b64a, [x, .2, .22], 0, 10).rotation.x = Math.PI / 2;
     cyl(g, .012, .012, 1.4, 0x2a2420, [.28, 1.2, -.1], 0, 5); const l = ball(g, .035, 0xff4a3a, [.28, 1.9, -.1], 0); return { tick: t => { l.material.emissive && l.material.emissive.setHex((t * 3 | 0) % 2 ? 0xff2a1a : 0x000000); } }; },   // a WWII field radio with an aerial
   palm(g, o) { const h = o.h || 5; let y = 0; for (let i = 0; i < 8; i++) { cyl(g, .16 - i * .01, .18 - i * .01, h / 8, 0x9a7048, [Math.sin(i * .25) * .3 * i / 8, y + h / 16, 0], .03, 7); y += h / 8; }

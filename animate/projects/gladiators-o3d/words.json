@@ -1,0 +1,521 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "Gladiator fights didn't start as entertainment. They started at a funeral. 264 BC, Rome. A powerful man, Brutus Pera, has died. To honor him, his sons hold something new in the city's cattle market, armed men fighting in pairs. The Romans called it a munus, a duty owed to the dead. The fighters were likely prisoners of war. Soon, rich families compete with bigger funeral games. One funeral has 22 pairs. The games become a way to win the crowd. Centuries later, emperors fill giant arenas like the Colosseum, a funeral ritual that became Rome's most famous show. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "Gladiator",
+   "start": 0.0,
+   "end": 0.565
+  },
+  {
+   "w": "fights",
+   "start": 0.565,
+   "end": 0.843
+  },
+  {
+   "w": "didn't",
+   "start": 0.843,
+   "end": 1.176
+  },
+  {
+   "w": "start",
+   "start": 1.176,
+   "end": 1.62
+  },
+  {
+   "w": "as",
+   "start": 1.62,
+   "end": 1.824
+  },
+  {
+   "w": "entertainment.",
+   "start": 1.824,
+   "end": 2.741
+  },
+  {
+   "w": "They",
+   "start": 2.741,
+   "end": 2.815
+  },
+  {
+   "w": "started",
+   "start": 2.815,
+   "end": 3.259
+  },
+  {
+   "w": "at",
+   "start": 3.259,
+   "end": 3.611
+  },
+  {
+   "w": "a",
+   "start": 3.611,
+   "end": 3.704
+  },
+  {
+   "w": "funeral.",
+   "start": 3.704,
+   "end": 4.287
+  },
+  {
+   "w": "264",
+   "start": 4.352,
+   "end": 5.13
+  },
+  {
+   "w": "BC,",
+   "start": 5.13,
+   "end": 5.796
+  },
+  {
+   "w": "Rome.",
+   "start": 5.796,
+   "end": 6.296
+  },
+  {
+   "w": "A",
+   "start": 6.296,
+   "end": 6.336
+  },
+  {
+   "w": "powerful",
+   "start": 6.333,
+   "end": 6.833
+  },
+  {
+   "w": "man,",
+   "start": 6.833,
+   "end": 7.565
+  },
+  {
+   "w": "Brutus",
+   "start": 7.565,
+   "end": 7.917
+  },
+  {
+   "w": "Pera,",
+   "start": 7.917,
+   "end": 8.231
+  },
+  {
+   "w": "has",
+   "start": 8.231,
+   "end": 8.546
+  },
+  {
+   "w": "died.",
+   "start": 8.546,
+   "end": 9.111
+  },
+  {
+   "w": "To",
+   "start": 9.111,
+   "end": 9.185
+  },
+  {
+   "w": "honor",
+   "start": 9.185,
+   "end": 9.407
+  },
+  {
+   "w": "him,",
+   "start": 9.407,
+   "end": 9.889
+  },
+  {
+   "w": "his",
+   "start": 9.889,
+   "end": 9.963
+  },
+  {
+   "w": "sons",
+   "start": 9.963,
+   "end": 10.222
+  },
+  {
+   "w": "hold",
+   "start": 10.222,
+   "end": 10.537
+  },
+  {
+   "w": "something",
+   "start": 10.537,
+   "end": 10.889
+  },
+  {
+   "w": "new",
+   "start": 10.889,
+   "end": 11.296
+  },
+  {
+   "w": "in",
+   "start": 10.889,
+   "end": 11.63
+  },
+  {
+   "w": "the",
+   "start": 11.63,
+   "end": 11.741
+  },
+  {
+   "w": "city's",
+   "start": 11.741,
+   "end": 12.093
+  },
+  {
+   "w": "cattle",
+   "start": 12.093,
+   "end": 12.37
+  },
+  {
+   "w": "market,",
+   "start": 12.37,
+   "end": 12.926
+  },
+  {
+   "w": "armed",
+   "start": 12.926,
+   "end": 13.296
+  },
+  {
+   "w": "men",
+   "start": 13.296,
+   "end": 13.704
+  },
+  {
+   "w": "fighting",
+   "start": 13.704,
+   "end": 14.176
+  },
+  {
+   "w": "in",
+   "start": 14.176,
+   "end": 14.491
+  },
+  {
+   "w": "pairs.",
+   "start": 14.491,
+   "end": 15.0
+  },
+  {
+   "w": "The",
+   "start": 15.0,
+   "end": 15.13
+  },
+  {
+   "w": "Romans",
+   "start": 15.13,
+   "end": 15.426
+  },
+  {
+   "w": "called",
+   "start": 15.426,
+   "end": 15.704
+  },
+  {
+   "w": "it",
+   "start": 15.704,
+   "end": 15.907
+  },
+  {
+   "w": "a",
+   "start": 15.907,
+   "end": 16.185
+  },
+  {
+   "w": "munus,",
+   "start": 16.185,
+   "end": 16.537
+  },
+  {
+   "w": "a",
+   "start": 16.537,
+   "end": 16.787
+  },
+  {
+   "w": "duty",
+   "start": 16.787,
+   "end": 17.176
+  },
+  {
+   "w": "owed",
+   "start": 17.25,
+   "end": 17.639
+  },
+  {
+   "w": "to",
+   "start": 17.639,
+   "end": 17.861
+  },
+  {
+   "w": "the",
+   "start": 17.861,
+   "end": 17.991
+  },
+  {
+   "w": "dead.",
+   "start": 17.991,
+   "end": 18.398
+  },
+  {
+   "w": "The",
+   "start": 18.398,
+   "end": 18.472
+  },
+  {
+   "w": "fighters",
+   "start": 18.472,
+   "end": 18.75
+  },
+  {
+   "w": "were",
+   "start": 18.75,
+   "end": 18.991
+  },
+  {
+   "w": "likely",
+   "start": 18.991,
+   "end": 19.324
+  },
+  {
+   "w": "prisoners",
+   "start": 19.324,
+   "end": 19.731
+  },
+  {
+   "w": "of",
+   "start": 19.731,
+   "end": 19.954
+  },
+  {
+   "w": "war.",
+   "start": 19.954,
+   "end": 20.472
+  },
+  {
+   "w": "Soon,",
+   "start": 20.472,
+   "end": 20.898
+  },
+  {
+   "w": "rich",
+   "start": 20.898,
+   "end": 21.083
+  },
+  {
+   "w": "families",
+   "start": 21.083,
+   "end": 21.472
+  },
+  {
+   "w": "compete",
+   "start": 21.472,
+   "end": 21.88
+  },
+  {
+   "w": "with",
+   "start": 21.713,
+   "end": 22.213
+  },
+  {
+   "w": "bigger",
+   "start": 22.213,
+   "end": 22.602
+  },
+  {
+   "w": "funeral",
+   "start": 22.602,
+   "end": 23.046
+  },
+  {
+   "w": "games.",
+   "start": 23.046,
+   "end": 23.667
+  },
+  {
+   "w": "One",
+   "start": 23.667,
+   "end": 23.833
+  },
+  {
+   "w": "funeral",
+   "start": 23.833,
+   "end": 24.222
+  },
+  {
+   "w": "has",
+   "start": 24.222,
+   "end": 24.481
+  },
+  {
+   "w": "22",
+   "start": 24.481,
+   "end": 25.148
+  },
+  {
+   "w": "pairs.",
+   "start": 25.148,
+   "end": 25.861
+  },
+  {
+   "w": "The",
+   "start": 25.861,
+   "end": 25.991
+  },
+  {
+   "w": "games",
+   "start": 25.991,
+   "end": 26.213
+  },
+  {
+   "w": "become",
+   "start": 26.213,
+   "end": 26.509
+  },
+  {
+   "w": "a",
+   "start": 26.509,
+   "end": 26.713
+  },
+  {
+   "w": "way",
+   "start": 26.713,
+   "end": 26.824
+  },
+  {
+   "w": "to",
+   "start": 26.824,
+   "end": 27.028
+  },
+  {
+   "w": "win",
+   "start": 27.028,
+   "end": 27.25
+  },
+  {
+   "w": "the",
+   "start": 27.25,
+   "end": 27.454
+  },
+  {
+   "w": "crowd.",
+   "start": 27.454,
+   "end": 27.843
+  },
+  {
+   "w": "Centuries",
+   "start": 28.333,
+   "end": 28.481
+  },
+  {
+   "w": "later,",
+   "start": 28.481,
+   "end": 29.269
+  },
+  {
+   "w": "emperors",
+   "start": 29.269,
+   "end": 29.528
+  },
+  {
+   "w": "fill",
+   "start": 29.528,
+   "end": 29.898
+  },
+  {
+   "w": "giant",
+   "start": 29.898,
+   "end": 30.454
+  },
+  {
+   "w": "arenas",
+   "start": 30.454,
+   "end": 30.917
+  },
+  {
+   "w": "like",
+   "start": 30.917,
+   "end": 31.194
+  },
+  {
+   "w": "the",
+   "start": 31.194,
+   "end": 31.361
+  },
+  {
+   "w": "Colosseum,",
+   "start": 31.361,
+   "end": 31.898
+  },
+  {
+   "w": "a",
+   "start": 31.898,
+   "end": 32.13
+  },
+  {
+   "w": "funeral",
+   "start": 32.13,
+   "end": 32.574
+  },
+  {
+   "w": "ritual",
+   "start": 32.574,
+   "end": 32.944
+  },
+  {
+   "w": "that",
+   "start": 32.944,
+   "end": 33.306
+  },
+  {
+   "w": "became",
+   "start": 33.306,
+   "end": 33.62
+  },
+  {
+   "w": "Rome's",
+   "start": 33.62,
+   "end": 34.176
+  },
+  {
+   "w": "most",
+   "start": 34.361,
+   "end": 34.676
+  },
+  {
+   "w": "famous",
+   "start": 34.676,
+   "end": 35.176
+  },
+  {
+   "w": "show.",
+   "start": 35.176,
+   "end": 35.713
+  },
+  {
+   "w": "Every",
+   "start": 35.713,
+   "end": 35.972
+  },
+  {
+   "w": "legend",
+   "start": 35.972,
+   "end": 36.343
+  },
+  {
+   "w": "has",
+   "start": 36.343,
+   "end": 36.787
+  },
+  {
+   "w": "a",
+   "start": 36.787,
+   "end": 36.843
+  },
+  {
+   "w": "beginning.",
+   "start": 36.843,
+   "end": 37.417
+  }
+ ]
+}
