@@ -16,6 +16,8 @@ const LOCK = await (await fetch('style.json')).json().catch(() => ({}));
 const LANG = Q.get('lang') || '', VARIANT = Q.get('v') || 'A', PLATFORM = Q.get('platform') || 'youtube';
 const meta = { ...LOCK, ...S0.meta, ...(Q.get('dof') !== null ? { dof: +Q.get('dof') } : {}) };
 const Wd = (await (await fetch(`../${PROJ}/words${LANG ? '-' + LANG : ''}.json`)).json()).words;
+const ENV = await fetch(`../${PROJ}/build/env${LANG ? '-' + LANG : ''}.json`).then(r => r.ok ? r.json() : null).catch(() => null);   // voice loudness, 60 a second
+const envAt = t => { if (!ENV) return null; const i = Math.max(0, Math.min(ENV.v.length - 1, Math.round(t * ENV.fps))); return ENV.v[i]; };
 const Wn = +(Q.get('w') || 1080), H = Wn * 16 / 9, S = Wn / 720, FPS = meta.fps || 30, T = meta.duration;
 await Promise.all(['60px "Archivo Black"', '700 60px "Caveat"', '60px "Special Elite"', '60px "Luckiest"'].map(f => document.fonts.load(f)));
 const LOGO = await new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = 'assets/logo' + ((S0.meta.brandKit || '') ? '-' + S0.meta.brandKit : '') + '.png'; });
@@ -27,7 +29,7 @@ const at = (w, n = 0, after = 0) => { let hits = Wd.filter(x => x.start >= after
   if (!hits[n]) throw new Error('word not found: ' + w); return hits[n].start; };
 // spk: in a dialogue (words carry spk) only that speaker's mouth moves
 const wordAt = (t, spk) => { const x = Wd.find(w => t >= w.start && t < w.end); return x && (!spk || !x.spk || x.spk === spk) ? x : null; };
-const talk = (t, spk) => { const x = wordAt(t, spk); return x ? .35 + .65 * Math.abs(Math.sin((t - x.start) * 22)) : 0; };
+const talk = (t, spk) => { const x = wordAt(t, spk); if (!x) return 0; const e = envAt(t); return e === null ? .35 + .65 * Math.abs(Math.sin((t - x.start) * 22)) : Math.max(.12, Math.min(1, e * 1.15)); };   // the real loudness when we have it
 // hands that move with the words: a new gesture every few words, a point on the punch words
 const GEST = ['hang', 'present', 'point', 'hang', 'shrug', 'chin', 'hips', 'present'];
 const gesture = (t, spk) => { const i = Wd.findIndex(w => t >= w.start - .1 && t < w.end + .25 && (!spk || !w.spk || w.spk === spk)); if (i < 0) return undefined; return (meta.hot && meta.hot.test(Wd[i].w)) ? 'point' : GEST[Math.floor(i / 4) % GEST.length]; };
@@ -78,8 +80,12 @@ const SPD = meta.camSpeed ?? 1.6;   // how far the camera travels in a shot (1 =
 for (const n of Object.keys(ANGLE)) { const f = ANGLE[n]; ANGLE[n] = (T, y, d) => { const g = f(T, y, d); return k => g(n === 'spin' || n === 'pull' || n === 'fpv' ? k : (k - .5) * SPD + .5); }; }
 for (const [name, f] of Object.entries(ANGLE)) cam[name] = ({ target, yaw = 0, d = 3.5 }) => ({ path: f(v3(target), yaw, d) });
 for (const n of ['crash', 'fpv', 'dollyZoom']) { const f = cam[n]; cam[n] = o => ({ ...f(o), kind: n }); }   // these get speed lines as they start
+const CAMEO = meta.cameo === false ? null : meta.cameo;
 const story = { at, talk, viseme, W, THREE, V, clamp, smooth, eo, TAU, cam, variant: VARIANT, lang: LANG, meta, G, INSERT };
 const SETS = {}; for (const [k, f] of Object.entries(S0.sets)) SETS[k] = f(W, story);
+// (6) the channel's running gag: the same orange cat hides somewhere in every short — meta.cameo = { set, pos: [x, y, z], h }
+if (CAMEO && SETS[CAMEO.set]) { const set = SETS[CAMEO.set], c = W.animal(set.scene, CAMEO.kind || 'cat', CAMEO.pos, CAMEO.h || .9);
+  set.ticks.push((t, camera) => { c.set({ t, color: CAMEO.color || '#e08a3a', expr: 'deadpan', blink: ((t + .4) % 3.1) < .1 ? 1 : 0, flip: CAMEO.flip }); if (camera) c.update(camera); }); }
 const FLAT = { grade: ['#ffffff', 0], people: [], amb: null };   // a 2D graphic shot (no 3D set)
 const setOf = i => SEG[i].graphic ? FLAT : SETS[SEG[i].set];
 const CAPY = { youtube: .71, tiktok: .64, reels: .66, square: .8 }[PLATFORM] ?? .71;   // caption height clear of each app's buttons
@@ -284,6 +290,34 @@ function finish(t, set) {
     o.globalCompositeOperation = 'soft-light'; o.globalAlpha = LOOK[1]; o.fillStyle = LOOK[0]; o.fillRect(0, 0, Wn, H); o.globalCompositeOperation = 'source-over'; o.globalAlpha = 1; }
   const g = o.createRadialGradient(Wn / 2, H * .47, H * .28, Wn / 2, H / 2, H * .66); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(20,8,6,${LOOK ? LOOK[2] : .40})`); o.fillStyle = g; o.fillRect(0, 0, Wn, H);
 }
+// ---- more viral kit (Dec 2026) ----
+// (1) meta.coldOpen = [seconds, .45] — flash the payoff frame for a moment, then a rewind, then the story from the top
+const COLD = meta.coldOpen ? [typeof meta.coldOpen[0] === 'string' ? at(meta.coldOpen[0]) : meta.coldOpen[0], meta.coldOpen[1] ?? .45] : null;
+const coldAt = t => COLD && t < COLD[1] ? COLD[0] + t : COLD && t < COLD[1] + .3 ? COLD[0] * (1 - (t - COLD[1]) / .3) : t;   // the picture time; the voice runs on
+// (2) meta.waitFor = [from, reveal, 'WAIT FOR IT'] — a corner badge whose bar runs down to the reveal
+const WAIT = meta.waitFor ? [typeof meta.waitFor[0] === 'string' ? at(meta.waitFor[0]) : meta.waitFor[0], typeof meta.waitFor[1] === 'string' ? at(meta.waitFor[1]) : meta.waitFor[1], meta.waitFor[2] || 'WAIT FOR IT'] : null;
+function rewindFx(t0) { if (!COLD || t0 < COLD[1] || t0 > COLD[1] + .3) return; const k = (t0 - COLD[1]) / .3;
+  o.fillStyle = 'rgba(255,255,255,.08)'; for (let y = (t0 * 4000) % (14 * S); y < H; y += 14 * S) o.fillRect(0, y, Wn, 3 * S);
+  o.save(); o.globalAlpha = .9; o.fillStyle = '#fff'; o.strokeStyle = INK; o.lineWidth = 8 * S; o.translate(Wn / 2, H * .42);
+  for (const dx of [-60, 30]) { o.beginPath(); o.moveTo(dx * S + 70 * S, -60 * S); o.lineTo(dx * S, 0); o.lineTo(dx * S + 70 * S, 60 * S); o.closePath(); o.stroke(); o.fill(); } o.restore(); }
+function waitFor(t) { if (!WAIT || t < WAIT[0] || t > WAIT[1] + .2) return; const k = clamp((t - WAIT[0]) / Math.max(.1, WAIT[1] - WAIT[0])), a = eo(clamp((t - WAIT[0]) / .2)) * (1 - smooth(clamp((t - WAIT[1]) / .2)));
+  o.save(); o.globalAlpha = a; o.translate(Wn - 40 * S, H * .17); o.rotate(-.03); o.font = `${30 * S}px "Archivo Black"`; const w = o.measureText(WAIT[2]).width + 40 * S;
+  o.fillStyle = '#17110f'; o.fillRect(-w, -34 * S, w, 68 * S); o.fillStyle = HOTC; o.fillRect(-w, 22 * S, w * (1 - k), 12 * S); o.fillStyle = '#fff'; o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillText(WAIT[2] + (Math.sin(t * 8) > 0 ? ' ▸' : '  '), -w / 2, -4 * S); o.restore(); }
+// (8) meta.light = [[when, 'lightning' | 'sunburst' | 'flicker' | 'dark', seconds], …] — light that changes inside a shot
+const LIGHT = (meta.light || []).map(([w, k, d = 1]) => [typeof w === 'string' ? at(w) : w, k, d]);
+function lightFx(t) { for (const [a, k, d] of LIGHT) { const u = t - a; if (u < 0 || u > d) continue; const x = u / d;
+  if (k === 'lightning') { const f = (u < .08 ? 1 : u > .16 && u < .24 ? .7 : 0) * (1 - x); o.fillStyle = `rgba(235,240,255,${.8 * f})`; o.fillRect(0, 0, Wn, H); }
+  else if (k === 'sunburst') { const g = o.createRadialGradient(Wn * .5, H * .25, 0, Wn * .5, H * .25, H * .7), a2 = Math.sin(x * Math.PI) * .55; g.addColorStop(0, `rgba(255,236,170,${a2})`); g.addColorStop(1, 'rgba(255,236,170,0)'); o.globalCompositeOperation = 'screen'; o.fillStyle = g; o.fillRect(0, 0, Wn, H); o.globalCompositeOperation = 'source-over'; }
+  else if (k === 'flicker') { o.fillStyle = `rgba(20,10,0,${.25 * (.5 + .5 * Math.sin(u * 31) * Math.sin(u * 13))})`; o.fillRect(0, 0, Wn, H); }
+  else if (k === 'dark') { o.fillStyle = `rgba(0,0,0,${.55 * Math.sin(x * Math.PI)})`; o.fillRect(0, 0, Wn, H); } } }
+// (7) meta.foreground = 'leaves' | 'grass' | 'rope' | 'crowd' — soft shapes drifting past the lens in wide shots (depth)
+function foreground(t) { const kind = meta.foreground; if (!kind) return; let i = SEG.length - 1; while (SEG[i].t > t) i--; const s = SEG[i]; if (s.graphic || s.split || s.noFg || SETS[s.set]?.bounds) return;   // outdoors only
+  const p = pose(i, t), dist = p.p.distanceTo(p.l); if (dist < 4.5) return; const yaw = Math.atan2(p.p.x - p.l.x, p.p.z - p.l.z), drift = (yaw * 600 + p.p.y * 120 + t * 25) * S;
+  o.save(); o.filter = `blur(${10 * S}px)`; o.fillStyle = kind === 'leaves' ? '#1f3a1a' : kind === 'grass' ? '#2a4a1a' : kind === 'rope' ? '#3a2a1a' : '#17110f'; o.globalAlpha = .85;
+  for (let k = 0; k < 4; k++) { const x = (((k * 297 + drift) % (Wn * 1.6)) + Wn * 1.6) % (Wn * 1.6) - Wn * .3, y = H * (k % 2 ? .93 : .06) + Math.sin(t + k) * 12 * S, r = (60 + (k % 3) * 35) * S;
+    if (kind === 'rope') { o.fillRect(x, 0, 18 * S, H); continue; } if (kind === 'crowd') { o.beginPath(); o.arc(x, H + r * .2, r, 0, TAU); o.fill(); continue; }
+    o.beginPath(); o.ellipse(x, y, r, r * (kind === 'grass' ? 1.8 : .7), k * .6, 0, TAU); o.fill(); }
+  o.restore(); }
 // ---- viral kit (Dec 2026) ----
 // (1) meta.hook = 'IT NEVER HAPPENED?' — a big bold question over the first 1.6 s (variant B: meta.hookB)
 // (2) meta.rehook = [when, 'BUT…'] — at the twist (~40 % in): a flash, a punch-in and a slanted banner for 1.2 s
@@ -412,6 +446,7 @@ window.TOTAL = Math.round(T * FPS); window.FPS = FPS;
 window.camAt = t => { let i = SEG.length - 1; while (SEG[i].t > t) i--; render3d(i, t); return { i, shotT: SEG[i].t, set: SEG[i].set, auto: SEG[i].auto, p: camera.position.toArray().map(v => +v.toFixed(2)), fov: camera.fov }; };   // debugging: where the camera is
 const SFX = (S0.sfx ? S0.sfx(story) : []).map(([w, ...r]) => [typeof w === 'string' ? at(w) : w, ...r]);
 const MUS = { ...(S0.music || {}), hits: ((S0.music || {}).hits || []).map(w => typeof w === 'string' ? at(w) : w) };
+if (meta.dropouts !== false) MUS.drops = [...(REH ? [REH[0] - .5] : []), ...(POPS.length ? [POPS[0][0] - .5] : []), ...(WAIT ? [WAIT[1] - .5] : [])].filter(x => x > .5);
 // freeze frames with a name card: meta.freeze = [[when, 'NAME', 'who they were', seconds = 1.1], …]
 const FREEZE = (meta.freeze || []).map(([w, name, sub, d = 1.1]) => [typeof w === 'string' ? at(w) : w, name, sub, d]);
 // visual metaphors over the picture: meta.fx = [[when, 'money' | 'confetti' | 'stamp:TEXT' | 'bulb' | 'punch' | 'shake' | 'hearts' | 'sparkle', seconds], …]
@@ -458,7 +493,7 @@ function fxOver(t) {
   if (dx || dy || z !== 1) { frz.drawImage(out, 0, 0); o.save(); o.translate(Wn / 2 + dx, H / 2 + dy); o.scale(z, z); o.drawImage(frzC, -Wn / 2, -H / 2); o.restore(); }
   for (const [a, kind, d] of FXL) { const u = t - a; if (u >= 0 && u <= d && !['shake', 'punch'].includes(kind)) overlayFx(o, Wn, H, kind, u, S); }
 }
-window.frame = (n, q = .93) => { const t = n / FPS; const fz = FREEZE.find(([a, , , d]) => t >= a && t < a + d); const set = composite(fz ? fz[0] : t); if (!fz) speedFx(t); finish(fz ? fz[0] : t, set); freezeLook(t); fxOver(t); tags(t); hookCard(t); rehook(t); pops(t); if (S0.overlay) S0.overlay(o, t, { W: Wn, H, S, INK, at, eo, smooth, clamp }); narrator(t); brand(t); sources(t); caption(t); return out.toDataURL('image/jpeg', q); };
+window.frame = (n, q = .93) => { const t0 = n / FPS, t = coldAt(t0); window._t0 = t0; const fz = FREEZE.find(([a, , , d]) => t >= a && t < a + d); const set = composite(fz ? fz[0] : t); if (!fz) speedFx(t); finish(fz ? fz[0] : t, set); freezeLook(t); lightFx(t); foreground(t); fxOver(t); tags(t); hookCard(t); rehook(t); pops(t); waitFor(t); rewindFx(window._t0 ?? t); if (S0.overlay) S0.overlay(o, t, { W: Wn, H, S, INK, at, eo, smooth, clamp }); narrator(t); brand(t); sources(t); caption(t); return out.toDataURL('image/jpeg', q); };
 // ---- automatic check of one frame: faces cut by the frame edge, captions over faces, dark frames ----
 window.check = n => {
   const t = n / FPS, issues = [];
@@ -502,6 +537,11 @@ window.shotReport = () => {
     if (p && r.set === p.set && r.size === p.size && r.yaw !== null && p.yaw !== null && Math.abs(((r.yaw - p.yaw + 540) % 360) - 180) < 15) notes.push(`${r.t.toFixed(1)} s: the same angle as the shot before — move the camera at least 15°`);
     if (r.len > 2.5 && !r.moving) notes.push(`${r.t.toFixed(1)} s: a still camera for ${r.len.toFixed(1)} s — add a move or a cut`);
     if (r.len > 4) notes.push(`${r.t.toFixed(1)} s: a ${r.len.toFixed(1)} s shot — cut it in two`); });
+  // (3) a face should fill the first frame (faces stop the scroll better than scenery)
+  if (rows[0] && rows[0].size !== 'close' && !COLD) notes.push('0.0 s: no big face in the first frame — open on a close-up (or a cold open)');
+  // (4) a surprise at least every 8 s: a new place, a graphic, a split screen, an effect, a pop, the re-hook, a light change, a freeze
+  const ev = [0, ...SEG.slice(1).filter((s, k) => s.set !== SEG[k].set || s.graphic || s.split).map(s => s.t), ...FXL.map(f => f[0]), ...POPS.map(p => p[0]), ...(REH ? [REH[0]] : []), ...LIGHT.map(l => l[0]), ...FREEZE.map(f => f[0]), T].sort((a, b) => a - b);
+  for (let k = 1; k < ev.length; k++) if (ev[k] - ev[k - 1] > 8) notes.push(`${ev[k - 1].toFixed(1)}–${ev[k].toFixed(1)} s: ${(ev[k] - ev[k - 1]).toFixed(1)} s with no surprise — add a pop, an effect, a light change or a new place`);
   return { rows, notes };
 };
 window.ready = true;

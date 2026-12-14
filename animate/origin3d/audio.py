@@ -222,7 +222,7 @@ for t, kind in A['cuts']:
     if kind == 'page': add(fx, t - .25, S('paper'), 1.0)
     if kind == 'flash': add(fx, t - .02, S('impact'), .5); add(fx, t, S('sparkle'), .5)
 # music hits: a riser into the moment, an impact on it, and the music drops out for half a second
-drops = []
+drops = list(M.get('drops', []))   # the film adds a half-second drop-out before each reveal (meta.dropouts)
 for t in M.get('hits', []):
     add(fx, t - 1.2, S('riser'), .7); add(fx, t, S('impact'), 1.0); drops.append(t)
 # ambience: a quiet bed of the place under each shot, faded between shots
