@@ -184,6 +184,8 @@ def S(kind):
         for i in range(int(d / .5)): s1 = band(noise(.02), 2000, 6000) * (1 if i % 2 else .7); j = int(i * .5 * SR); out[j:j + len(s1)] += s1[:len(out) - j]
         return out
     if kind == 'thunder': x = tt(2.5); return sosfilt(butter(2, 300, 'lp', fs=SR, output='sos'), noise(2.5)) * np.exp(-x * 1.4) * (1 + np.sin(x * 9) * .3) * 3
+    if kind == 'honk': x = tt(.5); return np.sign(np.sin(2 * np.pi * 415 * x)) * .3 * np.minimum(1, (.5 - x) * 20) + np.sign(np.sin(2 * np.pi * 523 * x)) * .25 * np.minimum(1, (.5 - x) * 20)
+    if kind == 'whistle': x = tt(.7); return np.sin(2 * np.pi * (2800 + 300 * np.sign(np.sin(2 * np.pi * 18 * x))) * x) * np.sin(np.pi * x / .7) ** .3 * .5
     if kind == 'clink': return Mx(chime(3500, .4) * .6, chime(4200, .3) * .4)
     if kind == 'pour': x = tt(1.0); return band(noise(1.0), 600, 3000) * (.6 + .4 * np.sin(2 * np.pi * 13 * x)) * np.sin(np.pi * x) * .6
     if kind == 'gulp': x = tt(.18); return np.sin(2 * np.pi * (160 - 300 * x) * x) * np.exp(-x * 14) * 1.2

@@ -22,7 +22,8 @@ const LOGO = await new Promise(r => { const im = new Image(); im.onload = () => 
 
 const norm = s => s.toLowerCase().replace(/[^a-z0-9']/g, '');
 /** time of the n-th spoken word that starts with w */
-const at = (w, n = 0, after = 0) => { const hits = Wd.filter(x => x.start >= after - .01 && norm(x.w).startsWith(norm(w))); if (!hits[n]) throw new Error('word not found: ' + w); return hits[n].start; };
+const at = (w, n = 0, after = 0) => { let hits = Wd.filter(x => x.start >= after - .01 && norm(x.w) === norm(w)); if (!hits[n]) hits = Wd.filter(x => x.start >= after - .01 && norm(x.w).startsWith(norm(w)));   // the whole word first, then a word that starts with it
+  if (!hits[n]) throw new Error('word not found: ' + w); return hits[n].start; };
 // spk: in a dialogue (words carry spk) only that speaker's mouth moves
 const wordAt = (t, spk) => { const x = Wd.find(w => t >= w.start && t < w.end); return x && (!spk || !x.spk || x.spk === spk) ? x : null; };
 const talk = (t, spk) => { const x = wordAt(t, spk); return x ? .35 + .65 * Math.abs(Math.sin((t - x.start) * 22)) : 0; };
