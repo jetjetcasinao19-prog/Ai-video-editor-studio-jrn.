@@ -98,7 +98,7 @@ export const shots = S => [
   { set: 'camp', at: 12.06, ...S.cam.crash({ target: [-.8, H + .1, -1.4], dir: [.1, .08, 1], d0: 4, d1: 2 }), cover: false },
   // 14.01 So he reworks an older tune with his brigade bugler, Oliver Norton.
   { at: 14.01, graphic: sheetMusic },
-  { set: 'camp', at: 15.88, ...S.cam.orbit({ target: [.1, H, -1.6], r: 4.4, from: 30, to: -10, fov: 44 }), cover: false },
+  { set: 'camp', at: 15.88, ...S.cam.orbit({ target: [.1, H, -1.6], r: 6, from: 25, to: -5, fov: 46 }), cover: false },
   // 17.56 That night, Norton plays it for the first time.   (re-hook)
   { set: 'camp', at: 17.56, ...S.cam.side({ target: N0, yaw: -10, d: 4.4 }), cover: false },
   { set: 'camp', at: 18.86, ...S.cam.low({ target: N0, yaw: -30, d: 3.4 }), cover: false },
@@ -106,6 +106,7 @@ export const shots = S => [
   { set: 'camp', at: 19.88, ...S.cam.drone({ points: [[0, 5, 2], [0, 9, 6], [0, 14, 12]], look: [[0, 1.4, -2], [0, 1, -5], [0, 1, -8]] }), cover: false },
   // 21.41 Its official name? Extinguish Lights. But soldiers call it Taps.
   { at: 21.41, graphic: twoNames },
+  { set: 'camp', at: 23.29, tr: ['whip', .28], ...S.cam.crash({ target: N0, dir: [.5, .1, 1], d0: 5, d1: 2.4 }), cover: false },
   // 24.90 Before long, it's played at military funerals.
   { set: 'funeral', at: 24.9, tr: ['dissolve', .3], ...S.cam.push({ target: [2, H, -1.4], dir: [.4, .05, 1], d0: 6, d1: 4.2 }), cover: false },
   { set: 'funeral', at: 26.12, ...S.cam.wide({ target: [0, 1, -5], yaw: -15, d: 7 }), cover: false },

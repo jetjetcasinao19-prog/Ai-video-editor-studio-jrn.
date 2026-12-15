@@ -62,7 +62,7 @@ export const sets = {
     crowds: [{ center: [0, 0, -3.2], n: 10, spread: [3, 4], era: 'hoplite', exprs: ['determined', 'angry', 'determined'] }],
     people: [
       { who: LEONIDAS, pos: [0, 0, .4], h: 2.5, talk: true, act: t => ({ expr: t < 3.1 ? 'determined' : t > 24.7 && t < 26.7 ? 'sad' : t > 32 && t < 33.6 ? 'angry' : 'determined', arm: t < 3.1 ? 'hips' : t > 24.7 && t < 26.7 ? 'point' : t > 32 && t < 33.6 ? 'up' : 'hips' }) },
-      { who: THESPIAN, pos: [1.4, 0, -.4], h: 2.4, act: t => ({ hide: t > 3.4 && t < 27.6, expr: t > 27.9 && t < 32 ? 'proud' : 'determined', arm: t > 27.9 && t < 32 ? 'up' : 'hang', react: [[28.3, 'hop']] }) },
+      { who: THESPIAN, pos: [1.4, 0, -.4], h: 2.4, act: t => ({ hide: t < 27.6 || t > 33.5, expr: t > 27.9 && t < 32 ? 'proud' : 'determined', arm: t > 27.9 && t < 32 ? 'up' : 'hang', react: [[28.3, 'hop']] }) },
     ] }),
   persia: (W, S) => W.outdoor({ sky: 'dusk', ground: 'sand', mountains: true, town: null, townLife: false, smoke: [[-10, 1, -16], [8, 1, -20]],
     props: [['model', [-6, 0, -8], { name: 'tent', scale: 1.4, rot: .5 }], ['model', [6, 0, -10], { name: 'tent', scale: 1.4, rot: -.4 }]],
@@ -94,6 +94,7 @@ export const shots = S => [
   // 17.65 Then a local man named Ephialtes shows the Persians a secret path around the mountains,   (re-hook)
   { set: 'persia', at: 17.65, tr: ['whip', .28], ...S.cam.crash({ target: [2, H + .05, -1.2], dir: [.15, .08, 1], d0: 4.4, d1: 2.2 }), cover: false },
   { at: 20.19, graphic: secretPath },
+  { set: 'persia', at: 21.62, ...S.cam.low({ target: [2, H, -1.2], yaw: -20, d: 4 }), cover: false },
   // 22.81 the Greeks are about to be surrounded.
   { set: 'pass', at: 22.81, ...S.cam.low({ target: L0, yaw: 0, d: 3.8 }), cover: false },
   // 24.76 Leonidas sends most of the army away, but the Spartans stay,
@@ -107,7 +108,7 @@ export const shots = S => [
   // 33.58 History mostly remembers the Spartans, a defeat that became the most famous last stand in history.
   { set: 'pass', at: 33.58, ...S.cam.drone({ points: [[0, 3, 4], [0, 7, 8], [0, 12, 12]], look: [0, 1, -1] }), cover: false },
   { set: 'host', at: 35.86, tr: ['page', .45], ...S.cam.push({ target: [0, H, -.6], d0: 4.2, d1: 2.6 }), cover: false },
-  { set: 'host', at: 37.86, ...S.cam.side({ target: [1.2, 1.3, -1.6], yaw: 0, d: 5 }), cover: false },
+  { set: 'host', at: 37.86, ...S.cam.orbit({ target: [0, H, -.6], r: 4.2, from: 20, to: -15, fov: 44 }), cover: false },
   // 39.55 Every legend has a beginning.  → back to Leonidas in the pass, like the first shot
   { set: 'pass', at: 39.55, tr: ['dissolve', .3], A: [[.12 * 4.4 / 1.0088, H + .06 * 4.4 / 1.0088, .4 + 4.4 / 1.0088], L0, 40], B: [[.12 * 6.5 / 1.0088, H + .06 * 6.5 / 1.0088, .4 + 6.5 / 1.0088], L0, 40], speed: 1, cover: false },
 ];

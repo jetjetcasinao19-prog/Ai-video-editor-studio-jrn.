@@ -88,7 +88,7 @@ export const shots = S => [
   // 7.98 Then a British official, Frank Calvert, becomes convinced Troy lies under a hill in Turkey called Hisarlik.
   { set: 'consulate', at: 7.98, tr: ['whip', .28], ...S.cam.push({ target: [-.6, H, -1.4], d0: 5.4, d1: 3.6 }), cover: false },
   { set: 'consulate', at: 10.33, ...S.cam.side({ target: [-.6, H, -2], yaw: 10, d: 5 }), cover: false },
-  { at: 11.71, graphic: S.G.map({ points: [[26.24, 39.96, 'Hisarlik'], [28.98, 41.01, 'Istanbul'], [23.73, 37.98, 'Athens']], region: [20, 31, 36, 43], title: 'HISARLIK, TURKEY' }) },
+  { at: 12.17, graphic: S.G.map({ points: [[26.24, 39.96, 'Hisarlik'], [28.98, 41.01, 'Istanbul'], [23.73, 37.98, 'Athens']], region: [20, 31, 36, 43], title: 'HISARLIK, TURKEY' }) },
   // 14.11 In 1870, a rich German businessman, Heinrich Schliemann, arrives, on Calvert's advice.
   { set: 'dig', at: 14.11, tr: ['scroll', .95, '1870', 'HISARLIK'], ...S.cam.drone({ points: [[-8, 8, 10], [-3, 5, 5], [0, 3, 3]], look: [0, 1.6, -4] }), cover: false },
   { set: 'dig', at: 16.65, ...S.cam.push({ target: S0P, dir: [-.2, .05, 1], d0: 4.4, d1: 2.8 }), cover: false },
@@ -99,6 +99,7 @@ export const shots = S => [
   // 24.37 In 1873, he announces Priam's Treasure, gold of Troy's legendary king.
   { set: 'dig', at: 24.37, ...S.cam.crash({ target: S0P, dir: [.1, .1, 1], d0: 4.4, d1: 2.2 }), cover: false },
   { at: 26.15, graphic: treasure },
+  { set: 'dig', at: 27.95, tr: ['zoom', .3], ...S.cam.low({ target: S0P, yaw: 30, d: 3.6 }), cover: false },
   // 29.68 But it's from a layer about 1,000 years older than Homer's Troy,
   { at: 29.68, graphic: S.G.timeline({ title: 'TOO OLD', items: [[-2500, 'his gold'], [-1250, "Homer's Troy"]], fmt: y => -y + ' BC' }) },
   { set: 'dig', at: 31.68, ...S.cam.side({ target: S0P, yaw: 0, d: 4.6 }), cover: false },
