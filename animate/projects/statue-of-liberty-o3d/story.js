@@ -12,7 +12,7 @@
 // beneath (National Park Service).
 export const meta = {
   title: "She Wasn't Always Green", slug: 'statue-of-liberty-o3d', voice: 'voice.mp3', duration: 36.0,
-  pace: 1.2, pulse: .025, punch: .1, camSpeed: 1.6,
+  pace: 1.2, pulse: .03, punch: .12, camSpeed: 2.1,
   hot: /green\.|penny\.|copper|pennies\.|sea|brown|paint|furious\.|sacrilege\.|dropped\.|protects|famous/i,
   hook: 'SHE WAS BROWN?', hookB: 'NOT ALWAYS GREEN',
   rehook: ['But', 'BUT THE SEA…'],

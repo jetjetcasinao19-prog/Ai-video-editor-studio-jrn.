@@ -10,7 +10,7 @@
 // would ruin him; Rome kept raising new armies, and he left Italy in 275 BC.
 export const meta = {
   title: 'Winning Can Ruin You', slug: 'pyrrhic-o3d', voice: 'voice.mp3', duration: 35.4,
-  pace: 1.2, pulse: .025, punch: .1, camSpeed: 1.6,
+  pace: 1.2, pulse: .03, punch: .12, camSpeed: 2.1,
   hot: /pyrrhic|winning|lost\.|elephants|beats|again|thousands|replace|ruined|armies|too/i,
   hook: 'HE WON AND LOST', hookB: 'WINNING CAN RUIN YOU',
   rehook: ['But', 'BUT THE COST…'],

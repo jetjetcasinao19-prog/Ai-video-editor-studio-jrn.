@@ -10,7 +10,7 @@
 // civil war followed, Caesar won and became dictator; the ancient Rubicon's exact course is still debated (Britannica).
 export const meta = {
   title: 'The Point of No Return', slug: 'rubicon-o3d', voice: 'voice.mp3', duration: 40.2,
-  pace: 1.2, pulse: .025, punch: .1, camSpeed: 1.6,
+  pace: 1.2, pulse: .03, punch: .12, camSpeed: 2.1,
   hot: /return\.|crime\.|army\.|law\.|rubicon\.|crosses\.|cast\.|treason\.|war|dictator\.|forever\.|back\./i,
   hook: 'NO TURNING BACK', hookB: 'A RIVER STARTED A WAR',
   rehook: ['In', 'THEN HE CROSSED'],

@@ -12,7 +12,7 @@
 // story came out in the 1970s during the "Anti-Monopoly" trademark case (Mary Pilon, The Monopolists; Smithsonian).
 export const meta = {
   title: 'The Stolen Board Game', slug: 'monopoly-o3d', voice: 'voice.mp3', duration: 39.0,
-  pace: 1.2, pulse: .025, punch: .1, camSpeed: 1.6,
+  pace: 1.2, pulse: .03, punch: .12, camSpeed: 2.1,
   hot: /unfair|monopolies|patents|broke\.|homemade|credited|millionaire|\$500|truth|court/i,
   hook: 'IT WAS A WARNING', hookB: 'A WOMAN INVENTED THIS',
   rehook: ['Then,', 'THEN A MAN…'],

@@ -12,7 +12,7 @@
 // (Troy VI–VII); he smuggled it out of the Ottoman Empire (Britannica; UNESCO, Archaeological Site of Troy).
 export const meta = {
   title: 'The Man Who Wrecked Troy', slug: 'troy-o3d', voice: 'voice.mp3', duration: 40.8,
-  pace: 1.2, pulse: .025, punch: .1, camSpeed: 1.6,
+  pace: 1.2, pulse: .03, punch: .12, camSpeed: 2.1,
   hot: /destroyed|myth|convinced|hisarlik\.|trench|young\.|treasure,|gold|older|smuggles|ruined,/i,
   hook: 'HE FOUND TROY…', hookB: 'AND WRECKED IT?',
   rehook: ['He', 'THEN HE DUG…'],

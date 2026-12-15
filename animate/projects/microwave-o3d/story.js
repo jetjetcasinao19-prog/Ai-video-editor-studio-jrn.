@@ -12,7 +12,7 @@
 // Spencer got the standard $2 patent bonus Raytheon paid its inventors (Smithsonian Magazine; Lemelson-MIT; Raytheon).
 export const meta = {
   title: 'The $2 Microwave', slug: 'microwave-o3d', voice: 'voice.mp3', duration: 40.7,
-  pace: 1.2, pulse: .025, punch: .1, camSpeed: 1.6,
+  pace: 1.2, pulse: .03, punch: .12, camSpeed: 2.1,
   hot: /melted|candy|radar|magnetron|curious|egg\.|explodes|cook|six|750|\$2|everywhere/i,
   hook: 'A MELTED CANDY BAR?', hookB: 'HE GOT $2 FOR THIS',
   rehook: ['Then', 'THEN THIS…'],
@@ -96,20 +96,20 @@ export const shots = S => [
   { at: 3.59, graphic: S.G.map({ points: [[-71.24, 42.38, 'Waltham'], [-74.0, 40.7, 'New York']], region: [-80, -66, 37, 46], title: 'MASSACHUSETTS, 1940s' }) },
   // 5.69 Percy Spencer, an engineer who never went past grammar school, is working on radar at Raytheon.
   { set: 'lab', at: 5.69, tr: ['zoom', .3], ...S.cam.push({ target: P0, d0: 5.4, d1: 3.4 }), cover: false },
-  { set: 'lab', at: 7.71, ...S.cam.side({ target: [.6, H, -2], yaw: 0, d: 5.6 }), cover: false },
-  { set: 'lab', at: 9.21, ...S.cam.drone({ points: [[-5, 5, 5], [-2, 3.6, 3], [0, 2.6, 2]], look: [0, 1.2, -2.4] }), cover: false },
+  { set: 'lab', at: 7.71, ...S.cam.low({ target: [.6, H, -1.6], yaw: 10, d: 6 }), cover: false },
+  { set: 'lab', at: 9.21, ...S.cam.drone({ points: [[-6, 6, 7], [-2.4, 4, 5], [.4, 3, 4]], look: [.6, 1.2, -2] }), cover: false },
   // 10.60 He's standing next to a magnetron, the tube that powers radar.
   { at: 10.6, graphic: magnetron },
-  { set: 'lab', at: 12.22, ...S.cam.side({ target: [-.6, H, -2], yaw: 30, d: 4.4 }), cover: false },
+  { set: 'lab', at: 12.22, ...S.cam.side({ target: [-.6, H, -1.8], yaw: -40, d: 4.4 }), cover: false },
   // 13.79 Then he notices the candy bar in his pocket has melted.   (re-hook: THEN THIS…)
-  { set: 'lab', at: 13.79, ...S.cam.crash({ target: [-.3, H + .05, -1.3], dir: [-.15, .1, 1], d0: 4.5, d1: 2.2 }), cover: false },
+  { set: 'lab', at: 13.79, ...S.cam.crash({ target: [-.3, H + .05, -1.3], dir: [-.6, .1, 1], d0: 4.5, d1: 2.2 }), cover: false },
   { at: 15.46, graphic: candyBar },
   // 17.10 Most people would shrug. He gets curious.
   { set: 'lab', at: 17.1, tr: ['whip', .28], split: [{ set: 'lab', A: [[2.2, 1.6, 1.2], [2.2, 1.6, -1.8], 40] }, { set: 'lab', A: [[-.3, 1.6, 1.8], [-.3, 1.6, -1.3], 40] }] },
   { set: 'lab', at: 18.33, ...S.cam.dutch({ target: P0, yaw: -20, d: 3.4 }), cover: false },
   // 19.65 He aims the tube at an egg. It explodes.
-  { set: 'lab', at: 19.65, ...S.cam.low({ target: [.4, 1.25, -2.4], yaw: -15, d: 3.6 }), cover: false },
-  { set: 'lab', at: 21.31, ...S.cam.side({ target: [.9, H, -1.6], yaw: 10, d: 5.2 }), shake: [21.4, .5, .06], cover: false },
+  { set: 'lab', at: 19.65, ...S.cam.high({ target: [.4, 1.1, -2.4], yaw: -15, d: 4 }), cover: false },
+  { set: 'lab', at: 21.31, ...S.cam.drone({ points: [[1, 3, 5], [1, 2.4, 4.4], [1, 2.2, 4]], look: [.9, 1.4, -1.6] }), shake: [21.4, .5, .06], cover: false },
   // 22.33 He realizes these waves can cook food.
   { set: 'lab', at: 22.33, ...S.cam.orbit({ target: P0, r: 4.2, from: -30, to: 10, fov: 44 }), cover: false },
   // 25.04 Raytheon patents it, and the first microwave oven goes on sale.
@@ -131,7 +131,7 @@ export const shots = S => [
 
 export const tags = [['Raytheon.', 'Raytheon.', 'RAYTHEON', 'radar maker, Massachusetts']];
 export const sfx = S => [
-  ['melted', 'splat', .6], ['bar.', 'pop', .5], ['1940s,', 'paper', .5], ['radar', 'radio', .5], ['magnetron,', 'subdrop', .6], ['notices', 'riser', .5],
+  ['melted', 'splat', .6], ['bar.', 'pop', .5], ['1940s,', 'paper', .5], ['radar', 'scratch', .4], ['magnetron,', 'subdrop', .6], ['notices', 'riser', .5],
   ['shrug.', 'boing', .5], ['curious.', 'sparkle', .6], ['egg.', 'tick', .6], ['explodes.', 'splat', .9], ['cook', 'ding', .7], ['patents', 'stamp', .8],
   ['sale.', 'register', .6], ['750', 'thud', .8], ['$2', 'coins', .6], ['staff.', 'stamp', .7], ['everywhere.', 'ding', .6], ['legend', 'chime', .5],
 ];

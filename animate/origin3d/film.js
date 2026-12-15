@@ -429,6 +429,9 @@ function caption(t) {
       if (u >= 0 && u < .35) { const w = o.measureText(comic ? text.toUpperCase() : text).width, a0 = 1 - u / .35; o.save(); o.strokeStyle = HOTC; o.lineCap = 'round'; o.lineWidth = 7 * S; o.globalAlpha = a0;
         for (let n = 0; n < 10; n++) { const ang = n / 10 * TAU + j, r0 = (w / 2 + 14 * S) * (1 + u * 1.2), r1 = r0 + (26 + (n % 2) * 18) * S; o.beginPath(); o.moveTo(Math.cos(ang) * r0, Math.sin(ang) * r0 * .55); o.lineTo(Math.cos(ang) * r1, Math.sin(ang) * r1 * .55); o.stroke(); } o.restore(); } }
     o.scale(k, k); if (comic) o.rotate(Math.sin(j * 1.7) * .04);
+    { // a soft dark band behind the words: captions stay readable over busy carpets, crowds and cobbles (Dec 2026)
+      const tw = o.measureText(comic ? text.toUpperCase() : text).width, bw = tw * .75 + 70 * S, bh = fs * S * 1.15, gb = o.createRadialGradient(0, 0, bh * .2, 0, 0, bw);
+      gb.addColorStop(0, `rgba(12,8,6,${meta.capBand ?? .42})`); gb.addColorStop(1, 'rgba(12,8,6,0)'); o.save(); o.scale(1, bh / bw); o.fillStyle = gb; o.fillRect(-bw, -bw, bw * 2, bw * 2); o.restore(); }
     o.shadowColor = 'rgba(0,0,0,.45)'; o.shadowOffsetY = 5 * S; o.shadowBlur = 6 * S;
     o.strokeStyle = INK; o.lineWidth = (comic ? 14 : 11) * S; o.strokeText(comic ? text.toUpperCase() : text, 0, 0); o.shadowColor = 'transparent';
     o.fillStyle = hot ? HOTC : comic ? '#fff4c8' : '#fdf6e8'; o.fillText(comic ? text.toUpperCase() : text, 0, 0);

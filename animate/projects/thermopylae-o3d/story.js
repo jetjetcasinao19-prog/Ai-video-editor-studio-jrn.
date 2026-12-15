@@ -11,7 +11,7 @@
 // army away; the Spartans stayed, and so did about 700 Thespians (Herodotus, Histories 7.202–228).
 export const meta = {
   title: 'Not Just 300', slug: 'thermopylae-o3d', voice: 'voice.mp3', duration: 41.4,
-  pace: 1.2, pulse: .025, punch: .1, camSpeed: 1.6,
+  pace: 1.2, pulse: .03, punch: .12, camSpeed: 2.1,
   hot: /alone\.|massive|7,000|narrow|300|holds\.|secret|surrounded\.|stay,|700|end\.|famous/i,
   hook: 'NOT JUST 300', hookB: 'THEY WEREN’T ALONE',
   rehook: ['Then', 'THEN A TRAITOR…'],
@@ -115,7 +115,7 @@ export const shots = S => [
 export const tags = [];
 export const sfx = S => [
   ['alone.', 'gong', .6], ['480', 'paper', .5], ['Xerxes', 'trumpet', .6], ['massive', 'subdrop', .7], ['7,000', 'tick', .5], ['narrow', 'whoosh', .5], ['Leonidas.', 'hit', .6],
-  ['holds.', 'impact', .7], ['Ephialtes', 'whisper', .6], ['secret', 'riser', .5], ['surrounded.', 'subdrop', .8], ['stay,', 'hit', .7], ['Thespiae.', 'stamp', .8],
+  ['holds.', 'impact', .7], ['Ephialtes', 'creak', .5], ['secret', 'riser', .5], ['surrounded.', 'subdrop', .8], ['stay,', 'hit', .7], ['Thespiae.', 'stamp', .8],
   ['end.', 'impact', .8], ['famous', 'gong', .6], [39.83, 'chime', .5],
 ];
 export const music = { era: 'orchestral', moods: [[0, 'tense'], [7.9, 'warm'], [17.6, 'tense'], [24.7, 'calm'], [32, 'tense'], [35.8, 'warm']], hits: [24.03] };

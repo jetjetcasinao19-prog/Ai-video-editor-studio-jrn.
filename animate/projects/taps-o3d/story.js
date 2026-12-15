@@ -12,7 +12,7 @@
 // 1891 (Arlington National Cemetery; U.S. Army; Library of Congress).
 export const meta = {
   title: 'The Real Story of Taps', slug: 'taps-o3d', voice: 'voice.mp3', duration: 34.8,
-  pace: 1.2, pulse: .025, punch: .1, camSpeed: 1.6,
+  pace: 1.2, pulse: .03, punch: .12, camSpeed: 2.1,
   hot: /legend\.|real|lights-out|reworks|bugler,|first|copy|taps\.|funerals\.|goodbye\./i,
   hook: 'THE POCKET MYTH', hookB: 'TAPS WASN’T FOUND',
   rehook: [17.56, 'THAT NIGHT…'],

@@ -12,7 +12,7 @@
 // tallest figures (UNESCO; Emperor Qinshihuang's Mausoleum Site Museum).
 export const meta = {
   title: 'The Army Under the Field', slug: 'terracotta-o3d', voice: 'voice.mp3', duration: 40.0,
-  pace: 1.2, pulse: .025, punch: .1, camSpeed: 1.6,
+  pace: 1.2, pulse: .03, punch: .12, camSpeed: 2.1,
   hot: /strange\.|drought\.|water\.|clay|army\.|8,000|emperor,|face\.|tallest\.|fields\./i,
   hook: 'THEY DUG FOR WATER', hookB: 'AN ARMY UNDER A FARM',
   rehook: ['Buried', 'BUT UNDER IT…'],
