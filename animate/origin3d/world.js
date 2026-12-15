@@ -2,7 +2,7 @@
 // and 2D people standing in 3D. A story builds each set with these, e.g.
 //   sets: { den: W => W.room({ wall: '#7a3b32', window: 'snownight', props: [['xmastree', [-2.4, 0, -2]]] }) }
 // Every builder returns a set: { scene, update(t, camera, ctx), add, people, cards }.
-import { THREE, TAU, V, clamp, smooth, rnd, toon, flat, mesh, box, cyl, ball, canvasTex, speckle, sky, clouds, lights, sprite } from './lib.js';
+import { THREE, TAU, V, clamp, smooth, rnd, toon, flat, mesh, ink, box, cyl, ball, canvasTex, speckle, sky, clouds, lights, sprite } from './lib.js';
 import { drawPerson, INK, HOST_AS, setInk } from './chars.js';
 import { drawAnimal, ANIMAL_CANVAS, ANIMAL_FEET } from './animals.js';
 import { TEX, wallTex, PAINT } from './textures.js';
@@ -434,6 +434,12 @@ const PROPS = {
   stones(g) { for (let i = 0; i < 5; i++) { const b = ball(g, rnd(.08, .22), [0x8a8a80, 0x7a7a72, 0x9a948a][i % 3], [rnd(-.6, .6), .05, rnd(-.4, .4)], .02, 0); b.scale.y = .6; } },
   flowerpot(g, o) { cyl(g, .2, .15, .35, 0xb0603a, [0, .17, 0], .03, 10); for (let i = 0; i < 5; i++) { cyl(g, .015, .015, .4, 0x3a8a4a, [rnd(-.1, .1), .5, rnd(-.1, .1)], 0, 4); ball(g, .07, [0xe85a6a, 0xffd23a, 0xffffff][i % 3], [rnd(-.12, .12), .72, rnd(-.12, .12)], .015, 1); } },
   lamppost(g) { cyl(g, .07, .1, 4, 0x2a2a30, [0, 2, 0], .03, 8); box(g, .45, .55, .45, 0xffe0a0, [0, 4.2, 0], .04); const l = new THREE.PointLight(0xffd090, 4, 10, 1.8); l.position.set(0, 4, 0); g.add(l); },
+  model(g, o) {   // a Blender model (assets/models/<name>.glb), drawn like the rest: toon shading + ink outline
+    const src = MODELS[o.name]; if (!src) { console.warn('model not found: ' + o.name + ' (make it with Blender → assets/models)'); return {}; }
+    const m = src.clone(true); m.scale.setScalar(o.scale || 1); if (o.rot) m.rotation.y = o.rot; g.add(m);
+    m.traverse(x => { if (!x.isMesh) return; const c = x.material && x.material.color ? '#' + x.material.color.getHexString() : '#c8b898';
+      x.material = o.toon === false ? x.material : toon(o.color || c); x.castShadow = x.receiveShadow = true; if (o.ink !== false) ink(x, o.inkW ?? .03); });
+    return { tick: o.spin ? t => { m.rotation.y = (o.rot || 0) + t * o.spin; } : null }; },
   greatwall(g, o) {   // a wall snaking over green hills along o.pts [[x, z]…]; o.earth = an old rammed-earth wall (no bricks, no towers)
     const pts = o.pts, amp = o.amp ?? 2.2, H0 = o.h || 2.6, W0 = o.w || 2.2, col = o.color || (o.earth ? 0xc8a878 : 0x9a8e7e), top = o.earth ? 0xb89868 : 0xb8ac9a, base = (x, z) => amp * (.5 + .5 * Math.sin(x * .13 + z * .09));
     for (let i = 0; i + 1 < pts.length; i++) { const [x0, z0] = pts[i], [x1, z1] = pts[i + 1], L = Math.hypot(x1 - x0, z1 - z0), mx = (x0 + x1) / 2, mz = (z0 + z1) / 2, b = base(mx, mz), q = new THREE.Group();
@@ -477,3 +483,5 @@ const PROPS = {
 export const text = (g, s, x, y, size, col = INK, align = 'center') => { g.font = `${size}px "Archivo Black"`; g.textAlign = align; g.textBaseline = 'middle'; g.fillStyle = col; g.fillText(s, x, y); };
 export const paper = (g, w, h, col = '#efe2c4') => { g.fillStyle = col; g.fillRect(0, 0, w, h); speckle(g, w, h, ['rgba(120,80,40,.08)', 'rgba(255,255,255,.2)'], 160, 4, 30); };
 export { drawPerson, blink, HOST_AS };
+// Blender models, loaded by film.js before the sets are built (assets/models/index.json lists them)
+export const MODELS = {};

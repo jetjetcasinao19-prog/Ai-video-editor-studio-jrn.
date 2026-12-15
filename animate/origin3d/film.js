@@ -82,6 +82,9 @@ for (const [name, f] of Object.entries(ANGLE)) cam[name] = ({ target, yaw = 0, d
 for (const n of ['crash', 'fpv', 'dollyZoom']) { const f = cam[n]; cam[n] = o => ({ ...f(o), kind: n }); }   // these get speed lines as they start
 const CAMEO = meta.cameo === false ? null : meta.cameo;
 const story = { at, talk, viseme, W, THREE, V, clamp, smooth, eo, TAU, cam, variant: VARIANT, lang: LANG, meta, G, INSERT };
+// Blender models (made in the cloud by .github/workflows/blender.yml, saved in assets/models): load them all first
+{ const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'); const idx = await fetch('assets/models/index.json').then(r => r.ok ? r.json() : []).catch(() => []);
+  const L = new GLTFLoader(); await Promise.all(idx.map(n => L.loadAsync(`assets/models/${n}.glb`).then(g => { W.MODELS[n] = g.scene; }).catch(e => console.warn('model', n, e)))); }
 const SETS = {}; for (const [k, f] of Object.entries(S0.sets)) SETS[k] = f(W, story);
 // (6) the channel's running gag: the same orange cat hides somewhere in every short — meta.cameo = { set, pos: [x, y, z], h }
 if (CAMEO && SETS[CAMEO.set]) { const set = SETS[CAMEO.set], c = W.animal(set.scene, CAMEO.kind || 'cat', CAMEO.pos, CAMEO.h || .9);
