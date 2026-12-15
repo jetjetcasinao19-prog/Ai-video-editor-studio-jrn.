@@ -297,3 +297,12 @@ Built into the engine — every new render gets it with no story changes:
 - **Text:** gold (`meta.hot`) words pop 22% bigger with a small tilt and a burst of gold lines for 0.35 s.
 - Test: `node test/origin3d.test.mjs` now also draws real frames of finished shorts, so a set that fails to build fails
   the test.
+
+### Clarity (Dec 2026, the owner: "why are parts blurry?")
+Every short is sharp by default now:
+- No background blur: `style.json` `dof: 0` (it was 0.9 — the main cause of soft backgrounds and soft background
+  characters). A single shot may still ask for `dof: .3` for a deliberate portrait look; never set `meta.dof`.
+- The soft foreground blobs are off: `meta.softForeground` only when a shot really needs leaves past the lens.
+- Motion blur only on very fast moves, with a short shutter (no ghosted crowds); zoom-burst trails are faint.
+- Film grain 0.045 (was 0.07).
+- Check stills for softness before a full render: faces in the back row and buildings must be crisp.

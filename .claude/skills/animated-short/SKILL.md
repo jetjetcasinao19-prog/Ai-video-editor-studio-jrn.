@@ -426,6 +426,8 @@ older shorts still render; don't start new videos there.)
 - **Quality pass round 3 (automatic):** eye shine + bolder outlines; slow push on still shots (`hold: true` to keep one
   still) and a punch in on every hard cut; distant townspeople dressed for the era + birds; gold words pop bigger with a
   burst. Use `hot` words for the 3–6 most important words of the script — the burst only works if it's rare.
+- **Clarity rule (Dec 2026):** pictures are sharp — no background blur (`style.json` dof 0), no soft foreground blobs
+  (`meta.softForeground` only on purpose), short motion blur. Never set `meta.dof`; one shot may use `dof: .3`.
 - **The toolbox, in order:** the 2.5D engine makes the short → Blender props for landmarks and objects the built-in
   boxes can't do well → Remotion `PropReveal` for 3D hero shots, intros, chapter cards and thumbnails.
 - **Remotion hero shots** (STYLE.md → "Remotion hero shots"): `animate/remotion3d/` (Remotion + three.js + React Three
