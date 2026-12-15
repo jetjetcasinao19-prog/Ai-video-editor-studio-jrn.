@@ -12,7 +12,7 @@
 // story came out in the 1970s during the "Anti-Monopoly" trademark case (Mary Pilon, The Monopolists; Smithsonian).
 export const meta = {
   title: 'The Stolen Board Game', slug: 'monopoly-o3d', voice: 'voice.mp3', duration: 39.0,
-  pace: 1.2, pulse: .03, punch: .12, camSpeed: 2.1,
+  pace: 1.2, pulse: .03, punch: .12, camSpeed: 2.1, master: true,
   hot: /unfair|monopolies|patents|broke\.|homemade|credited|millionaire|\$500|truth|court/i,
   hook: 'IT WAS A WARNING', hookB: 'A WOMAN INVENTED THIS',
   rehook: ['Then,', 'THEN A MAN…'],
@@ -20,6 +20,7 @@ export const meta = {
   freeze: [[4.6, 'LIZZIE MAGIE', 'game designer', 1.0], [20.2, 'CHARLES DARROW', 'salesman', 1.0]],
   fx: [['broke.', 'shake', .4], ['millionaire.', 'money', .6], ['truth', 'punch', .3]],
   waitFor: [26.2, 28.3, 'HER PAYMENT'],
+  light: [[31.2, 'sunburst', 1.4]],
   sources: [['1904.', 'US Patent 748,626'], ['Parker', 'Mary Pilon, The Monopolists'], ['court', 'Smithsonian Magazine']],
   series: 'EVERYDAY ORIGINS', part: 4,
   cameo: { set: 'parlor', pos: [-4.4, 0, -3.2], h: .6 },

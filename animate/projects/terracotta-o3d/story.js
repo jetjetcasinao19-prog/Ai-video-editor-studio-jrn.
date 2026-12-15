@@ -12,14 +12,14 @@
 // tallest figures (UNESCO; Emperor Qinshihuang's Mausoleum Site Museum).
 export const meta = {
   title: 'The Army Under the Field', slug: 'terracotta-o3d', voice: 'voice.mp3', duration: 40.0,
-  pace: 1.2, pulse: .03, punch: .12, camSpeed: 2.1,
+  pace: 1.2, pulse: .03, punch: .12, camSpeed: 2.1, master: true,
   hot: /strange\.|drought\.|water\.|clay|army\.|8,000|emperor,|face\.|tallest\.|fields\./i,
   hook: 'THEY DUG FOR WATER', hookB: 'AN ARMY UNDER A FARM',
   rehook: ['Buried', 'BUT UNDER IT…'],
   pops: [['March,', 'MARCH 1974', 1.3], [17.95, '2,000 YEARS', 1.2], ['8,000', '8,000', 1.2]],
   freeze: [[25.5, 'QIN SHI HUANG', "China's first emperor", 1.0]],
   fx: [['strange.', 'shake', .4], ['soldier.', 'punch', .3], ['army.', 'shake', .5]],
-  light: [[16.53, 'sunburst', 2.4]],
+  light: [[16.53, 'sunburst', 2.4], [32.0, 'sunburst', 1.4]],
   waitFor: [8.11, 12.84, 'WHAT THEY FOUND'],
   sources: [['1974.', "Emperor Qinshihuang's Mausoleum Site Museum"], ['8,000', 'UNESCO']],
   series: 'ANCIENT LEGENDS', part: 8,

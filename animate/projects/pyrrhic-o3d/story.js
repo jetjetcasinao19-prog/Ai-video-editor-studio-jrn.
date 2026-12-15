@@ -10,7 +10,7 @@
 // would ruin him; Rome kept raising new armies, and he left Italy in 275 BC.
 export const meta = {
   title: 'Winning Can Ruin You', slug: 'pyrrhic-o3d', voice: 'voice.mp3', duration: 35.4,
-  pace: 1.2, pulse: .03, punch: .12, camSpeed: 2.1,
+  pace: 1.2, pulse: .03, punch: .12, camSpeed: 2.1, master: true,
   hot: /pyrrhic|winning|lost\.|elephants|beats|again|thousands|replace|ruined|armies|too/i,
   hook: 'HE WON AND LOST', hookB: 'WINNING CAN RUIN YOU',
   rehook: ['But', 'BUT THE COST…'],
@@ -18,7 +18,7 @@ export const meta = {
   look: 'ancient',
   freeze: [[5.9, 'PYRRHUS', 'King of Epirus', 1.0]],
   fx: [['elephants.', 'shake', .5], ['ruined.', 'stamp:RUINED', .5], ['again.', 'punch', .3]],
-  light: [[20.3, 'flicker', 2.5]],
+  light: [[20.3, 'flicker', 2.5], [28.32, 'sunburst', 1.4]],
   sources: [['reportedly', 'Plutarch, Life of Pyrrhus 21'], ['280', 'Plutarch, Life of Pyrrhus 16–21']],
   series: 'ANCIENT LEGENDS', part: 6,
   cameo: { set: 'field', pos: [5.4, 0, -3.6], h: .6 },

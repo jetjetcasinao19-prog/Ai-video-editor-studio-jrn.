@@ -11,7 +11,7 @@
 // army away; the Spartans stayed, and so did about 700 Thespians (Herodotus, Histories 7.202–228).
 export const meta = {
   title: 'Not Just 300', slug: 'thermopylae-o3d', voice: 'voice.mp3', duration: 41.4,
-  pace: 1.2, pulse: .03, punch: .12, camSpeed: 2.1,
+  pace: 1.2, pulse: .03, punch: .12, camSpeed: 2.1, master: true,
   hot: /alone\.|massive|7,000|narrow|300|holds\.|secret|surrounded\.|stay,|700|end\.|famous/i,
   hook: 'NOT JUST 300', hookB: 'THEY WEREN’T ALONE',
   rehook: ['Then', 'THEN A TRAITOR…'],
@@ -20,6 +20,7 @@ export const meta = {
   freeze: [[14.62, 'LEONIDAS', 'King of Sparta', 1.0], [18.9, 'EPHIALTES', 'a local man', 1.0]],
   fx: [['surrounded.', 'shake', .5], ['end.', 'punch', .4], ['Thespiae.', 'stamp:THESPIANS', .5]],
   waitFor: [24.76, 28.83, 'WHO STAYED?'],
+  light: [[33.12, 'sunburst', 1.4]],
   sources: [['480', 'Herodotus, Histories 7'], ['Thespiae.', 'Herodotus, Histories 7.222']],
   series: 'ANCIENT LEGENDS', part: 9,
   cameo: { set: 'pass', pos: [-2.6, 0, 2.8], h: .6 },

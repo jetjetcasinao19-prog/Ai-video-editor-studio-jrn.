@@ -306,3 +306,11 @@ Every short is sharp by default now:
 - Motion blur only on very fast moves, with a short shutter (no ghosted crowds); zoom-burst trails are faint.
 - Film grain 0.045 (was 0.07).
 - Check stills for softness before a full render: faces in the back row and buildings must be crisp.
+
+### The master prompt in the engine: `meta.master: true` (Dec 2026)
+The Rick's Clips master prompt (content/research/ricks-clips-study.md → "What this changes for us") as one switch:
+~78 % of shot changes become 0.3 s cross-dissolves (whips and zooms too; titled scroll/page transitions stay), no speed
+lines, no cut punch, a gentle word punch (≤ .04) — smooth moving shots instead of shakes. With it: every shot moves,
+about 23 shots a minute, low and wide angles, one or two long journey moves, a light change in the last act
+(`meta.light` near 80 % of the length), captions one or two words at ~70 % height, sharp pictures. Use it on every new
+2.5D short.

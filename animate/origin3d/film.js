@@ -131,6 +131,10 @@ if (PACE > 0) { let turn = 0; const outS = [];
       outS.push({ ...s, t: tj, path, A: path(0), B: path(1), auto: name, tr: undefined, rack: undefined, fast: (j + turn) % 2 ? .16 : 0, dof: s.dof });
       prev = name; last = tj; } });
   SEG.length = 0; SEG.push(...outS); }
+// meta.master (the master prompt, Rick's Clips grammar): ~78 % of shot changes are short 0.3 s cross-dissolves, the
+// rest stay hard cuts; whips and zooms become dissolves too (titled scroll/page transitions are kept)
+if (meta.master) { const h = i => { const x = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return x - Math.floor(x); };
+  SEG.forEach((s, i) => { if (!i || s.split) return; if ((!s.tr || ['whip', 'zoom'].includes(s.tr[0])) && h(i) < .78) { s.tr = ['dissolve', .3]; s.fast = 0; } }); }
 SEG.forEach((s, i) => { if (i && !s.tr && !s.fast && (s.set !== SEG[i - 1].set || s.graphic || SEG[i - 1].graphic)) s.tr = [s.graphic || SEG[i - 1].graphic ? 'match' : 'whip', .3]; if (i && SEG[i].t <= SEG[i - 1].t) throw new Error('shot ' + i + ' starts before shot ' + (i - 1)); });
 const LOOP = meta.loop || ['zoom', .5], LOOPAT = T - LOOP[1] / 2;
 const mix = (a, b, k) => ({ p: a.p.clone().lerp(b.p, k), l: a.l.clone().lerp(b.l, k), fov: a.fov + (b.fov - a.fov) * k, roll: a.roll + (b.roll - a.roll) * k });
@@ -510,7 +514,7 @@ function freezeLook(t) {
   o.fillStyle = INK; o.textAlign = 'left'; o.textBaseline = 'middle'; o.fillText(name, 40 * S, 62 * S); if (sub) { o.font = `${30 * S}px "Archivo Black"`; o.fillStyle = '#8e2a30'; o.fillText(sub, 40 * S, 128 * S); }
   o.restore(); return true;
 }
-const PULSE = meta.pulse ?? .022, PUNCH = meta.punch ?? .09, SPEEDFX = meta.speedLines ?? 1;
+const PULSE = meta.pulse ?? .022, PUNCH = meta.master ? Math.min(meta.punch ?? .09, .04) : meta.punch ?? .09, SPEEDFX = meta.master ? 0 : meta.speedLines ?? 1;   // master: smooth moves, no speed lines
 const [spdC, spd] = mk(Wn, H);
 function speedFx(t) {
   if (!SPEEDFX) return; let i = SEG.length - 1; while (SEG[i].t > t) i--; const s = SEG[i]; if (s.graphic || s.split) return;
@@ -531,7 +535,7 @@ function fxOver(t) {
   let dx = 0, dy = 0, z = 1;
   if (PULSE) { let j = CHUNKS.length - 1; while (j > 0 && CHUNKS[j][1] > t) j--; const u = t - CHUNKS[j][1]; if (u >= 0 && u < .4) { const hot = meta.hot && meta.hot.test(CHUNKS[j][0]); z *= 1 + PULSE * (hot ? 1.4 : 1) * Math.exp(-u / .11) + (hot ? PUNCH * Math.min(1, u / .05) * Math.exp(-Math.max(0, u - .05) / .14) : 0); } }
   for (const [a, kind, d] of FXL) { const u = t - a; if (u < 0 || u > d) continue; const [sx, sy] = FX_SHAKE(kind, u); dx += sx * S; dy += sy * S; z *= FX_PUNCH(kind, u); }
-  { let i = SEG.length - 1; while (i > 0 && SEG[i].t > t) i--; const u = t - SEG[i].t; if (i > 0 && !SEG[i].tr && meta.cutPunch !== false && u >= 0 && u < .2) z *= 1 + .045 * Math.exp(-u / .06); }   // every hard cut lands with a small punch in
+  { let i = SEG.length - 1; while (i > 0 && SEG[i].t > t) i--; const u = t - SEG[i].t; if (i > 0 && !SEG[i].tr && meta.cutPunch !== false && !meta.master && u >= 0 && u < .2) z *= 1 + .045 * Math.exp(-u / .06); }   // every hard cut lands with a small punch in
   if (REH) { const u = t - REH[0]; if (u >= 0 && u < .6) z *= 1 + .14 * Math.min(1, u / .06) * Math.exp(-Math.max(0, u - .06) / .2); }
   if (dx || dy || z !== 1) { frz.drawImage(out, 0, 0); o.save(); o.translate(Wn / 2 + dx, H / 2 + dy); o.scale(z, z); o.drawImage(frzC, -Wn / 2, -H / 2); o.restore(); }
   for (const [a, kind, d] of FXL) { const u = t - a; if (u >= 0 && u <= d && !['shake', 'punch'].includes(kind)) overlayFx(o, Wn, H, kind, u, S); }

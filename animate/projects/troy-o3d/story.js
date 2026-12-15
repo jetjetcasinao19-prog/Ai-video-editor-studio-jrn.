@@ -12,14 +12,14 @@
 // (Troy VI–VII); he smuggled it out of the Ottoman Empire (Britannica; UNESCO, Archaeological Site of Troy).
 export const meta = {
   title: 'The Man Who Wrecked Troy', slug: 'troy-o3d', voice: 'voice.mp3', duration: 40.8,
-  pace: 1.2, pulse: .03, punch: .12, camSpeed: 2.1,
+  pace: 1.2, pulse: .03, punch: .12, camSpeed: 2.1, master: true,
   hot: /destroyed|myth|convinced|hisarlik\.|trench|young\.|treasure,|gold|older|smuggles|ruined,/i,
   hook: 'HE FOUND TROY…', hookB: 'AND WRECKED IT?',
   rehook: ['He', 'THEN HE DUG…'],
   pops: [['1873,', '1873', 1.2], ['1,000', '1,000 YEARS', 1.2]],
   freeze: [[9.3, 'FRANK CALVERT', 'British official', 1.0], [16.7, 'HEINRICH SCHLIEMANN', 'businessman', 1.0]],
   fx: [['trench', 'shake', .5], ['Treasure,', 'confetti', .7], ['older', 'punch', .3], ['country.', 'stamp:SMUGGLED', .5]],
-  light: [[26.15, 'sunburst', 1.6]],
+  light: [[26.15, 'sunburst', 1.6], [32.64, 'sunburst', 1.4]],
   sources: [['Calvert,', 'Encyclopaedia Britannica'], ['layer', 'UNESCO, Archaeological Site of Troy']],
   series: 'ANCIENT LEGENDS', part: 10,
   cameo: { set: 'dig', pos: [5.4, 0, 1.6], h: .6 },
