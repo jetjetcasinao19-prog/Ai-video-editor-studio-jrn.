@@ -86,8 +86,8 @@ export const shots = S => [
   { set: 'senate', at: 11.52, ...S.cam.side({ target: [0, H, -2], yaw: 0, d: 6 }), cover: false },
   { at: 12.95, graphic: S.INSERT.stamp({ text: 'ILLEGAL' }) },
   // 13.88 The border? A small river called the Rubicon.
-  { set: 'river', at: 13.88, tr: ['whip', .28], ...S.cam.high({ target: [0, .3, -3.6], yaw: 20, d: 8 }), cover: false },
-  { set: 'river', at: 15.12, ...S.cam.side({ target: [0, H, -1.6], yaw: 30, d: 5.4 }), cover: false },
+  { set: 'river', at: 13.88, tr: ['whip', .28], ...S.cam.high({ target: [0, .3, -3.6], yaw: -25, d: 9 }), cover: false },
+  { set: 'river', at: 15.12, ...S.cam.side({ target: [0, H, -1.6], yaw: -45, d: 8 }), cover: false },
   // 16.46 In January, Caesar leads a single legion to its banks and crosses.   (re-hook)
   { set: 'river', at: 16.46, ...S.cam.drone({ points: [[0, 5, 9], [0, 3.6, 6], [0, 2.6, 4]], look: [0, 1.3, -1] }), cover: false },
   { set: 'river', at: 18.39, ...S.cam.orbit({ target: [0, H, -2.6], r: 4.6, from: 50, to: 10, fov: 44 }), cover: false },
