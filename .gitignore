@@ -15,3 +15,5 @@ animate/build3d-cache/
 animate/projects/*/build3d/
 animate/.venv-blender/
 animate/blender/out/
+animate/remotion3d/node_modules/
+animate/remotion3d/out/
