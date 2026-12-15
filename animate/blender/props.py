@@ -51,11 +51,13 @@ def temple():
     cube((W + .2, D + .2, .55), (0, 0, top + .27), MARBLE)                       # architrave
     for i in range(16): cube((.35, .1, .5), (-W / 2 + .4 + i * (W - .8) / 15, -D / 2 - .06, top + .85), DARK if i % 2 else MARBLE2)   # triglyph frieze
     cube((W + .3, D + .3, .2), (0, 0, top + 1.2), MARBLE)                        # cornice
-    for y in (-D / 2 - .1, D / 2 + .1):                                         # the two pediments (triangles)
-        bpy.ops.mesh.primitive_cone_add(vertices=3, radius1=W / 2 + .2, depth=.3, location=(0, y, top + 1.3), rotation=(math.radians(90), 0, 0))
-        o = bpy.context.object; o.scale = (1, .38, 1); o.rotation_euler[1] = math.radians(90); o.data.materials.append(mat(MARBLE))
-    for s in (-1, 1):                                                           # the roof slopes
-        cube((W / 2 + .5, D + .5, .18), (s * W / 4, 0, top + 2.05), TERRA, (0, s * -math.radians(20.5), 0))
+    pitch = math.radians(20.5); half = W / 2 + .2; peak = half * math.tan(pitch)
+    for y0 in (-D / 2 - .15, D / 2 - .15):                                      # the two pediments: triangular gables, apex up
+        v = [(-half, y0, top + 1.3), (half, y0, top + 1.3), (0, y0, top + 1.3 + peak)]; v += [(x, y + .3, z) for x, y, z in v]
+        me = bpy.data.meshes.new('pediment'); me.from_pydata(v, [], [(0, 1, 2), (5, 4, 3), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)]); me.update()
+        o = bpy.data.objects.new('pediment', me); bpy.context.collection.objects.link(o); o.data.materials.append(mat(MARBLE))
+    for s in (-1, 1):                                                           # the roof slopes, high in the middle (Λ)
+        cube((half / math.cos(pitch) + .3, D + .6, .18), (s * half / 2, 0, top + 1.3 + peak / 2 + .1), TERRA, (0, s * pitch, 0))
 
 def amphora():
     """A painted clay jar, 1 m tall: body, neck, lip and two handles."""
