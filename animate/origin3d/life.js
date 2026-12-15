@@ -82,7 +82,8 @@ export function leaves(scene, { n = 60, colors = [0xd87a2a, 0xc8402a, 0xe8b030],
 export function mist(scene, { y = .6, color = 0xdfe6ee, n = 6, area = 40 } = {}) {
   const tex = new THREE.CanvasTexture((() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), r = g.createRadialGradient(128, 128, 10, 128, 128, 128); r.addColorStop(0, 'rgba(255,255,255,.55)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 256, 256); return c; })());
   const list = [...Array(n)].map((_, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(26, 8), new THREE.MeshBasicMaterial({ map: tex, color, transparent: true, depthWrite: false })); m.position.set(rnd(-area / 2, area / 2), y + rnd(0, 1.5), -rnd(4, area)); scene.add(m); return [m, m.position.x]; });
-  return (t, camera) => list.forEach(([m, x], i) => { m.position.x = x + Math.sin(t * .1 + i) * 3; if (camera) m.quaternion.copy(camera.quaternion); });
+  // a mist card close to the camera fades away (it would wash out the whole frame); far away it stays as haze
+  return (t, camera) => list.forEach(([m, x], i) => { m.position.x = x + Math.sin(t * .1 + i) * 3; if (camera) { m.quaternion.copy(camera.quaternion); const d = camera.position.distanceTo(m.position); m.material.opacity = .85 * Math.min(1, Math.max(0, (d - 6) / 14)); } });
 }
 export function water(scene, { size = [80, 80], pos = [0, 0, -20], color = 0x2a6a8a, reflect = true } = {}) {
   const geo = new THREE.PlaneGeometry(...size);

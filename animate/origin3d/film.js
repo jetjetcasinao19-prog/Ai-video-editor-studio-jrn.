@@ -505,9 +505,14 @@ function speedFx(t) {
   if (!SPEEDFX) return; let i = SEG.length - 1; while (SEG[i].t > t) i--; const s = SEG[i]; if (s.graphic || s.split) return;
   const p0 = pose(i, Math.max(s.t, t - .5 / FPS)), p1 = pose(i, t + .5 / FPS), v = p0.p.distanceTo(p1.p) + p0.l.distanceTo(p1.l) * .5 + Math.abs(p1.fov - p0.fov) * .02;
   const crash = (/crash|fpv/.test(s.kind || '') && t < s.t + .35) || (s.fast && t < s.t + s.fast + .1), amt = clamp((v - .14) * 5) * SPEEDFX + (crash ? .6 : 0); if (amt < .05) return;
-  spd.drawImage(out, 0, 0); for (let n = 1; n <= 3; n++) { const z = 1 + n * .025 * amt; o.globalAlpha = .16 * amt; o.drawImage(spdC, Wn / 2 - Wn * z / 2, H / 2 - H * z / 2, Wn * z, H * z); } o.globalAlpha = 1;
+  spd.drawImage(out, 0, 0); for (let n = 1; n <= 3; n++) { const z = 1 + n * .025 * amt; o.globalAlpha = .12 * amt; o.drawImage(spdC, Wn / 2 - Wn * z / 2, H / 2 - H * z / 2, Wn * z, H * z); } o.globalAlpha = 1;
+  { // keep the middle sharp: the subject stays readable, only the edges streak (Dec 2026 quality pass)
+    if (!speedFx.m) { const c = document.createElement('canvas'); c.width = Wn; c.height = H; speedFx.m = c; }
+    const m = speedFx.m.getContext('2d'); m.globalCompositeOperation = 'source-over'; m.clearRect(0, 0, Wn, H); m.drawImage(spdC, 0, 0);
+    const r = m.createRadialGradient(Wn / 2, H * .45, 0, Wn / 2, H * .45, H * .36); r.addColorStop(0, 'rgba(0,0,0,1)'); r.addColorStop(.55, 'rgba(0,0,0,.9)'); r.addColorStop(1, 'rgba(0,0,0,0)');
+    m.globalCompositeOperation = 'destination-in'; m.fillStyle = r; m.fillRect(0, 0, Wn, H); m.globalCompositeOperation = 'source-over'; o.drawImage(speedFx.m, 0, 0); }
   o.save(); o.translate(Wn / 2, H * .45); o.globalAlpha = Math.min(.85, amt); const seed = Math.floor(t * FPS / 2);
-  for (let n = 0; n < 46; n++) { const a = n / 46 * TAU + Math.sin(seed * 7.1 + n * 3.3) * .06, r0 = H * (.34 + .12 * ((Math.sin(seed * 3.7 + n * 1.9) + 1) / 2)), w = (4 + (n % 3) * 4) * S;
+  for (let n = 0; n < 46; n++) { const a = n / 46 * TAU + Math.sin(seed * 7.1 + n * 3.3) * .06, r0 = H * (.4 + .12 * ((Math.sin(seed * 3.7 + n * 1.9) + 1) / 2)), w = (4 + (n % 3) * 4) * S;
     o.fillStyle = n % 4 ? 'rgba(255,255,255,.9)' : 'rgba(23,17,15,.8)'; o.beginPath(); o.moveTo(Math.cos(a - .012) * H, Math.sin(a - .012) * H); o.lineTo(Math.cos(a) * r0, Math.sin(a) * r0); o.lineTo(Math.cos(a + .012) * H, Math.sin(a + .012) * H); o.closePath(); o.fill(); }
   o.restore();
 }

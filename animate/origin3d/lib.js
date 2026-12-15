@@ -9,9 +9,56 @@ export const eo = x => x >= 1 ? 1 : 1 - Math.pow(2, -9 * clamp(x));
 let seed = 11; export const rnd = (a = 1, b) => { seed = (seed * 16807) % 2147483647; const r = seed / 2147483647; return b === undefined ? r * a : a + r * (b - a); };
 const ramp = new THREE.DataTexture(new Uint8Array([112, 172, 255]), 3, 1, THREE.RedFormat); ramp.needsUpdate = true;
 const mats = new Map();
+/** Hand-painted surface detail on every 3D object (Dec 2026 quality pass): world-space paint grain in two sizes, so big
+ * walls and floors never read as flat plastic, and grime where a wall meets the ground. Off: toon(c, { grain: false }). */
+export const GRAIN = { amount: .14, grime: .16 };
+const MASON = { stone: 1, brick: 2, earth: 3, planks: 4 };
+function painted(m, mason = 0) {
+  m.onBeforeCompile = sh => {
+    sh.fragmentShader = `#define MASON ${mason}\n` + sh.fragmentShader;
+    sh.uniforms.gAmt = { value: GRAIN.amount }; sh.uniforms.gGrime = { value: GRAIN.grime };
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp; varying vec3 vWn;')
+      .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvWp = (modelMatrix * vec4(transformed, 1.)).xyz; vWn = normalize(mat3(modelMatrix) * objectNormal);');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+      varying vec3 vWp; varying vec3 vWn; uniform float gAmt, gGrime;
+      float gh(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+      float gn(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+        return mix(mix(mix(gh(i), gh(i + vec3(1,0,0)), f.x), mix(gh(i + vec3(0,1,0)), gh(i + vec3(1,1,0)), f.x), f.y),
+                   mix(mix(gh(i + vec3(0,0,1)), gh(i + vec3(1,0,1)), f.x), mix(gh(i + vec3(0,1,1)), gh(i + vec3(1,1,1)), f.x), f.y), f.z); }`)
+      .replace('vec4 diffuseColor = vec4( diffuse, opacity );', `vec4 diffuseColor = vec4( diffuse, opacity );
+      { float n = gn(vWp * .28) * .55 + gn(vWp * 1.6) * .3 + gn(vWp * 6.) * .15;
+        diffuseColor.rgb *= 1. + (n - .5) * gAmt * 2.;
+        float wall = 1. - smoothstep(.35, .75, abs(vWn.y));
+        diffuseColor.rgb *= 1. - gGrime * wall * (1. - smoothstep(0., 1.4, vWp.y));
+        #if MASON > 0
+        if (wall > .5) {   // masonry drawn on vertical faces: blocks / bricks / rammed layers / planks, each piece its own shade
+          float u = abs(vWn.x) > abs(vWn.z) ? vWp.z : vWp.x;
+          #if MASON == 1
+            vec2 bs = vec2(1.1, .5);
+          #elif MASON == 2
+            vec2 bs = vec2(.5, .21);
+          #elif MASON == 3
+            vec2 bs = vec2(40., .32);
+          #else
+            vec2 bs = vec2(40., .26);
+          #endif
+          float row = floor(vWp.y / bs.y); float uu = u / bs.x + row * .5 + (MASON == 3 ? sin(u * .7 + row) * .05 : 0.);
+          vec2 cell = vec2(floor(uu), row); vec2 f = vec2(fract(uu), fract(vWp.y / bs.y));
+          diffuseColor.rgb *= .9 + gh(vec3(cell, 3.1)) * .2;                                    // each block a little different
+          float jy = min(f.y, 1. - f.y) * bs.y, jx = min(f.x, 1. - f.x) * bs.x;
+          float mortar = 1. - smoothstep(.012, .03, min(jy, MASON >= 3 ? 9. : jx));
+          diffuseColor.rgb *= 1. - mortar * (MASON >= 3 ? .22 : .38);
+          diffuseColor.rgb *= 1. + .1 * (1. - smoothstep(.0, .05, (1. - f.y) * bs.y)) * (1. - mortar);   // lit top edge of each block
+        }
+        #endif
+      }`);
+  };
+  m.customProgramCacheKey = () => 'painted' + mason; return m;
+}
 export const toon = (color, extra) => {
-  if (extra) return new THREE.MeshToonMaterial({ color, gradientMap: ramp, ...extra });
-  if (!mats.has(color)) mats.set(color, new THREE.MeshToonMaterial({ color, gradientMap: ramp })); return mats.get(color);
+  if (extra && extra.mason && Object.keys(extra).length === 1) { const k = color + ':' + extra.mason; if (!mats.has(k)) mats.set(k, painted(new THREE.MeshToonMaterial({ color, gradientMap: ramp }), MASON[extra.mason] || 0)); return mats.get(k); }
+  if (extra) { const { grain, mason, ...rest } = extra; const m = new THREE.MeshToonMaterial({ color, gradientMap: ramp, ...rest }); return grain === false ? m : painted(m, MASON[mason] || 0); }
+  if (!mats.has(color)) mats.set(color, painted(new THREE.MeshToonMaterial({ color, gradientMap: ramp }))); return mats.get(color);
 };
 export const flat = (color, extra = {}) => new THREE.MeshBasicMaterial({ color, ...extra });
 const inkMat = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide });
@@ -25,6 +72,8 @@ export function mesh(parent, geo, color, pos = [0, 0, 0], o = .045, mat) {
   const m = new THREE.Mesh(geo, mat || toon(color)); m.position.set(...pos); m.castShadow = m.receiveShadow = true; parent.add(m);
   if (o) ink(m, o); return m;
 }
+/** the same box, its sides drawn as masonry: kind = 'stone' | 'brick' | 'earth' | 'planks' */
+export const masonBox = (p, w, h, d, color, pos, o, kind = 'stone') => { const m = box(p, w, h, d, color, pos, o); m.material = toon(color, { mason: kind }); return m; };
 export const box = (p, w, h, d, color, pos, o) => mesh(p, new THREE.BoxGeometry(w, h, d), color, pos, o);
 export const cyl = (p, a, b, h, color, pos, o, n = 16) => mesh(p, new THREE.CylinderGeometry(a, b, h, n), color, pos, o);
 export const ball = (p, r, color, pos, o, d = 1) => mesh(p, new THREE.IcosahedronGeometry(r, d), color, pos, o);
@@ -65,14 +114,14 @@ export function lights(scene, skyC, groundC, sunC, sunI, pos, hemiI = 1.3, area 
  * (−1 left … 1 right, set each frame), a soft shadow side, a rim of light on the lit edge, the set's colour tint. */
 export function charMaterial(tex) {
   return new THREE.ShaderMaterial({ transparent: false, side: THREE.DoubleSide,
-    uniforms: { map: { value: tex }, lx: { value: .6 }, shade: { value: .32 }, rim: { value: .55 }, bounce: { value: new THREE.Color(0, 0, 0) }, tint: { value: new THREE.Color(1, 1, 1) }, rimC: { value: new THREE.Color(1, .95, .85) }, px: { value: 1 / 768 } },
+    uniforms: { map: { value: tex }, lx: { value: .6 }, shade: { value: .42 }, rim: { value: .72 }, bounce: { value: new THREE.Color(0, 0, 0) }, tint: { value: new THREE.Color(1, 1, 1) }, rimC: { value: new THREE.Color(1, .95, .85) }, px: { value: 1 / 768 } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
     fragmentShader: `uniform sampler2D map; uniform float lx, shade, rim, px; uniform vec3 tint, rimC, bounce; varying vec2 vUv;
       void main(){ vec4 c=texture2D(map,vUv); if(c.a<.4) discard;
-        float side=clamp((vUv.x-.5)*-sign(lx)*2.6+.15,0.,1.); float sh=smoothstep(.2,.7,side)*shade*min(1.,abs(lx)*1.4);
+        float sl=lx<0.?-1.:1.; float side=clamp((vUv.x-.5)*-sl*2.6+.15,0.,1.); float sh=smoothstep(.2,.7,side)*shade*max(.55,min(1.,abs(lx)*1.4));   // always some form shading, even with the light behind the camera
         vec3 col=c.rgb*tint*(1.-sh); col+=c.rgb*bounce*pow(1.-clamp(vUv.y*1.6,0.,1.),2.);   // light bounced up from the floor
         float lum=dot(c.rgb,vec3(.3,.59,.11));
-        float an=texture2D(map,vUv+vec2(sign(lx)*px*14.,px*8.)).a; col+=rimC*rim*(1.-an)*step(.25,lum)*min(1.,abs(lx)*1.6);
+        float an=texture2D(map,vUv+vec2(sl*px*14.,px*8.)).a; col+=rimC*rim*(1.-an)*step(.25,lum)*max(.45,min(1.,abs(lx)*1.6));
         gl_FragColor=vec4(col,1.);
         #include <colorspace_fragment>
       }` });
@@ -86,7 +135,9 @@ export function sprite(scene, cw, ch, worldH, { ay = ch, pos = [0, 0, 0], face =
   m.position.set(...pos); scene.add(m); m.userData.map = tex;
   if (castShadow) { m.castShadow = true; m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: .5 }); }
   let blob = null;
-  if (shadow) { blob = new THREE.Mesh(new THREE.CircleGeometry(1, 24).rotateX(-Math.PI / 2), flat(0x140b06, { transparent: true, opacity: .32, depthWrite: false })); blob.scale.set(shadow, 1, shadow * .45); scene.add(blob); }
+  if (shadow) { blob = new THREE.Mesh(new THREE.CircleGeometry(1, 24).rotateX(-Math.PI / 2), flat(0x140b06, { transparent: true, opacity: .32, depthWrite: false })); blob.scale.set(shadow, 1, shadow * .45); scene.add(blob);
+    const touch = new THREE.Mesh(new THREE.CircleGeometry(1, 24).rotateX(-Math.PI / 2), flat(0x0c0604, { transparent: true, opacity: .38, depthWrite: false }));   // dark contact shadow right under the feet
+    touch.scale.set(.5, 1, .2); touch.position.y = .005; blob.add(touch); }
   const s = { mesh: m, face, draw(fn) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, cw, ch); g.save(); fn(g); g.restore(); tex.needsUpdate = true; },
     update(camera) { if (s.face) m.rotation.y = Math.atan2(camera.position.x - m.position.x, camera.position.z - m.position.z); if (blob) { blob.position.set(m.position.x, .02, m.position.z); blob.visible = m.visible; } } };
   return s;
