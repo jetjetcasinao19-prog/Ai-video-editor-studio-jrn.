@@ -226,7 +226,12 @@ Detailed 3D props are built in **Blender in the cloud** (GitHub Actions) and use
 `['model', [x, 0, z], { name: 'temple', scale: 1, rot: .5 }]` (`toon: false` keeps Blender's own materials,
 `ink: false` drops the outline, `spin: .3` turns it slowly). The engine loads every model listed in
 `origin3d/assets/models/index.json` before the sets are built and draws them with the same toon shading and ink.
-- **Ready now:** `temple` (Doric temple, ~10 × 15 m, 7.5 m tall), `amphora` (clay jar, 1 m).
+- **Ready now** (size at scale 1 → a good scale in a 9:16 set):
+  `temple` Doric temple 10 × 15 m · `amphora` clay jar 1 m · `trireme` war galley 16 m (.5 far) · `trojan_horse` on
+  wheels 7 m (.8) · `liberty` robed copper statue with torch on a pedestal 14 m (.5) · `terracotta` clay warrior 2 m (.9)
+  · `radarange` 1940s microwave 1.8 m · `bugle` 0.5 m (2) · `stone_bridge` Roman 3-arch bridge 12 m (.6) ·
+  `hoplite_shield` red round shield with a Λ 1 m.
+- An era `look` (sepia, etc.) tints models too: a green statue reads beige under sepia — drop or soften the look for that shot.
 - **Make a new one:** add a function to `animate/blender/props.py` (Blender primitives, metres, standing on z = 0 in
   Blender = y = 0 in the engine; plain colours — the engine redraws them) and add it to `PROPS`. Then run it in the
   cloud: Actions → Blender → Run workflow → script `props.py`, args `<name>`, save `yes` — or put `props.py` in

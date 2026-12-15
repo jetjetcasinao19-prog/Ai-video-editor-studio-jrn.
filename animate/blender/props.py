@@ -168,7 +168,7 @@ def hoplite_shield():
     """A round Greek shield standing up, 1 m across: bronze rim, red face, painted lambda."""
     cyl(.5, .08, (0, 0, .5), RED, 32).rotation_euler = (math.radians(90), 0, 0)
     bpy.ops.mesh.primitive_torus_add(major_radius=.5, minor_radius=.04, location=(0, 0, .5), rotation=(math.radians(90), 0, 0), major_segments=32); bpy.context.object.data.materials.append(mat(BRONZE))
-    for a in (25, -25): cube((.07, .03, .55), (math.sin(math.radians(a)) * .13, -.05, .48), BRONZE, (0, math.radians(a), 0))   # Λ
+    for a in (25, -25): cube((.07, .03, .55), (math.sin(math.radians(a)) * .13, -.05, .48), BRONZE, (0, -math.radians(a), 0))   # Λ (strokes meet at the top)
 
 PROPS = {'temple': temple, 'amphora': amphora, 'trireme': trireme, 'trojan_horse': trojan_horse, 'liberty': liberty,
          'terracotta': terracotta, 'radarange': radarange, 'bugle': bugle, 'stone_bridge': stone_bridge, 'hoplite_shield': hoplite_shield}
