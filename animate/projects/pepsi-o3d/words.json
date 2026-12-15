@@ -1,0 +1,561 @@
+{
+ "engine": "Kokoro sentence timings + voiced-segment spread",
+ "text": "Pepsi was actually named after a stomach ache. You see, in 1893 a pharmacist named Caleb Bradham mixed a new soda at his drugstore in North Carolina. Customers called it Brad's Drink. In 1898 he renamed it Pepsi-Cola, from dyspepsia, an old word for an upset stomach. He sold it as a digestion aid. It took off, in over 24 states. Then World War One ended, and sugar went from 3 cents a pound to 28. Bradham had bought a mountain of it at the top. In 1923, Pepsi went bankrupt and sold for 30,000 dollars. But the name survived, and became the biggest rival Coke ever had. Which is why",
+ "words": [
+  {
+   "w": "Pepsi",
+   "start": 0.017,
+   "end": 0.257
+  },
+  {
+   "w": "was",
+   "start": 0.257,
+   "end": 0.428
+  },
+  {
+   "w": "actually",
+   "start": 0.428,
+   "end": 0.77
+  },
+  {
+   "w": "named",
+   "start": 0.77,
+   "end": 1.01
+  },
+  {
+   "w": "after",
+   "start": 1.258,
+   "end": 1.498
+  },
+  {
+   "w": "a",
+   "start": 1.498,
+   "end": 1.601
+  },
+  {
+   "w": "stomach",
+   "start": 1.601,
+   "end": 1.909
+  },
+  {
+   "w": "ache.",
+   "start": 1.909,
+   "end": 2.092
+  },
+  {
+   "w": "You",
+   "start": 2.142,
+   "end": 2.39
+  },
+  {
+   "w": "see,",
+   "start": 2.592,
+   "end": 2.889
+  },
+  {
+   "w": "in",
+   "start": 2.889,
+   "end": 3.088
+  },
+  {
+   "w": "1893",
+   "start": 3.088,
+   "end": 3.385
+  },
+  {
+   "w": "a",
+   "start": 3.385,
+   "end": 3.534
+  },
+  {
+   "w": "pharmacist",
+   "start": 3.534,
+   "end": 4.129
+  },
+  {
+   "w": "named",
+   "start": 4.408,
+   "end": 4.756
+  },
+  {
+   "w": "Caleb",
+   "start": 4.756,
+   "end": 5.102
+  },
+  {
+   "w": "Bradham",
+   "start": 5.102,
+   "end": 5.549
+  },
+  {
+   "w": "mixed",
+   "start": 5.549,
+   "end": 5.896
+  },
+  {
+   "w": "a",
+   "start": 5.896,
+   "end": 6.045
+  },
+  {
+   "w": "new",
+   "start": 6.158,
+   "end": 6.407
+  },
+  {
+   "w": "soda",
+   "start": 6.407,
+   "end": 6.704
+  },
+  {
+   "w": "at",
+   "start": 6.704,
+   "end": 6.902
+  },
+  {
+   "w": "his",
+   "start": 6.902,
+   "end": 7.15
+  },
+  {
+   "w": "drugstore",
+   "start": 7.15,
+   "end": 7.696
+  },
+  {
+   "w": "in",
+   "start": 7.696,
+   "end": 7.894
+  },
+  {
+   "w": "North",
+   "start": 7.894,
+   "end": 8.241
+  },
+  {
+   "w": "Carolina.",
+   "start": 8.241,
+   "end": 8.7
+  },
+  {
+   "w": "Customers",
+   "start": 8.749,
+   "end": 9.118
+  },
+  {
+   "w": "called",
+   "start": 9.118,
+   "end": 9.387
+  },
+  {
+   "w": "it",
+   "start": 9.387,
+   "end": 9.521
+  },
+  {
+   "w": "Brad's",
+   "start": 9.521,
+   "end": 9.789
+  },
+  {
+   "w": "Drink.",
+   "start": 9.789,
+   "end": 10.058
+  },
+  {
+   "w": "In",
+   "start": 10.181,
+   "end": 10.375
+  },
+  {
+   "w": "1898",
+   "start": 10.375,
+   "end": 10.666
+  },
+  {
+   "w": "he",
+   "start": 10.666,
+   "end": 10.86
+  },
+  {
+   "w": "renamed",
+   "start": 10.86,
+   "end": 11.297
+  },
+  {
+   "w": "it",
+   "start": 11.297,
+   "end": 11.49
+  },
+  {
+   "w": "Pepsi-Cola,",
+   "start": 12.348,
+   "end": 12.978
+  },
+  {
+   "w": "from",
+   "start": 13.131,
+   "end": 13.422
+  },
+  {
+   "w": "dyspepsia,",
+   "start": 13.931,
+   "end": 14.513
+  },
+  {
+   "w": "an",
+   "start": 14.513,
+   "end": 14.707
+  },
+  {
+   "w": "old",
+   "start": 14.707,
+   "end": 14.949
+  },
+  {
+   "w": "word",
+   "start": 14.949,
+   "end": 15.24
+  },
+  {
+   "w": "for",
+   "start": 15.24,
+   "end": 15.482
+  },
+  {
+   "w": "an",
+   "start": 15.482,
+   "end": 15.667
+  },
+  {
+   "w": "upset",
+   "start": 15.667,
+   "end": 15.907
+  },
+  {
+   "w": "stomach.",
+   "start": 15.907,
+   "end": 16.384
+  },
+  {
+   "w": "He",
+   "start": 15.716,
+   "end": 15.857
+  },
+  {
+   "w": "sold",
+   "start": 15.857,
+   "end": 16.069
+  },
+  {
+   "w": "it",
+   "start": 16.274,
+   "end": 16.416
+  },
+  {
+   "w": "as",
+   "start": 16.416,
+   "end": 16.557
+  },
+  {
+   "w": "a",
+   "start": 16.557,
+   "end": 16.662
+  },
+  {
+   "w": "digestion",
+   "start": 16.662,
+   "end": 17.051
+  },
+  {
+   "w": "aid.",
+   "start": 17.051,
+   "end": 17.263
+  },
+  {
+   "w": "It",
+   "start": 17.408,
+   "end": 17.563
+  },
+  {
+   "w": "took",
+   "start": 17.563,
+   "end": 17.795
+  },
+  {
+   "w": "off,",
+   "start": 17.992,
+   "end": 18.223
+  },
+  {
+   "w": "in",
+   "start": 18.223,
+   "end": 18.378
+  },
+  {
+   "w": "over",
+   "start": 18.378,
+   "end": 18.611
+  },
+  {
+   "w": "24",
+   "start": 18.611,
+   "end": 18.765
+  },
+  {
+   "w": "states.",
+   "start": 19.05,
+   "end": 19.323
+  },
+  {
+   "w": "Then",
+   "start": 19.231,
+   "end": 19.445
+  },
+  {
+   "w": "World",
+   "start": 19.445,
+   "end": 19.694
+  },
+  {
+   "w": "War",
+   "start": 19.694,
+   "end": 19.872
+  },
+  {
+   "w": "One",
+   "start": 20.097,
+   "end": 20.276
+  },
+  {
+   "w": "ended,",
+   "start": 20.506,
+   "end": 20.791
+  },
+  {
+   "w": "and",
+   "start": 20.791,
+   "end": 20.969
+  },
+  {
+   "w": "sugar",
+   "start": 20.969,
+   "end": 21.218
+  },
+  {
+   "w": "went",
+   "start": 21.218,
+   "end": 21.432
+  },
+  {
+   "w": "from",
+   "start": 21.432,
+   "end": 21.646
+  },
+  {
+   "w": "3",
+   "start": 21.646,
+   "end": 21.752
+  },
+  {
+   "w": "cents",
+   "start": 21.752,
+   "end": 22.002
+  },
+  {
+   "w": "a",
+   "start": 22.002,
+   "end": 22.109
+  },
+  {
+   "w": "pound",
+   "start": 22.109,
+   "end": 22.358
+  },
+  {
+   "w": "to",
+   "start": 22.358,
+   "end": 22.501
+  },
+  {
+   "w": "28.",
+   "start": 22.501,
+   "end": 22.541
+  },
+  {
+   "w": "Bradham",
+   "start": 22.576,
+   "end": 22.811
+  },
+  {
+   "w": "had",
+   "start": 22.811,
+   "end": 22.942
+  },
+  {
+   "w": "bought",
+   "start": 22.942,
+   "end": 23.151
+  },
+  {
+   "w": "a",
+   "start": 23.151,
+   "end": 23.229
+  },
+  {
+   "w": "mountain",
+   "start": 23.229,
+   "end": 23.491
+  },
+  {
+   "w": "of",
+   "start": 23.491,
+   "end": 23.595
+  },
+  {
+   "w": "it",
+   "start": 23.595,
+   "end": 23.7
+  },
+  {
+   "w": "at",
+   "start": 23.7,
+   "end": 23.804
+  },
+  {
+   "w": "the",
+   "start": 23.804,
+   "end": 23.935
+  },
+  {
+   "w": "top.",
+   "start": 23.935,
+   "end": 24.092
+  },
+  {
+   "w": "In",
+   "start": 24.329,
+   "end": 24.534
+  },
+  {
+   "w": "1923,",
+   "start": 24.534,
+   "end": 24.893
+  },
+  {
+   "w": "Pepsi",
+   "start": 24.893,
+   "end": 25.252
+  },
+  {
+   "w": "went",
+   "start": 25.554,
+   "end": 25.862
+  },
+  {
+   "w": "bankrupt",
+   "start": 25.862,
+   "end": 26.374
+  },
+  {
+   "w": "and",
+   "start": 26.471,
+   "end": 26.727
+  },
+  {
+   "w": "sold",
+   "start": 26.727,
+   "end": 27.035
+  },
+  {
+   "w": "for",
+   "start": 27.035,
+   "end": 27.291
+  },
+  {
+   "w": "30,000",
+   "start": 27.291,
+   "end": 27.701
+  },
+  {
+   "w": "dollars.",
+   "start": 28.137,
+   "end": 28.6
+  },
+  {
+   "w": "But",
+   "start": 28.299,
+   "end": 28.47
+  },
+  {
+   "w": "the",
+   "start": 28.47,
+   "end": 28.641
+  },
+  {
+   "w": "name",
+   "start": 28.641,
+   "end": 28.846
+  },
+  {
+   "w": "survived,",
+   "start": 29.332,
+   "end": 29.708
+  },
+  {
+   "w": "and",
+   "start": 29.708,
+   "end": 29.879
+  },
+  {
+   "w": "became",
+   "start": 29.879,
+   "end": 30.152
+  },
+  {
+   "w": "the",
+   "start": 30.152,
+   "end": 30.323
+  },
+  {
+   "w": "biggest",
+   "start": 30.323,
+   "end": 30.631
+  },
+  {
+   "w": "rival",
+   "start": 30.631,
+   "end": 30.87
+  },
+  {
+   "w": "Coke",
+   "start": 30.87,
+   "end": 31.075
+  },
+  {
+   "w": "ever",
+   "start": 31.075,
+   "end": 31.28
+  },
+  {
+   "w": "had.",
+   "start": 31.28,
+   "end": 31.32
+  },
+  {
+   "w": "Which",
+   "start": 31.377,
+   "end": 31.639
+  },
+  {
+   "w": "is",
+   "start": 31.639,
+   "end": 31.789
+  },
+  {
+   "w": "why",
+   "start": 31.789,
+   "end": 31.977
+  }
+ ]
+}

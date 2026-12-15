@@ -1,0 +1,626 @@
+{
+ "engine": "Kokoro sentence timings + voiced-segment spread",
+ "text": "Adidas and Puma? Two brothers who never made up. You see, in the 1920s Adi and Rudi Dassler made sports shoes together, in their mother's laundry room in Germany. In 1936, Jesse Owens won 4 Olympic gold medals in their shoes. Then the war came. The story goes, during an air raid, Adi cursed the enemy planes, and Rudi thought he meant him. In 1948 they split the company in two. Adi kept the factory and named it Adidas, Adi plus Dassler. Rudi crossed the river and started Ruda. Then he renamed it Puma. The whole town picked a side. People checked your shoes before they talked to you. Herzogenaurach got a nickname, the town of bent necks. So pick your sneakers carefully. Because",
+ "words": [
+  {
+   "w": "Adidas",
+   "start": 0.017,
+   "end": 0.343
+  },
+  {
+   "w": "and",
+   "start": 0.343,
+   "end": 0.548
+  },
+  {
+   "w": "Puma?",
+   "start": 0.548,
+   "end": 0.833
+  },
+  {
+   "w": "Two",
+   "start": 0.975,
+   "end": 1.132
+  },
+  {
+   "w": "brothers",
+   "start": 1.132,
+   "end": 1.448
+  },
+  {
+   "w": "who",
+   "start": 1.448,
+   "end": 1.607
+  },
+  {
+   "w": "never",
+   "start": 1.607,
+   "end": 1.828
+  },
+  {
+   "w": "made",
+   "start": 1.828,
+   "end": 2.018
+  },
+  {
+   "w": "up.",
+   "start": 2.018,
+   "end": 2.175
+  },
+  {
+   "w": "You",
+   "start": 2.312,
+   "end": 2.523
+  },
+  {
+   "w": "see,",
+   "start": 2.796,
+   "end": 3.048
+  },
+  {
+   "w": "in",
+   "start": 3.048,
+   "end": 3.215
+  },
+  {
+   "w": "the",
+   "start": 3.215,
+   "end": 3.425
+  },
+  {
+   "w": "1920s",
+   "start": 3.425,
+   "end": 3.718
+  },
+  {
+   "w": "Adi",
+   "start": 3.718,
+   "end": 3.927
+  },
+  {
+   "w": "and",
+   "start": 3.927,
+   "end": 4.138
+  },
+  {
+   "w": "Rudi",
+   "start": 4.462,
+   "end": 4.714
+  },
+  {
+   "w": "Dassler",
+   "start": 4.714,
+   "end": 5.092
+  },
+  {
+   "w": "made",
+   "start": 5.092,
+   "end": 5.343
+  },
+  {
+   "w": "sports",
+   "start": 5.343,
+   "end": 5.678
+  },
+  {
+   "w": "shoes",
+   "start": 5.678,
+   "end": 5.972
+  },
+  {
+   "w": "together,",
+   "start": 6.521,
+   "end": 6.983
+  },
+  {
+   "w": "in",
+   "start": 6.983,
+   "end": 7.15
+  },
+  {
+   "w": "their",
+   "start": 7.15,
+   "end": 7.443
+  },
+  {
+   "w": "mother's",
+   "start": 7.443,
+   "end": 7.862
+  },
+  {
+   "w": "laundry",
+   "start": 7.862,
+   "end": 8.24
+  },
+  {
+   "w": "room",
+   "start": 8.24,
+   "end": 8.375
+  },
+  {
+   "w": "in",
+   "start": 8.375,
+   "end": 8.534
+  },
+  {
+   "w": "Germany.",
+   "start": 8.534,
+   "end": 8.953
+  },
+  {
+   "w": "In",
+   "start": 8.428,
+   "end": 8.619
+  },
+  {
+   "w": "1936,",
+   "start": 8.619,
+   "end": 8.954
+  },
+  {
+   "w": "Jesse",
+   "start": 9.044,
+   "end": 9.379
+  },
+  {
+   "w": "Owens",
+   "start": 9.711,
+   "end": 10.046
+  },
+  {
+   "w": "won",
+   "start": 10.046,
+   "end": 10.285
+  },
+  {
+   "w": "4",
+   "start": 10.285,
+   "end": 10.429
+  },
+  {
+   "w": "Olympic",
+   "start": 10.429,
+   "end": 10.86
+  },
+  {
+   "w": "gold",
+   "start": 10.86,
+   "end": 11.148
+  },
+  {
+   "w": "medals",
+   "start": 11.378,
+   "end": 11.76
+  },
+  {
+   "w": "in",
+   "start": 11.76,
+   "end": 11.952
+  },
+  {
+   "w": "their",
+   "start": 11.952,
+   "end": 12.288
+  },
+  {
+   "w": "shoes.",
+   "start": 12.511,
+   "end": 12.852
+  },
+  {
+   "w": "Then",
+   "start": 12.654,
+   "end": 12.847
+  },
+  {
+   "w": "the",
+   "start": 12.847,
+   "end": 13.008
+  },
+  {
+   "w": "war",
+   "start": 13.008,
+   "end": 13.17
+  },
+  {
+   "w": "came.",
+   "start": 13.17,
+   "end": 13.396
+  },
+  {
+   "w": "The",
+   "start": 13.589,
+   "end": 13.754
+  },
+  {
+   "w": "story",
+   "start": 13.754,
+   "end": 13.987
+  },
+  {
+   "w": "goes,",
+   "start": 13.987,
+   "end": 14.218
+  },
+  {
+   "w": "during",
+   "start": 14.514,
+   "end": 14.779
+  },
+  {
+   "w": "an",
+   "start": 14.779,
+   "end": 14.912
+  },
+  {
+   "w": "air",
+   "start": 14.912,
+   "end": 15.077
+  },
+  {
+   "w": "raid,",
+   "start": 15.414,
+   "end": 15.646
+  },
+  {
+   "w": "Adi",
+   "start": 15.646,
+   "end": 15.812
+  },
+  {
+   "w": "cursed",
+   "start": 15.812,
+   "end": 16.076
+  },
+  {
+   "w": "the",
+   "start": 16.076,
+   "end": 16.242
+  },
+  {
+   "w": "enemy",
+   "start": 16.242,
+   "end": 16.473
+  },
+  {
+   "w": "planes,",
+   "start": 16.473,
+   "end": 16.772
+  },
+  {
+   "w": "and",
+   "start": 16.772,
+   "end": 16.937
+  },
+  {
+   "w": "Rudi",
+   "start": 16.937,
+   "end": 17.136
+  },
+  {
+   "w": "thought",
+   "start": 17.136,
+   "end": 17.434
+  },
+  {
+   "w": "he",
+   "start": 17.434,
+   "end": 17.567
+  },
+  {
+   "w": "meant",
+   "start": 17.567,
+   "end": 17.767
+  },
+  {
+   "w": "him.",
+   "start": 17.767,
+   "end": 17.905
+  },
+  {
+   "w": "In",
+   "start": 17.817,
+   "end": 18.003
+  },
+  {
+   "w": "1948",
+   "start": 18.003,
+   "end": 18.283
+  },
+  {
+   "w": "they",
+   "start": 18.283,
+   "end": 18.562
+  },
+  {
+   "w": "split",
+   "start": 18.992,
+   "end": 19.318
+  },
+  {
+   "w": "the",
+   "start": 19.318,
+   "end": 19.551
+  },
+  {
+   "w": "company",
+   "start": 19.551,
+   "end": 19.971
+  },
+  {
+   "w": "in",
+   "start": 19.971,
+   "end": 20.157
+  },
+  {
+   "w": "two.",
+   "start": 20.157,
+   "end": 20.262
+  },
+  {
+   "w": "Adi",
+   "start": 20.258,
+   "end": 20.43
+  },
+  {
+   "w": "kept",
+   "start": 20.617,
+   "end": 20.822
+  },
+  {
+   "w": "the",
+   "start": 20.822,
+   "end": 20.993
+  },
+  {
+   "w": "factory",
+   "start": 20.993,
+   "end": 21.302
+  },
+  {
+   "w": "and",
+   "start": 21.302,
+   "end": 21.473
+  },
+  {
+   "w": "named",
+   "start": 21.473,
+   "end": 21.713
+  },
+  {
+   "w": "it",
+   "start": 21.713,
+   "end": 21.851
+  },
+  {
+   "w": "Adidas,",
+   "start": 22.067,
+   "end": 22.375
+  },
+  {
+   "w": "Adi",
+   "start": 22.375,
+   "end": 22.547
+  },
+  {
+   "w": "plus",
+   "start": 22.547,
+   "end": 22.752
+  },
+  {
+   "w": "Dassler.",
+   "start": 22.752,
+   "end": 22.953
+  },
+  {
+   "w": "Rudi",
+   "start": 22.997,
+   "end": 23.189
+  },
+  {
+   "w": "crossed",
+   "start": 23.189,
+   "end": 23.477
+  },
+  {
+   "w": "the",
+   "start": 23.477,
+   "end": 23.636
+  },
+  {
+   "w": "river",
+   "start": 23.964,
+   "end": 24.187
+  },
+  {
+   "w": "and",
+   "start": 24.187,
+   "end": 24.347
+  },
+  {
+   "w": "started",
+   "start": 24.347,
+   "end": 24.635
+  },
+  {
+   "w": "Ruda.",
+   "start": 24.635,
+   "end": 24.725
+  },
+  {
+   "w": "Then",
+   "start": 24.772,
+   "end": 24.959
+  },
+  {
+   "w": "he",
+   "start": 24.959,
+   "end": 25.083
+  },
+  {
+   "w": "renamed",
+   "start": 25.083,
+   "end": 25.363
+  },
+  {
+   "w": "it",
+   "start": 25.456,
+   "end": 25.58
+  },
+  {
+   "w": "Puma.",
+   "start": 25.58,
+   "end": 25.797
+  },
+  {
+   "w": "The",
+   "start": 25.889,
+   "end": 26.047
+  },
+  {
+   "w": "whole",
+   "start": 26.047,
+   "end": 26.269
+  },
+  {
+   "w": "town",
+   "start": 26.269,
+   "end": 26.46
+  },
+  {
+   "w": "picked",
+   "start": 26.46,
+   "end": 26.713
+  },
+  {
+   "w": "a",
+   "start": 26.713,
+   "end": 26.808
+  },
+  {
+   "w": "side.",
+   "start": 26.808,
+   "end": 27.031
+  },
+  {
+   "w": "People",
+   "start": 27.218,
+   "end": 27.439
+  },
+  {
+   "w": "checked",
+   "start": 27.727,
+   "end": 27.975
+  },
+  {
+   "w": "your",
+   "start": 27.975,
+   "end": 28.14
+  },
+  {
+   "w": "shoes",
+   "start": 28.14,
+   "end": 28.332
+  },
+  {
+   "w": "before",
+   "start": 28.332,
+   "end": 28.553
+  },
+  {
+   "w": "they",
+   "start": 28.553,
+   "end": 28.718
+  },
+  {
+   "w": "talked",
+   "start": 28.893,
+   "end": 29.114
+  },
+  {
+   "w": "to",
+   "start": 29.114,
+   "end": 29.208
+  },
+  {
+   "w": "you.",
+   "start": 29.208,
+   "end": 29.306
+  },
+  {
+   "w": "Herzogenaurach",
+   "start": 29.271,
+   "end": 29.807
+  },
+  {
+   "w": "got",
+   "start": 29.807,
+   "end": 29.974
+  },
+  {
+   "w": "a",
+   "start": 29.974,
+   "end": 30.074
+  },
+  {
+   "w": "nickname,",
+   "start": 30.737,
+   "end": 31.106
+  },
+  {
+   "w": "the",
+   "start": 31.106,
+   "end": 31.273
+  },
+  {
+   "w": "town",
+   "start": 31.273,
+   "end": 31.474
+  },
+  {
+   "w": "of",
+   "start": 31.671,
+   "end": 31.805
+  },
+  {
+   "w": "bent",
+   "start": 31.805,
+   "end": 31.931
+  },
+  {
+   "w": "necks.",
+   "start": 31.931,
+   "end": 32.198
+  },
+  {
+   "w": "So",
+   "start": 31.896,
+   "end": 32.022
+  },
+  {
+   "w": "pick",
+   "start": 32.022,
+   "end": 32.213
+  },
+  {
+   "w": "your",
+   "start": 32.213,
+   "end": 32.404
+  },
+  {
+   "w": "sneakers",
+   "start": 32.404,
+   "end": 32.722
+  },
+  {
+   "w": "carefully.",
+   "start": 32.722,
+   "end": 33.104
+  },
+  {
+   "w": "Because",
+   "start": 33.232,
+   "end": 33.623
+  }
+ ]
+}

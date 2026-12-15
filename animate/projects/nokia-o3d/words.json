@@ -1,0 +1,611 @@
+{
+ "engine": "Kokoro sentence timings + voiced-segment spread",
+ "text": "Rubber boots? Toilet paper? That was Nokia. You see, in 1865 a mining engineer named Fredrik Idestam built a paper mill on a river in Finland. Three years later he built a second mill, next to a little town called Nokia. The town gave the company its name. Then Nokia teamed up with a rubber factory and a cable factory. Boots, tires, cables, toilet paper, even gas masks for the army. But here's the turn. Cables carry calls. So Nokia started making radios, then phones. In the 1990s, it sold off almost everything else and bet it all on mobile phones. By 2000, about 1 in 3 phones on Earth was a Nokia. So the phone that never broke started with",
+ "words": [
+  {
+   "w": "Rubber",
+   "start": 0.025,
+   "end": 0.35
+  },
+  {
+   "w": "boots?",
+   "start": 0.35,
+   "end": 0.675
+  },
+  {
+   "w": "Toilet",
+   "start": 0.791,
+   "end": 1.132
+  },
+  {
+   "w": "paper?",
+   "start": 1.132,
+   "end": 1.474
+  },
+  {
+   "w": "That",
+   "start": 1.579,
+   "end": 1.808
+  },
+  {
+   "w": "was",
+   "start": 1.808,
+   "end": 1.999
+  },
+  {
+   "w": "Nokia.",
+   "start": 1.999,
+   "end": 2.304
+  },
+  {
+   "w": "You",
+   "start": 2.449,
+   "end": 2.691
+  },
+  {
+   "w": "see,",
+   "start": 2.908,
+   "end": 3.198
+  },
+  {
+   "w": "in",
+   "start": 3.198,
+   "end": 3.391
+  },
+  {
+   "w": "1865",
+   "start": 3.391,
+   "end": 3.681
+  },
+  {
+   "w": "a",
+   "start": 3.681,
+   "end": 3.827
+  },
+  {
+   "w": "mining",
+   "start": 3.827,
+   "end": 4.213
+  },
+  {
+   "w": "engineer",
+   "start": 4.766,
+   "end": 5.249
+  },
+  {
+   "w": "named",
+   "start": 5.249,
+   "end": 5.588
+  },
+  {
+   "w": "Fredrik",
+   "start": 5.588,
+   "end": 6.023
+  },
+  {
+   "w": "Idestam",
+   "start": 6.023,
+   "end": 6.458
+  },
+  {
+   "w": "built",
+   "start": 6.458,
+   "end": 6.797
+  },
+  {
+   "w": "a",
+   "start": 6.916,
+   "end": 7.061
+  },
+  {
+   "w": "paper",
+   "start": 7.061,
+   "end": 7.399
+  },
+  {
+   "w": "mill",
+   "start": 7.399,
+   "end": 7.689
+  },
+  {
+   "w": "on",
+   "start": 7.689,
+   "end": 7.883
+  },
+  {
+   "w": "a",
+   "start": 7.883,
+   "end": 8.028
+  },
+  {
+   "w": "river",
+   "start": 8.028,
+   "end": 8.367
+  },
+  {
+   "w": "in",
+   "start": 8.367,
+   "end": 8.56
+  },
+  {
+   "w": "Finland.",
+   "start": 8.56,
+   "end": 8.944
+  },
+  {
+   "w": "Three",
+   "start": 8.855,
+   "end": 9.087
+  },
+  {
+   "w": "years",
+   "start": 9.087,
+   "end": 9.318
+  },
+  {
+   "w": "later",
+   "start": 9.318,
+   "end": 9.549
+  },
+  {
+   "w": "he",
+   "start": 9.549,
+   "end": 9.682
+  },
+  {
+   "w": "built",
+   "start": 9.888,
+   "end": 10.12
+  },
+  {
+   "w": "a",
+   "start": 10.12,
+   "end": 10.219
+  },
+  {
+   "w": "second",
+   "start": 10.219,
+   "end": 10.483
+  },
+  {
+   "w": "mill,",
+   "start": 10.597,
+   "end": 10.828
+  },
+  {
+   "w": "next",
+   "start": 10.828,
+   "end": 11.027
+  },
+  {
+   "w": "to",
+   "start": 11.027,
+   "end": 11.159
+  },
+  {
+   "w": "a",
+   "start": 11.159,
+   "end": 11.258
+  },
+  {
+   "w": "little",
+   "start": 11.258,
+   "end": 11.523
+  },
+  {
+   "w": "town",
+   "start": 11.523,
+   "end": 11.721
+  },
+  {
+   "w": "called",
+   "start": 11.721,
+   "end": 11.985
+  },
+  {
+   "w": "Nokia.",
+   "start": 11.985,
+   "end": 12.175
+  },
+  {
+   "w": "The",
+   "start": 12.233,
+   "end": 12.405
+  },
+  {
+   "w": "town",
+   "start": 12.405,
+   "end": 12.613
+  },
+  {
+   "w": "gave",
+   "start": 12.613,
+   "end": 12.819
+  },
+  {
+   "w": "the",
+   "start": 12.819,
+   "end": 12.992
+  },
+  {
+   "w": "company",
+   "start": 12.992,
+   "end": 13.303
+  },
+  {
+   "w": "its",
+   "start": 13.303,
+   "end": 13.475
+  },
+  {
+   "w": "name.",
+   "start": 13.475,
+   "end": 13.716
+  },
+  {
+   "w": "Then",
+   "start": 13.864,
+   "end": 14.07
+  },
+  {
+   "w": "Nokia",
+   "start": 14.07,
+   "end": 14.309
+  },
+  {
+   "w": "teamed",
+   "start": 14.309,
+   "end": 14.583
+  },
+  {
+   "w": "up",
+   "start": 14.583,
+   "end": 14.72
+  },
+  {
+   "w": "with",
+   "start": 14.72,
+   "end": 14.925
+  },
+  {
+   "w": "a",
+   "start": 14.925,
+   "end": 15.028
+  },
+  {
+   "w": "rubber",
+   "start": 15.028,
+   "end": 15.302
+  },
+  {
+   "w": "factory",
+   "start": 15.302,
+   "end": 15.609
+  },
+  {
+   "w": "and",
+   "start": 15.756,
+   "end": 15.928
+  },
+  {
+   "w": "a",
+   "start": 15.928,
+   "end": 16.03
+  },
+  {
+   "w": "cable",
+   "start": 16.03,
+   "end": 16.269
+  },
+  {
+   "w": "factory.",
+   "start": 16.269,
+   "end": 16.612
+  },
+  {
+   "w": "Boots,",
+   "start": 16.737,
+   "end": 17.057
+  },
+  {
+   "w": "tires,",
+   "start": 17.057,
+   "end": 17.379
+  },
+  {
+   "w": "cables,",
+   "start": 17.595,
+   "end": 17.956
+  },
+  {
+   "w": "toilet",
+   "start": 17.956,
+   "end": 18.277
+  },
+  {
+   "w": "paper,",
+   "start": 18.277,
+   "end": 18.598
+  },
+  {
+   "w": "even",
+   "start": 18.762,
+   "end": 19.002
+  },
+  {
+   "w": "gas",
+   "start": 19.002,
+   "end": 19.203
+  },
+  {
+   "w": "masks",
+   "start": 19.203,
+   "end": 19.484
+  },
+  {
+   "w": "for",
+   "start": 19.484,
+   "end": 19.685
+  },
+  {
+   "w": "the",
+   "start": 19.685,
+   "end": 19.885
+  },
+  {
+   "w": "army.",
+   "start": 19.885,
+   "end": 20.142
+  },
+  {
+   "w": "But",
+   "start": 20.199,
+   "end": 20.364
+  },
+  {
+   "w": "here's",
+   "start": 20.364,
+   "end": 20.627
+  },
+  {
+   "w": "the",
+   "start": 20.627,
+   "end": 20.792
+  },
+  {
+   "w": "turn.",
+   "start": 20.792,
+   "end": 21.024
+  },
+  {
+   "w": "Cables",
+   "start": 21.134,
+   "end": 21.471
+  },
+  {
+   "w": "carry",
+   "start": 21.471,
+   "end": 21.765
+  },
+  {
+   "w": "calls.",
+   "start": 21.765,
+   "end": 22.101
+  },
+  {
+   "w": "So",
+   "start": 22.216,
+   "end": 22.374
+  },
+  {
+   "w": "Nokia",
+   "start": 22.374,
+   "end": 22.652
+  },
+  {
+   "w": "started",
+   "start": 22.652,
+   "end": 23.007
+  },
+  {
+   "w": "making",
+   "start": 23.007,
+   "end": 23.324
+  },
+  {
+   "w": "radios,",
+   "start": 23.324,
+   "end": 23.681
+  },
+  {
+   "w": "then",
+   "start": 23.891,
+   "end": 24.128
+  },
+  {
+   "w": "phones.",
+   "start": 24.457,
+   "end": 24.764
+  },
+  {
+   "w": "In",
+   "start": 24.622,
+   "end": 24.787
+  },
+  {
+   "w": "the",
+   "start": 24.787,
+   "end": 24.995
+  },
+  {
+   "w": "1990s,",
+   "start": 24.995,
+   "end": 25.327
+  },
+  {
+   "w": "it",
+   "start": 25.327,
+   "end": 25.493
+  },
+  {
+   "w": "sold",
+   "start": 25.997,
+   "end": 26.246
+  },
+  {
+   "w": "off",
+   "start": 26.246,
+   "end": 26.453
+  },
+  {
+   "w": "almost",
+   "start": 26.453,
+   "end": 26.785
+  },
+  {
+   "w": "everything",
+   "start": 26.997,
+   "end": 27.495
+  },
+  {
+   "w": "else",
+   "start": 27.495,
+   "end": 27.743
+  },
+  {
+   "w": "and",
+   "start": 28.005,
+   "end": 28.212
+  },
+  {
+   "w": "bet",
+   "start": 28.212,
+   "end": 28.42
+  },
+  {
+   "w": "it",
+   "start": 28.42,
+   "end": 28.586
+  },
+  {
+   "w": "all",
+   "start": 28.586,
+   "end": 28.793
+  },
+  {
+   "w": "on",
+   "start": 28.793,
+   "end": 28.959
+  },
+  {
+   "w": "mobile",
+   "start": 29.155,
+   "end": 29.445
+  },
+  {
+   "w": "phones.",
+   "start": 29.445,
+   "end": 29.819
+  },
+  {
+   "w": "By",
+   "start": 29.32,
+   "end": 29.494
+  },
+  {
+   "w": "2000,",
+   "start": 29.494,
+   "end": 29.798
+  },
+  {
+   "w": "about",
+   "start": 30.178,
+   "end": 30.483
+  },
+  {
+   "w": "1",
+   "start": 30.483,
+   "end": 30.613
+  },
+  {
+   "w": "in",
+   "start": 30.613,
+   "end": 30.788
+  },
+  {
+   "w": "3",
+   "start": 30.788,
+   "end": 30.918
+  },
+  {
+   "w": "phones",
+   "start": 30.918,
+   "end": 31.267
+  },
+  {
+   "w": "on",
+   "start": 31.267,
+   "end": 31.44
+  },
+  {
+   "w": "Earth",
+   "start": 31.44,
+   "end": 31.745
+  },
+  {
+   "w": "was",
+   "start": 31.745,
+   "end": 31.963
+  },
+  {
+   "w": "a",
+   "start": 31.963,
+   "end": 32.093
+  },
+  {
+   "w": "Nokia.",
+   "start": 32.093,
+   "end": 32.342
+  },
+  {
+   "w": "So",
+   "start": 32.356,
+   "end": 32.487
+  },
+  {
+   "w": "the",
+   "start": 32.487,
+   "end": 32.65
+  },
+  {
+   "w": "phone",
+   "start": 32.65,
+   "end": 32.878
+  },
+  {
+   "w": "that",
+   "start": 32.878,
+   "end": 33.074
+  },
+  {
+   "w": "never",
+   "start": 33.074,
+   "end": 33.303
+  },
+  {
+   "w": "broke",
+   "start": 33.303,
+   "end": 33.532
+  },
+  {
+   "w": "started",
+   "start": 33.532,
+   "end": 33.826
+  },
+  {
+   "w": "with",
+   "start": 33.826,
+   "end": 34.023
+  }
+ ]
+}
