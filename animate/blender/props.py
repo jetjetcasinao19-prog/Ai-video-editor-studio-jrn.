@@ -116,7 +116,9 @@ def liberty():
     for k, (w, h) in enumerate([(5, 1.2), (3.6, 2.8), (4, .4)]): cube((w, w, h), (0, 0, [.6, 2.6, 4.2][k]), STONE)
     z = 4.4
     cyl(1.15, 4.8, (0, 0, z + 2.4), COPPER, 24, .55)                             # robe
-    for i in range(6): cube((.08, .1, 4.6), (math.cos(i) * .8, -1 + abs(math.sin(i)) * .1, z + 2.3), (.30, .52, .46))   # folds
+    for i in range(8):                                                          # robe folds lying on the cone's surface
+        g = 2 * math.pi * i / 8; tilt = math.atan2(1.15 - .55, 4.8)
+        cube((.07, .07, 4.7), (math.cos(g) * .87, math.sin(g) * .87, z + 2.4), (.30, .52, .46), (-math.sin(g) * tilt, math.cos(g) * tilt, 0))
     sphere(.55, (0, 0, z + 5.5), COPPER)                                         # head
     for i in range(7): a = math.radians(-60 + i * 20); cyl(.08, .7, (math.sin(a) * .55, -math.cos(a) * .3, z + 6.15), COPPER, 6, .01).rotation_euler = (math.radians(-25) * math.cos(a), math.radians(25) * math.sin(a), 0)   # crown
     rod((.6, 0, z + 4.4), (.9, 0, z + 7.3), .22, COPPER)                         # raised arm

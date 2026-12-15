@@ -30,25 +30,28 @@ function toonify(root: THREE.Object3D) {
   return root;
 }
 
-const Camera: React.FC = () => {
+// Frames any model from its size: a high, wide start that swings round and pushes in to eye level.
+const Camera: React.FC<{ size: number; cy: number }> = ({ size, cy }) => {
   const f = useCurrentFrame(); const { durationInFrames } = useVideoConfig(); const cam = useThree(s => s.camera);
   const t = interpolate(f, [0, durationInFrames - 1], [0, 1], { easing: Easing.inOut(Easing.cubic) });
-  const a = -0.9 + t * 1.5, r = interpolate(t, [0, 1], [70, 34]), y = interpolate(t, [0, 1], [34, 6]);
-  cam.position.set(Math.sin(a) * r, y, Math.cos(a) * r); cam.lookAt(0, 4, 0);
+  const a = -0.9 + t * 1.5, r = interpolate(t, [0, 1], [size * 2.6, size * 1.9]), y = interpolate(t, [0, 1], [size * 1.2, Math.max(cy * 1.2, size * .18)]);
+  cam.position.set(Math.sin(a) * r, y, Math.cos(a) * r); cam.lookAt(0, cy, 0);
   return null;
 };
 
-export const TempleShot: React.FC<{ model: string; title: string }> = ({ model, title }) => {
+export const TempleShot: React.FC<{ model: string; title: string; ground?: string; sky?: string }> = ({ model, title, ground = '#d8a860', sky = '#8ec9f0' }) => {
   const { width, height } = useVideoConfig(); const f = useCurrentFrame();
   const src = useModel(model); const obj = useMemo(() => (src ? toonify(src.clone(true)) : null), [src]);
+  const fit = useMemo(() => { if (!obj) return { size: 20, cy: 4 }; const b = new THREE.Box3().setFromObject(obj); const v = b.getSize(new THREE.Vector3());
+    obj.position.x -= (b.min.x + b.max.x) / 2; obj.position.z -= (b.min.z + b.max.z) / 2; return { size: Math.max(v.x, v.y, v.z), cy: v.y * .45 }; }, [obj]);
   const pop = interpolate(f, [10, 18], [0.6, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.back(2)) });
   return (
-    <AbsoluteFill style={{ background: 'linear-gradient(#8ec9f0, #f6e3b4)' }}>
+    <AbsoluteFill style={{ background: `linear-gradient(${sky}, #f6e3b4)` }}>
       <ThreeCanvas width={width} height={height} shadows camera={{ fov: 40, near: .1, far: 400 }}>
-        <Camera />
+        <Camera size={fit.size} cy={fit.cy} />
         <ambientLight intensity={1.1} />
-        <directionalLight position={[12, 20, 8]} intensity={2.2} castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-20} shadow-camera-right={20} shadow-camera-top={20} shadow-camera-bottom={-20} />
-        <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[200, 200]} /><meshToonMaterial color="#d8a860" /></mesh>
+        <directionalLight position={[12, 20, 8]} intensity={2.2} castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-30} shadow-camera-right={30} shadow-camera-top={30} shadow-camera-bottom={-30} />
+        <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[200, 200]} /><meshToonMaterial color={ground} /></mesh>
         {obj && <primitive object={obj} />}
       </ThreeCanvas>
       <AbsoluteFill style={{ justifyContent: 'flex-start', alignItems: 'center', paddingTop: 220 }}>
