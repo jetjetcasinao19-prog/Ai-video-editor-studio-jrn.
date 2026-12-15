@@ -1,4 +1,4 @@
 # Remotion compositions to render in the cloud when this file is pushed to main.
 # One per line: CompositionName  {"optional":"json props"}. Lines starting with # are skipped.
 # Results: GitHub → Actions → Remotion → the latest run → "remotion-output".
-TempleShot
+PropReveal {"model":"trireme","title":"WHY SHIPS HAD EYES","ground":"#3f7fa8"}

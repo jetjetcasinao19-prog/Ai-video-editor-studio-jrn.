@@ -414,6 +414,15 @@ older shorts still render; don't start new videos there.)
 - **Quality score**: every full render prints `QUALITY SCORE n/100` with its reasons and logs it in
   `content/quality-log.md`. Read the log's last rows before a new short; aim for A (90+), never deliver below B
   without telling the owner why. Blocked views and captions on faces are now found (and mostly fixed) automatically.
+- **Remotion hero shots** (STYLE.md → "Remotion hero shots"): `animate/remotion3d/` (Remotion + three.js + React Three
+  Fiber) renders a 3 s 3D reveal of any Blender prop with a title — composition `PropReveal`, props
+  `{"model":"trireme","title":"WHY SHIPS HAD EYES","ground":"#3f7fa8","sky":"#8ec9f0"}`; it frames the model from its
+  size. Use it for: long-form/compilation intros and chapter cards, community posts, Shorts thumbnail tests, and a
+  B-roll beat when a short needs a clean "here is the thing" moment. The 2.5D engine is still the short itself.
+  Render in the cloud (Actions → Remotion → Run workflow, or a line in `animate/remotion3d/queue.txt` pushed to main) —
+  the MP4 is the "remotion-output" download. In Claude's session: `npx remotion render src/index.ts PropReveal out/x.mp4
+  --props='{...}' --browser-executable=<Playwright chrome-headless-shell> --gl=swangle` (look at 2–3 stills first with
+  `npx remotion still … --frame=N --scale=.3`). Title text follows the channel's voice.md; never another channel's handle.
 - **Blender props** (STYLE.md → "Blender props"): detailed landmarks and objects (temple, amphora, and any new one
   written in `animate/blender/props.py`) are built by the Blender workflow in GitHub Actions, saved to
   `origin3d/assets/models/`, and used as `['model', pos, { name }]` with the engine's toon look. For a new short,
