@@ -14,3 +14,4 @@ animate/study/.cache/
 animate/build3d-cache/
 animate/projects/*/build3d/
 animate/.venv-blender/
+animate/blender/out/

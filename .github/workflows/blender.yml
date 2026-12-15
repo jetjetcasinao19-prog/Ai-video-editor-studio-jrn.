@@ -1,0 +1,61 @@
+# Blender in the cloud. GitHub installs Blender on a fresh Linux machine, runs one Blender script from the repo in the
+# background (no screen), and keeps what it writes to animate/blender/out/ as a download ("blender-output").
+#
+# From a phone: GitHub app or github.com → Actions → "Blender" → Run workflow → pick the script → Run.
+# When it finishes (a green tick), open the run and download "blender-output" at the bottom.
+#
+# Scripts live in animate/blender/. They render with Cycles on the CPU (these machines have no graphics card) and can
+# export .glb models that the 2.5D engine (animate/origin3d, three.js) loads.
+name: Blender
+
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: 'Blender script to run (in animate/blender/)'
+        required: true
+        default: 'test_scene.py'
+      args:
+        description: 'Extra arguments for the script (optional)'
+        required: false
+        default: ''
+  push:
+    branches: [main]
+    paths: ['animate/blender/queue.txt']   # add a script name to queue.txt and push: it runs by itself
+
+permissions:
+  contents: read
+
+jobs:
+  blender:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+
+      - name: Install Blender
+        run: |
+          sudo snap install blender --classic
+          blender --version | head -1
+
+      - name: Run the script
+        run: |
+          mkdir -p animate/blender/out
+          if [ "${{ github.event_name }}" = "push" ]; then
+            SCRIPTS=$(grep -v '^\s*#' animate/blender/queue.txt | sed '/^\s*$/d')
+          else
+            SCRIPTS="${{ github.event.inputs.script }}"
+          fi
+          for s in $SCRIPTS; do
+            echo "== $s"
+            blender -b --python-exit-code 1 -P "animate/blender/$s" -- ${{ github.event.inputs.args }}
+          done
+          ls -la animate/blender/out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-output
+          path: animate/blender/out/
+          retention-days: 14
