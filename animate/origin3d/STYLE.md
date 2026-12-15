@@ -231,6 +231,14 @@ Detailed 3D props are built in **Blender in the cloud** (GitHub Actions) and use
   wheels 7 m (.8) · `liberty` robed copper statue with torch on a pedestal 14 m (.5) · `terracotta` clay warrior 2 m (.9)
   · `radarange` 1940s microwave 1.8 m · `bugle` 0.5 m (2) · `stone_bridge` Roman 3-arch bridge 12 m (.6) ·
   `hoplite_shield` red round shield with a Λ 1 m.
+  **Ancient:** `legion_standard` eagle standard 3 m · `chariot` 3.5 m (put an engine horse in front) · `mountain_pass`
+  cliffs 24 m with a 5 m gap (.6) · `burial_pit` earth corridors 16 × 12 m (.5; stand terracotta warriors in it) ·
+  `castle_tower` 12 m (.6) · `sailing_ship` 18 m (.5).
+  **1900s–1940s:** `board_game` generic property game with dice, money, houses 0.8 m (2) · `rivet_gun` (3) · `bomber`
+  generic four-engine WWII plane, 22 m wings (.35) · `conveyor` 6 m with crates (.7) · `factory` brick, sawtooth roof,
+  18 m chimney (.45) · `projector` 1920s on a tripod 1.6 m · `film_reel` (2) · `steamboat` river paddle boat 14 m (.55)
+  · `car_1920s` (.9) · `radio_mic` 1930s floor mic 1.6 m · `tent` army tent 3 m · `lantern` (3) · `flag_pole` 7 m.
+  Small props need a big scale or a macro shot; place them on the side of the frame so they don't hide faces.
 - An era `look` (sepia, etc.) tints models too: a green statue reads beige under sepia — drop or soften the look for that shot.
 - **Make a new one:** add a function to `animate/blender/props.py` (Blender primitives, metres, standing on z = 0 in
   Blender = y = 0 in the engine; plain colours — the engine redraws them) and add it to `PROPS`. Then run it in the
