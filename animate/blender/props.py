@@ -170,8 +170,183 @@ def hoplite_shield():
     bpy.ops.mesh.primitive_torus_add(major_radius=.5, minor_radius=.04, location=(0, 0, .5), rotation=(math.radians(90), 0, 0), major_segments=32); bpy.context.object.data.materials.append(mat(BRONZE))
     for a in (25, -25): cube((.07, .03, .55), (math.sin(math.radians(a)) * .275, -.05, .45), BRONZE, (0, -math.radians(a), 0))   # Λ (strokes meet at the top)
 
+OLIVE, BRICK, ROCK, NAVY, GREEN, BLACK, GLASS, EARTH = (.38, .42, .25), (.62, .26, .18), (.58, .50, .42), (.16, .22, .45), (.20, .52, .30), (.10, .10, .11), (.30, .42, .55), (.52, .40, .28)
+R90 = math.radians(90)
+
+def wheel(r, w, loc, rgb, spokes=8, tire=DARK):
+    """A wheel standing up, axle along y."""
+    x, y, z = loc; cyl(r, w, loc, tire, 24).rotation_euler = (R90, 0, 0); cyl(r * .8, w * 1.1, loc, rgb, 24).rotation_euler = (R90, 0, 0)
+    cyl(r * .18, w * 1.6, loc, DARK, 12).rotation_euler = (R90, 0, 0)
+    for k in range(spokes): a = 2 * math.pi * k / spokes; rod((x, y - w * .6, z), (x + math.cos(a) * r * .78, y - w * .6, z + math.sin(a) * r * .78), r * .05, rgb, 6)
+
+def board_game():
+    """A generic property board game, 0.8 m: coloured border squares, dice, play money, little houses (not a real brand's board)."""
+    cube((.8, .8, .03), (0, 0, .015), CREAM); cube((.56, .56, .032), (0, 0, .016), (.78, .88, .78))
+    cols = [RED, (.95, .55, .15), GOLD, GREEN, NAVY, (.55, .30, .60), (.45, .75, .90), (.55, .35, .20)]
+    for side in range(4):
+        for i in range(9):
+            t = -.32 + i * .08; x, y = [(t, -.36), (.36, t), (-t, .36), (-.36, -t)][side]
+            cube((.07 if side % 2 == 0 else .03, .03 if side % 2 == 0 else .07, .034), (x, y + (.025 if side == 0 else -.025 if side == 2 else 0), .017), cols[(side * 2 + i // 5) % 8])
+    for k, (x, y) in enumerate([(.05, -.05), (.12, .02)]):
+        cube((.05, .05, .05), (x, y, .057), WHITE, (0, 0, k * .6)); sphere(.008, (x, y, .083), DARK)
+    for i in range(5): cube((.16, .08, .004), (-.15, .14, .036 + i * .005), [(.6, .85, .6), (.95, .9, .6), (.9, .7, .8)][i % 3], (0, 0, i * .15))
+    for i in range(4):
+        cube((.025, .025, .02), (.2 + i * .035, -.2, .044), GREEN); bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=.02, depth=.02, location=(.2 + i * .035, -.2, .064), rotation=(0, 0, math.radians(45))); bpy.context.object.data.materials.append(mat(GREEN))
+
+def rivet_gun():
+    """A WWII factory rivet gun with its air hose, 0.45 m."""
+    cyl(.045, .3, (0, 0, .2), CHROME, 16).rotation_euler = (0, R90, 0); cyl(.015, .12, (.2, 0, .2), DARK, 10).rotation_euler = (0, R90, 0)
+    cube((.05, .04, .16), (-.08, 0, .1), DARK, (0, math.radians(-15), 0)); cube((.03, .02, .04), (-.04, 0, .15), RED)
+    for k in range(6): rod((-.11 - k * .1, 0, .03 + abs(math.sin(k)) * .02), (-.21 - k * .1, 0, .03 + abs(math.sin(k + 1)) * .02), .012, (.2, .2, .2), 8)
+
+def bomber():
+    """A generic WWII four-engine bomber on its wheels, about 22 m wingspan, olive drab with a white star roundel."""
+    sphere(1, (0, 0, 2.2), OLIVE, (11, 1.1, 1.1), 32); sphere(.8, (9.4, 0, 2.5), GLASS, (1.4, .9, .7))
+    cube((3, 22, .25), (1, 0, 2.4), OLIVE); cube((2, 8, .18), (-9.5, 0, 2.6), OLIVE); cube((2.2, .2, 3.2), (-9.8, 0, 4.0), OLIVE)
+    for y in (-7, -3.4, 3.4, 7):
+        cyl(.5, 2.4, (2.2, y, 2.2), OLIVE, 16).rotation_euler = (0, R90, 0); cube((.06, 2.4, .2), (3.45, y, 2.2), DARK)
+    for y in (-1.11, 1.11): cyl(.55, .02, (-3, y, 2.4), WHITE, 24).rotation_euler = (R90, 0, 0); cyl(.22, .03, (-3, y, 2.4), NAVY, 24).rotation_euler = (R90, 0, 0)
+    for y in (-3.4, 3.4): rod((2, y, 2.1), (2, y, .6), .1, DARK); wheel(.6, .35, (2, y, .6), (.3, .3, .3), 6)
+    wheel(.3, .2, (-9, 0, .3), (.3, .3, .3), 6)
+
+def conveyor():
+    """A factory conveyor belt, 6 m long, with crates on it."""
+    cube((6, 1, .12), (0, 0, 1.0), BLACK)
+    for i in range(13): cyl(.08, 1.1, (-2.9 + i * .48, 0, .92), CHROME, 12).rotation_euler = (R90, 0, 0)
+    for s in (-1, 1): cube((6.2, .08, .25), (0, s * .56, .98), (.95, .75, .10))
+    for x in (-2.7, 0, 2.7):
+        for y in (-.5, .5): cube((.1, .1, .9), (x, y, .45), (.30, .32, .34))
+    for x in (-1.8, .4, 2.2): cube((.6, .6, .5), (x, 0, 1.31), WOOD)
+
+def projector():
+    """A 1920s film projector on a stand: body, two big reels, lens, crank (1.6 m)."""
+    for a in (0, 120, 240): r = math.radians(a); rod((0, 0, .9), (math.cos(r) * .5, math.sin(r) * .5, 0), .03, WOOD2)
+    cube((.5, .25, .35), (0, 0, 1.1), BLACK); cyl(.09, .25, (.36, 0, 1.12), CHROME, 16).rotation_euler = (0, R90, 0); cyl(.1, .03, (.5, 0, 1.12), GLASS, 16).rotation_euler = (0, R90, 0)
+    for x, z in ((-.12, 1.55), (.18, 1.45)): cyl(.28 if x < 0 else .22, .04, (x, 0, z), (.25, .25, .27), 24).rotation_euler = (R90, 0, 0); cyl(.05, .05, (x, 0, z), CHROME, 12).rotation_euler = (R90, 0, 0)
+    rod((-.1, -.13, 1.05), (-.1, -.25, 1.05), .015, CHROME); cube((.03, .03, .12), (-.1, -.26, 1.0), WOOD2)
+
+def film_reel():
+    """A standing film reel, 0.6 m across, with five holes and film wound on it."""
+    cyl(.3, .04, (0, 0, .3), CHROME, 32).rotation_euler = (R90, 0, 0); cyl(.2, .045, (0, 0, .3), BLACK, 32).rotation_euler = (R90, 0, 0)
+    for k in range(5): a = 2 * math.pi * k / 5; cyl(.04, .05, (math.cos(a) * .25, 0, .3 + math.sin(a) * .25), DARK, 12).rotation_euler = (R90, 0, 0)
+    cyl(.05, .06, (0, 0, .3), CHROME, 12).rotation_euler = (R90, 0, 0); cube((.4, .035, .02), (.3, 0, .01), BLACK)
+
+def steamboat():
+    """A generic river steamboat, 14 m: hull, two decks, two smokestacks, a paddle wheel at the back."""
+    sphere(1, (0, 0, .6), WHITE, (7, 1.8, .7), 32); cube((12, 3.4, .15), (0, 0, 1.25), WOOD)
+    cube((7, 2.8, 1.4), (-.5, 0, 2.0), WHITE); cube((7.4, 3.2, .12), (-.5, 0, 2.76), RED); cube((3.5, 2.2, 1), (-.5, 0, 3.3), WHITE); cube((3.8, 2.5, .1), (-.5, 0, 3.85), RED)
+    for i in range(10): cube((.12, 2.84, .4), (-3.6 + i * .7, 0, 2.2), GLASS) if i % 2 else None
+    for y in (-.6, .6): cyl(.3, 3.2, (2.0, y, 4.4), BLACK, 16); cyl(.42, .3, (2.0, y, 6.0), BLACK, 16)
+    wheel(1.6, 2.6, (-6.8, 0, 1.4), RED, 12, WOOD2)
+    for s in (-1, 1): cube((12, .06, .4), (0, s * 1.7, 1.5), WHITE)
+
+def mountain_pass():
+    """A narrow rocky pass, 24 m long: two cliff walls up to 12 m high with a 5 m gap (Thermopylae-style)."""
+    import random; random.seed(7)
+    for s in (-1, 1):
+        for i in range(12):
+            for k in range(3):
+                h = random.uniform(4, 12) - k * 2.5; w = random.uniform(2.5, 4)
+                cube((w, 3 + k * 2, h), (-12 + i * 2.1 + random.uniform(-.5, .5), s * (3.5 + k * 2.2), h / 2), ROCK if (i + k) % 2 else (.50, .43, .36), (random.uniform(-.1, .1), random.uniform(-.1, .1), random.uniform(-.4, .4)))
+    for i in range(10): sphere(random.uniform(.3, .7), (random.uniform(-11, 11), random.uniform(-2, 2), .1), (.55, .48, .40), (1, 1, .6), 10)
+
+def legion_standard():
+    """A Roman legion standard, 3 m: pole, round medals, red banner with gold fringe, golden eagle on top."""
+    cyl(.04, 3, (0, 0, 1.5), WOOD2, 10)
+    for k in range(4): cyl(.13, .04, (0, -.02, 1.1 + k * .32), GOLD, 20).rotation_euler = (R90, 0, 0)
+    cube((.9, .03, .05), (0, 0, 2.55), GOLD); cube((.8, .03, .6), (0, 0, 2.22), RED); cube((.8, .035, .06), (0, 0, 1.92), GOLD)
+    sphere(.12, (0, 0, 3.1), GOLD, (1.3, .9, 1)); sphere(.07, (.12, 0, 3.2), GOLD)
+    for s in (-1, 1): cube((.08, .4, .3), (-.05, s * .2, 3.25), GOLD, (s * math.radians(-30), 0, 0))
+    cube((.18, .3, .05), (0, 0, 3.0), GOLD)
+
+def chariot():
+    """A two-wheeled Roman chariot, 3.5 m with its pole (no horse — add an engine horse in front)."""
+    cube((1.1, 1.2, .1), (0, 0, .75), WOOD); cube((.08, 1.2, .9), (.55, 0, 1.2), RED)
+    for s in (-1, 1): cube((1.1, .08, .6), (0, s * .6, 1.05), RED); cube((1.12, .1, .08), (0, s * .6, 1.37), GOLD)
+    cube((.1, 1.25, .08), (.57, 0, 1.66), GOLD); rod((0, -.95, .7), (0, .95, .7), .04, WOOD2)
+    for s in (-1, 1): wheel(.7, .1, (0, s * .9, .7), WOOD, 8, WOOD2)
+    rod((.5, 0, .75), (2.6, 0, 1.0), .05, WOOD2); cube((.1, 1.2, .08), (2.6, 0, 1.0), WOOD2)
+
+def burial_pit():
+    """An excavation pit seen from above ground: long earth walls with four corridors between them to stand warriors in (16 × 12 m)."""
+    for y in (-6, -3, 0, 3, 6): cube((16, .9 if abs(y) < 6 else 1.4, 1.4), (0, y, .7), EARTH)
+    for x in (-8.3, 8.3): cube((.8, 13.4, 1.6), (x, 0, .8), (.46, .35, .24))
+    for i in range(30): cube((.5, .9, .04), (-7.5 + (i % 15) * 1.07, -6 + (i // 15) * 12, 1.42), (.44, .33, .22))   # timber roof beams on the outer walls
+
+def tent():
+    """A canvas army tent, 3 × 2.5 m, with poles and an open flap."""
+    for s in (-1, 1): cube((3, 1.7, .05), (0, s * .62, .78), (.62, .60, .45), (s * math.radians(-47), 0, 0))
+    for x in (-1.5, 1.5):
+        bpy.ops.mesh.primitive_cone_add(vertices=3, radius1=1.28, depth=.04, location=(x, 0, .64), rotation=(0, R90, 0)); o = bpy.context.object; o.rotation_euler = (math.radians(-90), 0, R90); o.data.materials.append(mat((.55, .53, .40)))
+        cyl(.03, 1.5, (x * 1.02, 0, .75), WOOD2, 8)
+    cube((.04, .5, .9), (1.6, -.4, .45), DARK); cube((.6, .03, .9), (1.75, -.15, .45), (.62, .60, .45), (0, 0, math.radians(30)))
+
+def lantern():
+    """An old camp lantern, 0.4 m: base, glowing glass, cap and handle."""
+    cyl(.1, .05, (0, 0, .025), BLACK, 16); cyl(.075, .2, (0, 0, .15), GOLD, 16); sphere(.04, (0, 0, .15), (1, .95, .7))
+    for k in range(4): a = math.pi / 2 * k + .78; cyl(.008, .22, (math.cos(a) * .085, math.sin(a) * .085, .15), BLACK, 6)
+    cyl(.1, .1, (0, 0, .3), BLACK, 16, .03)
+    bpy.ops.mesh.primitive_torus_add(major_radius=.07, minor_radius=.006, location=(0, 0, .37), rotation=(R90, 0, 0)); bpy.context.object.data.materials.append(mat(BLACK))
+
+def flag_pole():
+    """A flagpole with a stars-and-stripes style flag, 7 m."""
+    cyl(.06, 7, (0, 0, 3.5), CHROME, 12); sphere(.12, (0, 0, 7.05), GOLD); cyl(.35, .2, (0, 0, .1), STONE, 16)
+    for i in range(13): cube((.02, 2.4, .1), (.05, 1.25, 6.85 - i * .1), RED if i % 2 == 0 else WHITE)
+    cube((.025, 1.0, .7), (.06, .55, 6.55), NAVY)
+    for r in range(4):
+        for c in range(5): sphere(.03, (.08, .15 + c * .2, 6.3 + r * .16), WHITE, (1, 1, 1), 8)
+
+def sailing_ship():
+    """A three-masted sailing ship, 18 m: hull with gunports, masts, square sails, bowsprit."""
+    sphere(1, (0, 0, 1.6), WOOD2, (9, 2.2, 1.6), 32); cube((15, 4, .15), (0, 0, 2.9), WOOD)
+    cube((3.5, 4, 1.2), (-6.5, 0, 3.5), WOOD2); cube((15, .1, .3), (0, -2.05, 2.4), (.95, .8, .3))
+    for i in range(8): cube((.4, .1, .3), (-5 + i * 1.4, -2.06, 1.9), BLACK)
+    for x, h in ((-3.5, 11), (1, 13), (5, 10)):
+        cyl(.18, h, (x, 0, 2.9 + h / 2), WOOD2, 10)
+        for k in range(3): cube((.1, 5 - k * 1.2, h / 5), (x + .2, 0, 4.3 + k * h / 4.2), CREAM)
+    rod((7.5, 0, 3.2), (11.5, 0, 5.2), .12, WOOD2); cube((.05, 1.5, 1.4), (6.5, 0, 6.5), CREAM, (0, math.radians(-15), 0))
+
+def castle_tower():
+    """A round stone castle tower, 12 m: crenellations, arrow slits, a door."""
+    cyl(2.5, 10, (0, 0, 5), STONE, 32); cyl(2.8, 1.2, (0, 0, 10.6), (.55, .53, .48), 32)
+    for k in range(12): a = 2 * math.pi * k / 12; cube((.8, .6, .8), (math.cos(a) * 2.6, math.sin(a) * 2.6, 11.6), STONE, (0, 0, a))
+    for z in (4, 7): 
+        for a in (-1.57, -.8, -2.3): cube((.15, .3, .9), (math.cos(a) * 2.48, math.sin(a) * 2.48, z), DARK, (0, 0, a))
+    cube((1.2, .3, 2.2), (0, -2.45, 1.1), WOOD2); cyl(.6, .32, (0, -2.45, 2.2), WOOD2, 16).rotation_euler = (R90, 0, 0)
+
+def car_1920s():
+    """A generic 1920s black car, 3.6 m: tall cabin, brass radiator, round headlights, spoked wheels."""
+    cube((3.2, 1.5, .5), (0, 0, .95), BLACK); cube((1.3, 1.1, .5), (1.05, 0, 1.3), BLACK)
+    cube((1.6, 1.5, 1.1), (-.6, 0, 1.75), BLACK); cube((1.8, 1.6, .08), (-.6, 0, 2.33), BLACK)
+    cube((.1, 1.36, .7), (.21, 0, 1.75), GLASS); for_ = [cube((.02, .7, .5), (-.6, s * .76, 1.85), GLASS) for s in (-1, 1)]
+    cube((.1, .9, .7), (1.72, 0, 1.3), GOLD); for_ = [sphere(.12, (1.75, s * .5, 1.45), CHROME) for s in (-1, 1)]
+    for x in (-1.1, 1.1):
+        for s in (-1, 1): wheel(.42, .14, (x, s * .78, .42), (.95, .9, .8), 12, BLACK); cube((.9, .3, .06), (x, s * .78, .88), BLACK)
+    cube((1.4, .22, .05), (0, .85, .6), BLACK); cube((1.4, .22, .05), (0, -.85, .6), BLACK)
+
+def radio_mic():
+    """A 1930s radio microphone on a floor stand, 1.6 m."""
+    cyl(.2, .04, (0, 0, .02), BLACK, 24); cyl(.02, 1.3, (0, 0, .67), CHROME, 10)
+    bpy.ops.mesh.primitive_torus_add(major_radius=.14, minor_radius=.015, location=(0, 0, 1.45), rotation=(R90, 0, 0)); bpy.context.object.data.materials.append(mat(CHROME))
+    sphere(.11, (0, 0, 1.45), CHROME, (1, .7, 1.25))
+    for k in range(6): cube((.005, .16, .012), (.11, 0, 1.33 + k * .045), DARK)
+    cube((.25, .04, .05), (0, 0, 1.7), RED)
+
+def factory():
+    """A brick factory with a sawtooth roof and a tall chimney, 14 m wide, chimney 18 m."""
+    cube((14, 8, 5), (0, 0, 2.5), BRICK)
+    for i in range(5): cube((2.8, 8, .15), (-5.6 + i * 2.8, 0, 6.0), (.35, .32, .30), (0, math.radians(32), 0)); cube((.1, 8, 1.4), (-4.4 + i * 2.8, 0, 5.7), GLASS)
+    for i in range(6): cube((1.2, .1, 1.6), (-5.5 + i * 2.2, -4.02, 2.8), GLASS)
+    cube((2.4, .12, 3), (0, -4.03, 1.5), DARK)
+    cyl(1.0, 18, (5, 2, 9), BRICK, 20, .7)
+    for z in (6, 12, 17.6): cyl(.95 - z * .014, .4, (5, 2, z), (.45, .18, .12), 20)
+
 PROPS = {'temple': temple, 'amphora': amphora, 'trireme': trireme, 'trojan_horse': trojan_horse, 'liberty': liberty,
-         'terracotta': terracotta, 'radarange': radarange, 'bugle': bugle, 'stone_bridge': stone_bridge, 'hoplite_shield': hoplite_shield}
+         'terracotta': terracotta, 'radarange': radarange, 'bugle': bugle, 'stone_bridge': stone_bridge, 'hoplite_shield': hoplite_shield,
+         'board_game': board_game, 'rivet_gun': rivet_gun, 'bomber': bomber, 'conveyor': conveyor, 'projector': projector,
+         'film_reel': film_reel, 'steamboat': steamboat, 'mountain_pass': mountain_pass, 'legion_standard': legion_standard,
+         'chariot': chariot, 'burial_pit': burial_pit, 'tent': tent, 'lantern': lantern, 'flag_pole': flag_pole,
+         'sailing_ship': sailing_ship, 'castle_tower': castle_tower, 'car_1920s': car_1920s, 'radio_mic': radio_mic, 'factory': factory}
 # ---------------------------------------------------------------------------------------------------------------
 names = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 names = [n for n in names if n in PROPS] or list(PROPS)
