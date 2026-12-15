@@ -112,18 +112,26 @@ def trojan_horse():
     cyl(.25, 2.2, (-2.6, 0, 3.5), WOOD2, 8, .05).rotation_euler = (0, math.radians(-30), 0)   # tail
 
 def liberty():
-    """A copper-green robed statue with a torch and a tablet on a stone pedestal, about 14 m tall (a landmark, not a portrait)."""
+    """A copper-green robed statue with a torch and a tablet on a stone pedestal, about 14 m tall (a landmark, not a
+    portrait). Smooth version (Dec 2026): round head and robe, crown rays that fan out, a draped robe, a real arm."""
+    def smooth(o, n=2):
+        m = o.modifiers.new('sub', 'SUBSURF'); m.levels = n; m.render_levels = n; bpy.ops.object.shade_smooth()
     for k, (w, h) in enumerate([(5, 1.2), (3.6, 2.8), (4, .4)]): cube((w, w, h), (0, 0, [.6, 2.6, 4.2][k]), STONE)
+    for k in range(4): cube((3.8, .12, 1.6), (0, 0, 2.6), (.55, .53, .48), (0, 0, k * math.pi / 2)) if False else None
     z = 4.4
-    cyl(1.15, 4.8, (0, 0, z + 2.4), COPPER, 24, .55)                             # robe
-    for i in range(8):                                                          # robe folds lying on the cone's surface
-        g = 2 * math.pi * i / 8; tilt = math.atan2(1.15 - .55, 4.8)
-        cube((.07, .07, 4.7), (math.cos(g) * .87, math.sin(g) * .87, z + 2.4), (.30, .52, .46), (-math.sin(g) * tilt, math.cos(g) * tilt, 0))
-    sphere(.55, (0, 0, z + 5.5), COPPER)                                         # head
-    for i in range(7): a = math.radians(-60 + i * 20); cyl(.08, .7, (math.sin(a) * .55, -math.cos(a) * .3, z + 6.15), COPPER, 6, .01).rotation_euler = (math.radians(-25) * math.cos(a), math.radians(25) * math.sin(a), 0)   # crown
-    rod((.6, 0, z + 4.4), (.9, 0, z + 7.3), .22, COPPER)                         # raised arm
-    cyl(.2, .8, (.95, 0, z + 7.7), COPPER, 12, .32); sphere(.32, (.97, 0, z + 8.3), GOLD, (1, 1, 1.4))   # torch + flame
-    cube((.25, 1, 1.3), (-.95, -.2, z + 3.6), COPPER, (math.radians(10), 0, math.radians(20)))   # tablet
+    robe = cyl(1.2, 4.9, (0, 0, z + 2.45), COPPER, 32, .5); smooth(robe, 1)
+    drape = cyl(.95, 2.2, (.15, -.12, z + 3.6), COPPER, 24, .45); drape.rotation_euler = (math.radians(6), math.radians(-8), 0); smooth(drape, 1)
+    neck = cyl(.22, .4, (0, 0, z + 5.05), COPPER, 16)
+    head = sphere(.5, (0, 0, z + 5.55), COPPER, (1, 1, 1.12), 32); smooth(head, 1)
+    band = cyl(.52, .14, (0, 0, z + 5.85), COPPER, 32)
+    for i in range(7):   # crown rays fan out and up from the band
+        a = math.radians(-75 + i * 25); d = (math.sin(a), -math.cos(a), 0)
+        rod((d[0] * .5, d[1] * .5, z + 5.9), (d[0] * 1.15, d[1] * 1.15, z + 6.45), .05, COPPER, 6)
+    rod((.45, 0, z + 4.6), (.75, -.05, z + 6.1), .2, COPPER, 16); rod((.75, -.05, z + 6.1), (.9, 0, z + 7.3), .17, COPPER, 16)   # shoulder → elbow → hand
+    sphere(.2, (.9, 0, z + 7.35), COPPER)
+    t = cyl(.18, .75, (.95, 0, z + 7.75), COPPER, 16, .3); flame = sphere(.3, (.97, 0, z + 8.35), GOLD, (1, 1, 1.5), 24); smooth(flame, 1)
+    tab = cube((.22, .95, 1.25), (-.85, -.25, z + 3.7), COPPER, (math.radians(8), 0, math.radians(22)))
+    rod((-.45, 0, z + 4.4), (-.8, -.3, z + 3.9), .17, COPPER, 12)   # the arm holding the tablet
 
 def terracotta():
     """A clay warrior statue on a plinth, about 2 m tall: armour plates, belt, topknot (generic, not a real person)."""
