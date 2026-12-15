@@ -1,0 +1,566 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "In 1974, farmers digging a well in China hit something strange. March, 1974. A village near Xi'an. A drought. Yang Zhifa and his brothers are digging for water. Instead, they find pieces of a life-size clay soldier. Archaeologists arrive, and they realize what it is. Buried for over 2,000 years is an army. An estimated 8,000 clay soldiers plus horses and war chariots made for China's first emperor, Qin Shi Huang, to guard him after death. Each soldier has its own face. Generals stand tallest. All this time, the army was guarding him right under the farmer's fields. A search for water that uncovered an emperor's army. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "In",
+   "start": 0.0,
+   "end": 0.116
+  },
+  {
+   "w": "1974,",
+   "start": 0.116,
+   "end": 1.429
+  },
+  {
+   "w": "farmers",
+   "start": 1.429,
+   "end": 1.679
+  },
+  {
+   "w": "digging",
+   "start": 1.679,
+   "end": 1.982
+  },
+  {
+   "w": "a",
+   "start": 1.982,
+   "end": 2.196
+  },
+  {
+   "w": "well",
+   "start": 2.196,
+   "end": 2.393
+  },
+  {
+   "w": "in",
+   "start": 2.393,
+   "end": 2.571
+  },
+  {
+   "w": "China",
+   "start": 2.571,
+   "end": 2.982
+  },
+  {
+   "w": "hit",
+   "start": 2.982,
+   "end": 3.268
+  },
+  {
+   "w": "something",
+   "start": 3.268,
+   "end": 3.607
+  },
+  {
+   "w": "strange.",
+   "start": 3.607,
+   "end": 4.393
+  },
+  {
+   "w": "March,",
+   "start": 4.643,
+   "end": 5.143
+  },
+  {
+   "w": "1974.",
+   "start": 5.143,
+   "end": 6.286
+  },
+  {
+   "w": "A",
+   "start": 6.286,
+   "end": 6.326
+  },
+  {
+   "w": "village",
+   "start": 6.304,
+   "end": 6.679
+  },
+  {
+   "w": "near",
+   "start": 6.679,
+   "end": 7.0
+  },
+  {
+   "w": "Xi'an.",
+   "start": 7.0,
+   "end": 7.571
+  },
+  {
+   "w": "A",
+   "start": 7.571,
+   "end": 7.611
+  },
+  {
+   "w": "drought.",
+   "start": 7.589,
+   "end": 8.027
+  },
+  {
+   "w": "Yang",
+   "start": 8.107,
+   "end": 8.339
+  },
+  {
+   "w": "Zhifa",
+   "start": 8.339,
+   "end": 8.643
+  },
+  {
+   "w": "and",
+   "start": 8.643,
+   "end": 8.946
+  },
+  {
+   "w": "his",
+   "start": 8.946,
+   "end": 9.071
+  },
+  {
+   "w": "brothers",
+   "start": 9.071,
+   "end": 9.446
+  },
+  {
+   "w": "are",
+   "start": 9.446,
+   "end": 9.661
+  },
+  {
+   "w": "digging",
+   "start": 9.661,
+   "end": 9.893
+  },
+  {
+   "w": "for",
+   "start": 9.893,
+   "end": 10.089
+  },
+  {
+   "w": "water.",
+   "start": 10.089,
+   "end": 10.509
+  },
+  {
+   "w": "Instead,",
+   "start": 10.679,
+   "end": 11.125
+  },
+  {
+   "w": "they",
+   "start": 11.125,
+   "end": 11.232
+  },
+  {
+   "w": "find",
+   "start": 11.232,
+   "end": 11.5
+  },
+  {
+   "w": "pieces",
+   "start": 11.5,
+   "end": 11.875
+  },
+  {
+   "w": "of",
+   "start": 11.875,
+   "end": 12.071
+  },
+  {
+   "w": "a",
+   "start": 12.071,
+   "end": 12.214
+  },
+  {
+   "w": "life-size",
+   "start": 12.214,
+   "end": 12.839
+  },
+  {
+   "w": "clay",
+   "start": 12.839,
+   "end": 13.179
+  },
+  {
+   "w": "soldier.",
+   "start": 13.179,
+   "end": 13.625
+  },
+  {
+   "w": "Archaeologists",
+   "start": 13.946,
+   "end": 14.464
+  },
+  {
+   "w": "arrive,",
+   "start": 14.464,
+   "end": 15.062
+  },
+  {
+   "w": "and",
+   "start": 15.062,
+   "end": 15.152
+  },
+  {
+   "w": "they",
+   "start": 15.152,
+   "end": 15.277
+  },
+  {
+   "w": "realize",
+   "start": 15.277,
+   "end": 15.687
+  },
+  {
+   "w": "what",
+   "start": 15.687,
+   "end": 15.884
+  },
+  {
+   "w": "it",
+   "start": 15.884,
+   "end": 16.027
+  },
+  {
+   "w": "is.",
+   "start": 16.027,
+   "end": 16.295
+  },
+  {
+   "w": "Buried",
+   "start": 16.527,
+   "end": 16.723
+  },
+  {
+   "w": "for",
+   "start": 16.723,
+   "end": 16.92
+  },
+  {
+   "w": "over",
+   "start": 16.92,
+   "end": 17.187
+  },
+  {
+   "w": "2,000",
+   "start": 17.187,
+   "end": 17.955
+  },
+  {
+   "w": "years",
+   "start": 17.955,
+   "end": 18.509
+  },
+  {
+   "w": "is",
+   "start": 18.509,
+   "end": 18.804
+  },
+  {
+   "w": "an",
+   "start": 18.804,
+   "end": 18.982
+  },
+  {
+   "w": "army.",
+   "start": 18.982,
+   "end": 19.339
+  },
+  {
+   "w": "An",
+   "start": 19.545,
+   "end": 19.616
+  },
+  {
+   "w": "estimated",
+   "start": 19.616,
+   "end": 20.116
+  },
+  {
+   "w": "8,000",
+   "start": 20.116,
+   "end": 20.955
+  },
+  {
+   "w": "clay",
+   "start": 20.955,
+   "end": 21.295
+  },
+  {
+   "w": "soldiers",
+   "start": 21.295,
+   "end": 21.741
+  },
+  {
+   "w": "plus",
+   "start": 21.741,
+   "end": 22.089
+  },
+  {
+   "w": "horses",
+   "start": 22.089,
+   "end": 22.464
+  },
+  {
+   "w": "and",
+   "start": 22.464,
+   "end": 22.804
+  },
+  {
+   "w": "war",
+   "start": 22.804,
+   "end": 23.089
+  },
+  {
+   "w": "chariots",
+   "start": 23.089,
+   "end": 23.5
+  },
+  {
+   "w": "made",
+   "start": 23.679,
+   "end": 23.911
+  },
+  {
+   "w": "for",
+   "start": 23.911,
+   "end": 24.089
+  },
+  {
+   "w": "China's",
+   "start": 24.089,
+   "end": 24.5
+  },
+  {
+   "w": "first",
+   "start": 24.5,
+   "end": 24.857
+  },
+  {
+   "w": "emperor,",
+   "start": 24.857,
+   "end": 25.5
+  },
+  {
+   "w": "Qin",
+   "start": 25.5,
+   "end": 25.696
+  },
+  {
+   "w": "Shi",
+   "start": 25.696,
+   "end": 25.857
+  },
+  {
+   "w": "Huang,",
+   "start": 25.857,
+   "end": 26.277
+  },
+  {
+   "w": "to",
+   "start": 26.277,
+   "end": 26.366
+  },
+  {
+   "w": "guard",
+   "start": 26.366,
+   "end": 26.634
+  },
+  {
+   "w": "him",
+   "start": 26.634,
+   "end": 26.866
+  },
+  {
+   "w": "after",
+   "start": 26.866,
+   "end": 27.223
+  },
+  {
+   "w": "death.",
+   "start": 27.223,
+   "end": 27.723
+  },
+  {
+   "w": "Each",
+   "start": 27.777,
+   "end": 27.955
+  },
+  {
+   "w": "soldier",
+   "start": 27.955,
+   "end": 28.33
+  },
+  {
+   "w": "has",
+   "start": 28.33,
+   "end": 28.616
+  },
+  {
+   "w": "its",
+   "start": 28.616,
+   "end": 28.759
+  },
+  {
+   "w": "own",
+   "start": 28.759,
+   "end": 28.973
+  },
+  {
+   "w": "face.",
+   "start": 28.973,
+   "end": 29.473
+  },
+  {
+   "w": "Generals",
+   "start": 29.643,
+   "end": 29.946
+  },
+  {
+   "w": "stand",
+   "start": 29.946,
+   "end": 30.393
+  },
+  {
+   "w": "tallest.",
+   "start": 30.393,
+   "end": 30.732
+  },
+  {
+   "w": "All",
+   "start": 31.018,
+   "end": 31.196
+  },
+  {
+   "w": "this",
+   "start": 31.196,
+   "end": 31.464
+  },
+  {
+   "w": "time,",
+   "start": 31.464,
+   "end": 31.946
+  },
+  {
+   "w": "the",
+   "start": 31.946,
+   "end": 32.036
+  },
+  {
+   "w": "army",
+   "start": 32.036,
+   "end": 32.286
+  },
+  {
+   "w": "was",
+   "start": 32.286,
+   "end": 32.464
+  },
+  {
+   "w": "guarding",
+   "start": 32.464,
+   "end": 32.804
+  },
+  {
+   "w": "him",
+   "start": 32.804,
+   "end": 33.036
+  },
+  {
+   "w": "right",
+   "start": 33.036,
+   "end": 33.348
+  },
+  {
+   "w": "under",
+   "start": 33.348,
+   "end": 33.759
+  },
+  {
+   "w": "the",
+   "start": 33.759,
+   "end": 33.938
+  },
+  {
+   "w": "farmer's",
+   "start": 33.938,
+   "end": 34.366
+  },
+  {
+   "w": "fields.",
+   "start": 34.366,
+   "end": 34.777
+  },
+  {
+   "w": "A",
+   "start": 35.062,
+   "end": 35.205
+  },
+  {
+   "w": "search",
+   "start": 35.205,
+   "end": 35.509
+  },
+  {
+   "w": "for",
+   "start": 35.509,
+   "end": 35.688
+  },
+  {
+   "w": "water",
+   "start": 35.688,
+   "end": 36.027
+  },
+  {
+   "w": "that",
+   "start": 36.027,
+   "end": 36.304
+  },
+  {
+   "w": "uncovered",
+   "start": 36.304,
+   "end": 36.732
+  },
+  {
+   "w": "an",
+   "start": 36.732,
+   "end": 37.089
+  },
+  {
+   "w": "emperor's",
+   "start": 37.089,
+   "end": 37.607
+  },
+  {
+   "w": "army.",
+   "start": 37.607,
+   "end": 37.964
+  },
+  {
+   "w": "Every",
+   "start": 38.232,
+   "end": 38.446
+  },
+  {
+   "w": "legend",
+   "start": 38.446,
+   "end": 38.857
+  },
+  {
+   "w": "has",
+   "start": 38.857,
+   "end": 39.179
+  },
+  {
+   "w": "a",
+   "start": 39.179,
+   "end": 39.25
+  },
+  {
+   "w": "beginning.",
+   "start": 39.25,
+   "end": 39.795
+  }
+ ]
+}

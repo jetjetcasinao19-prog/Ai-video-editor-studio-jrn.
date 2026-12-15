@@ -128,7 +128,7 @@ if (PACE > 0) { let turn = 0; const outS = [];
       let name = null, path = null; const set = SETS[s.set], tm = tj + Math.min(.6, (end - tj) / 2);
       for (let tries = 0; tries < pick.length; tries++) { const nm = pick[(turn + tries) % pick.length], pth = ANGLE[nm](Tg, y0, d); if (!set || !blockedBy(set, pth(.5), tm)) { name = nm; path = pth; turn += tries + 1; break; } }
       if (!name) continue;   // every angle is blocked here: keep the shot's own camera
-      outS.push({ ...s, t: tj, path, A: path(0), B: path(1), auto: name, tr: undefined, rack: undefined, fast: (j + turn) % 2 ? .16 : 0, dof: name === 'wide' || name === 'high' ? .5 : s.dof });
+      outS.push({ ...s, t: tj, path, A: path(0), B: path(1), auto: name, tr: undefined, rack: undefined, fast: (j + turn) % 2 ? .16 : 0, dof: s.dof });
       prev = name; last = tj; } });
   SEG.length = 0; SEG.push(...outS); }
 SEG.forEach((s, i) => { if (i && !s.tr && !s.fast && (s.set !== SEG[i - 1].set || s.graphic || SEG[i - 1].graphic)) s.tr = [s.graphic || SEG[i - 1].graphic ? 'match' : 'whip', .3]; if (i && SEG[i].t <= SEG[i - 1].t) throw new Error('shot ' + i + ' starts before shot ' + (i - 1)); });
@@ -197,13 +197,13 @@ function view(g, i, t, blur) {
   if (SEG[i].graphic) { const u = t - SEG[i].t; g.save(); g.fillStyle = '#000'; g.fillRect(0, 0, Wn, H); const end = i + 1 < SEG.length ? SEG[i + 1].t : T, kq = clamp(u / Math.max(.5, end - SEG[i].t)), z = 1.02 + .06 * (1 - (1 - kq) ** 2), dir = i % 2 ? 1 : -1;
     g.translate(Wn / 2 + dir * Wn * .025 * (kq - .5), H / 2 - H * .012 * kq); g.rotate(dir * .012 * (kq - .5)); g.scale(z, z); g.translate(-Wn / 2, -H / 2); SEG[i].graphic(g, Wn, H, Math.max(0, u)); g.restore(); return; }
   let subs = 1;
-  if (blur) { const p0 = pose(i, t - .5 / FPS), p1 = pose(i, t + .5 / FPS); const v = p0.p.distanceTo(p1.p) + p0.l.distanceTo(p1.l); subs = v > 1.0 ? 5 : v > .3 ? 3 : 1; }
-  for (let k = 0; k < subs; k++) { render3d(i, t + (subs > 1 ? (k / (subs - 1) - .5) * .6 / FPS : 0)); g.globalAlpha = 1 / (k + 1); g.drawImage(renderer.domElement, 0, 0, Wn, H); }
+  if (blur) { const p0 = pose(i, t - .5 / FPS), p1 = pose(i, t + .5 / FPS); const v = p0.p.distanceTo(p1.p) + p0.l.distanceTo(p1.l); subs = v > 1.4 ? 3 : 1; }
+  for (let k = 0; k < subs; k++) { render3d(i, t + (subs > 1 ? (k / (subs - 1) - .5) * .25 / FPS : 0)); g.globalAlpha = 1 / (k + 1); g.drawImage(renderer.domElement, 0, 0, Wn, H); }
   g.globalAlpha = 1;
-  const dof = SEG[i].dof ?? meta.dof ?? .55;   // 0 = everything sharp (was .9: backgrounds turned to mush)
+  const dof = SEG[i].dof ?? meta.dof ?? 0;   // 0 = everything sharp — the default since Dec 2026 (clear pictures); a shot can still ask for dof
   if (dof > 0) {
     const mask = depthMask(SETS[SEG[i].set], dof);
-    bl.filter = `blur(${Math.round(4.5 * S)}px)`; bl.drawImage(g.canvas, 0, 0, Wn / 2, H / 2); bl.filter = 'none';
+    bl.filter = `blur(${Math.round(3 * S)}px)`; bl.drawImage(g.canvas, 0, 0, Wn / 2, H / 2); bl.filter = 'none';
     tmp.globalCompositeOperation = 'copy'; tmp.drawImage(blurC, 0, 0, Wn, H); tmp.globalCompositeOperation = 'destination-in'; tmp.imageSmoothingQuality = 'high'; tmp.drawImage(mask, 0, 0, Wn, H); tmp.globalCompositeOperation = 'source-over';
     g.drawImage(tmpC, 0, 0);
   }
@@ -330,7 +330,7 @@ function lightFx(t) { for (const [a, k, d] of LIGHT) { const u = t - a; if (u < 
   else if (k === 'flicker') { o.fillStyle = `rgba(20,10,0,${.25 * (.5 + .5 * Math.sin(u * 31) * Math.sin(u * 13))})`; o.fillRect(0, 0, Wn, H); }
   else if (k === 'dark') { o.fillStyle = `rgba(0,0,0,${.55 * Math.sin(x * Math.PI)})`; o.fillRect(0, 0, Wn, H); } } }
 // (7) meta.foreground = 'leaves' | 'grass' | 'rope' | 'crowd' — soft shapes drifting past the lens in wide shots (depth)
-function foreground(t) { const kind = meta.foreground; if (!kind) return; let i = SEG.length - 1; while (SEG[i].t > t) i--; const s = SEG[i]; if (s.graphic || s.split || s.noFg || SETS[s.set]?.bounds) return;   // outdoors only
+function foreground(t) { const kind = meta.softForeground; if (!kind) return;   // off unless asked for by name: the blurred blobs made shots look soft (Dec 2026) let i = SEG.length - 1; while (SEG[i].t > t) i--; const s = SEG[i]; if (s.graphic || s.split || s.noFg || SETS[s.set]?.bounds) return;   // outdoors only
   const p = pose(i, t), dist = p.p.distanceTo(p.l); if (dist < 4.5) return; const yaw = Math.atan2(p.p.x - p.l.x, p.p.z - p.l.z), drift = (yaw * 600 + p.p.y * 120 + t * 25) * S;
   o.save(); o.filter = `blur(${10 * S}px)`; o.fillStyle = kind === 'leaves' ? '#1f3a1a' : kind === 'grass' ? '#2a4a1a' : kind === 'rope' ? '#3a2a1a' : '#17110f'; o.globalAlpha = .85;
   for (let k = 0; k < 4; k++) { const x = (((k * 297 + drift) % (Wn * 1.6)) + Wn * 1.6) % (Wn * 1.6) - Wn * .3, y = H * (k % 2 ? .93 : .06) + Math.sin(t + k) * 12 * S, r = (60 + (k % 3) * 35) * S;
@@ -429,6 +429,9 @@ function caption(t) {
       if (u >= 0 && u < .35) { const w = o.measureText(comic ? text.toUpperCase() : text).width, a0 = 1 - u / .35; o.save(); o.strokeStyle = HOTC; o.lineCap = 'round'; o.lineWidth = 7 * S; o.globalAlpha = a0;
         for (let n = 0; n < 10; n++) { const ang = n / 10 * TAU + j, r0 = (w / 2 + 14 * S) * (1 + u * 1.2), r1 = r0 + (26 + (n % 2) * 18) * S; o.beginPath(); o.moveTo(Math.cos(ang) * r0, Math.sin(ang) * r0 * .55); o.lineTo(Math.cos(ang) * r1, Math.sin(ang) * r1 * .55); o.stroke(); } o.restore(); } }
     o.scale(k, k); if (comic) o.rotate(Math.sin(j * 1.7) * .04);
+    { // a soft dark band behind the words: captions stay readable over busy carpets, crowds and cobbles (Dec 2026)
+      const tw = o.measureText(comic ? text.toUpperCase() : text).width, bw = tw * .75 + 70 * S, bh = fs * S * 1.15, gb = o.createRadialGradient(0, 0, bh * .2, 0, 0, bw);
+      gb.addColorStop(0, `rgba(12,8,6,${meta.capBand ?? .42})`); gb.addColorStop(1, 'rgba(12,8,6,0)'); o.save(); o.scale(1, bh / bw); o.fillStyle = gb; o.fillRect(-bw, -bw, bw * 2, bw * 2); o.restore(); }
     o.shadowColor = 'rgba(0,0,0,.45)'; o.shadowOffsetY = 5 * S; o.shadowBlur = 6 * S;
     o.strokeStyle = INK; o.lineWidth = (comic ? 14 : 11) * S; o.strokeText(comic ? text.toUpperCase() : text, 0, 0); o.shadowColor = 'transparent';
     o.fillStyle = hot ? HOTC : comic ? '#fff4c8' : '#fdf6e8'; o.fillText(comic ? text.toUpperCase() : text, 0, 0);
@@ -513,7 +516,7 @@ function speedFx(t) {
   if (!SPEEDFX) return; let i = SEG.length - 1; while (SEG[i].t > t) i--; const s = SEG[i]; if (s.graphic || s.split) return;
   const p0 = pose(i, Math.max(s.t, t - .5 / FPS)), p1 = pose(i, t + .5 / FPS), v = p0.p.distanceTo(p1.p) + p0.l.distanceTo(p1.l) * .5 + Math.abs(p1.fov - p0.fov) * .02;
   const crash = (/crash|fpv/.test(s.kind || '') && t < s.t + .35) || (s.fast && t < s.t + s.fast + .1), amt = clamp((v - .14) * 5) * SPEEDFX + (crash ? .6 : 0); if (amt < .05) return;
-  spd.drawImage(out, 0, 0); for (let n = 1; n <= 3; n++) { const z = 1 + n * .025 * amt; o.globalAlpha = .12 * amt; o.drawImage(spdC, Wn / 2 - Wn * z / 2, H / 2 - H * z / 2, Wn * z, H * z); } o.globalAlpha = 1;
+  spd.drawImage(out, 0, 0); for (let n = 1; n <= 3; n++) { const z = 1 + n * .025 * amt; o.globalAlpha = .05 * amt; o.drawImage(spdC, Wn / 2 - Wn * z / 2, H / 2 - H * z / 2, Wn * z, H * z); } o.globalAlpha = 1;
   { // keep the middle sharp: the subject stays readable, only the edges streak (Dec 2026 quality pass)
     if (!speedFx.m) { const c = document.createElement('canvas'); c.width = Wn; c.height = H; speedFx.m = c; }
     const m = speedFx.m.getContext('2d'); m.globalCompositeOperation = 'source-over'; m.clearRect(0, 0, Wn, H); m.drawImage(spdC, 0, 0);

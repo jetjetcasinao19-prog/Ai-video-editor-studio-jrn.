@@ -1,0 +1,586 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "The man famous for finding Troy may have destroyed the real Troy. For centuries, people think the Trojan War is just a myth from Homer. Then a British official, Frank Calvert, becomes convinced Troy lies under a hill in Turkey called Hisarlik. In 1870, a rich German businessman, Heinrich Schliemann, arrives, on Calvert's advice. He cuts a giant trench straight through the hill, tossing away layers he thinks are too young. In 1873, he announces Priam's Treasure, gold of Troy's legendary king. But it's from a layer about 1,000 years older than Homer's Troy, and he smuggles it out of the country. A legend found, and nearly ruined, by its hunter. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "The",
+   "start": 0.0,
+   "end": 0.125
+  },
+  {
+   "w": "man",
+   "start": 0.125,
+   "end": 0.393
+  },
+  {
+   "w": "famous",
+   "start": 0.393,
+   "end": 0.857
+  },
+  {
+   "w": "for",
+   "start": 0.857,
+   "end": 1.089
+  },
+  {
+   "w": "finding",
+   "start": 1.089,
+   "end": 1.518
+  },
+  {
+   "w": "Troy",
+   "start": 1.518,
+   "end": 1.982
+  },
+  {
+   "w": "may",
+   "start": 1.982,
+   "end": 2.357
+  },
+  {
+   "w": "have",
+   "start": 2.357,
+   "end": 2.554
+  },
+  {
+   "w": "destroyed",
+   "start": 2.554,
+   "end": 3.071
+  },
+  {
+   "w": "the",
+   "start": 3.071,
+   "end": 3.393
+  },
+  {
+   "w": "real",
+   "start": 3.393,
+   "end": 3.768
+  },
+  {
+   "w": "Troy.",
+   "start": 3.768,
+   "end": 4.277
+  },
+  {
+   "w": "For",
+   "start": 4.339,
+   "end": 4.411
+  },
+  {
+   "w": "centuries,",
+   "start": 4.411,
+   "end": 4.875
+  },
+  {
+   "w": "people",
+   "start": 4.875,
+   "end": 5.286
+  },
+  {
+   "w": "think",
+   "start": 5.286,
+   "end": 5.536
+  },
+  {
+   "w": "the",
+   "start": 5.536,
+   "end": 5.679
+  },
+  {
+   "w": "Trojan",
+   "start": 5.679,
+   "end": 6.107
+  },
+  {
+   "w": "War",
+   "start": 6.107,
+   "end": 6.286
+  },
+  {
+   "w": "is",
+   "start": 6.286,
+   "end": 6.589
+  },
+  {
+   "w": "just",
+   "start": 6.589,
+   "end": 6.804
+  },
+  {
+   "w": "a",
+   "start": 6.804,
+   "end": 6.946
+  },
+  {
+   "w": "myth",
+   "start": 6.946,
+   "end": 7.25
+  },
+  {
+   "w": "from",
+   "start": 7.25,
+   "end": 7.5
+  },
+  {
+   "w": "Homer.",
+   "start": 7.5,
+   "end": 7.902
+  },
+  {
+   "w": "Then",
+   "start": 7.982,
+   "end": 8.179
+  },
+  {
+   "w": "a",
+   "start": 8.179,
+   "end": 8.357
+  },
+  {
+   "w": "British",
+   "start": 8.357,
+   "end": 8.643
+  },
+  {
+   "w": "official,",
+   "start": 8.643,
+   "end": 9.223
+  },
+  {
+   "w": "Frank",
+   "start": 9.223,
+   "end": 9.527
+  },
+  {
+   "w": "Calvert,",
+   "start": 9.527,
+   "end": 10.098
+  },
+  {
+   "w": "becomes",
+   "start": 10.098,
+   "end": 10.33
+  },
+  {
+   "w": "convinced",
+   "start": 10.33,
+   "end": 10.866
+  },
+  {
+   "w": "Troy",
+   "start": 10.866,
+   "end": 11.33
+  },
+  {
+   "w": "lies",
+   "start": 11.33,
+   "end": 11.705
+  },
+  {
+   "w": "under",
+   "start": 11.705,
+   "end": 12.009
+  },
+  {
+   "w": "a",
+   "start": 12.009,
+   "end": 12.17
+  },
+  {
+   "w": "hill",
+   "start": 12.17,
+   "end": 12.366
+  },
+  {
+   "w": "in",
+   "start": 12.366,
+   "end": 12.562
+  },
+  {
+   "w": "Turkey",
+   "start": 12.562,
+   "end": 12.955
+  },
+  {
+   "w": "called",
+   "start": 12.955,
+   "end": 13.402
+  },
+  {
+   "w": "Hisarlik.",
+   "start": 13.402,
+   "end": 14.071
+  },
+  {
+   "w": "In",
+   "start": 14.107,
+   "end": 14.232
+  },
+  {
+   "w": "1870,",
+   "start": 14.232,
+   "end": 15.179
+  },
+  {
+   "w": "a",
+   "start": 15.179,
+   "end": 15.286
+  },
+  {
+   "w": "rich",
+   "start": 15.286,
+   "end": 15.518
+  },
+  {
+   "w": "German",
+   "start": 15.518,
+   "end": 15.929
+  },
+  {
+   "w": "businessman,",
+   "start": 15.929,
+   "end": 16.652
+  },
+  {
+   "w": "Heinrich",
+   "start": 16.652,
+   "end": 16.991
+  },
+  {
+   "w": "Schliemann,",
+   "start": 16.991,
+   "end": 17.741
+  },
+  {
+   "w": "arrives,",
+   "start": 17.741,
+   "end": 18.277
+  },
+  {
+   "w": "on",
+   "start": 18.277,
+   "end": 18.491
+  },
+  {
+   "w": "Calvert's",
+   "start": 18.491,
+   "end": 19.009
+  },
+  {
+   "w": "advice.",
+   "start": 19.009,
+   "end": 19.348
+  },
+  {
+   "w": "He",
+   "start": 19.402,
+   "end": 19.643
+  },
+  {
+   "w": "cuts",
+   "start": 19.643,
+   "end": 19.875
+  },
+  {
+   "w": "a",
+   "start": 19.875,
+   "end": 20.018
+  },
+  {
+   "w": "giant",
+   "start": 20.018,
+   "end": 20.429
+  },
+  {
+   "w": "trench",
+   "start": 20.429,
+   "end": 20.875
+  },
+  {
+   "w": "straight",
+   "start": 20.875,
+   "end": 21.286
+  },
+  {
+   "w": "through",
+   "start": 21.286,
+   "end": 21.607
+  },
+  {
+   "w": "the",
+   "start": 21.607,
+   "end": 21.786
+  },
+  {
+   "w": "hill,",
+   "start": 21.786,
+   "end": 22.259
+  },
+  {
+   "w": "tossing",
+   "start": 22.259,
+   "end": 22.455
+  },
+  {
+   "w": "away",
+   "start": 22.455,
+   "end": 22.741
+  },
+  {
+   "w": "layers",
+   "start": 22.741,
+   "end": 23.027
+  },
+  {
+   "w": "he",
+   "start": 23.027,
+   "end": 23.205
+  },
+  {
+   "w": "thinks",
+   "start": 23.205,
+   "end": 23.509
+  },
+  {
+   "w": "are",
+   "start": 23.509,
+   "end": 23.687
+  },
+  {
+   "w": "too",
+   "start": 23.687,
+   "end": 23.83
+  },
+  {
+   "w": "young.",
+   "start": 23.83,
+   "end": 24.304
+  },
+  {
+   "w": "In",
+   "start": 24.366,
+   "end": 24.455
+  },
+  {
+   "w": "1873,",
+   "start": 24.455,
+   "end": 25.295
+  },
+  {
+   "w": "he",
+   "start": 25.295,
+   "end": 25.67
+  },
+  {
+   "w": "announces",
+   "start": 25.67,
+   "end": 26.152
+  },
+  {
+   "w": "Priam's",
+   "start": 26.152,
+   "end": 26.964
+  },
+  {
+   "w": "Treasure,",
+   "start": 26.964,
+   "end": 27.571
+  },
+  {
+   "w": "gold",
+   "start": 27.571,
+   "end": 27.946
+  },
+  {
+   "w": "of",
+   "start": 27.946,
+   "end": 28.179
+  },
+  {
+   "w": "Troy's",
+   "start": 28.179,
+   "end": 28.607
+  },
+  {
+   "w": "legendary",
+   "start": 28.607,
+   "end": 29.179
+  },
+  {
+   "w": "king.",
+   "start": 29.179,
+   "end": 29.518
+  },
+  {
+   "w": "But",
+   "start": 29.679,
+   "end": 29.786
+  },
+  {
+   "w": "it's",
+   "start": 29.786,
+   "end": 29.929
+  },
+  {
+   "w": "from",
+   "start": 29.929,
+   "end": 30.125
+  },
+  {
+   "w": "a",
+   "start": 30.125,
+   "end": 30.268
+  },
+  {
+   "w": "layer",
+   "start": 30.268,
+   "end": 30.446
+  },
+  {
+   "w": "about",
+   "start": 30.446,
+   "end": 30.821
+  },
+  {
+   "w": "1,000",
+   "start": 30.821,
+   "end": 31.679
+  },
+  {
+   "w": "years",
+   "start": 31.679,
+   "end": 32.0
+  },
+  {
+   "w": "older",
+   "start": 32.0,
+   "end": 32.446
+  },
+  {
+   "w": "than",
+   "start": 32.446,
+   "end": 32.768
+  },
+  {
+   "w": "Homer's",
+   "start": 32.768,
+   "end": 33.232
+  },
+  {
+   "w": "Troy,",
+   "start": 33.232,
+   "end": 33.705
+  },
+  {
+   "w": "and",
+   "start": 33.705,
+   "end": 33.866
+  },
+  {
+   "w": "he",
+   "start": 33.866,
+   "end": 34.098
+  },
+  {
+   "w": "smuggles",
+   "start": 34.098,
+   "end": 34.562
+  },
+  {
+   "w": "it",
+   "start": 34.562,
+   "end": 34.741
+  },
+  {
+   "w": "out",
+   "start": 34.741,
+   "end": 34.937
+  },
+  {
+   "w": "of",
+   "start": 34.937,
+   "end": 35.062
+  },
+  {
+   "w": "the",
+   "start": 35.062,
+   "end": 35.152
+  },
+  {
+   "w": "country.",
+   "start": 35.152,
+   "end": 35.509
+  },
+  {
+   "w": "A",
+   "start": 35.687,
+   "end": 35.812
+  },
+  {
+   "w": "legend",
+   "start": 35.812,
+   "end": 36.17
+  },
+  {
+   "w": "found,",
+   "start": 36.17,
+   "end": 36.687
+  },
+  {
+   "w": "and",
+   "start": 36.687,
+   "end": 36.964
+  },
+  {
+   "w": "nearly",
+   "start": 36.964,
+   "end": 37.357
+  },
+  {
+   "w": "ruined,",
+   "start": 37.357,
+   "end": 37.991
+  },
+  {
+   "w": "by",
+   "start": 37.991,
+   "end": 38.188
+  },
+  {
+   "w": "its",
+   "start": 38.188,
+   "end": 38.402
+  },
+  {
+   "w": "hunter.",
+   "start": 38.402,
+   "end": 38.616
+  },
+  {
+   "w": "Every",
+   "start": 38.857,
+   "end": 39.125
+  },
+  {
+   "w": "legend",
+   "start": 39.125,
+   "end": 39.571
+  },
+  {
+   "w": "has",
+   "start": 39.571,
+   "end": 39.938
+  },
+  {
+   "w": "a",
+   "start": 39.938,
+   "end": 40.009
+  },
+  {
+   "w": "beginning.",
+   "start": 40.009,
+   "end": 40.563
+  }
+ ]
+}

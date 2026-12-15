@@ -445,12 +445,14 @@ const PROPS = {
   stones(g) { for (let i = 0; i < 5; i++) { const b = ball(g, rnd(.08, .22), [0x8a8a80, 0x7a7a72, 0x9a948a][i % 3], [rnd(-.6, .6), .05, rnd(-.4, .4)], .02, 0); b.scale.y = .6; } },
   flowerpot(g, o) { cyl(g, .2, .15, .35, 0xb0603a, [0, .17, 0], .03, 10); for (let i = 0; i < 5; i++) { cyl(g, .015, .015, .4, 0x3a8a4a, [rnd(-.1, .1), .5, rnd(-.1, .1)], 0, 4); ball(g, .07, [0xe85a6a, 0xffd23a, 0xffffff][i % 3], [rnd(-.12, .12), .72, rnd(-.12, .12)], .015, 1); } },
   lamppost(g) { cyl(g, .07, .1, 4, 0x2a2a30, [0, 2, 0], .03, 8); box(g, .45, .55, .45, 0xffe0a0, [0, 4.2, 0], .04); const l = new THREE.PointLight(0xffd090, 4, 10, 1.8); l.position.set(0, 4, 0); g.add(l); },
-  model(g, o) {   // a Blender model (assets/models/<name>.glb), drawn like the rest: toon shading + ink outline
-    const src = MODELS[o.name]; if (!src) { console.warn('model not found: ' + o.name + ' (make it with Blender → assets/models)'); return {}; }
+  model(g, o) { const src = MODELS[o.name]; if (!src) { console.warn('model not loaded:', o.name); return {}; }
     const m = src.clone(true); m.scale.setScalar(o.scale || 1); if (o.rot) m.rotation.y = o.rot; g.add(m);
-    const parts = []; m.traverse(x => { if (x.isMesh) parts.push(x); }); parts.forEach(x => { const c = x.material && x.material.color ? '#' + x.material.color.getHexString() : '#c8b898';
-      x.material = o.toon === false ? x.material : toon(o.color || c); x.castShadow = x.receiveShadow = true; if (o.ink !== false) ink(x, o.inkW ?? .03); });
-    return { tick: o.spin ? t => { m.rotation.y = (o.rot || 0) + t * o.spin; } : null }; },
+    // o.colorAt(t) → a colour for the copper/green parts over time (e.g. a statue that weathers); other parts keep theirs
+    const live = []; const parts = []; m.traverse(x => { if (x.isMesh) parts.push(x); }); parts.forEach(x => { const mc = x.material && x.material.color, c = mc ? '#' + mc.getHexString() : '#c8b898';
+      const green = mc && mc.g > mc.r + .05 && mc.g > mc.b;
+      x.material = o.toon === false ? x.material : o.colorAt && green ? toon(c, {}) : toon(o.color || c); if (o.colorAt && green) live.push(x);
+      x.castShadow = x.receiveShadow = true; if (o.ink !== false) ink(x, o.inkW ?? .03); });
+    return { tick: t => { if (o.spin) m.rotation.y = (o.rot || 0) + t * o.spin; if (live.length) { const col = o.colorAt(t); live.forEach(x => x.material.color.set(col)); } } }; },
   greatwall(g, o) {   // a wall snaking over green hills along o.pts [[x, z]…]; o.earth = an old rammed-earth wall (no bricks, no towers)
     const pts = o.pts, amp = o.amp ?? 2.2, H0 = o.h || 2.6, W0 = o.w || 2.2, col = o.color || (o.earth ? 0xc8a878 : 0x9a8e7e), top = o.earth ? 0xb89868 : 0xb8ac9a, base = (x, z) => amp * (.5 + .5 * Math.sin(x * .13 + z * .09));
     for (let i = 0; i + 1 < pts.length; i++) { const [x0, z0] = pts[i], [x1, z1] = pts[i + 1], L = Math.hypot(x1 - x0, z1 - z0), mx = (x0 + x1) / 2, mz = (z0 + z1) / 2, b = base(mx, mz), q = new THREE.Group();

@@ -1,0 +1,601 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "The microwave oven was invented because of a melted candy bar. 1940s, Massachusetts. Percy Spencer, an engineer who never went past grammar school, is working on radar at Raytheon. He's standing next to a magnetron, the tube that powers radar. Then he notices the candy bar in his pocket has melted. Most people would shrug. He gets curious. He aims the tube at an egg. It explodes. He realizes these waves can cook food. Raytheon patents it and the first microwave oven goes on sale. Almost six feet tall, about 750 pounds. His reward for the patent? The same $2 bonus Raytheon gave every inventor on staff. A melted snack, now in kitchens everywhere. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "The",
+   "start": 0.0,
+   "end": 0.107
+  },
+  {
+   "w": "microwave",
+   "start": 0.107,
+   "end": 0.589
+  },
+  {
+   "w": "oven",
+   "start": 0.589,
+   "end": 0.911
+  },
+  {
+   "w": "was",
+   "start": 0.911,
+   "end": 1.161
+  },
+  {
+   "w": "invented",
+   "start": 1.161,
+   "end": 1.589
+  },
+  {
+   "w": "because",
+   "start": 1.589,
+   "end": 2.054
+  },
+  {
+   "w": "of",
+   "start": 2.054,
+   "end": 2.232
+  },
+  {
+   "w": "a",
+   "start": 2.232,
+   "end": 2.339
+  },
+  {
+   "w": "melted",
+   "start": 2.339,
+   "end": 2.732
+  },
+  {
+   "w": "candy",
+   "start": 2.732,
+   "end": 3.268
+  },
+  {
+   "w": "bar.",
+   "start": 3.268,
+   "end": 3.429
+  },
+  {
+   "w": "1940s,",
+   "start": 3.589,
+   "end": 4.652
+  },
+  {
+   "w": "Massachusetts.",
+   "start": 4.652,
+   "end": 5.187
+  },
+  {
+   "w": "Percy",
+   "start": 5.687,
+   "end": 5.866
+  },
+  {
+   "w": "Spencer,",
+   "start": 5.866,
+   "end": 6.491
+  },
+  {
+   "w": "an",
+   "start": 6.491,
+   "end": 6.58
+  },
+  {
+   "w": "engineer",
+   "start": 6.58,
+   "end": 7.009
+  },
+  {
+   "w": "who",
+   "start": 7.009,
+   "end": 7.187
+  },
+  {
+   "w": "never",
+   "start": 7.187,
+   "end": 7.509
+  },
+  {
+   "w": "went",
+   "start": 7.509,
+   "end": 7.705
+  },
+  {
+   "w": "past",
+   "start": 7.705,
+   "end": 8.009
+  },
+  {
+   "w": "grammar",
+   "start": 8.009,
+   "end": 8.33
+  },
+  {
+   "w": "school,",
+   "start": 8.33,
+   "end": 8.812
+  },
+  {
+   "w": "is",
+   "start": 8.795,
+   "end": 8.902
+  },
+  {
+   "w": "working",
+   "start": 8.902,
+   "end": 9.205
+  },
+  {
+   "w": "on",
+   "start": 9.205,
+   "end": 9.42
+  },
+  {
+   "w": "radar",
+   "start": 9.42,
+   "end": 9.777
+  },
+  {
+   "w": "at",
+   "start": 9.777,
+   "end": 10.045
+  },
+  {
+   "w": "Raytheon.",
+   "start": 10.045,
+   "end": 10.42
+  },
+  {
+   "w": "He's",
+   "start": 10.598,
+   "end": 10.741
+  },
+  {
+   "w": "standing",
+   "start": 10.741,
+   "end": 11.045
+  },
+  {
+   "w": "next",
+   "start": 11.045,
+   "end": 11.313
+  },
+  {
+   "w": "to",
+   "start": 11.313,
+   "end": 11.438
+  },
+  {
+   "w": "a",
+   "start": 11.438,
+   "end": 11.563
+  },
+  {
+   "w": "magnetron,",
+   "start": 11.563,
+   "end": 12.223
+  },
+  {
+   "w": "the",
+   "start": 12.223,
+   "end": 12.295
+  },
+  {
+   "w": "tube",
+   "start": 12.295,
+   "end": 12.634
+  },
+  {
+   "w": "that",
+   "start": 12.634,
+   "end": 12.812
+  },
+  {
+   "w": "powers",
+   "start": 12.812,
+   "end": 13.187
+  },
+  {
+   "w": "radar.",
+   "start": 13.187,
+   "end": 13.562
+  },
+  {
+   "w": "Then",
+   "start": 13.786,
+   "end": 13.982
+  },
+  {
+   "w": "he",
+   "start": 13.982,
+   "end": 14.161
+  },
+  {
+   "w": "notices",
+   "start": 14.161,
+   "end": 14.714
+  },
+  {
+   "w": "the",
+   "start": 14.714,
+   "end": 15.054
+  },
+  {
+   "w": "candy",
+   "start": 15.054,
+   "end": 15.464
+  },
+  {
+   "w": "bar",
+   "start": 15.464,
+   "end": 15.607
+  },
+  {
+   "w": "in",
+   "start": 15.607,
+   "end": 15.732
+  },
+  {
+   "w": "his",
+   "start": 15.732,
+   "end": 15.821
+  },
+  {
+   "w": "pocket",
+   "start": 15.821,
+   "end": 16.214
+  },
+  {
+   "w": "has",
+   "start": 16.214,
+   "end": 16.411
+  },
+  {
+   "w": "melted.",
+   "start": 16.411,
+   "end": 17.018
+  },
+  {
+   "w": "Most",
+   "start": 17.098,
+   "end": 17.277
+  },
+  {
+   "w": "people",
+   "start": 17.277,
+   "end": 17.58
+  },
+  {
+   "w": "would",
+   "start": 17.58,
+   "end": 17.777
+  },
+  {
+   "w": "shrug.",
+   "start": 17.777,
+   "end": 18.259
+  },
+  {
+   "w": "He",
+   "start": 18.33,
+   "end": 18.562
+  },
+  {
+   "w": "gets",
+   "start": 18.562,
+   "end": 18.866
+  },
+  {
+   "w": "curious.",
+   "start": 18.866,
+   "end": 19.295
+  },
+  {
+   "w": "He",
+   "start": 19.652,
+   "end": 19.759
+  },
+  {
+   "w": "aims",
+   "start": 19.759,
+   "end": 20.009
+  },
+  {
+   "w": "the",
+   "start": 20.009,
+   "end": 20.17
+  },
+  {
+   "w": "tube",
+   "start": 20.17,
+   "end": 20.491
+  },
+  {
+   "w": "at",
+   "start": 20.491,
+   "end": 20.687
+  },
+  {
+   "w": "an",
+   "start": 20.687,
+   "end": 20.812
+  },
+  {
+   "w": "egg.",
+   "start": 20.812,
+   "end": 21.277
+  },
+  {
+   "w": "It",
+   "start": 21.312,
+   "end": 21.384
+  },
+  {
+   "w": "explodes.",
+   "start": 21.384,
+   "end": 22.116
+  },
+  {
+   "w": "He",
+   "start": 22.33,
+   "end": 22.437
+  },
+  {
+   "w": "realizes",
+   "start": 22.437,
+   "end": 22.92
+  },
+  {
+   "w": "these",
+   "start": 22.92,
+   "end": 23.277
+  },
+  {
+   "w": "waves",
+   "start": 23.277,
+   "end": 23.723
+  },
+  {
+   "w": "can",
+   "start": 23.723,
+   "end": 23.937
+  },
+  {
+   "w": "cook",
+   "start": 23.937,
+   "end": 24.259
+  },
+  {
+   "w": "food.",
+   "start": 24.259,
+   "end": 24.839
+  },
+  {
+   "w": "Raytheon",
+   "start": 25.036,
+   "end": 25.304
+  },
+  {
+   "w": "patents",
+   "start": 25.304,
+   "end": 25.696
+  },
+  {
+   "w": "it",
+   "start": 25.696,
+   "end": 25.946
+  },
+  {
+   "w": "and",
+   "start": 25.946,
+   "end": 26.161
+  },
+  {
+   "w": "the",
+   "start": 26.161,
+   "end": 26.25
+  },
+  {
+   "w": "first",
+   "start": 26.25,
+   "end": 26.607
+  },
+  {
+   "w": "microwave",
+   "start": 26.607,
+   "end": 27.054
+  },
+  {
+   "w": "oven",
+   "start": 27.054,
+   "end": 27.304
+  },
+  {
+   "w": "goes",
+   "start": 27.304,
+   "end": 27.571
+  },
+  {
+   "w": "on",
+   "start": 27.571,
+   "end": 27.75
+  },
+  {
+   "w": "sale.",
+   "start": 27.75,
+   "end": 28.214
+  },
+  {
+   "w": "Almost",
+   "start": 28.232,
+   "end": 28.5
+  },
+  {
+   "w": "six",
+   "start": 28.5,
+   "end": 28.893
+  },
+  {
+   "w": "feet",
+   "start": 28.893,
+   "end": 29.054
+  },
+  {
+   "w": "tall,",
+   "start": 29.054,
+   "end": 29.643
+  },
+  {
+   "w": "about",
+   "start": 29.643,
+   "end": 29.804
+  },
+  {
+   "w": "750",
+   "start": 29.804,
+   "end": 30.714
+  },
+  {
+   "w": "pounds.",
+   "start": 30.714,
+   "end": 31.071
+  },
+  {
+   "w": "His",
+   "start": 31.411,
+   "end": 31.536
+  },
+  {
+   "w": "reward",
+   "start": 31.536,
+   "end": 31.893
+  },
+  {
+   "w": "for",
+   "start": 31.893,
+   "end": 32.036
+  },
+  {
+   "w": "the",
+   "start": 32.036,
+   "end": 32.125
+  },
+  {
+   "w": "patent?",
+   "start": 32.125,
+   "end": 32.598
+  },
+  {
+   "w": "The",
+   "start": 32.652,
+   "end": 32.741
+  },
+  {
+   "w": "same",
+   "start": 32.741,
+   "end": 33.018
+  },
+  {
+   "w": "$2",
+   "start": 33.018,
+   "end": 33.438
+  },
+  {
+   "w": "bonus",
+   "start": 33.438,
+   "end": 33.92
+  },
+  {
+   "w": "Raytheon",
+   "start": 33.92,
+   "end": 34.348
+  },
+  {
+   "w": "gave",
+   "start": 34.348,
+   "end": 34.598
+  },
+  {
+   "w": "every",
+   "start": 34.598,
+   "end": 35.045
+  },
+  {
+   "w": "inventor",
+   "start": 35.045,
+   "end": 35.438
+  },
+  {
+   "w": "on",
+   "start": 35.438,
+   "end": 35.634
+  },
+  {
+   "w": "staff.",
+   "start": 35.634,
+   "end": 36.134
+  },
+  {
+   "w": "A",
+   "start": 36.196,
+   "end": 36.304
+  },
+  {
+   "w": "melted",
+   "start": 36.304,
+   "end": 36.625
+  },
+  {
+   "w": "snack,",
+   "start": 36.625,
+   "end": 37.277
+  },
+  {
+   "w": "now",
+   "start": 37.277,
+   "end": 37.509
+  },
+  {
+   "w": "in",
+   "start": 37.509,
+   "end": 37.795
+  },
+  {
+   "w": "kitchens",
+   "start": 37.795,
+   "end": 38.134
+  },
+  {
+   "w": "everywhere.",
+   "start": 38.134,
+   "end": 38.652
+  },
+  {
+   "w": "Every",
+   "start": 38.946,
+   "end": 39.214
+  },
+  {
+   "w": "legend",
+   "start": 39.214,
+   "end": 39.571
+  },
+  {
+   "w": "has",
+   "start": 39.571,
+   "end": 39.911
+  },
+  {
+   "w": "a",
+   "start": 39.911,
+   "end": 39.982
+  },
+  {
+   "w": "beginning.",
+   "start": 39.982,
+   "end": 40.25
+  }
+ ]
+}
