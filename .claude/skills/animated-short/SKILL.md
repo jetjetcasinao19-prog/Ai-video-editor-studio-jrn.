@@ -423,6 +423,9 @@ older shorts still render; don't start new videos there.)
   backgrounds (`dof` .55 default), hand-painted grounds (stone cobbles, bladed grass, pebbled dirt, rippled sand),
   framed windows with curtains, cloth shading and folds on every torso. Stills check: backgrounds readable, no grey
   haze, ground has detail up close.
+- **Quality pass round 3 (automatic):** eye shine + bolder outlines; slow push on still shots (`hold: true` to keep one
+  still) and a punch in on every hard cut; distant townspeople dressed for the era + birds; gold words pop bigger with a
+  burst. Use `hot` words for the 3–6 most important words of the script — the burst only works if it's rare.
 - **The toolbox, in order:** the 2.5D engine makes the short → Blender props for landmarks and objects the built-in
   boxes can't do well → Remotion `PropReveal` for 3D hero shots, intros, chapter cards and thumbnails.
 - **Remotion hero shots** (STYLE.md → "Remotion hero shots"): `animate/remotion3d/` (Remotion + three.js + React Three

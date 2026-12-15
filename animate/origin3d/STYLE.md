@@ -286,3 +286,14 @@ Built into the engine — every new render gets it with no story changes:
   cracks; sand has wind ripples. Story colour options still work.
 - **Town windows:** a cream frame, a sill, crossbars, curtains and a glint.
 - **Cloth shading:** every torso gets a shadow side, a lit side, a shadow under the head and fold lines at waist and hem.
+
+### Quality pass, round 3 (Dec 2026): characters, camera, backgrounds, text
+- **Characters:** a white shine in every pupil (all open-eye expressions), outlines 12% bolder (`INKBOLD` in chars.js).
+- **Camera:** a shot whose camera would sit still gets a slow 7% push in (`hold: true` on a shot keeps it dead still);
+  every hard cut (no `tr`) lands with a small punch in over 0.2 s (`meta.cutPunch: false` turns it off).
+- **Backgrounds:** a town set gets people walking in the distance (two lanes behind the action, dressed for the town's
+  era: old/village → old, 1860s, 1930s, modern, dutch → 1600s, ottoman → persian; `townEra` to choose, `townLife: false`
+  to turn off) and every day/dusk sky gets a few birds (`birds: false` to turn off).
+- **Text:** gold (`meta.hot`) words pop 22% bigger with a small tilt and a burst of gold lines for 0.35 s.
+- Test: `node test/origin3d.test.mjs` now also draws real frames of finished shorts, so a set that fails to build fails
+  the test.
