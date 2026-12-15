@@ -426,6 +426,9 @@ older shorts still render; don't start new videos there.)
 - **Quality pass round 3 (automatic):** eye shine + bolder outlines; slow push on still shots (`hold: true` to keep one
   still) and a punch in on every hard cut; distant townspeople dressed for the era + birds; gold words pop bigger with a
   burst. Use `hot` words for the 3–6 most important words of the script — the burst only works if it's rare.
+- **Master prompt (Dec 2026): set `meta.master: true` on every 2.5D short** — ~78 % 0.3 s cross-dissolves, smooth moving
+  shots, no speed lines or cut punch, a light change in the last act (`meta.light` near 80 %). STYLE.md → "The master
+  prompt in the engine".
 - **Clarity rule (Dec 2026):** pictures are sharp — no background blur (`style.json` dof 0), no soft foreground blobs
   (`meta.softForeground` only on purpose), short motion blur. Never set `meta.dof`; one shot may use `dof: .3`.
 - **The toolbox, in order:** the 2.5D engine makes the short → Blender props for landmarks and objects the built-in

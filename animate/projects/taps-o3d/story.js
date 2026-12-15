@@ -12,7 +12,7 @@
 // 1891 (Arlington National Cemetery; U.S. Army; Library of Congress).
 export const meta = {
   title: 'The Real Story of Taps', slug: 'taps-o3d', voice: 'voice.mp3', duration: 34.8,
-  pace: 1.2, pulse: .03, punch: .12, camSpeed: 2.1,
+  pace: 1.2, pulse: .03, punch: .12, camSpeed: 2.1, master: true,
   hot: /legend\.|real|lights-out|reworks|bugler,|first|copy|taps\.|funerals\.|goodbye\./i,
   hook: 'THE POCKET MYTH', hookB: 'TAPS WASN’T FOUND',
   rehook: [17.56, 'THAT NIGHT…'],
@@ -20,7 +20,7 @@ export const meta = {
   look: 'war',
   freeze: [[8.9, 'DANIEL BUTTERFIELD', 'Union general', 1.0], [16.9, 'OLIVER NORTON', 'brigade bugler', 1.0]],
   fx: [['legend.', 'stamp:MYTH', .5], ['first', 'punch', .3]],
-  light: [[17.56, 'flicker', 2.4]],
+  light: [[17.56, 'flicker', 2.4], [27.84, 'sunburst', 1.4]],
   sources: [['Butterfield', 'Arlington National Cemetery'], ['official', 'U.S. Army'], ['1891,', 'Library of Congress']],
   series: 'WAR STORIES', part: 4,
   cameo: { set: 'camp', pos: [-5.4, 0, -2.6], h: .6 },

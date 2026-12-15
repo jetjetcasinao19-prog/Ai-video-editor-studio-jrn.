@@ -12,13 +12,13 @@
 // beneath (National Park Service).
 export const meta = {
   title: "She Wasn't Always Green", slug: 'statue-of-liberty-o3d', voice: 'voice.mp3', duration: 36.0,
-  pace: 1.2, pulse: .03, punch: .12, camSpeed: 2.1,
+  pace: 1.2, pulse: .03, punch: .12, camSpeed: 2.1, master: true,
   hot: /green\.|penny\.|copper|pennies\.|sea|brown|paint|furious\.|sacrilege\.|dropped\.|protects|famous/i,
   hook: 'SHE WAS BROWN?', hookB: 'NOT ALWAYS GREEN',
   rehook: ['But', 'BUT THE SEA…'],
   pops: [['October', 'OCT 28, 1886', 1.4], ['1906,', '1906', 1.2]],
   fx: [['unveiled,', 'confetti', .8], ['furious.', 'shake', .4], ['dropped.', 'punch', .3]],
-  light: [[15.41, 'sunburst', 2.3]],
+  light: [[15.41, 'sunburst', 2.3], [28.8, 'sunburst', 1.4]],
   waitFor: [13.14, 17.69, 'WATCH HER COLOR'],
   sources: [['October', 'National Park Service'], ['sacrilege.', 'National Park Service']],
   series: 'EVERYDAY ORIGINS', part: 5,
