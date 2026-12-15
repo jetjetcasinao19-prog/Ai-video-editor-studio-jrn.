@@ -37,3 +37,6 @@ One row per full render (written by make.py). Before a new short, read the last 
 | 2026-12-16 | statue-of-liberty-o3d | 36.0 s | 10 | 1.5 | 10.5 | 74 C | 4 frame problem(s); motion 10 % (aim 15 %); 2 shot note(s) |
 | 2026-12-16 | rubicon-o3d | 40.2 s | 10 | 1 | 4.3 | 73 C | 7 frame problem(s); motion 10 % (aim 15 %); 1 shot note(s) |
 | 2026-12-16 | monopoly-o3d | 39.0 s | 10 | 0.7 | 13.1 | 75 C | 23 frame problem(s); motion 10 % (aim 15 %) |
+| 2026-12-16 | mickey-mouse-o3d | 36.9 s | 13 | 1.1 | 16.9 | 87 B | 3 frame problem(s); loop seam 17 (aim under 15) |
+| 2026-12-16 | microwave-o3d | 40.7 s | 11 | 0.7 | 15.9 | 65 D | 10 frame problem(s); motion 11 % (aim 15 %); 3 shot note(s) |
+| 2026-12-16 | we-can-do-it-o3d | 38.6 s | 11 | 1.1 | 7.1 | 73 C | 11 frame problem(s); motion 11 % (aim 15 %); 1 shot note(s) |

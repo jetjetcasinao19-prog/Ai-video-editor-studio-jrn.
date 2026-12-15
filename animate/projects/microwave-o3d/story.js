@@ -12,14 +12,14 @@
 // Spencer got the standard $2 patent bonus Raytheon paid its inventors (Smithsonian Magazine; Lemelson-MIT; Raytheon).
 export const meta = {
   title: 'The $2 Microwave', slug: 'microwave-o3d', voice: 'voice.mp3', duration: 40.7,
-  pace: 1.2, pulse: .03, punch: .12, camSpeed: 2.1,
+  pace: 1.2, pulse: .03, punch: .12, camSpeed: 2.1, master: true,
   hot: /melted|candy|radar|magnetron|curious|egg\.|explodes|cook|six|750|\$2|everywhere/i,
   hook: 'A MELTED CANDY BAR?', hookB: 'HE GOT $2 FOR THIS',
   rehook: ['Then', 'THEN THIS…'],
   pops: [['1940s,', '1940s', 1.2], ['six', '6 FEET', 1.0]],
   freeze: [[5.75, 'PERCY SPENCER', 'Raytheon engineer', 1.0]],
   fx: [['explodes.', 'shake', .5], ['explodes.', 'punch', .3], ['melted.', 'punch', .3], ['staff.', 'stamp:THAT’S IT?', .5]],
-  light: [[22.4, 'sunburst', 1.4]],
+  light: [[22.4, 'sunburst', 1.4], [32.56, 'sunburst', 1.4]],
   waitFor: [19.6, 21.38, 'WATCH THE EGG'],
   sources: [['Percy', 'Smithsonian Magazine'], ['patents', 'US Patent 2,495,429'], ['reward', 'Lemelson-MIT']],
   series: 'EVERYDAY ORIGINS', part: 3,

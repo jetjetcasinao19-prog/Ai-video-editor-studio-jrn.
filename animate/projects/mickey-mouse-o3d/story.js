@@ -13,14 +13,14 @@
 // 1 January 2024 (Walt Disney Family Museum; Library of Congress; Duke Center for the Study of the Public Domain).
 export const meta = {
   title: 'Mickey Was Plan B', slug: 'mickey-mouse-o3d', voice: 'voice.mp3', duration: 36.9,
-  pace: 1.2, pulse: .025, punch: .1, camSpeed: 1.6,
+  pace: 1.2, pulse: .025, punch: .1, camSpeed: 1.6, master: true,
   hot: /lost|star\.|oswald|universal|leaving|mouse\.|sound\.|whistles|loves|public|famous/i,
   hook: 'HE LOST HIS STAR', hookB: 'MICKEY WAS PLAN B',
   rehook: ['With', 'PLAN B…'],
   pops: [['1928.', '1928', 1.2], ['November', 'NOV 18, 1928', 1.4], ['2024,', '2024', 1.2]],
   freeze: [[16.2, 'UB IWERKS', 'Walt’s animator', 1.0]],
   fx: [['leaving', 'shake', .4], ['whistles.', 'punch', .3], ['domain.', 'stamp:FREE TO USE', .5]],
-  light: [[23.7, 'flicker', 4.2]],
+  light: [[23.7, 'flicker', 4.2], [29.52, 'sunburst', 1.4]],
   waitFor: [18.4, 22.1, 'THE FIRST SHOW'],
   sources: [['Universal', 'Walt Disney Family Museum'], ['Steamboat', 'Library of Congress'], ['public', 'Duke Center for the Public Domain']],
   series: 'EVERYDAY ORIGINS', part: 2,

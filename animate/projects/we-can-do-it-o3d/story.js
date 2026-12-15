@@ -13,7 +13,7 @@
 // (National Museum of American History; Library of Congress).
 export const meta = {
   title: 'The Poster Nobody Saw', slug: 'we-can-do-it-o3d', voice: 'voice.mp3', duration: 38.6,
-  pace: 1.2, pulse: .03, punch: .12, camSpeed: 2.1,
+  pace: 1.2, pulse: .03, punch: .12, camSpeed: 2.1, master: true,
   hot: /famous|nobody|motivated\.|two|disappears\.|someone|song,|rediscovered\.|everywhere\.|strength\./i,
   hook: 'NOBODY SAW IT', hookB: 'IT WAS UP 2 WEEKS',
   rehook: ['Then', 'THEN IT VANISHED'],
@@ -21,6 +21,7 @@ export const meta = {
   look: 'war',
   freeze: [[6.1, 'J. HOWARD MILLER', 'artist', 1.0]],
   fx: [['disappears.', 'punch', .3], ['rediscovered.', 'confetti', .7], ['everywhere.', 'shake', .3]],
+  light: [[30.88, 'sunburst', 1.4]],
   sources: [['Westinghouse,', 'National Museum of American History'], ['Rosie', 'Library of Congress']],
   series: 'WAR STORIES', part: 5,
   cameo: { set: 'factory', pos: [5.2, 0, -1.6], h: .6 },
