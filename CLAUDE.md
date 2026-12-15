@@ -117,6 +117,14 @@ submodules, `pipeline/` and `google-flow-mcp/` out (Settings → Pages → Sourc
 GitHub Actions). Never switch Pages back to "Deploy from a branch": the default
 builder downloads the submodules and fails.
 
+## Blender (cloud, GitHub Actions)
+`.github/workflows/blender.yml` installs Blender (snap, latest stable — 5.3.1 in Dec 2026) on a GitHub machine and
+runs a script from `animate/blender/` headless (Cycles on the CPU; no graphics card). Whatever the script writes to
+`animate/blender/out/` is kept as the "blender-output" download for 14 days. Run it from a phone: GitHub app or
+github.com → Actions → Blender → Run workflow → script name → Run; or list script names in `animate/blender/queue.txt`
+and push to main. Test script: `animate/blender/test_scene.py` (a 9:16 picture + a `.glb` model three.js can load).
+Blender does not run in Claude's cloud session or on the phone. It is not part of the phone app and is left out of Pages.
+
 ## radare2 (linked repo, reverse-engineering tool)
 `radare2/` is a git **submodule**: a link to the official
 radareorg/radare2 repository (not a fork) at a fixed commit. It is a
