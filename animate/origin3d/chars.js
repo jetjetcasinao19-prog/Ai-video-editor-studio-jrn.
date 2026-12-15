@@ -352,6 +352,13 @@ export function drawPerson(c, kind, o = {}) {
     poly(c, [[cx - 30, sh], [cx + 30, sh], [cx + 56, hem - 4], [cx - 52, hem - 4]], O.inner, 8);
     for (const s of [-1, 1]) poly(c, [[cx + s * 30, sh - 6], [cx + s * 118, sh + 44], [cx + s * 74, sh + 68], [cx + s * 96, sh + 96], [cx + s * 44, sh + 128]], O.jacket, 8);
   }
+  { // cloth shading (Dec 2026 quality pass): a shadow side, a lit side, folds at the waist and hem — clipped to the torso
+    c.save(); c.beginPath(); const tp = [[cx - 80, sh], [cx + 80, sh], [cx + 108 + flare + hsw, hem], [cx - 108 - flare + hsw, hem]]; c.moveTo(...tp[0]); tp.slice(1).forEach(p => c.lineTo(...p)); c.closePath(); c.clip();
+    const sd = c.createLinearGradient(cx - 120, 0, cx + 130 + flare, 0); sd.addColorStop(0, 'rgba(255,255,255,.12)'); sd.addColorStop(.35, 'rgba(255,255,255,0)'); sd.addColorStop(.62, 'rgba(40,15,10,0)'); sd.addColorStop(1, 'rgba(40,15,10,.26)'); c.fillStyle = sd; c.fillRect(cx - 260, sh - 20, 520, hem - sh + 40);
+    const tb = c.createLinearGradient(0, sh, 0, sh + 70); tb.addColorStop(0, 'rgba(40,15,10,.22)'); tb.addColorStop(1, 'rgba(40,15,10,0)'); c.fillStyle = tb; c.fillRect(cx - 260, sh, 520, 70);   // shadow under the head
+    c.strokeStyle = 'rgba(40,15,10,.28)'; c.lineWidth = 5; c.lineCap = 'round';
+    for (const [x0, y0, x1, y1] of [[-70, hip - 70, -40, hip - 10], [74, hip - 80, 52, hip - 16], [-96 - flare * .6, hem - 70, -70 - flare * .4, hem - 4], [96 + flare * .6, hem - 64, 76 + flare * .4, hem - 4]]) { c.beginPath(); c.moveTo(cx + x0 + hsw * .5, y0); c.quadraticCurveTo(cx + (x0 + x1) / 2 + 10 + hsw * .7, (y0 + y1) / 2, cx + x1 + hsw, y1); c.stroke(); }
+    c.restore(); }
   if (O.trim) for (let i = 0; i < 4; i++) for (const s of [-1, 1]) circle(c, cx + s * (62 + i * 4), sh + 130 + i * 42, 10, O.trim, 5);
   if (O.fur) { poly(c, [[cx - 24, sh + 4], [cx + 24, sh + 4], [cx + 30, hem], [cx - 30, hem]], O.fur, 8); poly(c, [[cx - 112 - flare, hem - 34], [cx + 112 + flare, hem - 34], [cx + 108 + flare, hem], [cx - 108 - flare, hem]], O.fur, 8); }
   if (O.belt) poly(c, [[cx - 108, hip - 60], [cx + 108, hip - 60], [cx + 114, hip - 26], [cx - 114, hip - 26]], O.belt, 8);

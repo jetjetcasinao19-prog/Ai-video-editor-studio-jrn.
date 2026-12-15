@@ -331,7 +331,11 @@ function snowfall(scene) {
 function town(scene, era, [r0, r1], lit, snow, skip = [-.5, .5]) {
   const cols = { old: [0xf3e3c8, 0xe9cba2, 0xd9a58a, 0xc8d8c0], '1860s': [0xa8523a, 0x8e4432, 0xb86a4a, 0x7a3a2e], '1930s': [0xd8c4a0, 0xb8a080, 0xc8b8a8, 0x9a8a7a], village: [0xf3efe6, 0xe8d8b8, 0xd0e0e8, 0xe8c8b0],
     modern: [0x8aa8c8, 0x6a88a8, 0xb8c8d8, 0x5a6a7a], dutch: [0x8e3a2a, 0x6a2a20, 0x3a2a20, 0xb86a4a], ottoman: [0xf6f0e2, 0xeee2c8, 0xf2e8d8, 0xe8d8c0] }[era];
-  const winT = (on, glass) => canvasTex(64, 64, g => { g.fillStyle = on ? '#ffd88a' : glass ? '#4a6a8a' : '#2a3a50'; g.fillRect(12, 10, 40, 46); if (on || glass) { g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(14, 12, 18, 18); } if (!glass) { g.fillStyle = '#5a3a2a'; g.fillRect(30, 10, 4, 46); g.fillRect(12, 30, 40, 4); } });
+  const winT = (on, glass) => canvasTex(128, 128, g => { if (!glass) { g.fillStyle = '#f2ead8'; g.fillRect(14, 10, 100, 104); g.fillStyle = '#d8ccb0'; g.fillRect(8, 108, 112, 12); }   // frame + sill
+    const gl = g.createLinearGradient(0, 18, 0, 104); gl.addColorStop(0, on ? '#ffe8a8' : glass ? '#7aa0c8' : '#3a5272'); gl.addColorStop(1, on ? '#f0a848' : glass ? '#3a5a80' : '#1e2a40'); g.fillStyle = gl; g.fillRect(22, 18, 84, 86);
+    if (!glass) { g.fillStyle = on ? 'rgba(200,90,60,.55)' : 'rgba(150,60,50,.6)'; g.beginPath(); g.moveTo(22, 18); g.quadraticCurveTo(36, 60, 26, 104); g.lineTo(22, 104); g.fill(); g.beginPath(); g.moveTo(106, 18); g.quadraticCurveTo(92, 60, 102, 104); g.lineTo(106, 104); g.fill(); }
+    g.fillStyle = 'rgba(255,255,255,.4)'; g.beginPath(); g.moveTo(30, 22); g.lineTo(54, 22); g.lineTo(30, 52); g.fill();   // glint
+    if (!glass) { g.fillStyle = '#efe6d2'; g.fillRect(61, 18, 6, 86); g.fillRect(22, 58, 84, 6); } g.strokeStyle = '#2a1c14'; g.lineWidth = 4; g.strokeRect(14, 10, 100, 104); });
   const wins = [], glass = era === 'modern', wOn = flat(0xffffff, { map: winT(true, glass) }), wOff = flat(0xffffff, { map: winT(false, glass) });
   const walls = { '1860s': ['brick', 'brick', 'plaster', 'stone'], '1930s': ['stone', 'brick', 'plaster', 'stone'], dutch: ['brick', 'brick', 'brick', 'brick'], modern: ['plaster', 'plaster', 'plaster', 'plaster'] }[era] || ['plaster', 'plaster', 'plaster', 'wood'];
   for (let i = 0; i < 70; i++) {

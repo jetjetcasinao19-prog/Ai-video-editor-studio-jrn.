@@ -6,6 +6,10 @@ const noise = (g, w, h, cols, n, r0, r1, a = 1) => { g.globalAlpha = a; for (let
 const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16), f = c => Math.max(0, Math.min(255, Math.round(c * k))); return `rgb(${f(n >> 16)},${f(n >> 8 & 255)},${f(n & 255)})`; };
 const crack = (g, x, y, n = 5) => { g.strokeStyle = 'rgba(60,40,30,.35)'; g.lineWidth = 2; g.beginPath(); g.moveTo(x, y); for (let i = 0; i < n; i++) { x += rnd(-14, 14); y += rnd(6, 16); g.lineTo(x, y); } g.stroke(); };
 
+// hand-painted ground helpers (Dec 2026): soft colour clumps that wrap around the tile edges, grass blades, pebbles
+const wrapFill = (g, w, h, x, y, r, paint) => { for (const dx of [-w, 0, w]) for (const dy of [-h, 0, h]) { if (x + dx + r < 0 || x + dx - r > w || y + dy + r < 0 || y + dy - r > h) continue; paint(x + dx, y + dy); } };
+const clumps = (g, w, h, n, rgb, r0, r1, a) => { for (let i = 0; i < n; i++) { const x = rnd(w), y = rnd(h), r = rnd(r0, r1) * w / 1024; wrapFill(g, w, h, x, y, r, (cx, cy) => { const gr = g.createRadialGradient(cx, cy, 0, cx, cy, r); gr.addColorStop(0, `rgba(${rgb},${a})`); gr.addColorStop(1, `rgba(${rgb},0)`); g.fillStyle = gr; g.fillRect(cx - r, cy - r, r * 2, r * 2); }); } };
+const rgbOf = (hex, k = 1) => { const n = parseInt(hex.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255].map(v => Math.max(0, Math.min(255, Math.round(v * k)))).join(','); };
 export const PAINT = {
   brick(g, w, h, o) { const c = o.color || '#a8523a'; g.fillStyle = o.mortar || '#c8b8a0'; g.fillRect(0, 0, w, h);
     for (let y = 0, r = 0; y < h; y += 32, r++) for (let x = (r % 2) * -32; x < w; x += 64) { g.fillStyle = shade(c, rnd(.82, 1.12)); g.fillRect(x + 3, y + 3, 58, 26); g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(x + 3, y + 24, 58, 5); g.fillStyle = 'rgba(255,255,255,.08)'; g.fillRect(x + 3, y + 3, 58, 4); }
@@ -20,19 +24,32 @@ export const PAINT = {
   stone(g, w, h, o) { const c = o.color || '#9a9088'; g.fillStyle = shade(c, .7); g.fillRect(0, 0, w, h);
     for (let y = 0, r = 0; y < h; y += 64, r++) for (let x = (r % 2) * -48; x < w; x += 96) { g.fillStyle = shade(c, rnd(.85, 1.15)); g.beginPath(); g.roundRect(x + 4, y + 4, 88 + rnd(-6, 6), 56, 10); g.fill(); g.fillStyle = 'rgba(255,255,255,.08)'; g.fillRect(x + 10, y + 8, 70, 6); }
     noise(g, w, h, ['rgba(0,0,0,.1)', 'rgba(255,255,255,.05)'], 300, 2, 7); },
-  cobble(g, w, h, o) { const c = o.color || '#8a7f78'; g.fillStyle = shade(c, .6); g.fillRect(0, 0, w, h);
-    for (let y = 0; y < h; y += 30) for (let x = (y / 30 % 2) * 18; x < w; x += 36) { g.fillStyle = shade(c, rnd(.8, 1.2)); g.beginPath(); g.ellipse(x + 18, y + 15, 16, 12, rnd(-.3, .3), 0, TAU); g.fill(); g.fillStyle = 'rgba(255,255,255,.1)'; g.beginPath(); g.ellipse(x + 14, y + 11, 8, 4, 0, 0, TAU); g.fill(); } },
+  cobble(g, w, h, o) { const c = o.color || '#8a7f78', k = w / 1024; g.fillStyle = shade(c, .5); g.fillRect(0, 0, w, h);   // irregular stones, dark gaps, a lit top on each
+    for (let y = 0, r = 0; y < h; y += 52 * k, r++) for (let x = (r % 2) * 34 * k; x < w; x += 68 * k) { const cx = x + rnd(-6, 6) * k, cy = y + rnd(-4, 4) * k, sw = rnd(52, 64) * k, sh = rnd(38, 48) * k, col = shade(c, rnd(.82, 1.18));
+      wrapFill(g, w, h, cx, cy, sw, (px, py) => { g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.roundRect(px - sw / 2 + 3 * k, py - sh / 2 + 4 * k, sw, sh, 15 * k); g.fill();
+        g.fillStyle = col; g.beginPath(); g.roundRect(px - sw / 2, py - sh / 2, sw, sh, 15 * k); g.fill();
+        const hl = g.createRadialGradient(px - sw * .2, py - sh * .25, 1, px - sw * .2, py - sh * .25, sw * .5); hl.addColorStop(0, 'rgba(255,255,255,.3)'); hl.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = hl; g.beginPath(); g.roundRect(px - sw / 2, py - sh / 2, sw, sh, 15 * k); g.fill(); }); }
+    clumps(g, w, h, 26, '40,30,20', 80, 200, .2); },
   roof(g, w, h, o) { const c = o.color || '#a8452f'; g.fillStyle = shade(c, .6); g.fillRect(0, 0, w, h);
     for (let y = 0, r = 0; y < h; y += 26, r++) for (let x = (r % 2) * -20; x < w; x += 40) { g.fillStyle = shade(c, rnd(.85, 1.15)); g.beginPath(); g.moveTo(x, y); g.lineTo(x + 38, y); g.lineTo(x + 38, y + 20); g.quadraticCurveTo(x + 19, y + 30, x, y + 20); g.fill(); } },
   tiles(g, w, h, o) { const a = o.color || '#e9ddc6', b = o.color2 || '#5b4650', n = o.n || 4, s = w / n;
     for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) { g.fillStyle = shade((x + y) % 2 ? a : b, rnd(.94, 1.04)); g.fillRect(x * s, y * s, s, s); g.strokeStyle = 'rgba(40,20,20,.4)'; g.lineWidth = 3; g.strokeRect(x * s, y * s, s, s); }
     noise(g, w, h, ['rgba(255,255,255,.1)'], 60, 10, 40, .6); },
   marble(g, w, h, o) { g.fillStyle = o.color || '#ece6dc'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(120,110,100,.25)'; for (let i = 0; i < 18; i++) { g.lineWidth = rnd(1, 3); g.beginPath(); let x = rnd(w), y = 0; g.moveTo(x, y); while (y < h) { x += rnd(-30, 30); y += rnd(20, 50); g.lineTo(x, y); } g.stroke(); } },
-  grass(g, w, h, o) { const c = o.color || '#76b452'; g.fillStyle = c; g.fillRect(0, 0, w, h); noise(g, w, h, [shade(c, .86), shade(c, 1.1), shade(c, .78)], 700, 4, 16, .7);
-    g.lineWidth = 2; for (let i = 0; i < 1400; i++) { const x = rnd(w), y = rnd(h); g.strokeStyle = i % 2 ? shade(c, .7) : shade(c, 1.18); g.beginPath(); g.moveTo(x, y); g.lineTo(x + rnd(-3, 3), y - rnd(5, 11)); g.stroke(); }
-    if (o.flowers) for (let i = 0; i < 40; i++) { g.fillStyle = ['#fff', '#ffd23a', '#e85a8a'][i % 3]; g.beginPath(); g.arc(rnd(w), rnd(h), 3, 0, TAU); g.fill(); } },
-  dirt(g, w, h, o) { const c = o.color || '#9a7048'; g.fillStyle = c; g.fillRect(0, 0, w, h); noise(g, w, h, [shade(c, .85), shade(c, 1.12), shade(c, .75)], 900, 2, 12); },
-  sand(g, w, h, o) { PAINT.dirt(g, w, h, { color: o.color || '#d9a05b' }); },
+  grass(g, w, h, o) { const c = o.color || '#76b452', k = w / 1024; g.fillStyle = c; g.fillRect(0, 0, w, h);   // clumps of light and dark, thousands of blades, a few flowers
+    clumps(g, w, h, 40, rgbOf(c, .72), 60, 170, .5); clumps(g, w, h, 30, rgbOf(c, 1.25), 50, 130, .4);
+    noise(g, w, h, [shade(c, .86), shade(c, 1.1), shade(c, .78)], 1200, 3 * k, 9 * k, .7);
+    g.lineCap = 'round'; for (let i = 0; i < 2800; i++) { const x = rnd(w), y = rnd(h), l = rnd(8, 22) * k, a = -Math.PI / 2 + rnd(-.45, .45); g.strokeStyle = [shade(c, .66), shade(c, 1.22), shade(c, .8), shade(c, 1.32)][i % 4]; g.lineWidth = rnd(1.6, 3.2) * k; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a) * l * .5 + 3 * k, y + Math.sin(a) * l * .5, x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+    const nf = o.flowers ? 90 : 26; for (let i = 0; i < nf; i++) { g.fillStyle = ['#fff', '#ffd23a', '#e85a8a', '#fff6c0'][i % 4]; g.beginPath(); g.arc(rnd(w), rnd(h), 3.4 * k, 0, TAU); g.fill(); } },
+  dirt(g, w, h, o) { const c = o.color || '#9a7048', k = w / 1024; g.fillStyle = c; g.fillRect(0, 0, w, h);   // clumps, pebbles with shadows, a few cracks
+    clumps(g, w, h, 40, rgbOf(c, .78), 60, 180, .45); clumps(g, w, h, 30, rgbOf(c, 1.22), 50, 140, .35);
+    noise(g, w, h, [shade(c, .85), shade(c, 1.12), shade(c, .75)], 1600, 2 * k, 8 * k);
+    for (let i = 0; i < 240; i++) { const x = rnd(w), y = rnd(h), r = rnd(3, 9) * k; g.fillStyle = 'rgba(40,25,15,.3)'; g.beginPath(); g.ellipse(x + 2 * k, y + 3 * k, r, r * .7, 0, 0, TAU); g.fill(); g.fillStyle = shade(c, rnd(1.05, 1.35)); g.beginPath(); g.ellipse(x, y, r, r * .7, 0, 0, TAU); g.fill(); }
+    g.strokeStyle = 'rgba(50,32,18,.35)'; g.lineWidth = 2 * k; for (let i = 0; i < 24; i++) { let x = rnd(w), y = rnd(h); g.beginPath(); g.moveTo(x, y); for (let n = 0; n < 5; n++) { x += rnd(-30, 30) * k; y += rnd(-30, 30) * k; g.lineTo(x, y); } g.stroke(); } },
+  sand(g, w, h, o) { const c = o.color || '#d9a05b', k = w / 1024; g.fillStyle = c; g.fillRect(0, 0, w, h);   // wind ripples + grains
+    clumps(g, w, h, 30, rgbOf(c, 1.15), 80, 200, .45); clumps(g, w, h, 26, rgbOf(c, .8), 60, 160, .3);
+    g.lineWidth = 3 * k; for (let y = 0; y < h; y += 26 * k) { g.strokeStyle = Math.round(y / (26 * k)) % 2 ? `rgba(${rgbOf(c, .7)},.35)` : `rgba(${rgbOf(c, 1.25)},.45)`; g.beginPath(); for (let x = 0; x <= w; x += 16 * k) g.lineTo(x, y + Math.sin(x / w * TAU * 3 + y * .3) * 6 * k + Math.sin(x / w * TAU) * 9 * k); g.stroke(); }
+    noise(g, w, h, [shade(c, .9), shade(c, 1.1), shade(c, .82)], 1800, 1.5 * k, 5 * k); },
   snow(g, w, h) { g.fillStyle = '#eef3f8'; g.fillRect(0, 0, w, h); noise(g, w, h, ['#dfe8f2', '#ffffff', '#d2deea'], 700, 6, 22, .8); g.fillStyle = 'rgba(160,190,230,.25)'; for (let i = 0; i < 30; i++) { g.beginPath(); g.ellipse(rnd(w), rnd(h), rnd(30, 70), rnd(6, 12), 0, 0, TAU); g.fill(); } },
   asphalt(g, w, h) { g.fillStyle = '#4a4a50'; g.fillRect(0, 0, w, h); noise(g, w, h, ['#55555c', '#404046', '#5e5e66'], 1600, 1, 4); g.strokeStyle = 'rgba(20,20,20,.4)'; for (let i = 0; i < 4; i++) crack(g, rnd(w), rnd(h)); },
   carpet(g, w, h, o) { const c = o.color || '#8e2a30'; g.fillStyle = c; g.fillRect(0, 0, w, h); g.strokeStyle = o.trim || '#e2b64a'; g.lineWidth = 10; g.strokeRect(40, 40, w - 80, h - 80); g.lineWidth = 4; g.strokeRect(70, 70, w - 140, h - 140);
@@ -51,7 +68,8 @@ function circleK(g, x, y, r) { g.strokeStyle = 'rgba(60,30,10,.35)'; g.lineWidth
 const cache = new Map();
 export function TEX(name, repeat = [1, 1], o = {}) {
   const key = name + JSON.stringify(o) + repeat;
-  if (!cache.has(key)) cache.set(key, canvasTex(512, 512, (g, w, h) => PAINT[name](g, w, h, o), repeat));
+  const px = ['grass', 'dirt', 'sand', 'cobble'].includes(name) ? 1024 : 512;   // grounds fill the frame: paint them finer
+  if (!cache.has(key)) cache.set(key, canvasTex(px, px, (g, w, h) => PAINT[name](g, w, h, o), repeat));
   return cache.get(key);
 }
 /** a wall texture with the corners and the floor line darkened (baked shading, no render cost) */
