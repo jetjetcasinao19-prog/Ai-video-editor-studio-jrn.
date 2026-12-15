@@ -370,6 +370,12 @@ export function drawPerson(c, kind, o = {}) {
     if (hc) { c.save(); c.beginPath(); c.arc(0, 0, 179, 0, TAU); c.clip(); c.beginPath(); c.ellipse(0, -40, 230, O.host ? 250 : 190, 0, 0, TAU); c.fillStyle = hc; c.fill(); c.restore(); c.beginPath(); c.arc(0, 0, 184, 0, TAU); paint(c, null, 10); }
     for (const sx of [-1, 1]) { c.beginPath(); c.ellipse(sx * 182, 10, 26, 40, 0, 0, TAU); paint(c, skin, 8); }
   } else {
+  // volume: a soft cel shadow on the lower side of the head, a highlight up top, warm cheeks (Dec 2026 quality pass)
+  c.save(); c.beginPath(); c.ellipse(0, 0, frx - 4, fry - 4, 0, 0, TAU); c.clip();
+  c.beginPath(); c.ellipse(0, 0, frx + 10, fry + 10, 0, 0, TAU); c.ellipse(-frx * .16, -fry * .16, frx * 1.02, fry * 1.0, 0, 0, TAU); c.fillStyle = 'rgba(90,40,30,.16)'; c.fill('evenodd');
+  const hl = c.createRadialGradient(-frx * .42, -fry * .5, 4, -frx * .42, -fry * .5, frx * .42); hl.addColorStop(0, 'rgba(255,255,255,.26)'); hl.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = hl; c.fillRect(-frx, -fry, frx * 2, fry * 2);
+  for (const sx of [-1, 1]) { const ck = c.createRadialGradient(sx * frx * .56, fry * .3, 2, sx * frx * .56, fry * .3, frx * .26); ck.addColorStop(0, 'rgba(240,110,100,.16)'); ck.addColorStop(1, 'rgba(240,110,100,0)'); c.fillStyle = ck; c.fillRect(-frx, -fry, frx * 2, fry * 2); }
+  c.restore();
   faceTint(c, { ...o, expr });
   const turn = clamp1(o.turn || 0);
   c.save(); c.translate(turn * 70, 0); c.scale(1 - Math.abs(turn) * .22, 1);

@@ -257,3 +257,21 @@ Cloud: Actions → Remotion → Run workflow (composition, props JSON, size) →
 `PropReveal {"model":"liberty","title":"…","ground":"#5a8a5a"}` in `animate/remotion3d/queue.txt`, pushed to main.
 New React scenes: add a component in `src/` and a `<Composition>` in `src/Root.tsx`; WebGL must use `--gl=swangle`
 (no graphics card in the cloud — `swiftshader` fails there).
+
+## Quality pass: characters, backgrounds, everything (Dec 2026)
+Built into the engine — every new render gets it with no story changes:
+- **Painted surfaces:** every 3D object (toon material) carries world-space paint grain in three sizes and darker grime
+  where a wall meets the ground. Big walls and floors no longer read as flat plastic. Off for one material:
+  `toon(c, { grain: false })`; strength in `lib.js` → `GRAIN`.
+- **Masonry:** `masonBox(parent, w, h, d, colour, pos, ink, kind)` draws the sides as `stone` blocks, `brick` courses,
+  rammed `earth` layers or `planks` — mortar lines, a lit top edge, every block its own shade. Used by `greatwall`
+  (stone, or earth with `earth: true`), `colosseum`, `mesa`, `crate`, `fireplace`; `house` takes `{ mason: 'brick' }`.
+  New stone/brick props: use `masonBox`, never a plain `box`.
+- **Character volume:** heads get a soft cel shadow on the lower side, a highlight on top and warm cheeks; the body
+  always keeps a shadow side and a rim light, even with the sun behind the camera; a dark contact shadow sits right
+  under the feet, so nobody floats.
+- **Mist** cards fade out as the camera comes within ~20 m, so `weather: 'mist'` is haze in the distance and never
+  whites out a shot.
+- **Speed lines / zoom bursts** keep the middle of the frame sharp (the subject stays readable) and start further out.
+- Full toolbox for a short: the engine (characters, sets, camera), **Blender props** for landmarks and objects, and
+  **Remotion `PropReveal`** for 3D hero shots, intros and thumbnails.

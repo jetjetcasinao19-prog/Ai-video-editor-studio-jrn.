@@ -414,6 +414,13 @@ older shorts still render; don't start new videos there.)
 - **Quality score**: every full render prints `QUALITY SCORE n/100` with its reasons and logs it in
   `content/quality-log.md`. Read the log's last rows before a new short; aim for A (90+), never deliver below B
   without telling the owner why. Blocked views and captions on faces are now found (and mostly fixed) automatically.
+- **Quality pass (Dec 2026, automatic — STYLE.md → "Quality pass")**: painted grain + ground grime on every 3D surface;
+  masonry walls (`masonBox(..., 'stone'|'brick'|'earth'|'planks')` — never a plain `box` for stone or brick); heads with
+  cel shadow, highlight and warm cheeks; bodies always shaded with a rim light; contact shadows under feet; mist that
+  fades near the camera; speed effects that keep the subject sharp. When checking stills, judge these: no flat plastic
+  walls, no whited-out frames, every character reads as round and standing on the ground.
+- **The toolbox, in order:** the 2.5D engine makes the short → Blender props for landmarks and objects the built-in
+  boxes can't do well → Remotion `PropReveal` for 3D hero shots, intros, chapter cards and thumbnails.
 - **Remotion hero shots** (STYLE.md → "Remotion hero shots"): `animate/remotion3d/` (Remotion + three.js + React Three
   Fiber) renders a 3 s 3D reveal of any Blender prop with a title — composition `PropReveal`, props
   `{"model":"trireme","title":"WHY SHIPS HAD EYES","ground":"#3f7fa8","sky":"#8ec9f0"}`; it frames the model from its

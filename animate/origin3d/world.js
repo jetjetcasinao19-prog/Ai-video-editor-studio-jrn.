@@ -2,7 +2,7 @@
 // and 2D people standing in 3D. A story builds each set with these, e.g.
 //   sets: { den: W => W.room({ wall: '#7a3b32', window: 'snownight', props: [['xmastree', [-2.4, 0, -2]]] }) }
 // Every builder returns a set: { scene, update(t, camera, ctx), add, people, cards }.
-import { THREE, TAU, V, clamp, smooth, rnd, toon, flat, mesh, ink, box, cyl, ball, canvasTex, speckle, sky, clouds, lights, sprite } from './lib.js';
+import { THREE, TAU, V, clamp, smooth, rnd, toon, flat, mesh, ink, box, masonBox, cyl, ball, canvasTex, speckle, sky, clouds, lights, sprite } from './lib.js';
 import { drawPerson, INK, HOST_AS, setInk } from './chars.js';
 import { drawAnimal, ANIMAL_CANVAS, ANIMAL_FEET } from './animals.js';
 import { TEX, wallTex, PAINT } from './textures.js';
@@ -417,7 +417,7 @@ const PROPS = {
   easel(g, o) { for (const s of [-1, 1]) { const l = box(g, .08, 2.6, .08, 0x8a5a36, [s * .55, 1.3, 0], .02); l.rotation.z = s * .12; } const b = box(g, .08, 2.4, .08, 0x8a5a36, [0, 1.2, -.5], .02); b.rotation.x = -.25; box(g, 1.6, .08, .2, 0x8a5a36, [0, .9, .05], .02);
     if (o.draw) { const c = card(g, o.w || 1.4, o.h || 1.8, o.draw, { pos: [0, 1.85, .1], rot: [-.08, 0, 0], live: o.live }); return { card: c, tick: t => c.update(t, null) }; } },
   shelf(g) { box(g, 2.2, 3, .5, 0x6a4228, [0, 1.5, 0], .04); const cols = [0x8e2a30, 0x1f5a7a, 0xe2b64a, 0x3a6a3a, 0x5a3a6a]; for (let r = 0; r < 4; r++) { box(g, 2.1, .06, .48, 0x5a361e, [0, .2 + r * .72, .02], 0); for (let i = 0; i < 9; i++) box(g, .16, rnd(.4, .58), .38, cols[(i + r) % 5], [-.9 + i * .22, .45 + r * .72, .04], .015); } },
-  fireplace(g) { box(g, 2.8, 2.2, .7, 0xa05a42, [0, 1.1, 0], .05); box(g, 1.6, 1.2, .3, 0x1a100c, [0, .7, .3], 0); box(g, 3.1, .2, .9, 0x6a4228, [0, 2.3, 0], .04);
+  fireplace(g) { masonBox(g, 2.8, 2.2, .7, 0xa05a42, [0, 1.1, 0], .05, 'brick'); box(g, 1.6, 1.2, .3, 0x1a100c, [0, .7, .3], 0); box(g, 3.1, .2, .9, 0x6a4228, [0, 2.3, 0], .04);
     const fire = [0, 1, 2].map(i => mesh(g, new THREE.ConeGeometry(.22 - i * .04, .7, 6), [0xff8a20, 0xffc040, 0xff5020][i], [-.3 + i * .3, .5, .35], 0));
     const l = new THREE.PointLight(0xff9a40, 6, 7, 1.6); l.position.set(0, .8, 1); g.add(l);
     return { tick: t => fire.forEach((f, i) => { f.scale.y = .8 + .35 * Math.sin(t * 11 + i * 2); l.intensity = 5 + Math.sin(t * 13) * 1.2; }) }; },
@@ -445,14 +445,14 @@ const PROPS = {
     for (let i = 0; i + 1 < pts.length; i++) { const [x0, z0] = pts[i], [x1, z1] = pts[i + 1], L = Math.hypot(x1 - x0, z1 - z0), mx = (x0 + x1) / 2, mz = (z0 + z1) / 2, b = base(mx, mz), q = new THREE.Group();
       q.position.set(mx, 0, mz); q.rotation.y = Math.atan2(x1 - x0, z1 - z0); g.add(q);
       if (b > .3) { const hill = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 10), toon(o.hill || 0x5a8a3a)); hill.scale.set(6, b + .2, L * .75 + 2); hill.receiveShadow = true; q.add(hill); }
-      box(q, W0, b + H0, L + .12, col, [0, (b + H0) / 2, 0], .02); box(q, W0 + .1, .12, L + .14, top, [0, b + H0 + .06, 0], .01);
+      masonBox(q, W0, b + H0, L + .12, col, [0, (b + H0) / 2, 0], .02, o.earth ? 'earth' : 'stone'); box(q, W0 + .1, .12, L + .14, top, [0, b + H0 + .06, 0], .01);
       if (!o.earth) { const n = Math.max(1, Math.floor(L / .8)); for (let k = 0; k < n; k++) for (const sx of [-1, 1]) box(q, .2, .45, .42, col, [sx * (W0 / 2 - .1), b + H0 + .34, -L / 2 + (k + .5) * L / n], .01);
-        if (i % (o.every || 5) === 0) box(q, W0 + 1.4, b + H0 + 2.4, 3.2, col, [0, (b + H0 + 2.4) / 2, -L / 2], .03); } }
+        if (i % (o.every || 5) === 0) masonBox(q, W0 + 1.4, b + H0 + 2.4, 3.2, col, [0, (b + H0 + 2.4) / 2, -L / 2], .03, 'stone'); } }
     return {}; },
   colosseum(g, o) { const R = o.r || 16, n = 56, col = o.color || 0xd8c8a8, dark = 0x4a3a2a, segW = 2 * Math.PI * R / n + .05;
     for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; if (o.open && Math.abs(Math.sin(a / 2 - (o.openAt || 0))) < .1) continue;
       const q = new THREE.Group(); q.position.set(Math.sin(a) * R, 0, Math.cos(a) * R); q.rotation.y = a; g.add(q);
-      for (let k = 0; k < 3; k++) { box(q, segW, 3.2, 1.2, col, [0, 1.6 + k * 3.2, 0], .02); box(q, segW * .5, 2.1, .1, dark, [0, 1.35 + k * 3.2, .62], 0); box(q, segW * .5, 2.1, .1, dark, [0, 1.35 + k * 3.2, -.62], 0); }
+      for (let k = 0; k < 3; k++) { masonBox(q, segW, 3.2, 1.2, col, [0, 1.6 + k * 3.2, 0], .02, 'stone'); box(q, segW * .5, 2.1, .1, dark, [0, 1.35 + k * 3.2, .62], 0); box(q, segW * .5, 2.1, .1, dark, [0, 1.35 + k * 3.2, -.62], 0); }
       box(q, segW, .6, 1.3, col, [0, 9.9, 0], .02); }
     for (let k = 0; k < 4; k++) { const r0 = R - 6.5 + k * 1.4, y = .9 + k * 1.9, ring = new THREE.Mesh(new THREE.RingGeometry(r0, R - .6, 56).rotateX(-Math.PI / 2), toon(0xc8b898, { side: THREE.DoubleSide })); ring.position.y = y; ring.receiveShadow = true; g.add(ring);
       const riser = new THREE.Mesh(new THREE.CylinderGeometry(r0, r0, 1.9, 56, 1, true), toon(0xb8a888, { side: THREE.DoubleSide })); riser.position.y = y - .95; g.add(riser); }
@@ -462,21 +462,21 @@ const PROPS = {
   palm(g, o) { const h = o.h || 5; let y = 0; for (let i = 0; i < 8; i++) { cyl(g, .16 - i * .01, .18 - i * .01, h / 8, 0x9a7048, [Math.sin(i * .25) * .3 * i / 8, y + h / 16, 0], .03, 7); y += h / 8; }
     const top = new THREE.Group(); top.position.set(.3, h, 0); g.add(top); for (let i = 0; i < 7; i++) { const f = box(top, 2.2, .06, .45, 0x3a8a3a, [1.0, -.3, 0], .02); const q = new THREE.Group(); q.add(f); q.rotation.set(0, i / 7 * Math.PI * 2, -.35); top.add(q); }
     return { tick: t => { top.rotation.z = Math.sin(t * .9) * .04; } }; },   // a palm tree
-  mesa(g, o) { const w = o.w || 8, hh = o.h || 4; const m = box(g, w, hh, w * .6, o.color || 0xc0643a, [0, hh / 2, 0], .3); box(g, w * 1.15, hh * .3, w * .7, o.color2 || 0xa8542e, [0, hh * .15, 0], .3); return {}; },   // a red desert mesa
+  mesa(g, o) { const w = o.w || 8, hh = o.h || 4; const m = masonBox(g, w, hh, w * .6, o.color || 0xc0643a, [0, hh / 2, 0], .3, 'earth'); box(g, w * 1.15, hh * .3, w * .7, o.color2 || 0xa8542e, [0, hh * .15, 0], .3); return {}; },   // a red desert mesa
   tent(g, o) { const m = new THREE.Mesh(new THREE.ConeGeometry(1.6, 1.8, 4), toon(o.color || 0x6a7048)); m.position.y = .9; m.rotation.y = Math.PI / 4; m.castShadow = true; g.add(m); return {}; },   // an army tent
   sandbags(g, o) { const n = o.n || 8, rows = o.rows || 3; for (let r = 0; r < rows; r++) for (let i = 0; i < n; i++) { const b = box(g, .62, .26, .4, [0xb8a67a, 0xa8966a, 0xc4b288][(i + r) % 3], [(i + (r % 2) * .5) * .6, .13 + r * .25, rnd(-.04, .04)], .08); b.rotation.y = rnd(-.08, .08); } return {}; },   // a sandbag wall along +x
   wire(g, o) { const n = o.n || 6, m = new THREE.MeshBasicMaterial({ color: 0x2a2420 }); for (let i = 0; i <= n; i++) { box(g, .07, 1.1, .07, 0x5a4030, [i * 1.2, .55, 0], .01).rotation.z = rnd(-.15, .15); }
     for (const y of [.35, .65, .95]) { const pts = []; for (let k = 0; k <= n * 12; k++) pts.push(new THREE.Vector3(k * .1, y + Math.sin(k * 2.1) * .06, Math.cos(k * 1.7) * .08)); const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), n * 24, .012, 4), m); g.add(tube); } return {}; },   // barbed wire on posts
   cross(g, o) { box(g, .12, 1.2, .1, 0x8a6a48, [0, .6, 0], .02); box(g, .7, .12, .1, 0x8a6a48, [0, .9, 0], .02); return {}; },   // a simple wooden grave cross
   ball(g, o) { const b = ball(g, .2, 0xf4f0e6, [0, .2, 0], .03); return { tick: t => { if (o.bounce) { b.position.y = .2 + Math.abs(Math.sin(t * o.bounce)) * .7; b.rotation.z = -t * 4; } } }; },   // a football
-  crate(g) { box(g, 1, 1, 1, 0xb07a48, [0, .5, 0], .04); },
+  crate(g) { masonBox(g, 1, 1, 1, 0xb07a48, [0, .5, 0], .04, 'planks'); },
   barrel(g) { cyl(g, .45, .45, 1.1, 0x8a5a36, [0, .55, 0], .04, 14); for (const y of [.2, .9]) cyl(g, .47, .47, .07, 0x3a3a3a, [0, y, 0], 0, 14); },
   billboard(g, o) { for (const s of [-1, 1]) box(g, .2, 6, .2, 0x5a4a3a, [s * 2.6, 3, 0], .04); const c = card(g, o.w || 6, o.h || 3.4, o.draw, { pos: [0, 5.6, .15], live: o.live, light: true }); return { card: c, tick: t => c.update(t, null) }; },
   frame(g, o) { box(g, (o.w || 1.2) + .2, (o.h || 1.5) + .2, .08, o.frameColor || 0xc89a3a, [0, 0, 0], .03); const c = card(g, o.w || 1.2, o.h || 1.5, o.draw, { pos: [0, 0, .05], live: o.live }); return { card: c, tick: t => c.update(t, null) }; },
   bottle(g, o) { const glass = toon(o.color || 0x5a2a1a, { transparent: true, opacity: .92 }); mesh(g, new THREE.CylinderGeometry(.16, .18, .6, 16), 0, [0, .3, 0], .025, glass); mesh(g, new THREE.CylinderGeometry(.07, .16, .35, 16), 0, [0, .78, 0], .02, glass); cyl(g, .075, .075, .06, 0xd0202c, [0, .98, 0], .015);
     const c = card(g, .38, .2, (x, w, h) => { x.fillStyle = '#d0202c'; x.fillRect(0, 0, w, h); x.fillStyle = '#fff'; x.font = `${h * .55}px "Archivo Black"`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(o.label || 'SODA', w / 2, h / 2); }, { pos: [0, .32, .185], frame: false, px: 256 }); },
   sign(g, o) { cyl(g, .05, .05, 2.2, 0x5a3a22, [0, 1.1, 0], .02, 6); card(g, 1.8, .7, (x, w, h) => { x.fillStyle = o.bg || '#e3bd85'; x.fillRect(0, 0, w, h); x.fillStyle = INK; x.font = `${h * .5}px "Archivo Black"`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(o.text || '', w / 2, h / 2 + 4); }, { pos: [0, 2.2, .06] }); },
-  house(g, o) { const w = o.w || 5, h = o.h || 3.4; box(g, w, h, 4, o.color || 0xe9cba2, [0, h / 2, 0], .1); const roof = mesh(g, new THREE.ConeGeometry(w * .78, 2.2, 4).rotateY(Math.PI / 4), o.roof || 0xa8452f, [0, h + 1.1, 0], .1); roof.scale.z = .85; if (o.snow) { const s = mesh(g, new THREE.ConeGeometry(w * .8, .7, 4).rotateY(Math.PI / 4), 0xf6f9fc, [0, h + 1.9, 0], 0); s.scale.z = .85; } box(g, .55, 1.8, .55, 0x8a4a3a, [w * .25, h + 1.4, 0], .05); box(g, .9, 1.6, .05, 0x5a3a22, [0, .8, 2.02], .03); for (const x of [-1.4, 1.4]) box(g, .8, .8, .05, o.lit ? 0xffd88a : 0x2a3a50, [x, h * .55, 2.02], .03); },
+  house(g, o) { const w = o.w || 5, h = o.h || 3.4; (o.mason ? masonBox : box)(g, w, h, 4, o.color || 0xe9cba2, [0, h / 2, 0], .1, o.mason); const roof = mesh(g, new THREE.ConeGeometry(w * .78, 2.2, 4).rotateY(Math.PI / 4), o.roof || 0xa8452f, [0, h + 1.1, 0], .1); roof.scale.z = .85; if (o.snow) { const s = mesh(g, new THREE.ConeGeometry(w * .8, .7, 4).rotateY(Math.PI / 4), 0xf6f9fc, [0, h + 1.9, 0], 0); s.scale.z = .85; } box(g, .55, 1.8, .55, 0x8a4a3a, [w * .25, h + 1.4, 0], .05); box(g, .9, 1.6, .05, 0x5a3a22, [0, .8, 2.02], .03); for (const x of [-1.4, 1.4]) box(g, .8, .8, .05, o.lit ? 0xffd88a : 0x2a3a50, [x, h * .55, 2.02], .03); },
 };
 
 // ---- small helpers for stories ----
