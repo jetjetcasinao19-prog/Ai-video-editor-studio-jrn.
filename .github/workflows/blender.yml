@@ -16,15 +16,20 @@ on:
         required: true
         default: 'test_scene.py'
       args:
-        description: 'Extra arguments for the script (optional)'
+        description: 'Extra arguments for the script (optional, e.g. prop names for props.py)'
         required: false
         default: ''
+      save:
+        description: 'Save the .glb models into the 2.5D engine (animate/origin3d/assets/models) on main?'
+        type: choice
+        options: ['no', 'yes']
+        default: 'no'
   push:
     branches: [main]
     paths: ['animate/blender/queue.txt']   # add a script name to queue.txt and push: it runs by itself
 
 permissions:
-  contents: read
+  contents: write   # only used by the 'save' step, which commits .glb models to animate/origin3d/assets/models
 
 jobs:
   blender:
@@ -53,6 +58,18 @@ jobs:
             blender -b --python-exit-code 1 -P "animate/blender/$s" -- ${{ github.event.inputs.args }}
           done
           ls -la animate/blender/out
+
+      - name: Save the models into the 2.5D engine
+        if: github.event.inputs.save == 'yes' || (github.event_name == 'push' && hashFiles('animate/blender/out/*.glb') != '')
+        run: |
+          M=animate/origin3d/assets/models; mkdir -p $M
+          cp animate/blender/out/*.glb $M/ 2>/dev/null || { echo "no .glb made"; exit 0; }
+          python3 -c "import os,json;d='$M';json.dump(sorted(f[:-4] for f in os.listdir(d) if f.endswith('.glb') and not f.startswith('test_')),open(d+'/index.json','w'),indent=0)"
+          rm -f $M/test_*.glb
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add $M; git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "Blender models: $(ls $M/*.glb | xargs -n1 basename | tr '\n' ' ')"
+          git pull --rebase origin main && git push origin HEAD:main
 
       - uses: actions/upload-artifact@v4
         with:
