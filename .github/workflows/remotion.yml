@@ -5,7 +5,7 @@
 # When it finishes (a green tick), open the run and download "remotion-output" at the bottom.
 # Or list compositions in animate/remotion3d/queue.txt (one per line: Name  {"optional":"props"}) and push to main.
 #
-# These machines have no graphics card: WebGL runs on the CPU (SwiftShader), about 1–3 s per frame at full 1080×1920.
+# These machines have no graphics card: WebGL runs on the CPU (--gl=swangle), about 1–3 s per frame at full 1080×1920.
 name: Remotion
 
 on:
@@ -57,7 +57,7 @@ jobs:
           render() {   # $1 = composition, $2 = props JSON (optional)
             name="$1"; [ -n "$2" ] && name="$1-$(echo "$2" | md5sum | cut -c1-6)"
             set -- "$1" "$2"; extra=(); [ -n "$2" ] && extra=(--props="$2")
-            npx remotion render src/index.ts "$1" "out/$name.mp4" --scale="$SCALE" --gl=swiftshader --concurrency=4 "${extra[@]}"
+            npx remotion render src/index.ts "$1" "out/$name.mp4" --scale="$SCALE" --gl=swangle --concurrency=4 "${extra[@]}"
           }
           if [ -n "$COMP" ]; then render "$COMP" "$PROPS"
           else
