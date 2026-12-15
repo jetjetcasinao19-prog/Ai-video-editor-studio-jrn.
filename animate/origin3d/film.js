@@ -88,6 +88,16 @@ if (CAMEO && SETS[CAMEO.set]) { const set = SETS[CAMEO.set], c = W.animal(set.sc
   set.ticks.push((t, camera) => { c.set({ t, color: CAMEO.color || '#e08a3a', expr: 'deadpan', blink: ((t + .4) % 3.1) < .1 ? 1 : 0, flip: CAMEO.flip }); if (camera) c.update(camera); }); }
 const FLAT = { grade: ['#ffffff', 0], people: [], amb: null };   // a 2D graphic shot (no 3D set)
 const setOf = i => SEG[i].graphic ? FLAT : SETS[SEG[i].set];
+const RAY = new THREE.Raycaster();
+function blockedBy(set, q, t) {   // q = { p, l, fov } — returns a short description of what blocks the view, or null
+  camera.position.copy(q.p); camera.fov = q.fov; camera.updateProjectionMatrix(); camera.lookAt(q.l); set.update(t, camera, ctx); set.scene.updateMatrixWorld(true);
+  const dir = q.l.clone().sub(q.p), dist = dir.length(); if (dist < 1.6) return null; RAY.set(q.p, dir.normalize()); RAY.near = .25; RAY.far = dist * .6;   // only the front of the way: things near the subject belong to the scene
+  const solid = h => { const o = h.object; if (!o.visible || !o.isMesh || h.point.y < .1) return false; for (let a = o; a; a = a.parent) if (!a.visible) return false; if (o.material && (o.material.opacity ?? 1) < .5) return false; const g = o.geometry;
+    if (g && g.type === 'PlaneGeometry' && h.uv) { const m = o.material, tx = m.map || m.uniforms?.map?.value || m.uniforms?.tex?.value, im = tx && tx.image;   // a drawn card: is this spot painted or see-through?
+      if (im && im.getContext) { try { const a = im.getContext('2d').getImageData(Math.min(im.width - 1, h.uv.x * im.width | 0), Math.min(im.height - 1, (1 - h.uv.y) * im.height | 0), 1, 1).data[3]; if (a < 128) return false; } catch (e) {} } } return !(g && g.type === 'SphereGeometry' && g.parameters.radius >= 50); };
+  const hit = RAY.intersectObjects(set.scene.children, true).find(solid);
+  return hit ? (hit.object.geometry?.type === 'PlaneGeometry' ? 'a character or a sign' : 'a prop or a hill') + ` ${hit.distance.toFixed(1)} m from the lens` : null;
+}
 const CAPY = { youtube: .71, tiktok: .64, reels: .66, square: .8 }[PLATFORM] ?? .71;   // caption height clear of each app's buttons
 
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
@@ -112,7 +122,9 @@ if (PACE > 0) { let turn = 0; const outS = [];
     for (let j = 1; j < n; j++) { let tj = s.t + dur * j / n; const w = Wd.filter(x => Math.abs(x.start - tj) < .35).sort((a, b) => Math.abs(a.start - tj) - Math.abs(b.start - tj))[0]; if (w) tj = w.start - .04;
       if (tj - last < .7 || end - tj < .7) continue;
       const pick = (s.angles || ORDER).filter(a => (face || a !== 'macro') && a !== prev && SIZE[a] !== SIZE[prev]);
-      const name = pick[turn++ % pick.length], path = ANGLE[name](Tg, y0, d);
+      let name = null, path = null; const set = SETS[s.set], tm = tj + Math.min(.6, (end - tj) / 2);
+      for (let tries = 0; tries < pick.length; tries++) { const nm = pick[(turn + tries) % pick.length], pth = ANGLE[nm](Tg, y0, d); if (!set || !blockedBy(set, pth(.5), tm)) { name = nm; path = pth; turn += tries + 1; break; } }
+      if (!name) continue;   // every angle is blocked here: keep the shot's own camera
       outS.push({ ...s, t: tj, path, A: path(0), B: path(1), auto: name, tr: undefined, rack: undefined, fast: (j + turn) % 2 ? .16 : 0, dof: name === 'wide' || name === 'high' ? .5 : s.dof });
       prev = name; last = tj; } });
   SEG.length = 0; SEG.push(...outS); }
@@ -370,6 +382,17 @@ const HOT = meta.hot || /^$/;
 const HOTC = meta.hotColor || '#f5c400';
 const LINES = (() => { const out = []; let cur = []; Wd.forEach((w, i) => { cur.push(w); const n = Wd[i + 1]; if (cur.length >= 4 || /[.!?]$/.test(w.w) || !n || n.start - w.end > .3) { out.push(cur); cur = []; } }); return out; })();
 function fitFont(fam, size, text, maxW, weight = '') { let fs = size; o.font = `${weight}${fs * S}px ${fam}`; while (o.measureText(text).width > maxW && fs > 12) o.font = `${weight}${(fs -= 3) * S}px ${fam}`; return fs; }
+// (2) captions dodge faces: for each caption chunk, if a face sits in the caption band, move it to a clear band
+const CAPCACHE = new Map();
+function capY(t) { let j = CHUNKS.length - 1; while (j > 0 && CHUNKS[j][1] > t) j--; if (CAPCACHE.has(j)) return CAPCACHE.get(j);
+  const tc = CHUNKS[j][1] + .08; let i = SEG.length - 1; while (i > 0 && SEG[i].t > tc) i--; let y = CAPY;
+  if (meta.capDodge !== false && !SEG[i].graphic && !SEG[i].split) { const set = setOf(i), q = pose(i, tc);
+    camera.position.copy(q.p); camera.fov = q.fov; camera.updateProjectionMatrix(); camera.lookAt(q.l); set.update(tc, camera, ctx);
+    const faces = []; for (const p of set.people || []) { if (!p.mesh.visible) continue; const hh = p.mesh.geometry.parameters.height, c = p.mesh.position.clone().add(V(0, hh * (1180 - 444) / 1240, 0)), top = c.clone().add(V(0, hh * 184 / 1240, 0));
+      const pc = c.clone().project(camera), pt = top.clone().project(camera); if (pc.z > 1) continue; const fx = (pc.x + 1) / 2, fy = (1 - pc.y) / 2, r = Math.abs((1 - pt.y) / 2 - fy); if (r > .03 && fx > -.1 && fx < 1.1) faces.push([fx, fy, r]); }
+    const free = cy => !faces.some(([fx, fy, r]) => Math.abs(fx - .5) < .42 + r * .5 && Math.abs(fy - cy) < r * .7 + .035);
+    y = [CAPY, Math.min(.83, CAPY + .1), CAPY - .16, .86].find(free) ?? CAPY; }
+  CAPCACHE.set(j, y); return y; }
 function caption(t) {
   const style = meta.captions || 'pop';
   if (style === 'karaoke') {
@@ -377,7 +400,7 @@ function caption(t) {
     const text = L.map(w => w.w).join(' '), fs = fitFont('"Archivo Black"', 46, text, Wn * .86);
     o.save(); o.textBaseline = 'middle'; o.lineJoin = 'round'; const total = o.measureText(text).width, sp = o.measureText(' ').width; let x = Wn / 2 - total / 2;
     for (const w of L) { const ww = o.measureText(w.w).width, on = t >= w.start, cur = on && t < w.end + .05, k = cur ? eo((t - w.start) / .1) : 0;
-      o.save(); o.translate(x + ww / 2, H * CAPY - k * 8 * S); o.scale(1 + k * .1, 1 + k * .1); o.textAlign = 'center'; o.strokeStyle = INK; o.lineWidth = 10 * S; o.strokeText(w.w, 0, 0); o.fillStyle = cur ? HOTC : on ? '#fdf6e8' : 'rgba(253,246,232,.55)'; o.fillText(w.w, 0, 0); o.restore(); x += ww + sp; }
+      o.save(); o.translate(x + ww / 2, H * capY(t) - k * 8 * S); o.scale(1 + k * .1, 1 + k * .1); o.textAlign = 'center'; o.strokeStyle = INK; o.lineWidth = 10 * S; o.strokeText(w.w, 0, 0); o.fillStyle = cur ? HOTC : on ? '#fdf6e8' : 'rgba(253,246,232,.55)'; o.fillText(w.w, 0, 0); o.restore(); x += ww + sp; }
     o.restore(); return;
   }
   let j = CHUNKS.length - 1; while (j > 0 && CHUNKS[j][1] > t) j--;
@@ -386,15 +409,15 @@ function caption(t) {
   o.save(); o.textAlign = 'center'; o.textBaseline = 'middle'; o.lineJoin = 'round';
   if (style === 'typewriter') {
     const fs = fitFont('"Special Elite"', 54, text, Wn * .8), n = Math.max(1, Math.ceil(text.length * Math.min(1, (t - s) / Math.max(.15, (e - s) * .8)))), shown = text.slice(0, n), w = o.measureText(text).width;
-    o.fillStyle = 'rgba(244,236,214,.94)'; o.strokeStyle = INK; o.lineWidth = 5 * S; o.beginPath(); o.roundRect(Wn / 2 - w / 2 - 24 * S, H * CAPY - fs * S * .75, w + 48 * S, fs * S * 1.5, 8 * S); o.fill(); o.stroke();
-    o.textAlign = 'left'; o.fillStyle = hot ? '#8e2a30' : INK; o.fillText(shown + ((t * 3 | 0) % 2 ? '▌' : ''), Wn / 2 - w / 2, H * CAPY + 2 * S);
+    o.fillStyle = 'rgba(244,236,214,.94)'; o.strokeStyle = INK; o.lineWidth = 5 * S; o.beginPath(); o.roundRect(Wn / 2 - w / 2 - 24 * S, H * capY(t) - fs * S * .75, w + 48 * S, fs * S * 1.5, 8 * S); o.fill(); o.stroke();
+    o.textAlign = 'left'; o.fillStyle = hot ? '#8e2a30' : INK; o.fillText(shown + ((t * 3 | 0) % 2 ? '▌' : ''), Wn / 2 - w / 2, H * capY(t) + 2 * S);
   } else if (style === 'hand') {
-    const fs = fitFont('"Caveat"', 78, text, Wn * .84, '700 '); o.translate(Wn / 2, H * CAPY); o.rotate(-.03 + Math.sin(j) * .02); o.scale(k, k);
+    const fs = fitFont('"Caveat"', 78, text, Wn * .84, '700 '); o.translate(Wn / 2, H * capY(t)); o.rotate(-.03 + Math.sin(j) * .02); o.scale(k, k);
     if (hot) { const w = o.measureText(text).width; o.fillStyle = HOTC; o.globalAlpha = .85; o.beginPath(); o.moveTo(-w / 2 - 10 * S, 16 * S); o.lineTo(w / 2 + 12 * S, 10 * S); o.lineTo(w / 2 + 8 * S, 30 * S); o.lineTo(-w / 2 - 14 * S, 34 * S); o.fill(); o.globalAlpha = 1; }
     o.strokeStyle = INK; o.lineWidth = 9 * S; o.strokeText(text, 0, 0); o.fillStyle = '#fff'; o.fillText(text, 0, 0);
   } else {
     const comic = style === 'comic', fam = comic ? '"Luckiest"' : '"Archivo Black"', fs = fitFont(fam, comic ? 64 : 52, comic ? text.toUpperCase() : text, Wn * .84);
-    o.translate(Wn / 2, H * CAPY); o.scale(k, k); if (comic) o.rotate(Math.sin(j * 1.7) * .04);
+    o.translate(Wn / 2, H * capY(t)); o.scale(k, k); if (comic) o.rotate(Math.sin(j * 1.7) * .04);
     o.shadowColor = 'rgba(0,0,0,.45)'; o.shadowOffsetY = 5 * S; o.shadowBlur = 6 * S;
     o.strokeStyle = INK; o.lineWidth = (comic ? 14 : 11) * S; o.strokeText(comic ? text.toUpperCase() : text, 0, 0); o.shadowColor = 'transparent';
     o.fillStyle = hot ? HOTC : comic ? '#fff4c8' : '#fdf6e8'; o.fillText(comic ? text.toUpperCase() : text, 0, 0);
@@ -507,7 +530,7 @@ window.check = n => {
   if (!inTrans && !SEG[i].graphic && !SEG[i].split) {   // split screens crop each half, so the face test doesn't apply
     render3d(i, t);
     const capText = (() => { let j = CHUNKS.length - 1; while (j > 0 && CHUNKS[j][1] > t) j--; return t >= CHUNKS[j][1] - .05 ? CHUNKS[j][0] : ''; })();
-    o.font = `${52 * S}px "Archivo Black"`; const cw = Math.min(Wn * .84, o.measureText(capText).width) / 2, cap = [Wn / 2 - cw, H * CAPY - 34 * S, Wn / 2 + cw, H * CAPY + 34 * S];
+    o.font = `${52 * S}px "Archivo Black"`; const cw = Math.min(Wn * .84, o.measureText(capText).width) / 2, cap = [Wn / 2 - cw, H * capY(t) - 34 * S, Wn / 2 + cw, H * capY(t) + 34 * S];
     for (const p of setOf(i).people) { if (!p.mesh.visible) continue;
       const hh = p.mesh.geometry.parameters.height, c = p.mesh.position.clone().add(V(0, hh * (1180 - 444) / 1240, 0)), top = c.clone().add(V(0, hh * 184 / 1240, 0));
       const pc = c.clone().project(camera), pt = top.clone().project(camera); if (pc.z > 1) continue;
@@ -515,7 +538,7 @@ window.check = n => {
       if (x + r < 0 || x - r > Wn || y + r < 0 || y - r > H) continue;
       const out = Math.max(0, -(x - r), x + r - Wn, -(y - r), y + r - H) / (2 * r);
       if (y - r < H * .035 && y + r > 0 && r < H * .3 && out <= .12) issues.push(`no head room: the top of ${typeof p.who === 'string' ? p.who : 'a character'}'s head touches the top of the frame`);
-      if (out > .12 && r < H * .5) issues.push(`face of ${typeof p.who === 'string' ? p.who : 'a character'} is cut by the frame edge (${Math.round(out * 100)}% outside)`);
+      if (out > .12 && out < .7 && r < H * .5) issues.push(`face of ${typeof p.who === 'string' ? p.who : 'a character'} is cut by the frame edge (${Math.round(out * 100)}% outside)`);
       if (capText && x + r * .8 > cap[0] && x - r * .8 < cap[2] && y + r * .6 > cap[1] && y - r * .6 < cap[3] && r > 40 * S) issues.push(`caption "${capText}" sits on the face of ${typeof p.who === 'string' ? p.who : 'a character'}`);
     }
   }
@@ -528,6 +551,7 @@ window.shotReport = () => {
   const rows = [], notes = [];
   SEG.forEach((s, i) => { const end = i + 1 < SEG.length ? SEG[i + 1].t : T, mid = (s.t + end) / 2, len = end - s.t;
     if (s.graphic) { rows.push({ i, t: s.t, len, size: 'graphic', yaw: null, moving: true }); return; }   // graphics push in and drift
+    if (!s.graphic && !s.split) { const b = blockedBy(setOf(i), pose(i, mid), mid); if (b) notes.push(`${s.t.toFixed(1)} s: the view is blocked by ${b} — move the camera or the prop`); }
     render3d(i, mid); let big = 0; for (const p of setOf(i).people) { if (!p.mesh.visible) continue; const hh = p.mesh.geometry.parameters.height, c = p.mesh.position.clone().add(V(0, hh * .6, 0)), top = c.clone().add(V(0, hh * .15, 0)), pc = c.clone().project(camera), pt = top.project(camera); if (pc.z > 1 || Math.abs(pc.x) > 1.2) continue; big = Math.max(big, Math.abs(pt.y - pc.y) / 2); }
     const size = big > .12 ? 'close' : big > .045 ? 'medium' : 'wide', d = pose(i, mid), yaw = Math.round(Math.atan2(d.p.x - d.l.x, d.p.z - d.l.z) * 180 / Math.PI);
     const moving = s.path || s.A.p.distanceTo(s.B.p) + s.A.l.distanceTo(s.B.l) > .4 || Math.abs(s.A.fov - s.B.fov) > 3;

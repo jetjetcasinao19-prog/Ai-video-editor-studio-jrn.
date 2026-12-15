@@ -21,7 +21,10 @@ export const SKIES = {
 };
 
 const ease = k => 1 - Math.pow(1 - k, 3) + Math.sin(k * Math.PI) * .18 * (1 - k);
-const blink = (t, s = 0) => ((t + .4 + s) % 2.3) < .11 ? 1 : 0;
+const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const BLINKS = new Map();   // per character: the times of its blinks over the next 120 s
+const blink = (t, s = 0) => { let b = BLINKS.get(s); if (!b) { b = []; let u = hash(s * 3.1) * 2; for (let k = 0; u < 130; k++) { b.push(u); if (hash(s + k * 7.3) < .18) b.push(u + .22); u += 1.8 + hash(s * 1.7 + k) * 2.8; } BLINKS.set(s, b); }
+  for (const x of b) { if (x > t) break; if (t - x < .11) return 1; } return 0; };
 const PW = 768, PH = 1240;
 /** a 2D person standing in 3D. who = preset name or outfit (chars.js). act(t) → drawPerson options + { x, y, z, flip, hide } */
 export function person(scene, who, pos, h = 2.6, act = () => ({}), shadow = .35, res = 1.3) {
@@ -283,7 +286,7 @@ function base(scene, o, K) {
       // even ink: lines keep their on-screen thickness however near or far the character is
       const ph = p.mesh.geometry.parameters.height, pd = Math.max(.5, camera.position.distanceTo(p.mesh.position)), frac = ph / (2 * pd * Math.tan(camera.fov * Math.PI / 360));
       setInk(Math.max(.75, Math.min(2.2, .55 / frac)));
-      p.set({ t, blink: blink(t, p.seed), ...a, talk, viseme: talk && ctx.viseme ? ctx.viseme(t, spk) : null, sway: sp.x, rot: (a.rot || 0) - ant * .035, squash: (a.squash || 0) + ant * .03 });
+      p.set({ t, blink: blink(t, p.seed), ...a, talk, viseme: talk && ctx.viseme ? ctx.viseme(t, spk) : null, sway: sp.x, rot: (a.rot || 0) - ant * .035, squash: (a.squash || 0) + ant * .03 + Math.sin(t * 1.7 + (p.seed || 0) * 2.3) * .008 });
       setInk(1);
       if (a.bubble || a.pop) { if (!p.bubble) p.bubble = bubbleCard(scene); const b = p.bubble; b.set(a.bubble ? { ...a.bubble } : { pop: a.pop }, t);
         const k = ease(Math.min(1, (t - b.since) / .22)); b.mesh.visible = true; b.mesh.scale.setScalar(.2 + .8 * k); const hh = p.mesh.geometry.parameters.height;

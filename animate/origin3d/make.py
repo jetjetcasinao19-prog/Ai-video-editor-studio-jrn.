@@ -130,12 +130,41 @@ subprocess.run([sys.executable, os.path.join(HERE, 'audio.py'), P(), voice], che
 os.makedirs(P('out'), exist_ok=True); out = P('out', story_meta['slug'] + tag + '.mp4')
 # a clean master: YouTube re-compresses every upload, so more detail in = more detail out (animation tuning, CRF 16, slow preset)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(fps), '-start_number', str(n0), '-i', os.path.join(fd, '%05d.jpg'), '-i', os.path.join(build, 'mix.wav'),
-                '-frames:v', str(n1 - n0), '-c:v', 'libx264', '-preset', 'slow' if not A.draft else 'veryfast', '-tune', 'animation', '-crf', '16' if not A.draft else '26', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
+                '-frames:v', str(n1 - n0), '-vf', 'unsharp=5:5:0.35:5:5:0' if not A.draft else 'null', '-c:v', 'libx264', '-preset', 'slow' if not A.draft else 'veryfast', '-tune', 'animation', '-x264-params', 'aq-mode=3:aq-strength=0.9', '-crf', '16' if not A.draft else '26', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
                 '-shortest', '-movflags', '+faststart', out + '.tmp.mp4'], check=True)
 os.replace(out + '.tmp.mp4', out); print('done →', out)
 qa = subprocess.run([sys.executable, os.path.join(ROOT, 'qa.py'), out], capture_output=True, text=True).stdout; print(qa)
 ck = [] if A.draft else subprocess.run([sys.executable, os.path.abspath(__file__), A.project, '--check', '--w', '540', '--variant', A.variant, '--lang', A.lang, '--platform', A.platform], capture_output=True, text=True).stdout.strip().splitlines()
 print('\n'.join(ck))
+if not A.draft:   # (5) the quality score after every full render, logged in content/quality-log.md
+    import re as _re, datetime as _dt
+    num = lambda pat: (lambda m: float(m.group(1)) if m else None)(_re.search(pat, qa))
+    motion, still, seam = num(r'median[^\d]*([\d.]+)\s*%'), num(r'still[^\d]*([\d.]+)\s*%'), num(r'seam[^\d]*([\d.]+)')
+    dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', out], capture_output=True, text=True).stdout or 0)
+    sh = subprocess.run([sys.executable, os.path.abspath(__file__), A.project, '--shots', '--w', '180', '--variant', A.variant], capture_output=True, text=True).stdout.splitlines()
+    notes = [l for l in sh if _re.match(r'^\s*[\d.–]+ s', l) and ':' in l and not _re.match(r'^\s*[\d.]+\s+[\d.]+s\s', l)]
+    issues = [l for l in ck if _re.match(r'^\s*[\d.]+ s  ', l)]   # frame problems only (the shot notes are counted below)
+    mp = os.path.join(build, 'meta' + tag + '.json'); Mq = json.load(open(mp)) if os.path.exists(mp) else {}
+    why = []
+    if motion is not None and motion < 8: why.append((20, f'motion {motion:.0f} % (aim 15 %): faster camera moves, more acting, shorter graphics'))
+    elif motion is not None and motion < 12: why.append((10, f'motion {motion:.0f} % (aim 15 %): faster camera moves, shorter graphics'))
+    if still is not None and still > 3: why.append((10, f'{still:.1f} % nearly still frames: no graphic over 2.5 s, keep cameras moving'))
+    if seam is not None and seam > 25: why.append((10, f'loop seam {seam:.0f}: end on the first shot framing'))
+    elif seam is not None and seam > 15: why.append((4, f'loop seam {seam:.0f} (aim under 15)'))
+    if issues: why.append((min(15, 3 * len(issues)), f'{len(issues)} frame problem(s): faces cut, captions on faces, dark frames'))
+    blk = [n for n in notes if 'blocked' in n]; gap = [n for n in notes if 'no surprise' in n]; rest = [n for n in notes if n not in blk and n not in gap]
+    if blk: why.append((min(15, 5 * len(blk)), f'{len(blk)} blocked view(s)'))
+    if gap: why.append((min(10, 5 * len(gap)), f'{len(gap)} stretch(es) over 8 s with no surprise'))
+    if rest: why.append((min(10, 2 * len(rest)), f'{len(rest)} shot note(s): repeating sizes or angles, long shots, no face in the first frame'))
+    if not Mq.get('hook'): why.append((5, 'no hook card (meta.hook)'))
+    if not Mq.get('question'): why.append((2, 'no pinned-comment question (meta.question)'))
+    if dur and not 30 <= dur <= 59.9: why.append((10, f'{dur:.1f} s is outside 30-59 s'))
+    score = 100 - sum(n for n, _ in why); grade = 'A' if score >= 90 else 'B' if score >= 80 else 'C' if score >= 70 else 'D'
+    why.sort(reverse=True); print(f'\nQUALITY SCORE {score}/100 ({grade})'); [print(f'  -{n:<3} {w}') for n, w in why]
+    lg = os.path.join(ROOT, '..', 'content', 'quality-log.md')
+    if not os.path.exists(lg): open(lg, 'w').write('# 2.5D short quality log\n\nOne row per full render (written by make.py). Before a new short, read the last rows: the most common reasons are what to fix first.\n\n| Date | Short | Length | Motion % | Still % | Seam | Score | Main reasons |\n|---|---|---|---|---|---|---|---|\n')
+    fmt = lambda v: '-' if v is None else f'{v:g}'
+    open(lg, 'a').write(f"| {_dt.date.today()} | {story_meta['slug']}{tag} | {dur:.1f} s | {fmt(motion)} | {fmt(still)} | {fmt(seam)} | {score} {grade} | {'; '.join(w.split(':')[0] for _, w in why[:3]) or 'none'} |\n")
 # the review sheet: frames every 2 s + the checks, one image to approve from a phone
 frames = sorted(os.listdir(fd)); pick = [os.path.join(fd, frames[i]) for i in range(0, len(frames), 60)][:24]
 if pick:

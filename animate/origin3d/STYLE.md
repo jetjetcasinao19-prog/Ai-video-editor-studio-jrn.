@@ -205,3 +205,18 @@ These are the mistakes that cost a re-render. Check each one on the sheet before
   `python3 origin3d/longform.py out/<name>.mp4 "Title=projects/<slug>/out/<slug>.mp4" … --title "…"` (writes the
   chapters next to it).
 - Hook tests: `meta.hookB` + `--variant B`; log results in `content/ab-tests.md`.
+
+## Quality autopilot (Dec 2026)
+- **Blocked views**: `--shots` warns when something solid (a prop, a hill, a painted part of a character card) stands
+  in the front 60 % of the way between the lens and what the shot looks at. Automatic angles that would be blocked are
+  replaced by the next angle, or skipped.
+- **Captions dodge faces**: each caption chunk checks where the faces are and moves down, up or to the bottom if its
+  band is taken (`meta.capDodge: false` turns it off). The check still reports the tight close-ups it can't clear.
+- **Natural acting**: every character blinks on its own irregular rhythm (1.8–4.6 s, sometimes a double blink) and
+  breathes slightly, out of step with the others.
+- **Crisper encode**: light sharpening + adaptive quantisation (less banding in dark skies and gradients).
+- **Quality score** after every full render: 100 minus deductions (motion, still frames, loop seam, frame problems,
+  blocked views, gaps without a surprise, repeating shots, no hook, no pinned question, length). A ≥ 90, B ≥ 80,
+  C ≥ 70. Each render adds a row to `content/quality-log.md` — **read its last rows before starting a new short and fix
+  the most common reason first.** Aim for A; don't send a short below B without saying why.
+- Faces counted as "cut by the edge": 12–70 % outside. A sliver at the edge reads as someone passing by.
