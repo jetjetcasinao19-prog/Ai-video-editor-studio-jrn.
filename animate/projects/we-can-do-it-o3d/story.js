@@ -112,7 +112,7 @@ export const shots = S => [
 export const tags = [[8.71, 10.5, 'WESTINGHOUSE', 'war factories, 1943']];
 export const sfx = S => [
   ['famous', 'gong', .5], [3.66, 'subdrop', .6], ['1943.', 'paper', .5], ['makes', 'pencil', .6], ['war.', 'clink', .6], ['motivated.', 'hit', .6], ['factories.', 'clink', .5],
-  ['weeks.', 'tick', .6], ['disappears.', 'whoosh', .7], ['song,', 'swell', .6], ['painting.', 'page', .5], ['1980s,', 'paper', .5], ['rediscovered.', 'sparkle', .8],
+  ['weeks.', 'tick', .6], ['disappears.', 'whoosh', .7], ['song,', 'swell', .6], ['painting.', 'paper', .5], ['1980s,', 'paper', .5], ['rediscovered.', 'sparkle', .8],
   ['everywhere.', 'typewriter', .5, 1], ['Riveter.', 'cheer', .6], ['strength.', 'hit', .7], ['history.', 'chime', .5], [37.01, 'chime', .5],
 ];
 export const music = { era: 'jazz', moods: [[0, 'calm'], [5, 'warm'], [15.5, 'tense'], [22.7, 'bright'], [31.7, 'warm']], hits: [25.05] };

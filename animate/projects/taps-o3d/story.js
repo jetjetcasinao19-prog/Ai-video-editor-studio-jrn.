@@ -120,8 +120,8 @@ export const shots = S => [
 
 export const tags = [[10.5, 12, "HARRISON'S LANDING", 'Virginia, July 1862']];
 export const sfx = S => [
-  ['pocket.', 'paper', .6], ['legend.', 'stamp', .8], ['real', 'whoosh', .5], ['1862,', 'paper', .5], ['War.', 'thunder', .5], ['camped', 'fire', .4, 3],
-  ['lights-out', 'tick', .5], ['reworks', 'pencil', .6], ['night,', 'night', .4, 3], ['copy', 'whoosh', .5], ['Extinguish', 'pop', .5], [24.29, 'hit', .7],
+  ['pocket.', 'paper', .6], ['legend.', 'stamp', .8], ['real', 'whoosh', .5], ['1862,', 'paper', .5], ['War.', 'thunder', .5],
+  ['lights-out', 'tick', .5], ['reworks', 'pencil', .6], ['night,', 'swell', .4], ['copy', 'whoosh', .5], ['Extinguish', 'pop', .5], [24.29, 'hit', .7],
   ['funerals.', 'subdrop', .5], ['1891,', 'paper', .5], ['goodbye.', 'chime', .6], [33.37, 'chime', .5],
 ];
 export const music = { era: 'orchestral', moods: [[0, 'calm'], [5.3, 'tense'], [12, 'warm'], [17.5, 'calm'], [24.9, 'calm'], [29.6, 'warm']], hits: [18.41] };

@@ -114,7 +114,7 @@ export const shots = S => [
 
 export const tags = [[6.68, 8.0, "NEAR XI'AN", 'Shaanxi, China']];
 export const sfx = S => [
-  ['digging', 'stone', .5], ['strange.', 'impact', .7], ['1974.', 'paper', .5], ['drought.', 'wind', .5, 1.4], ['water.', 'stone', .5], ['pieces', 'thud', .6], ['soldier.', 'gong', .6],
+  ['digging', 'stone', .5], ['strange.', 'impact', .7], ['1974.', 'paper', .5], ['drought.', 'whoosh', .5, 1.4], ['water.', 'stone', .5], ['pieces', 'thud', .6], ['soldier.', 'gong', .6],
   ['Archaeologists', 'whoosh', .5], ['army.', 'subdrop', .8], ['8,000', 'tick', .5], ['horses', 'gallop', .5, 1], ['emperor,', 'gong', .7], ['face.', 'pop', .5],
   ['tallest.', 'hit', .6], ['fields.', 'chime', .5], [37.61, 'hit', .6], [38.45, 'chime', .5],
 ];

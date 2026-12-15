@@ -96,7 +96,7 @@ try:
         json.dump(g.evaluate('window.AUDIO'), open(os.path.join(build, 'audio.json'), 'w'))
         # preflight: stop now (not after a long render) on a sound name audio.py doesn't know; warn about repeated cue words
         import re as _re
-        _src = open(os.path.join(HERE, 'audio.py')).read(); _src = _src[_src.find('# ---- effects ----'):] if '# ---- effects ----' in _src else _src; _known = set(_re.findall(r"kind == '([a-z]+)'", _src)); _pre = set(_re.findall(r"kind.startswith\('([a-z]+)", _src))   # only the sound effects section, not the voice effects (radio, phone, echo…)
+        _src = open(os.path.join(HERE, 'audio.py')).read(); _src = _src[_src.find('def S(kind):'):_src.find("raise SystemExit('unknown sfx")] if 'def S(kind):' in _src else _src; _known = set(_re.findall(r"kind == '([a-z]+)'", _src)); _pre = set(_re.findall(r"kind.startswith\('([a-z]+)", _src))   # only the sound effects section, not the voice effects (radio, phone, echo…)
         _sd = os.path.join(HERE, 'sfx'); _known |= {os.path.splitext(f)[0] for f in (os.listdir(_sd) if os.path.isdir(_sd) else [])}
         _bad = sorted({x[1] for x in g.evaluate('window.AUDIO.sfx') if isinstance(x[1], str) and x[1] not in _known and x[1].split(':')[0] not in _pre})
         if _bad: raise SystemExit('unknown sound name(s) in sfx: ' + ', '.join(_bad) + '\n  known: ' + ' '.join(sorted(_known)))

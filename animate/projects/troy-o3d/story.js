@@ -113,7 +113,7 @@ export const shots = S => [
 
 export const tags = [[14.11, 16.6, 'HISARLIK', 'Ottoman Empire, 1870']];
 export const sfx = S => [
-  ['destroyed', 'impact', .7], ['Troy.', 'gong', .5], ['myth', 'whoosh', .5], ['Homer.', 'page', .5], ['convinced', 'chime', .5], ['Hisarlik.', 'paper', .5],
+  ['destroyed', 'impact', .7], ['Troy.', 'gong', .5], ['myth', 'whoosh', .5], ['Homer.', 'paper', .5], ['convinced', 'chime', .5], ['Hisarlik.', 'paper', .5],
   ['1870,', 'paper', .5], ['arrives,', 'whoosh', .5], ['cuts', 'stone', .7], ['trench', 'thud', .8], ['tossing', 'stone', .6], ['1873,', 'paper', .5],
   ['Treasure,', 'sparkle', .8], ['gold', 'coins', .6], ['older', 'subdrop', .7], ['smuggles', 'creak', .6], ['country.', 'stamp', .8], ['ruined,', 'hit', .6], [39.12, 'chime', .5],
 ];

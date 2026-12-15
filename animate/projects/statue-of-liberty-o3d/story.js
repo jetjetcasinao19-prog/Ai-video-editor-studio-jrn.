@@ -113,7 +113,7 @@ export const shots = S => [
 export const tags = [[18.25, 20.4, 'CONGRESS', 'Washington, 1906']];
 export const sfx = S => [
   ['green.', 'gong', .6], ['penny.', 'sparkle', .7], ['1886,', 'paper', .5], ['Harbor.', 'shipbell', .6], ['unveiled,', 'cheer', .7], ['300', 'tick', .5], ['pennies.', 'coins', .6],
-  ['sea', 'harbour', .5, 2], [17.69, 'chime', .6], ['1906,', 'paper', .5], ['paint', 'pour', .5], ['furious.', 'crowd', .7], ['sacrilege.', 'hit', .7], ['dropped.', 'stamp', .8],
+  ['sea', 'shipbell', .5, 2], [17.69, 'chime', .6], ['1906,', 'paper', .5], ['paint', 'pour', .5], ['furious.', 'crowd', .7], ['sacrilege.', 'hit', .7], ['dropped.', 'stamp', .8],
   ['protects', 'sparkle', .6], ['color.', 'hit', .6], ['legend', 'chime', .5],
 ];
 export const music = { era: 'orchestral', moods: [[0, 'warm'], [13.1, 'calm'], [18.2, 'tense'], [26.6, 'bright']], hits: [17.69] };

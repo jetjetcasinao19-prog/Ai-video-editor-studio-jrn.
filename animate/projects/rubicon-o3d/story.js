@@ -113,7 +113,7 @@ export const shots = S => [
 export const tags = [[13.88, 16.4, 'THE RUBICON', 'the border of Italy']];
 export const sfx = S => [
   [2.38, 'gong', .6], ['crime.', 'subdrop', .6], ['49', 'paper', .5], ['Gaul.', 'trumpet', .6], ['Senate', 'gong', .5], ['army.', 'thud', .6], ['law.', 'stamp', .8],
-  ['river', 'whoosh', .4], ['January,', 'wind', .5], [17.98, 'gallop', .6, 1.4], ['crosses.', 'splat', .7], ['cast.', 'impact', .8], ['treason.', 'stamp', .8],
-  ['begins.', 'thunder', .7], ['dictator.', 'trumpet', .7], ['forever.', 'hit', .6], ['historians', 'page', .5], ['back.', 'hit', .6], ['legend', 'chime', .5],
+  ['river', 'whoosh', .4], ['January,', 'whoosh', .5], [17.98, 'gallop', .6, 1.4], ['crosses.', 'splat', .7], ['cast.', 'impact', .8], ['treason.', 'stamp', .8],
+  ['begins.', 'thunder', .7], ['dictator.', 'trumpet', .7], ['forever.', 'hit', .6], ['historians', 'paper', .5], ['back.', 'hit', .6], ['legend', 'chime', .5],
 ];
 export const music = { era: 'orchestral', moods: [[0, 'tense'], [9.1, 'warm'], [16.4, 'tense'], [24.1, 'tense'], [30.4, 'calm']], hits: [23.35] };

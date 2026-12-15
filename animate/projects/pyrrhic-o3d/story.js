@@ -94,13 +94,13 @@ export const shots = S => [
   { set: 'field', at: 12.78, ...S.cam.orbit({ target: P0, r: 4.4, from: 30, to: -10, fov: 44 }), cover: false },
   { set: 'field', at: 14.3, ...S.cam.crash({ target: P0, dir: [-.15, .1, 1], d0: 4.4, d1: 2.2 }), cover: false },
   // 15.18 But each win costs him thousands of his best soldiers and officers, men he can't replace.   (re-hook)
-  { set: 'field', at: 15.18, ...S.cam.high({ target: [0, 1, -3.5], yaw: 0, d: 8 }), cover: false },
+  { set: 'field', at: 15.18, ...S.cam.high({ target: [0, 1, -3.2], yaw: 0, d: 10 }), cover: false },
   { at: 16.41, graphic: lossCount },
   { set: 'field', at: 18.36, ...S.cam.dutch({ target: P0, yaw: 20, d: 3.4 }), cover: false },
   // 20.27 When someone congratulates him, Pyrrhus reportedly says, one more victory like this and we're ruined.
   { set: 'tent', at: 20.27, tr: ['scroll', .95, '279 BC', 'THAT NIGHT'], ...S.cam.push({ target: [.4, H, -1.4], d0: 5, d1: 3.6 }), cover: false },
-  { set: 'tent', at: 22.27, ...S.cam.side({ target: [.2, H + .2, -1.4], yaw: 0, d: 5.4 }), cover: false },
-  { set: 'tent', at: 24.06, ...S.cam.crash({ target: [-.8, H + .05, -1.4], dir: [.1, .08, 1], d0: 4, d1: 2 }), cover: false },
+  { set: 'tent', at: 22.27, A: [[-.8, 2.0, 2.6], [-.8, 1.9, -1.4], 50], B: [[-.8, 1.9, 1.6], [-.8, 1.9, -1.4], 48], speed: 1.4, cover: false },
+  { set: 'tent', at: 24.06, ...S.cam.crash({ target: [-.8, H + .05, -1.4], dir: [-.6, .08, 1], d0: 4.4, d1: 2.2 }), cover: false },
   // 25.09 Rome just keeps sending more armies.
   { set: 'rome', at: 25.09, tr: ['whip', .28], ...S.cam.drone({ points: [[0, 9, 10], [0, 6, 6], [0, 3.4, 3]], look: [0, 1.2, -5] }), cover: false },
   { set: 'rome', at: 26.36, ...S.cam.crash({ target: [0, 1.5, -2.6], dir: [.15, .05, 1], d0: 5, d1: 2.6 }), cover: false },
@@ -118,6 +118,6 @@ export const tags = [[10.96, 12.7, 'HERACLEA', '280 BC'], [12.78, 15.1, 'ASCULUM
 export const sfx = S => [
   ['Pyrrhic', 'gong', .6], ['lost.', 'subdrop', .7], ['280', 'paper', .5], ['sails', 'whoosh', .5], ['elephants.', 'trumpet', .8], ['beats', 'impact', .7], ['again.', 'impact', .8],
   ['thousands', 'subdrop', .6], ['replace.', 'thud', .6], ['congratulates', 'cheer', .4], ['ruined.', 'stamp', .8], ['armies.', 'gallop', .6, 1.2], ['leaves', 'whoosh', .5],
-  ['word', 'page', .6], ['much.', 'hit', .6], ['legend', 'chime', .5],
+  ['word', 'paper', .6], ['much.', 'hit', .6], ['legend', 'chime', .5],
 ];
 export const music = { era: 'orchestral', moods: [[0, 'calm'], [4.7, 'warm'], [9.6, 'tense'], [15.1, 'calm'], [20.2, 'tense'], [30.1, 'warm']], hits: [24.46] };
