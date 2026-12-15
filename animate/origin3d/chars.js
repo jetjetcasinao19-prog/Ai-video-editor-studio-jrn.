@@ -22,7 +22,8 @@ const path = (c, pts, close = true, bulge = 0) => {
 };
 // INKK scales every ink line, so outlines keep the same thickness on screen near and far (world.js sets it per character)
 let INKK = 1; export const setInk = k => { INKK = k; };
-const paint = (c, fill, w = 9) => { if (fill) { c.fillStyle = fill; c.fill(); } if (w) { c.lineWidth = w * INKK; c.strokeStyle = INK; c.stroke(); } };
+export const INKBOLD = 1.12;   // Dec 2026: slightly bolder outlines everywhere (the reference channels' look)
+const paint = (c, fill, w = 9) => { if (fill) { c.fillStyle = fill; c.fill(); } if (w) { c.lineWidth = w * INKK * INKBOLD; c.strokeStyle = INK; c.stroke(); } };
 const limb = (c, a, m, b, col, w, o = 7) => {
   for (const [lw, st] of col === INK ? [[w * INKK, INK]] : [[w + o * 2 * INKK, INK], [w, col]]) { c.beginPath(); c.moveTo(...a); c.quadraticCurveTo(...m, ...b); c.lineWidth = lw; c.strokeStyle = st; c.stroke(); }
 };
@@ -79,29 +80,30 @@ const spec = e => EXPR[e] || EXPR.deadpan;
 const clamp1 = x => Math.max(-1, Math.min(1, x));
 function heart(c, x, y, r, col = '#e0304a') { c.beginPath(); c.moveTo(x, y + r * .9); c.bezierCurveTo(x - r * 1.6, y - r * .2, x - r * .7, y - r * 1.3, x, y - r * .45); c.bezierCurveTo(x + r * .7, y - r * 1.3, x + r * 1.6, y - r * .2, x, y + r * .9); paint(c, col, 7); }
 function star(c, x, y, r, col = '#ffd23a') { c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } c.closePath(); paint(c, col, 6); }
+const glint = (c, x, y, r) => { c.fillStyle = '#fff'; c.beginPath(); c.arc(x - r * .38, y - r * .4, Math.max(3, r * .34), 0, TAU); c.fill(); };   // a shine in the pupil: the eyes look alive
 function eye(c, x, y, o, side) {
   const sp = spec(o.expr); let kind = Array.isArray(sp.eye) ? sp.eye[side < 0 ? 0 : 1] : sp.eye;
   const g = o.glasses, R = g ? (side < 0 ? 80 : 73) : 40, pr = g ? 13 : 14;
   const [lx, ly] = o.look || [0, 0];
   if (g) circle(c, x, y, R, null, 9);
   if (o.blink > .5 && OPEN.has(kind)) kind = 'shut';
-  const lid = (tilt, dy, pupilY, pupilX = 18) => { const w = g ? R + 3 : 38; c.save(); c.translate(x, y); c.rotate(tilt); circle(c, pupilX + lx * 16, pupilY + ly * 7, pr, INK, 0); c.beginPath(); c.moveTo(-w, dy); c.lineTo(w, dy); paint(c, null, 10); c.restore(); };
+  const lid = (tilt, dy, pupilY, pupilX = 18) => { const w = g ? R + 3 : 38; c.save(); c.translate(x, y); c.rotate(tilt); circle(c, pupilX + lx * 16, pupilY + ly * 7, pr, INK, 0); glint(c, pupilX + lx * 16, pupilY + ly * 7, pr); c.beginPath(); c.moveTo(-w, dy); c.lineTo(w, dy); paint(c, null, 10); c.restore(); };
   switch (kind) {
     case 'shut': c.beginPath(); c.arc(x, y - 30, 42, Math.PI * .26, Math.PI * .74); paint(c, null, 11); return;
     case 'arc': c.beginPath(); c.arc(x, y + 26, 34, Math.PI * 1.18, Math.PI * 1.82); paint(c, null, 11); return;
     case 'lid': return lid(-.085, 0, g ? 17 : 13);
     case 'lidAngry': return lid(side * -.22, 0, g ? 17 : 13);
     case 'lidLow': return lid(side * .1, 8, g ? 22 : 18);
-    case 'sad': circle(c, x + lx * 10, y + 8 + ly * 6, pr, INK, 0); c.save(); c.translate(x, y - 10); c.rotate(side * .32); c.beginPath(); c.moveTo(-30, 0); c.lineTo(30, 0); paint(c, null, 9); c.restore(); return;
-    case 'wide': circle(c, x, y, g ? 32 : 36, '#fff', 8); circle(c, x + lx * 9, y + ly * 9, 8, INK, 0); return;
+    case 'sad': circle(c, x + lx * 10, y + 8 + ly * 6, pr, INK, 0); glint(c, x + lx * 10, y + 8 + ly * 6, pr); c.save(); c.translate(x, y - 10); c.rotate(side * .32); c.beginPath(); c.moveTo(-30, 0); c.lineTo(30, 0); paint(c, null, 9); c.restore(); return;
+    case 'wide': circle(c, x, y, g ? 32 : 36, '#fff', 8); circle(c, x + lx * 9, y + ly * 9, 9, INK, 0); glint(c, x + lx * 9, y + ly * 9, 9); return;
     case 'narrow': c.save(); c.translate(x, y); for (const dy of [-14, 14]) { c.beginPath(); c.moveTo(-34, dy); c.lineTo(34, dy * .6); paint(c, null, 9); } circle(c, 16 + lx * 6, 0, 10, INK, 0); c.restore(); return;
-    case 'up': circle(c, x + 10 + lx * 8, y - 18, pr, INK, 0); return;
+    case 'up': circle(c, x + 10 + lx * 8, y - 18, pr, INK, 0); glint(c, x + 10 + lx * 8, y - 18, pr); return;
     case 'heart': heart(c, x, y + 4, g ? 34 : 30); return;
     case 'star': star(c, x, y, g ? 40 : 36); return;
     case 'spiral': c.beginPath(); for (let a = 0; a < TAU * 2.6; a += .2) { const r = a * 3.4; c.lineTo(x + Math.cos(a + (o.t || 0) * 6) * r, y + Math.sin(a + (o.t || 0) * 6) * r); } paint(c, null, 7); return;
     case 'squint': c.beginPath(); c.moveTo(x - 26 * side, y - 22); c.lineTo(x + 22 * side, y); c.lineTo(x - 26 * side, y + 22); paint(c, null, 11); return;
     case 'x': for (const s of [-1, 1]) { c.beginPath(); c.moveTo(x - 26, y - 26 * s); c.lineTo(x + 26, y + 26 * s); paint(c, null, 11); } return;
-    default: circle(c, x + lx * 14, y + ly * 10 + 4, pr + 1, INK, 0);
+    default: circle(c, x + lx * 14, y + ly * 10 + 4, pr + 1, INK, 0); glint(c, x + lx * 14, y + ly * 10 + 4, pr + 1);
   }
 }
 const MOUTH_RED = '#5a1620';

@@ -36,3 +36,13 @@ test('origin3d: the skill and the project rules point new stickman shorts at ori
   assert.match(fs.readFileSync(path.join(root, '.claude', 'skills', 'animated-short', 'SKILL.md'), 'utf8'), /animate\/origin3d\/STYLE\.md/);
   assert.match(fs.readFileSync(path.join(root, 'CLAUDE.md'), 'utf8'), /animate\/origin3d\/STYLE\.md/);
 });
+test('origin3d: real films load and draw a frame (outdoor town, room, crowds)', { timeout: 300000 }, async () => {
+  // a still from finished shorts: catches engine errors that only show when a set is built in the browser
+  const { execFileSync } = await import('node:child_process'), root = path.join(HERE, '..');
+  for (const [p, t] of [['laconic-o3d', 8.6], ['black-friday-o3d', 12]]) {
+    if (!fs.existsSync(path.join(root, 'projects', p, 'story.js'))) continue;
+    const out = execFileSync('python3', ['origin3d/make.py', 'projects/' + p, '--stills', String(t), '--w', '270'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    assert.doesNotMatch(out, /did not load|Error/, p + ': ' + out.slice(-300));
+    assert.ok(fs.readdirSync(path.join(root, 'projects', p, 'build', 'stills')).some(f => f === 'still-' + t.toFixed(2).padStart(6, '0') + '.jpg'), p + ': no still');
+  }
+});

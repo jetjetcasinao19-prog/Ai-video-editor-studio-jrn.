@@ -170,6 +170,13 @@ export function outdoor(o = {}) {
 // o.weather 'rain'|'snow'|'leaves'|'mist' (or a list), o.water { size, pos, color, reflect }
 function life(scene, o, set) {
   for (const p of o.smoke || []) set.ticks.push(L.smoke(scene, p));
+  // busier backgrounds (Dec 2026): a town gets people walking in the distance, dressed for its era, and the sky gets
+  // birds — unless the story turns them off (o.townLife: false, o.birds: false) or sets its own walkers
+  const ERA = { old: 'old', village: 'old', '1860s': '1860s', '1930s': '1930s', modern: 'modern', dutch: '1600s', ottoman: 'persian' };
+  if (o.town && o.townLife !== false && !(o.walkers || []).length) { const era = o.townEra || ERA[o.town] || 'old';
+    set.ticks.push(L.walkers(scene, [-11, 0, -14], [11, 0, -14], { n: 4, era, res: .3, h: 2.3, speed: .9 }));
+    set.ticks.push(L.walkers(scene, [10, 0, -11.5], [-10, 0, -11.5], { n: 3, era, res: .3, h: 2.3, speed: .8 })); }
+  if (o.birds === undefined && !/night/.test(o.sky || '')) set.ticks.push(L.birds(scene, { n: 5, center: [0, 0, -30], r: 16, h: 20 }));
   if (o.birds) set.ticks.push(L.birds(scene, o.birds === true ? {} : o.birds));
   for (const w of o.walkers || []) set.ticks.push(L.walkers(scene, w.a, w.b, w));
   for (const c of o.traffic || []) set.ticks.push(L.traffic(scene, c.a, c.b, c));

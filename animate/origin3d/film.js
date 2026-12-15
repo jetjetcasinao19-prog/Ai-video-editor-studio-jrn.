@@ -141,7 +141,9 @@ function pose(i, t) {
   const k = (t - s.t - s.fast) / Math.max(.1, end - s.t - s.fast);
   if (s.path) return s.path(clamp(k));
   const kk = clamp(k);   // camera moves ease in and out (s.ease: 'linear' | 'out' | default)
-  return mix(s.A, s.B, s.ease === 'out' ? 1 - (1 - kk) ** 2 : s.ease === 'linear' ? kk : .35 * kk + .65 * smooth(kk));
+  const m = mix(s.A, s.B, s.ease === 'out' ? 1 - (1 - kk) ** 2 : s.ease === 'linear' ? kk : .35 * kk + .65 * smooth(kk));
+  if (!s.hold && !s.graphic && s.A.p.distanceTo(s.B.p) < .15 && Math.abs(s.A.fov - s.B.fov) < 1) m.fov *= 1 - .07 * smooth(kk);   // no dead-still shots: a slow push in (s.hold keeps it still)
+  return m;
 }
 function render3d(i, t) {
   const s = SEG[i], set = SETS[s.set], p = pose(i, t); ctx.shot = i;
@@ -422,7 +424,11 @@ function caption(t) {
     o.strokeStyle = INK; o.lineWidth = 9 * S; o.strokeText(text, 0, 0); o.fillStyle = '#fff'; o.fillText(text, 0, 0);
   } else {
     const comic = style === 'comic', fam = comic ? '"Luckiest"' : '"Archivo Black"', fs = fitFont(fam, comic ? 64 : 52, comic ? text.toUpperCase() : text, Wn * .84);
-    o.translate(Wn / 2, H * capY(t)); o.scale(k, k); if (comic) o.rotate(Math.sin(j * 1.7) * .04);
+    o.translate(Wn / 2, H * capY(t));
+    if (hot) { const u = t - s, kb = 1 + .22 * Math.exp(-Math.max(0, u - .06) / .09) * Math.min(1, u / .06); o.scale(kb, kb); o.rotate(Math.sin(j * 2.3) * .05);   // hot words: a bigger pop, a tilt and a burst behind
+      if (u >= 0 && u < .35) { const w = o.measureText(comic ? text.toUpperCase() : text).width, a0 = 1 - u / .35; o.save(); o.strokeStyle = HOTC; o.lineCap = 'round'; o.lineWidth = 7 * S; o.globalAlpha = a0;
+        for (let n = 0; n < 10; n++) { const ang = n / 10 * TAU + j, r0 = (w / 2 + 14 * S) * (1 + u * 1.2), r1 = r0 + (26 + (n % 2) * 18) * S; o.beginPath(); o.moveTo(Math.cos(ang) * r0, Math.sin(ang) * r0 * .55); o.lineTo(Math.cos(ang) * r1, Math.sin(ang) * r1 * .55); o.stroke(); } o.restore(); } }
+    o.scale(k, k); if (comic) o.rotate(Math.sin(j * 1.7) * .04);
     o.shadowColor = 'rgba(0,0,0,.45)'; o.shadowOffsetY = 5 * S; o.shadowBlur = 6 * S;
     o.strokeStyle = INK; o.lineWidth = (comic ? 14 : 11) * S; o.strokeText(comic ? text.toUpperCase() : text, 0, 0); o.shadowColor = 'transparent';
     o.fillStyle = hot ? HOTC : comic ? '#fff4c8' : '#fdf6e8'; o.fillText(comic ? text.toUpperCase() : text, 0, 0);
@@ -522,6 +528,7 @@ function fxOver(t) {
   let dx = 0, dy = 0, z = 1;
   if (PULSE) { let j = CHUNKS.length - 1; while (j > 0 && CHUNKS[j][1] > t) j--; const u = t - CHUNKS[j][1]; if (u >= 0 && u < .4) { const hot = meta.hot && meta.hot.test(CHUNKS[j][0]); z *= 1 + PULSE * (hot ? 1.4 : 1) * Math.exp(-u / .11) + (hot ? PUNCH * Math.min(1, u / .05) * Math.exp(-Math.max(0, u - .05) / .14) : 0); } }
   for (const [a, kind, d] of FXL) { const u = t - a; if (u < 0 || u > d) continue; const [sx, sy] = FX_SHAKE(kind, u); dx += sx * S; dy += sy * S; z *= FX_PUNCH(kind, u); }
+  { let i = SEG.length - 1; while (i > 0 && SEG[i].t > t) i--; const u = t - SEG[i].t; if (i > 0 && !SEG[i].tr && meta.cutPunch !== false && u >= 0 && u < .2) z *= 1 + .045 * Math.exp(-u / .06); }   // every hard cut lands with a small punch in
   if (REH) { const u = t - REH[0]; if (u >= 0 && u < .6) z *= 1 + .14 * Math.min(1, u / .06) * Math.exp(-Math.max(0, u - .06) / .2); }
   if (dx || dy || z !== 1) { frz.drawImage(out, 0, 0); o.save(); o.translate(Wn / 2 + dx, H / 2 + dy); o.scale(z, z); o.drawImage(frzC, -Wn / 2, -H / 2); o.restore(); }
   for (const [a, kind, d] of FXL) { const u = t - a; if (u >= 0 && u <= d && !['shake', 'punch'].includes(kind)) overlayFx(o, Wn, H, kind, u, S); }
