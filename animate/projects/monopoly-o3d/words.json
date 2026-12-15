@@ -1,0 +1,601 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "Monopoly was invented to show how unfair monopolies are. 1904. Lizzie Magie patents a board game called The Landlord's Game. Players buy property, charge rent, and watch others go broke. She wanted people to see how unfair that is. For years, people make their own homemade copies. Players in Atlantic City add their own street names. Then, in the 1930s, a man named Charles Darrow sells a version to Parker Brothers. He's credited as the inventor. Royalties make him a millionaire. Lizzie? Parker Brothers buys her patent for $500. The truth only comes out in the 1970s during a court fight over another board game. A game about unfairness with an unfair origin story. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "Monopoly",
+   "start": 0.0,
+   "end": 0.411
+  },
+  {
+   "w": "was",
+   "start": 0.411,
+   "end": 0.625
+  },
+  {
+   "w": "invented",
+   "start": 0.625,
+   "end": 1.054
+  },
+  {
+   "w": "to",
+   "start": 1.054,
+   "end": 1.375
+  },
+  {
+   "w": "show",
+   "start": 1.375,
+   "end": 1.625
+  },
+  {
+   "w": "how",
+   "start": 1.625,
+   "end": 1.946
+  },
+  {
+   "w": "unfair",
+   "start": 1.946,
+   "end": 2.643
+  },
+  {
+   "w": "monopolies",
+   "start": 2.643,
+   "end": 3.214
+  },
+  {
+   "w": "are.",
+   "start": 3.214,
+   "end": 3.518
+  },
+  {
+   "w": "1904.",
+   "start": 3.875,
+   "end": 4.589
+  },
+  {
+   "w": "Lizzie",
+   "start": 4.589,
+   "end": 4.768
+  },
+  {
+   "w": "Magie",
+   "start": 4.768,
+   "end": 5.036
+  },
+  {
+   "w": "patents",
+   "start": 5.036,
+   "end": 5.446
+  },
+  {
+   "w": "a",
+   "start": 5.446,
+   "end": 5.625
+  },
+  {
+   "w": "board",
+   "start": 5.625,
+   "end": 5.893
+  },
+  {
+   "w": "game",
+   "start": 5.893,
+   "end": 6.107
+  },
+  {
+   "w": "called",
+   "start": 6.107,
+   "end": 6.5
+  },
+  {
+   "w": "The",
+   "start": 6.5,
+   "end": 6.759
+  },
+  {
+   "w": "Landlord's",
+   "start": 6.759,
+   "end": 7.509
+  },
+  {
+   "w": "Game.",
+   "start": 7.509,
+   "end": 7.812
+  },
+  {
+   "w": "Players",
+   "start": 7.893,
+   "end": 8.143
+  },
+  {
+   "w": "buy",
+   "start": 8.143,
+   "end": 8.393
+  },
+  {
+   "w": "property,",
+   "start": 8.393,
+   "end": 9.0
+  },
+  {
+   "w": "charge",
+   "start": 9.0,
+   "end": 9.268
+  },
+  {
+   "w": "rent,",
+   "start": 9.268,
+   "end": 9.554
+  },
+  {
+   "w": "and",
+   "start": 9.554,
+   "end": 9.813
+  },
+  {
+   "w": "watch",
+   "start": 9.813,
+   "end": 10.009
+  },
+  {
+   "w": "others",
+   "start": 10.009,
+   "end": 10.33
+  },
+  {
+   "w": "go",
+   "start": 10.33,
+   "end": 10.527
+  },
+  {
+   "w": "broke.",
+   "start": 10.527,
+   "end": 11.0
+  },
+  {
+   "w": "She",
+   "start": 11.063,
+   "end": 11.17
+  },
+  {
+   "w": "wanted",
+   "start": 11.17,
+   "end": 11.42
+  },
+  {
+   "w": "people",
+   "start": 11.42,
+   "end": 11.652
+  },
+  {
+   "w": "to",
+   "start": 11.652,
+   "end": 11.795
+  },
+  {
+   "w": "see",
+   "start": 11.795,
+   "end": 11.973
+  },
+  {
+   "w": "how",
+   "start": 11.973,
+   "end": 12.188
+  },
+  {
+   "w": "unfair",
+   "start": 12.188,
+   "end": 12.652
+  },
+  {
+   "w": "that",
+   "start": 12.652,
+   "end": 12.848
+  },
+  {
+   "w": "is.",
+   "start": 12.848,
+   "end": 13.196
+  },
+  {
+   "w": "For",
+   "start": 13.259,
+   "end": 13.348
+  },
+  {
+   "w": "years,",
+   "start": 13.348,
+   "end": 13.92
+  },
+  {
+   "w": "people",
+   "start": 13.92,
+   "end": 14.027
+  },
+  {
+   "w": "make",
+   "start": 14.027,
+   "end": 14.259
+  },
+  {
+   "w": "their",
+   "start": 14.259,
+   "end": 14.42
+  },
+  {
+   "w": "own",
+   "start": 14.42,
+   "end": 14.67
+  },
+  {
+   "w": "homemade",
+   "start": 14.67,
+   "end": 15.116
+  },
+  {
+   "w": "copies.",
+   "start": 15.116,
+   "end": 15.67
+  },
+  {
+   "w": "Players",
+   "start": 15.777,
+   "end": 15.973
+  },
+  {
+   "w": "in",
+   "start": 15.973,
+   "end": 16.134
+  },
+  {
+   "w": "Atlantic",
+   "start": 16.134,
+   "end": 16.563
+  },
+  {
+   "w": "City",
+   "start": 16.563,
+   "end": 16.83
+  },
+  {
+   "w": "add",
+   "start": 16.83,
+   "end": 17.116
+  },
+  {
+   "w": "their",
+   "start": 17.116,
+   "end": 17.259
+  },
+  {
+   "w": "own",
+   "start": 17.259,
+   "end": 17.455
+  },
+  {
+   "w": "street",
+   "start": 17.455,
+   "end": 17.759
+  },
+  {
+   "w": "names.",
+   "start": 17.759,
+   "end": 17.955
+  },
+  {
+   "w": "Then,",
+   "start": 18.25,
+   "end": 18.482
+  },
+  {
+   "w": "in",
+   "start": 18.482,
+   "end": 18.661
+  },
+  {
+   "w": "the",
+   "start": 18.661,
+   "end": 18.75
+  },
+  {
+   "w": "1930s,",
+   "start": 18.75,
+   "end": 19.482
+  },
+  {
+   "w": "a",
+   "start": 19.482,
+   "end": 19.696
+  },
+  {
+   "w": "man",
+   "start": 19.696,
+   "end": 19.893
+  },
+  {
+   "w": "named",
+   "start": 19.893,
+   "end": 20.179
+  },
+  {
+   "w": "Charles",
+   "start": 20.179,
+   "end": 20.679
+  },
+  {
+   "w": "Darrow",
+   "start": 20.679,
+   "end": 21.036
+  },
+  {
+   "w": "sells",
+   "start": 21.036,
+   "end": 21.429
+  },
+  {
+   "w": "a",
+   "start": 21.429,
+   "end": 21.607
+  },
+  {
+   "w": "version",
+   "start": 21.607,
+   "end": 21.821
+  },
+  {
+   "w": "to",
+   "start": 21.821,
+   "end": 22.0
+  },
+  {
+   "w": "Parker",
+   "start": 22.0,
+   "end": 22.304
+  },
+  {
+   "w": "Brothers.",
+   "start": 22.304,
+   "end": 22.723
+  },
+  {
+   "w": "He's",
+   "start": 22.759,
+   "end": 22.973
+  },
+  {
+   "w": "credited",
+   "start": 22.973,
+   "end": 23.259
+  },
+  {
+   "w": "as",
+   "start": 23.259,
+   "end": 23.652
+  },
+  {
+   "w": "the",
+   "start": 23.652,
+   "end": 23.741
+  },
+  {
+   "w": "inventor.",
+   "start": 23.741,
+   "end": 24.223
+  },
+  {
+   "w": "Royalties",
+   "start": 24.455,
+   "end": 24.67
+  },
+  {
+   "w": "make",
+   "start": 24.67,
+   "end": 25.08
+  },
+  {
+   "w": "him",
+   "start": 25.08,
+   "end": 25.241
+  },
+  {
+   "w": "a",
+   "start": 25.241,
+   "end": 25.455
+  },
+  {
+   "w": "millionaire.",
+   "start": 25.455,
+   "end": 25.83
+  },
+  {
+   "w": "Lizzie?",
+   "start": 26.196,
+   "end": 26.429
+  },
+  {
+   "w": "Parker",
+   "start": 26.625,
+   "end": 26.857
+  },
+  {
+   "w": "Brothers",
+   "start": 26.857,
+   "end": 27.089
+  },
+  {
+   "w": "buys",
+   "start": 27.089,
+   "end": 27.411
+  },
+  {
+   "w": "her",
+   "start": 27.411,
+   "end": 27.607
+  },
+  {
+   "w": "patent",
+   "start": 27.607,
+   "end": 27.929
+  },
+  {
+   "w": "for",
+   "start": 27.929,
+   "end": 28.295
+  },
+  {
+   "w": "$500.",
+   "start": 28.295,
+   "end": 29.161
+  },
+  {
+   "w": "The",
+   "start": 29.25,
+   "end": 29.393
+  },
+  {
+   "w": "truth",
+   "start": 29.393,
+   "end": 29.625
+  },
+  {
+   "w": "only",
+   "start": 29.625,
+   "end": 29.929
+  },
+  {
+   "w": "comes",
+   "start": 29.929,
+   "end": 30.161
+  },
+  {
+   "w": "out",
+   "start": 30.161,
+   "end": 30.357
+  },
+  {
+   "w": "in",
+   "start": 30.357,
+   "end": 30.464
+  },
+  {
+   "w": "the",
+   "start": 30.464,
+   "end": 30.536
+  },
+  {
+   "w": "1970s",
+   "start": 30.536,
+   "end": 31.429
+  },
+  {
+   "w": "during",
+   "start": 31.429,
+   "end": 31.714
+  },
+  {
+   "w": "a",
+   "start": 31.714,
+   "end": 31.875
+  },
+  {
+   "w": "court",
+   "start": 31.875,
+   "end": 32.143
+  },
+  {
+   "w": "fight",
+   "start": 32.143,
+   "end": 32.375
+  },
+  {
+   "w": "over",
+   "start": 32.375,
+   "end": 32.643
+  },
+  {
+   "w": "another",
+   "start": 32.643,
+   "end": 32.964
+  },
+  {
+   "w": "board",
+   "start": 32.964,
+   "end": 33.268
+  },
+  {
+   "w": "game.",
+   "start": 33.268,
+   "end": 33.482
+  },
+  {
+   "w": "A",
+   "start": 33.607,
+   "end": 33.732
+  },
+  {
+   "w": "game",
+   "start": 33.732,
+   "end": 33.982
+  },
+  {
+   "w": "about",
+   "start": 33.982,
+   "end": 34.339
+  },
+  {
+   "w": "unfairness",
+   "start": 34.339,
+   "end": 35.089
+  },
+  {
+   "w": "with",
+   "start": 35.089,
+   "end": 35.375
+  },
+  {
+   "w": "an",
+   "start": 35.375,
+   "end": 35.536
+  },
+  {
+   "w": "unfair",
+   "start": 35.536,
+   "end": 36.161
+  },
+  {
+   "w": "origin",
+   "start": 36.161,
+   "end": 36.696
+  },
+  {
+   "w": "story.",
+   "start": 36.696,
+   "end": 37.054
+  },
+  {
+   "w": "Every",
+   "start": 37.259,
+   "end": 37.473
+  },
+  {
+   "w": "legend",
+   "start": 37.473,
+   "end": 37.813
+  },
+  {
+   "w": "has",
+   "start": 37.813,
+   "end": 38.223
+  },
+  {
+   "w": "a",
+   "start": 38.223,
+   "end": 38.313
+  },
+  {
+   "w": "beginning.",
+   "start": 38.313,
+   "end": 38.58
+  }
+ ]
+}

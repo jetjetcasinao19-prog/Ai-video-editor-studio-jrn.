@@ -1,0 +1,591 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "Crossing the Rubicon means a point of no return. It started with a small river and a big crime. 49 BC. Julius Caesar has conquered Gaul. Now the Senate orders him to give up his army. Bringing an army into Italy is against the law. The border? A small river called the Rubicon. In January, Caesar leads a single legion to its banks and crosses. According to the writer Suetonius, he says, The die is cast. It's treason. Rome's civil war begins. Caesar wins and becomes dictator. Rome changes forever. Today, historians still aren't sure exactly which river was the Rubicon. one small stream that became a phrase for no turning back. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "Crossing",
+   "start": 0.009,
+   "end": 0.295
+  },
+  {
+   "w": "the",
+   "start": 0.295,
+   "end": 0.527
+  },
+  {
+   "w": "Rubicon",
+   "start": 0.527,
+   "end": 0.848
+  },
+  {
+   "w": "means",
+   "start": 0.848,
+   "end": 1.411
+  },
+  {
+   "w": "a",
+   "start": 1.411,
+   "end": 1.696
+  },
+  {
+   "w": "point",
+   "start": 1.696,
+   "end": 1.946
+  },
+  {
+   "w": "of",
+   "start": 1.946,
+   "end": 2.125
+  },
+  {
+   "w": "no",
+   "start": 2.125,
+   "end": 2.375
+  },
+  {
+   "w": "return.",
+   "start": 2.375,
+   "end": 3.125
+  },
+  {
+   "w": "It",
+   "start": 3.125,
+   "end": 3.165
+  },
+  {
+   "w": "started",
+   "start": 3.161,
+   "end": 3.536
+  },
+  {
+   "w": "with",
+   "start": 3.536,
+   "end": 3.75
+  },
+  {
+   "w": "a",
+   "start": 3.75,
+   "end": 3.839
+  },
+  {
+   "w": "small",
+   "start": 3.839,
+   "end": 4.143
+  },
+  {
+   "w": "river",
+   "start": 4.143,
+   "end": 4.393
+  },
+  {
+   "w": "and",
+   "start": 4.393,
+   "end": 4.696
+  },
+  {
+   "w": "a",
+   "start": 4.696,
+   "end": 4.786
+  },
+  {
+   "w": "big",
+   "start": 4.786,
+   "end": 5.125
+  },
+  {
+   "w": "crime.",
+   "start": 5.125,
+   "end": 5.643
+  },
+  {
+   "w": "49",
+   "start": 5.848,
+   "end": 6.277
+  },
+  {
+   "w": "BC.",
+   "start": 6.277,
+   "end": 7.17
+  },
+  {
+   "w": "Julius",
+   "start": 7.17,
+   "end": 7.509
+  },
+  {
+   "w": "Caesar",
+   "start": 7.509,
+   "end": 7.83
+  },
+  {
+   "w": "has",
+   "start": 7.83,
+   "end": 8.098
+  },
+  {
+   "w": "conquered",
+   "start": 8.098,
+   "end": 8.562
+  },
+  {
+   "w": "Gaul.",
+   "start": 8.562,
+   "end": 9.098
+  },
+  {
+   "w": "Now",
+   "start": 9.098,
+   "end": 9.312
+  },
+  {
+   "w": "the",
+   "start": 9.312,
+   "end": 9.491
+  },
+  {
+   "w": "Senate",
+   "start": 9.491,
+   "end": 9.741
+  },
+  {
+   "w": "orders",
+   "start": 9.741,
+   "end": 10.116
+  },
+  {
+   "w": "him",
+   "start": 10.116,
+   "end": 10.295
+  },
+  {
+   "w": "to",
+   "start": 10.295,
+   "end": 10.455
+  },
+  {
+   "w": "give",
+   "start": 10.455,
+   "end": 10.67
+  },
+  {
+   "w": "up",
+   "start": 10.67,
+   "end": 10.848
+  },
+  {
+   "w": "his",
+   "start": 10.848,
+   "end": 10.991
+  },
+  {
+   "w": "army.",
+   "start": 10.991,
+   "end": 11.402
+  },
+  {
+   "w": "Bringing",
+   "start": 11.518,
+   "end": 11.643
+  },
+  {
+   "w": "an",
+   "start": 11.643,
+   "end": 11.857
+  },
+  {
+   "w": "army",
+   "start": 11.857,
+   "end": 12.125
+  },
+  {
+   "w": "into",
+   "start": 12.125,
+   "end": 12.357
+  },
+  {
+   "w": "Italy",
+   "start": 12.357,
+   "end": 12.679
+  },
+  {
+   "w": "is",
+   "start": 12.679,
+   "end": 12.946
+  },
+  {
+   "w": "against",
+   "start": 12.946,
+   "end": 13.304
+  },
+  {
+   "w": "the",
+   "start": 13.304,
+   "end": 13.5
+  },
+  {
+   "w": "law.",
+   "start": 13.5,
+   "end": 13.875
+  },
+  {
+   "w": "The",
+   "start": 13.875,
+   "end": 13.964
+  },
+  {
+   "w": "border?",
+   "start": 13.964,
+   "end": 14.42
+  },
+  {
+   "w": "A",
+   "start": 14.42,
+   "end": 14.491
+  },
+  {
+   "w": "small",
+   "start": 14.491,
+   "end": 14.83
+  },
+  {
+   "w": "river",
+   "start": 14.83,
+   "end": 15.116
+  },
+  {
+   "w": "called",
+   "start": 15.116,
+   "end": 15.58
+  },
+  {
+   "w": "the",
+   "start": 15.58,
+   "end": 15.839
+  },
+  {
+   "w": "Rubicon.",
+   "start": 15.839,
+   "end": 16.179
+  },
+  {
+   "w": "In",
+   "start": 16.464,
+   "end": 16.571
+  },
+  {
+   "w": "January,",
+   "start": 16.571,
+   "end": 17.286
+  },
+  {
+   "w": "Caesar",
+   "start": 17.286,
+   "end": 17.518
+  },
+  {
+   "w": "leads",
+   "start": 17.518,
+   "end": 17.821
+  },
+  {
+   "w": "a",
+   "start": 17.821,
+   "end": 17.982
+  },
+  {
+   "w": "single",
+   "start": 17.982,
+   "end": 18.393
+  },
+  {
+   "w": "legion",
+   "start": 18.393,
+   "end": 18.732
+  },
+  {
+   "w": "to",
+   "start": 18.732,
+   "end": 18.946
+  },
+  {
+   "w": "its",
+   "start": 18.946,
+   "end": 19.089
+  },
+  {
+   "w": "banks",
+   "start": 19.089,
+   "end": 19.446
+  },
+  {
+   "w": "and",
+   "start": 19.446,
+   "end": 19.786
+  },
+  {
+   "w": "crosses.",
+   "start": 19.786,
+   "end": 20.42
+  },
+  {
+   "w": "According",
+   "start": 20.518,
+   "end": 20.714
+  },
+  {
+   "w": "to",
+   "start": 20.714,
+   "end": 20.946
+  },
+  {
+   "w": "the",
+   "start": 20.946,
+   "end": 21.018
+  },
+  {
+   "w": "writer",
+   "start": 21.018,
+   "end": 21.286
+  },
+  {
+   "w": "Suetonius,",
+   "start": 21.286,
+   "end": 22.107
+  },
+  {
+   "w": "he",
+   "start": 22.107,
+   "end": 22.147
+  },
+  {
+   "w": "says,",
+   "start": 22.125,
+   "end": 22.58
+  },
+  {
+   "w": "The",
+   "start": 22.687,
+   "end": 22.727
+  },
+  {
+   "w": "die",
+   "start": 22.705,
+   "end": 23.08
+  },
+  {
+   "w": "is",
+   "start": 23.08,
+   "end": 23.348
+  },
+  {
+   "w": "cast.",
+   "start": 23.348,
+   "end": 24.098
+  },
+  {
+   "w": "It's",
+   "start": 24.098,
+   "end": 24.223
+  },
+  {
+   "w": "treason.",
+   "start": 24.223,
+   "end": 24.741
+  },
+  {
+   "w": "Rome's",
+   "start": 24.848,
+   "end": 25.277
+  },
+  {
+   "w": "civil",
+   "start": 25.277,
+   "end": 25.616
+  },
+  {
+   "w": "war",
+   "start": 25.616,
+   "end": 25.955
+  },
+  {
+   "w": "begins.",
+   "start": 25.955,
+   "end": 26.67
+  },
+  {
+   "w": "Caesar",
+   "start": 26.875,
+   "end": 27.036
+  },
+  {
+   "w": "wins",
+   "start": 27.036,
+   "end": 27.446
+  },
+  {
+   "w": "and",
+   "start": 27.446,
+   "end": 27.75
+  },
+  {
+   "w": "becomes",
+   "start": 27.75,
+   "end": 28.054
+  },
+  {
+   "w": "dictator.",
+   "start": 28.054,
+   "end": 28.429
+  },
+  {
+   "w": "Rome",
+   "start": 28.821,
+   "end": 29.107
+  },
+  {
+   "w": "changes",
+   "start": 29.107,
+   "end": 29.679
+  },
+  {
+   "w": "forever.",
+   "start": 29.679,
+   "end": 30.339
+  },
+  {
+   "w": "Today,",
+   "start": 30.429,
+   "end": 30.982
+  },
+  {
+   "w": "historians",
+   "start": 30.982,
+   "end": 31.393
+  },
+  {
+   "w": "still",
+   "start": 31.393,
+   "end": 31.696
+  },
+  {
+   "w": "aren't",
+   "start": 31.696,
+   "end": 31.911
+  },
+  {
+   "w": "sure",
+   "start": 31.911,
+   "end": 32.196
+  },
+  {
+   "w": "exactly",
+   "start": 32.196,
+   "end": 32.714
+  },
+  {
+   "w": "which",
+   "start": 32.714,
+   "end": 33.179
+  },
+  {
+   "w": "river",
+   "start": 33.179,
+   "end": 33.482
+  },
+  {
+   "w": "was",
+   "start": 33.482,
+   "end": 33.929
+  },
+  {
+   "w": "the",
+   "start": 33.929,
+   "end": 34.125
+  },
+  {
+   "w": "Rubicon.",
+   "start": 34.125,
+   "end": 34.393
+  },
+  {
+   "w": "one",
+   "start": 34.67,
+   "end": 34.795
+  },
+  {
+   "w": "small",
+   "start": 34.795,
+   "end": 35.313
+  },
+  {
+   "w": "stream",
+   "start": 35.313,
+   "end": 35.723
+  },
+  {
+   "w": "that",
+   "start": 35.723,
+   "end": 36.036
+  },
+  {
+   "w": "became",
+   "start": 36.036,
+   "end": 36.286
+  },
+  {
+   "w": "a",
+   "start": 36.286,
+   "end": 36.446
+  },
+  {
+   "w": "phrase",
+   "start": 36.446,
+   "end": 36.839
+  },
+  {
+   "w": "for",
+   "start": 36.839,
+   "end": 37.125
+  },
+  {
+   "w": "no",
+   "start": 37.125,
+   "end": 37.411
+  },
+  {
+   "w": "turning",
+   "start": 37.411,
+   "end": 37.839
+  },
+  {
+   "w": "back.",
+   "start": 37.839,
+   "end": 38.268
+  },
+  {
+   "w": "Every",
+   "start": 38.42,
+   "end": 38.634
+  },
+  {
+   "w": "legend",
+   "start": 38.634,
+   "end": 38.938
+  },
+  {
+   "w": "has",
+   "start": 38.938,
+   "end": 39.366
+  },
+  {
+   "w": "a",
+   "start": 39.366,
+   "end": 39.438
+  },
+  {
+   "w": "beginning.",
+   "start": 39.438,
+   "end": 39.705
+  }
+ ]
+}

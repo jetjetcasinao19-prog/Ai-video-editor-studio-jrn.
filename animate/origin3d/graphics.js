@@ -46,7 +46,7 @@ export const G = {
   timeline(o) {
     return (g, w, h, u) => {
       paperBg(g, w, h); title(g, w, h, o.title, u);
-      const items = o.items, x0 = w * .1, x1 = w * .9, y = h * .55, k = ease(u / .6);
+      const items = o.items, x0 = w * .2, x1 = w * .8, y = h * .55, k = ease(u / .6);   // end labels stay inside the frame
       g.strokeStyle = INK; g.lineWidth = 10; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 + (x1 - x0) * k, y); g.stroke();
       const lo = items[0][0], hi = items[items.length - 1][0];
       items.forEach(([yr, txt], i) => { const kk = eo((u - .4 - i * .45) / .3); if (kk <= 0) return; const x = x0 + (x1 - x0) * (hi === lo ? .5 : (yr - lo) / (hi - lo)), up = i % 2 ? 1 : -1;
