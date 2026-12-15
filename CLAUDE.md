@@ -122,10 +122,12 @@ builder downloads the submodules and fails.
 the Blender models in `animate/origin3d/assets/models/` are served as `staticFile('models/<name>.glb')` and drawn with
 the same toon shading + ink outline. Example: `src/TempleShot.tsx`. Setup `cd animate/remotion3d && npm install`;
 test `npm test`; preview `npm run studio`; render `npx remotion render src/index.ts TempleShot out/temple.mp4`
-(in Claude's cloud session add `--browser-executable=<Playwright chrome-headless-shell> --gl=swiftshader`, because
+(in Claude's cloud session add `--browser-executable=<Playwright chrome-headless-shell> --gl=swangle`, because
 remotion.media is blocked there). Remotion is free for individuals and teams of up to 3; bigger companies need a
 company licence. The 2.5D engine (`animate/origin3d/`) stays the main way to make shorts; Remotion is an extra tool.
-The `remotion/` submodule is Remotion's source code (the owner's fork), not this install. Not part of the phone app.
+Cloud: `.github/workflows/remotion.yml` (Actions → Remotion → Run workflow, or list compositions in
+`animate/remotion3d/queue.txt` and push) → "remotion-output" download. `PropReveal` = a 3 s reveal of any Blender prop
+with a title, used by the animated-short skill. WebGL needs `--gl=swangle`. The `remotion/` submodule is Remotion's source code (the owner's fork), not this install. Not part of the phone app.
 
 ## Blender (cloud, GitHub Actions)
 `.github/workflows/blender.yml` installs Blender (snap, latest stable — 5.3.1 in Dec 2026) on a GitHub machine and

@@ -247,3 +247,13 @@ Detailed 3D props are built in **Blender in the cloud** (GitHub Actions) and use
 - Use Blender for things the built-in boxes can't make well: temples, ships, statues, vehicles, landmark buildings,
   detailed furniture. Keep each under ~1 MB. Characters stay 2D cards — that is the style.
 - Blender can't run in Claude's session: write the prop function, push, let the workflow build it, pull, test a still.
+
+## Remotion hero shots (Dec 2026)
+`animate/remotion3d/` renders a Blender prop as a 3 s 3D reveal: high wide start → swings round → pushes in to eye level,
+toon shading + ink outline (same look as the engine), a title that pops in at 0.33 s. Composition `PropReveal`
+(props: `model`, `title`, `ground`, `sky`). The camera is set from the model's size, so every prop in
+`assets/models/` works with no tuning. Good grounds: sand `#d8a860`, sea `#3f7fa8`, grass `#5a8a5a`, floor `#c9b48a`.
+Cloud: Actions → Remotion → Run workflow (composition, props JSON, size) → "remotion-output"; or a line
+`PropReveal {"model":"liberty","title":"…","ground":"#5a8a5a"}` in `animate/remotion3d/queue.txt`, pushed to main.
+New React scenes: add a component in `src/` and a `<Composition>` in `src/Root.tsx`; WebGL must use `--gl=swangle`
+(no graphics card in the cloud — `swiftshader` fails there).
