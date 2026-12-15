@@ -437,7 +437,7 @@ const PROPS = {
   model(g, o) {   // a Blender model (assets/models/<name>.glb), drawn like the rest: toon shading + ink outline
     const src = MODELS[o.name]; if (!src) { console.warn('model not found: ' + o.name + ' (make it with Blender → assets/models)'); return {}; }
     const m = src.clone(true); m.scale.setScalar(o.scale || 1); if (o.rot) m.rotation.y = o.rot; g.add(m);
-    m.traverse(x => { if (!x.isMesh) return; const c = x.material && x.material.color ? '#' + x.material.color.getHexString() : '#c8b898';
+    const parts = []; m.traverse(x => { if (x.isMesh) parts.push(x); }); parts.forEach(x => { const c = x.material && x.material.color ? '#' + x.material.color.getHexString() : '#c8b898';
       x.material = o.toon === false ? x.material : toon(o.color || c); x.castShadow = x.receiveShadow = true; if (o.ink !== false) ink(x, o.inkW ?? .03); });
     return { tick: o.spin ? t => { m.rotation.y = (o.rot || 0) + t * o.spin; } : null }; },
   greatwall(g, o) {   // a wall snaking over green hills along o.pts [[x, z]…]; o.earth = an old rammed-earth wall (no bricks, no towers)

@@ -123,6 +123,8 @@ runs a script from `animate/blender/` headless (Cycles on the CPU; no graphics c
 `animate/blender/out/` is kept as the "blender-output" download for 14 days. Run it from a phone: GitHub app or
 github.com → Actions → Blender → Run workflow → script name → Run; or list script names in `animate/blender/queue.txt`
 and push to main. Test script: `animate/blender/test_scene.py` (a 9:16 picture + a `.glb` model three.js can load).
+Props for the 2.5D shorts: `animate/blender/props.py` builds them (temple, amphora, …); run it with save = yes (or
+list it in `queue.txt`) and the `.glb` models are committed to `animate/origin3d/assets/models/` for the engine.
 Blender does not run in Claude's cloud session or on the phone. It is not part of the phone app and is left out of Pages.
 
 ## radare2 (linked repo, reverse-engineering tool)
