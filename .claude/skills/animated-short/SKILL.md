@@ -414,6 +414,10 @@ older shorts still render; don't start new videos there.)
 - **Quality score**: every full render prints `QUALITY SCORE n/100` with its reasons and logs it in
   `content/quality-log.md`. Read the log's last rows before a new short; aim for A (90+), never deliver below B
   without telling the owner why. Blocked views and captions on faces are now found (and mostly fixed) automatically.
+- **Blender props** (STYLE.md → "Blender props"): detailed landmarks and objects (temple, amphora, and any new one
+  written in `animate/blender/props.py`) are built by the Blender workflow in GitHub Actions, saved to
+  `origin3d/assets/models/`, and used as `['model', pos, { name }]` with the engine's toon look. For a new short,
+  plan which landmark props it needs first; build missing ones in Blender before the storyboard.
 - **Quality gate before every full render** (learned from the first nine remakes — STYLE.md → "Lessons"):
   1. `make.py --shots` → no "three shots in a row" / "same angle" notes left that you didn't choose on purpose.
   2. `make.py --sheet` → look at every frame: no camera inside a prop or a crowd, every face whole, no empty

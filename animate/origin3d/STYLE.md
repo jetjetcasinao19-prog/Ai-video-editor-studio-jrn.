@@ -220,3 +220,17 @@ These are the mistakes that cost a re-render. Check each one on the sheet before
   C ≥ 70. Each render adds a row to `content/quality-log.md` — **read its last rows before starting a new short and fix
   the most common reason first.** Aim for A; don't send a short below B without saying why.
 - Faces counted as "cut by the edge": 12–70 % outside. A sliver at the edge reads as someone passing by.
+
+## Blender props (Dec 2026)
+Detailed 3D props are built in **Blender in the cloud** (GitHub Actions) and used in any set like a built-in prop:
+`['model', [x, 0, z], { name: 'temple', scale: 1, rot: .5 }]` (`toon: false` keeps Blender's own materials,
+`ink: false` drops the outline, `spin: .3` turns it slowly). The engine loads every model listed in
+`origin3d/assets/models/index.json` before the sets are built and draws them with the same toon shading and ink.
+- **Ready now:** `temple` (Doric temple, ~10 × 15 m, 7.5 m tall), `amphora` (clay jar, 1 m).
+- **Make a new one:** add a function to `animate/blender/props.py` (Blender primitives, metres, standing on z = 0 in
+  Blender = y = 0 in the engine; plain colours — the engine redraws them) and add it to `PROPS`. Then run it in the
+  cloud: Actions → Blender → Run workflow → script `props.py`, args `<name>`, save `yes` — or put `props.py` in
+  `animate/blender/queue.txt` and push. The model lands in `origin3d/assets/models/` on main by itself; pull, then use it.
+- Use Blender for things the built-in boxes can't make well: temples, ships, statues, vehicles, landmark buildings,
+  detailed furniture. Keep each under ~1 MB. Characters stay 2D cards — that is the style.
+- Blender can't run in Claude's session: write the prop function, push, let the workflow build it, pull, test a still.
