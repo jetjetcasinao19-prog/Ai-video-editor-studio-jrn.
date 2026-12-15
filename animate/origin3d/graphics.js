@@ -51,13 +51,13 @@ export const G = {
       const lo = items[0][0], hi = items[items.length - 1][0];
       items.forEach(([yr, txt], i) => { const kk = eo((u - .4 - i * .45) / .3); if (kk <= 0) return; const x = x0 + (x1 - x0) * (hi === lo ? .5 : (yr - lo) / (hi - lo)), up = i % 2 ? 1 : -1;
         g.save(); g.translate(x, y); g.scale(kk, kk); g.fillStyle = i === items.length - 1 ? RED : GOLD; g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.arc(0, 0, 20, 0, TAU); g.fill(); g.stroke(); g.restore();
-        g.globalAlpha = kk; label(g, String(yr), x, y + up * h * .07, h * .05, RED); if (txt) label(g, txt, x, y + up * h * .13, h * .03); g.globalAlpha = 1; });
+        g.globalAlpha = kk; label(g, o.fmt ? o.fmt(yr) : String(yr), x, y + up * h * .07, h * .05, RED); if (txt) label(g, txt, x, y + up * h * .13, h * .03); g.globalAlpha = 1; });
     };
   },
   counter(o) {
     return (g, w, h, u) => {
       paperBg(g, w, h); title(g, w, h, o.title, u);
-      const k = ease((u - .15) / (o.dur || 1.2)), v = Math.round(o.from + (o.to - o.from) * k), s = (o.prefix || '') + v.toLocaleString('en-US') + (o.suffix || '');
+      const k = ease((u - .15) / (o.dur || 1.2)), v = Math.round(o.from + (o.to - o.from) * k), s = (o.prefix || '') + (o.year ? String(v) : v.toLocaleString('en-US')) + (o.suffix || '');   // o.year: no thousands comma (1928, 2024)
       const pop = 1 + (k >= 1 ? Math.max(0, .12 - (u - .15 - (o.dur || 1.2)) * .5) : 0);
       g.save(); g.translate(w / 2, h * .48); g.scale(pop, pop); let fs = h * .16; font(g, fs); while (g.measureText(s).width > w * .86) font(g, fs *= .92); label(g, s, 0, 0, fs, k >= 1 ? RED : INK); g.restore();
       if (o.label) { let fs = h * .036; font(g, fs); while (g.measureText(o.label).width > w * .8) font(g, fs *= .92); label(g, o.label, w / 2, h * .62, fs); }
