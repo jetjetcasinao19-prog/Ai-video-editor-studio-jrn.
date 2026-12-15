@@ -275,3 +275,14 @@ Built into the engine — every new render gets it with no story changes:
 - **Speed lines / zoom bursts** keep the middle of the frame sharp (the subject stays readable) and start further out.
 - Full toolbox for a short: the engine (characters, sets, camera), **Blender props** for landmarks and objects, and
   **Remotion `PropReveal`** for 3D hero shots, intros and thumbnails.
+
+### Quality pass, round 2 (Dec 2026)
+- **Crisp finish:** the glow now comes only from real highlights (no grey haze over the darks), then a contrast + colour
+  pop (`meta.pop = [contrast, saturation]`, default `[1.08, 1.16]`; skipped when an era `look` is set).
+- **Sharper backgrounds:** default background blur `dof` .55 (was .9) with a smaller blur — the world reads, the
+  subject still pops. Use `dof: .9` on a shot only for a deliberate portrait look.
+- **Hand-painted grounds** (`textures.js`, 1024 px): cobbles are irregular stones with dark gaps and a lit top; grass
+  has light/dark clumps, ~2800 blades and a few flowers (`flowers: true` for more); dirt has pebbles with shadows and
+  cracks; sand has wind ripples. Story colour options still work.
+- **Town windows:** a cream frame, a sill, crossbars, curtains and a glint.
+- **Cloth shading:** every torso gets a shadow side, a lit side, a shadow under the head and fold lines at waist and hem.

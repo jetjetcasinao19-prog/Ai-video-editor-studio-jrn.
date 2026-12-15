@@ -198,10 +198,10 @@ function view(g, i, t, blur) {
   if (blur) { const p0 = pose(i, t - .5 / FPS), p1 = pose(i, t + .5 / FPS); const v = p0.p.distanceTo(p1.p) + p0.l.distanceTo(p1.l); subs = v > 1.0 ? 5 : v > .3 ? 3 : 1; }
   for (let k = 0; k < subs; k++) { render3d(i, t + (subs > 1 ? (k / (subs - 1) - .5) * .6 / FPS : 0)); g.globalAlpha = 1 / (k + 1); g.drawImage(renderer.domElement, 0, 0, Wn, H); }
   g.globalAlpha = 1;
-  const dof = SEG[i].dof ?? meta.dof ?? .9;   // 0 = everything sharp
+  const dof = SEG[i].dof ?? meta.dof ?? .55;   // 0 = everything sharp (was .9: backgrounds turned to mush)
   if (dof > 0) {
     const mask = depthMask(SETS[SEG[i].set], dof);
-    bl.filter = `blur(${Math.round(6 * S)}px)`; bl.drawImage(g.canvas, 0, 0, Wn / 2, H / 2); bl.filter = 'none';
+    bl.filter = `blur(${Math.round(4.5 * S)}px)`; bl.drawImage(g.canvas, 0, 0, Wn / 2, H / 2); bl.filter = 'none';
     tmp.globalCompositeOperation = 'copy'; tmp.drawImage(blurC, 0, 0, Wn, H); tmp.globalCompositeOperation = 'destination-in'; tmp.imageSmoothingQuality = 'high'; tmp.drawImage(mask, 0, 0, Wn, H); tmp.globalCompositeOperation = 'source-over';
     g.drawImage(tmpC, 0, 0);
   }
@@ -289,8 +289,8 @@ function finish(t, set) {
     for (let i = 0; i < 260; i++) { const x = ((i * 173.3) % Wn + t * 90 * S) % Wn, sp = 1 + (i % 5) * .25, y = ((i * 311.7) + t * 2600 * S * sp) % (H + 200) - 100, l = (28 + (i % 4) * 14) * S; o.moveTo(x, y); o.lineTo(x - l * .12, y + l); }
     o.stroke(); o.restore(); }
   const grade = SEG[ctx.shot]?.grade || set.grade;
-  sm.filter = `blur(${3 * S}px) brightness(.85) contrast(1.6)`; sm.drawImage(out, 0, 0, small.width, small.height); sm.filter = 'none';
-  o.globalCompositeOperation = 'screen'; o.globalAlpha = .17; o.drawImage(small, 0, 0, Wn, H);
+  sm.filter = `blur(${3 * S}px) brightness(.72) contrast(2.3)`; sm.drawImage(out, 0, 0, small.width, small.height); sm.filter = 'none';   // glow only from real highlights (no haze over the darks)
+  o.globalCompositeOperation = 'screen'; o.globalAlpha = .13; o.drawImage(small, 0, 0, Wn, H);
   o.globalCompositeOperation = 'soft-light'; o.globalAlpha = grade[1]; o.fillStyle = grade[0]; o.fillRect(0, 0, Wn, H);
   o.globalCompositeOperation = 'screen'; o.fillStyle = '#ffe2b0';
   motes.forEach(([x, y, r, v, ph]) => { const u = t / T; const yy = ((y - u * H * v) % H + H) % H, xx = x + Math.sin(u * TAU * v * 3 + ph) * 30 * S; o.globalAlpha = .22 + .18 * Math.sin(u * TAU * 9 + ph); o.beginPath(); o.arc(xx, yy, r, 0, TAU); o.fill(); });
@@ -299,6 +299,8 @@ function finish(t, set) {
   o.fillStyle = o.createPattern(grain, 'repeat'); o.save(); o.translate(-gx, -gy); o.fillRect(gx, gy, Wn, H); o.restore();
   o.globalCompositeOperation = 'source-over'; o.globalAlpha = 1;
   if (PAL) { const id = o.getImageData(0, 0, Wn, H), d = id.data; for (let i = 0; i < d.length; i += 4) { const k = ((d[i] >> 3) << 10) | ((d[i + 1] >> 3) << 5) | (d[i + 2] >> 3); d[i] = PAL[k * 3]; d[i + 1] = PAL[k * 3 + 1]; d[i + 2] = PAL[k * 3 + 2]; } o.putImageData(id, 0, 0); }
+  // crisp pop (Dec 2026): a little more contrast and colour, the cartoon look of the reference channels
+  if (!meta.look) { spd.filter = `contrast(${meta.pop?.[0] ?? 1.08}) saturate(${meta.pop?.[1] ?? 1.16})`; spd.drawImage(out, 0, 0); spd.filter = 'none'; o.drawImage(spdC, 0, 0); }
   // [tint, tint strength, vignette, saturation, sepia]
   const LOOK = { ancient: ['#c8904a', .3, .5, .82, .38], war: ['#6a8aa8', .32, .56, .55, .1], cold: ['#5a8ad0', .3, .48, .75, 0], fifties: ['#f0a070', .26, .42, 1.3, .18], night: ['#3a4a9a', .34, .56, .7, 0], warm: ['#f0b060', .24, .42, 1.12, .12] }[meta.look];
   if (LOOK) { spd.filter = `saturate(${LOOK[3]}) sepia(${LOOK[4]})`; spd.drawImage(out, 0, 0); spd.filter = 'none'; o.drawImage(spdC, 0, 0);

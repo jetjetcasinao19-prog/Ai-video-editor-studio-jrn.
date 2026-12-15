@@ -419,6 +419,10 @@ older shorts still render; don't start new videos there.)
   cel shadow, highlight and warm cheeks; bodies always shaded with a rim light; contact shadows under feet; mist that
   fades near the camera; speed effects that keep the subject sharp. When checking stills, judge these: no flat plastic
   walls, no whited-out frames, every character reads as round and standing on the ground.
+- **Quality pass round 2 (automatic):** crisp finish (highlight-only glow + `meta.pop` contrast/colour), sharper
+  backgrounds (`dof` .55 default), hand-painted grounds (stone cobbles, bladed grass, pebbled dirt, rippled sand),
+  framed windows with curtains, cloth shading and folds on every torso. Stills check: backgrounds readable, no grey
+  haze, ground has detail up close.
 - **The toolbox, in order:** the 2.5D engine makes the short → Blender props for landmarks and objects the built-in
   boxes can't do well → Remotion `PropReveal` for 3D hero shots, intros, chapter cards and thumbnails.
 - **Remotion hero shots** (STYLE.md → "Remotion hero shots"): `animate/remotion3d/` (Remotion + three.js + React Three
