@@ -1,0 +1,21 @@
+{
+  "name": "remotion3d",
+  "private": true,
+  "description": "Remotion + three.js + React Three Fiber: 3D videos written in React (9:16, 30 fps). Not part of the phone app.",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render src/index.ts",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.550",
+    "@remotion/three": "4.0.550",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550",
+    "three": "0.187.0"
+  }
+}

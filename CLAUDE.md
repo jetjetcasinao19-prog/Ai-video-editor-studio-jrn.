@@ -117,6 +117,16 @@ submodules, `pipeline/` and `google-flow-mcp/` out (Settings → Pages → Sourc
 GitHub Actions). Never switch Pages back to "Deploy from a branch": the default
 builder downloads the submodules and fails.
 
+## Remotion + three.js + React Three Fiber (`animate/remotion3d/`)
+3D videos written in React: Remotion 4.0.550, three 0.187, @react-three/fiber 9.8.2, @remotion/three, drei. 9:16 at 30 fps;
+the Blender models in `animate/origin3d/assets/models/` are served as `staticFile('models/<name>.glb')` and drawn with
+the same toon shading + ink outline. Example: `src/TempleShot.tsx`. Setup `cd animate/remotion3d && npm install`;
+test `npm test`; preview `npm run studio`; render `npx remotion render src/index.ts TempleShot out/temple.mp4`
+(in Claude's cloud session add `--browser-executable=<Playwright chrome-headless-shell> --gl=swiftshader`, because
+remotion.media is blocked there). Remotion is free for individuals and teams of up to 3; bigger companies need a
+company licence. The 2.5D engine (`animate/origin3d/`) stays the main way to make shorts; Remotion is an extra tool.
+The `remotion/` submodule is Remotion's source code (the owner's fork), not this install. Not part of the phone app.
+
 ## Blender (cloud, GitHub Actions)
 `.github/workflows/blender.yml` installs Blender (snap, latest stable — 5.3.1 in Dec 2026) on a GitHub machine and
 runs a script from `animate/blender/` headless (Cycles on the CPU; no graphics card). Whatever the script writes to
