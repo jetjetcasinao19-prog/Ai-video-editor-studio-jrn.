@@ -1,0 +1,596 @@
+{
+ "engine": "Kokoro sentence timings + voiced-segment spread",
+ "text": "Toyota's first invention? A wooden loom. You see, Sakichi Toyoda was a carpenter's son in Japan, obsessed with weaving machines. In 1891 he got his first patent, a wooden hand loom. Then power looms. Then in 1924, his masterpiece. An automatic loom that changed its own thread without ever stopping. In 1929, a British loom giant, Platt Brothers, paid a fortune for the rights. His son Kiichiro used that money to start a car department, inside the loom factory. Wait, why Toyota and not Toyoda? In 1936 they changed one letter. Toyota takes 8 strokes to write in Japanese, and 8 means luck. And the loom company? It still exists. So every Toyota you see traces back to",
+ "words": [
+  {
+   "w": "Toyota's",
+   "start": 0.017,
+   "end": 0.413
+  },
+  {
+   "w": "first",
+   "start": 0.413,
+   "end": 0.691
+  },
+  {
+   "w": "invention?",
+   "start": 0.691,
+   "end": 1.167
+  },
+  {
+   "w": "A",
+   "start": 1.312,
+   "end": 1.416
+  },
+  {
+   "w": "wooden",
+   "start": 1.416,
+   "end": 1.69
+  },
+  {
+   "w": "loom.",
+   "start": 1.69,
+   "end": 1.929
+  },
+  {
+   "w": "You",
+   "start": 2.066,
+   "end": 2.243
+  },
+  {
+   "w": "see,",
+   "start": 2.524,
+   "end": 2.738
+  },
+  {
+   "w": "Sakichi",
+   "start": 2.738,
+   "end": 3.057
+  },
+  {
+   "w": "Toyoda",
+   "start": 3.057,
+   "end": 3.34
+  },
+  {
+   "w": "was",
+   "start": 3.34,
+   "end": 3.518
+  },
+  {
+   "w": "a",
+   "start": 3.518,
+   "end": 3.623
+  },
+  {
+   "w": "carpenter's",
+   "start": 3.623,
+   "end": 4.084
+  },
+  {
+   "w": "son",
+   "start": 4.084,
+   "end": 4.262
+  },
+  {
+   "w": "in",
+   "start": 4.262,
+   "end": 4.403
+  },
+  {
+   "w": "Japan,",
+   "start": 4.403,
+   "end": 4.688
+  },
+  {
+   "w": "obsessed",
+   "start": 4.874,
+   "end": 5.229
+  },
+  {
+   "w": "with",
+   "start": 5.229,
+   "end": 5.442
+  },
+  {
+   "w": "weaving",
+   "start": 5.442,
+   "end": 5.761
+  },
+  {
+   "w": "machines.",
+   "start": 5.761,
+   "end": 6.142
+  },
+  {
+   "w": "In",
+   "start": 6.251,
+   "end": 6.447
+  },
+  {
+   "w": "1891",
+   "start": 6.447,
+   "end": 6.741
+  },
+  {
+   "w": "he",
+   "start": 6.741,
+   "end": 6.937
+  },
+  {
+   "w": "got",
+   "start": 6.937,
+   "end": 7.182
+  },
+  {
+   "w": "his",
+   "start": 7.182,
+   "end": 7.426
+  },
+  {
+   "w": "first",
+   "start": 7.426,
+   "end": 7.769
+  },
+  {
+   "w": "patent,",
+   "start": 7.968,
+   "end": 8.408
+  },
+  {
+   "w": "a",
+   "start": 8.408,
+   "end": 8.555
+  },
+  {
+   "w": "wooden",
+   "start": 9.001,
+   "end": 9.393
+  },
+  {
+   "w": "hand",
+   "start": 9.393,
+   "end": 9.687
+  },
+  {
+   "w": "loom.",
+   "start": 9.687,
+   "end": 9.904
+  },
+  {
+   "w": "Then",
+   "start": 9.883,
+   "end": 10.119
+  },
+  {
+   "w": "power",
+   "start": 10.119,
+   "end": 10.394
+  },
+  {
+   "w": "looms.",
+   "start": 10.394,
+   "end": 10.708
+  },
+  {
+   "w": "Then",
+   "start": 10.818,
+   "end": 11.175
+  },
+  {
+   "w": "in",
+   "start": 11.175,
+   "end": 11.413
+  },
+  {
+   "w": "1924,",
+   "start": 11.413,
+   "end": 11.83
+  },
+  {
+   "w": "his",
+   "start": 11.83,
+   "end": 12.128
+  },
+  {
+   "w": "masterpiece.",
+   "start": 13.052,
+   "end": 13.817
+  },
+  {
+   "w": "An",
+   "start": 13.271,
+   "end": 13.406
+  },
+  {
+   "w": "automatic",
+   "start": 13.406,
+   "end": 13.777
+  },
+  {
+   "w": "loom",
+   "start": 13.777,
+   "end": 13.98
+  },
+  {
+   "w": "that",
+   "start": 13.98,
+   "end": 14.182
+  },
+  {
+   "w": "changed",
+   "start": 14.182,
+   "end": 14.486
+  },
+  {
+   "w": "its",
+   "start": 14.486,
+   "end": 14.655
+  },
+  {
+   "w": "own",
+   "start": 14.655,
+   "end": 14.823
+  },
+  {
+   "w": "thread",
+   "start": 14.823,
+   "end": 15.093
+  },
+  {
+   "w": "without",
+   "start": 15.346,
+   "end": 15.65
+  },
+  {
+   "w": "ever",
+   "start": 15.65,
+   "end": 15.852
+  },
+  {
+   "w": "stopping.",
+   "start": 16.112,
+   "end": 16.401
+  },
+  {
+   "w": "In",
+   "start": 16.316,
+   "end": 16.481
+  },
+  {
+   "w": "1929,",
+   "start": 16.481,
+   "end": 16.769
+  },
+  {
+   "w": "a",
+   "start": 16.769,
+   "end": 16.893
+  },
+  {
+   "w": "British",
+   "start": 16.893,
+   "end": 17.264
+  },
+  {
+   "w": "loom",
+   "start": 17.549,
+   "end": 17.797
+  },
+  {
+   "w": "giant,",
+   "start": 17.797,
+   "end": 18.127
+  },
+  {
+   "w": "Platt",
+   "start": 18.127,
+   "end": 18.415
+  },
+  {
+   "w": "Brothers,",
+   "start": 18.666,
+   "end": 19.119
+  },
+  {
+   "w": "paid",
+   "start": 19.366,
+   "end": 19.613
+  },
+  {
+   "w": "a",
+   "start": 19.613,
+   "end": 19.737
+  },
+  {
+   "w": "fortune",
+   "start": 19.737,
+   "end": 20.108
+  },
+  {
+   "w": "for",
+   "start": 20.108,
+   "end": 20.314
+  },
+  {
+   "w": "the",
+   "start": 20.407,
+   "end": 20.583
+  },
+  {
+   "w": "rights.",
+   "start": 20.583,
+   "end": 20.902
+  },
+  {
+   "w": "His",
+   "start": 20.644,
+   "end": 20.825
+  },
+  {
+   "w": "son",
+   "start": 20.825,
+   "end": 21.007
+  },
+  {
+   "w": "Kiichiro",
+   "start": 21.007,
+   "end": 21.369
+  },
+  {
+   "w": "used",
+   "start": 21.677,
+   "end": 21.895
+  },
+  {
+   "w": "that",
+   "start": 21.895,
+   "end": 22.112
+  },
+  {
+   "w": "money",
+   "start": 22.112,
+   "end": 22.366
+  },
+  {
+   "w": "to",
+   "start": 22.366,
+   "end": 22.511
+  },
+  {
+   "w": "start",
+   "start": 22.511,
+   "end": 22.765
+  },
+  {
+   "w": "a",
+   "start": 22.765,
+   "end": 22.873
+  },
+  {
+   "w": "car",
+   "start": 22.873,
+   "end": 23.055
+  },
+  {
+   "w": "department,",
+   "start": 23.486,
+   "end": 23.957
+  },
+  {
+   "w": "inside",
+   "start": 23.957,
+   "end": 24.247
+  },
+  {
+   "w": "the",
+   "start": 24.461,
+   "end": 24.642
+  },
+  {
+   "w": "loom",
+   "start": 24.642,
+   "end": 24.701
+  },
+  {
+   "w": "factory.",
+   "start": 24.701,
+   "end": 25.063
+  },
+  {
+   "w": "Wait,",
+   "start": 24.742,
+   "end": 25.011
+  },
+  {
+   "w": "why",
+   "start": 25.011,
+   "end": 25.202
+  },
+  {
+   "w": "Toyota",
+   "start": 25.202,
+   "end": 25.507
+  },
+  {
+   "w": "and",
+   "start": 25.507,
+   "end": 25.699
+  },
+  {
+   "w": "not",
+   "start": 25.699,
+   "end": 25.89
+  },
+  {
+   "w": "Toyoda?",
+   "start": 25.89,
+   "end": 26.234
+  },
+  {
+   "w": "In",
+   "start": 26.369,
+   "end": 26.587
+  },
+  {
+   "w": "1936",
+   "start": 26.587,
+   "end": 26.914
+  },
+  {
+   "w": "they",
+   "start": 26.914,
+   "end": 27.241
+  },
+  {
+   "w": "changed",
+   "start": 27.644,
+   "end": 28.135
+  },
+  {
+   "w": "one",
+   "start": 28.135,
+   "end": 28.407
+  },
+  {
+   "w": "letter.",
+   "start": 28.407,
+   "end": 28.797
+  },
+  {
+   "w": "Toyota",
+   "start": 28.745,
+   "end": 29.052
+  },
+  {
+   "w": "takes",
+   "start": 29.052,
+   "end": 29.32
+  },
+  {
+   "w": "8",
+   "start": 29.32,
+   "end": 29.435
+  },
+  {
+   "w": "strokes",
+   "start": 29.435,
+   "end": 29.78
+  },
+  {
+   "w": "to",
+   "start": 29.78,
+   "end": 29.933
+  },
+  {
+   "w": "write",
+   "start": 29.933,
+   "end": 30.202
+  },
+  {
+   "w": "in",
+   "start": 30.202,
+   "end": 30.355
+  },
+  {
+   "w": "Japanese,",
+   "start": 30.355,
+   "end": 30.777
+  },
+  {
+   "w": "and",
+   "start": 31.212,
+   "end": 31.403
+  },
+  {
+   "w": "8",
+   "start": 31.403,
+   "end": 31.518
+  },
+  {
+   "w": "means",
+   "start": 31.518,
+   "end": 31.787
+  },
+  {
+   "w": "luck.",
+   "start": 31.787,
+   "end": 31.967
+  },
+  {
+   "w": "And",
+   "start": 32.025,
+   "end": 32.185
+  },
+  {
+   "w": "the",
+   "start": 32.185,
+   "end": 32.346
+  },
+  {
+   "w": "loom",
+   "start": 32.346,
+   "end": 32.538
+  },
+  {
+   "w": "company?",
+   "start": 32.538,
+   "end": 32.858
+  },
+  {
+   "w": "It",
+   "start": 32.964,
+   "end": 33.108
+  },
+  {
+   "w": "still",
+   "start": 33.108,
+   "end": 33.358
+  },
+  {
+   "w": "exists.",
+   "start": 33.723,
+   "end": 33.895
+  },
+  {
+   "w": "So",
+   "start": 33.901,
+   "end": 34.044
+  },
+  {
+   "w": "every",
+   "start": 34.044,
+   "end": 34.295
+  },
+  {
+   "w": "Toyota",
+   "start": 34.295,
+   "end": 34.582
+  },
+  {
+   "w": "you",
+   "start": 34.582,
+   "end": 34.761
+  },
+  {
+   "w": "see",
+   "start": 34.761,
+   "end": 34.94
+  },
+  {
+   "w": "traces",
+   "start": 34.94,
+   "end": 35.227
+  },
+  {
+   "w": "back",
+   "start": 35.227,
+   "end": 35.441
+  },
+  {
+   "w": "to",
+   "start": 35.559,
+   "end": 35.703
+  }
+ ]
+}
