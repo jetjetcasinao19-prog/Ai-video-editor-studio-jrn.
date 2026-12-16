@@ -1,0 +1,586 @@
+{
+ "engine": "Kokoro michael+puck, 2-sentence passes",
+ "text": "The first frisbees were pie tins. You see, in Bridgeport, Connecticut, the Frisbie Pie Company sold pies in metal tins. College students ate the pies, then threw the empty tins at each other, yelling Frisbie! Meanwhile in California, a man named Fred Morrison made a plastic flying disc. He called it the Pluto Platter, to cash in on UFO fever. In 1957, a toy company, Wham-O, bought it. Then they heard college kids already had a name for flying discs. Frisbie. So they changed the spelling to Frisbee. Morrison hated it. He called the name insane. Then the royalties arrived. And the pie company? It closed a year later. So every frisbee you throw started with",
+ "words": [
+  {
+   "w": "The",
+   "start": 0.027,
+   "end": 0.222
+  },
+  {
+   "w": "first",
+   "start": 0.222,
+   "end": 0.494
+  },
+  {
+   "w": "frisbees",
+   "start": 0.494,
+   "end": 0.882
+  },
+  {
+   "w": "were",
+   "start": 0.882,
+   "end": 1.115
+  },
+  {
+   "w": "pie",
+   "start": 1.115,
+   "end": 1.31
+  },
+  {
+   "w": "tins.",
+   "start": 1.31,
+   "end": 1.582
+  },
+  {
+   "w": "You",
+   "start": 1.727,
+   "end": 1.928
+  },
+  {
+   "w": "see,",
+   "start": 1.928,
+   "end": 2.17
+  },
+  {
+   "w": "in",
+   "start": 2.17,
+   "end": 2.332
+  },
+  {
+   "w": "Bridgeport,",
+   "start": 3.409,
+   "end": 3.933
+  },
+  {
+   "w": "Connecticut,",
+   "start": 3.933,
+   "end": 4.496
+  },
+  {
+   "w": "the",
+   "start": 4.496,
+   "end": 4.698
+  },
+  {
+   "w": "Frisbie",
+   "start": 4.698,
+   "end": 5.06
+  },
+  {
+   "w": "Pie",
+   "start": 5.06,
+   "end": 5.262
+  },
+  {
+   "w": "Company",
+   "start": 5.262,
+   "end": 5.624
+  },
+  {
+   "w": "sold",
+   "start": 5.624,
+   "end": 5.865
+  },
+  {
+   "w": "pies",
+   "start": 5.865,
+   "end": 6.045
+  },
+  {
+   "w": "in",
+   "start": 6.045,
+   "end": 6.085
+  },
+  {
+   "w": "metal",
+   "start": 6.045,
+   "end": 6.268
+  },
+  {
+   "w": "tins.",
+   "start": 6.268,
+   "end": 6.55
+  },
+  {
+   "w": "College",
+   "start": 6.101,
+   "end": 6.423
+  },
+  {
+   "w": "students",
+   "start": 6.423,
+   "end": 6.78
+  },
+  {
+   "w": "ate",
+   "start": 7.028,
+   "end": 7.206
+  },
+  {
+   "w": "the",
+   "start": 7.206,
+   "end": 7.385
+  },
+  {
+   "w": "pies,",
+   "start": 7.385,
+   "end": 7.635
+  },
+  {
+   "w": "then",
+   "start": 7.635,
+   "end": 7.85
+  },
+  {
+   "w": "threw",
+   "start": 7.85,
+   "end": 8.1
+  },
+  {
+   "w": "the",
+   "start": 8.1,
+   "end": 8.279
+  },
+  {
+   "w": "empty",
+   "start": 8.279,
+   "end": 8.529
+  },
+  {
+   "w": "tins",
+   "start": 8.529,
+   "end": 8.744
+  },
+  {
+   "w": "at",
+   "start": 8.744,
+   "end": 8.887
+  },
+  {
+   "w": "each",
+   "start": 8.887,
+   "end": 9.102
+  },
+  {
+   "w": "other,",
+   "start": 9.346,
+   "end": 9.632
+  },
+  {
+   "w": "yelling",
+   "start": 9.632,
+   "end": 9.954
+  },
+  {
+   "w": "Frisbie!",
+   "start": 9.954,
+   "end": 10.191
+  },
+  {
+   "w": "Meanwhile",
+   "start": 10.246,
+   "end": 10.724
+  },
+  {
+   "w": "in",
+   "start": 10.724,
+   "end": 10.896
+  },
+  {
+   "w": "California,",
+   "start": 10.896,
+   "end": 11.461
+  },
+  {
+   "w": "a",
+   "start": 11.461,
+   "end": 11.591
+  },
+  {
+   "w": "man",
+   "start": 11.591,
+   "end": 11.807
+  },
+  {
+   "w": "named",
+   "start": 11.807,
+   "end": 12.112
+  },
+  {
+   "w": "Fred",
+   "start": 12.112,
+   "end": 12.372
+  },
+  {
+   "w": "Morrison",
+   "start": 12.372,
+   "end": 12.805
+  },
+  {
+   "w": "made",
+   "start": 12.805,
+   "end": 13.065
+  },
+  {
+   "w": "a",
+   "start": 13.065,
+   "end": 13.195
+  },
+  {
+   "w": "plastic",
+   "start": 13.195,
+   "end": 13.586
+  },
+  {
+   "w": "flying",
+   "start": 13.586,
+   "end": 13.934
+  },
+  {
+   "w": "disc.",
+   "start": 13.934,
+   "end": 14.237
+  },
+  {
+   "w": "He",
+   "start": 14.441,
+   "end": 14.6
+  },
+  {
+   "w": "called",
+   "start": 14.6,
+   "end": 14.917
+  },
+  {
+   "w": "it",
+   "start": 14.917,
+   "end": 15.075
+  },
+  {
+   "w": "the",
+   "start": 15.075,
+   "end": 15.274
+  },
+  {
+   "w": "Pluto",
+   "start": 15.274,
+   "end": 15.552
+  },
+  {
+   "w": "Platter,",
+   "start": 15.552,
+   "end": 15.948
+  },
+  {
+   "w": "to",
+   "start": 15.948,
+   "end": 16.107
+  },
+  {
+   "w": "cash",
+   "start": 16.107,
+   "end": 16.345
+  },
+  {
+   "w": "in",
+   "start": 16.345,
+   "end": 16.504
+  },
+  {
+   "w": "on",
+   "start": 16.504,
+   "end": 16.662
+  },
+  {
+   "w": "UFO",
+   "start": 16.662,
+   "end": 16.86
+  },
+  {
+   "w": "fever.",
+   "start": 16.86,
+   "end": 17.177
+  },
+  {
+   "w": "In",
+   "start": 17.359,
+   "end": 17.584
+  },
+  {
+   "w": "1957,",
+   "start": 17.584,
+   "end": 17.975
+  },
+  {
+   "w": "a",
+   "start": 17.975,
+   "end": 18.143
+  },
+  {
+   "w": "toy",
+   "start": 18.143,
+   "end": 18.423
+  },
+  {
+   "w": "company,",
+   "start": 18.695,
+   "end": 19.255
+  },
+  {
+   "w": "Wham-O,",
+   "start": 19.255,
+   "end": 19.759
+  },
+  {
+   "w": "bought",
+   "start": 19.759,
+   "end": 20.207
+  },
+  {
+   "w": "it.",
+   "start": 20.207,
+   "end": 20.382
+  },
+  {
+   "w": "Then",
+   "start": 20.445,
+   "end": 20.659
+  },
+  {
+   "w": "they",
+   "start": 20.659,
+   "end": 20.874
+  },
+  {
+   "w": "heard",
+   "start": 20.874,
+   "end": 21.124
+  },
+  {
+   "w": "college",
+   "start": 21.124,
+   "end": 21.446
+  },
+  {
+   "w": "kids",
+   "start": 21.446,
+   "end": 21.661
+  },
+  {
+   "w": "already",
+   "start": 21.661,
+   "end": 21.983
+  },
+  {
+   "w": "had",
+   "start": 21.983,
+   "end": 22.162
+  },
+  {
+   "w": "a",
+   "start": 22.162,
+   "end": 22.269
+  },
+  {
+   "w": "name",
+   "start": 22.269,
+   "end": 22.484
+  },
+  {
+   "w": "for",
+   "start": 22.484,
+   "end": 22.663
+  },
+  {
+   "w": "flying",
+   "start": 22.663,
+   "end": 22.949
+  },
+  {
+   "w": "discs.",
+   "start": 22.949,
+   "end": 23.235
+  },
+  {
+   "w": "Frisbie.",
+   "start": 23.381,
+   "end": 23.754
+  },
+  {
+   "w": "So",
+   "start": 23.917,
+   "end": 24.045
+  },
+  {
+   "w": "they",
+   "start": 24.045,
+   "end": 24.235
+  },
+  {
+   "w": "changed",
+   "start": 24.235,
+   "end": 24.522
+  },
+  {
+   "w": "the",
+   "start": 24.522,
+   "end": 24.681
+  },
+  {
+   "w": "spelling",
+   "start": 24.681,
+   "end": 24.999
+  },
+  {
+   "w": "to",
+   "start": 24.999,
+   "end": 25.126
+  },
+  {
+   "w": "Frisbee.",
+   "start": 25.126,
+   "end": 25.445
+  },
+  {
+   "w": "Morrison",
+   "start": 25.563,
+   "end": 25.938
+  },
+  {
+   "w": "hated",
+   "start": 25.938,
+   "end": 26.202
+  },
+  {
+   "w": "it.",
+   "start": 26.202,
+   "end": 26.39
+  },
+  {
+   "w": "He",
+   "start": 26.526,
+   "end": 26.656
+  },
+  {
+   "w": "called",
+   "start": 26.656,
+   "end": 26.918
+  },
+  {
+   "w": "the",
+   "start": 26.918,
+   "end": 27.082
+  },
+  {
+   "w": "name",
+   "start": 27.082,
+   "end": 27.277
+  },
+  {
+   "w": "insane.",
+   "start": 27.277,
+   "end": 27.572
+  },
+  {
+   "w": "Then",
+   "start": 27.735,
+   "end": 27.919
+  },
+  {
+   "w": "the",
+   "start": 27.919,
+   "end": 28.073
+  },
+  {
+   "w": "royalties",
+   "start": 28.073,
+   "end": 28.41
+  },
+  {
+   "w": "arrived.",
+   "start": 28.41,
+   "end": 28.717
+  },
+  {
+   "w": "And",
+   "start": 28.969,
+   "end": 29.129
+  },
+  {
+   "w": "the",
+   "start": 29.129,
+   "end": 29.289
+  },
+  {
+   "w": "pie",
+   "start": 29.289,
+   "end": 29.449
+  },
+  {
+   "w": "company?",
+   "start": 29.449,
+   "end": 29.769
+  },
+  {
+   "w": "It",
+   "start": 29.896,
+   "end": 30.028
+  },
+  {
+   "w": "closed",
+   "start": 30.028,
+   "end": 30.291
+  },
+  {
+   "w": "a",
+   "start": 30.291,
+   "end": 30.39
+  },
+  {
+   "w": "year",
+   "start": 30.39,
+   "end": 30.587
+  },
+  {
+   "w": "later.",
+   "start": 30.587,
+   "end": 30.851
+  },
+  {
+   "w": "So",
+   "start": 31.023,
+   "end": 31.147
+  },
+  {
+   "w": "every",
+   "start": 31.147,
+   "end": 31.365
+  },
+  {
+   "w": "frisbee",
+   "start": 31.365,
+   "end": 31.645
+  },
+  {
+   "w": "you",
+   "start": 31.645,
+   "end": 31.802
+  },
+  {
+   "w": "throw",
+   "start": 31.802,
+   "end": 32.02
+  },
+  {
+   "w": "started",
+   "start": 32.02,
+   "end": 32.3
+  },
+  {
+   "w": "with",
+   "start": 32.3,
+   "end": 32.486
+  }
+ ]
+}
