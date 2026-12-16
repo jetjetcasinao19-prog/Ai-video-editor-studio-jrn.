@@ -36,7 +36,7 @@ const gesture = (t, spk) => { const i = Wd.findIndex(w => t >= w.start - .1 && t
 // lip-sync: the letter being spoken now → a mouth shape (A E O U M F T)
 const VIS = c => /[ah]/.test(c) ? 'A' : /[eiy]/.test(c) ? 'E' : c === 'o' ? 'O' : /[uwq]/.test(c) ? 'U' : /[mbp]/.test(c) ? 'M' : /[fv]/.test(c) ? 'F' : 'T';
 const viseme = (t, spk) => { const x = wordAt(t, spk); if (!x) return 'M'; const L = x.w.toLowerCase().replace(/[^a-z]/g, '') || 'a'; return VIS(L[Math.min(L.length - 1, Math.floor((t - x.start) / (x.end - x.start) * L.length))]); };
-const ctx = { at, talk, viseme, gesture, shot: 0, words: Wd, T };
+const ctx = { at, talk, viseme, gesture, shot: 0, words: Wd, T, energy: meta.energy ?? 1 };   // energy: how much speakers bounce with the words
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 const SS = +(Q.get('ss') || meta.ss || 1.25);   // draw the 3D bigger, then shrink: cleaner edges (meta.ss = 1 for drafts)

@@ -98,7 +98,7 @@ export const music = { era: 'ragtime', moods: [[0, 'warm'], [20, 'tense']], hits
   `moods` (calm warm bright tense big), `hits` (a riser, an impact, the music drops out).
 - Effects: whoosh hit thud chime ding pop paper bells stamp coins crowd cheer applause laugh gasp pencil boing sparkle tick
   swell steps(:wood|snow|stone) door creak register shipbell splat typewriter clock thunder clink pour gulp riser impact
-  subdrop scratch honk whistle gong gallop camera buzzer stone trumpet. Real recordings in `origin3d/sfx/<type>.wav` replace the synthesized ones.
+  subdrop scratch honk whistle gong gallop camera buzzer stone trumpet, and a cartoon kit: zip slideup slidedown squeak bonk tada cash. Real recordings in `origin3d/sfx/<type>.wav` replace the synthesized ones.
 - Each set has its own bed (room fire birds night street city harbour rain underwater space) and reverb (`reverb:` to choose).
 - The narration gets EQ, a de-esser, a breath gate and a compressor; `meta.voiceFx` for radio phone echo whisper giant.
 
@@ -112,6 +112,21 @@ or over a busy picture, dark frames, three shots of one size in a row, the same 
 Voices here are English only (Kokoro); for other languages use the owner's or another voice as `voice-es.mp3` +
 `words-es.json` and render with `--lang es`. I can't listen to audio: say so when handing over.
 
+
+## Viral crew pass (Dec 2026)
+- **Voice:** `voice.mjs` and `new.py` now default to `--style cartoon`: a brighter, faster, punchier read (the hook line
+  and lines that end in "!" a touch quicker, shorter pauses, EQ and compression for a bright cartoon tone).
+  `--style calm` is the old documentary read. Groq Orpheus (`--engine groq`, voices troy or austin) is livelier still.
+- **Script:** `script.py doctor` also scores energy for a US audience: short sentences, action verbs, "you", a few "!",
+  no slow YouTube opener, no passive voice, US spelling and miles/feet/pounds. `hooks` gives nine patterns.
+- **Living worlds:** grass grounds grow thousands of swaying blades with wild flowers (`tufts: false` or
+  `tufts: { n, clear }`, `wind: 1.6` for a gusty day), clouds drift across the sky all film, water has crossing waves,
+  sparkles and a foam edge, and boats bob on their own waterline.
+- **Acting:** a speaking character bounces and rocks with the words (`meta.energy`, 1 by default, 0 = still), and
+  walking or running feet kick up dust on dirt, sand, snow, roads and stone (`dust: '#hex'` on a set, `dust: null` off).
+- **Cartoon sounds:** `zip slideup slidedown squeak bonk tada cash` for gags, reveals and money beats.
+- **New drafts** from `new.py` start with quick cuts (`pace 1.45`), bigger camera moves (`camSpeed 1.9`), zoom punches,
+  a caption pulse and a grinning host.
 
 ## Pace and angles (Dec 2026)
 - `meta.pace: 1.45` cuts every longer shot on spoken words into quicker shots of the same moment from new angles

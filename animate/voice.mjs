@@ -1,7 +1,12 @@
 // Script → voice-over (voice.mp3) for an animated short, when the owner sends
 // a script instead of a recording.
 //
-//   node voice.mjs <script.txt> <project-folder> [--voice am_michael] [--speed 1] [--engine auto|groq|kokoro]
+//   node voice.mjs <script.txt> <project-folder> [--style cartoon|calm] [--voice am_michael] [--speed 1] [--engine auto|groq|kokoro]
+//
+// Styles (Dec 2026, the owner: "make the voice over an energetic cartoon that catches viewers of any age, for a US
+// audience"): --style cartoon is the default — the same narrator, quicker (×1.12), every line paced by what it is
+// (the hook and the "!" lines faster, questions a touch slower, short breaths), then a bright cartoon finish
+// (+1.5 semitones, presence and air, firm compression). --style calm is the old even read.
 //
 // The channel's narrator is Kokoro "Michael" (am_michael), the owner's pick (Dec 2026): it is the default
 // whenever a short has no recorded voice-over. A Kokoro voice id (with an underscore) goes to Kokoro first.
@@ -93,7 +98,7 @@ const engines = {
     const v = tts.voices[voice] ? voice : 'af_heart';
     const pieces = [];
     for (const c of chunks) {
-      const a = await tts.generate(c.text, { voice: v, speed });
+      const a = await tts.generate(c.text, { voice: v, speed: speed * (c.speed || 1) });
       pieces.push(a.audio);
       process.stdout.write('.');
     }
@@ -123,8 +128,22 @@ export function trim(a, sr, th = 0.01) {
 
 export const NARRATOR = 'am_michael';
 
-export async function speak(text, { voice = NARRATOR, speed = 1, engine = 'auto' } = {}) {
-  const chunks = chunkScript(text);
+// How each narration style reads. pause = how long the breaths between lines are (×); hook / bang / ask = the speed of
+// the first line, of lines that end in "!", of questions; fx = the FFmpeg finish on the whole voice.
+export const STYLES = {
+  calm: { speed: 1, pause: 1, hook: 1, bang: 1, ask: 1, fx: null },
+  cartoon: { speed: 1.12, pause: .55, hook: 1.06, bang: 1.05, ask: .96,
+    // +1.5 semitones (tempo kept) → rumble cut → less boxiness → presence and air → firm, even loudness
+    fx: 'asetrate=44100*1.0905,aresample=44100,atempo=0.917,highpass=f=85,equalizer=f=300:t=q:w=1.1:g=-2.5,' +
+        'equalizer=f=3000:t=q:w=1.3:g=4,highshelf=f=7500:g=3,acompressor=threshold=-20dB:ratio=4:attack=4:release=70:makeup=5,alimiter=limit=0.94' },
+};
+export const DEFAULT_STYLE = 'cartoon';
+/** The speed of one line in a style: the hook and the exclaimed lines quicker, questions a little slower. */
+export function lineSpeed(st, c, i) { return (i === 0 ? st.hook : 1) * (/!["')\]]*$/.test(c.text) ? st.bang : /\?["')\]]*$/.test(c.text) ? st.ask : 1); }
+
+export async function speak(text, { voice = NARRATOR, speed = 1, engine = 'auto', style = 'calm' } = {}) {
+  const st = STYLES[style] || STYLES.calm;
+  const chunks = chunkScript(text).map((c, i) => ({ ...c, pause: c.pause * st.pause, speed: lineSpeed(st, c, i) }));
   const order = engine === 'auto' ? (voice.includes('_') ? ['kokoro', 'groq'] : ['groq', 'kokoro']) : [engine];
   let lastErr;
   for (const name of order) {
@@ -143,19 +162,21 @@ export async function speak(text, { voice = NARRATOR, speed = 1, engine = 'auto'
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   const opt = (k, d) => { const i = args.indexOf('--' + k); if (i < 0) return d; const v = args[i + 1]; args.splice(i, 2); return v; };
-  const voice = opt('voice', NARRATOR), speed = +opt('speed', 1), engine = opt('engine', 'auto');
+  const style = opt('style', DEFAULT_STYLE); if (!STYLES[style]) { console.error('unknown style ' + style + ' (' + Object.keys(STYLES).join(', ') + ')'); process.exit(2); }
+  const voice = opt('voice', NARRATOR), speed = +opt('speed', STYLES[style].speed), engine = opt('engine', 'auto');
   const [script, project] = args;
-  if (!script || !project) { console.error('usage: node voice.mjs <script.txt> <project-folder> [--voice am_michael] [--speed 1] [--engine auto|groq|kokoro]'); process.exit(2); }
+  if (!script || !project) { console.error('usage: node voice.mjs <script.txt> <project-folder> [--style cartoon|calm] [--voice am_michael] [--speed 1] [--engine auto|groq|kokoro]'); process.exit(2); }
   const text = fs.readFileSync(script, 'utf8');
-  const r = await speak(text, { voice, speed, engine });
+  const r = await speak(text, { voice, speed, engine, style });
   fs.mkdirSync(project, { recursive: true });
   const tmp = path.join(project, 'voice.tmp.wav');
   fs.writeFileSync(tmp, wav(r.samples, r.sr));
   const out = path.join(project, 'voice.mp3');
-  const f = spawnSync('ffmpeg', ['-y', '-v', 'error', '-i', tmp, '-ar', '44100', '-ac', '1', '-b:a', '160k', out], { stdio: 'inherit' });
+  const fx = STYLES[style].fx ? ['-af', 'aresample=44100,' + STYLES[style].fx] : [];
+  const f = spawnSync('ffmpeg', ['-y', '-v', 'error', '-i', tmp, ...fx, '-ar', '44100', '-ac', '1', '-b:a', '160k', out], { stdio: 'inherit' });
   fs.rmSync(tmp);
   if (f.status !== 0) process.exit(1);
   if (path.resolve(script) !== path.resolve(project, 'script.txt')) fs.copyFileSync(script, path.join(project, 'script.txt'));
-  console.log(`${(r.samples.length / r.sr).toFixed(1)} s voice-over (${r.label}) → ${out}`);
+  console.log(`${(r.samples.length / r.sr).toFixed(1)} s voice-over (${r.label}, ${style} style) → ${out}`);
   console.log(`next: node transcribe.mjs ${out} ${project}`);
 }

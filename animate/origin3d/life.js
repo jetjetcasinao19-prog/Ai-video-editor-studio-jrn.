@@ -89,13 +89,24 @@ export function water(scene, { size = [80, 80], pos = [0, 0, -20], color = 0x2a6
   const geo = new THREE.PlaneGeometry(...size);
   let mirror = null;
   if (reflect) { mirror = new Reflector(geo, { textureWidth: 512, textureHeight: 512, color: 0x8899aa, clipBias: .003 }); mirror.rotation.x = -Math.PI / 2; mirror.position.set(pos[0], pos[1] + .01, pos[2]); scene.add(mirror); }
-  const U = { time: { value: 0 }, col: { value: new THREE.Color(color) } };
+  // layered cartoon water (Dec 2026): two wave sets that cross, a darker deep tone far away, sparkles that blink on
+  // the crests, and a soft white foam line round the edge of the water
+  const U = { time: { value: 0 }, col: { value: new THREE.Color(color) }, half: { value: new THREE.Vector2(size[0] / 2, size[1] / 2) }, ctr: { value: new THREE.Vector2(pos[0], pos[2]) } };
   const top = new THREE.Mesh(geo, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: U,
     vertexShader: 'varying vec3 w; void main(){ vec4 p=modelMatrix*vec4(position,1.); w=p.xyz; gl_Position=projectionMatrix*viewMatrix*p; }',
-    fragmentShader: `uniform float time; uniform vec3 col; varying vec3 w; void main(){
+    fragmentShader: `uniform float time; uniform vec3 col; uniform vec2 half; uniform vec2 ctr; varying vec3 w;
+      float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      void main(){
       float r=sin(w.x*1.3+time*1.6+sin(w.z*.7+time)*1.5)*sin(w.z*1.7-time*1.2);
-      float hi=step(.86,r); float a=${reflect ? '.55' : '.95'}+hi*.3; vec3 c=mix(col,vec3(.92,.97,1.),hi*.8);
-      gl_FragColor=vec4(c,a);
+      float r2=sin(w.x*.55-w.z*.8+time*.9)*.6+sin(w.z*2.9+w.x*.4-time*2.1)*.4;
+      float hi=step(.86,r)+step(.93,r2)*.6;
+      vec2 cell=floor(w.xz*1.7); float tw=hash(cell); float spark=step(.985,tw)*step(.6,sin(time*5.+tw*40.))*step(.2,r2);
+      vec2 e=half-abs(w.xz-ctr); float edge=min(e.x,e.y); float foam=smoothstep(.9,.0,edge+sin(w.x*3.+time*2.)*.15+sin(w.z*2.7-time*1.7)*.15);
+      float far=smoothstep(8.,60.,length(cameraPosition.xz-w.xz));
+      vec3 c=mix(col*1.12,col*.72,far)+r2*.04;
+      c=mix(c,vec3(.92,.97,1.),clamp(hi*.8+foam*.85,0.,1.)); c=mix(c,vec3(1.),spark);
+      float a=${reflect ? '.55' : '.95'}+hi*.3+foam*.35+spark*.4;
+      gl_FragColor=vec4(c,min(a,1.));
       #include <colorspace_fragment>
     }` }));
   top.rotation.x = -Math.PI / 2; top.position.set(pos[0], pos[1] + .03, pos[2]); scene.add(top);
@@ -145,3 +156,74 @@ export function sea(scene, { n = 14, area = 16 } = {}) {
     kelp.forEach(([m, ph]) => m.rotation.z = Math.sin(t * .8 + ph) * .12); bb.forEach(([x, y, z, v], i) => bp.set([x + Math.sin(t * 2 + i) * .2, (y + t * v) % 14, z], i * 3)); bub.attributes.position.needsUpdate = true; };
 }
 
+
+// ---- viral crew pass (Dec 2026): grass that moves, footstep dust ----
+// These use their own random numbers (prng), so adding them never moves the trees, props or dressing that the
+// shared rnd() already placed in older stories.
+export const prng = s => () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+
+// tufts(scene, { n, area: [x0, x1, z0, z1], clear: r, color, skip(x, z), flowers })
+// thousands of little grass blades on a grass ground, swaying in the wind, with a few wild flowers among them.
+// Blades near the middle (where people stand) stay short so feet still read.
+export function tufts(scene, { n = 3200, area = [-34, 34, -40, 9], clear = 1.1, color = 0x7cbc55, skip = null, flowers = 260, wind = 1 } = {}) {
+  const R = prng(4242), blade = [], col = new THREE.Color(color), U = { time: { value: 0 } };
+  for (let b = 0; b < 5; b++) { const a = b / 5 * Math.PI + R() * .4, w = .045, lean = (R() - .5) * .5, cx = Math.cos(a) * w, cz = Math.sin(a) * w;
+    blade.push(-cx, 0, -cz, cx, 0, cz, lean * .6, 1, lean * .3); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(blade, 3));
+  geo.setAttribute('normal', new THREE.Float32BufferAttribute(blade.map((_, i) => i % 3 === 1 ? 1 : 0), 3));
+  const mat = new THREE.MeshToonMaterial({ color: 0xffffff, side: THREE.DoubleSide });
+  const sway = sh => { sh.uniforms.time = U.time; sh.vertexShader = 'uniform float time;\n' + sh.vertexShader.replace('#include <begin_vertex>',
+    `#include <begin_vertex>
+     #ifdef USE_INSTANCING
+       vec3 ip = instanceMatrix[3].xyz;
+       float gust = sin(time * .9 + ip.x * .11 - ip.z * .07) * .5 + .5;
+       transformed.x += (sin(time * 2.6 + ip.x * .8 + ip.z * .5) * .18 + gust * .22) * ${wind.toFixed(2)} * position.y;
+       transformed.z += cos(time * 2.1 + ip.z * .9) * .08 * ${wind.toFixed(2)} * position.y;
+     #endif`); };
+  mat.onBeforeCompile = sway;
+  const im = new THREE.InstancedMesh(geo, mat, n), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), c = new THREE.Color();
+  let k = 0;
+  for (let i = 0; i < n * 3 && k < n; i++) {
+    const x = area[0] + R() * (area[1] - area[0]), z = area[2] + R() * (area[3] - area[2]), d = Math.hypot(x, z), r1 = R(), r2 = R(), r3 = R();
+    if (d < clear || (skip && skip(x, z))) continue;
+    const hgt = d < 4 ? .1 + r1 * .1 : .18 + r1 * .26;
+    q.setFromAxisAngle(up, r2 * TAU); s.set(.8 + r3 * .6, hgt, .8 + r3 * .6); p.set(x, 0, z);
+    im.setMatrixAt(k, m4.compose(p, q, s)); im.setColorAt(k, c.copy(col).offsetHSL((r3 - .5) * .04, (r1 - .5) * .12, (r2 - .5) * .12)); k++;
+  }
+  im.count = k; im.receiveShadow = true; im.frustumCulled = false; scene.add(im);
+  let fl = null;
+  if (flowers) { const fg = new THREE.IcosahedronGeometry(.055, 0), fm = new THREE.MeshToonMaterial({ color: 0xffffff }); fl = new THREE.InstancedMesh(fg, fm, flowers);
+    fm.onBeforeCompile = sh => { sh.uniforms.time = U.time; sh.vertexShader = 'uniform float time;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+      #ifdef USE_INSTANCING
+        vec3 ip = instanceMatrix[3].xyz; transformed.x += sin(time * 2.6 + ip.x * .8 + ip.z * .5) * .9 * ${wind.toFixed(2)};
+      #endif`); };
+    const FC = [0xffffff, 0xffe04a, 0xff8ab0, 0xc8a0ff, 0xfff4d0]; let j = 0;
+    for (let i = 0; i < flowers * 4 && j < flowers; i++) { const x = area[0] + R() * (area[1] - area[0]), z = area[2] + R() * (area[3] - area[2]), f = R();
+      if (Math.hypot(x, z) < 3 || (skip && skip(x, z))) continue;
+      p.set(x, .2 + f * .14, z); s.setScalar(.8 + f * .7); q.identity(); fl.setMatrixAt(j, m4.compose(p, q, s)); fl.setColorAt(j, c.set(FC[j % FC.length])); j++; }
+    fl.count = j; fl.frustumCulled = false; scene.add(fl); }
+  return t => { U.time.value = t; };
+}
+
+// footstep dust: soft puffs that kick up where a walking or running foot lands. Worked out from the time alone
+// (no state between frames), because the cloud render splits one film's frames across several machines.
+let puffT = null;
+const PUFF = () => puffT || (puffT = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 2, 32, 32, 31);
+  r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.55, 'rgba(255,255,255,.55)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })());
+export const DUST = { dirt: '#cfa878', sand: '#efd29c', snow: '#ffffff', cobble: '#cfc6b8', stone: '#cfc6b8', asphalt: '#bdb8b2', road: '#cfc6b8', grass: null };
+export function footDust(scene, color, n = 6) {
+  const list = [...Array(n)].map(() => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: PUFF(), color: new THREE.Color(color), transparent: true, depthWrite: false, opacity: 0 })); sp.visible = false; scene.add(sp); return sp; });
+  // a: the act at time t, past: (dt) => act at t - dt, h: the person's height
+  return (t, a, past, h) => {
+    list.forEach(s => s.visible = false); const rate = a.walk || 0; if (rate < .45) return;
+    const run = rate > 1.8, life = run ? .55 : .42, ph = a.walkPhase != null ? a.walkPhase * 2 : t * rate * 2, step = 1 / (2 * rate);
+    for (let k = 0, used = 0; k < 4 && used < n; k++) {
+      const age = (ph - Math.floor(ph) + k) * step; if (age > life) break;
+      const b = past(age) || a, f = age / life, side = (Math.floor(ph) - k) % 2 ? 1 : -1;
+      for (let j = 0; j < (run ? 2 : 1) && used < n; j++, used++) { const s = list[used], dir = (b.flip ? 1 : -1);
+        s.visible = true; s.material.opacity = (run ? .55 : .38) * (1 - f) * Math.min(1, f * 8);
+        const sz = h * (run ? .16 : .11) * (.5 + f * 1.3) * (1 + j * .3);
+        s.scale.set(sz * 1.6, sz, 1); s.position.set((b.x ?? 0) + side * h * .05 + dir * (f * .25 + j * .12), h * .03 + f * h * .07 + j * .04, (b.z ?? 0) + .06); } }
+  };
+}

@@ -103,7 +103,9 @@ export function clouds(scene, n, color, y0, y1) {
     for (let j = 0; j < 7; j++) { const s = rnd(5, 10) * (j === 3 ? 1.4 : 1); const m = new THREE.Mesh(geo, mat); m.scale.set(s * 1.5, s * .6, s); m.position.set(j * 7 - 21, s * .25, rnd(-3, 3)); g.add(m); }
     g.position.set(Math.cos(a) * r, rnd(y0, y1), Math.sin(a) * r); g.lookAt(0, g.position.y, 0); g.userData.x = g.position.x; list.push(g); scene.add(g);
   }
-  return t => list.forEach((g, i) => g.position.x = g.userData.x + Math.sin(t * .11 + i) * 5);
+  // clouds now drift across the sky the whole film (Dec 2026), slowly orbiting the set, plus the old gentle wobble
+  list.forEach(g => { g.userData.a = Math.atan2(g.position.z, g.position.x); g.userData.r = Math.hypot(g.position.x, g.position.z); });
+  return t => list.forEach((g, i) => { const a = g.userData.a + t * .0075, r = g.userData.r; g.position.x = Math.cos(a) * r + Math.sin(t * .11 + i) * 5; g.position.z = Math.sin(a) * r; g.lookAt(0, g.position.y, 0); });
 }
 export function lights(scene, skyC, groundC, sunC, sunI, pos, hemiI = 1.3, area = 14) {
   scene.add(new THREE.HemisphereLight(skyC, groundC, hemiI));
