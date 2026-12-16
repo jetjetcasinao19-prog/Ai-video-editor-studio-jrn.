@@ -367,13 +367,13 @@ function bigWords(txt, x, y, size, { fill = '#fff', hot = HOTC, depth = 0, maxW 
 const balance = txt => { if (txt.includes('\n')) return txt; const w = txt.split(' '); if (w.length < 3) return txt; let best = 1, bd = 1e9; for (let i = 1; i < w.length; i++) { const d = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (d < bd) { bd = d; best = i; } } return w.slice(0, best).join(' ') + '\n' + w.slice(best).join(' '); };
 function hookCard(t) {
   if (!HOOKTXT || t > HOOKD) return; const k = eo(clamp(t / .18)), out_ = smooth(clamp((t - HOOKD + .2) / .2)), sh = t < .35 ? Math.sin(t * 90) * 5 * S * (1 - t / .35) : 0;
-  o.save(); o.globalAlpha = Math.min(1, t / .12) * (1 - out_); o.translate(Wn / 2 + sh, H * .3);   // fades in, so frame 0 still matches the loop's last frame o.rotate(-.035); o.scale(1.25 - .25 * k, 1.25 - .25 * k);
+  o.save(); o.globalAlpha = Math.min(1, t / .12) * (1 - out_); o.translate(Wn / 2 + sh, H * (SEG[0].graphic ? .175 : .3));   // above the opening card's title   // fades in, so frame 0 still matches the loop's last frame o.rotate(-.035); o.scale(1.25 - .25 * k, 1.25 - .25 * k);
   bigWords(balance(HOOKTXT), 0, 0, 118 * S, { depth: 6 }); o.restore();
 }
 function rehook(t) {
   if (!REH) return; const u = t - REH[0]; if (u < 0 || u > 1.2) return;
   if (u < .1) { o.fillStyle = `rgba(255,255,255,${.75 * (1 - u / .1)})`; o.fillRect(0, 0, Wn, H); }
-  const k = eo(clamp(u / .2)), e = smooth(clamp((u - 1) / .2)); o.save(); o.globalAlpha = 1 - e; o.translate(Wn / 2 + (1 - k) * Wn, H * .24); o.rotate(-.06);
+  const k = eo(clamp(u / .2)), e = smooth(clamp((u - 1) / .2)); let jr = SEG.length - 1; while (jr > 0 && SEG[jr].t > t) jr--; o.save(); o.globalAlpha = 1 - e; o.translate(Wn / 2 + (1 - k) * Wn, H * (SEG[jr].graphic || SEG[jr].split ? .64 : .24)); o.rotate(-.06);
   o.font = `${84 * S}px "Archivo Black"`; const w = Math.min(Wn * .9, o.measureText(REH[1]).width + 80 * S); o.fillStyle = '#d0202c'; o.strokeStyle = INK; o.lineWidth = 8 * S; o.fillRect(-w / 2, -70 * S, w, 140 * S); o.strokeRect(-w / 2, -70 * S, w, 140 * S);
   bigWords(REH[1], 0, 4 * S, 84 * S, { maxW: w - 50 * S }); o.restore();
 }
@@ -550,7 +550,7 @@ function fxOver(t) {
   { let i = SEG.length - 1; while (i > 0 && SEG[i].t > t) i--; const u = t - SEG[i].t; if (i > 0 && !SEG[i].tr && meta.cutPunch !== false && !meta.master && u >= 0 && u < .2) z *= 1 + .045 * Math.exp(-u / .06); }   // every hard cut lands with a small punch in
   if (REH) { const u = t - REH[0]; if (u >= 0 && u < .6) z *= 1 + .14 * Math.min(1, u / .06) * Math.exp(-Math.max(0, u - .06) / .2); }
   if (dx || dy || z !== 1) { frz.drawImage(out, 0, 0); o.save(); o.translate(Wn / 2 + dx, H / 2 + dy); o.scale(z, z); o.drawImage(frzC, -Wn / 2, -H / 2); o.restore(); }
-  for (const [a, kind, d] of FXL) { const u = t - a; if (u >= 0 && u <= d && !['shake', 'punch', 'zoom'].includes(kind)) overlayFx(o, Wn, H, kind, u, S); }
+  for (const [a, kind, d] of FXL) { const u = t - a; if (u >= 0 && u <= d && !['shake', 'punch', 'zoom'].includes(kind)) { let j = SEG.length - 1; while (j > 0 && SEG[j].t > t) j--; overlayFx(o, Wn, H, kind, u, S, !!(SEG[j].graphic || SEG[j].split)); } }
 }
 window.frame = (n, q = .93) => { const t0 = n / FPS, t = coldAt(t0); window._t0 = t0; const fz = FREEZE.find(([a, , , d]) => t >= a && t < a + d); const set = composite(fz ? fz[0] : t); if (!fz) speedFx(t); finish(fz ? fz[0] : t, set); freezeLook(t); lightFx(t); foreground(t); fxOver(t); tags(t); hookCard(t); rehook(t); pops(t); waitFor(t); rewindFx(window._t0 ?? t); if (S0.overlay) S0.overlay(o, t, { W: Wn, H, S, INK, at, eo, smooth, clamp }); narrator(t); brand(t); sources(t); caption(t); return out.toDataURL('image/jpeg', q); };
 // ---- automatic check of one frame: faces cut by the frame edge, captions over faces, dark frames ----

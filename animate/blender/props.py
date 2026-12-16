@@ -353,12 +353,114 @@ def factory():
     cyl(1.0, 18, (5, 2, 9), BRICK, 20, .7)
     for z in (6, 12, 17.6): cyl(.95 - z * .014, .4, (5, 2, z), (.45, .18, .12), 20)
 
+# ---- crew pass (Dec 2026): props for HISTORY'S STRANGEST ----
+def army_truck():
+    """A 1930s army flatbed truck, 5 m: olive cab, long hood, slatted bed, six spoked wheels."""
+    cube((1.8, 2.0, .35), (1.2, 0, .9), OLIVE); cube((1.5, 1.7, .9), (1.6, 0, 1.4), OLIVE)
+    cube((1.2, 2.0, 1.5), (.05, 0, 1.6), OLIVE); cube((1.3, 2.1, .08), (.05, 0, 2.38), (.30, .34, .20))
+    cube((.08, 1.5, .55), (.66, 0, 1.95), GLASS); cube((.06, 1.6, .9), (2.36, 0, 1.4), (.25, .25, .22))
+    for s in (-1, 1): sphere(.13, (2.38, s * .65, 1.75), CHROME)
+    cube((2.8, 2.1, .2), (-1.9, 0, .95), WOOD2)
+    for s in (-1, 1):
+        for k in range(3): cube((2.8, .06, .12), (-1.9, s * 1.02, 1.2 + k * .25), WOOD)
+    cube((.06, 2.1, .7), (-3.28, 0, 1.4), WOOD)
+    for x in (1.5, -1.3, -2.5):
+        for s in (-1, 1): wheel(.48, .26, (x, s * 1.02, .48), (.35, .38, .25), 10, BLACK)
+
+def warship():
+    """An 1890s steel cruiser, 22 m: grey hull with a ram bow, two funnels, masts, turrets with guns."""
+    sphere(1, (0, 0, 1.4), (.42, .44, .46), (11, 2.4, 1.4), 32); cube((18, 4.4, .2), (0, 0, 2.7), (.55, .50, .42))
+    cube((6, 3.2, 1.4), (.5, 0, 3.5), (.62, .63, .64)); cube((2.4, 2.6, 1.0), (1.5, 0, 4.7), (.62, .63, .64))
+    for x in (-1.2, .9): cyl(.55, 4.2, (x, 0, 6.2), (.20, .20, .22), 20); cyl(.58, .35, (x, 0, 8.2), BLACK, 20)
+    for x, h in ((5.5, 9), (-5, 8)): cyl(.12, h, (x, 0, 2.8 + h / 2), (.30, .30, .32), 8)
+    for x, d in ((7.5, 1), (-7.2, -1)):
+        cyl(1.0, .8, (x, 0, 3.2), (.50, .52, .54), 20); rod((x, 0, 3.3), (x + d * 3.2, 0, 3.45), .14, BLACK)
+    cube((18, .08, .12), (0, -2.42, 2.2), (.85, .82, .70)); cube((18, .08, .12), (0, 2.42, 2.2), (.85, .82, .70))
+
+def molasses_tank():
+    """A riveted steel storage tank, 15 m tall, 27 m wide in life — here 9 m tall, 8 m wide: rings of plates, a ladder, a pipe."""
+    cyl(4, 9, (0, 0, 4.5), (.48, .30, .18), 48); cyl(4.08, .2, (0, 0, 9.0), (.36, .22, .14), 48)
+    bpy.ops.mesh.primitive_cone_add(radius1=4.1, radius2=.6, depth=1.2, location=(0, 0, 9.7), vertices=48); bpy.context.object.data.materials.append(mat((.40, .25, .15)))
+    for z in (1.5, 3, 4.5, 6, 7.5): cyl(4.04, .12, (0, 0, z), (.34, .20, .12), 48)
+    for k in range(18): rod((math.cos(.1) * 4.1, math.sin(.1) * 4.1 + 0, .3 + k * .5), (math.cos(.1) * 4.1, math.sin(.1) * 4.1 + .6, .3 + k * .5), .03, DARK)
+    rod((3.9, .6, 0), (3.9, .6, 9.2), .05, DARK); rod((3.9, 0, 0), (3.9, 0, 9.2), .05, DARK)
+    rod((0, -4, .8), (0, -7, .8), .3, (.30, .30, .32)); sphere(.5, (2.6, -3.1, .05), (.25, .12, .05), (1.2, 1, .1))
+
+def palace():
+    """An island palace, 16 m wide: white arcaded galleries on three floors, a clock tower, a flag pole."""
+    cube((16, 8, 9), (0, 0, 4.5), (.95, .94, .90))
+    for f in range(3):
+        cube((16.2, .6, .25), (0, -4.1, 3 * f + 3), (.86, .84, .78))
+        for i in range(8): cube((1.3, .3, 2.2), (-6.9 + i * 1.97, -4.05, 3 * f + 1.4), (.30, .36, .40))
+        for i in range(9): cube((.35, .7, 2.8), (-7.9 + i * 1.97, -4.15, 3 * f + 1.4), (.98, .97, .94))
+    cube((3, 3, 5), (0, -1, 11.5), (.95, .94, .90)); cyl(.9, .12, (0, -2.55, 12.2), WHITE, 24).rotation_euler = (R90, 0, 0)
+    rod((0, -2.62, 12.2), (0, -2.62, 12.8), .05, BLACK); rod((0, -2.62, 12.2), (.45, -2.62, 12.2), .05, BLACK)
+    cyl(.06, 4, (0, -1, 16), (.30, .30, .32), 8); cube((1.6, .05, 1), (.8, -1, 17.4), RED)
+
+def lattice_tower():
+    """A tall iron lattice tower, 30 m: four curved legs, two platforms, an open top, cross-braced."""
+    B = 6.0
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            pts = [(sx * B * (1 - (z / 30) ** .55) * .9 + sx * .3, sy * B * (1 - (z / 30) ** .55) * .9 + sy * .3, z) for z in (0, 6, 12, 18, 24, 29)]
+            for a, b in zip(pts, pts[1:]): rod(a, b, .28 if a[2] < 12 else .18, (.45, .30, .20), 8)
+    for z, w in ((6, 8.6), (12.5, 5.2)): cube((w, w, .4), (0, 0, z), (.40, .26, .18))
+    for z in range(2, 28, 3):
+        w = B * (1 - (z / 30) ** .55) * .9 + .3
+        for sx in (-1, 1): rod((sx * w, -w, z), (sx * w, w, z + 1.4), .06, (.45, .30, .20), 6); rod((-w, sx * w, z), (w, sx * w, z + 1.4), .06, (.45, .30, .20), 6)
+    cyl(.6, 1.6, (0, 0, 29.8), (.40, .26, .18), 12); cyl(.08, 3, (0, 0, 32), BLACK, 6)
+
+def round_tower():
+    """A white marble bell tower, 16 m: eight arcaded rings of columns, a smaller belfry on top, leaning 4°."""
+    parts = []
+    parts.append(cyl(2.6, 3, (0, 0, 1.5), MARBLE, 40))
+    for f in range(6):
+        z = 3 + f * 1.8; parts.append(cyl(2.7, .2, (0, 0, z), MARBLE2, 40)); parts.append(cyl(2.3, 1.8, (0, 0, z + .9), MARBLE, 40))
+        for k in range(16): a = 2 * math.pi * k / 16; parts.append(cyl(.09, 1.6, (math.cos(a) * 2.6, math.sin(a) * 2.6, z + .9), WHITE, 8))
+    parts.append(cyl(2.0, 1.8, (0, 0, 14.7), MARBLE, 32)); parts.append(cyl(2.1, .2, (0, 0, 15.7), MARBLE2, 32))
+    ang = math.radians(4)   # lean the whole tower about its foot (no operator: safe in background mode)
+    for o in parts:
+        x, y, z = o.location; o.location = (x * math.cos(ang) + z * math.sin(ang), y, -x * math.sin(ang) + z * math.cos(ang))
+        o.rotation_euler = (o.rotation_euler[0], o.rotation_euler[1] + ang, o.rotation_euler[2])
+
+def el_train():
+    """An elevated railway section, 14 m: steel girders on posts and a wooden passenger car on top."""
+    for x in (-6, 0, 6):
+        for s in (-1, 1): cube((.3, .3, 5), (x, s * 1.4, 2.5), (.30, .32, .34))
+    for s in (-1, 1): cube((14, .25, .6), (0, s * 1.4, 5.2), (.30, .32, .34))
+    for i in range(14): rod((-6.5 + i, -1.4, 4.9), (-6 + i, 1.4, 4.9), .05, (.30, .32, .34), 6)
+    cube((14, 3.2, .12), (0, 0, 5.55), WOOD2)
+    cube((9, 2.6, 2.4), (0, 0, 6.9), (.55, .14, .10)); cube((9.4, 2.9, .2), (0, 0, 8.2), (.25, .22, .20))
+    for i in range(8): cube((.7, .06, .8), (-3.9 + i * 1.1, -1.32, 7.2), GLASS)
+    for x in (-3, 3):
+        for s in (-1, 1): wheel(.4, .15, (x, s * 1.1, 5.95), DARK, 6, BLACK)
+
+def bread_oven():
+    """A brick bakery oven, 2.6 m: domed brick body, arched mouth glowing, a chimney, a peel and loaves."""
+    cube((2.6, 2.2, 1.0), (0, 0, .5), BRICK); sphere(1.2, (0, 0, 1.0), BRICK, (1, .9, .8), 24)
+    cube((.9, .3, .6), (0, -1.05, 1.3), (1.0, .55, .15)); cyl(.45, .32, (0, -1.05, 1.6), (1.0, .55, .15), 20).rotation_euler = (R90, 0, 0)
+    cyl(.25, 1.6, (0, .4, 2.4), BRICK, 12); rod((.9, -1.3, 1.0), (1.6, -2.3, .2), .04, WOOD)
+    for i in range(3): sphere(.2, (-.7 + i * .35, -1.25, 1.05), (.80, .52, .22), (1.4, 1, .7), 12)
+
+def timber_house():
+    """A 1600s half-timbered London house, 3 floors, 6 m: jettied upper floors, black beams, a steep roof."""
+    cube((5, 5, 2.6), (0, 0, 1.3), CREAM); cube((5.6, 5.4, 2.4), (0, -.2, 3.8), CREAM); cube((6, 5.8, 2.2), (0, -.4, 6.1), CREAM)
+    for z, w, y in ((1.3, 5, 2.5), (3.8, 5.6, 2.9), (6.1, 6, 3.3)):
+        for i in range(6): cube((.14, .1, 2.2), (-w / 2 + .1 + i * (w - .2) / 5, -y - .05, z), BLACK)
+        cube((w, .1, .14), (0, -y - .05, z + 1.05), BLACK); rod((-w / 2 + .1, -y - .06, z - 1), (-w / 2 + 1.1, -y - .06, z + 1), .05, BLACK, 6)
+        for i in range(2): cube((.8, .06, .7), (-1.2 + i * 2.4, -y - .08, z + .2), GLASS)
+    bpy.ops.mesh.primitive_cone_add(radius1=4.4, radius2=0, depth=3.4, location=(0, -.4, 8.9), vertices=4, rotation=(0, 0, math.radians(45))); bpy.context.object.data.materials.append(mat((.30, .20, .14)))
+    cube((1.1, .1, 1.9), (0, -2.55, .95), WOOD2)
+
+
 PROPS = {'temple': temple, 'amphora': amphora, 'trireme': trireme, 'trojan_horse': trojan_horse, 'liberty': liberty,
          'terracotta': terracotta, 'radarange': radarange, 'bugle': bugle, 'stone_bridge': stone_bridge, 'hoplite_shield': hoplite_shield,
          'board_game': board_game, 'rivet_gun': rivet_gun, 'bomber': bomber, 'conveyor': conveyor, 'projector': projector,
          'film_reel': film_reel, 'steamboat': steamboat, 'mountain_pass': mountain_pass, 'legion_standard': legion_standard,
          'chariot': chariot, 'burial_pit': burial_pit, 'tent': tent, 'lantern': lantern, 'flag_pole': flag_pole,
-         'sailing_ship': sailing_ship, 'castle_tower': castle_tower, 'car_1920s': car_1920s, 'radio_mic': radio_mic, 'factory': factory}
+         'sailing_ship': sailing_ship, 'castle_tower': castle_tower, 'car_1920s': car_1920s, 'radio_mic': radio_mic, 'factory': factory,
+         'army_truck': army_truck, 'warship': warship, 'molasses_tank': molasses_tank, 'palace': palace, 'lattice_tower': lattice_tower,
+         'round_tower': round_tower, 'el_train': el_train, 'bread_oven': bread_oven, 'timber_house': timber_house}
 # ---------------------------------------------------------------------------------------------------------------
 names = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 names = [n for n in names if n in PROPS] or list(PROPS)

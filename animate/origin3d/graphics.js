@@ -125,7 +125,7 @@ export const INSERT = {
 function paperBg2(g, w, h, col = PAPER) { g.fillStyle = 'rgba(0,0,0,.4)'; g.fillRect(-w / 2 + 14, -h / 2 + 18, w, h); g.fillStyle = col; g.strokeStyle = INK; g.lineWidth = 8; g.fillRect(-w / 2, -h / 2, w, h); g.strokeRect(-w / 2, -h / 2, w, h); }
 
 // visual metaphors over the picture: meta.fx = [[when, 'money' | 'confetti' | 'stamp:TEXT' | 'bulb' | 'punch' | 'shake' | 'hearts' | 'sparkle'], …]
-export function overlayFx(g, W, H, kind, u, S = 1) {
+export function overlayFx(g, W, H, kind, u, S = 1, onCard = false) {
   const k = kind.split(':')[0], arg = kind.includes(':') ? kind.slice(kind.indexOf(':') + 1) : undefined;
   if (k === 'money' || k === 'confetti') { const n = k === 'money' ? 26 : 70; for (let i = 0; i < n; i++) { const x = ((i * 137.1) % W) + Math.sin(u * 3 + i) * 40 * S, y = -80 * S + ((u * (380 + (i % 5) * 90) * S + i * 53) % (H + 200 * S)), r = u * 4 + i;
       g.save(); g.translate(x, y); g.rotate(r); if (k === 'money') { g.fillStyle = '#6aa85a'; g.strokeStyle = INK; g.lineWidth = 4 * S; g.fillRect(-46 * S, -22 * S, 92 * S, 44 * S); g.strokeRect(-46 * S, -22 * S, 92 * S, 44 * S); label(g, '$', 0, 2 * S, 30 * S, '#2a5a2a'); }
@@ -146,7 +146,7 @@ export function overlayFx(g, W, H, kind, u, S = 1) {
     burst(230, 330, '#e8402e'); burst(170, 250, '#ffd23a'); font(g, Math.min(150, 900 / Math.max(3, s.length))); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 16; g.strokeStyle = INK; g.strokeText(s, 0, 8); g.fillStyle = '#fff'; g.fillText(s, 0, 8); g.restore(); return; }
   if (k === 'sticker') { // sticker:shock | laugh | fire | 100 | what | money — a bouncy round sticker in a corner
     const p = u < .18 ? eo(u / .18) * 1.15 : 1 + Math.sin((u - .18) * 7) * .04, a = u > 1.1 ? Math.max(0, 1 - (u - 1.1) / .25) : 1, kind = arg || 'shock';
-    g.save(); g.globalAlpha = a; g.translate(W * .76, H * .3); g.rotate(.18 + Math.sin(u * 5) * .06); g.scale(p * S, p * S); g.lineWidth = 10; g.strokeStyle = INK;
+    g.save(); g.globalAlpha = a; g.translate(W * (onCard ? .8 : .76), H * (onCard ? .8 : .3)); g.rotate(.18 + Math.sin(u * 5) * .06); g.scale(p * S * (onCard ? .7 : 1), p * S * (onCard ? .7 : 1)); g.lineWidth = 10; g.strokeStyle = INK;
     g.fillStyle = '#fff'; g.beginPath(); g.arc(0, 0, 128, 0, TAU); g.fill(); g.stroke();
     if (kind === 'fire') { g.fillStyle = '#e8402e'; g.beginPath(); g.moveTo(0, 95); g.bezierCurveTo(-95, 60, -60, -40, 0, -105); g.bezierCurveTo(60, -40, 95, 60, 0, 95); g.fill(); g.stroke(); g.fillStyle = '#ffd23a'; g.beginPath(); g.moveTo(0, 80); g.bezierCurveTo(-45, 50, -30, -10, 0, -40); g.bezierCurveTo(30, -10, 45, 50, 0, 80); g.fill(); }
     else if (kind === '100' || kind === 'what' || kind === 'money') { font(g, kind === '100' ? 110 : 120); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = kind === 'money' ? '#3a8a3a' : '#e8402e'; g.fillText(kind === '100' ? '100' : kind === 'money' ? '$' : '?!', 0, 6); if (kind === '100') { g.lineWidth = 12; g.strokeStyle = '#e8402e'; g.beginPath(); g.moveTo(-80, 62); g.lineTo(80, 56); g.moveTo(-70, 82); g.lineTo(70, 78); g.stroke(); } }

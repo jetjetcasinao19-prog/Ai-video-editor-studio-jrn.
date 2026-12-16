@@ -1,0 +1,526 @@
+{
+ "engine": "Kokoro am_puck:1, 2-sentence passes",
+ "text": "Napoleon wasn't short! Here's the truth. In 1821, his doctor measures him at five foot two. Tiny, right? Wrong! That's French inches, and French inches were longer! In American feet, he's about five foot seven. That's average for his time. Maybe even a little tall! So who made him short? The British! A cartoonist named James Gillray draws him as a tiny, angry little man throwing tantrums. They call him Little Boney! Napoleon is furious. He demands that Britain stop the cartoons. Britain says, no way! And standing next to his giant guards doesn't help. So next time someone jokes about it, tell them",
+ "words": [
+  {
+   "w": "Napoleon",
+   "start": 0.022,
+   "end": 0.428
+  },
+  {
+   "w": "wasn't",
+   "start": 0.428,
+   "end": 0.753
+  },
+  {
+   "w": "short!",
+   "start": 0.753,
+   "end": 1.078
+  },
+  {
+   "w": "Here's",
+   "start": 1.089,
+   "end": 1.36
+  },
+  {
+   "w": "the",
+   "start": 1.36,
+   "end": 1.529
+  },
+  {
+   "w": "truth.",
+   "start": 1.529,
+   "end": 1.778
+  },
+  {
+   "w": "In",
+   "start": 1.854,
+   "end": 2.1
+  },
+  {
+   "w": "1821,",
+   "start": 2.1,
+   "end": 2.528
+  },
+  {
+   "w": "his",
+   "start": 2.528,
+   "end": 2.834
+  },
+  {
+   "w": "doctor",
+   "start": 2.834,
+   "end": 3.323
+  },
+  {
+   "w": "measures",
+   "start": 3.323,
+   "end": 3.936
+  },
+  {
+   "w": "him",
+   "start": 3.936,
+   "end": 4.242
+  },
+  {
+   "w": "at",
+   "start": 4.242,
+   "end": 4.487
+  },
+  {
+   "w": "five",
+   "start": 4.487,
+   "end": 4.853
+  },
+  {
+   "w": "foot",
+   "start": 5.299,
+   "end": 5.667
+  },
+  {
+   "w": "two.",
+   "start": 5.667,
+   "end": 6.0
+  },
+  {
+   "w": "Tiny,",
+   "start": 6.0,
+   "end": 6.181
+  },
+  {
+   "w": "right?",
+   "start": 6.589,
+   "end": 6.6290000000000004
+  },
+  {
+   "w": "Wrong!",
+   "start": 6.667,
+   "end": 7.011
+  },
+  {
+   "w": "That's",
+   "start": 7.011,
+   "end": 7.264
+  },
+  {
+   "w": "French",
+   "start": 7.264,
+   "end": 7.518
+  },
+  {
+   "w": "inches,",
+   "start": 7.518,
+   "end": 7.803
+  },
+  {
+   "w": "and",
+   "start": 7.803,
+   "end": 7.962
+  },
+  {
+   "w": "French",
+   "start": 7.962,
+   "end": 8.216
+  },
+  {
+   "w": "inches",
+   "start": 8.216,
+   "end": 8.469
+  },
+  {
+   "w": "were",
+   "start": 8.469,
+   "end": 8.659
+  },
+  {
+   "w": "longer!",
+   "start": 8.659,
+   "end": 8.944
+  },
+  {
+   "w": "In",
+   "start": 9.104,
+   "end": 9.266
+  },
+  {
+   "w": "American",
+   "start": 9.266,
+   "end": 9.669
+  },
+  {
+   "w": "feet,",
+   "start": 9.669,
+   "end": 9.951
+  },
+  {
+   "w": "he's",
+   "start": 9.951,
+   "end": 10.193
+  },
+  {
+   "w": "about",
+   "start": 10.193,
+   "end": 10.476
+  },
+  {
+   "w": "five",
+   "start": 10.476,
+   "end": 10.718
+  },
+  {
+   "w": "foot",
+   "start": 10.718,
+   "end": 10.96
+  },
+  {
+   "w": "seven.",
+   "start": 10.96,
+   "end": 11.282
+  },
+  {
+   "w": "That's",
+   "start": 11.404,
+   "end": 11.692
+  },
+  {
+   "w": "average",
+   "start": 11.692,
+   "end": 12.016
+  },
+  {
+   "w": "for",
+   "start": 12.016,
+   "end": 12.196
+  },
+  {
+   "w": "his",
+   "start": 12.196,
+   "end": 12.376
+  },
+  {
+   "w": "time.",
+   "start": 12.376,
+   "end": 12.627
+  },
+  {
+   "w": "Maybe",
+   "start": 12.779,
+   "end": 13.046
+  },
+  {
+   "w": "even",
+   "start": 13.046,
+   "end": 13.273
+  },
+  {
+   "w": "a",
+   "start": 13.273,
+   "end": 13.387
+  },
+  {
+   "w": "little",
+   "start": 13.387,
+   "end": 13.691
+  },
+  {
+   "w": "tall!",
+   "start": 13.691,
+   "end": 13.957
+  },
+  {
+   "w": "So",
+   "start": 13.957,
+   "end": 14.073
+  },
+  {
+   "w": "who",
+   "start": 14.073,
+   "end": 14.218
+  },
+  {
+   "w": "made",
+   "start": 14.218,
+   "end": 14.391
+  },
+  {
+   "w": "him",
+   "start": 14.391,
+   "end": 14.537
+  },
+  {
+   "w": "short?",
+   "start": 14.8,
+   "end": 14.84
+  },
+  {
+   "w": "The",
+   "start": 14.881,
+   "end": 15.441
+  },
+  {
+   "w": "British!",
+   "start": 15.441,
+   "end": 16.559
+  },
+  {
+   "w": "A",
+   "start": 16.614,
+   "end": 16.718
+  },
+  {
+   "w": "cartoonist",
+   "start": 16.718,
+   "end": 17.129
+  },
+  {
+   "w": "named",
+   "start": 17.129,
+   "end": 17.369
+  },
+  {
+   "w": "James",
+   "start": 17.369,
+   "end": 17.609
+  },
+  {
+   "w": "Gillray",
+   "start": 17.609,
+   "end": 17.918
+  },
+  {
+   "w": "draws",
+   "start": 17.918,
+   "end": 18.158
+  },
+  {
+   "w": "him",
+   "start": 18.158,
+   "end": 18.329
+  },
+  {
+   "w": "as",
+   "start": 18.329,
+   "end": 18.467
+  },
+  {
+   "w": "a",
+   "start": 18.467,
+   "end": 18.569
+  },
+  {
+   "w": "tiny,",
+   "start": 18.569,
+   "end": 18.809
+  },
+  {
+   "w": "angry",
+   "start": 18.809,
+   "end": 19.049
+  },
+  {
+   "w": "little",
+   "start": 19.049,
+   "end": 19.323
+  },
+  {
+   "w": "man",
+   "start": 19.323,
+   "end": 19.494
+  },
+  {
+   "w": "throwing",
+   "start": 19.494,
+   "end": 19.838
+  },
+  {
+   "w": "tantrums.",
+   "start": 19.838,
+   "end": 20.214
+  },
+  {
+   "w": "They",
+   "start": 20.43,
+   "end": 20.723
+  },
+  {
+   "w": "call",
+   "start": 20.723,
+   "end": 21.017
+  },
+  {
+   "w": "him",
+   "start": 21.017,
+   "end": 21.26
+  },
+  {
+   "w": "Little",
+   "start": 21.26,
+   "end": 21.651
+  },
+  {
+   "w": "Boney!",
+   "start": 21.651,
+   "end": 22.041
+  },
+  {
+   "w": "Napoleon",
+   "start": 22.063,
+   "end": 22.281
+  },
+  {
+   "w": "is",
+   "start": 22.281,
+   "end": 22.368
+  },
+  {
+   "w": "furious.",
+   "start": 22.368,
+   "end": 22.586
+  },
+  {
+   "w": "He",
+   "start": 22.714,
+   "end": 22.866
+  },
+  {
+   "w": "demands",
+   "start": 22.866,
+   "end": 23.203
+  },
+  {
+   "w": "that",
+   "start": 23.203,
+   "end": 23.429
+  },
+  {
+   "w": "Britain",
+   "start": 23.429,
+   "end": 23.767
+  },
+  {
+   "w": "stop",
+   "start": 23.767,
+   "end": 23.992
+  },
+  {
+   "w": "the",
+   "start": 23.992,
+   "end": 24.18
+  },
+  {
+   "w": "cartoons.",
+   "start": 24.18,
+   "end": 24.592
+  },
+  {
+   "w": "Britain",
+   "start": 24.737,
+   "end": 25.11
+  },
+  {
+   "w": "says,",
+   "start": 25.11,
+   "end": 25.4
+  },
+  {
+   "w": "no",
+   "start": 25.4,
+   "end": 25.566
+  },
+  {
+   "w": "way!",
+   "start": 25.566,
+   "end": 25.814
+  },
+  {
+   "w": "And",
+   "start": 25.986,
+   "end": 26.158
+  },
+  {
+   "w": "standing",
+   "start": 26.158,
+   "end": 26.504
+  },
+  {
+   "w": "next",
+   "start": 26.504,
+   "end": 26.712
+  },
+  {
+   "w": "to",
+   "start": 26.712,
+   "end": 26.85
+  },
+  {
+   "w": "his",
+   "start": 26.85,
+   "end": 27.023
+  },
+  {
+   "w": "giant",
+   "start": 27.023,
+   "end": 27.266
+  },
+  {
+   "w": "guards",
+   "start": 27.266,
+   "end": 27.542
+  },
+  {
+   "w": "doesn't",
+   "start": 27.542,
+   "end": 27.854
+  },
+  {
+   "w": "help.",
+   "start": 27.854,
+   "end": 28.097
+  },
+  {
+   "w": "So",
+   "start": 28.174,
+   "end": 28.343
+  },
+  {
+   "w": "next",
+   "start": 28.343,
+   "end": 28.597
+  },
+  {
+   "w": "time",
+   "start": 28.597,
+   "end": 28.85
+  },
+  {
+   "w": "someone",
+   "start": 28.85,
+   "end": 29.231
+  },
+  {
+   "w": "jokes",
+   "start": 29.231,
+   "end": 29.527
+  },
+  {
+   "w": "about",
+   "start": 29.527,
+   "end": 29.822
+  },
+  {
+   "w": "it,",
+   "start": 29.822,
+   "end": 30.033
+  },
+  {
+   "w": "tell",
+   "start": 30.174,
+   "end": 30.428
+  },
+  {
+   "w": "them",
+   "start": 30.428,
+   "end": 30.681
+  }
+ ]
+}
