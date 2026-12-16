@@ -10,7 +10,7 @@
 import { LIB } from '../../origin3d/library.js';
 import { card, versus, HK, INK, RED, GOLD } from '../history-kit.js';
 export const meta = {
-  title: 'Australia Lost a War to Emus', slug: 'emu-war-o3d', voice: 'voice.mp3', duration: 33.16,
+  title: 'Australia Lost a War to Emus', slug: 'emu-war-o3d', voice: 'voice.mp3', duration: 33.2,
   pace: 1.25, pulse: .025, punch: .1, camSpeed: 1.6,
   hot: /1932|australia|war|emus|lost|veterans|wheat|20,000|crops|machine|meredith|10,000|ran|jammed|truck|faster|tanks|emu/i,
   hook: 'AUSTRALIA LOST A WAR', hookB: 'TO EMUS',

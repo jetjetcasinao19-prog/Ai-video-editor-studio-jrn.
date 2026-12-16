@@ -9,7 +9,7 @@
 import { LIB } from '../../origin3d/library.js';
 import { card, versus, HK, INK, RED, GOLD } from '../history-kit.js';
 export const meta = {
-  title: "Boston's Deadly Molasses Wave", slug: 'molasses-flood-o3d', voice: 'voice.mp3', duration: 34.34,
+  title: "Boston's Deadly Molasses Wave", slug: 'molasses-flood-o3d', voice: 'voice.mp3', duration: 34.4,
   pace: 1.25, pulse: .025, punch: .1, camSpeed: 1.6,
   hot: /1919|wave|molasses|boston|tank|2\.3|million|gallons|rumble|burst|25|35|miles|faster|train|buildings|21|harbor|brown|leaked|painted|hide/i,
   hook: 'A WAVE OF MOLASSES', hookB: 'HIT BOSTON',

@@ -8,7 +8,7 @@
 import { LIB } from '../../origin3d/library.js';
 import { card, versus, HK, INK, RED, GOLD } from '../history-kit.js';
 export const meta = {
-  title: "The Hundred Years' War Lasted 116 Years", slug: 'hundred-years-war-o3d', voice: 'voice.mp3', duration: 31.01,
+  title: "The Hundred Years' War Lasted 116 Years", slug: 'hundred-years-war-o3d', voice: 'voice.mp3', duration: 31.18,
   pace: 1.25, pulse: .025, punch: .1, camSpeed: 1.6,
   hot: /hundred|years|war|116|1337|edward|england|rightful|king|france|disagreed|fought|five|generations|breaks|treaty|wedding|longbow|agincourt|joan|arc|1453|castillon|calais|name|historians|1800s|rounded/i,
   hook: 'THE HUNDRED YEARS’ WAR', hookB: 'LASTED 116 YEARS',

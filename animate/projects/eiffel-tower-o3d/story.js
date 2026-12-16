@@ -10,7 +10,7 @@
 import { LIB } from '../../origin3d/library.js';
 import { card, versus, HK, INK, RED, GOLD } from '../history-kit.js';
 export const meta = {
-  title: 'The Eiffel Tower Was Supposed to Be Torn Down', slug: 'eiffel-tower-o3d', voice: 'voice.mp3', duration: 32.71,
+  title: 'The Eiffel Tower Was Supposed to Be Torn Down', slug: 'eiffel-tower-o3d', voice: 'voice.mp3', duration: 32.76,
   pace: 1.25, pulse: .025, punch: .1, camSpeed: 1.6,
   hot: /eiffel|tower|torn|1889|fair|paris|20-year|permit|apart|monstrous|useless|lab|weather|wind|radio|1898|army|1910|70|nobody/i,
   hook: 'THE EIFFEL TOWER?', hookB: 'IT WAS MEANT TO GO',

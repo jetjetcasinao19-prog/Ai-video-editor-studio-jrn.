@@ -9,7 +9,7 @@
 import { LIB } from '../../origin3d/library.js';
 import { card, versus, HK, INK, RED, GOLD } from '../history-kit.js';
 export const meta = {
-  title: 'Vikings Never Wore Horned Helmets', slug: 'viking-helmets-o3d', voice: 'voice.mp3', duration: 31.08,
+  title: 'Vikings Never Wore Horned Helmets', slug: 'viking-helmets-o3d', voice: 'voice.mp3', duration: 31.25,
   pace: 1.25, pulse: .025, punch: .1, camSpeed: 1.6,
   hot: /vikings?|never|horned|helmets?|archaeologists|one|plain|iron|horns|terrible|grab|opera|1876|wagner|ring|doepler|wings|stage|painters|ads|twenty|fans/i,
   hook: 'VIKINGS HAD NO HORNS', hookB: 'BLAME AN OPERA',

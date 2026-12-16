@@ -9,7 +9,7 @@
 import { LIB } from '../../origin3d/library.js';
 import { card, versus, HK, INK, RED, GOLD } from '../history-kit.js';
 export const meta = {
-  title: 'The Great Fire of London Started in a Bakery', slug: 'great-fire-o3d', voice: 'voice.mp3', duration: 30.99,
+  title: 'The Great Fire of London Started in a Bakery', slug: 'great-fire-o3d', voice: 'voice.mp3', duration: 31.16,
   pace: 1.25, pulse: .025, punch: .1, camSpeed: 1.6,
   hot: /great|fire|london|bakery|1666|farriner|baker|king|oven|smoke|roof|wooden|dry|wind|flames|lord|mayor|nothing|four|days|gone|100,000|homes|1986|apologized|320/i,
   hook: 'LONDON BURNED', hookB: 'BECAUSE OF A BAKERY',

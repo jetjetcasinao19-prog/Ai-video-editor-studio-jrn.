@@ -8,7 +8,7 @@
 import { LIB } from '../../origin3d/library.js';
 import { card, versus, HK, INK, RED, GOLD } from '../history-kit.js';
 export const meta = {
-  title: "Napoleon Wasn't Short", slug: 'napoleon-o3d', voice: 'voice.mp3', duration: 30.56,
+  title: "Napoleon Wasn't Short", slug: 'napoleon-o3d', voice: 'voice.mp3', duration: 30.75,
   pace: 1.25, pulse: .025, punch: .1, camSpeed: 1.6,
   hot: /napoleon|short|1821|doctor|five|two|french|inch|english|six|seven|average|tall|britain|gillray|tiny|tantrums|little|boney|furious|cartoons|guards/i,
   hook: 'NAPOLEON WASN’T SHORT', hookB: 'THE MYTH OF LITTLE BONEY',

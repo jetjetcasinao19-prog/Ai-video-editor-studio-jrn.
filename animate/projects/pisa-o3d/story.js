@@ -10,7 +10,7 @@
 import { LIB } from '../../origin3d/library.js';
 import { card, versus, HK, INK, RED, GOLD } from '../history-kit.js';
 export const meta = {
-  title: 'The Leaning Tower Leaned Before It Was Finished', slug: 'pisa-o3d', voice: 'voice.mp3', duration: 32.27,
+  title: 'The Leaning Tower Leaned Before It Was Finished', slug: 'pisa-o3d', voice: 'voice.mp3', duration: 32.43,
   pace: 1.25, pulse: .025, punch: .1, camSpeed: 1.6,
   hot: /leaning|tower|pisa|finished|1173|soft|clay|sand|shells|1178|three|floors|sink|war|100|pause|saved|settle|taller|tilt|curved|banana|199|1990|close|engineers|soil/i,
   hook: 'PISA LEANED EARLY', hookB: 'BEFORE IT WAS FINISHED',

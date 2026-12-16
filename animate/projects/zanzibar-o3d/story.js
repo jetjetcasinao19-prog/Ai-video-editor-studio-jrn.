@@ -8,7 +8,7 @@
 import { LIB } from '../../origin3d/library.js';
 import { card, versus, HK, INK, RED, GOLD } from '../history-kit.js';
 export const meta = {
-  title: 'The War That Lasted 38 Minutes', slug: 'zanzibar-o3d', voice: 'voice.mp3', duration: 30.98,
+  title: 'The War That Lasted 38 Minutes', slug: 'zanzibar-o3d', voice: 'voice.mp3', duration: 31.16,
   pace: 1.25, pulse: .025, punch: .1, camSpeed: 1.6,
   hot: /shortest|war|38|minutes|1896|sultan|zanzibar|khalid|throne|britain|ultimatum|9|refused|3,000|yacht|warships|fire|burned|sank|flag|german|consulate|morning/i,
   hook: 'THE SHORTEST WAR EVER', hookB: '38 MINUTES',

@@ -10,7 +10,7 @@
 import { LIB } from '../../origin3d/library.js';
 import { card, versus, HK, INK, RED, GOLD } from '../history-kit.js';
 export const meta = {
-  title: "The City That Couldn't Stop Dancing", slug: 'dancing-plague-o3d', voice: 'voice.mp3', duration: 32.24,
+  title: "The City That Couldn't Stop Dancing", slug: 'dancing-plague-o3d', voice: 'voice.mp3', duration: 32.28,
   pace: 1.25, pulse: .025, punch: .1, camSpeed: 1.6,
   hot: /1518|city|dancing|dance|strasbourg|troffea|music|smile|days|dozens|400|cure|stage|musicians|worse|collapsed|shrine|stopped|nobody|famine|disease/i,
   hook: 'A CITY COULDN’T STOP', hookB: 'DANCING',
