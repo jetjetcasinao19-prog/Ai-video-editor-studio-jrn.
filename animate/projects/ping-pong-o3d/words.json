@@ -1,0 +1,576 @@
+{
+ "engine": "Kokoro michael+puck, 2-sentence passes",
+ "text": "The first ping pong ball was a champagne cork. You see, in the 1880s, rich Victorians in England were crazy about lawn tennis. But they wanted to play it indoors. So after dinner, they moved the game onto the dining table. A row of books became the net, and cigar box lids became paddles. And the ball? A cork from the champagne they just drank. But here's the twist. In 1891, a games maker, Jaques of London, sold it in a box called Gossima. It flopped. So they renamed it after the sound the ball made. Ping. Pong. That name took off. Today, table tennis is an Olympic sport. And it all started with",
+ "words": [
+  {
+   "w": "The",
+   "start": 0.027,
+   "end": 0.231
+  },
+  {
+   "w": "first",
+   "start": 0.231,
+   "end": 0.516
+  },
+  {
+   "w": "ping",
+   "start": 0.516,
+   "end": 0.761
+  },
+  {
+   "w": "pong",
+   "start": 0.761,
+   "end": 1.005
+  },
+  {
+   "w": "ball",
+   "start": 1.005,
+   "end": 1.25
+  },
+  {
+   "w": "was",
+   "start": 1.25,
+   "end": 1.454
+  },
+  {
+   "w": "a",
+   "start": 1.454,
+   "end": 1.575
+  },
+  {
+   "w": "champagne",
+   "start": 1.575,
+   "end": 2.024
+  },
+  {
+   "w": "cork.",
+   "start": 2.4,
+   "end": 2.491
+  },
+  {
+   "w": "You",
+   "start": 2.555,
+   "end": 2.817
+  },
+  {
+   "w": "see,",
+   "start": 3.155,
+   "end": 3.47
+  },
+  {
+   "w": "in",
+   "start": 3.47,
+   "end": 3.68
+  },
+  {
+   "w": "the",
+   "start": 3.68,
+   "end": 3.942
+  },
+  {
+   "w": "1880s,",
+   "start": 3.942,
+   "end": 4.363
+  },
+  {
+   "w": "rich",
+   "start": 4.363,
+   "end": 4.677
+  },
+  {
+   "w": "Victorians",
+   "start": 5.336,
+   "end": 5.966
+  },
+  {
+   "w": "in",
+   "start": 5.966,
+   "end": 6.176
+  },
+  {
+   "w": "England",
+   "start": 6.176,
+   "end": 6.649
+  },
+  {
+   "w": "were",
+   "start": 6.649,
+   "end": 6.965
+  },
+  {
+   "w": "crazy",
+   "start": 6.965,
+   "end": 7.332
+  },
+  {
+   "w": "about",
+   "start": 7.727,
+   "end": 7.918
+  },
+  {
+   "w": "lawn",
+   "start": 7.918,
+   "end": 8.046
+  },
+  {
+   "w": "tennis.",
+   "start": 8.046,
+   "end": 8.519
+  },
+  {
+   "w": "But",
+   "start": 7.98,
+   "end": 8.151
+  },
+  {
+   "w": "they",
+   "start": 8.151,
+   "end": 8.356
+  },
+  {
+   "w": "wanted",
+   "start": 8.356,
+   "end": 8.631
+  },
+  {
+   "w": "to",
+   "start": 8.631,
+   "end": 8.768
+  },
+  {
+   "w": "play",
+   "start": 8.768,
+   "end": 8.974
+  },
+  {
+   "w": "it",
+   "start": 8.974,
+   "end": 9.11
+  },
+  {
+   "w": "indoors.",
+   "start": 9.11,
+   "end": 9.453
+  },
+  {
+   "w": "So",
+   "start": 9.58,
+   "end": 9.724
+  },
+  {
+   "w": "after",
+   "start": 9.724,
+   "end": 9.975
+  },
+  {
+   "w": "dinner,",
+   "start": 9.975,
+   "end": 10.297
+  },
+  {
+   "w": "they",
+   "start": 10.297,
+   "end": 10.512
+  },
+  {
+   "w": "moved",
+   "start": 10.512,
+   "end": 10.763
+  },
+  {
+   "w": "the",
+   "start": 10.763,
+   "end": 10.943
+  },
+  {
+   "w": "game",
+   "start": 10.943,
+   "end": 11.157
+  },
+  {
+   "w": "onto",
+   "start": 11.157,
+   "end": 11.373
+  },
+  {
+   "w": "the",
+   "start": 11.373,
+   "end": 11.552
+  },
+  {
+   "w": "dining",
+   "start": 11.552,
+   "end": 11.839
+  },
+  {
+   "w": "table.",
+   "start": 11.839,
+   "end": 12.125
+  },
+  {
+   "w": "A",
+   "start": 12.259,
+   "end": 12.382
+  },
+  {
+   "w": "row",
+   "start": 12.382,
+   "end": 12.585
+  },
+  {
+   "w": "of",
+   "start": 12.585,
+   "end": 12.748
+  },
+  {
+   "w": "books",
+   "start": 12.748,
+   "end": 13.034
+  },
+  {
+   "w": "became",
+   "start": 13.034,
+   "end": 13.359
+  },
+  {
+   "w": "the",
+   "start": 13.359,
+   "end": 13.563
+  },
+  {
+   "w": "net,",
+   "start": 13.563,
+   "end": 13.807
+  },
+  {
+   "w": "and",
+   "start": 13.807,
+   "end": 14.011
+  },
+  {
+   "w": "cigar",
+   "start": 14.011,
+   "end": 14.296
+  },
+  {
+   "w": "box",
+   "start": 14.296,
+   "end": 14.5
+  },
+  {
+   "w": "lids",
+   "start": 14.5,
+   "end": 14.745
+  },
+  {
+   "w": "became",
+   "start": 14.745,
+   "end": 15.07
+  },
+  {
+   "w": "paddles.",
+   "start": 15.07,
+   "end": 15.477
+  },
+  {
+   "w": "And",
+   "start": 15.614,
+   "end": 15.75
+  },
+  {
+   "w": "the",
+   "start": 15.75,
+   "end": 15.886
+  },
+  {
+   "w": "ball?",
+   "start": 15.886,
+   "end": 16.077
+  },
+  {
+   "w": "A",
+   "start": 16.201,
+   "end": 16.291
+  },
+  {
+   "w": "cork",
+   "start": 16.291,
+   "end": 16.471
+  },
+  {
+   "w": "from",
+   "start": 16.471,
+   "end": 16.65
+  },
+  {
+   "w": "the",
+   "start": 16.65,
+   "end": 16.8
+  },
+  {
+   "w": "champagne",
+   "start": 16.8,
+   "end": 17.13
+  },
+  {
+   "w": "they",
+   "start": 17.13,
+   "end": 17.309
+  },
+  {
+   "w": "just",
+   "start": 17.309,
+   "end": 17.489
+  },
+  {
+   "w": "drank.",
+   "start": 17.489,
+   "end": 17.728
+  },
+  {
+   "w": "But",
+   "start": 17.901,
+   "end": 18.06
+  },
+  {
+   "w": "here's",
+   "start": 18.06,
+   "end": 18.315
+  },
+  {
+   "w": "the",
+   "start": 18.315,
+   "end": 18.474
+  },
+  {
+   "w": "twist.",
+   "start": 18.474,
+   "end": 18.728
+  },
+  {
+   "w": "In",
+   "start": 18.901,
+   "end": 19.128
+  },
+  {
+   "w": "1891,",
+   "start": 19.128,
+   "end": 19.525
+  },
+  {
+   "w": "a",
+   "start": 19.525,
+   "end": 19.696
+  },
+  {
+   "w": "games",
+   "start": 19.696,
+   "end": 20.094
+  },
+  {
+   "w": "maker,",
+   "start": 20.094,
+   "end": 20.547
+  },
+  {
+   "w": "Jaques",
+   "start": 20.692,
+   "end": 21.146
+  },
+  {
+   "w": "of",
+   "start": 21.146,
+   "end": 21.374
+  },
+  {
+   "w": "London,",
+   "start": 21.646,
+   "end": 22.157
+  },
+  {
+   "w": "sold",
+   "start": 22.157,
+   "end": 22.498
+  },
+  {
+   "w": "it",
+   "start": 22.498,
+   "end": 22.725
+  },
+  {
+   "w": "in",
+   "start": 22.725,
+   "end": 22.953
+  },
+  {
+   "w": "a",
+   "start": 22.953,
+   "end": 23.123
+  },
+  {
+   "w": "box",
+   "start": 23.123,
+   "end": 23.406
+  },
+  {
+   "w": "called",
+   "start": 23.406,
+   "end": 23.861
+  },
+  {
+   "w": "Gossima.",
+   "start": 23.861,
+   "end": 24.264
+  },
+  {
+   "w": "It",
+   "start": 24.319,
+   "end": 24.446
+  },
+  {
+   "w": "flopped.",
+   "start": 24.855,
+   "end": 24.955
+  },
+  {
+   "w": "So",
+   "start": 25.019,
+   "end": 25.141
+  },
+  {
+   "w": "they",
+   "start": 25.141,
+   "end": 25.324
+  },
+  {
+   "w": "renamed",
+   "start": 25.324,
+   "end": 25.598
+  },
+  {
+   "w": "it",
+   "start": 25.598,
+   "end": 25.72
+  },
+  {
+   "w": "after",
+   "start": 25.72,
+   "end": 25.933
+  },
+  {
+   "w": "the",
+   "start": 25.933,
+   "end": 26.085
+  },
+  {
+   "w": "sound",
+   "start": 26.085,
+   "end": 26.298
+  },
+  {
+   "w": "the",
+   "start": 26.298,
+   "end": 26.451
+  },
+  {
+   "w": "ball",
+   "start": 26.451,
+   "end": 26.634
+  },
+  {
+   "w": "made.",
+   "start": 26.634,
+   "end": 26.846
+  },
+  {
+   "w": "Ping.",
+   "start": 26.983,
+   "end": 27.255
+  },
+  {
+   "w": "Pong.",
+   "start": 27.397,
+   "end": 27.615
+  },
+  {
+   "w": "That",
+   "start": 27.615,
+   "end": 27.811
+  },
+  {
+   "w": "name",
+   "start": 27.811,
+   "end": 28.006
+  },
+  {
+   "w": "took",
+   "start": 28.006,
+   "end": 28.202
+  },
+  {
+   "w": "off.",
+   "start": 28.202,
+   "end": 28.397
+  },
+  {
+   "w": "Today,",
+   "start": 28.599,
+   "end": 28.925
+  },
+  {
+   "w": "table",
+   "start": 28.925,
+   "end": 29.21
+  },
+  {
+   "w": "tennis",
+   "start": 29.21,
+   "end": 29.536
+  },
+  {
+   "w": "is",
+   "start": 29.536,
+   "end": 29.699
+  },
+  {
+   "w": "an",
+   "start": 29.699,
+   "end": 29.862
+  },
+  {
+   "w": "Olympic",
+   "start": 29.862,
+   "end": 30.228
+  },
+  {
+   "w": "sport.",
+   "start": 30.228,
+   "end": 30.554
+  },
+  {
+   "w": "And",
+   "start": 30.681,
+   "end": 30.834
+  },
+  {
+   "w": "it",
+   "start": 30.834,
+   "end": 30.955
+  },
+  {
+   "w": "all",
+   "start": 30.955,
+   "end": 31.107
+  },
+  {
+   "w": "started",
+   "start": 31.107,
+   "end": 31.381
+  },
+  {
+   "w": "with",
+   "start": 31.381,
+   "end": 31.563
+  }
+ ]
+}

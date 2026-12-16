@@ -1,0 +1,581 @@
+{
+ "engine": "Kokoro michael+puck, 2-sentence passes",
+ "text": "Snowboarding was actually a Christmas emergency. You see, on Christmas Day 1965, in Muskegon, Michigan, Sherman Poppen had a problem. His two daughters were bouncing off the walls. His pregnant wife needed a break. So he took the kids outside. But the sled kept getting stuck. So in his garage, he fastened two skis together and tied a rope to the front. The girls stood on it and surfed down the hill. His wife named it the Snurfer. Snow plus surfer. Within a year it was in toy stores, and over a million were sold. But Snurfer was trademarked, so later riders gave their boards a new name. Snowboards. And that Olympic sport started with",
+ "words": [
+  {
+   "w": "Snowboarding",
+   "start": 0.045,
+   "end": 0.659
+  },
+  {
+   "w": "was",
+   "start": 0.659,
+   "end": 0.877
+  },
+  {
+   "w": "actually",
+   "start": 0.877,
+   "end": 1.315
+  },
+  {
+   "w": "a",
+   "start": 1.315,
+   "end": 1.447
+  },
+  {
+   "w": "Christmas",
+   "start": 1.447,
+   "end": 1.929
+  },
+  {
+   "w": "emergency.",
+   "start": 1.929,
+   "end": 2.455
+  },
+  {
+   "w": "You",
+   "start": 2.627,
+   "end": 2.898
+  },
+  {
+   "w": "see,",
+   "start": 2.898,
+   "end": 3.224
+  },
+  {
+   "w": "on",
+   "start": 3.224,
+   "end": 3.44
+  },
+  {
+   "w": "Christmas",
+   "start": 3.44,
+   "end": 4.035
+  },
+  {
+   "w": "Day",
+   "start": 4.035,
+   "end": 4.306
+  },
+  {
+   "w": "1965,",
+   "start": 4.306,
+   "end": 4.686
+  },
+  {
+   "w": "in",
+   "start": 4.686,
+   "end": 4.903
+  },
+  {
+   "w": "Muskegon,",
+   "start": 4.903,
+   "end": 5.499
+  },
+  {
+   "w": "Michigan,",
+   "start": 5.499,
+   "end": 6.095
+  },
+  {
+   "w": "Sherman",
+   "start": 6.095,
+   "end": 6.583
+  },
+  {
+   "w": "Poppen",
+   "start": 6.809,
+   "end": 7.243
+  },
+  {
+   "w": "had",
+   "start": 7.243,
+   "end": 7.514
+  },
+  {
+   "w": "a",
+   "start": 7.514,
+   "end": 7.676
+  },
+  {
+   "w": "problem.",
+   "start": 7.676,
+   "end": 8.217
+  },
+  {
+   "w": "His",
+   "start": 8.383,
+   "end": 8.564
+  },
+  {
+   "w": "two",
+   "start": 8.564,
+   "end": 8.745
+  },
+  {
+   "w": "daughters",
+   "start": 8.745,
+   "end": 9.144
+  },
+  {
+   "w": "were",
+   "start": 9.144,
+   "end": 9.36
+  },
+  {
+   "w": "bouncing",
+   "start": 9.36,
+   "end": 9.723
+  },
+  {
+   "w": "off",
+   "start": 9.723,
+   "end": 9.904
+  },
+  {
+   "w": "the",
+   "start": 9.904,
+   "end": 10.085
+  },
+  {
+   "w": "walls.",
+   "start": 10.085,
+   "end": 10.374
+  },
+  {
+   "w": "His",
+   "start": 10.71,
+   "end": 10.875
+  },
+  {
+   "w": "pregnant",
+   "start": 10.875,
+   "end": 11.205
+  },
+  {
+   "w": "wife",
+   "start": 11.205,
+   "end": 11.403
+  },
+  {
+   "w": "needed",
+   "start": 11.403,
+   "end": 11.666
+  },
+  {
+   "w": "a",
+   "start": 11.666,
+   "end": 11.765
+  },
+  {
+   "w": "break.",
+   "start": 11.765,
+   "end": 12.028
+  },
+  {
+   "w": "So",
+   "start": 12.175,
+   "end": 12.307
+  },
+  {
+   "w": "he",
+   "start": 12.307,
+   "end": 12.439
+  },
+  {
+   "w": "took",
+   "start": 12.557,
+   "end": 12.755
+  },
+  {
+   "w": "the",
+   "start": 12.755,
+   "end": 12.92
+  },
+  {
+   "w": "kids",
+   "start": 12.92,
+   "end": 13.118
+  },
+  {
+   "w": "outside.",
+   "start": 13.118,
+   "end": 13.447
+  },
+  {
+   "w": "But",
+   "start": 13.53,
+   "end": 13.691
+  },
+  {
+   "w": "the",
+   "start": 13.691,
+   "end": 13.852
+  },
+  {
+   "w": "sled",
+   "start": 13.852,
+   "end": 14.045
+  },
+  {
+   "w": "kept",
+   "start": 14.045,
+   "end": 14.237
+  },
+  {
+   "w": "getting",
+   "start": 14.237,
+   "end": 14.527
+  },
+  {
+   "w": "stuck.",
+   "start": 14.527,
+   "end": 14.785
+  },
+  {
+   "w": "So",
+   "start": 15.014,
+   "end": 15.163
+  },
+  {
+   "w": "in",
+   "start": 15.163,
+   "end": 15.313
+  },
+  {
+   "w": "his",
+   "start": 15.313,
+   "end": 15.5
+  },
+  {
+   "w": "garage,",
+   "start": 15.5,
+   "end": 15.836
+  },
+  {
+   "w": "he",
+   "start": 15.836,
+   "end": 15.986
+  },
+  {
+   "w": "fastened",
+   "start": 15.986,
+   "end": 16.361
+  },
+  {
+   "w": "two",
+   "start": 16.361,
+   "end": 16.548
+  },
+  {
+   "w": "skis",
+   "start": 16.548,
+   "end": 16.773
+  },
+  {
+   "w": "together",
+   "start": 16.773,
+   "end": 17.146
+  },
+  {
+   "w": "and",
+   "start": 17.146,
+   "end": 17.334
+  },
+  {
+   "w": "tied",
+   "start": 17.334,
+   "end": 17.558
+  },
+  {
+   "w": "a",
+   "start": 17.558,
+   "end": 17.671
+  },
+  {
+   "w": "rope",
+   "start": 17.671,
+   "end": 17.895
+  },
+  {
+   "w": "to",
+   "start": 17.895,
+   "end": 18.045
+  },
+  {
+   "w": "the",
+   "start": 18.232,
+   "end": 18.419
+  },
+  {
+   "w": "front.",
+   "start": 18.419,
+   "end": 18.718
+  },
+  {
+   "w": "The",
+   "start": 18.823,
+   "end": 18.97
+  },
+  {
+   "w": "girls",
+   "start": 18.97,
+   "end": 19.176
+  },
+  {
+   "w": "stood",
+   "start": 19.176,
+   "end": 19.383
+  },
+  {
+   "w": "on",
+   "start": 19.383,
+   "end": 19.5
+  },
+  {
+   "w": "it",
+   "start": 19.5,
+   "end": 19.618
+  },
+  {
+   "w": "and",
+   "start": 19.618,
+   "end": 19.765
+  },
+  {
+   "w": "surfed",
+   "start": 19.765,
+   "end": 20.001
+  },
+  {
+   "w": "down",
+   "start": 20.114,
+   "end": 20.29
+  },
+  {
+   "w": "the",
+   "start": 20.29,
+   "end": 20.437
+  },
+  {
+   "w": "hill.",
+   "start": 20.437,
+   "end": 20.644
+  },
+  {
+   "w": "His",
+   "start": 20.785,
+   "end": 20.961
+  },
+  {
+   "w": "wife",
+   "start": 20.961,
+   "end": 21.171
+  },
+  {
+   "w": "named",
+   "start": 21.171,
+   "end": 21.417
+  },
+  {
+   "w": "it",
+   "start": 21.417,
+   "end": 21.558
+  },
+  {
+   "w": "the",
+   "start": 21.558,
+   "end": 21.734
+  },
+  {
+   "w": "Snurfer.",
+   "start": 21.734,
+   "end": 22.085
+  },
+  {
+   "w": "Snow",
+   "start": 22.212,
+   "end": 22.487
+  },
+  {
+   "w": "plus",
+   "start": 22.487,
+   "end": 22.763
+  },
+  {
+   "w": "surfer.",
+   "start": 22.763,
+   "end": 23.175
+  },
+  {
+   "w": "Within",
+   "start": 23.306,
+   "end": 23.597
+  },
+  {
+   "w": "a",
+   "start": 23.597,
+   "end": 23.706
+  },
+  {
+   "w": "year",
+   "start": 23.706,
+   "end": 23.925
+  },
+  {
+   "w": "it",
+   "start": 23.925,
+   "end": 24.07
+  },
+  {
+   "w": "was",
+   "start": 24.07,
+   "end": 24.252
+  },
+  {
+   "w": "in",
+   "start": 24.252,
+   "end": 24.397
+  },
+  {
+   "w": "toy",
+   "start": 24.397,
+   "end": 24.579
+  },
+  {
+   "w": "stores,",
+   "start": 24.579,
+   "end": 24.906
+  },
+  {
+   "w": "and",
+   "start": 24.906,
+   "end": 25.088
+  },
+  {
+   "w": "over",
+   "start": 25.088,
+   "end": 25.306
+  },
+  {
+   "w": "a",
+   "start": 25.306,
+   "end": 25.415
+  },
+  {
+   "w": "million",
+   "start": 25.415,
+   "end": 25.743
+  },
+  {
+   "w": "were",
+   "start": 25.743,
+   "end": 25.961
+  },
+  {
+   "w": "sold.",
+   "start": 26.279,
+   "end": 26.364
+  },
+  {
+   "w": "But",
+   "start": 26.425,
+   "end": 26.617
+  },
+  {
+   "w": "Snurfer",
+   "start": 26.617,
+   "end": 26.963
+  },
+  {
+   "w": "was",
+   "start": 26.963,
+   "end": 27.155
+  },
+  {
+   "w": "trademarked,",
+   "start": 27.879,
+   "end": 28.417
+  },
+  {
+   "w": "so",
+   "start": 28.417,
+   "end": 28.571
+  },
+  {
+   "w": "later",
+   "start": 28.571,
+   "end": 28.84
+  },
+  {
+   "w": "riders",
+   "start": 28.84,
+   "end": 29.147
+  },
+  {
+   "w": "gave",
+   "start": 29.147,
+   "end": 29.378
+  },
+  {
+   "w": "their",
+   "start": 29.378,
+   "end": 29.647
+  },
+  {
+   "w": "boards",
+   "start": 29.647,
+   "end": 29.955
+  },
+  {
+   "w": "a",
+   "start": 29.955,
+   "end": 30.07
+  },
+  {
+   "w": "new",
+   "start": 30.07,
+   "end": 30.11
+  },
+  {
+   "w": "name.",
+   "start": 30.1,
+   "end": 30.14
+  },
+  {
+   "w": "Snowboards.",
+   "start": 30.169,
+   "end": 30.696
+  },
+  {
+   "w": "And",
+   "start": 30.696,
+   "end": 30.856
+  },
+  {
+   "w": "that",
+   "start": 30.856,
+   "end": 31.049
+  },
+  {
+   "w": "Olympic",
+   "start": 31.049,
+   "end": 31.337
+  },
+  {
+   "w": "sport",
+   "start": 31.337,
+   "end": 31.561
+  },
+  {
+   "w": "started",
+   "start": 31.561,
+   "end": 31.85
+  },
+  {
+   "w": "with",
+   "start": 31.85,
+   "end": 32.042
+  }
+ ]
+}

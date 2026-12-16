@@ -1,0 +1,611 @@
+{
+ "engine": "Kokoro michael+puck, 2-sentence passes",
+ "text": "Volleyball only exists because basketball was too rough. You see, in 1895 a gym teacher named William Morgan ran the YMCA in Holyoke, Massachusetts. His members were older businessmen. And basketball, invented just a few years earlier, was knocking them around. Too much bumping and running. So Morgan mixed basketball, baseball, tennis and handball into something gentler. He hung a tennis net just above their heads and had them hit a ball over it. But which ball? A basketball was too heavy. The rubber bladder inside was too light. So he asked Spalding to make a new one. He called his game Mintonette. Then in 1896, a professor watched and said it looked like volleying. The name stuck. And that's why",
+ "words": [
+  {
+   "w": "Volleyball",
+   "start": 0.036,
+   "end": 0.515
+  },
+  {
+   "w": "only",
+   "start": 0.515,
+   "end": 0.754
+  },
+  {
+   "w": "exists",
+   "start": 0.754,
+   "end": 1.073
+  },
+  {
+   "w": "because",
+   "start": 1.073,
+   "end": 1.432
+  },
+  {
+   "w": "basketball",
+   "start": 1.432,
+   "end": 1.91
+  },
+  {
+   "w": "was",
+   "start": 1.91,
+   "end": 2.109
+  },
+  {
+   "w": "too",
+   "start": 2.109,
+   "end": 2.308
+  },
+  {
+   "w": "rough.",
+   "start": 2.308,
+   "end": 2.627
+  },
+  {
+   "w": "You",
+   "start": 2.891,
+   "end": 3.148
+  },
+  {
+   "w": "see,",
+   "start": 3.482,
+   "end": 3.791
+  },
+  {
+   "w": "in",
+   "start": 3.791,
+   "end": 3.997
+  },
+  {
+   "w": "1895",
+   "start": 3.997,
+   "end": 4.306
+  },
+  {
+   "w": "a",
+   "start": 4.306,
+   "end": 4.461
+  },
+  {
+   "w": "gym",
+   "start": 4.461,
+   "end": 4.718
+  },
+  {
+   "w": "teacher",
+   "start": 4.718,
+   "end": 5.182
+  },
+  {
+   "w": "named",
+   "start": 5.182,
+   "end": 5.543
+  },
+  {
+   "w": "William",
+   "start": 5.543,
+   "end": 6.006
+  },
+  {
+   "w": "Morgan",
+   "start": 6.006,
+   "end": 6.418
+  },
+  {
+   "w": "ran",
+   "start": 6.418,
+   "end": 6.675
+  },
+  {
+   "w": "the",
+   "start": 6.675,
+   "end": 6.934
+  },
+  {
+   "w": "YMCA",
+   "start": 6.934,
+   "end": 7.243
+  },
+  {
+   "w": "in",
+   "start": 7.243,
+   "end": 7.448
+  },
+  {
+   "w": "Holyoke,",
+   "start": 7.448,
+   "end": 7.964
+  },
+  {
+   "w": "Massachusetts.",
+   "start": 8.745,
+   "end": 9.206
+  },
+  {
+   "w": "His",
+   "start": 8.955,
+   "end": 9.124
+  },
+  {
+   "w": "members",
+   "start": 9.124,
+   "end": 9.427
+  },
+  {
+   "w": "were",
+   "start": 9.646,
+   "end": 9.848
+  },
+  {
+   "w": "older",
+   "start": 9.848,
+   "end": 10.085
+  },
+  {
+   "w": "businessmen.",
+   "start": 10.085,
+   "end": 10.509
+  },
+  {
+   "w": "And",
+   "start": 10.574,
+   "end": 10.748
+  },
+  {
+   "w": "basketball,",
+   "start": 10.748,
+   "end": 11.202
+  },
+  {
+   "w": "invented",
+   "start": 11.202,
+   "end": 11.552
+  },
+  {
+   "w": "just",
+   "start": 11.552,
+   "end": 11.761
+  },
+  {
+   "w": "a",
+   "start": 11.761,
+   "end": 11.865
+  },
+  {
+   "w": "few",
+   "start": 11.865,
+   "end": 12.041
+  },
+  {
+   "w": "years",
+   "start": 12.041,
+   "end": 12.285
+  },
+  {
+   "w": "earlier,",
+   "start": 12.285,
+   "end": 12.635
+  },
+  {
+   "w": "was",
+   "start": 12.635,
+   "end": 12.809
+  },
+  {
+   "w": "knocking",
+   "start": 12.883,
+   "end": 13.232
+  },
+  {
+   "w": "them",
+   "start": 13.232,
+   "end": 13.441
+  },
+  {
+   "w": "around.",
+   "start": 13.441,
+   "end": 13.755
+  },
+  {
+   "w": "Too",
+   "start": 13.998,
+   "end": 14.141
+  },
+  {
+   "w": "much",
+   "start": 14.362,
+   "end": 14.534
+  },
+  {
+   "w": "bumping",
+   "start": 14.534,
+   "end": 14.79
+  },
+  {
+   "w": "and",
+   "start": 14.79,
+   "end": 14.934
+  },
+  {
+   "w": "running.",
+   "start": 14.934,
+   "end": 15.182
+  },
+  {
+   "w": "So",
+   "start": 15.244,
+   "end": 15.391
+  },
+  {
+   "w": "Morgan",
+   "start": 15.391,
+   "end": 15.685
+  },
+  {
+   "w": "mixed",
+   "start": 16.025,
+   "end": 16.284
+  },
+  {
+   "w": "basketball,",
+   "start": 16.284,
+   "end": 16.763
+  },
+  {
+   "w": "baseball,",
+   "start": 17.18,
+   "end": 17.585
+  },
+  {
+   "w": "tennis",
+   "start": 17.585,
+   "end": 17.88
+  },
+  {
+   "w": "and",
+   "start": 17.88,
+   "end": 18.065
+  },
+  {
+   "w": "handball",
+   "start": 18.065,
+   "end": 18.433
+  },
+  {
+   "w": "into",
+   "start": 18.433,
+   "end": 18.655
+  },
+  {
+   "w": "something",
+   "start": 18.655,
+   "end": 18.982
+  },
+  {
+   "w": "gentler.",
+   "start": 18.982,
+   "end": 19.119
+  },
+  {
+   "w": "He",
+   "start": 19.039,
+   "end": 19.162
+  },
+  {
+   "w": "hung",
+   "start": 19.162,
+   "end": 19.346
+  },
+  {
+   "w": "a",
+   "start": 19.346,
+   "end": 19.438
+  },
+  {
+   "w": "tennis",
+   "start": 19.438,
+   "end": 19.685
+  },
+  {
+   "w": "net",
+   "start": 19.685,
+   "end": 19.838
+  },
+  {
+   "w": "just",
+   "start": 19.838,
+   "end": 20.023
+  },
+  {
+   "w": "above",
+   "start": 20.023,
+   "end": 20.238
+  },
+  {
+   "w": "their",
+   "start": 20.238,
+   "end": 20.454
+  },
+  {
+   "w": "heads",
+   "start": 20.454,
+   "end": 20.669
+  },
+  {
+   "w": "and",
+   "start": 20.669,
+   "end": 20.823
+  },
+  {
+   "w": "had",
+   "start": 20.823,
+   "end": 20.976
+  },
+  {
+   "w": "them",
+   "start": 20.976,
+   "end": 21.161
+  },
+  {
+   "w": "hit",
+   "start": 21.161,
+   "end": 21.315
+  },
+  {
+   "w": "a",
+   "start": 21.315,
+   "end": 21.407
+  },
+  {
+   "w": "ball",
+   "start": 21.407,
+   "end": 21.592
+  },
+  {
+   "w": "over",
+   "start": 21.592,
+   "end": 21.776
+  },
+  {
+   "w": "it.",
+   "start": 21.776,
+   "end": 21.93
+  },
+  {
+   "w": "But",
+   "start": 22.075,
+   "end": 22.221
+  },
+  {
+   "w": "which",
+   "start": 22.221,
+   "end": 22.425
+  },
+  {
+   "w": "ball?",
+   "start": 22.425,
+   "end": 22.63
+  },
+  {
+   "w": "A",
+   "start": 22.756,
+   "end": 22.861
+  },
+  {
+   "w": "basketball",
+   "start": 22.861,
+   "end": 23.277
+  },
+  {
+   "w": "was",
+   "start": 23.277,
+   "end": 23.451
+  },
+  {
+   "w": "too",
+   "start": 23.451,
+   "end": 23.625
+  },
+  {
+   "w": "heavy.",
+   "start": 23.625,
+   "end": 23.902
+  },
+  {
+   "w": "The",
+   "start": 24.029,
+   "end": 24.188
+  },
+  {
+   "w": "rubber",
+   "start": 24.188,
+   "end": 24.443
+  },
+  {
+   "w": "bladder",
+   "start": 24.443,
+   "end": 24.729
+  },
+  {
+   "w": "inside",
+   "start": 24.729,
+   "end": 24.984
+  },
+  {
+   "w": "was",
+   "start": 24.984,
+   "end": 25.143
+  },
+  {
+   "w": "too",
+   "start": 25.143,
+   "end": 25.302
+  },
+  {
+   "w": "light.",
+   "start": 25.302,
+   "end": 25.556
+  },
+  {
+   "w": "So",
+   "start": 25.721,
+   "end": 25.842
+  },
+  {
+   "w": "he",
+   "start": 25.842,
+   "end": 25.963
+  },
+  {
+   "w": "asked",
+   "start": 25.963,
+   "end": 26.175
+  },
+  {
+   "w": "Spalding",
+   "start": 26.175,
+   "end": 26.477
+  },
+  {
+   "w": "to",
+   "start": 26.477,
+   "end": 26.598
+  },
+  {
+   "w": "make",
+   "start": 26.598,
+   "end": 26.78
+  },
+  {
+   "w": "a",
+   "start": 26.78,
+   "end": 26.87
+  },
+  {
+   "w": "new",
+   "start": 26.87,
+   "end": 27.022
+  },
+  {
+   "w": "one.",
+   "start": 27.022,
+   "end": 27.203
+  },
+  {
+   "w": "He",
+   "start": 27.366,
+   "end": 27.502
+  },
+  {
+   "w": "called",
+   "start": 27.502,
+   "end": 27.773
+  },
+  {
+   "w": "his",
+   "start": 27.773,
+   "end": 27.942
+  },
+  {
+   "w": "game",
+   "start": 27.942,
+   "end": 28.145
+  },
+  {
+   "w": "Mintonette.",
+   "start": 28.145,
+   "end": 28.585
+  },
+  {
+   "w": "Then",
+   "start": 28.718,
+   "end": 28.991
+  },
+  {
+   "w": "in",
+   "start": 28.991,
+   "end": 29.173
+  },
+  {
+   "w": "1896,",
+   "start": 29.173,
+   "end": 29.491
+  },
+  {
+   "w": "a",
+   "start": 29.491,
+   "end": 29.627
+  },
+  {
+   "w": "professor",
+   "start": 29.627,
+   "end": 30.127
+  },
+  {
+   "w": "watched",
+   "start": 30.127,
+   "end": 30.536
+  },
+  {
+   "w": "and",
+   "start": 30.536,
+   "end": 30.764
+  },
+  {
+   "w": "said",
+   "start": 30.764,
+   "end": 31.036
+  },
+  {
+   "w": "it",
+   "start": 31.036,
+   "end": 31.218
+  },
+  {
+   "w": "looked",
+   "start": 31.218,
+   "end": 31.582
+  },
+  {
+   "w": "like",
+   "start": 31.891,
+   "end": 32.164
+  },
+  {
+   "w": "volleying.",
+   "start": 32.164,
+   "end": 32.555
+  },
+  {
+   "w": "The",
+   "start": 32.618,
+   "end": 32.759
+  },
+  {
+   "w": "name",
+   "start": 32.759,
+   "end": 32.929
+  },
+  {
+   "w": "stuck.",
+   "start": 32.929,
+   "end": 33.155
+  },
+  {
+   "w": "And",
+   "start": 33.375,
+   "end": 33.53
+  },
+  {
+   "w": "that's",
+   "start": 33.53,
+   "end": 33.776
+  },
+  {
+   "w": "why",
+   "start": 33.776,
+   "end": 33.93
+  }
+ ]
+}
