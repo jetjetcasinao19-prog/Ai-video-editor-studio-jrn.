@@ -1,3 +1,4 @@
 # Blender scripts to run in the cloud when this file is pushed to main (one per line, from animate/blender/).
 # Lines starting with # are skipped. Results: GitHub → Actions → Blender → the latest run → "blender-output".
+# Dec 2026 crew pass: + army_truck warship molasses_tank palace lattice_tower round_tower el_train bread_oven timber_house
 props.py
