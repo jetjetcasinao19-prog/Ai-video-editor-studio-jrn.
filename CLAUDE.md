@@ -156,7 +156,11 @@ inspect.
 make 9:16 animations from code (`/graph`, `/stick-figure`, `/vox`, `/ps2`, ...); list and setup in its `README.md`.
 `.claude/skills/` holds links to them, so don't run its `install.sh` here. One-time setup on a computer or cloud
 session: `bash claude-animation-skills/kit/setup.sh` (`--voice` for the free voice, ~1 GB). Needs ffmpeg, Node 18+,
-Python 3.9+. Not part of the phone app and left out of Pages. The Origin of Things shorts still use
+Python 3.9+. Not part of the phone app and left out of Pages.
+In Claude's cloud session `setup.sh` stops at Playwright's browser download (blocked). After it has installed
+`kit/node_modules`, copy `dist/gsap.min.js` from `npm pack gsap@3.12.5` into `claude-animation-skills/kit/vendor/`
+and set both `HYPERFRAMES_BROWSER_PATH` and `PRODUCER_HEADLESS_SHELL_PATH` to the `chrome-headless-shell` under
+`/opt/pw-browsers/` (tested with `/graph` only; the voice styles are untested there). The Origin of Things shorts still use
 `animate/origin3d/` unless the owner asks for one of these styles.
 
 ## Brand kits — the owner has TWO channels
