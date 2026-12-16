@@ -15,7 +15,8 @@ import { LIB } from '../../origin3d/library.js';
 
 export const meta = {
   title: 'The Christmas Truce of 1914', slug: 'christmas-truce-o3d', voice: 'voice.mp3', duration: 39.92,
-  pace: 1.2, pulse: .025, punch: .1, camSpeed: 1.6,
+  pace: 1.2, pulse: .025, punch: .1, camSpeed: 1.6, master: true,
+  light: [[31.94, 'sunburst', 1.4]],
   hot: /enemies|stopped|christmas|no\.|singing|silent|night|soccer|furious|never|peace/i,
   freeze: [[19.0, 'STILLE NACHT', '"Silent Night", sung in German', .9]],
   fx: [['no.', 'stamp:REFUSED', 1.3], ['soccer.', 'fly:star', 1.1], ['order', 'stamp:FORBIDDEN', 1.4], ['furious.', 'shake', .5], ['peace.', 'sparkle', 1.4]],

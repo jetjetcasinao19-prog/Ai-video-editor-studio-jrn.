@@ -14,7 +14,8 @@ import { LIB } from '../../origin3d/library.js';
 
 export const meta = {
   title: 'Where Dog Tags Came From', slug: 'dog-tags-o3d', voice: 'voice.mp3', duration: 41.2,
-  pace: 1.2, pulse: .025, punch: .1, camSpeed: 1.6,
+  pace: 1.2, pulse: .025, punch: .1, camSpeed: 1.6, master: true,
+  light: [[32.96, 'sunburst', 1.4]],
   hot: /own|paper|names|home|money|no\.|finally|aluminum|second|records|tradition/i,
   freeze: [[17.2, 'JOHN KENNEDY', 'New York, 1862', 1.0]],
   fx: [['money.', 'fly:coin', .7], ['no.', 'stamp:REJECTED', .42], ['details.', 'sparkle', .8], [27.86, 'punch', .25], [28.4, 'punch', .25], ['tradition', 'sparkle', 1.2]],
