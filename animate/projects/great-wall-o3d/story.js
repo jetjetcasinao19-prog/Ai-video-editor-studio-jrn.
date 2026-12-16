@@ -15,6 +15,7 @@ import { LIB } from '../../origin3d/library.js';
 export const meta = {
   title: "The Great Wall Isn't One Wall", slug: 'great-wall-o3d', voice: 'voice.mp3', duration: 37.52,
   pace: 1.2, pulse: .025, punch: .1, camSpeed: 1.6, master: true,
+  hook: 'NOT ONE WALL', hookB: 'NOT BUILT AT ONCE', question: 'Did you think the Great Wall was one wall?', thumbText: 'NOT ONE WALL', thumbAt: 1.2,
   light: [[30.02, 'sunburst', 1.4]],
   hot: /one|once|war|221|qin|emperor|system|twist|ming|no,|space|nation/i,
   freeze: [[15.55, 'QIN SHI HUANG', "China's first emperor, 221 BC", 1.0]],

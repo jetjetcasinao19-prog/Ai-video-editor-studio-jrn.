@@ -14,6 +14,7 @@ import { LIB } from '../../origin3d/library.js';
 export const meta = {
   title: "Hannibal's Promise", slug: 'hannibal-o3d', voice: 'voice.mp3', duration: 39.94,
   pace: 1.2, pulse: .025, punch: .1, camSpeed: 1.6, master: true,
+  hook: 'PROMISED AT AGE 9', hookB: 'ROME’S GREATEST ENEMY', question: 'Would you keep a promise you made at nine?', thumbText: 'PROMISED AT AGE 9', thumbAt: 1.2,
   light: [[31.95, 'sunburst', 1.4]],
   hot: /enemy|promise|nine|war|swear|never|rome|alps|elephants|survive|cannae|crushes|knees/i,
   freeze: [[2.9, 'HANNIBAL', 'age 9, Carthage', 1.0]],

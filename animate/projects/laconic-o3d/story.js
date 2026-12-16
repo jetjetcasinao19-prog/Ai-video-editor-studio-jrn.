@@ -12,6 +12,7 @@ import { LIB } from '../../origin3d/library.js';
 export const meta = {
   title: 'The One-Word Comeback', slug: 'laconic-o3d', voice: 'voice.mp3', duration: 30.48,
   pace: 1.2, pulse: .025, punch: .12, camSpeed: 1.6, master: true,
+  hook: 'ONE WORD WON', hookB: 'THE BEST COMEBACK EVER', question: 'What’s the best one-word comeback you know?', thumbText: 'ONE WORD WON', thumbAt: 1.2,
   light: [[24.38, 'sunburst', 1.4]],
   hot: /comeback|one|word|laconia|few|threat|destroy|if\.|laconic|short|sharp|point/i,
   freeze: [[13.0, 'PHILIP II', 'King of Macedon', 1.0]],
