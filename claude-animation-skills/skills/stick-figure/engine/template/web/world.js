@@ -269,7 +269,8 @@ function drawCrowd(ctx, y, t, o = {}) {
   const R = rng(o.seed || 81), n = o.n || 6, x0 = o.x0 ?? -200, x1 = o.x1 ?? 1300, s = o.s || 300;
   const list = []; for (let i = 0; i < n; i++) { const sp = (40 + R() * 70) * (R() < .5 ? -1 : 1) * (o.speed ?? 1); const look = CROWD_LOOKS[(R() * CROWD_LOOKS.length) | 0]; const span = x1 - x0; let x = ((R() * span + t * sp) % span + span) % span + x0; list.push({ x, sp, look, ss: s * (.85 + R() * .3), phone: R() < .3, dy: R() * (o.depth || 0) }); }
   list.sort((a, b) => a.dy - b.dy);
-  for (const p of list) { const tt = t * 1.4 + p.x * .01; drawStick(ctx, Object.assign({ hat: 'none', belt: false }, p.look, { x: p.x, y: y + p.dy, s: p.ss, flip: p.sp > 0 ? 1 : -1, t, legs: walkLegsW(tt), arms: p.phone ? { L: [.4 - Math.sin(tt * 9) * .4, -.3], R: [1.2, -1.9] } : walkArmsW(tt), bob: -Math.abs(Math.sin(tt * 9)) * .012, face: { eyes: 'normal', mouth: p.phone ? 'flat' : 'smile', look: [p.phone ? .4 : .7, p.phone ? .6 : 0] }, prop: p.phone ? HOLD.phone() : null, alpha: o.alpha })); }
+  for (const p of list) { const tt = t * 1.4 + p.x * .01; const g = walk(tt, { speed: 8 + (p.ss % 3) }); drawStick(ctx, Object.assign({ hat: 'none', belt: false }, p.look, { x: p.x, y: y + p.dy, s: p.ss, flip: p.sp > 0 ? 1 : -1, t, gait: g, arms: p.phone ? { L: g.arms.L, R: [1.2, -1.9] } : undefined, face: { eyes: 'normal', mouth: p.phone ? 'flat' : 'smile', look: [p.phone ? .4 : .7, p.phone ? .6 : 0] }, prop: p.phone ? HOLD.phone() : null, alpha: o.alpha })); }
 }
-const walkLegsW = (t, sp = 9, amp = .5) => ({ L: [Math.sin(t * sp) * amp + .05, -Math.max(0, Math.sin(t * sp + 1)) * .7], R: [-Math.sin(t * sp) * amp + .05, -Math.max(0, -Math.sin(t * sp + 1)) * .7] });
-const walkArmsW = (t, sp = 9, amp = .5) => ({ L: [.3 - Math.sin(t * sp) * amp, -.3], R: [.3 + Math.sin(t * sp) * amp, -.3] });
+// (the old helpers swung both legs the same way; these use the proper gait from folio.js)
+const walkLegsW = (t, sp = 9, amp = .5) => gait(t, { speed: sp, stride: amp }).legs;
+const walkArmsW = (t, sp = 9, amp = .5) => gait(t, { speed: sp, armSwing: amp }).arms;

@@ -1,7 +1,8 @@
 # Free voiceover with Kokoro, run from a reel/project folder: reads script.json (a list of sentences), writes audio/vo_kokoro.wav.
 #   tts_kokoro.py [voice] [speed] [--plain]
-# Default: an energetic American cartoon narrator: Kokoro "Puck" (am_puck, US English) at 1.15x, then a cartoon chain
-# (pitch +6% with the formants kept, presence EQ, punchy compression) and tight gaps between lines.
+# Default: the owner's narrator, a 50/50 blend of Kokoro "Michael" and "Puck" (US English) at 1.1x, with presence EQ,
+# punchy compression and tight gaps between lines (no pitch shift: the owner turned the pitched-up cartoon voice down).
+# --cartoon adds the +6% pitch shift; --plain skips all processing.
 # Other US voices: am_michael (calm), am_fenrir, am_eric, am_liam, af_heart, af_bella, af_nicole. Blend two: "am_puck:.7,am_michael:.3".
 # --plain skips the cartoon chain (the old, natural sound).
 import json, sys, os, shutil, subprocess, tempfile, numpy as np, soundfile as sf
@@ -21,8 +22,9 @@ espeak = EspeakConfig(lib_path=espeakng_loader.get_library_path(), data_path=dat
 
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 plain = '--plain' in sys.argv
-voice = args[0] if len(args) > 0 else "am_puck"
-speed = float(args[1]) if len(args) > 1 else (1.12 if plain else 1.15)
+cartoon = '--cartoon' in sys.argv
+voice = args[0] if len(args) > 0 else "am_michael:.5,am_puck:.5"
+speed = float(args[1]) if len(args) > 1 else (1.12 if plain else 1.1)
 k = Kokoro(os.path.join(KIT, "models/kokoro-v1.0.onnx"), os.path.join(KIT, "models/voices-v1.0.bin"), espeak_config=espeak)
 if ':' in voice or ',' in voice:  # blend: "am_puck:.7,am_michael:.3"
     parts = [p.split(':') for p in voice.split(',')]
@@ -51,12 +53,12 @@ if plain:
     sf.write("audio/vo_kokoro.wav", vo, sr)
 else:
     sf.write("audio/vo_raw.wav", vo, sr)
-    chain = ("highpass=f=80,rubberband=pitch=1.06:formant=preserved,"
+    chain = ("highpass=f=80," + ("rubberband=pitch=1.06:formant=preserved," if cartoon else "") +
              "equalizer=f=220:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=4,equalizer=f=9000:t=h:w=2000:g=2.5,"
              "acompressor=threshold=-20dB:ratio=4:attack=4:release=70:makeup=3,alimiter=limit=0.95")
     r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "audio/vo_raw.wav", "-af", chain, "-ar", str(sr), "-ac", "1", "audio/vo_kokoro.wav"])
     if r.returncode:  # ffmpeg without rubberband: keep the pitch, still compress
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "audio/vo_raw.wav", "-af", chain.replace("rubberband=pitch=1.06:formant=preserved,", ""), "-ar", str(sr), "-ac", "1", "audio/vo_kokoro.wav"], check=True)
 json.dump(meta, open("audio/lines.json", "w"), indent=1)
-print(f"{voice} {'plain' if plain else 'energetic'} total {len(vo)/sr:.2f}s")
+print(f"{voice} {'plain' if plain else 'cartoon' if cartoon else 'energetic'} total {len(vo)/sr:.2f}s")
 for m in meta: print(m)

@@ -2,7 +2,7 @@
 import json, os, sys
 sys.path.insert(0, os.getcwd())
 from sfxlib import *
-W = json.load(open('audio/words_new.json'))
+W = json.load(open('audio/words_ref.json'))  # cue times below are in the reference voice's seconds
 DUR = W[-1]['e'] + 1.2
 S = Mix(DUR)
 cuts = [1.62, 2.58, 4.12, 7.40, 9.80, 11.40, 13.40, 14.76, 16.70, 19.05, 20.10, 21.30, 22.95, 23.80, 25.40, 26.68, 29.80, 31.20, 35.20, 37.55]

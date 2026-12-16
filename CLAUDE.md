@@ -163,8 +163,8 @@ and set both `HYPERFRAMES_BROWSER_PATH` and `PRODUCER_HEADLESS_SHELL_PATH` to th
 `/opt/pw-browsers/` (tested with `/graph`). `/stick-figure` also works there: `bash kit/setup.sh --voice` fails at the
 browser step, so create `kit/.venv` and download the Kokoro and Parakeet models by hand (the commands are in `setup.sh`),
 then `export CHROME=<that chrome-headless-shell>` before `make.sh`.
-`/stick-figure` was upgraded for the owner in Dec 2026 (crew pass): energetic US cartoon narrator (Kokoro am_puck + pitch/EQ
-chain), hair/hats/outfits/20+ expressions/lip-sync, a world kit (city, cars, roads, nature, animals, weather, money), FX,
+`/stick-figure` was upgraded for the owner in Dec 2026 (crew pass): **Folio**, the host from the owner's model sheet, as the main
+character (`engine/template/web/folio.js`), real walk/run/jump cycles, a fast camera toolkit (`camera.js`), the Michael+Puck voice, hair/hats/outfits/20+ expressions/lip-sync, a world kit (city, cars, roads, nature, animals, weather, money), FX,
 colour grade + glow, word-highlight captions, `sfxlib.py` sound + music beds, and the "Why is every taxi in New York yellow?"
 example (`skills/stick-figure/engine/examples/yellow-taxi/`). Its SKILL.md has the crew rules for viral reels. The Origin of Things shorts still use
 `animate/origin3d/` unless the owner asks for one of these styles.

@@ -3,8 +3,8 @@ const YOU = { cols: PAL.red, hat: 'bandana', hatCol: '#d8312b', dotCol: '#fff' }
 const PATCH = { cols: PAL.yellow, hat: 'bandana', hatCol: '#6c43c0', dotCol: '#fff' };
 const SAILOR = { cols: PAL.blue, hat: 'sailor', belt: false };
 const C = (base, extra) => Object.assign({}, base, extra);
-const walkLegs = (t, sp = 9, amp = .55) => ({ L: [Math.sin(t * sp) * amp + .05, -Math.max(0, Math.sin(t * sp + 1)) * .7], R: [-Math.sin(t * sp) * amp + .05, -Math.max(0, -Math.sin(t * sp + 1)) * .7] });
-const walkArms = (t, sp = 9, amp = .6) => ({ L: [.3 - Math.sin(t * sp) * amp, -.3], R: [.3 + Math.sin(t * sp) * amp, -.3] });
+const walkLegs = (t, sp = 9, amp = .55) => gait(t, { speed: sp, stride: amp }).legs;
+const walkArms = (t, sp = 9, amp = .6) => gait(t, { speed: sp, armSwing: amp }).arms;
 const handheld = (t, a = 4) => shake(t * .35, a, 1, 2);
 
 // deck background (sky, sea, pillars, bulwark, floor)

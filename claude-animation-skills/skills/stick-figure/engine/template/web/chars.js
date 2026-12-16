@@ -11,6 +11,7 @@ function limbPts(ox, oy, side, a1, a2, l1, l2) {
 }
 function drawStick(ctx, o) {
   if (o.live != null || o.talk) o = liveFigure(o);
+  if (o.gait) { const g = o.gait; o = Object.assign({}, o, { legs: o.legs || g.legs, arms: o.arms || g.arms, bob: (o.bob || 0) + g.bob, lean: (o.lean || 0) + g.lean, squash: (o.squash || 1) * (g.squash || 1), profile: true }); }
   const s = o.s || 400, flip = o.flip || 1;
   const sil = o.sil; // silhouette colour or undefined
   const lw = .017, limbW = .028;
@@ -36,8 +37,8 @@ function drawStick(ctx, o) {
     const p = limbPts(side * .055, hipY, side, a1, a2, .155, .155); legP[k] = p;
     ctx.beginPath(); ctx.moveTo(...p[0]); ctx.lineTo(...p[1]); ctx.lineTo(...p[2]);
     ctx.lineWidth = limbW; ctx.strokeStyle = ink; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
-    ellipse(ctx, p[2][0] + side * .022, p[2][1] + .004, .042, .022, 0); ctx.fillStyle = sil || o.shoes || ink; ctx.fill();
-    if (o.shoes && !sil) { ctx.lineWidth = .01; ctx.strokeStyle = INK; ctx.stroke(); ellipse(ctx, p[2][0] + side * .03, p[2][1] - .006, .014, .006); ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.fill(); }
+    ellipse(ctx, p[2][0] + (o.profile ? .022 : side * .022), p[2][1] + .004, .042, .022, 0); ctx.fillStyle = sil || o.shoes || ink; ctx.fill();
+    if (o.shoes && !sil) { ctx.lineWidth = .01; ctx.strokeStyle = INK; ctx.stroke(); ellipse(ctx, p[2][0] + (o.profile ? .03 : side * .03), p[2][1] - .006, .014, .006); ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.fill(); }
   }
   // torso (bean)
   const tw = .25, tTop = -.62, tBot = -.27;

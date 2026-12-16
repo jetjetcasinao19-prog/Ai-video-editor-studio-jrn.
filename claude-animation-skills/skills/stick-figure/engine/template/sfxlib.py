@@ -119,9 +119,20 @@ def place(buf, x, at, g=1.0):
     if i >= len(buf) or j <= i: return
     buf[i:j] += x[:j - i] * g
 class Mix:
-    def __init__(self, dur):
-        self.n = N(dur); self.sfx = np.zeros(self.n); self.music = np.zeros(self.n); self.amb = np.zeros(self.n)
-    def add(self, bus, x, at, g=1.0): place(getattr(self, bus), x, at, g)
+    def __init__(self, dur, warp='audio/warp.json'):
+        # cue times are written against the reference voice (audio/words_ref.json); when a new take is aligned,
+        # audio/warp.json maps them onto it, exactly like the picture
+        import os, json
+        self.warp = json.load(open(warp)) if warp and os.path.exists(warp) else None
+        self.n = N(self.to_new(dur)); self.sfx = np.zeros(self.n); self.music = np.zeros(self.n); self.amb = np.zeros(self.n)
+    def to_new(self, x):
+        if not self.warp: return x
+        A = self.warp['anchors']
+        if x <= A[0][0]: return x - A[0][0] + A[0][1]
+        for i in range(len(A) - 1):
+            if x <= A[i + 1][0]: k = (x - A[i][0]) / (A[i + 1][0] - A[i][0]); return A[i][1] + k * (A[i + 1][1] - A[i][1])
+        return x - A[-1][0] + A[-1][1]
+    def add(self, bus, x, at, g=1.0): place(getattr(self, bus), x, self.to_new(at), g)
     def write(self, path='audio/mix.wav', vo_path='audio/vo.wav', music_g=.26, sfx_g=.7, amb_g=.35, duck=.6):
         vo, vsr = sf.read(vo_path)
         if vo.ndim > 1: vo = vo.mean(1)
