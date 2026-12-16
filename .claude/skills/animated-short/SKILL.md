@@ -92,14 +92,13 @@ come first; the older rules below still apply where they don't conflict.
   "declared war on birds"). Facts still need two sources; comparisons must be checked arithmetic.
 - Sensitive facts (deaths) get one plain, respectful line, never a joke, and are never shown on screen.
 
-**Voice (energetic cartoon narrator)**
-- `python3 animate/origin3d/voice_energetic.py script.txt out.wav words.json 1.25 am_puck:1` (models in `$KOKORO_DIR`, default `~/kokoro`) (any Kokoro blend in
-  argv 5; Michael+Puck stays available as `am_michael:.5,am_puck:.5`). Write `!` and `?` in the script — Kokoro
-  reads them with more energy.
-- Cartoon chain (ffmpeg): `highpass=f=80,rubberband=pitch=1.07:formant=preserved,equalizer=f=220:t=q:w=1:g=-2,
-  equalizer=f=3400:t=q:w=1.2:g=3.5,equalizer=f=9000:t=h:w=2000:g=2,acompressor=threshold=-20dB:ratio=4:attack=5:
-  release=80:makeup=3,alimiter=limit=0.95` → mp3. Then `tighten.py --speed` to land on 3.5–3.7 words a second and
-  30–35 s. Make word starts strictly increasing after tightening (the aligner can overlap at sentence joins).
+**Voice — the ORIGINAL Michael+Puck narrator (the owner's choice, Dec 2026: "the new one sucks")**
+- Default, always: `python3 animate/origin3d/voice_energetic.py script.txt out.wav words.json 1.22 am_michael:.5,am_puck:.5`
+  (models in `$KOKORO_DIR`, default `~/kokoro`), then ffmpeg `highpass=f=70,acompressor=threshold=-18dB:ratio=2.5:
+  attack=8:release=120` → mp3. No pitch shift, no cartoon EQ. Then `tighten.py --speed 1.1` (1.05 or 1.0 if the
+  short would fall under 30 s) to land on about 3.3–3.6 words a second. Make word starts strictly increasing after
+  tightening (the aligner can overlap at sentence joins). Write `!` and `?` in the script for natural energy.
+- The pitched-up "hyper cartoon" Puck voice (Voice A) was tried and rejected by the owner: never use it unless asked.
 
 **Direction and animation (more action, less narration)**
 - A new picture every 1.2–1.8 s; at least one moving subject in every 3D shot: people walk/run on paths
@@ -119,7 +118,7 @@ come first; the older rules below still apply where they don't conflict.
 - `meta.fx` kinds: `boom:WORD!` (comic burst, 1 per ~8 s on the biggest beats), `sticker:shock|laugh|fire|100|what|money`
   (corner sticker; not over a 2D card), `speed` (anime focus lines for chases/panic), `zoom` (hard zoom punch).
 - Reactions: `flip` (backflip), `dash` (lean into a run), `stomp`, `bounce`, plus the older jump/hop/doubletake/faint/slip.
-- `meta.popSize` (default 150) for pop words. Voice: Puck at speed 1.32 + `rubberband=pitch=1.12` = hyper cartoon.
+- `meta.popSize` (default 150) for pop words.
 - `origin3d/retime.js`: re-voice a finished short without re-storyboarding (maps every time onto the new words).
 
 **Lapses fixed in this pass — don't reintroduce them**

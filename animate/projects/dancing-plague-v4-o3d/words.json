@@ -1,0 +1,566 @@
+{
+ "engine": "Kokoro am_michael:.5,am_puck:.5, 2-sentence passes",
+ "text": "A whole city danced, and nobody could stop! Strasbourg, July 1518. A woman named Frau Troffea steps into the street and starts dancing. No music. No smile. She just can't stop! One day. Two days. A whole week! Then her neighbors join in. Dozens. Then hundreds. Up to four hundred people, twisting through the streets! So what does the city do? Hire a band! They build a stage and pay musicians to keep everyone moving. Bad idea. It gets worse! Some dancers collapse and never get up. Finally, the worst cases are carted off to a mountain shrine, and slowly, the dancing stops. The cause? Still a mystery. So remember, one summer,",
+ "words": [
+  {
+   "w": "A",
+   "start": 0.029,
+   "end": 0.177
+  },
+  {
+   "w": "whole",
+   "start": 0.177,
+   "end": 0.523
+  },
+  {
+   "w": "city",
+   "start": 0.523,
+   "end": 0.82
+  },
+  {
+   "w": "danced,",
+   "start": 0.82,
+   "end": 1.265
+  },
+  {
+   "w": "and",
+   "start": 1.265,
+   "end": 1.512
+  },
+  {
+   "w": "nobody",
+   "start": 1.512,
+   "end": 1.908
+  },
+  {
+   "w": "could",
+   "start": 2.238,
+   "end": 2.584
+  },
+  {
+   "w": "stop!",
+   "start": 2.584,
+   "end": 2.93
+  },
+  {
+   "w": "Strasbourg,",
+   "start": 2.981,
+   "end": 3.871
+  },
+  {
+   "w": "July",
+   "start": 3.871,
+   "end": 4.283
+  },
+  {
+   "w": "1518.",
+   "start": 4.283,
+   "end": 4.762
+  },
+  {
+   "w": "A",
+   "start": 4.899,
+   "end": 5.016
+  },
+  {
+   "w": "woman",
+   "start": 5.016,
+   "end": 5.29
+  },
+  {
+   "w": "named",
+   "start": 5.29,
+   "end": 5.565
+  },
+  {
+   "w": "Frau",
+   "start": 5.565,
+   "end": 5.8
+  },
+  {
+   "w": "Troffea",
+   "start": 5.8,
+   "end": 6.152
+  },
+  {
+   "w": "steps",
+   "start": 6.152,
+   "end": 6.426
+  },
+  {
+   "w": "into",
+   "start": 6.426,
+   "end": 6.661
+  },
+  {
+   "w": "the",
+   "start": 6.661,
+   "end": 6.857
+  },
+  {
+   "w": "street",
+   "start": 6.857,
+   "end": 7.17
+  },
+  {
+   "w": "and",
+   "start": 7.17,
+   "end": 7.366
+  },
+  {
+   "w": "starts",
+   "start": 7.366,
+   "end": 7.679
+  },
+  {
+   "w": "dancing.",
+   "start": 7.679,
+   "end": 8.07
+  },
+  {
+   "w": "No",
+   "start": 8.204,
+   "end": 8.382
+  },
+  {
+   "w": "music.",
+   "start": 8.382,
+   "end": 8.737
+  },
+  {
+   "w": "No",
+   "start": 8.919,
+   "end": 9.065
+  },
+  {
+   "w": "smile.",
+   "start": 9.065,
+   "end": 9.357
+  },
+  {
+   "w": "She",
+   "start": 9.357,
+   "end": 9.534
+  },
+  {
+   "w": "just",
+   "start": 9.534,
+   "end": 9.747
+  },
+  {
+   "w": "can't",
+   "start": 9.747,
+   "end": 9.994
+  },
+  {
+   "w": "stop!",
+   "start": 9.994,
+   "end": 10.243
+  },
+  {
+   "w": "One",
+   "start": 10.439,
+   "end": 10.604
+  },
+  {
+   "w": "day.",
+   "start": 10.604,
+   "end": 10.801
+  },
+  {
+   "w": "Two",
+   "start": 10.83,
+   "end": 11.032
+  },
+  {
+   "w": "days.",
+   "start": 11.032,
+   "end": 11.315
+  },
+  {
+   "w": "A",
+   "start": 11.439,
+   "end": 11.518
+  },
+  {
+   "w": "whole",
+   "start": 11.518,
+   "end": 11.702
+  },
+  {
+   "w": "week!",
+   "start": 11.702,
+   "end": 11.887
+  },
+  {
+   "w": "Then",
+   "start": 11.953,
+   "end": 12.163
+  },
+  {
+   "w": "her",
+   "start": 12.163,
+   "end": 12.337
+  },
+  {
+   "w": "neighbors",
+   "start": 12.337,
+   "end": 12.721
+  },
+  {
+   "w": "join",
+   "start": 12.721,
+   "end": 12.93
+  },
+  {
+   "w": "in.",
+   "start": 12.93,
+   "end": 13.106
+  },
+  {
+   "w": "Dozens.",
+   "start": 13.233,
+   "end": 13.586
+  },
+  {
+   "w": "Then",
+   "start": 13.633,
+   "end": 13.834
+  },
+  {
+   "w": "hundreds.",
+   "start": 13.834,
+   "end": 14.205
+  },
+  {
+   "w": "Up",
+   "start": 14.475,
+   "end": 14.602
+  },
+  {
+   "w": "to",
+   "start": 14.602,
+   "end": 14.729
+  },
+  {
+   "w": "four",
+   "start": 14.729,
+   "end": 14.918
+  },
+  {
+   "w": "hundred",
+   "start": 14.918,
+   "end": 15.203
+  },
+  {
+   "w": "people,",
+   "start": 15.203,
+   "end": 15.487
+  },
+  {
+   "w": "twisting",
+   "start": 15.487,
+   "end": 15.803
+  },
+  {
+   "w": "through",
+   "start": 15.803,
+   "end": 16.088
+  },
+  {
+   "w": "the",
+   "start": 16.088,
+   "end": 16.246
+  },
+  {
+   "w": "streets!",
+   "start": 16.246,
+   "end": 16.561
+  },
+  {
+   "w": "So",
+   "start": 16.656,
+   "end": 16.791
+  },
+  {
+   "w": "what",
+   "start": 16.791,
+   "end": 16.992
+  },
+  {
+   "w": "does",
+   "start": 16.992,
+   "end": 17.194
+  },
+  {
+   "w": "the",
+   "start": 17.194,
+   "end": 17.363
+  },
+  {
+   "w": "city",
+   "start": 17.363,
+   "end": 17.565
+  },
+  {
+   "w": "do?",
+   "start": 17.565,
+   "end": 17.732
+  },
+  {
+   "w": "Hire",
+   "start": 17.875,
+   "end": 18.11
+  },
+  {
+   "w": "a",
+   "start": 18.11,
+   "end": 18.229
+  },
+  {
+   "w": "band!",
+   "start": 18.229,
+   "end": 18.504
+  },
+  {
+   "w": "They",
+   "start": 18.675,
+   "end": 18.891
+  },
+  {
+   "w": "build",
+   "start": 18.891,
+   "end": 19.145
+  },
+  {
+   "w": "a",
+   "start": 19.145,
+   "end": 19.253
+  },
+  {
+   "w": "stage",
+   "start": 19.253,
+   "end": 19.506
+  },
+  {
+   "w": "and",
+   "start": 19.506,
+   "end": 19.687
+  },
+  {
+   "w": "pay",
+   "start": 19.687,
+   "end": 19.868
+  },
+  {
+   "w": "musicians",
+   "start": 19.868,
+   "end": 20.265
+  },
+  {
+   "w": "to",
+   "start": 20.265,
+   "end": 20.41
+  },
+  {
+   "w": "keep",
+   "start": 20.41,
+   "end": 20.627
+  },
+  {
+   "w": "everyone",
+   "start": 20.627,
+   "end": 20.988
+  },
+  {
+   "w": "moving.",
+   "start": 20.988,
+   "end": 21.313
+  },
+  {
+   "w": "Bad",
+   "start": 21.527,
+   "end": 21.797
+  },
+  {
+   "w": "idea.",
+   "start": 21.797,
+   "end": 22.174
+  },
+  {
+   "w": "It",
+   "start": 22.203,
+   "end": 22.328
+  },
+  {
+   "w": "gets",
+   "start": 22.328,
+   "end": 22.515
+  },
+  {
+   "w": "worse!",
+   "start": 22.515,
+   "end": 22.765
+  },
+  {
+   "w": "Some",
+   "start": 22.911,
+   "end": 23.137
+  },
+  {
+   "w": "dancers",
+   "start": 23.137,
+   "end": 23.476
+  },
+  {
+   "w": "collapse",
+   "start": 23.476,
+   "end": 23.853
+  },
+  {
+   "w": "and",
+   "start": 23.853,
+   "end": 24.042
+  },
+  {
+   "w": "never",
+   "start": 24.042,
+   "end": 24.306
+  },
+  {
+   "w": "get",
+   "start": 24.306,
+   "end": 24.494
+  },
+  {
+   "w": "up.",
+   "start": 24.494,
+   "end": 24.683
+  },
+  {
+   "w": "Finally,",
+   "start": 24.959,
+   "end": 25.352
+  },
+  {
+   "w": "the",
+   "start": 25.352,
+   "end": 25.549
+  },
+  {
+   "w": "worst",
+   "start": 25.549,
+   "end": 25.824
+  },
+  {
+   "w": "cases",
+   "start": 25.824,
+   "end": 26.099
+  },
+  {
+   "w": "are",
+   "start": 26.099,
+   "end": 26.295
+  },
+  {
+   "w": "carted",
+   "start": 26.295,
+   "end": 26.61
+  },
+  {
+   "w": "off",
+   "start": 26.61,
+   "end": 26.807
+  },
+  {
+   "w": "to",
+   "start": 26.807,
+   "end": 26.964
+  },
+  {
+   "w": "a",
+   "start": 26.964,
+   "end": 27.082
+  },
+  {
+   "w": "mountain",
+   "start": 27.082,
+   "end": 27.475
+  },
+  {
+   "w": "shrine,",
+   "start": 27.873,
+   "end": 28.227
+  },
+  {
+   "w": "and",
+   "start": 28.227,
+   "end": 28.424
+  },
+  {
+   "w": "slowly,",
+   "start": 28.424,
+   "end": 28.777
+  },
+  {
+   "w": "the",
+   "start": 28.777,
+   "end": 28.974
+  },
+  {
+   "w": "dancing",
+   "start": 29.369,
+   "end": 29.543
+  },
+  {
+   "w": "stops.",
+   "start": 29.543,
+   "end": 29.704
+  },
+  {
+   "w": "The",
+   "start": 29.704,
+   "end": 29.784
+  },
+  {
+   "w": "cause?",
+   "start": 29.784,
+   "end": 29.997
+  },
+  {
+   "w": "Still",
+   "start": 30.026,
+   "end": 30.229
+  },
+  {
+   "w": "a",
+   "start": 30.229,
+   "end": 30.316
+  },
+  {
+   "w": "mystery.",
+   "start": 30.316,
+   "end": 30.607
+  },
+  {
+   "w": "So",
+   "start": 30.74,
+   "end": 30.877
+  },
+  {
+   "w": "remember,",
+   "start": 30.877,
+   "end": 31.257
+  },
+  {
+   "w": "one",
+   "start": 31.257,
+   "end": 31.43
+  },
+  {
+   "w": "summer,",
+   "start": 31.43,
+   "end": 31.74
+  }
+ ]
+}

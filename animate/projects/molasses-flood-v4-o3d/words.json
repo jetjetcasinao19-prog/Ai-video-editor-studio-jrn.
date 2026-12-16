@@ -1,0 +1,566 @@
+{
+ "engine": "Kokoro am_michael:.5,am_puck:.5, 2-sentence passes",
+ "text": "A giant wave of syrup flooded an American city! Boston, 1919. Picture a steel tank five stories tall, packed with two point three million gallons of molasses. That's more than three Olympic pools of sticky goo. January fifteenth. A warm day. Then, boom! The tank rips open. A brown wave, twenty-five feet high, roars down the street at thirty-five miles per hour. Faster than an Olympic sprinter! It knocks a train off its tracks. It shoves buildings off their foundations. Twenty-one people lost their lives. And the craziest part? The tank had leaked for years. The owners just painted it brown to hide the leaks. That's why Boston never forgets the day",
+ "words": [
+  {
+   "w": "A",
+   "start": 0.018,
+   "end": 0.158
+  },
+  {
+   "w": "giant",
+   "start": 0.158,
+   "end": 0.485
+  },
+  {
+   "w": "wave",
+   "start": 0.485,
+   "end": 0.765
+  },
+  {
+   "w": "of",
+   "start": 0.765,
+   "end": 0.953
+  },
+  {
+   "w": "syrup",
+   "start": 0.953,
+   "end": 1.28
+  },
+  {
+   "w": "flooded",
+   "start": 1.28,
+   "end": 1.701
+  },
+  {
+   "w": "an",
+   "start": 1.701,
+   "end": 1.887
+  },
+  {
+   "w": "American",
+   "start": 2.4,
+   "end": 2.867
+  },
+  {
+   "w": "city!",
+   "start": 2.867,
+   "end": 3.195
+  },
+  {
+   "w": "Boston,",
+   "start": 3.195,
+   "end": 3.525
+  },
+  {
+   "w": "1919.",
+   "start": 3.525,
+   "end": 3.982
+  },
+  {
+   "w": "Picture",
+   "start": 4.101,
+   "end": 4.443
+  },
+  {
+   "w": "a",
+   "start": 4.443,
+   "end": 4.556
+  },
+  {
+   "w": "steel",
+   "start": 4.556,
+   "end": 4.822
+  },
+  {
+   "w": "tank",
+   "start": 4.822,
+   "end": 5.05
+  },
+  {
+   "w": "five",
+   "start": 5.05,
+   "end": 5.278
+  },
+  {
+   "w": "stories",
+   "start": 5.278,
+   "end": 5.619
+  },
+  {
+   "w": "tall,",
+   "start": 5.619,
+   "end": 5.885
+  },
+  {
+   "w": "packed",
+   "start": 6.255,
+   "end": 6.559
+  },
+  {
+   "w": "with",
+   "start": 6.665,
+   "end": 6.892
+  },
+  {
+   "w": "two",
+   "start": 6.892,
+   "end": 7.082
+  },
+  {
+   "w": "point",
+   "start": 7.201,
+   "end": 7.466
+  },
+  {
+   "w": "three",
+   "start": 7.466,
+   "end": 7.732
+  },
+  {
+   "w": "million",
+   "start": 7.732,
+   "end": 8.074
+  },
+  {
+   "w": "gallons",
+   "start": 8.074,
+   "end": 8.415
+  },
+  {
+   "w": "of",
+   "start": 8.415,
+   "end": 8.567
+  },
+  {
+   "w": "molasses.",
+   "start": 8.567,
+   "end": 8.755
+  },
+  {
+   "w": "That's",
+   "start": 8.81,
+   "end": 9.063
+  },
+  {
+   "w": "more",
+   "start": 9.063,
+   "end": 9.252
+  },
+  {
+   "w": "than",
+   "start": 9.252,
+   "end": 9.442
+  },
+  {
+   "w": "three",
+   "start": 9.442,
+   "end": 9.663
+  },
+  {
+   "w": "Olympic",
+   "start": 9.937,
+   "end": 10.221
+  },
+  {
+   "w": "pools",
+   "start": 10.221,
+   "end": 10.443
+  },
+  {
+   "w": "of",
+   "start": 10.443,
+   "end": 10.569
+  },
+  {
+   "w": "sticky",
+   "start": 10.569,
+   "end": 10.822
+  },
+  {
+   "w": "goo.",
+   "start": 10.822,
+   "end": 10.891
+  },
+  {
+   "w": "January",
+   "start": 10.957,
+   "end": 11.269
+  },
+  {
+   "w": "fifteenth.",
+   "start": 11.269,
+   "end": 11.685
+  },
+  {
+   "w": "A",
+   "start": 11.894,
+   "end": 12.014
+  },
+  {
+   "w": "warm",
+   "start": 12.014,
+   "end": 12.254
+  },
+  {
+   "w": "day.",
+   "start": 12.254,
+   "end": 12.494
+  },
+  {
+   "w": "Then,",
+   "start": 12.614,
+   "end": 12.841
+  },
+  {
+   "w": "boom!",
+   "start": 12.841,
+   "end": 13.068
+  },
+  {
+   "w": "The",
+   "start": 13.095,
+   "end": 13.245
+  },
+  {
+   "w": "tank",
+   "start": 13.245,
+   "end": 13.425
+  },
+  {
+   "w": "rips",
+   "start": 13.425,
+   "end": 13.605
+  },
+  {
+   "w": "open.",
+   "start": 13.605,
+   "end": 13.814
+  },
+  {
+   "w": "A",
+   "start": 13.946,
+   "end": 14.06
+  },
+  {
+   "w": "brown",
+   "start": 14.06,
+   "end": 14.325
+  },
+  {
+   "w": "wave,",
+   "start": 14.325,
+   "end": 14.59
+  },
+  {
+   "w": "twenty-five",
+   "start": 14.59,
+   "end": 15.082
+  },
+  {
+   "w": "feet",
+   "start": 15.082,
+   "end": 15.309
+  },
+  {
+   "w": "high,",
+   "start": 15.309,
+   "end": 15.574
+  },
+  {
+   "w": "roars",
+   "start": 15.919,
+   "end": 16.185
+  },
+  {
+   "w": "down",
+   "start": 16.185,
+   "end": 16.411
+  },
+  {
+   "w": "the",
+   "start": 16.411,
+   "end": 16.6
+  },
+  {
+   "w": "street",
+   "start": 16.965,
+   "end": 17.267
+  },
+  {
+   "w": "at",
+   "start": 17.267,
+   "end": 17.419
+  },
+  {
+   "w": "thirty-five",
+   "start": 17.419,
+   "end": 17.911
+  },
+  {
+   "w": "miles",
+   "start": 17.911,
+   "end": 18.175
+  },
+  {
+   "w": "per",
+   "start": 18.175,
+   "end": 18.345
+  },
+  {
+   "w": "hour.",
+   "start": 18.345,
+   "end": 18.384999999999998
+  },
+  {
+   "w": "Faster",
+   "start": 18.428,
+   "end": 18.706
+  },
+  {
+   "w": "than",
+   "start": 18.706,
+   "end": 18.915
+  },
+  {
+   "w": "an",
+   "start": 18.915,
+   "end": 19.053
+  },
+  {
+   "w": "Olympic",
+   "start": 19.053,
+   "end": 19.365
+  },
+  {
+   "w": "sprinter!",
+   "start": 19.365,
+   "end": 19.746
+  },
+  {
+   "w": "It",
+   "start": 19.88,
+   "end": 20.011
+  },
+  {
+   "w": "knocks",
+   "start": 20.011,
+   "end": 20.274
+  },
+  {
+   "w": "a",
+   "start": 20.274,
+   "end": 20.372
+  },
+  {
+   "w": "train",
+   "start": 20.372,
+   "end": 20.602
+  },
+  {
+   "w": "off",
+   "start": 20.602,
+   "end": 20.766
+  },
+  {
+   "w": "its",
+   "start": 20.766,
+   "end": 20.93
+  },
+  {
+   "w": "tracks.",
+   "start": 20.93,
+   "end": 21.225
+  },
+  {
+   "w": "It",
+   "start": 21.344,
+   "end": 21.467
+  },
+  {
+   "w": "shoves",
+   "start": 21.467,
+   "end": 21.715
+  },
+  {
+   "w": "buildings",
+   "start": 21.715,
+   "end": 22.056
+  },
+  {
+   "w": "off",
+   "start": 22.056,
+   "end": 22.211
+  },
+  {
+   "w": "their",
+   "start": 22.289,
+   "end": 22.506
+  },
+  {
+   "w": "foundations.",
+   "start": 22.506,
+   "end": 22.94
+  },
+  {
+   "w": "Twenty-one",
+   "start": 23.174,
+   "end": 23.636
+  },
+  {
+   "w": "people",
+   "start": 23.636,
+   "end": 23.945
+  },
+  {
+   "w": "lost",
+   "start": 23.945,
+   "end": 24.176
+  },
+  {
+   "w": "their",
+   "start": 24.176,
+   "end": 24.446
+  },
+  {
+   "w": "lives.",
+   "start": 24.446,
+   "end": 24.755
+  },
+  {
+   "w": "And",
+   "start": 24.883,
+   "end": 25.045
+  },
+  {
+   "w": "the",
+   "start": 25.045,
+   "end": 25.209
+  },
+  {
+   "w": "craziest",
+   "start": 25.209,
+   "end": 25.535
+  },
+  {
+   "w": "part?",
+   "start": 25.535,
+   "end": 25.765
+  },
+  {
+   "w": "The",
+   "start": 25.905,
+   "end": 26.07
+  },
+  {
+   "w": "tank",
+   "start": 26.07,
+   "end": 26.269
+  },
+  {
+   "w": "had",
+   "start": 26.269,
+   "end": 26.435
+  },
+  {
+   "w": "leaked",
+   "start": 26.435,
+   "end": 26.7
+  },
+  {
+   "w": "for",
+   "start": 26.7,
+   "end": 26.866
+  },
+  {
+   "w": "years.",
+   "start": 26.866,
+   "end": 27.132
+  },
+  {
+   "w": "The",
+   "start": 27.259,
+   "end": 27.425
+  },
+  {
+   "w": "owners",
+   "start": 27.425,
+   "end": 27.692
+  },
+  {
+   "w": "just",
+   "start": 27.692,
+   "end": 27.891
+  },
+  {
+   "w": "painted",
+   "start": 27.891,
+   "end": 28.191
+  },
+  {
+   "w": "it",
+   "start": 28.191,
+   "end": 28.324
+  },
+  {
+   "w": "brown",
+   "start": 28.324,
+   "end": 28.557
+  },
+  {
+   "w": "to",
+   "start": 28.557,
+   "end": 28.69
+  },
+  {
+   "w": "hide",
+   "start": 28.69,
+   "end": 28.89
+  },
+  {
+   "w": "the",
+   "start": 28.89,
+   "end": 29.056
+  },
+  {
+   "w": "leaks.",
+   "start": 29.277,
+   "end": 29.464
+  },
+  {
+   "w": "That's",
+   "start": 29.513,
+   "end": 29.779
+  },
+  {
+   "w": "why",
+   "start": 29.779,
+   "end": 29.945
+  },
+  {
+   "w": "Boston",
+   "start": 29.945,
+   "end": 30.212
+  },
+  {
+   "w": "never",
+   "start": 30.212,
+   "end": 30.445
+  },
+  {
+   "w": "forgets",
+   "start": 30.445,
+   "end": 30.744
+  },
+  {
+   "w": "the",
+   "start": 30.744,
+   "end": 30.91
+  },
+  {
+   "w": "day",
+   "start": 30.91,
+   "end": 31.076
+  }
+ ]
+}

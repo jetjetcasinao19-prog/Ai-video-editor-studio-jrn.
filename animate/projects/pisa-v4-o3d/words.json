@@ -1,0 +1,581 @@
+{
+ "engine": "Kokoro am_michael:.5,am_puck:.5, 2-sentence passes",
+ "text": "The Leaning Tower of Pisa leaned before it was even finished! Italy, 1173. Builders start a beautiful bell tower. One problem. The ground is mush! Clay, sand and seashells. By 1178, just three floors up, it starts to sink on one side. Uh oh! Then war breaks out, and the builders walk away for almost a hundred years. Lucky break! The ground settles. When they come back, they cheat. They build the new floors taller on the low side. So the tower actually curves, like a banana! It takes one hundred ninety-nine years to finish. In 1990, it leans so far it has to close! Engineers dig out soil and pull it back. So remember,",
+ "words": [
+  {
+   "w": "The",
+   "start": 0.027,
+   "end": 0.226
+  },
+  {
+   "w": "Leaning",
+   "start": 0.226,
+   "end": 0.585
+  },
+  {
+   "w": "Tower",
+   "start": 0.827,
+   "end": 1.106
+  },
+  {
+   "w": "of",
+   "start": 1.106,
+   "end": 1.265
+  },
+  {
+   "w": "Pisa",
+   "start": 1.265,
+   "end": 1.505
+  },
+  {
+   "w": "leaned",
+   "start": 1.505,
+   "end": 1.824
+  },
+  {
+   "w": "before",
+   "start": 1.824,
+   "end": 2.143
+  },
+  {
+   "w": "it",
+   "start": 2.143,
+   "end": 2.302
+  },
+  {
+   "w": "was",
+   "start": 2.302,
+   "end": 2.501
+  },
+  {
+   "w": "even",
+   "start": 2.836,
+   "end": 3.075
+  },
+  {
+   "w": "finished!",
+   "start": 3.075,
+   "end": 3.514
+  },
+  {
+   "w": "Italy,",
+   "start": 3.514,
+   "end": 4.097
+  },
+  {
+   "w": "1173.",
+   "start": 4.097,
+   "end": 4.755
+  },
+  {
+   "w": "Builders",
+   "start": 4.907,
+   "end": 5.231
+  },
+  {
+   "w": "start",
+   "start": 5.231,
+   "end": 5.456
+  },
+  {
+   "w": "a",
+   "start": 5.456,
+   "end": 5.554
+  },
+  {
+   "w": "beautiful",
+   "start": 5.554,
+   "end": 5.909
+  },
+  {
+   "w": "bell",
+   "start": 5.909,
+   "end": 6.104
+  },
+  {
+   "w": "tower.",
+   "start": 6.104,
+   "end": 6.362
+  },
+  {
+   "w": "One",
+   "start": 6.489,
+   "end": 6.686
+  },
+  {
+   "w": "problem.",
+   "start": 6.686,
+   "end": 7.08
+  },
+  {
+   "w": "The",
+   "start": 7.208,
+   "end": 7.361
+  },
+  {
+   "w": "ground",
+   "start": 7.361,
+   "end": 7.606
+  },
+  {
+   "w": "is",
+   "start": 7.606,
+   "end": 7.729
+  },
+  {
+   "w": "mush!",
+   "start": 7.729,
+   "end": 7.945
+  },
+  {
+   "w": "Clay,",
+   "start": 8.035,
+   "end": 8.273
+  },
+  {
+   "w": "sand",
+   "start": 8.273,
+   "end": 8.476
+  },
+  {
+   "w": "and",
+   "start": 8.476,
+   "end": 8.646
+  },
+  {
+   "w": "seashells.",
+   "start": 8.646,
+   "end": 9.054
+  },
+  {
+   "w": "By",
+   "start": 9.25,
+   "end": 9.445
+  },
+  {
+   "w": "1178,",
+   "start": 9.445,
+   "end": 9.787
+  },
+  {
+   "w": "just",
+   "start": 9.787,
+   "end": 10.081
+  },
+  {
+   "w": "three",
+   "start": 10.081,
+   "end": 10.423
+  },
+  {
+   "w": "floors",
+   "start": 10.423,
+   "end": 10.814
+  },
+  {
+   "w": "up,",
+   "start": 10.814,
+   "end": 11.057
+  },
+  {
+   "w": "it",
+   "start": 11.057,
+   "end": 11.253
+  },
+  {
+   "w": "starts",
+   "start": 11.805,
+   "end": 12.195
+  },
+  {
+   "w": "to",
+   "start": 12.195,
+   "end": 12.391
+  },
+  {
+   "w": "sink",
+   "start": 12.391,
+   "end": 12.685
+  },
+  {
+   "w": "on",
+   "start": 12.685,
+   "end": 12.879
+  },
+  {
+   "w": "one",
+   "start": 12.879,
+   "end": 13.124
+  },
+  {
+   "w": "side.",
+   "start": 13.124,
+   "end": 13.22
+  },
+  {
+   "w": "Uh",
+   "start": 13.259,
+   "end": 13.425
+  },
+  {
+   "w": "oh!",
+   "start": 13.425,
+   "end": 13.632
+  },
+  {
+   "w": "Then",
+   "start": 13.765,
+   "end": 13.968
+  },
+  {
+   "w": "war",
+   "start": 13.968,
+   "end": 14.136
+  },
+  {
+   "w": "breaks",
+   "start": 14.136,
+   "end": 14.406
+  },
+  {
+   "w": "out,",
+   "start": 14.406,
+   "end": 14.609
+  },
+  {
+   "w": "and",
+   "start": 14.609,
+   "end": 14.777
+  },
+  {
+   "w": "the",
+   "start": 14.777,
+   "end": 14.946
+  },
+  {
+   "w": "builders",
+   "start": 14.946,
+   "end": 15.284
+  },
+  {
+   "w": "walk",
+   "start": 15.284,
+   "end": 15.486
+  },
+  {
+   "w": "away",
+   "start": 15.486,
+   "end": 15.688
+  },
+  {
+   "w": "for",
+   "start": 15.688,
+   "end": 15.857
+  },
+  {
+   "w": "almost",
+   "start": 15.857,
+   "end": 16.127
+  },
+  {
+   "w": "a",
+   "start": 16.127,
+   "end": 16.228
+  },
+  {
+   "w": "hundred",
+   "start": 16.228,
+   "end": 16.532
+  },
+  {
+   "w": "years.",
+   "start": 16.532,
+   "end": 16.802
+  },
+  {
+   "w": "Lucky",
+   "start": 16.92,
+   "end": 17.141
+  },
+  {
+   "w": "break!",
+   "start": 17.475,
+   "end": 17.555
+  },
+  {
+   "w": "The",
+   "start": 17.613,
+   "end": 17.773
+  },
+  {
+   "w": "ground",
+   "start": 17.773,
+   "end": 18.029
+  },
+  {
+   "w": "settles.",
+   "start": 18.029,
+   "end": 18.349
+  },
+  {
+   "w": "When",
+   "start": 18.467,
+   "end": 18.613
+  },
+  {
+   "w": "they",
+   "start": 18.613,
+   "end": 18.758
+  },
+  {
+   "w": "come",
+   "start": 18.758,
+   "end": 18.904
+  },
+  {
+   "w": "back,",
+   "start": 19.131,
+   "end": 19.301
+  },
+  {
+   "w": "they",
+   "start": 19.301,
+   "end": 19.446
+  },
+  {
+   "w": "cheat.",
+   "start": 19.446,
+   "end": 19.545
+  },
+  {
+   "w": "They",
+   "start": 19.605,
+   "end": 19.794
+  },
+  {
+   "w": "build",
+   "start": 19.794,
+   "end": 20.014
+  },
+  {
+   "w": "the",
+   "start": 20.014,
+   "end": 20.172
+  },
+  {
+   "w": "new",
+   "start": 20.172,
+   "end": 20.329
+  },
+  {
+   "w": "floors",
+   "start": 20.329,
+   "end": 20.581
+  },
+  {
+   "w": "taller",
+   "start": 20.581,
+   "end": 20.834
+  },
+  {
+   "w": "on",
+   "start": 20.834,
+   "end": 20.959
+  },
+  {
+   "w": "the",
+   "start": 20.959,
+   "end": 21.117
+  },
+  {
+   "w": "low",
+   "start": 21.117,
+   "end": 21.275
+  },
+  {
+   "w": "side.",
+   "start": 21.275,
+   "end": 21.495
+  },
+  {
+   "w": "So",
+   "start": 21.668,
+   "end": 21.819
+  },
+  {
+   "w": "the",
+   "start": 21.819,
+   "end": 22.007
+  },
+  {
+   "w": "tower",
+   "start": 22.007,
+   "end": 22.272
+  },
+  {
+   "w": "actually",
+   "start": 22.272,
+   "end": 22.649
+  },
+  {
+   "w": "curves,",
+   "start": 22.649,
+   "end": 22.988
+  },
+  {
+   "w": "like",
+   "start": 22.988,
+   "end": 23.215
+  },
+  {
+   "w": "a",
+   "start": 23.215,
+   "end": 23.328
+  },
+  {
+   "w": "banana!",
+   "start": 23.328,
+   "end": 23.668
+  },
+  {
+   "w": "It",
+   "start": 23.797,
+   "end": 23.949
+  },
+  {
+   "w": "takes",
+   "start": 23.949,
+   "end": 24.216
+  },
+  {
+   "w": "one",
+   "start": 24.216,
+   "end": 24.406
+  },
+  {
+   "w": "hundred",
+   "start": 24.406,
+   "end": 24.749
+  },
+  {
+   "w": "ninety-nine",
+   "start": 24.749,
+   "end": 25.245
+  },
+  {
+   "w": "years",
+   "start": 25.245,
+   "end": 25.511
+  },
+  {
+   "w": "to",
+   "start": 25.511,
+   "end": 25.664
+  },
+  {
+   "w": "finish.",
+   "start": 25.664,
+   "end": 26.006
+  },
+  {
+   "w": "In",
+   "start": 26.143,
+   "end": 26.358
+  },
+  {
+   "w": "1990,",
+   "start": 26.358,
+   "end": 26.736
+  },
+  {
+   "w": "it",
+   "start": 26.736,
+   "end": 26.953
+  },
+  {
+   "w": "leans",
+   "start": 26.953,
+   "end": 27.331
+  },
+  {
+   "w": "so",
+   "start": 27.331,
+   "end": 27.547
+  },
+  {
+   "w": "far",
+   "start": 27.547,
+   "end": 27.817
+  },
+  {
+   "w": "it",
+   "start": 27.817,
+   "end": 28.033
+  },
+  {
+   "w": "has",
+   "start": 28.033,
+   "end": 28.304
+  },
+  {
+   "w": "to",
+   "start": 28.304,
+   "end": 28.519
+  },
+  {
+   "w": "close!",
+   "start": 28.943,
+   "end": 29.102
+  },
+  {
+   "w": "Engineers",
+   "start": 29.15,
+   "end": 29.528
+  },
+  {
+   "w": "dig",
+   "start": 29.528,
+   "end": 29.699
+  },
+  {
+   "w": "out",
+   "start": 29.699,
+   "end": 29.871
+  },
+  {
+   "w": "soil",
+   "start": 29.871,
+   "end": 30.077
+  },
+  {
+   "w": "and",
+   "start": 30.077,
+   "end": 30.248
+  },
+  {
+   "w": "pull",
+   "start": 30.248,
+   "end": 30.455
+  },
+  {
+   "w": "it",
+   "start": 30.455,
+   "end": 30.592
+  },
+  {
+   "w": "back.",
+   "start": 30.592,
+   "end": 30.832
+  },
+  {
+   "w": "So",
+   "start": 31.032,
+   "end": 31.19
+  },
+  {
+   "w": "remember,",
+   "start": 31.19,
+   "end": 31.623
+  }
+ ]
+}

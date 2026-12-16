@@ -1,0 +1,566 @@
+{
+ "engine": "Kokoro am_michael:.5,am_puck:.5, 2-sentence passes",
+ "text": "The Great Fire of London started in a bakery! London, 1666. Thomas Farriner bakes bread for the king. One night, he goes to bed. But his oven isn't fully out. At one a.m., his family wakes up to smoke! They climb out a window and across the roof. Their maid doesn't make it. The streets are packed with wooden houses after a bone-dry summer. Then a strong wind hits. Whoosh! The Lord Mayor shows up and says it's no big deal. Four days later, most of the city is gone! A hundred thousand people lose their homes. And in 1986, London's bakers finally say sorry. Three hundred twenty years late! So remember,",
+ "words": [
+  {
+   "w": "The",
+   "start": 0.029,
+   "end": 0.26
+  },
+  {
+   "w": "Great",
+   "start": 0.26,
+   "end": 0.584
+  },
+  {
+   "w": "Fire",
+   "start": 0.584,
+   "end": 0.861
+  },
+  {
+   "w": "of",
+   "start": 0.861,
+   "end": 1.046
+  },
+  {
+   "w": "London",
+   "start": 1.046,
+   "end": 1.415
+  },
+  {
+   "w": "started",
+   "start": 1.415,
+   "end": 1.831
+  },
+  {
+   "w": "in",
+   "start": 1.831,
+   "end": 2.016
+  },
+  {
+   "w": "a",
+   "start": 2.286,
+   "end": 2.425
+  },
+  {
+   "w": "bakery!",
+   "start": 2.425,
+   "end": 2.841
+  },
+  {
+   "w": "London,",
+   "start": 2.841,
+   "end": 3.84
+  },
+  {
+   "w": "1666.",
+   "start": 3.84,
+   "end": 4.619
+  },
+  {
+   "w": "Thomas",
+   "start": 4.746,
+   "end": 5.013
+  },
+  {
+   "w": "Farriner",
+   "start": 5.013,
+   "end": 5.348
+  },
+  {
+   "w": "bakes",
+   "start": 5.348,
+   "end": 5.582
+  },
+  {
+   "w": "bread",
+   "start": 5.774,
+   "end": 6.009
+  },
+  {
+   "w": "for",
+   "start": 6.009,
+   "end": 6.176
+  },
+  {
+   "w": "the",
+   "start": 6.176,
+   "end": 6.343
+  },
+  {
+   "w": "king.",
+   "start": 6.343,
+   "end": 6.533
+  },
+  {
+   "w": "One",
+   "start": 6.593,
+   "end": 6.764
+  },
+  {
+   "w": "night,",
+   "start": 6.764,
+   "end": 7.036
+  },
+  {
+   "w": "he",
+   "start": 7.036,
+   "end": 7.172
+  },
+  {
+   "w": "goes",
+   "start": 7.172,
+   "end": 7.377
+  },
+  {
+   "w": "to",
+   "start": 7.377,
+   "end": 7.513
+  },
+  {
+   "w": "bed.",
+   "start": 7.513,
+   "end": 7.717
+  },
+  {
+   "w": "But",
+   "start": 7.873,
+   "end": 8.026
+  },
+  {
+   "w": "his",
+   "start": 8.026,
+   "end": 8.178
+  },
+  {
+   "w": "oven",
+   "start": 8.178,
+   "end": 8.36
+  },
+  {
+   "w": "isn't",
+   "start": 8.36,
+   "end": 8.573
+  },
+  {
+   "w": "fully",
+   "start": 8.573,
+   "end": 8.787
+  },
+  {
+   "w": "out.",
+   "start": 8.787,
+   "end": 8.969
+  },
+  {
+   "w": "At",
+   "start": 9.169,
+   "end": 9.315
+  },
+  {
+   "w": "one",
+   "start": 9.315,
+   "end": 9.498
+  },
+  {
+   "w": "a.m.,",
+   "start": 9.498,
+   "end": 9.941
+  },
+  {
+   "w": "his",
+   "start": 9.941,
+   "end": 10.123
+  },
+  {
+   "w": "family",
+   "start": 10.123,
+   "end": 10.414
+  },
+  {
+   "w": "wakes",
+   "start": 10.414,
+   "end": 10.669
+  },
+  {
+   "w": "up",
+   "start": 10.669,
+   "end": 10.814
+  },
+  {
+   "w": "to",
+   "start": 10.814,
+   "end": 10.96
+  },
+  {
+   "w": "smoke!",
+   "start": 11.327,
+   "end": 11.475
+  },
+  {
+   "w": "They",
+   "start": 11.475,
+   "end": 11.653
+  },
+  {
+   "w": "climb",
+   "start": 11.653,
+   "end": 11.882
+  },
+  {
+   "w": "out",
+   "start": 11.882,
+   "end": 12.045
+  },
+  {
+   "w": "a",
+   "start": 12.045,
+   "end": 12.143
+  },
+  {
+   "w": "window",
+   "start": 12.143,
+   "end": 12.404
+  },
+  {
+   "w": "and",
+   "start": 12.404,
+   "end": 12.567
+  },
+  {
+   "w": "across",
+   "start": 12.567,
+   "end": 12.829
+  },
+  {
+   "w": "the",
+   "start": 12.829,
+   "end": 12.991
+  },
+  {
+   "w": "roof.",
+   "start": 12.991,
+   "end": 13.22
+  },
+  {
+   "w": "Their",
+   "start": 13.363,
+   "end": 13.579
+  },
+  {
+   "w": "maid",
+   "start": 13.579,
+   "end": 13.764
+  },
+  {
+   "w": "doesn't",
+   "start": 13.764,
+   "end": 14.042
+  },
+  {
+   "w": "make",
+   "start": 14.042,
+   "end": 14.228
+  },
+  {
+   "w": "it.",
+   "start": 14.228,
+   "end": 14.382
+  },
+  {
+   "w": "The",
+   "start": 14.508,
+   "end": 14.693
+  },
+  {
+   "w": "streets",
+   "start": 14.693,
+   "end": 15.026
+  },
+  {
+   "w": "are",
+   "start": 15.026,
+   "end": 15.21
+  },
+  {
+   "w": "packed",
+   "start": 15.21,
+   "end": 15.507
+  },
+  {
+   "w": "with",
+   "start": 15.507,
+   "end": 15.729
+  },
+  {
+   "w": "wooden",
+   "start": 15.729,
+   "end": 16.025
+  },
+  {
+   "w": "houses",
+   "start": 16.025,
+   "end": 16.321
+  },
+  {
+   "w": "after",
+   "start": 16.321,
+   "end": 16.58
+  },
+  {
+   "w": "a",
+   "start": 16.58,
+   "end": 16.69
+  },
+  {
+   "w": "bone-dry",
+   "start": 16.69,
+   "end": 17.061
+  },
+  {
+   "w": "summer.",
+   "start": 17.061,
+   "end": 17.393
+  },
+  {
+   "w": "Then",
+   "start": 17.536,
+   "end": 17.763
+  },
+  {
+   "w": "a",
+   "start": 17.763,
+   "end": 17.876
+  },
+  {
+   "w": "strong",
+   "start": 17.876,
+   "end": 18.179
+  },
+  {
+   "w": "wind",
+   "start": 18.179,
+   "end": 18.406
+  },
+  {
+   "w": "hits.",
+   "start": 18.641,
+   "end": 18.819
+  },
+  {
+   "w": "Whoosh!",
+   "start": 18.88,
+   "end": 19.156
+  },
+  {
+   "w": "The",
+   "start": 19.156,
+   "end": 19.33
+  },
+  {
+   "w": "Lord",
+   "start": 19.33,
+   "end": 19.538
+  },
+  {
+   "w": "Mayor",
+   "start": 19.538,
+   "end": 19.781
+  },
+  {
+   "w": "shows",
+   "start": 19.781,
+   "end": 20.024
+  },
+  {
+   "w": "up",
+   "start": 20.024,
+   "end": 20.163
+  },
+  {
+   "w": "and",
+   "start": 20.163,
+   "end": 20.336
+  },
+  {
+   "w": "says",
+   "start": 20.336,
+   "end": 20.545
+  },
+  {
+   "w": "it's",
+   "start": 20.545,
+   "end": 20.753
+  },
+  {
+   "w": "no",
+   "start": 20.753,
+   "end": 20.892
+  },
+  {
+   "w": "big",
+   "start": 20.892,
+   "end": 21.066
+  },
+  {
+   "w": "deal.",
+   "start": 21.066,
+   "end": 21.309
+  },
+  {
+   "w": "Four",
+   "start": 21.48,
+   "end": 21.68
+  },
+  {
+   "w": "days",
+   "start": 21.68,
+   "end": 21.88
+  },
+  {
+   "w": "later,",
+   "start": 21.88,
+   "end": 22.147
+  },
+  {
+   "w": "most",
+   "start": 22.147,
+   "end": 22.347
+  },
+  {
+   "w": "of",
+   "start": 22.347,
+   "end": 22.48
+  },
+  {
+   "w": "the",
+   "start": 22.48,
+   "end": 22.647
+  },
+  {
+   "w": "city",
+   "start": 22.647,
+   "end": 22.847
+  },
+  {
+   "w": "is",
+   "start": 22.847,
+   "end": 22.98
+  },
+  {
+   "w": "gone!",
+   "start": 22.98,
+   "end": 23.213
+  },
+  {
+   "w": "A",
+   "start": 23.366,
+   "end": 23.476
+  },
+  {
+   "w": "hundred",
+   "start": 23.813,
+   "end": 24.145
+  },
+  {
+   "w": "thousand",
+   "start": 24.145,
+   "end": 24.512
+  },
+  {
+   "w": "people",
+   "start": 24.512,
+   "end": 24.807
+  },
+  {
+   "w": "lose",
+   "start": 24.807,
+   "end": 25.028
+  },
+  {
+   "w": "their",
+   "start": 25.29,
+   "end": 25.476
+  },
+  {
+   "w": "homes.",
+   "start": 25.476,
+   "end": 25.603
+  },
+  {
+   "w": "And",
+   "start": 25.603,
+   "end": 25.824
+  },
+  {
+   "w": "in",
+   "start": 25.824,
+   "end": 26.054
+  },
+  {
+   "w": "1986,",
+   "start": 26.054,
+   "end": 26.458
+  },
+  {
+   "w": "London's",
+   "start": 26.458,
+   "end": 27.034
+  },
+  {
+   "w": "bakers",
+   "start": 27.034,
+   "end": 27.495
+  },
+  {
+   "w": "finally",
+   "start": 27.495,
+   "end": 28.014
+  },
+  {
+   "w": "say",
+   "start": 28.014,
+   "end": 28.303
+  },
+  {
+   "w": "sorry.",
+   "start": 28.303,
+   "end": 28.764
+  },
+  {
+   "w": "Three",
+   "start": 28.916,
+   "end": 29.146
+  },
+  {
+   "w": "hundred",
+   "start": 29.146,
+   "end": 29.442
+  },
+  {
+   "w": "twenty",
+   "start": 29.442,
+   "end": 29.704
+  },
+  {
+   "w": "years",
+   "start": 29.704,
+   "end": 29.934
+  },
+  {
+   "w": "late!",
+   "start": 29.934,
+   "end": 30.164
+  },
+  {
+   "w": "So",
+   "start": 30.291,
+   "end": 30.459
+  },
+  {
+   "w": "remember,",
+   "start": 30.459,
+   "end": 30.92
+  }
+ ]
+}
