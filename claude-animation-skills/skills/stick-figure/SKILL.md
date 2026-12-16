@@ -17,7 +17,24 @@ description: Makes a code-animated stick-figure explainer reel (9:16, 30 to 45 s
 
 Two worked examples come with it:
 - `engine/template`: "What if pirate eye patches had nothing to do with missing eyes?" (ship, sea, below deck; 29 s).
-- `engine/examples/yellow-taxi`: "Why is every taxi in New York yellow?" (19 shots: city streets, 1915 Chicago, a car lot, a university, a color test, City Hall, a split-screen crash; 40 s). **Copy this one for new reels**: it uses the whole upgraded kit.
+- `engine/examples/yellow-taxi`: "Why is every taxi in New York yellow?" hosted by **Folio** (21 shots: city streets, 1915 Chicago, a car lot, a university, a color test, City Hall, a split-screen crash; 44 s). **Copy this one for new reels**: it uses the whole kit. `engine/examples/folio-sheet.js` renders Folio's turnaround, cycles and expressions.
+
+## Folio — the main character (The Origin of Things host)
+Every reel for The Origin of Things stars **Folio** (`web/folio.js`), drawn from the owner's model sheet: messy dark-brown hair swept up with a folded paper scrap tucked in it, round wire glasses, cream face, a cropped burgundy coat with a big flared collar and rolled cuffs, one gold button, a belt with a gold-capped scroll on the hip, long thin legs, tall brown boots and white gloves. Palette `FOLIO` (dark brown, burgundy, gold). Only the main character is Folio; side and background characters stay `drawStick` people.
+- `drawFolio(ctx, { x, y, s, flip, t, view: 'front'|'side'|'back', face, arms, legs, gait, lean, bob, squash, headTilt, prop, live, talk, hairSway, blush })`. His hair and the scroll on his hip swing with his motion.
+- Expressions from the sheet: `face.eyes` **`smug`** (heavy lids, one brow up), **`think`** (looking up to the side; with a hand on the chin: `arms.R = { ik: [.03, -.68], bend: -1 }`), **`excited`** (big round eyes), **`determined`** (angled brows, flat lids), plus `worried`, `shock`, `wide`, `happy`, `closed`, `spiral`, `star`, `x`. `face.mouth`: `smile smirk o open grin frown flat wavy shout talk`.
+- His props: `FHOLD.scroll(hand, angle)`, `FHOLD.spyglass()` (the scroll as a telescope), `FHOLD.tape(len, t)` (the scroll unrolled as a measuring tape), plus every `HOLD` prop.
+- Folio is the host: he is in most shots, reacting, investigating (measuring, looking through the spyglass), running through the time periods, and he hails the cab in the loop shot. The story's people (Hertz, the mayor...) stay stick people.
+
+## Movement: walk, run, jump
+Gaits work for both rigs (`drawFolio` and `drawStick`: pass `gait: walk(t)`): `walk`, `strut`, `sneak`, `run`, `sprint`, `scramble`, and `jumpPose(k)` (anticipation squat, air, landing squash; k 0..1). Legs scissor with a knee bend on the swing, the body dips at each contact, arms counter-swing, runners lean forward. Move the figure at the speed the cycle suggests (walk about 250 px/s at s 800, run about 450, sprint about 700) so the feet don't skate, and show the side view (`view: 'side'`, automatic with a gait for Folio). The old `walkLegs`/`walkArms` swung both legs the same way; they now call the new gait.
+
+## Camera (fast "Rick's clip" moves) — `web/camera.js`
+Build each shot's camera from parts: `camAdd(base, camHand(t), camCrash(lt, at), camKick(lt, [hits]), ...)`.
+- `camKeys(lt, [[t, {x,y,z,r}], ...])` keyframed moves; `camFollow(x, y, vx, { lead, z })` tracking shots that lead the runner.
+- `camCrash` crash zoom that holds; `camPunch` in-and-out punch; `camDutch` dutch tilt; `camOrbit` a fake orbit (fast arc + roll, sells depth through parallax); `camCrane` rise or drop; `camWhip` in-shot whip; `camKick` impact shake.
+- `camVertigo` dolly zoom (pass `.bg` to the backdrop layers, `.fg` to the action); `rackFocus(ctx, amt, fn)` soft background; `fgWipe` a pole sweeping across the lens; foreground layers at depth above 1 (`applyCam(ctx, cam, 1.3)`) for over-the-shoulder shots.
+- Rule: no shot without a move. One big move per shot (track, orbit, crash, crane, vertigo) plus handheld drift and kicks on the hits.
 
 ## First use
 This skill's folder is the "Base directory" Claude Code shows when it loads it.
@@ -40,6 +57,7 @@ A reel is one folder:
   - `chars.js` the stick rig `drawStick` with hair, hats, outfits, faces, accessories, held props (`HOLD`), money (`drawBill`, `drawCoin`).
   - `world.js` the world kit: skies, skylines, brick buildings, streets, roads, cars, street furniture, trees, grass, mountains, rocks, boats, animals, weather, crowds.
   - `fx.js` pop text, speed lines, impacts, confetti, dust, exhaust, camera kicks, punch zooms, bubbles, `layer()`.
+  - `folio.js` the host Folio + the gaits; `camera.js` the camera moves.
   - `main.js` transitions, colour grade, glow, vignette, grain, captions.
 - `audio.py`: the sound for this reel, built from `sfxlib.py` (SFX + music beds + mix).
 
@@ -57,7 +75,7 @@ A reel is one folder:
 - Facts: check every claim with two sources and hedge legends ("The story goes..."). Show the script to the user before animating.
 
 **Voice (voice engineer)**
-- Default: an energetic American cartoon narrator. `tts_kokoro.py` = Kokoro `am_puck` at 1.15x, pitched up 6% with formants kept, presence EQ, punchy compression and tight line gaps. Other US voices: `am_michael` (calm), `am_fenrir`, `am_eric`, `am_liam`, `af_heart`, `af_bella`, `af_nicole`, or a blend `"am_puck:.7,am_michael:.3"`. `--plain` = the natural sound.
+- Default: the owner's narrator, a 50/50 blend of Kokoro Michael + Puck (`am_michael:.5,am_puck:.5`, US English) at 1.1x with presence EQ, punchy compression and tight line gaps. **No pitch shift**: the owner turned the pitched-up "hyper cartoon" voice down (`--cartoon` adds it only if asked; `--plain` = no processing). Other US voices: `am_michael`, `am_puck`, `am_fenrir`, `am_eric`, `am_liam`, `af_heart`, `af_bella`, `af_nicole`.
 - The user's own recording or ElevenLabs beats a free voice: pass the file to `make.sh`.
 
 **Direction and animation (director, animator)**
@@ -72,6 +90,7 @@ A reel is one folder:
 
 **Sound (sound designer)**
 - Every cut gets a whoosh, every hit a hit, every reveal a stinger; ambience under every location (city, rain, wind, projector).
+- Cue times in `audio.py` are in the reference voice's seconds (`audio/words_ref.json`); `Mix` warps them onto a new take automatically, like the picture.
 - Music changes with the story: `ragtime()` for the old days, `funk()` for now (`minor=True` for trouble), `tension()` before a reveal, `stinger()` on the answer. `Mix.write()` ducks the music under the voice and prints the levels: aim for music 12 to 16 dB under the voice.
 
 ## Steps
