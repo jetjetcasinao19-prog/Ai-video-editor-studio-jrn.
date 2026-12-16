@@ -56,7 +56,8 @@ function vehicle(scene, kind, col) {
   box(g, K.len, K.h * .55, 1.7, col ?? K.body, [0, K.wheel + K.h * .28, 0], .05);
   box(g, K.len * (kind === 'bus' ? .98 : .55), K.h * .45, 1.6, col ?? K.body, [kind === 'bus' ? 0 : -K.len * .08, K.wheel + K.h * .78, 0], .05);
   for (const s of [-1, 1]) box(g, K.len * (kind === 'bus' ? .9 : .45), K.h * .3, .02, 0x9ad0e8, [kind === 'bus' ? 0 : -K.len * .08, K.wheel + K.h * .8, s * .81], .02);
-  const wheels = []; for (const x of [-K.len * .32, K.len * .32]) for (const s of [-1, 1]) { const w = cyl(g, K.wheel, K.wheel, .2, 0x1d1816, [x, K.wheel, s * .85], .03, 14); w.rotation.x = Math.PI / 2; wheels.push(w); }
+  const wheels = []; for (const x of [-K.len * .32, K.len * .32]) for (const s of [-1, 1]) { const w = cyl(g, K.wheel, K.wheel, .2, 0x1d1816, [x, K.wheel, s * .85], .03, 14); w.rotation.x = Math.PI / 2; wheels.push(w);
+    cyl(w, K.wheel * .52, K.wheel * .52, .23, 0xc9ccd2, [0, 0, 0], .015, 12); box(w, K.wheel * 1.25, .24, K.wheel * .16, 0x8a8e96, [0, 0, 0], 0); }   // round 2: shiny hubcaps with a spoke, so you see the tires roll
   const lights = [-1, 1].map(s => ball(g, .1, 0xfff0b0, [K.len / 2, K.wheel + K.h * .35, s * .6], 0));
   if (K.horse) { box(g, 1.6, .9, .6, 0x7a4a2a, [K.len / 2 + 1.3, 1.5, 0], .04); box(g, .4, .8, .4, 0x7a4a2a, [K.len / 2 + 2.1, 2.0, 0], .04); for (const x of [.7, 1.9]) for (const s of [-.2, .2]) box(g, .14, 1.1, .14, 0x5a3a22, [K.len / 2 + x, .55, s], .02); }
   return { g, wheels, K };
@@ -66,7 +67,7 @@ export function traffic(scene, a, b, { n = 4, kind = 'car', lane = 1.6 } = {}) {
   const list = [...Array(n)].map((_, i) => ({ v: vehicle(scene, kind, i ? cols[i % cols.length] : null), ph: i / n, back: i % 2 }));
   const speed = { train: 9, plane: 14, ship: 2.5 }[kind] || 6;
   return t => list.forEach(({ v, ph, back }) => { let k = (t * speed / len + ph) % 1; if (back) k = 1 - k; v.g.position.copy(A.clone().lerp(B, k)).addScaledVector(side, back ? -lane : lane); if (v.K.air) v.g.position.y += v.K.air; if (v.K.sea) { v.g.position.y += Math.sin(t * 1.2 + ph * 9) * .2; v.g.rotation.x = Math.sin(t + ph) * .03; } if (v.spin) v.wheels[0].rotation.x = t * 40;
-    v.g.rotation.y = Math.atan2(-dir.z, dir.x) + (back ? Math.PI : 0); if (!v.spin) v.wheels.forEach(w => w.rotation.y = t * 8); if (v.K.horse) v.g.position.y = Math.abs(Math.sin(t * 7)) * .05; });
+    v.g.rotation.y = Math.atan2(-dir.z, dir.x) + (back ? Math.PI : 0); if (!v.spin) v.wheels.forEach(w => w.rotation.y = t * 8); if (v.K.horse) v.g.position.y = Math.abs(Math.sin(t * 7)) * .05; else if (!v.K.air && !v.K.sea && !v.spin && v.wheels.length) { v.g.position.y += Math.abs(Math.sin(t * 6.5 + ph * 11)) * .025; v.g.rotation.z = Math.sin(t * 3.1 + ph * 7) * .012; } });   // round 2: a little suspension bounce
 }
 export function rain(scene, { n = 1400, area = 30 } = {}) {
   const geo = new THREE.BufferGeometry(), p = new Float32Array(n * 6), base = [...Array(n)].map(() => [rnd(-area, area), rnd(0, 18), rnd(-area, area * .6), rnd(14, 20)]);
@@ -116,12 +117,15 @@ export function water(scene, { size = [80, 80], pos = [0, 0, -20], color = 0x2a6
 // a crowd: { center, n, spread: [w, d], era, h, exprs, cheer: [[t0, t1]], look: t => 0..1 (turn towards something), res }
 export function crowd(scene, { center = [0, 0, -4], n = 14, spread = [8, 3], era = 'modern', h = 2.3, exprs = ['smile', 'deadpan', 'happy', 'surprised', 'think'], cheer = [], res = .32 } = {}) {
   const list = [...Array(n)].map((_, i) => { const look = { ...randomLook(era, i), face: ['round', 'long', 'wide', 'small'][i % 4], freckles: i % 5 === 2, wrinkles: i % 6 === 4, nose: i % 7 === 3 ? 'big' : null };
+    if (i % 5 === 1) look.earrings = ['#f2c230', '#e0e0e8', '#e0304a'][i % 3]; if (era === 'modern' && !look.hat && i % 7 === 2) look.headband = ['#3fb5a5', '#e85a8a', '#f5c400'][i % 3];   // round 2: accessories in the crowd
     const s = sprite(scene, Math.round(768 * res), Math.round(1240 * res), h * (.9 + (i * 37 % 10) / 50) * 1240 / 1152, { ay: 1180 * res, shadow: .3, lit: true });
     s.mesh.position.set(center[0] + (((i * 0.618) % 1) - .5) * spread[0], center[1], center[2] - ((i * 0.37) % 1) * spread[1]); return { s, look, ph: i * .77, flip: i % 3 === 0 }; });
   let frame = 0;
   return (t, camera) => { frame++; const on = cheer.some(([a, b]) => t >= a && t < b);
     list.forEach((p, i) => { if ((frame + i) % 2 === 0) p.s.draw(g => { g.scale(res, res); if (p.flip) { g.translate(768, 0); g.scale(-1, 1); } g.translate(0, 70);
-        drawPerson(g, p.look, { t: t + p.ph, expr: on ? (i % 2 ? 'laugh' : 'happy') : exprs[i % exprs.length], arm: on ? 'cheer' : i % 4 === 1 ? 'hips' : 'hang', blink: ((t + p.ph) % 2.6) < .1 ? 1 : 0 }); });
+        drawPerson(g, p.look, { t: t + p.ph, expr: on ? (i % 2 ? 'laugh' : 'happy') : exprs[i % exprs.length], arm: on ? 'cheer' : i % 4 === 1 ? 'hips' : i % 6 === 3 ? 'point' : 'hang', blink: ((t + p.ph) % 2.6) < .1 ? 1 : 0,
+          sway: Math.sin(t * 1.3 + p.ph) * .5, tilt: Math.sin(t * .9 + p.ph * 2) * .06, lean: Math.sin(t * .7 + p.ph) * 10,   // round 2: the crowd shifts, leans and chats, never frozen
+          talk: i % 3 === 0 && Math.sin(t * .8 + p.ph) > .3 ? .5 + .5 * Math.abs(Math.sin(t * 13 + i)) : 0 }); });
       p.s.mesh.position.y = center[1] + (on ? Math.abs(Math.sin(t * 9 + p.ph)) * .18 : 0); if (camera) p.s.update(camera); });
   };
 }
@@ -226,4 +230,13 @@ export function footDust(scene, color, n = 6) {
         const sz = h * (run ? .16 : .11) * (.5 + f * 1.3) * (1 + j * .3);
         s.scale.set(sz * 1.6, sz, 1); s.position.set((b.x ?? 0) + side * h * .05 + dir * (f * .25 + j * .12), h * .03 + f * h * .07 + j * .04, (b.z ?? 0) + .06); } }
   };
+}
+
+// butterflies (round 2): a few bright flappers that drift over living grass on a sunny day ({ n, area: [x0, x1, z0, z1] })
+export function butterflies(scene, { n = 9, area = [-12, 12, -16, 4] } = {}) {
+  const R = prng(9191), cols = [0xf5c400, 0xe85a8a, 0x3fb5a5, 0xf08a2a, 0xffffff], wing = new THREE.ShapeGeometry(new THREE.Shape([V(0, 0, 0), V(.16, .1, 0), V(.2, -.04, 0), V(.06, -.12, 0)].map(v => new THREE.Vector2(v.x, v.y))));
+  const list = [...Array(n)].map((_, i) => { const g = new THREE.Group(), mat = toon(cols[i % cols.length], { side: THREE.DoubleSide }), w = [-1, 1].map(s => { const m = new THREE.Mesh(wing, mat); m.scale.x = s; g.add(m); return m; });
+    scene.add(g); return { g, w, cx: area[0] + R() * (area[1] - area[0]), cz: area[2] + R() * (area[3] - area[2]), ph: R() * TAU, sp: .5 + R() * .5 }; });
+  return t => list.forEach(b => { const u = t * b.sp + b.ph; b.g.position.set(b.cx + Math.sin(u * .7) * 2.2, .7 + Math.sin(u * 1.3) * .35 + .4 * Math.sin(u * .4), b.cz + Math.cos(u * .55) * 1.6);
+    b.g.rotation.y = -u * .7 + Math.PI / 2; const f = Math.sin(t * 22 + b.ph) * .9; b.w[0].rotation.y = f; b.w[1].rotation.y = -f; });
 }

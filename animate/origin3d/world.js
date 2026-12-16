@@ -159,9 +159,15 @@ export function outdoor(o = {}) {
   // living grass (Dec 2026): blades and wild flowers that sway, kept off the road and the water (o.tufts: false turns it off)
   if ((o.ground || (o.snow ? 'snow' : 'grass')) === 'grass' && o.tufts !== false) { const rw = (o.roadW || 6) / 2 + .4, wt = o.water;
     const skip = (x, z) => (o.road && Math.abs(x) < rw) || (wt && Math.abs(x - (wt.pos || [0, 0, -20])[0]) < (wt.size || [80, 80])[0] / 2 + .3 && Math.abs(z - (wt.pos || [0, 0, -20])[2]) < (wt.size || [80, 80])[1] / 2 + .3);
-    set.ticks.push(L.tufts(scene, { skip, ...(typeof o.tufts === 'object' ? o.tufts : {}), wind: o.wind ?? (o.weather ? 1.6 : 1) })); }
+    set.ticks.push(L.tufts(scene, { skip, ...(typeof o.tufts === 'object' ? o.tufts : {}), wind: o.wind ?? (o.weather ? 1.6 : 1) }));
+    if (K.sun && !K.moon && !o.weather && o.butterflies !== false) set.ticks.push(L.butterflies(scene, o.butterflies || {})); }
   life(scene, o, set);
-  if (o.road) { const r = TEX(o.road === true ? 'cobble' : o.road, [2, 30]); const m = new THREE.Mesh(new THREE.PlaneGeometry(o.roadW || 6, 240).rotateX(-Math.PI / 2), toon(0xffffff, { map: r })); m.position.y = .015; m.receiveShadow = true; scene.add(m); }
+  if (o.road) { const r = TEX(o.road === true ? 'cobble' : o.road, [2, 30]); const m = new THREE.Mesh(new THREE.PlaneGeometry(o.roadW || 6, 240).rotateX(-Math.PI / 2), toon(0xffffff, { map: r })); m.position.y = .015; m.receiveShadow = true; scene.add(m);
+    // round 2: stone curbs along both edges, and dashed lane lines on a modern road (o.curbs: false / o.lanes: false turn them off)
+    const kind = o.road === true ? 'cobble' : o.road, rw = (o.roadW || 6) / 2;
+    if (o.curbs !== false && kind !== 'dirt' && kind !== 'sand') for (const sd of [-1, 1]) { const cb = box(scene, .26, .14, 240, 0xc9c4b8, [sd * (rw + .1), .07, 0], .02); cb.receiveShadow = true; }
+    if (o.lanes !== false && (kind === 'asphalt' || kind === 'road')) { const dash = new THREE.InstancedMesh(new THREE.PlaneGeometry(.16, 1.6).rotateX(-Math.PI / 2), flat(0xf4ead0), 80), M = new THREE.Matrix4();
+      for (let i = 0; i < 80; i++) dash.setMatrixAt(i, M.makeTranslation(0, .022, -150 + i * 3.6)); scene.add(dash); } }
   if (o.mountains) hills(scene, o.mountains === true ? (o.snow ? 0xc8d6e8 : 0x7a8fb0) : o.mountains, o.snow);
   if (o.town) set.windows = town(scene, o.town, o.townRadius || [16, 40], o.lit ?? (K.moon ? .75 : o.sky === 'dusk' ? .45 : 0), o.snow, o.townSkip);
   if (o.timelapse) set.ticks.push(timelapse(scene, set, o.timelapse));
@@ -171,7 +177,7 @@ export function outdoor(o = {}) {
   return set;
 }
 // living things: o.smoke [[x,y,z]], o.birds true|{…}, o.walkers [{ a, b, n, era }], o.traffic [{ a, b, n, kind }],
-// o.weather 'rain'|'snow'|'leaves'|'mist' (or a list), o.water { size, pos, color, reflect }
+// o.weather 'rain'|'storm'|'snow'|'leaves'|'mist' (or a list), o.water { size, pos, color, reflect }
 function life(scene, o, set) {
   for (const p of o.smoke || []) set.ticks.push(L.smoke(scene, p));
   // busier backgrounds (Dec 2026): a town gets people walking in the distance, dressed for its era, and the sky gets
@@ -187,6 +193,8 @@ function life(scene, o, set) {
   for (const w0 of [].concat(o.weather || [])) { const w = typeof w0 === 'string' ? w0 : w0.kind, from = w0.from ?? -1;
     const before = scene.children.length; let tick = null;
     if (w === 'rain') { tick = L.rain(scene); set.rain = true; set.rainFrom = from; } if (w === 'snow' && !o.snow) tick = snowfall(scene); if (w === 'leaves') tick = L.leaves(scene); if (w === 'mist') tick = L.mist(scene, o.mist || {});
+    if (w === 'storm') { const r = L.rain(scene, { n: 2200 }); set.rain = true; set.rainFrom = from; const h0 = set.hemi ? set.hemi.intensity : 1, s0 = set.sun ? set.sun.intensity : 1;   // round 2: heavy rain and lightning flashes
+      tick = (t, cam) => { r(t, cam); const u = t % 5.3, f = u < .09 ? 1 : u > .16 && u < .24 ? .6 : 0; if (set.hemi) set.hemi.intensity = h0 * (1 + 2.6 * f); if (set.sun) set.sun.intensity = s0 * (1 + 1.5 * f); }; }
     const added = scene.children.slice(before);
     if (tick) set.ticks.push((t, cam) => { const on = t >= from; added.forEach(m => m.visible = on); if (on) tick(t, cam); }); }
   if (o.water) set.ticks.push(L.water(scene, o.water));
@@ -336,6 +344,10 @@ function hills(scene, col, snow) {
     const m = mesh(scene, geo, col, [Math.cos(a) * r, h / 2 - 1.5, Math.sin(a) * r], .3); m.castShadow = false;
     if (snow !== false) mesh(m, new THREE.ConeGeometry(h * .38, h * .3, 9), 0xffffff, [0, h * .355, 0], 0);
   }
+  // round 2: a nearer row of round green foothills in front of the peaks, for depth (its own random numbers)
+  const R = L.prng(777), near = new THREE.Color(col).lerp(new THREE.Color(snow ? 0xdfe8f2 : 0x6f9a5a), .55).getHex();
+  for (let i = 0; i < 14; i++) { const a = i / 14 * TAU + R() * .3, r = 112 + R() * 18, w = 16 + R() * 14, hh = 7 + R() * 9;
+    const m = mesh(scene, new THREE.SphereGeometry(1, 14, 8, 0, TAU, 0, Math.PI / 2), near, [Math.cos(a) * r, -1.2, Math.sin(a) * r], .25); m.scale.set(w, hh, w * .7); m.castShadow = false; }
 }
 function snowfall(scene) {
   const n = 900, g = new THREE.BufferGeometry(), p = new Float32Array(n * 3), base = [];

@@ -15,6 +15,9 @@ import { LIB } from '../../origin3d/library.js';
 export const meta = {
   // viral crew pass sample (Dec 2026): cartoon voice style, bouncier acting, bigger camera moves, quicker cuts
   energy: 1.4,
+  hook: 'IT WAS NEVER ABOUT PROFIT', hookB: 'COPS NAMED BLACK FRIDAY',
+  rehook: [21.55, 'NICE TRY…'],
+  question: 'Did you think Black Friday was about stores making money?',
   title: 'Where Black Friday Got Its Name', slug: 'black-friday-viral-o3d', voice: 'voice.mp3', duration: 38.35,
   hot: /black|friday|profit|chaos|grumpy|big|stick|red|cop/i,
   freeze: [[32.9, 'PHILLY POLICE', 'named it first, early 1960s', .9]],
@@ -27,7 +30,7 @@ export const meta = {
 // ---- the cast ----
 const OWNER = { jacket: '#5a3a2a', inner: '#f4f0e6', tie: '#8e2a30', hair: '#8a8a8a', mustache: true, glasses: true, face: 'wide' };
 const COP = (i = 0) => ({ jacket: '#1f2a4a', inner: '#1f2a4a', leg: '#1f2a4a', hat: 'cap', hatColor: '#1f2a4a', belt: '#1d1816', skin: ['#f8efe4', '#e2b48a', '#b07a50'][i % 3], mustache: i === 1 });
-const SHOPPER = (i) => ({ jacket: ['#c2455c', '#2f5d8a', '#4f6b3a', '#7a4a5a'][i % 4], hair: ['#3a2a20', '#7a4a2a', '#1d1816'][i % 3], dress: i % 2 === 0, robe: i % 2 === 0 ? 170 : 0, bob: i % 2 === 0 ? '#5a3a22' : null, skin: ['#f6dcc4', '#b07a50', '#e2b48a', '#7a5238'][i % 4] });
+const SHOPPER = (i) => ({ jacket: ['#c2455c', '#2f5d8a', '#4f6b3a', '#7a4a5a'][i % 4], hair: ['#3a2a20', '#7a4a2a', '#1d1816'][i % 3], dress: i % 2 === 0, robe: i % 2 === 0 ? 170 : 0, bob: i % 2 === 0 ? '#5a3a22' : null, skin: ['#f6dcc4', '#b07a50', '#e2b48a', '#7a5238'][i % 4], earrings: i % 2 === 0, headband: i % 2 ? null : ['#f5c400', '#3fb5a5'][i % 4 / 2 | 0] });
 
 // ---- 2D pictures ----
 const calendar = (g, w, h, u) => {   // Thursday (turkey) → Friday, circled in red
@@ -58,20 +61,20 @@ const STORE_PROPS = [['counter', [0, 0, -2.6], { w: 5 }], ['shelf', [-4.4, 0, -4
 export const sets = {
   store: (W, S) => W.room({ wallTex: 'wallpaper', wall: '#6a8a7a', wall2: 'rgba(255,255,255,.12)', floor: 'tiles', floorOpts: { color: '#e8e0d0', color2: '#8e2a30', n: 6 }, window: 'city', props: STORE_PROPS,
     people: [
-      { who: OWNER, pos: [.4, 0, -1.7], h: 2.4, act: t => t < 4 ? { expr: t < 2.8 ? 'grin' : 'starstruck', hold: 'coins', arm: t < 2.8 ? 'hold' : 'up', react: [[.2, 'hop'], [2.85, 'jump']] }
+      { who: OWNER, pos: [.4, 0, -1.7], h: 2.4, act: t => t < 4 ? { expr: t < 2.8 ? 'grin' : 'hyped', hold: 'coins', arm: t < 2.8 ? 'hold' : 'up', react: [[.2, 'hop'], [2.85, 'jump']] }
         : t < 20.3 ? { hide: true } : t < 21.5 ? { expr: 'furious', arm: 'hips', react: [[20.5, 'shake']] } : t < 23.5 ? { expr: 'grin', hold: 'BIG FRIDAY!', arm: 'up', react: [[21.7, 'pop'], [22.6, 'hop']] }
-        : t < 36 ? { expr: 'sad', pose: 'slump', hold: 'BIG FRIDAY!', arm: 'hang', react: [[23.7, 'shake']] } : { expr: 'grin', hold: 'coins', arm: t < 37.3 ? 'up' : 'hold', react: [[36.4, 'jump']] } },   // settles into the first frame's pose for the loop
+        : t < 36 ? { expr: 'grumpy', pose: 'slump', hold: 'BIG FRIDAY!', arm: 'hang', react: [[23.7, 'shake']] } : { expr: 'grin', hold: 'coins', arm: t < 37.3 ? 'up' : 'hold', react: [[36.4, 'jump']] } },   // settles into the first frame's pose for the loop
       { who: SHOPPER(0), pos: [-1.0, 0, -.9], h: 2.3, act: t => t > 36 ? { expr: 'happy', hold: 'book', arm: 'hold' } : { hide: true } },
     ] }),
   studio: (W, S) => LIB.newsroom(W, { people: [{ who: 'host', pos: [0, 0, 0], h: 2.4, talk: true, act: t => t < 5 ? { expr: 'suspicious', react: [['not', 'shake']] } : { expr: t < 31 ? 'smug' : 'wink', react: [['not', 'shake', 1]] } }] }),
   streets: (W, S) => W.outdoor({ sky: 'golden', town: '1930s', townRadius: [16, 34], road: 'asphalt', roadW: 9, ground: 'cobble', birds: true, smoke: [[9, 9, -20]],
     traffic: [{ a: [-36, 0, -5], b: [36, 0, -5], n: 9, kind: 'car1950', lane: 1.8 }],
     walkers: [{ a: [-9, 0, -1.2], b: [9, 0, -1.2], n: 9, era: '1930s', speed: 2.1 }, { a: [-9, 0, .6], b: [9, 0, .6], n: 7, era: '1930s', speed: 1.7 }],
-    crowds: [{ center: [0, 0, -1.6], n: 12, spread: [9, 2.4], era: '1930s', exprs: ['happy', 'surprised', 'grin', 'worried'] }],
+    crowds: [{ center: [0, 0, -1.6], n: 12, spread: [9, 2.4], era: '1930s', exprs: ['excited', 'gasp', 'grin', 'panic', 'happy', 'surprised'] }],
     props: [['lamppost', [-3.5, 0, 1.6]], ['lamppost', [4, 0, 1.6]], ['billboard', [5, 0, -8], { w: 6, h: 3.2, draw: S.G.sponsor({ name: 'BIG FRIDAY!', line: 'SHOP DOWNTOWN', color: '#2f5d8a' }) }], ['branch', [-2.4, 4.6, 6.5], { w: 3, h: 1.6 }]],
     people: [
       { who: COP(0), pos: [0, 0, 1.4], h: 2.4, act: t => t < 15.4 ? { hide: true } : { expr: t < 16.4 ? 'determined' : 'tired', arm: 'up', react: [[15.6, 'nod']] } },
-      { who: SHOPPER(1), pos: [-1.2, 0, 2.2], h: 2.3, act: t => t > 10.2 && t < 11.7 ? { ...W.walk(t, [[10.2, [-2.2, 2.2]], [11.7, [.4, 2.2]]]), expr: 'grin', hold: 'book', arm: 'hold' } : { hide: true } },
+      { who: SHOPPER(1), pos: [-1.2, 0, 2.2], h: 2.3, act: t => t > 10.2 && t < 11.7 ? { ...W.walk(t, [[10.2, [-2.2, 2.2]], [11.7, [.4, 2.2]]]), expr: 'excited', hold: 'book', arm: 'hold' } : { hide: true } },
       { who: SHOPPER(2), pos: [1.2, 0, 2.6], h: 2.2, act: t => t > 10.2 && t < 11.7 ? { ...W.walk(t, [[10.2, [2.0, 2.6]], [11.7, [-.2, 2.6]]]), expr: 'happy', hold: 'shoe', arm: 'hold' } : { hide: true } },
     ] }),
   stadium: (W, S) => W.outdoor({ sky: 'dusk', ground: 'grass', groundOpts: { color: '#5aa04a' }, mountains: false, lit: .6, town: '1930s', townRadius: [40, 60],
@@ -81,12 +84,12 @@ export const sets = {
   station: (W, S) => LIB.office1930(W, { window: 'city', props: [['candle', [1.8, 1.06, -2.6]]],
     people: [
       { who: COP(1), pos: [-.5, 0, -.3], h: 2.4, act: t => ({ expr: t < 19.4 ? 'tired' : 'furious', bubble: t > 19.4 && t < 20.4 ? { text: 'BLACK FRIDAY!', kind: 'shout' } : t > 32.4 && t < 33.6 ? { text: 'UGH. AGAIN.', kind: 'say' } : null, hold: 'cup', arm: t < 19.4 ? 'drink' : 'point' }) },
-      { who: COP(2), pos: [.55, 0, -.6], h: 2.4, act: t => ({ expr: t < 19.4 ? 'sleepy' : 'angry', pose: t < 19.4 ? 'slump' : undefined, react: [[19.55, 'doubletake'], [20.1, 'hop']] }) },
+      { who: COP(2), pos: [.55, 0, -.6], h: 2.4, act: t => ({ expr: t < 19.4 ? 'sleepy' : t < 20.1 ? 'gasp' : 'angry', pose: t < 19.4 ? 'slump' : undefined, react: [[19.55, 'doubletake'], [20.1, 'hop']] }) },
     ] }),
   eighties: (W, S) => W.room({ wallTex: 'wallpaper', wall: '#c8a8c8', wall2: 'rgba(255,255,255,.15)', floor: 'carpet', floorOpts: { color: '#3a5a8a', trim: '#e8c8e8' }, window: 'day',
     props: [['sofa', [0, 0, -3.2], { color: 0xd06a8a }], ['screen', [0, 2.6, -4.3], { w: 2.6, h: 1.6, draw: (g, w, h, t) => { g.fillStyle = '#10203a'; g.fillRect(0, 0, w, h); g.fillStyle = '#f5c400'; g.font = `${h * .16}px "Archivo Black"`; g.textAlign = 'center'; g.fillText('NEWS AT 6', w / 2, h * .3); g.fillStyle = '#fff'; g.font = `${h * .1}px "Archivo Black"`; g.fillText('STORES "IN THE BLACK"', w / 2, h * .62); g.fillStyle = (t * 2 | 0) % 2 ? '#d0202c' : '#7a1010'; g.fillRect(w * .08, h * .82, w * .84, h * .06); } }]],
-    people: [{ who: { jacket: '#e85a8a', bob: '#c9a24a', dress: true, robe: 120, blush: true }, pos: [-.5, 0, -1.6], h: 2.3, act: t => ({ expr: 'starstruck', pose: 'sit', hold: 'cup', arm: t > 26 ? 'cheer' : 'drink', react: [[25.3, 'hop'], [26.1, 'cheer']] }) },
-      { who: { jacket: '#3a8ad8', hair: '#3a2a20', face: 'long' }, pos: [.6, 0, -1.7], h: 2.4, act: t => ({ expr: 'happy', pose: 'sit', arm: 'point' }) }] }),
+    people: [{ who: { jacket: '#e85a8a', bob: '#c9a24a', dress: true, robe: 120, blush: true, earrings: true, bow: '#f5c400' }, pos: [-.5, 0, -1.6], h: 2.3, act: t => ({ expr: 'starstruck', pose: 'sit', hold: 'cup', arm: t > 26 ? 'cheer' : 'drink', react: [[25.3, 'hop'], [26.1, 'cheer']] }) },
+      { who: { jacket: '#3a8ad8', hair: '#3a2a20', face: 'long', headband: '#e85a8a' }, pos: [.6, 0, -1.7], h: 2.4, act: t => ({ expr: 'amazed', pose: 'sit', arm: 'point' }) }] }),
   mall: (W, S) => LIB.modernCity(W, { crowds: [{ center: [0, 0, -2], n: 20, spread: [14, 4], era: 'modern', cheer: [[34.6, 36.4]] }], walkers: [{ a: [-10, 0, 1], b: [10, 0, 1], n: 8, era: 'modern', speed: 2 }],
     props: [['billboard', [-4, 0, -10], { w: 7, h: 3.4, draw: S.G.sponsor({ name: 'BLACK FRIDAY', line: 'DOORBUSTER DEALS', color: '#1d1816' }) }]] }),
 };

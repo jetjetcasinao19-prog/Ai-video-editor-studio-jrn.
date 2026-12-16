@@ -149,6 +149,23 @@ function pose(i, t) {
   if (!s.hold && !s.graphic && s.A.p.distanceTo(s.B.p) < .15 && Math.abs(s.A.fov - s.B.fov) < 1) m.fov *= 1 - .07 * smooth(kk);   // no dead-still shots: a slow push in (s.hold keeps it still)
   return m;
 }
+// face rescue (round 2): when a face is partly cut by the frame edge, the camera turns a little toward it, so auto angles never chop heads.
+// It works on the frame as drawn: the turn grows as the face slides out and fades away once a face is mostly gone (it was meant to leave),
+// so it is smooth from frame to frame. shot.rescue = false or meta.faceRescue = false turns it off.
+function faceRescue(set) {
+  camera.updateMatrixWorld(); let best = null; const m = H * .045, tanV = Math.tan(camera.fov * Math.PI / 360), tanH = tanV * Wn / H;
+  for (const q of set.people || []) { if (!q.mesh.visible) continue;
+    const hh = q.mesh.geometry.parameters.height, c = q.mesh.position.clone().add(V(0, hh * (1180 - 444) / 1240, 0)), top = c.clone().add(V(0, hh * 184 / 1240, 0));
+    const pc = c.clone().project(camera), pt = top.clone().project(camera); if (pc.z > 1 || pc.z < -1) continue;
+    const x = (pc.x + 1) / 2 * Wn, y = (1 - pc.y) / 2 * H, r = Math.abs((1 - pt.y) / 2 * H - y); if (r < 18 * S || r > H * .3) continue;
+    const out = Math.max(0, -(x - r), x + r - Wn, -(y - r), y + r - H) / (2 * r); if (out <= 0 || out >= .9) continue;
+    const w = 1 - smooth(clamp((out - .6) / .3));   // a face that is nearly gone is let go
+    const dx = x - r - m < 0 ? x - r - m : x + r + m > Wn ? x + r + m - Wn : 0, dy = y - r - m < 0 ? y - r - m : y + r + m > H ? y + r + m - H : 0;
+    if (!best || r * w > best.k) best = { k: r * w, dx: dx * w, dy: dy * w }; }
+  if (!best) return;
+  const lim = H * .14, dx = cl(best.dx, -lim, lim), dy = cl(best.dy, -lim, lim);
+  camera.rotateY(-Math.atan(dx / (Wn / 2) * tanH)); camera.rotateX(-Math.atan(dy / (H / 2) * tanV)); camera.updateMatrixWorld();
+}
 function render3d(i, t) {
   const s = SEG[i], set = SETS[s.set], p = pose(i, t); ctx.shot = i;
   camera.position.copy(p.p); camera.fov = p.fov; camera.updateProjectionMatrix();
@@ -157,7 +174,7 @@ function render3d(i, t) {
   const hand = s.handheld ?? (s.auto ? 1.7 : 1); camera.position.x += (Math.sin(t * 2.3) * .012 + Math.sin(t * 5.1) * .006) * hand; camera.position.y += Math.sin(t * 2.9) * .012 * hand;
   if (s.shake) { const [t0, d, a] = s.shake; if (t > t0 && t < t0 + d) camera.position.y += Math.sin(t * 95) * a * (t0 + d - t) / d; }
   camera.lookAt(p.l); camera.rotateZ(p.roll);
-  set.update(t, camera, ctx); renderer.render(set.scene, camera);
+  set.update(t, camera, ctx); if (s.rescue !== false && meta.faceRescue !== false) faceRescue(set); renderer.render(set.scene, camera);
   if (set.sunDir) { const p = camera.position.clone().addScaledVector(set.sunDir, 300).project(camera); ctx.sun = p.z < 1 ? [(p.x + 1) / 2 * Wn, (1 - p.y) / 2 * H] : null; } else ctx.sun = null;
   ctx.focus = camera.position.distanceTo(pose(i, t).l) * (s.focus ?? 1);
   if (s.rack) { // rack focus: rack: [[seconds into the shot, [x, y, z]], …] — the focus slides from one point to the next
@@ -311,6 +328,9 @@ function finish(t, set) {
   const LOOK = { ancient: ['#c8904a', .3, .5, .82, .38], war: ['#6a8aa8', .32, .56, .55, .1], cold: ['#5a8ad0', .3, .48, .75, 0], fifties: ['#f0a070', .26, .42, 1.3, .18], night: ['#3a4a9a', .34, .56, .7, 0], warm: ['#f0b060', .24, .42, 1.12, .12] }[meta.look];
   if (LOOK) { spd.filter = `saturate(${LOOK[3]}) sepia(${LOOK[4]})`; spd.drawImage(out, 0, 0); spd.filter = 'none'; o.drawImage(spdC, 0, 0);
     o.globalCompositeOperation = 'soft-light'; o.globalAlpha = LOOK[1]; o.fillStyle = LOOK[0]; o.fillRect(0, 0, Wn, H); o.globalCompositeOperation = 'source-over'; o.globalAlpha = 1; }
+  // split-tone (round 2): cool teal lifts the shadows, a warm cream wash on the highlights — the cinematic cartoon grade (meta.splitTone = false turns it off)
+  if (!LOOK && meta.splitTone !== false) { const st = meta.splitTone ?? 1; o.globalCompositeOperation = 'screen'; o.globalAlpha = .22 * st; o.fillStyle = '#0b2c36'; o.fillRect(0, 0, Wn, H);
+    o.globalCompositeOperation = 'multiply'; o.globalAlpha = .45 * st; o.fillStyle = '#fff0d8'; o.fillRect(0, 0, Wn, H); o.globalCompositeOperation = 'source-over'; o.globalAlpha = 1; }
   const g = o.createRadialGradient(Wn / 2, H * .47, H * .28, Wn / 2, H / 2, H * .66); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(20,8,6,${LOOK ? LOOK[2] : .40})`); o.fillStyle = g; o.fillRect(0, 0, Wn, H);
 }
 // ---- more viral kit (Dec 2026) ----
@@ -345,6 +365,42 @@ function foreground(t) { const kind = meta.softForeground; if (!kind) return;   
 // (1) meta.hook = 'IT NEVER HAPPENED?' — a big bold question over the first 1.6 s (variant B: meta.hookB)
 // (2) meta.rehook = [when, 'BUT…'] — at the twist (~40 % in): a flash, a punch-in and a slanted banner for 1.2 s
 // (6) meta.pops = [[when, '490 BC', seconds?], …] — a key number or name pops up as chunky 3D letters
+// ---- auto viral (round 2, Dec 2026): a film that leaves these out still gets them. meta.autoViral = false turns it all off ----
+// hook card (a short first sentence, or the title), a "BUT…" banner at a sentence that starts with But / However between 25 % and 65 %,
+// number pops for years, money and big numbers (3 at most, 4 s apart), money bursts on money words, and a pinned-comment question
+const AV = meta.autoViral !== false, AUTO = [];
+if (AV) {
+  const plain = w => w.replace(/^[^A-Za-z0-9$]+|[^A-Za-z0-9%']+$/g, '');
+  const sents = []; { let cur = []; for (const w of Wd) { cur.push(w); if (/[.!?]["']?$/.test(w.w)) { sents.push(cur); cur = []; } } if (cur.length) sents.push(cur); }
+  const segAt = t => { let i = SEG.length - 1; while (i > 0 && SEG[i].t > t) i--; return SEG[i]; };
+  if (!meta.hook && sents.length) {
+    const first = sents[0].map(w => w.w).join(' ').replace(/[.]+$/, ''), ttl = (meta.title || '').replace(/[.]+$/, '');
+    meta.hook = (sents[0].length <= 6 ? first : ttl && ttl.split(/\s+/).length <= 6 ? ttl : sents[0].slice(0, 5).map(w => plain(w.w)).join(' ') + '…').toUpperCase();
+    AUTO.push('hook');
+  }
+  if (!meta.rehook) {
+    const i = Wd.findIndex((w, k) => k > 0 && /^(but|however)$/i.test(plain(w.w)) && /[.!?]["']?$/.test(Wd[k - 1].w) && w.start > T * .25 && w.start < T * .65);
+    if (i > 0) { meta.rehook = [Wd[i].start, 'BUT…']; AUTO.push('rehook'); }
+  }
+  const busy = (t, pad) => (meta.freeze || []).some(f => { const a = typeof f[0] === 'string' ? at(f[0]) : f[0]; return t > a - pad && t < a + (f[3] ?? 1.1) + pad; })
+    || (meta.rehook && Math.abs(t - (typeof meta.rehook[0] === 'string' ? at(meta.rehook[0]) : meta.rehook[0])) < 1.4) || t < (meta.hookDur ?? 1.6) + .4 || t > T - 1.5 || segAt(t).graphic;
+  if (!meta.pops) {
+    const NUM = /^\$?\d[\d,]*(\.\d+)?(s|%|k)?$/i, MULT = /^(thousand|million|billion|trillion|percent)$/i, out = [];
+    Wd.forEach((w, k) => { const v = plain(w.w); if (!NUM.test(v)) return; const n = +v.replace(/[$,%sk]/gi, '');
+      const year = /^\d{4}s?$/.test(v) && n >= 1000 && n <= 2099, nx = Wd[k + 1] && plain(Wd[k + 1].w), money = v.startsWith('$') || (nx && /^dollars?$/i.test(nx));
+      if (!year && !money && !(nx && MULT.test(nx)) && n < 100) return;
+      const txt = v + (nx && MULT.test(nx) ? ' ' + (nx.toLowerCase() === 'percent' ? '%' : nx.toUpperCase()) : '') + (!v.startsWith('$') && nx && /^dollars?$/i.test(nx) ? ' DOLLARS' : '');
+      if (busy(w.start, .3) || out.some(o2 => Math.abs(o2[0] - w.start) < 4)) return; if (out.length < 3) out.push([w.start, txt.replace(' %', '%'), 1.2]); });
+    if (out.length) { meta.pops = out; AUTO.push('pops ×' + out.length); }
+  }
+  if (!(meta.fx || []).some(f => f[1] === 'money')) {
+    const MON = /^(money|cash|profit|profits|dollars?|million|millions|billion|billions|rich|paid|pay|price|prices|cost|costs|sales|fortune|bucks)$/i, add = [];
+    for (const w of Wd) { if (!MON.test(plain(w.w)) || busy(w.start, 0) || add.some(a => w.start - a[0] < 5) || (meta.fx || []).some(f => Math.abs((typeof f[0] === 'string' ? at(f[0]) : f[0]) - w.start) < 1)) continue; if (add.length < 2) add.push([w.start, 'money', .9]); }
+    if (add.length) { meta.fx = [...(meta.fx || []), ...add]; AUTO.push('money ×' + add.length); window.AUTOCASH = add.map(a => a[0]); }
+  }
+  if (!meta.question) { meta.question = 'Did you already know this one? Tell me what surprised you most!'; AUTO.push('question'); }
+}
+window.AUTOVIRAL = AUTO;
 const HOOKTXT = VARIANT === 'B' && meta.hookB ? meta.hookB : meta.hook, HOOKD = meta.hookDur ?? 1.6;
 const REH = meta.rehook ? [typeof meta.rehook[0] === 'string' ? at(meta.rehook[0]) : meta.rehook[0], meta.rehook[1]] : null;
 const POPS = (meta.pops || []).map(([w, txt, d = 1.3]) => [typeof w === 'string' ? at(w) : w, txt, d]);
@@ -500,6 +556,12 @@ for (const w of [].concat(meta.follow || [])) { const a = typeof w === 'string' 
 if (meta.autoHits !== false) { let last = -9; const near = t => SFX.some(x => Math.abs(x[0] - t) < .3);
   const marks = [...SEG.slice(1).filter(s => s.graphic || s.split || (s.tr && ['scroll', 'zoom', 'flash'].includes(s.tr[0]))).map(s => s.t), ...(REH ? [REH[0]] : []), ...POPS.map(p => p[0])].sort((a, b) => a - b);
   for (const m of marks) { if (m - last < 3.5 || m < .8) continue; last = m; if (!near(m - .8)) SFX.push([m - .8, 'riser', .45, .8]); if (!near(m)) SFX.push([m, 'impact', .5]); } }
+if (AV) { const near = (t, d = .35) => SFX.some(x => Math.abs(x[0] - t) < d);
+  if (HOOKTXT && !near(.05)) SFX.push([.03, 'slideup', .5]);   // the hook card zips in
+  if (REH && !near(REH[0] - .05, .2)) SFX.push([REH[0] - .02, 'bonk', .45]);   // the twist lands with a cartoon bonk
+  for (const a of window.AUTOCASH || []) SFX.push([a + .12, 'cash', .45]);
+  for (const [a] of POPS) if (!near(a + .05, .2)) SFX.push([a + .04, 'squeak', .35]);
+  const last = Wd.findIndex((w, k) => k > 0 && /[.!?]["']?$/.test(Wd[k - 1].w) && w.start > T - 4.5); if (last > 0 && !near(Wd[last].start)) SFX.push([Wd[last].start, 'tada', .4]); }
 for (const [t0, kind] of FXL) { const k = kind.split(':')[0]; SFX.push([t0, { money: 'coins', confetti: 'cheer', stamp: 'stamp', bulb: 'ding', punch: 'hit', shake: 'thud', hearts: 'sparkle', sparkle: 'sparkle' }[k] || 'pop', .8]); }
 const VFX = (meta.voiceFx || []).map(([a, b, k]) => [typeof a === 'string' ? at(a) : a, typeof b === 'string' ? Wd.find(w => w.start >= at(b) - .01).end : b, k]);
 window.META = { title: meta.title, hook: meta.hook, hookB: meta.hookB, thumbAt: meta.thumbAt, thumbText: meta.thumbText, question: meta.question, description: meta.description, sources: (meta.sources || []).map(x => x[1]), brandKit: meta.brandKit || '' };

@@ -4,6 +4,7 @@
 //   beard, bigBeard, mustache, glasses, blush, skin }
 //   hat:  helmet | pickel | brodie | m1 | turban | santa | tophat | bowler | cap | beret | crown | hood | none
 //   hair: a colour (short hair under/without a hat); wig / bob: a colour; beard / bigBeard: a colour
+//   headband / bow: a colour; earrings: true (gold) or a colour — they swing a little as the person moves
 // o: { expr: deadpan|smug|happy|smile|grin|angry|shock|closed, arm: hang|point|scroll|up|hips|chin|shrug|bow|reins|wave|hold|paint,
 //   talk 0..1, blink, look:[x,y], walk, lean, tilt, t, hold: (c) => {...} drawing in the front hand }
 export const INK = '#17110f';
@@ -74,6 +75,17 @@ export const EXPR = {
   dead: { eye: 'x', mouth: 'flat' },
   embarrassed: { eye: 'arc', brow: -.25, mouth: 'wobble', fx: ['blush', 'sweat'] },
   closed: { eye: 'shut', noBrows: true, mouth: 'flat' },
+  // round 2 (Dec 2026): bigger cartoon reactions, built from the same eyes, mouths and effects
+  excited: { eye: 'wide', brow: -.08, browUp: 16, mouth: 'laugh', fx: ['sparkle'] },
+  hyped: { eye: 'star', brow: -.1, browUp: 18, mouth: 'laugh', fx: ['sparkle'] },
+  amazed: { eye: 'star', browUp: 20, mouth: 'O' },
+  gasp: { eye: 'wide', brow: -.15, browUp: 26, mouth: 'O', fx: ['sweat'] },
+  panic: { eye: 'wide', brow: -.38, browUp: 20, mouth: 'wobble', fx: ['sweat', 'pale'] },
+  mischief: { eye: 'narrow', brow: .22, mouth: 'smirk' },
+  cheeky: { eye: ['dot', 'arc'], brow: 'odd', mouth: 'tongue' },
+  triumphant: { eye: 'shut', brow: -.12, browUp: 10, mouth: 'laugh', fx: ['sparkle'] },
+  grumpy: { eye: 'lidLow', brow: .3, mouth: 'frown' },
+  sheepish: { eye: 'arc', brow: -.22, mouth: 'side', fx: ['blush'] },
 };
 const OPEN = new Set(['lid', 'lidAngry', 'lidLow', 'dot', 'wide', 'sad', 'narrow', 'up']);
 const spec = e => EXPR[e] || EXPR.deadpan;
@@ -308,6 +320,9 @@ export function drawPerson(c, kind, o = {}) {
       if (O.wig) HEADS.wigFront(c, O.wig);
       if (O.bob) HEADS.bobFront(c);
       if (O.hat && O.hat !== 'none' && O.hat !== 'helmet') HEADS[O.hat](c, O.hatColor); else if (O.hat === 'helmet') HEADS.helmet(c);
+      if (O.headband && !o.back) { c.beginPath(); c.moveTo(-186, -78); c.bezierCurveTo(-204, -214, 204, -214, 186, -78); c.lineWidth = 30; c.strokeStyle = INK; c.stroke(); c.lineWidth = 20; c.strokeStyle = O.headband; c.stroke(); }
+      if (O.bow && !o.back) { c.save(); c.translate(118, -150); c.rotate(.35 + Math.sin(t * 5) * .04); for (const k of [-1, 1]) { c.beginPath(); c.moveTo(0, 0); c.lineTo(k * 62, -34); c.lineTo(k * 62, 34); c.closePath(); paint(c, O.bow, 8); } c.beginPath(); c.arc(0, 0, 16, 0, TAU); paint(c, O.bow, 8); c.restore(); }
+      if (O.earrings && !o.back) for (const k of [-1, 1]) { const sw2 = Math.sin(t * 4 + k) * 4; c.beginPath(); c.arc(k * 190 + sw2, 82, 12, 0, TAU); paint(c, O.earrings === true ? '#f2c230' : O.earrings, 6); }
       if (O.mustache && !o.back) { c.beginPath(); c.moveTo(-52,72); c.quadraticCurveTo(-20,56,0,70); c.quadraticCurveTo(20,56,52,72); paint(c, null, 9); }
     }
     c.restore();
