@@ -160,7 +160,13 @@ Python 3.9+. Not part of the phone app and left out of Pages.
 In Claude's cloud session `setup.sh` stops at Playwright's browser download (blocked). After it has installed
 `kit/node_modules`, copy `dist/gsap.min.js` from `npm pack gsap@3.12.5` into `claude-animation-skills/kit/vendor/`
 and set both `HYPERFRAMES_BROWSER_PATH` and `PRODUCER_HEADLESS_SHELL_PATH` to the `chrome-headless-shell` under
-`/opt/pw-browsers/` (tested with `/graph` only; the voice styles are untested there). The Origin of Things shorts still use
+`/opt/pw-browsers/` (tested with `/graph`). `/stick-figure` also works there: `bash kit/setup.sh --voice` fails at the
+browser step, so create `kit/.venv` and download the Kokoro and Parakeet models by hand (the commands are in `setup.sh`),
+then `export CHROME=<that chrome-headless-shell>` before `make.sh`.
+`/stick-figure` was upgraded for the owner in Dec 2026 (crew pass): **Folio**, the host from the owner's model sheet, as the main
+character (`engine/template/web/folio.js`), real walk/run/jump cycles, a fast camera toolkit (`camera.js`), the Michael+Puck voice, hair/hats/outfits/20+ expressions/lip-sync, a world kit (city, cars, roads, nature, animals, weather, money), FX,
+colour grade + glow, word-highlight captions, `sfxlib.py` sound + music beds, and the "Why is every taxi in New York yellow?"
+example (`skills/stick-figure/engine/examples/yellow-taxi/`). Its SKILL.md has the crew rules for viral reels. The Origin of Things shorts still use
 `animate/origin3d/` unless the owner asks for one of these styles.
 
 ## Brand kits — the owner has TWO channels

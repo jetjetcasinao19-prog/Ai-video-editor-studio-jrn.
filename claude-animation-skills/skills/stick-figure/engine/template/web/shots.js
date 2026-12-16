@@ -3,8 +3,8 @@ const YOU = { cols: PAL.red, hat: 'bandana', hatCol: '#d8312b', dotCol: '#fff' }
 const PATCH = { cols: PAL.yellow, hat: 'bandana', hatCol: '#6c43c0', dotCol: '#fff' };
 const SAILOR = { cols: PAL.blue, hat: 'sailor', belt: false };
 const C = (base, extra) => Object.assign({}, base, extra);
-const walkLegs = (t, sp = 9, amp = .55) => ({ L: [Math.sin(t * sp) * amp + .05, -Math.max(0, Math.sin(t * sp + 1)) * .7], R: [-Math.sin(t * sp) * amp + .05, -Math.max(0, -Math.sin(t * sp + 1)) * .7] });
-const walkArms = (t, sp = 9, amp = .6) => ({ L: [.3 - Math.sin(t * sp) * amp, -.3], R: [.3 + Math.sin(t * sp) * amp, -.3] });
+const walkLegs = (t, sp = 9, amp = .55) => gait(t, { speed: sp, stride: amp }).legs;
+const walkArms = (t, sp = 9, amp = .6) => gait(t, { speed: sp, armSwing: amp }).arms;
 const handheld = (t, a = 4) => shake(t * .35, a, 1, 2);
 
 // deck background (sky, sea, pillars, bulwark, floor)
@@ -27,10 +27,9 @@ const SHOTS = [];
 SHOTS.push({ start: 0, end: 3.8, tr: 'whip', draw(ctx, lt, t) {
   const hh = handheld(t, 3);
   const cam = { x: 540 + hh[0], y: 900 + hh[1] - lt * 10, z: 1 + lt * .035, r: Math.sin(t * .5) * .006 };
-  ctx.save(); ctx.filter = 'blur(5px)'; deckBG(ctx, t, cam, { sun: [900, 160, 70], sunPow: .7 });
+  layer(ctx, ctx => { deckBG(ctx, t, cam, { sun: [900, 160, 70], sunPow: .7 });
   applyCam(ctx, cam, 1); drawBarrel(ctx, 140, 1260, 1.6); drawCannon(ctx, 980, 1240, 1.2, -.05, -1);
-  drawStick(ctx, C(YOU, { x: 260, y: 1180, s: 330, face: { eyes: 'normal', look: [.6, 0], mouth: 'smile' }, arms: { L: [.3, -.1], R: [2.4, .4] } }));
-  ctx.restore();
+  drawStick(ctx, C(YOU, { x: 260, y: 1180, s: 330, face: { eyes: 'normal', look: [.6, 0], mouth: 'smile' }, arms: { L: [.3, -.1], R: [2.4, .4] } })); }, 'blur(5px)');
   applyCam(ctx, cam, 1);
   const lift = kf(lt, [[2.82, 0], [3.12, 1, backOut]]);
   const reach = kf(lt, [[2.5, 0], [2.85, 1]]);
