@@ -56,7 +56,7 @@ export const sets = {
   court: (W, S) => gymRoom(W, { props: [['sign', [-4, 0, -4.2], { text: 'YMCA · HOLYOKE' }]],
     people: [...[0, 1, 2, 3].map(i => ({ who: BIZ(i), pos: [[-2, 0, -2], [2, 0, -2.4], [-1, 0, -3.8], [1.2, 0, -1.2]][i], h: 2.3, act: t => ({ expr: ['dizzy', 'tired', 'scared', 'shock'][i], arm: ['facepalm', 'hang', 'cover', 'up'][i], hold: i === 1 ? HD(bball, 100) : undefined, react: [[12.9 + i * .2, 'jump']] }) }))] }),
   office: (W, S) => LIB.office1930(W, { props: [['officedesk', [0, 0, -2.6]], ['papers', [0, 1.06, -2.6]], ['shelf', [-3.8, 0, -3.6]]],
-    people: [{ who: MORGAN, pos: [0, 0, -1.6], h: 2.4, talk: true, act: t => ({ expr: t < 25.7 ? 'confused' : 'proud', arm: t < 25.7 ? 'present' : 'phone', hold: t < 24 ? HD(bball, 110) : t < 25.7 ? HD(bladder, 110) : 'phone', react: [[23.6, 'shake'], [25.3, 'shake']] }) }] }),
+    people: [{ who: MORGAN, pos: [0, 0, -1.6], h: 2.4, talk: true, act: t => ({ expr: t < 25.7 ? 'confused' : 'proud', arm: t < 25.7 ? 'present' : 'hold', hold: t < 24 ? HD(bball, 110) : t < 25.7 ? HD(bladder, 110) : 'phone', react: [[23.6, 'shake'], [25.3, 'shake']] }) }] }),
   hall: (W, S) => gymRoom(W, { wall: '#c8b890', props: [['screen', [0, 1.9, -3], { w: 4.4, h: .9, draw: net }], ['sign', [4, 0, -4.2], { text: 'SPRINGFIELD 1896' }]],
     crowds: [{ center: [-2, 0, -1.2], n: 7, spread: [4, 1.2], era: '1860s', h: 2.2, exprs: ['think', 'happy', 'smile'], cheer: [[32.6, 34.2]] }],
     people: [{ who: { jacket: '#2a2a30', inner: '#f4f0e6', hair: '#e8e4dc', beard: '#e8e4dc', glasses: true, skin: '#f0c8a0' }, pos: [3, 0, -1.8], h: 2.4, act: t => ({ expr: t < 30.6 ? 'think' : 'grin', arm: t < 30.6 ? 'chin' : 'point', bubble: t > 31 && t < 32.4 ? { text: 'Volleying!', kind: 'speech' } : null }) }] }),
