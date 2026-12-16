@@ -16,10 +16,11 @@ import { LIB } from '../../origin3d/library.js';
 export const meta = {
   title: 'The Christmas Truce of 1914', slug: 'christmas-truce-o3d', voice: 'voice.mp3', duration: 39.92,
   pace: 1.2, pulse: .025, punch: .1, camSpeed: 1.6, master: true,
+  hook: 'ENEMIES STOPPED FIGHTING', hookB: 'FOR CHRISTMAS, 1914', question: 'Would you have climbed out of the trench?', thumbText: 'ENEMIES STOPPED FIGHTING', thumbAt: 2.2,
   light: [[31.94, 'sunburst', 1.4]],
   hot: /enemies|stopped|christmas|no\.|singing|silent|night|soccer|furious|never|peace/i,
   freeze: [[19.0, 'STILLE NACHT', '"Silent Night", sung in German', .9]],
-  fx: [['no.', 'stamp:REFUSED', 1.3], ['soccer.', 'fly:star', 1.1], ['order', 'stamp:FORBIDDEN', 1.4], ['furious.', 'shake', .5], ['peace.', 'sparkle', 1.4]],
+  fx: [[3.31, 'punch', .3], [9.39, 'shake', .3], ['no.', 'stamp:REFUSED', 1.3], ['soccer.', 'fly:star', 1.1], ['order', 'stamp:FORBIDDEN', 1.4], ['furious.', 'shake', .5], ['peace.', 'sparkle', 1.4]],
   sources: [['December', 'Imperial War Museums · BBC History'], ['Pope', 'Imperial War Museums']],
   palette: ['#10183a', '#2f4a8a', '#e8eef6', '#7a6a40', '#6a7066', '#e2b64a', '#b5232f'], paletteStrength: .2,
 };
