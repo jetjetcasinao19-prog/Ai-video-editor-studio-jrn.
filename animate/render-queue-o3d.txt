@@ -1,10 +1,1 @@
-emu-war-o3d
-dancing-plague-o3d
-molasses-flood-o3d
-zanzibar-o3d
-eiffel-tower-o3d
-napoleon-o3d
-viking-helmets-o3d
-pisa-o3d
-great-fire-o3d
-hundred-years-war-o3d
+# 2.5D STICKMAN CARTOON shorts to render in the cloud (one project folder per line); pushing a change starts it

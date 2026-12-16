@@ -150,7 +150,7 @@ function pose(i, t) {
   return m;
 }
 function render3d(i, t) {
-  const s = SEG[i], set = SETS[s.set], p = pose(i, t); ctx.shot = i;
+  const s = SEG[i], set = SETS[s.set], p = pose(i, t); ctx.shot = i; ctx.cutT = s.t;
   camera.position.copy(p.p); camera.fov = p.fov; camera.updateProjectionMatrix();
   if (set.bounds && s.inside !== false) { const B = set.bounds; camera.position.x = cl(camera.position.x, -B.x, B.x); camera.position.y = cl(camera.position.y, B.y[0], B.y[1]); camera.position.z = cl(camera.position.z, B.z[0], B.z[1]); }
   else if (camera.position.y < .2) camera.position.y = .2;
@@ -294,6 +294,12 @@ function finish(t, set) {
   if (set.rain && t >= (set.rainFrom ?? -1)) { o.save(); o.strokeStyle = 'rgba(210,225,245,.42)'; o.lineWidth = 2.2 * S; o.beginPath();
     for (let i = 0; i < 260; i++) { const x = ((i * 173.3) % Wn + t * 90 * S) % Wn, sp = 1 + (i % 5) * .25, y = ((i * 311.7) + t * 2600 * S * sp) % (H + 200) - 100, l = (28 + (i % 4) * 14) * S; o.moveTo(x, y); o.lineTo(x - l * .12, y + l); }
     o.stroke(); o.restore(); }
+  // dry ground (sand, dirt): warm dust drifting through the light, and a low haze over the horizon
+  if (set.dust && !SEG[ctx.shot]?.graphic) { o.save(); o.globalCompositeOperation = 'screen';
+    for (let i = 0; i < 70; i++) { const sp = .4 + (i % 7) * .12, x = ((i * 211.7) % Wn + t * 40 * S * sp) % Wn, y = ((i * 397.3) % H + Math.sin(t * .8 + i) * 18 * S), r = (1.2 + (i % 4)) * S;
+      o.globalAlpha = .18 + .14 * Math.sin(t * 2 + i); o.fillStyle = '#ffd9a0'; o.beginPath(); o.arc(x, y, r, 0, TAU); o.fill(); }
+    const hz = o.createLinearGradient(0, H * .35, 0, H * .62); hz.addColorStop(0, 'rgba(255,214,160,0)'); hz.addColorStop(.5, 'rgba(255,214,160,.10)'); hz.addColorStop(1, 'rgba(255,214,160,0)');
+    o.globalAlpha = 1; o.fillStyle = hz; o.fillRect(0, H * .35, Wn, H * .27); o.restore(); }
   const grade = SEG[ctx.shot]?.grade || set.grade;
   sm.filter = `blur(${3 * S}px) brightness(.72) contrast(2.3)`; sm.drawImage(out, 0, 0, small.width, small.height); sm.filter = 'none';   // glow only from real highlights (no haze over the darks)
   o.globalCompositeOperation = 'screen'; o.globalAlpha = .13; o.drawImage(small, 0, 0, Wn, H);
@@ -306,7 +312,9 @@ function finish(t, set) {
   o.globalCompositeOperation = 'source-over'; o.globalAlpha = 1;
   if (PAL) { const id = o.getImageData(0, 0, Wn, H), d = id.data; for (let i = 0; i < d.length; i += 4) { const k = ((d[i] >> 3) << 10) | ((d[i + 1] >> 3) << 5) | (d[i + 2] >> 3); d[i] = PAL[k * 3]; d[i + 1] = PAL[k * 3 + 1]; d[i + 2] = PAL[k * 3 + 2]; } o.putImageData(id, 0, 0); }
   // crisp pop (Dec 2026): a little more contrast and colour, the cartoon look of the reference channels
-  if (!meta.look) { spd.filter = `contrast(${meta.pop?.[0] ?? 1.08}) saturate(${meta.pop?.[1] ?? 1.16})`; spd.drawImage(out, 0, 0); spd.filter = 'none'; o.drawImage(spdC, 0, 0); }
+  // film split-tone (crew pass): the blacks lift to a deep teal, so warm skin and lights pop against cool shadows
+  if (meta.splitTone !== false) { o.globalCompositeOperation = 'lighten'; o.globalAlpha = 1; o.fillStyle = meta.shadowTint || '#12262c'; o.fillRect(0, 0, Wn, H); o.globalCompositeOperation = 'source-over'; }
+  if (!meta.look) { spd.filter = `contrast(${meta.pop?.[0] ?? 1.1}) saturate(${meta.pop?.[1] ?? 1.2})`; spd.drawImage(out, 0, 0); spd.filter = 'none'; o.drawImage(spdC, 0, 0); }
   // [tint, tint strength, vignette, saturation, sepia]
   const LOOK = { ancient: ['#c8904a', .3, .5, .82, .38], war: ['#6a8aa8', .32, .56, .55, .1], cold: ['#5a8ad0', .3, .48, .75, 0], fifties: ['#f0a070', .26, .42, 1.3, .18], night: ['#3a4a9a', .34, .56, .7, 0], warm: ['#f0b060', .24, .42, 1.12, .12] }[meta.look];
   if (LOOK) { spd.filter = `saturate(${LOOK[3]}) sepia(${LOOK[4]})`; spd.drawImage(out, 0, 0); spd.filter = 'none'; o.drawImage(spdC, 0, 0);
@@ -371,7 +379,8 @@ function rehook(t) {
 }
 function pops(t) {
   for (const [a, txt, d] of POPS) { const u = t - a; if (u < 0 || u > d) continue; const k = eo(clamp(u / .22)), e = smooth(clamp((u - d + .2) / .2)), bob = Math.sin(u * 5) * 6 * S;
-    o.save(); o.globalAlpha = 1 - e; o.translate(Wn / 2, H * .2 + (1 - k) * 160 * S + bob); o.rotate(-.05 + .05 * k); o.transform(1, 0, -.12 * (1 - k), 1, 0, 0); o.scale(.4 + .6 * k + .08 * Math.sin(clamp(u / .35) * Math.PI), .4 + .6 * k);
+    const onCard = (() => { let j = SEG.length - 1; while (j > 0 && SEG[j].t > t) j--; return !!(SEG[j].graphic || SEG[j].split); })();
+    o.save(); o.globalAlpha = 1 - e; o.translate(Wn / 2, H * (onCard ? .63 : .2) + (1 - k) * 160 * S + bob); o.rotate(-.05 + .05 * k); o.transform(1, 0, -.12 * (1 - k), 1, 0, 0); o.scale(.4 + .6 * k + .08 * Math.sin(clamp(u / .35) * Math.PI), .4 + .6 * k);
     bigWords(txt, 0, 0, 120 * S, { fill: HOTC, depth: 10 }); o.restore(); }
 }
 // era tags: [start (s or word), end, big, small]
@@ -391,6 +400,9 @@ const HOT = meta.hot || /^$/;
 // captions: meta.captions = 'pop' (one or two words, the default) | 'karaoke' (a short line, the spoken word lit) |
 // 'typewriter' (typed letters on a strip) | 'hand' (handwritten, a marker under the hot words) | 'comic' (bouncy cartoon type)
 const HOTC = meta.hotColor || '#f5c400';
+// the hot words give the cast a beat to move on (world.js uses it for a small hop on every key word)
+const BEATS = Wd.filter(w => HOT.test(w.w)).map(w => w.start); ctx.autoAct = meta.autoAct !== false;
+ctx.beat = meta.beat === false ? null : t => { let b = 0; for (const s0 of BEATS) { const u = t - s0; if (u > -.02 && u < .3) b = Math.max(b, Math.sin(clamp((u + .02) / .32) * Math.PI)); } return b; };
 const LINES = (() => { const out = []; let cur = []; Wd.forEach((w, i) => { cur.push(w); const n = Wd[i + 1]; if (cur.length >= 4 || /[.!?]$/.test(w.w) || !n || n.start - w.end > .3) { out.push(cur); cur = []; } }); return out; })();
 function fitFont(fam, size, text, maxW, weight = '') { let fs = size; o.font = `${weight}${fs * S}px ${fam}`; while (o.measureText(text).width > maxW && fs > 12) o.font = `${weight}${(fs -= 3) * S}px ${fam}`; return fs; }
 // (2) captions dodge faces: for each caption chunk, if a face sits in the caption band, move it to a clear band

@@ -126,7 +126,7 @@ function paperBg2(g, w, h, col = PAPER) { g.fillStyle = 'rgba(0,0,0,.4)'; g.fill
 
 // visual metaphors over the picture: meta.fx = [[when, 'money' | 'confetti' | 'stamp:TEXT' | 'bulb' | 'punch' | 'shake' | 'hearts' | 'sparkle'], …]
 export function overlayFx(g, W, H, kind, u, S = 1) {
-  const [k, arg] = kind.split(':');
+  const k = kind.split(':')[0], arg = kind.includes(':') ? kind.slice(kind.indexOf(':') + 1) : undefined;
   if (k === 'money' || k === 'confetti') { const n = k === 'money' ? 26 : 70; for (let i = 0; i < n; i++) { const x = ((i * 137.1) % W) + Math.sin(u * 3 + i) * 40 * S, y = -80 * S + ((u * (380 + (i % 5) * 90) * S + i * 53) % (H + 200 * S)), r = u * 4 + i;
       g.save(); g.translate(x, y); g.rotate(r); if (k === 'money') { g.fillStyle = '#6aa85a'; g.strokeStyle = INK; g.lineWidth = 4 * S; g.fillRect(-46 * S, -22 * S, 92 * S, 44 * S); g.strokeRect(-46 * S, -22 * S, 92 * S, 44 * S); label(g, '$', 0, 2 * S, 30 * S, '#2a5a2a'); }
       else { g.fillStyle = ['#e85a5a', '#ffd23a', '#5a9ae8', '#5ac85a', '#e85ac8'][i % 5]; g.fillRect(-10 * S, -5 * S, 20 * S, 10 * S); } g.restore(); } return; }

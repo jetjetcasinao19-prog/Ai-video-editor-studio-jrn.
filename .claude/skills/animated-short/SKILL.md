@@ -31,6 +31,53 @@ below without asking questions you can answer yourself:
 - **Finish the whole job**: render → check → send the MP4 → publisher agent
   writes post copy + schedule rows (step 7) → commit and push.
 
+## Crew pass (Dec 2026) — the owner's "make it viral, more action" brief. Follow it for every new short.
+The owner asked the whole crew (writer, director, animator, voice and video engineer) to raise the bar. These rules
+come first; the older rules below still apply where they don't conflict.
+
+**Script (US audience, any age)**
+- Hook = the strangest true claim in 4–7 words, said on frame 0, then a 2–4 word twist ("Australia declared war
+  on birds. And the birds won!"). No "You see," openers, no throat-clearing.
+- Present tense, active verbs, short sentences (3–10 words). One idea per line. Use "you" and questions
+  ("Easy win, right? Wrong!"). Rhythm tricks: triples ("Every. Single. Crop."), a mid-video turn word (Wrong! /
+  Then, boom! / And the craziest part?) that becomes `meta.rehook`.
+- US comparisons for every big number: football fields, Olympic pools, school buses, the Statue of Liberty,
+  miles per hour against an Olympic sprinter. US spelling, units in feet, miles, gallons, Fahrenheit.
+- 105–120 words, 30–35 s, payoff line, then the last words loop into the first ("…All because Australia" →
+  "declared war on birds"). Facts still need two sources; comparisons must be checked arithmetic.
+- Sensitive facts (deaths) get one plain, respectful line, never a joke, and are never shown on screen.
+
+**Voice (energetic cartoon narrator)**
+- `python3 animate/origin3d/voice_energetic.py script.txt out.wav words.json 1.25 am_puck:1` (models in `$KOKORO_DIR`, default `~/kokoro`) (any Kokoro blend in
+  argv 5; Michael+Puck stays available as `am_michael:.5,am_puck:.5`). Write `!` and `?` in the script — Kokoro
+  reads them with more energy.
+- Cartoon chain (ffmpeg): `highpass=f=80,rubberband=pitch=1.07:formant=preserved,equalizer=f=220:t=q:w=1:g=-2,
+  equalizer=f=3400:t=q:w=1.2:g=3.5,equalizer=f=9000:t=h:w=2000:g=2,acompressor=threshold=-20dB:ratio=4:attack=5:
+  release=80:makeup=3,alimiter=limit=0.95` → mp3. Then `tighten.py --speed` to land on 3.5–3.7 words a second and
+  30–35 s. Make word starts strictly increasing after tightening (the aligner can overlap at sentence joins).
+
+**Direction and animation (more action, less narration)**
+- A new picture every 1.2–1.8 s; at least one moving subject in every 3D shot: people walk/run on paths
+  (`act` returns `x`/`z` plus `walk: true`), animals stampede (live standee cards moved in `tick`), waves/props
+  advance. Nobody stands still for more than one shot unless the line is about stillness.
+- The engine now does this for free: every character hops on `meta.hot` words (`meta.beat: false` turns it
+  off), squashes in on every cut, and calm poses (hang/hips/present) drift through idle gestures (`a.still: true`
+  or `meta.autoAct: false` to stop it). Choose `hot` words carefully — they are the beat the whole cast moves on.
+- Reactions on the punch words: `react: [[t, 'jump']]` for shocks, `'hop'` for wins; `fx` `punch` on triples.
+- Cameras: wide (drone/high) to set the place, then low/side for people, crash only onto an open face (never
+  into a crowd or a hat), orbit for scale. Re-check any shot that ends closer than 2.4 m.
+- Dry ground (sand, dirt) gets drifting dust and a warm horizon haze automatically (`dust: false` on the set to
+  stop it); every frame gets a film split-tone (teal shadows, `meta.splitTone: false` to stop it) and a slightly
+  stronger pop (contrast 1.1, saturation 1.2).
+
+**Lapses fixed in this pass — don't reintroduce them**
+- `stamp:` text may contain colons now ("stamp:9:40"). Unknown `arm` names fall back to `hang` instead of
+  breaking a cloud render chunk (it did: `phone` is a HOLD item, not an arm). The `hood` hat no longer covers the
+  eyes. Versus card titles and labels shrink to fit. `meta.pops` drop lower when a 2D card is on screen so they
+  never sit on its title; still avoid a pop that repeats the card's own number.
+- `meta.duration` must be ≥ the last word's end (round the voice length up), or the test fails.
+- Kit drawings on cards: keep them inside the middle band (scale ~.0012–.0017) so titles stay clear.
+
 ## Retention rules — read before writing anything
 **Why:** in November 2026 YouTube Studio showed **85.1% of viewers swiped
 away** from The Origin of Things (only 14.9% stayed). People decide in the first
