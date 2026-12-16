@@ -1,561 +1,561 @@
 {
- "engine": "Kokoro am_michael (offline, clause timing)",
+ "engine": "Kokoro sentence timings + voiced-segment spread",
  "text": "Pepsi was actually named after a stomach ache. You see, in 1893 a pharmacist named Caleb Bradham mixed a new soda at his drugstore in North Carolina. Customers called it Brad's Drink. In 1898 he renamed it Pepsi-Cola, from dyspepsia, an old word for an upset stomach. He sold it as a digestion aid. It took off, in over 24 states. Then World War One ended, and sugar went from 3 cents a pound to 28. Bradham had bought a mountain of it at the top. In 1923, Pepsi went bankrupt and sold for 30,000 dollars. But the name survived, and became the biggest rival Coke ever had. Which is why",
  "words": [
   {
    "w": "Pepsi",
-   "start": 0.0,
-   "end": 0.321
+   "start": 0.017,
+   "end": 0.257
   },
   {
    "w": "was",
-   "start": 0.321,
-   "end": 0.48
+   "start": 0.257,
+   "end": 0.428
   },
   {
    "w": "actually",
-   "start": 0.48,
-   "end": 1.014
+   "start": 0.428,
+   "end": 0.77
   },
   {
    "w": "named",
-   "start": 1.014,
-   "end": 1.335
+   "start": 0.77,
+   "end": 1.01
   },
   {
    "w": "after",
-   "start": 1.335,
-   "end": 1.556
+   "start": 1.258,
+   "end": 1.498
   },
   {
    "w": "a",
-   "start": 1.556,
-   "end": 1.717
+   "start": 1.498,
+   "end": 1.601
   },
   {
    "w": "stomach",
-   "start": 1.717,
-   "end": 2.09
+   "start": 1.601,
+   "end": 1.909
   },
   {
    "w": "ache.",
-   "start": 2.09,
-   "end": 2.411
+   "start": 1.909,
+   "end": 2.092
   },
   {
    "w": "You",
-   "start": 2.482,
-   "end": 2.681
+   "start": 2.142,
+   "end": 2.39
   },
   {
    "w": "see,",
-   "start": 2.681,
-   "end": 3.08
+   "start": 2.592,
+   "end": 2.889
   },
   {
    "w": "in",
-   "start": 3.125,
-   "end": 3.289
+   "start": 2.889,
+   "end": 3.088
   },
   {
    "w": "1893",
-   "start": 3.289,
-   "end": 5.182
+   "start": 3.088,
+   "end": 3.385
   },
   {
    "w": "a",
-   "start": 5.182,
-   "end": 5.347
+   "start": 3.385,
+   "end": 3.534
   },
   {
    "w": "pharmacist",
-   "start": 5.347,
-   "end": 6.006
+   "start": 3.534,
+   "end": 4.129
   },
   {
    "w": "named",
-   "start": 6.006,
-   "end": 6.336
+   "start": 4.408,
+   "end": 4.756
   },
   {
    "w": "Caleb",
-   "start": 6.336,
-   "end": 6.664
+   "start": 4.756,
+   "end": 5.102
   },
   {
    "w": "Bradham",
-   "start": 6.664,
-   "end": 7.049
+   "start": 5.102,
+   "end": 5.549
   },
   {
    "w": "mixed",
-   "start": 7.049,
-   "end": 7.298
+   "start": 5.549,
+   "end": 5.896
   },
   {
    "w": "a",
-   "start": 7.298,
-   "end": 7.462
+   "start": 5.896,
+   "end": 6.045
   },
   {
    "w": "new",
-   "start": 7.462,
-   "end": 7.682
+   "start": 6.158,
+   "end": 6.407
   },
   {
    "w": "soda",
-   "start": 7.682,
-   "end": 8.012
+   "start": 6.407,
+   "end": 6.704
   },
   {
    "w": "at",
-   "start": 8.012,
-   "end": 8.121
+   "start": 6.704,
+   "end": 6.902
   },
   {
    "w": "his",
-   "start": 8.121,
-   "end": 8.341
+   "start": 6.902,
+   "end": 7.15
   },
   {
    "w": "drugstore",
-   "start": 8.341,
-   "end": 8.89
+   "start": 7.15,
+   "end": 7.696
   },
   {
    "w": "in",
-   "start": 8.89,
-   "end": 9.055
+   "start": 7.696,
+   "end": 7.894
   },
   {
    "w": "North",
-   "start": 9.055,
-   "end": 9.385
+   "start": 7.894,
+   "end": 8.241
   },
   {
    "w": "Carolina.",
-   "start": 9.385,
-   "end": 10.098
+   "start": 8.241,
+   "end": 8.7
   },
   {
    "w": "Customers",
-   "start": 10.17,
-   "end": 10.637
+   "start": 8.749,
+   "end": 9.118
   },
   {
    "w": "called",
-   "start": 10.637,
-   "end": 10.947
+   "start": 9.118,
+   "end": 9.387
   },
   {
    "w": "it",
-   "start": 10.947,
-   "end": 11.051
+   "start": 9.387,
+   "end": 9.521
   },
   {
    "w": "Brad's",
-   "start": 11.051,
-   "end": 11.362
+   "start": 9.521,
+   "end": 9.789
   },
   {
    "w": "Drink.",
-   "start": 11.362,
-   "end": 11.777
+   "start": 9.789,
+   "end": 10.058
   },
   {
    "w": "In",
-   "start": 11.839,
-   "end": 11.997
+   "start": 10.181,
+   "end": 10.375
   },
   {
    "w": "1898",
-   "start": 11.997,
-   "end": 13.797
+   "start": 10.375,
+   "end": 10.666
   },
   {
    "w": "he",
-   "start": 13.797,
-   "end": 13.956
+   "start": 10.666,
+   "end": 10.86
   },
   {
    "w": "renamed",
-   "start": 13.956,
-   "end": 14.379
+   "start": 10.86,
+   "end": 11.297
   },
   {
    "w": "it",
-   "start": 14.379,
-   "end": 14.484
+   "start": 11.297,
+   "end": 11.49
   },
   {
    "w": "Pepsi-Cola,",
-   "start": 14.484,
-   "end": 15.223
+   "start": 12.348,
+   "end": 12.978
   },
   {
    "w": "from",
-   "start": 15.268,
-   "end": 15.504
+   "start": 13.131,
+   "end": 13.422
   },
   {
    "w": "dyspepsia,",
-   "start": 15.504,
-   "end": 16.214
+   "start": 13.931,
+   "end": 14.513
   },
   {
    "w": "an",
-   "start": 16.259,
-   "end": 16.368
+   "start": 14.513,
+   "end": 14.707
   },
   {
    "w": "old",
-   "start": 16.368,
-   "end": 16.641
+   "start": 14.707,
+   "end": 14.949
   },
   {
    "w": "word",
-   "start": 16.641,
-   "end": 16.915
+   "start": 14.949,
+   "end": 15.24
   },
   {
    "w": "for",
-   "start": 16.915,
-   "end": 17.133
+   "start": 15.24,
+   "end": 15.482
   },
   {
    "w": "an",
-   "start": 17.133,
-   "end": 17.243
+   "start": 15.482,
+   "end": 15.667
   },
   {
    "w": "upset",
-   "start": 17.243,
-   "end": 17.571
+   "start": 15.667,
+   "end": 15.907
   },
   {
    "w": "stomach.",
-   "start": 17.571,
-   "end": 18.0
+   "start": 15.907,
+   "end": 16.384
   },
   {
    "w": "He",
-   "start": 18.054,
-   "end": 18.222
+   "start": 15.716,
+   "end": 15.857
   },
   {
    "w": "sold",
-   "start": 18.222,
-   "end": 18.559
+   "start": 15.857,
+   "end": 16.069
   },
   {
    "w": "it",
-   "start": 18.559,
-   "end": 18.671
+   "start": 16.274,
+   "end": 16.416
   },
   {
    "w": "as",
-   "start": 18.671,
-   "end": 18.739
+   "start": 16.416,
+   "end": 16.557
   },
   {
    "w": "a",
-   "start": 18.739,
-   "end": 18.908
+   "start": 16.557,
+   "end": 16.662
   },
   {
    "w": "digestion",
-   "start": 18.908,
-   "end": 19.582
+   "start": 16.662,
+   "end": 17.051
   },
   {
    "w": "aid.",
-   "start": 19.582,
-   "end": 19.92
+   "start": 17.051,
+   "end": 17.263
   },
   {
    "w": "It",
-   "start": 20.0,
-   "end": 20.135
+   "start": 17.408,
+   "end": 17.563
   },
   {
    "w": "took",
-   "start": 20.135,
-   "end": 20.404
+   "start": 17.563,
+   "end": 17.795
   },
   {
    "w": "off,",
-   "start": 20.404,
-   "end": 20.741
+   "start": 17.992,
+   "end": 18.223
   },
   {
    "w": "in",
-   "start": 20.786,
-   "end": 20.924
+   "start": 18.223,
+   "end": 18.378
   },
   {
    "w": "over",
-   "start": 20.924,
-   "end": 21.154
+   "start": 18.378,
+   "end": 18.611
   },
   {
    "w": "24",
-   "start": 21.154,
-   "end": 21.754
+   "start": 18.611,
+   "end": 18.765
   },
   {
    "w": "states.",
-   "start": 21.754,
-   "end": 22.17
+   "start": 19.05,
+   "end": 19.323
   },
   {
    "w": "Then",
-   "start": 22.241,
-   "end": 22.45
+   "start": 19.231,
+   "end": 19.445
   },
   {
    "w": "World",
-   "start": 22.45,
-   "end": 22.763
+   "start": 19.445,
+   "end": 19.694
   },
   {
    "w": "War",
-   "start": 22.763,
-   "end": 23.025
+   "start": 19.694,
+   "end": 19.872
   },
   {
    "w": "One",
-   "start": 23.025,
-   "end": 23.234
+   "start": 20.097,
+   "end": 20.276
   },
   {
    "w": "ended,",
-   "start": 23.234,
-   "end": 23.652
+   "start": 20.506,
+   "end": 20.791
   },
   {
    "w": "and",
-   "start": 23.696,
-   "end": 23.837
+   "start": 20.791,
+   "end": 20.969
   },
   {
    "w": "sugar",
-   "start": 23.837,
-   "end": 24.07
+   "start": 20.969,
+   "end": 21.218
   },
   {
    "w": "went",
-   "start": 24.07,
-   "end": 24.303
+   "start": 21.218,
+   "end": 21.432
   },
   {
    "w": "from",
-   "start": 24.303,
-   "end": 24.489
+   "start": 21.432,
+   "end": 21.646
   },
   {
    "w": "3",
-   "start": 24.489,
-   "end": 24.722
+   "start": 21.646,
+   "end": 21.752
   },
   {
    "w": "cents",
-   "start": 24.722,
-   "end": 25.002
+   "start": 21.752,
+   "end": 22.002
   },
   {
    "w": "a",
-   "start": 25.002,
-   "end": 25.142
+   "start": 22.002,
+   "end": 22.109
   },
   {
    "w": "pound",
-   "start": 25.142,
-   "end": 25.368
+   "start": 22.109,
+   "end": 22.358
   },
   {
    "w": "to",
-   "start": 25.368,
-   "end": 25.508
+   "start": 22.358,
+   "end": 22.501
   },
   {
    "w": "28.",
-   "start": 25.508,
-   "end": 26.161
+   "start": 22.501,
+   "end": 22.541
   },
   {
    "w": "Bradham",
-   "start": 26.241,
-   "end": 26.587
+   "start": 22.576,
+   "end": 22.811
   },
   {
    "w": "had",
-   "start": 26.587,
-   "end": 26.786
+   "start": 22.811,
+   "end": 22.942
   },
   {
    "w": "bought",
-   "start": 26.786,
-   "end": 27.034
+   "start": 22.942,
+   "end": 23.151
   },
   {
    "w": "a",
-   "start": 27.034,
-   "end": 27.182
+   "start": 23.151,
+   "end": 23.229
   },
   {
    "w": "mountain",
-   "start": 27.182,
-   "end": 27.579
+   "start": 23.229,
+   "end": 23.491
   },
   {
    "w": "of",
-   "start": 27.579,
-   "end": 27.678
+   "start": 23.491,
+   "end": 23.595
   },
   {
    "w": "it",
-   "start": 27.678,
-   "end": 27.777
+   "start": 23.595,
+   "end": 23.7
   },
   {
    "w": "at",
-   "start": 27.777,
-   "end": 27.876
+   "start": 23.7,
+   "end": 23.804
   },
   {
    "w": "the",
-   "start": 27.876,
-   "end": 27.975
+   "start": 23.804,
+   "end": 23.935
   },
   {
    "w": "top.",
-   "start": 27.975,
-   "end": 28.295
+   "start": 23.935,
+   "end": 24.092
   },
   {
    "w": "In",
-   "start": 28.366,
-   "end": 28.5
+   "start": 24.329,
+   "end": 24.534
   },
   {
    "w": "1923,",
-   "start": 28.5,
-   "end": 29.973
+   "start": 24.534,
+   "end": 24.893
   },
   {
    "w": "Pepsi",
-   "start": 30.018,
-   "end": 30.35
+   "start": 24.893,
+   "end": 25.252
   },
   {
    "w": "went",
-   "start": 30.35,
-   "end": 30.626
+   "start": 25.554,
+   "end": 25.862
   },
   {
    "w": "bankrupt",
-   "start": 30.626,
-   "end": 31.062
+   "start": 25.862,
+   "end": 26.374
   },
   {
    "w": "and",
-   "start": 31.062,
-   "end": 31.155
+   "start": 26.471,
+   "end": 26.727
   },
   {
    "w": "sold",
-   "start": 31.155,
-   "end": 31.487
+   "start": 26.727,
+   "end": 27.035
   },
   {
    "w": "for",
-   "start": 31.487,
-   "end": 31.709
+   "start": 27.035,
+   "end": 27.291
   },
   {
    "w": "30,000",
-   "start": 31.709,
-   "end": 32.538
+   "start": 27.291,
+   "end": 27.701
   },
   {
    "w": "dollars.",
-   "start": 32.538,
-   "end": 33.036
+   "start": 28.137,
+   "end": 28.6
   },
   {
    "w": "But",
-   "start": 33.107,
-   "end": 33.33
+   "start": 28.299,
+   "end": 28.47
   },
   {
    "w": "the",
-   "start": 33.33,
-   "end": 33.441
+   "start": 28.47,
+   "end": 28.641
   },
   {
    "w": "name",
-   "start": 33.441,
-   "end": 33.72
+   "start": 28.641,
+   "end": 28.846
   },
   {
    "w": "survived,",
-   "start": 33.72,
-   "end": 34.277
+   "start": 29.332,
+   "end": 29.708
   },
   {
    "w": "and",
-   "start": 34.321,
-   "end": 34.489
+   "start": 29.708,
+   "end": 29.879
   },
   {
    "w": "became",
-   "start": 34.489,
-   "end": 34.881
+   "start": 29.879,
+   "end": 30.152
   },
   {
    "w": "the",
-   "start": 34.881,
-   "end": 34.993
+   "start": 30.152,
+   "end": 30.323
   },
   {
    "w": "biggest",
-   "start": 34.993,
-   "end": 35.385
+   "start": 30.323,
+   "end": 30.631
   },
   {
    "w": "rival",
-   "start": 35.385,
-   "end": 35.777
+   "start": 30.631,
+   "end": 30.87
   },
   {
    "w": "Coke",
-   "start": 35.777,
-   "end": 36.056
+   "start": 30.87,
+   "end": 31.075
   },
   {
    "w": "ever",
-   "start": 36.056,
-   "end": 36.28
+   "start": 31.075,
+   "end": 31.28
   },
   {
    "w": "had.",
-   "start": 36.28,
-   "end": 36.616
+   "start": 31.28,
+   "end": 31.32
   },
   {
    "w": "Which",
-   "start": 36.688,
-   "end": 37.04
+   "start": 31.377,
+   "end": 31.639
   },
   {
    "w": "is",
-   "start": 37.04,
-   "end": 37.182
+   "start": 31.639,
+   "end": 31.789
   },
   {
    "w": "why",
-   "start": 37.182,
-   "end": 37.464
+   "start": 31.789,
+   "end": 31.977
   }
  ]
 }

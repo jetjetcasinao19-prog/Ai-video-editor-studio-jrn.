@@ -1,621 +1,621 @@
 {
- "engine": "Kokoro am_michael (offline, clause timing)",
+ "engine": "Kokoro sentence timings + voiced-segment spread",
  "text": "Ferrari's worst mistake? Insulting a tractor maker named Lamborghini. You see, Ferruccio Lamborghini got rich building tractors in Italy. He bought a Ferrari, but its clutch kept burning out. So his own mechanics opened it up. Inside was the same clutch he put in his tractors. His price, 10 lire. Ferrari's price, 1,000. Furious, he went straight to Enzo Ferrari. And here's the twist. The story goes, Enzo told him to stick to tractors. In 1963, Ferruccio opened his own car factory, less than an hour from Ferrari. A year later, his first car hit the road. His badge? A raging bull, against Ferrari's prancing horse. And those tractors? You can still buy one today. So every Lamborghini on the road started with",
  "words": [
   {
    "w": "Ferrari's",
-   "start": 0.0,
-   "end": 0.556
+   "start": 0.025,
+   "end": 0.454
   },
   {
    "w": "worst",
-   "start": 0.556,
-   "end": 0.89
+   "start": 0.454,
+   "end": 0.727
   },
   {
    "w": "mistake?",
-   "start": 0.89,
-   "end": 1.446
+   "start": 0.727,
+   "end": 1.117
   },
   {
    "w": "Insulting",
-   "start": 1.518,
-   "end": 2.019
+   "start": 1.315,
+   "end": 1.707
   },
   {
    "w": "a",
-   "start": 2.019,
-   "end": 2.186
+   "start": 1.707,
+   "end": 1.813
   },
   {
    "w": "tractor",
-   "start": 2.186,
-   "end": 2.575
+   "start": 2.023,
+   "end": 2.344
   },
   {
    "w": "maker",
-   "start": 2.575,
-   "end": 2.857
+   "start": 2.49,
+   "end": 2.739
   },
   {
    "w": "named",
-   "start": 2.857,
-   "end": 3.163
+   "start": 2.739,
+   "end": 2.988
   },
   {
    "w": "Lamborghini.",
-   "start": 3.163,
-   "end": 4.054
+   "start": 2.988,
+   "end": 3.425
   },
   {
    "w": "You",
-   "start": 4.125,
-   "end": 4.324
+   "start": 3.48,
+   "end": 3.664
   },
   {
    "w": "see,",
-   "start": 4.324,
-   "end": 4.723
+   "start": 3.93,
+   "end": 4.151
   },
   {
    "w": "Ferruccio",
-   "start": 4.768,
-   "end": 5.451
+   "start": 4.151,
+   "end": 4.555
   },
   {
    "w": "Lamborghini",
-   "start": 5.451,
-   "end": 6.246
+   "start": 4.555,
+   "end": 5.032
   },
   {
    "w": "got",
-   "start": 6.246,
-   "end": 6.335
+   "start": 5.23,
+   "end": 5.414
   },
   {
    "w": "rich",
-   "start": 6.335,
-   "end": 6.62
+   "start": 5.688,
+   "end": 5.909
   },
   {
    "w": "building",
-   "start": 6.62,
-   "end": 7.018
+   "start": 6.238,
+   "end": 6.606
   },
   {
    "w": "tractors",
-   "start": 7.018,
-   "end": 7.472
+   "start": 6.606,
+   "end": 6.8
   },
   {
    "w": "in",
-   "start": 7.472,
-   "end": 7.643
+   "start": 6.8,
+   "end": 6.945
   },
   {
    "w": "Italy.",
-   "start": 7.643,
-   "end": 8.098
+   "start": 6.945,
+   "end": 7.239
   },
   {
    "w": "He",
-   "start": 8.179,
-   "end": 8.312
+   "start": 6.858,
+   "end": 6.974
   },
   {
    "w": "bought",
-   "start": 8.312,
-   "end": 8.532
+   "start": 6.974,
+   "end": 7.208
   },
   {
    "w": "a",
-   "start": 8.532,
-   "end": 8.665
+   "start": 7.208,
+   "end": 7.295
   },
   {
    "w": "Ferrari,",
-   "start": 8.665,
-   "end": 9.152
+   "start": 7.295,
+   "end": 7.587
   },
   {
    "w": "but",
-   "start": 9.196,
-   "end": 9.372
+   "start": 7.732,
+   "end": 7.878
   },
   {
    "w": "its",
-   "start": 9.372,
-   "end": 9.504
+   "start": 7.878,
+   "end": 8.024
   },
   {
    "w": "clutch",
-   "start": 9.504,
-   "end": 9.77
+   "start": 8.024,
+   "end": 8.258
   },
   {
    "w": "kept",
-   "start": 9.77,
-   "end": 9.989
+   "start": 8.433,
+   "end": 8.608
   },
   {
    "w": "burning",
-   "start": 9.989,
-   "end": 10.298
+   "start": 8.608,
+   "end": 8.87
   },
   {
    "w": "out.",
-   "start": 10.298,
-   "end": 10.562
+   "start": 8.87,
+   "end": 8.983
   },
   {
    "w": "So",
-   "start": 10.652,
-   "end": 10.86
+   "start": 9.034,
+   "end": 9.167
   },
   {
    "w": "his",
-   "start": 10.86,
-   "end": 11.068
+   "start": 9.167,
+   "end": 9.333
   },
   {
    "w": "own",
-   "start": 11.068,
-   "end": 11.276
+   "start": 9.333,
+   "end": 9.498
   },
   {
    "w": "mechanics",
-   "start": 11.276,
-   "end": 11.745
+   "start": 9.498,
+   "end": 9.862
   },
   {
    "w": "opened",
-   "start": 11.745,
-   "end": 12.109
+   "start": 10.059,
+   "end": 10.324
   },
   {
    "w": "it",
-   "start": 12.109,
-   "end": 12.213
+   "start": 10.324,
+   "end": 10.457
   },
   {
    "w": "up.",
-   "start": 12.213,
-   "end": 12.473
+   "start": 10.457,
+   "end": 10.583
   },
   {
    "w": "Inside",
-   "start": 12.545,
-   "end": 12.946
+   "start": 10.638,
+   "end": 10.896
   },
   {
    "w": "was",
-   "start": 12.946,
-   "end": 13.119
+   "start": 10.896,
+   "end": 11.058
   },
   {
    "w": "the",
-   "start": 13.119,
-   "end": 13.233
+   "start": 11.058,
+   "end": 11.22
   },
   {
    "w": "same",
-   "start": 13.233,
-   "end": 13.52
+   "start": 11.22,
+   "end": 11.414
   },
   {
    "w": "clutch",
-   "start": 13.52,
-   "end": 13.864
+   "start": 11.414,
+   "end": 11.673
   },
   {
    "w": "he",
-   "start": 13.864,
-   "end": 14.037
+   "start": 11.673,
+   "end": 11.803
   },
   {
    "w": "put",
-   "start": 14.037,
-   "end": 14.266
+   "start": 11.803,
+   "end": 11.965
   },
   {
    "w": "in",
-   "start": 14.266,
-   "end": 14.437
+   "start": 11.965,
+   "end": 12.094
   },
   {
    "w": "his",
-   "start": 14.437,
-   "end": 14.667
+   "start": 12.094,
+   "end": 12.256
   },
   {
    "w": "tractors.",
-   "start": 14.667,
-   "end": 15.241
+   "start": 12.638,
+   "end": 12.793
   },
   {
    "w": "His",
-   "start": 15.312,
-   "end": 15.538
+   "start": 12.823,
+   "end": 13.018
   },
   {
    "w": "price,",
-   "start": 15.538,
-   "end": 15.991
+   "start": 13.018,
+   "end": 13.333
   },
   {
    "w": "10",
-   "start": 16.036,
-   "end": 16.292
+   "start": 13.333,
+   "end": 13.489
   },
   {
    "w": "lire.",
-   "start": 16.292,
-   "end": 16.741
+   "start": 13.489,
+   "end": 13.764
   },
   {
    "w": "Ferrari's",
-   "start": 16.821,
-   "end": 17.382
+   "start": 13.913,
+   "end": 14.486
   },
   {
    "w": "price,",
-   "start": 17.382,
-   "end": 17.83
+   "start": 14.796,
+   "end": 15.213
   },
   {
    "w": "1,000.",
-   "start": 17.875,
-   "end": 18.732
+   "start": 15.213,
+   "end": 15.517
   },
   {
    "w": "Furious,",
-   "start": 18.812,
-   "end": 19.473
+   "start": 15.577,
+   "end": 15.927
   },
   {
    "w": "he",
-   "start": 19.518,
-   "end": 19.659
+   "start": 16.068,
+   "end": 16.208
   },
   {
    "w": "went",
-   "start": 19.659,
-   "end": 19.894
+   "start": 16.208,
+   "end": 16.418
   },
   {
    "w": "straight",
-   "start": 19.894,
-   "end": 20.222
+   "start": 16.418,
+   "end": 16.768
   },
   {
    "w": "to",
-   "start": 20.222,
-   "end": 20.362
+   "start": 16.768,
+   "end": 16.908
   },
   {
    "w": "Enzo",
-   "start": 20.362,
-   "end": 20.645
+   "start": 16.908,
+   "end": 17.118
   },
   {
    "w": "Ferrari.",
-   "start": 20.645,
-   "end": 21.161
+   "start": 17.118,
+   "end": 17.468
   },
   {
    "w": "And",
-   "start": 21.241,
-   "end": 21.412
+   "start": 17.599,
+   "end": 17.749
   },
   {
    "w": "here's",
-   "start": 21.412,
-   "end": 21.697
+   "start": 17.749,
+   "end": 17.991
   },
   {
    "w": "the",
-   "start": 21.697,
-   "end": 21.812
+   "start": 17.991,
+   "end": 18.141
   },
   {
    "w": "twist.",
-   "start": 21.812,
-   "end": 22.268
+   "start": 18.141,
+   "end": 18.382
   },
   {
    "w": "The",
-   "start": 22.339,
-   "end": 22.463
+   "start": 18.564,
+   "end": 18.727
   },
   {
    "w": "story",
-   "start": 22.463,
-   "end": 22.896
+   "start": 18.727,
+   "end": 18.953
   },
   {
    "w": "goes,",
-   "start": 22.896,
-   "end": 23.33
+   "start": 18.953,
+   "end": 19.18
   },
   {
    "w": "Enzo",
-   "start": 23.375,
-   "end": 23.687
+   "start": 19.397,
+   "end": 19.592
   },
   {
    "w": "told",
-   "start": 23.687,
-   "end": 24.001
+   "start": 19.592,
+   "end": 19.787
   },
   {
    "w": "him",
-   "start": 24.001,
-   "end": 24.209
+   "start": 19.787,
+   "end": 19.948
   },
   {
    "w": "to",
-   "start": 24.209,
-   "end": 24.365
+   "start": 19.948,
+   "end": 20.078
   },
   {
    "w": "stick",
-   "start": 24.365,
-   "end": 24.626
+   "start": 20.347,
+   "end": 20.574
   },
   {
    "w": "to",
-   "start": 24.626,
-   "end": 24.782
+   "start": 20.872,
+   "end": 20.992
   },
   {
    "w": "tractors.",
-   "start": 24.782,
-   "end": 25.304
+   "start": 20.992,
+   "end": 21.308
   },
   {
    "w": "In",
-   "start": 25.375,
-   "end": 25.51
+   "start": 21.046,
+   "end": 21.231
   },
   {
    "w": "1963,",
-   "start": 25.51,
-   "end": 26.991
+   "start": 21.231,
+   "end": 21.555
   },
   {
    "w": "Ferruccio",
-   "start": 27.036,
-   "end": 27.663
+   "start": 21.555,
+   "end": 22.065
   },
   {
    "w": "opened",
-   "start": 27.663,
-   "end": 28.021
+   "start": 22.379,
+   "end": 22.749
   },
   {
    "w": "his",
-   "start": 28.021,
-   "end": 28.229
+   "start": 22.749,
+   "end": 22.981
   },
   {
    "w": "own",
-   "start": 28.229,
-   "end": 28.438
+   "start": 22.981,
+   "end": 23.212
   },
   {
    "w": "car",
-   "start": 28.438,
-   "end": 28.7
+   "start": 23.212,
+   "end": 23.444
   },
   {
    "w": "factory,",
-   "start": 28.7,
-   "end": 29.223
+   "start": 23.444,
+   "end": 23.907
   },
   {
    "w": "less",
-   "start": 29.268,
-   "end": 29.497
+   "start": 24.412,
+   "end": 24.69
   },
   {
    "w": "than",
-   "start": 29.497,
-   "end": 29.67
+   "start": 24.921,
+   "end": 25.198
   },
   {
    "w": "an",
-   "start": 29.67,
-   "end": 29.785
+   "start": 25.198,
+   "end": 25.384
   },
   {
    "w": "hour",
-   "start": 29.785,
-   "end": 30.014
+   "start": 25.384,
+   "end": 25.662
   },
   {
    "w": "from",
-   "start": 30.014,
-   "end": 30.244
+   "start": 25.662,
+   "end": 25.883
   },
   {
    "w": "Ferrari.",
-   "start": 30.244,
-   "end": 30.875
+   "start": 25.883,
+   "end": 26.22
   },
   {
    "w": "A",
-   "start": 30.946,
-   "end": 31.096
+   "start": 25.931,
+   "end": 26.025
   },
   {
    "w": "year",
-   "start": 31.096,
-   "end": 31.296
+   "start": 26.025,
+   "end": 26.212
   },
   {
    "w": "later,",
-   "start": 31.296,
-   "end": 31.696
+   "start": 26.212,
+   "end": 26.462
   },
   {
    "w": "his",
-   "start": 31.741,
-   "end": 31.938
+   "start": 26.581,
+   "end": 26.737
   },
   {
    "w": "first",
-   "start": 31.938,
-   "end": 32.236
+   "start": 26.737,
+   "end": 26.956
   },
   {
    "w": "car",
-   "start": 32.236,
-   "end": 32.482
+   "start": 26.956,
+   "end": 27.112
   },
   {
    "w": "hit",
-   "start": 32.482,
-   "end": 32.68
+   "start": 27.112,
+   "end": 27.267
   },
   {
    "w": "the",
-   "start": 32.68,
-   "end": 32.779
+   "start": 27.267,
+   "end": 27.424
   },
   {
    "w": "road.",
-   "start": 32.779,
-   "end": 33.125
+   "start": 27.424,
+   "end": 27.642
   },
   {
    "w": "His",
-   "start": 33.196,
-   "end": 33.456
+   "start": 27.871,
+   "end": 28.072
   },
   {
    "w": "badge?",
-   "start": 33.456,
-   "end": 33.911
+   "start": 28.072,
+   "end": 28.396
   },
   {
    "w": "A",
-   "start": 33.991,
-   "end": 34.146
+   "start": 28.518,
+   "end": 28.628
   },
   {
    "w": "raging",
-   "start": 34.146,
-   "end": 34.557
+   "start": 28.628,
+   "end": 28.922
   },
   {
    "w": "bull,",
-   "start": 34.557,
-   "end": 34.866
+   "start": 29.301,
+   "end": 29.558
   },
   {
    "w": "against",
-   "start": 34.911,
-   "end": 35.291
+   "start": 29.558,
+   "end": 29.888
   },
   {
    "w": "Ferrari's",
-   "start": 35.291,
-   "end": 35.835
+   "start": 29.888,
+   "end": 30.293
   },
   {
    "w": "prancing",
-   "start": 35.835,
-   "end": 36.271
+   "start": 30.676,
+   "end": 30.935
   },
   {
    "w": "horse.",
-   "start": 36.271,
-   "end": 36.705
+   "start": 30.935,
+   "end": 31.229
   },
   {
    "w": "And",
-   "start": 36.777,
-   "end": 36.948
+   "start": 30.873,
+   "end": 31.039
   },
   {
    "w": "those",
-   "start": 36.948,
-   "end": 37.233
+   "start": 31.039,
+   "end": 31.273
   },
   {
    "w": "tractors?",
-   "start": 37.233,
-   "end": 37.804
+   "start": 31.464,
+   "end": 31.775
   },
   {
    "w": "You",
-   "start": 37.884,
-   "end": 38.036
+   "start": 31.824,
+   "end": 31.986
   },
   {
    "w": "can",
-   "start": 38.036,
-   "end": 38.238
+   "start": 31.986,
+   "end": 32.148
   },
   {
    "w": "still",
-   "start": 38.238,
-   "end": 38.492
+   "start": 32.148,
+   "end": 32.374
   },
   {
    "w": "buy",
-   "start": 38.492,
-   "end": 38.696
+   "start": 32.374,
+   "end": 32.537
   },
   {
    "w": "one",
-   "start": 38.696,
-   "end": 38.898
+   "start": 32.537,
+   "end": 32.698
   },
   {
    "w": "today.",
-   "start": 38.898,
-   "end": 39.304
+   "start": 32.698,
+   "end": 32.958
   },
   {
    "w": "So",
-   "start": 39.384,
-   "end": 39.6
+   "start": 33.118,
+   "end": 33.257
   },
   {
    "w": "every",
-   "start": 39.6,
-   "end": 39.87
+   "start": 33.257,
+   "end": 33.5
   },
   {
    "w": "Lamborghini",
-   "start": 39.87,
-   "end": 40.625
+   "start": 33.5,
+   "end": 33.951
   },
   {
    "w": "on",
-   "start": 40.625,
-   "end": 40.788
+   "start": 34.159,
+   "end": 34.298
   },
   {
    "w": "the",
-   "start": 40.788,
-   "end": 40.895
+   "start": 34.298,
+   "end": 34.472
   },
   {
    "w": "road",
-   "start": 40.895,
-   "end": 41.165
+   "start": 34.472,
+   "end": 34.68
   },
   {
    "w": "started",
-   "start": 41.165,
-   "end": 41.651
+   "start": 34.68,
+   "end": 34.993
   },
   {
    "w": "with",
-   "start": 41.651,
-   "end": 41.813
+   "start": 34.993,
+   "end": 35.201
   }
  ]
 }

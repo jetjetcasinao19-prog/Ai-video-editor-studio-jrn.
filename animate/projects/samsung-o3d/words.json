@@ -1,556 +1,556 @@
 {
- "engine": "Kokoro am_michael (offline, clause timing)",
+ "engine": "Kokoro sentence timings + voiced-segment spread",
  "text": "Samsung's first business? Dried fish and noodles. You see, in 1938 a 28 year old named Lee Byung-chul opened a small trading shop in Daegu, Korea. He shipped dried fish, fruit, vegetables and his own noodles all the way to China. He named it Samsung. It means three stars. Then the Korean War took almost everything. So he started again. Sugar, in 1953. Then cloth. Then insurance. But no electronics. Not until 1969, more than 30 years later. Wait, a noodle trader making TVs? Then came chips, then phones. Today, Samsung is one of the biggest phone makers on the planet. So the phone in your hand all started with",
  "words": [
   {
    "w": "Samsung's",
-   "start": 0.0,
-   "end": 0.441
+   "start": 0.033,
+   "end": 0.438
   },
   {
    "w": "first",
-   "start": 0.441,
-   "end": 0.771
+   "start": 0.438,
+   "end": 0.695
   },
   {
    "w": "business?",
-   "start": 0.771,
-   "end": 1.268
+   "start": 0.695,
+   "end": 1.1
   },
   {
    "w": "Dried",
-   "start": 1.339,
-   "end": 1.677
+   "start": 1.242,
+   "end": 1.507
   },
   {
    "w": "fish",
-   "start": 1.677,
-   "end": 1.902
+   "start": 1.507,
+   "end": 1.733
   },
   {
    "w": "and",
-   "start": 1.902,
-   "end": 2.071
+   "start": 1.733,
+   "end": 1.922
   },
   {
    "w": "noodles.",
-   "start": 2.071,
-   "end": 2.634
+   "start": 1.922,
+   "end": 2.3
   },
   {
    "w": "You",
-   "start": 2.705,
-   "end": 2.904
+   "start": 2.424,
+   "end": 2.654
   },
   {
    "w": "see,",
-   "start": 2.904,
-   "end": 3.304
+   "start": 2.858,
+   "end": 3.133
   },
   {
    "w": "in",
-   "start": 3.348,
-   "end": 3.504
+   "start": 3.133,
+   "end": 3.318
   },
   {
    "w": "1938",
-   "start": 3.504,
-   "end": 4.687
+   "start": 3.318,
+   "end": 3.594
   },
   {
    "w": "a",
-   "start": 4.687,
-   "end": 4.828
+   "start": 3.594,
+   "end": 3.733
   },
   {
    "w": "28",
-   "start": 4.828,
-   "end": 5.454
+   "start": 4.041,
+   "end": 4.225
   },
   {
    "w": "year",
-   "start": 5.454,
-   "end": 5.662
+   "start": 4.225,
+   "end": 4.501
   },
   {
    "w": "old",
-   "start": 5.662,
-   "end": 5.924
+   "start": 4.501,
+   "end": 4.732
   },
   {
    "w": "named",
-   "start": 5.924,
-   "end": 6.237
+   "start": 4.732,
+   "end": 5.053
   },
   {
    "w": "Lee",
-   "start": 6.237,
-   "end": 6.446
+   "start": 5.053,
+   "end": 5.284
   },
   {
    "w": "Byung-chul",
-   "start": 6.446,
-   "end": 6.964
+   "start": 5.284,
+   "end": 5.837
   },
   {
    "w": "opened",
-   "start": 6.964,
-   "end": 7.261
+   "start": 6.091,
+   "end": 6.459
   },
   {
    "w": "a",
-   "start": 7.261,
-   "end": 7.417
+   "start": 6.459,
+   "end": 6.598
   },
   {
    "w": "small",
-   "start": 7.417,
-   "end": 7.73
+   "start": 6.598,
+   "end": 6.919
   },
   {
    "w": "trading",
-   "start": 7.73,
-   "end": 8.148
+   "start": 6.919,
+   "end": 7.334
   },
   {
    "w": "shop",
-   "start": 8.148,
-   "end": 8.409
+   "start": 7.483,
+   "end": 7.758
   },
   {
    "w": "in",
-   "start": 8.409,
-   "end": 8.566
+   "start": 8.049,
+   "end": 8.233
   },
   {
    "w": "Daegu,",
-   "start": 8.566,
-   "end": 9.036
+   "start": 8.233,
+   "end": 8.493
   },
   {
    "w": "Korea.",
-   "start": 9.08,
-   "end": 9.67
+   "start": 8.493,
+   "end": 8.862
   },
   {
    "w": "He",
-   "start": 9.75,
-   "end": 9.916
+   "start": 8.493,
+   "end": 8.632
   },
   {
    "w": "shipped",
-   "start": 9.916,
-   "end": 10.193
+   "start": 8.785,
+   "end": 9.096
   },
   {
    "w": "dried",
-   "start": 10.193,
-   "end": 10.525
+   "start": 9.096,
+   "end": 9.338
   },
   {
    "w": "fish,",
-   "start": 10.525,
-   "end": 10.857
+   "start": 9.935,
+   "end": 10.177
   },
   {
    "w": "fruit,",
-   "start": 10.902,
-   "end": 11.446
+   "start": 10.177,
+   "end": 10.453
   },
   {
    "w": "vegetables",
-   "start": 11.491,
-   "end": 12.19
+   "start": 10.453,
+   "end": 10.868
   },
   {
    "w": "and",
-   "start": 12.19,
-   "end": 12.277
+   "start": 10.868,
+   "end": 11.04
   },
   {
    "w": "his",
-   "start": 12.277,
-   "end": 12.429
+   "start": 11.04,
+   "end": 11.213
   },
   {
    "w": "own",
-   "start": 12.429,
-   "end": 12.663
+   "start": 11.213,
+   "end": 11.385
   },
   {
    "w": "noodles",
-   "start": 12.663,
-   "end": 13.129
+   "start": 11.385,
+   "end": 11.696
   },
   {
    "w": "all",
-   "start": 13.129,
-   "end": 13.362
+   "start": 11.696,
+   "end": 11.868
   },
   {
    "w": "the",
-   "start": 13.362,
-   "end": 13.478
+   "start": 11.868,
+   "end": 12.041
   },
   {
    "w": "way",
-   "start": 13.478,
-   "end": 13.712
+   "start": 12.041,
+   "end": 12.213
   },
   {
    "w": "to",
-   "start": 13.712,
-   "end": 13.886
+   "start": 12.213,
+   "end": 12.325
   },
   {
    "w": "China.",
-   "start": 13.886,
-   "end": 14.411
+   "start": 12.325,
+   "end": 12.519
   },
   {
    "w": "He",
-   "start": 14.509,
-   "end": 14.669
+   "start": 12.391,
+   "end": 12.534
   },
   {
    "w": "named",
-   "start": 14.669,
-   "end": 14.987
+   "start": 12.534,
+   "end": 12.783
   },
   {
    "w": "it",
-   "start": 14.987,
-   "end": 15.094
+   "start": 12.783,
+   "end": 12.926
   },
   {
    "w": "Samsung.",
-   "start": 15.094,
-   "end": 15.571
+   "start": 12.926,
+   "end": 13.282
   },
   {
    "w": "It",
-   "start": 15.652,
-   "end": 15.763
+   "start": 13.417,
+   "end": 13.572
   },
   {
    "w": "means",
-   "start": 15.763,
-   "end": 16.1
+   "start": 13.572,
+   "end": 13.841
   },
   {
    "w": "three",
-   "start": 16.1,
-   "end": 16.379
+   "start": 13.841,
+   "end": 14.11
   },
   {
    "w": "stars.",
-   "start": 16.379,
-   "end": 16.884
+   "start": 14.11,
+   "end": 14.417
   },
   {
    "w": "Then",
-   "start": 16.955,
-   "end": 17.151
+   "start": 14.538,
+   "end": 14.734
   },
   {
    "w": "the",
-   "start": 17.151,
-   "end": 17.248
+   "start": 14.734,
+   "end": 14.897
   },
   {
    "w": "Korean",
-   "start": 17.248,
-   "end": 17.638
+   "start": 14.897,
+   "end": 15.159
   },
   {
    "w": "War",
-   "start": 17.638,
-   "end": 17.882
+   "start": 15.159,
+   "end": 15.322
   },
   {
    "w": "took",
-   "start": 17.882,
-   "end": 18.078
+   "start": 15.322,
+   "end": 15.518
   },
   {
    "w": "almost",
-   "start": 18.078,
-   "end": 18.517
+   "start": 15.518,
+   "end": 15.78
   },
   {
    "w": "everything.",
-   "start": 18.517,
-   "end": 19.054
+   "start": 15.78,
+   "end": 16.205
   },
   {
    "w": "So",
-   "start": 19.125,
-   "end": 19.325
+   "start": 16.368,
+   "end": 16.51
   },
   {
    "w": "he",
-   "start": 19.325,
-   "end": 19.476
+   "start": 16.51,
+   "end": 16.651
   },
   {
    "w": "started",
-   "start": 19.476,
-   "end": 19.926
+   "start": 16.651,
+   "end": 16.969
   },
   {
    "w": "again.",
-   "start": 19.926,
-   "end": 20.277
+   "start": 16.969,
+   "end": 17.252
   },
   {
    "w": "Sugar,",
-   "start": 20.366,
-   "end": 20.893
+   "start": 17.851,
+   "end": 18.497
   },
   {
    "w": "in",
-   "start": 20.937,
-   "end": 21.079
+   "start": 18.497,
+   "end": 18.819
   },
   {
    "w": "1953.",
-   "start": 21.079,
-   "end": 22.58
+   "start": 18.819,
+   "end": 19.276
   },
   {
    "w": "Then",
-   "start": 22.67,
-   "end": 22.962
+   "start": 19.217,
+   "end": 19.474
   },
   {
    "w": "cloth.",
-   "start": 22.962,
-   "end": 23.473
+   "start": 19.474,
+   "end": 19.817
   },
   {
    "w": "Then",
-   "start": 23.554,
-   "end": 23.799
+   "start": 19.957,
+   "end": 20.21
   },
   {
    "w": "insurance.",
-   "start": 23.799,
-   "end": 24.536
+   "start": 20.21,
+   "end": 20.716
   },
   {
    "w": "But",
-   "start": 24.607,
-   "end": 24.821
+   "start": 20.827,
+   "end": 21.025
   },
   {
    "w": "no",
-   "start": 24.821,
-   "end": 25.036
+   "start": 21.025,
+   "end": 21.183
   },
   {
    "w": "electronics.",
-   "start": 25.036,
-   "end": 25.839
+   "start": 21.711,
+   "end": 22.131
   },
   {
    "w": "Not",
-   "start": 25.911,
-   "end": 26.159
+   "start": 21.907,
+   "end": 22.184
   },
   {
    "w": "until",
-   "start": 26.159,
-   "end": 26.457
+   "start": 22.184,
+   "end": 22.571
   },
   {
    "w": "1969,",
-   "start": 26.457,
-   "end": 28.098
+   "start": 22.571,
+   "end": 22.958
   },
   {
    "w": "more",
-   "start": 28.143,
-   "end": 28.414
+   "start": 22.958,
+   "end": 23.291
   },
   {
    "w": "than",
-   "start": 28.414,
-   "end": 28.577
+   "start": 23.682,
+   "end": 24.014
   },
   {
    "w": "30",
-   "start": 28.577,
-   "end": 28.902
+   "start": 24.014,
+   "end": 24.236
   },
   {
    "w": "years",
-   "start": 28.902,
-   "end": 29.173
+   "start": 24.236,
+   "end": 24.622
   },
   {
    "w": "later.",
-   "start": 29.173,
-   "end": 29.607
+   "start": 24.622,
+   "end": 24.957
   },
   {
    "w": "Wait,",
-   "start": 29.679,
-   "end": 30.152
+   "start": 25.264,
+   "end": 25.541
   },
   {
    "w": "a",
-   "start": 30.196,
-   "end": 30.354
+   "start": 25.541,
+   "end": 25.66
   },
   {
    "w": "noodle",
-   "start": 30.354,
-   "end": 30.721
+   "start": 25.66,
+   "end": 25.977
   },
   {
    "w": "trader",
-   "start": 30.721,
-   "end": 31.089
+   "start": 25.977,
+   "end": 26.293
   },
   {
    "w": "making",
-   "start": 31.089,
-   "end": 31.457
+   "start": 26.689,
+   "end": 26.922
   },
   {
    "w": "TVs?",
-   "start": 31.457,
-   "end": 31.982
+   "start": 26.922,
+   "end": 27.16
   },
   {
    "w": "Then",
-   "start": 32.062,
-   "end": 32.289
+   "start": 26.884,
+   "end": 27.097
   },
   {
    "w": "came",
-   "start": 32.289,
-   "end": 32.573
+   "start": 27.097,
+   "end": 27.31
   },
   {
    "w": "chips,",
-   "start": 32.573,
-   "end": 33.027
+   "start": 27.31,
+   "end": 27.593
   },
   {
    "w": "then",
-   "start": 33.071,
-   "end": 33.348
+   "start": 27.593,
+   "end": 27.807
   },
   {
    "w": "phones.",
-   "start": 33.348,
-   "end": 33.902
+   "start": 27.807,
+   "end": 28.126
   },
   {
    "w": "Today,",
-   "start": 33.973,
-   "end": 34.518
+   "start": 28.251,
+   "end": 28.51
   },
   {
    "w": "Samsung",
-   "start": 34.562,
-   "end": 34.987
+   "start": 28.701,
+   "end": 28.992
   },
   {
    "w": "is",
-   "start": 34.987,
-   "end": 35.109
+   "start": 28.992,
+   "end": 29.122
   },
   {
    "w": "one",
-   "start": 35.109,
-   "end": 35.352
+   "start": 29.242,
+   "end": 29.404
   },
   {
    "w": "of",
-   "start": 35.352,
-   "end": 35.473
+   "start": 29.404,
+   "end": 29.534
   },
   {
    "w": "the",
-   "start": 35.473,
-   "end": 35.595
+   "start": 29.534,
+   "end": 29.696
   },
   {
    "w": "biggest",
-   "start": 35.595,
-   "end": 36.02
+   "start": 29.696,
+   "end": 29.987
   },
   {
    "w": "phone",
-   "start": 36.02,
-   "end": 36.323
+   "start": 29.987,
+   "end": 30.213
   },
   {
    "w": "makers",
-   "start": 36.323,
-   "end": 36.748
+   "start": 30.213,
+   "end": 30.472
   },
   {
    "w": "on",
-   "start": 36.748,
-   "end": 36.92
+   "start": 30.651,
+   "end": 30.781
   },
   {
    "w": "the",
-   "start": 36.92,
-   "end": 37.007
+   "start": 30.781,
+   "end": 30.942
   },
   {
    "w": "planet.",
-   "start": 37.007,
-   "end": 37.554
+   "start": 30.942,
+   "end": 31.15
   },
   {
    "w": "So",
-   "start": 37.625,
-   "end": 37.828
+   "start": 31.212,
+   "end": 31.324
   },
   {
    "w": "the",
-   "start": 37.828,
-   "end": 37.929
+   "start": 31.324,
+   "end": 31.466
   },
   {
    "w": "phone",
-   "start": 37.929,
-   "end": 38.183
+   "start": 31.466,
+   "end": 31.663
   },
   {
    "w": "in",
-   "start": 38.183,
-   "end": 38.336
+   "start": 31.663,
+   "end": 31.776
   },
   {
    "w": "your",
-   "start": 38.336,
-   "end": 38.487
+   "start": 31.776,
+   "end": 31.945
   },
   {
    "w": "hand",
-   "start": 38.487,
-   "end": 38.742
+   "start": 32.162,
+   "end": 32.331
   },
   {
    "w": "all",
-   "start": 38.742,
-   "end": 38.945
+   "start": 32.331,
+   "end": 32.472
   },
   {
    "w": "started",
-   "start": 38.945,
-   "end": 39.401
+   "start": 32.472,
+   "end": 32.726
   },
   {
    "w": "with",
-   "start": 39.401,
-   "end": 39.554
+   "start": 32.726,
+   "end": 32.892
   }
  ]
 }

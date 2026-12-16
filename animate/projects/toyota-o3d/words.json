@@ -1,596 +1,596 @@
 {
- "engine": "Kokoro am_michael (offline, clause timing)",
+ "engine": "Kokoro sentence timings + voiced-segment spread",
  "text": "Toyota's first invention? A wooden loom. You see, Sakichi Toyoda was a carpenter's son in Japan, obsessed with weaving machines. In 1891 he got his first patent, a wooden hand loom. Then power looms. Then in 1924, his masterpiece. An automatic loom that changed its own thread without ever stopping. In 1929, a British loom giant, Platt Brothers, paid a fortune for the rights. His son Kiichiro used that money to start a car department, inside the loom factory. Wait, why Toyota and not Toyoda? In 1936 they changed one letter. Toyota takes 8 strokes to write in Japanese, and 8 means luck. And the loom company? It still exists. So every Toyota you see traces back to",
  "words": [
   {
    "w": "Toyota's",
-   "start": 0.0,
-   "end": 0.495
+   "start": 0.017,
+   "end": 0.413
   },
   {
    "w": "first",
-   "start": 0.495,
-   "end": 0.824
+   "start": 0.413,
+   "end": 0.691
   },
   {
    "w": "invention?",
-   "start": 0.824,
-   "end": 1.429
+   "start": 0.691,
+   "end": 1.167
   },
   {
    "w": "A",
-   "start": 1.5,
-   "end": 1.657
+   "start": 1.312,
+   "end": 1.416
   },
   {
    "w": "wooden",
-   "start": 1.657,
-   "end": 1.972
+   "start": 1.416,
+   "end": 1.69
   },
   {
    "w": "loom.",
-   "start": 1.972,
-   "end": 2.339
+   "start": 1.69,
+   "end": 1.929
   },
   {
    "w": "You",
-   "start": 2.42,
-   "end": 2.619
+   "start": 2.066,
+   "end": 2.243
   },
   {
    "w": "see,",
-   "start": 2.619,
-   "end": 3.018
+   "start": 2.524,
+   "end": 2.738
   },
   {
    "w": "Sakichi",
-   "start": 3.062,
-   "end": 3.537
+   "start": 2.738,
+   "end": 3.057
   },
   {
    "w": "Toyoda",
-   "start": 3.537,
-   "end": 4.012
+   "start": 3.057,
+   "end": 3.34
   },
   {
    "w": "was",
-   "start": 4.012,
-   "end": 4.179
+   "start": 3.34,
+   "end": 3.518
   },
   {
    "w": "a",
-   "start": 4.179,
-   "end": 4.219
+   "start": 3.518,
+   "end": 3.623
   },
   {
    "w": "carpenter's",
-   "start": 4.179,
-   "end": 4.827
+   "start": 3.623,
+   "end": 4.084
   },
   {
    "w": "son",
-   "start": 4.827,
-   "end": 5.064
+   "start": 4.084,
+   "end": 4.262
   },
   {
    "w": "in",
-   "start": 5.064,
-   "end": 5.242
+   "start": 4.262,
+   "end": 4.403
   },
   {
    "w": "Japan,",
-   "start": 5.242,
-   "end": 5.777
+   "start": 4.403,
+   "end": 4.688
   },
   {
    "w": "obsessed",
-   "start": 5.821,
-   "end": 6.205
+   "start": 4.874,
+   "end": 5.229
   },
   {
    "w": "with",
-   "start": 6.205,
-   "end": 6.371
+   "start": 5.229,
+   "end": 5.442
   },
   {
    "w": "weaving",
-   "start": 6.371,
-   "end": 6.754
+   "start": 5.442,
+   "end": 5.761
   },
   {
    "w": "machines.",
-   "start": 6.754,
-   "end": 7.304
+   "start": 5.761,
+   "end": 6.142
   },
   {
    "w": "In",
-   "start": 7.384,
-   "end": 7.538
+   "start": 6.251,
+   "end": 6.447
   },
   {
    "w": "1891",
-   "start": 7.538,
-   "end": 9.491
+   "start": 6.447,
+   "end": 6.741
   },
   {
    "w": "he",
-   "start": 9.491,
-   "end": 9.530999999999999
+   "start": 6.741,
+   "end": 6.937
   },
   {
    "w": "got",
-   "start": 9.491,
-   "end": 9.679
+   "start": 6.937,
+   "end": 7.182
   },
   {
    "w": "his",
-   "start": 9.679,
-   "end": 9.883
+   "start": 7.182,
+   "end": 7.426
   },
   {
    "w": "first",
-   "start": 9.883,
-   "end": 10.189
+   "start": 7.426,
+   "end": 7.769
   },
   {
    "w": "patent,",
-   "start": 10.189,
-   "end": 10.598
+   "start": 7.968,
+   "end": 8.408
   },
   {
    "w": "a",
-   "start": 10.643,
-   "end": 10.795
+   "start": 8.408,
+   "end": 8.555
   },
   {
    "w": "wooden",
-   "start": 10.795,
-   "end": 11.098
+   "start": 9.001,
+   "end": 9.393
   },
   {
    "w": "hand",
-   "start": 11.098,
-   "end": 11.351
+   "start": 9.393,
+   "end": 9.687
   },
   {
    "w": "loom.",
-   "start": 11.351,
-   "end": 11.705
+   "start": 9.687,
+   "end": 9.904
   },
   {
    "w": "Then",
-   "start": 11.804,
-   "end": 12.046
+   "start": 9.883,
+   "end": 10.119
   },
   {
    "w": "power",
-   "start": 12.046,
-   "end": 12.347
+   "start": 10.119,
+   "end": 10.394
   },
   {
    "w": "looms.",
-   "start": 12.347,
-   "end": 12.83
+   "start": 10.394,
+   "end": 10.708
   },
   {
    "w": "Then",
-   "start": 12.902,
-   "end": 13.104
+   "start": 10.818,
+   "end": 11.175
   },
   {
    "w": "in",
-   "start": 13.104,
-   "end": 13.256
+   "start": 11.175,
+   "end": 11.413
   },
   {
    "w": "1924,",
-   "start": 13.256,
-   "end": 14.929
+   "start": 11.413,
+   "end": 11.83
   },
   {
    "w": "his",
-   "start": 14.973,
-   "end": 15.204
+   "start": 11.83,
+   "end": 12.128
   },
   {
    "w": "masterpiece.",
-   "start": 15.204,
-   "end": 15.955
+   "start": 13.052,
+   "end": 13.817
   },
   {
    "w": "An",
-   "start": 16.027,
-   "end": 16.139
+   "start": 13.271,
+   "end": 13.406
   },
   {
    "w": "automatic",
-   "start": 16.139,
-   "end": 16.758
+   "start": 13.406,
+   "end": 13.777
   },
   {
    "w": "loom",
-   "start": 16.758,
-   "end": 17.038
+   "start": 13.777,
+   "end": 13.98
   },
   {
    "w": "that",
-   "start": 17.038,
-   "end": 17.263
+   "start": 13.98,
+   "end": 14.182
   },
   {
    "w": "changed",
-   "start": 17.263,
-   "end": 17.77
+   "start": 14.182,
+   "end": 14.486
   },
   {
    "w": "its",
-   "start": 17.77,
-   "end": 17.938
+   "start": 14.486,
+   "end": 14.655
   },
   {
    "w": "own",
-   "start": 17.938,
-   "end": 18.163
+   "start": 14.655,
+   "end": 14.823
   },
   {
    "w": "thread",
-   "start": 18.163,
-   "end": 18.348
+   "start": 14.823,
+   "end": 15.093
   },
   {
    "w": "without",
-   "start": 18.348,
-   "end": 18.632
+   "start": 15.346,
+   "end": 15.65
   },
   {
    "w": "ever",
-   "start": 18.632,
-   "end": 18.857
+   "start": 15.65,
+   "end": 15.852
   },
   {
    "w": "stopping.",
-   "start": 18.857,
-   "end": 19.42
+   "start": 16.112,
+   "end": 16.401
   },
   {
    "w": "In",
-   "start": 19.491,
-   "end": 19.62
+   "start": 16.316,
+   "end": 16.481
   },
   {
    "w": "1929,",
-   "start": 19.62,
-   "end": 21.036
+   "start": 16.481,
+   "end": 16.769
   },
   {
    "w": "a",
-   "start": 21.08,
-   "end": 21.225
+   "start": 16.769,
+   "end": 16.893
   },
   {
    "w": "British",
-   "start": 21.225,
-   "end": 21.562
+   "start": 16.893,
+   "end": 17.264
   },
   {
    "w": "loom",
-   "start": 21.562,
-   "end": 21.804
+   "start": 17.549,
+   "end": 17.797
   },
   {
    "w": "giant,",
-   "start": 21.804,
-   "end": 22.286
+   "start": 17.797,
+   "end": 18.127
   },
   {
    "w": "Platt",
-   "start": 22.33,
-   "end": 22.624
+   "start": 18.127,
+   "end": 18.415
   },
   {
    "w": "Brothers,",
-   "start": 22.624,
-   "end": 23.152
+   "start": 18.666,
+   "end": 19.119
   },
   {
    "w": "paid",
-   "start": 23.196,
-   "end": 23.422
+   "start": 19.366,
+   "end": 19.613
   },
   {
    "w": "a",
-   "start": 23.422,
-   "end": 23.558
+   "start": 19.613,
+   "end": 19.737
   },
   {
    "w": "fortune",
-   "start": 23.558,
-   "end": 23.965
+   "start": 19.737,
+   "end": 20.108
   },
   {
    "w": "for",
-   "start": 23.965,
-   "end": 24.146
+   "start": 20.108,
+   "end": 20.314
   },
   {
    "w": "the",
-   "start": 24.146,
-   "end": 24.237
+   "start": 20.407,
+   "end": 20.583
   },
   {
    "w": "rights.",
-   "start": 24.237,
-   "end": 24.598
+   "start": 20.583,
+   "end": 20.902
   },
   {
    "w": "His",
-   "start": 24.67,
-   "end": 24.875
+   "start": 20.644,
+   "end": 20.825
   },
   {
    "w": "son",
-   "start": 24.875,
-   "end": 25.079
+   "start": 20.825,
+   "end": 21.007
   },
   {
    "w": "Kiichiro",
-   "start": 25.079,
-   "end": 25.644
+   "start": 21.007,
+   "end": 21.369
   },
   {
    "w": "used",
-   "start": 25.644,
-   "end": 25.821
+   "start": 21.677,
+   "end": 21.895
   },
   {
    "w": "that",
-   "start": 25.821,
-   "end": 25.915
+   "start": 21.895,
+   "end": 22.112
   },
   {
    "w": "money",
-   "start": 25.915,
-   "end": 26.171
+   "start": 22.112,
+   "end": 22.366
   },
   {
    "w": "to",
-   "start": 26.171,
-   "end": 26.326
+   "start": 22.366,
+   "end": 22.511
   },
   {
    "w": "start",
-   "start": 26.326,
-   "end": 26.685
+   "start": 22.511,
+   "end": 22.765
   },
   {
    "w": "a",
-   "start": 26.685,
-   "end": 26.838
+   "start": 22.765,
+   "end": 22.873
   },
   {
    "w": "car",
-   "start": 26.838,
-   "end": 27.095
+   "start": 22.873,
+   "end": 23.055
   },
   {
    "w": "department,",
-   "start": 27.095,
-   "end": 27.812
+   "start": 23.486,
+   "end": 23.957
   },
   {
    "w": "inside",
-   "start": 27.857,
-   "end": 28.248
+   "start": 23.957,
+   "end": 24.247
   },
   {
    "w": "the",
-   "start": 28.248,
-   "end": 28.359
+   "start": 24.461,
+   "end": 24.642
   },
   {
    "w": "loom",
-   "start": 28.359,
-   "end": 28.638
+   "start": 24.642,
+   "end": 24.701
   },
   {
    "w": "factory.",
-   "start": 28.638,
-   "end": 29.196
+   "start": 24.701,
+   "end": 25.063
   },
   {
    "w": "Wait,",
-   "start": 29.286,
-   "end": 29.759
+   "start": 24.742,
+   "end": 25.011
   },
   {
    "w": "why",
-   "start": 29.804,
-   "end": 30.013
+   "start": 25.011,
+   "end": 25.202
   },
   {
    "w": "Toyota",
-   "start": 30.013,
-   "end": 30.432
+   "start": 25.202,
+   "end": 25.507
   },
   {
    "w": "and",
-   "start": 30.432,
-   "end": 30.589
+   "start": 25.507,
+   "end": 25.699
   },
   {
    "w": "not",
-   "start": 30.589,
-   "end": 30.851
+   "start": 25.699,
+   "end": 25.89
   },
   {
    "w": "Toyoda?",
-   "start": 30.851,
-   "end": 31.375
+   "start": 25.89,
+   "end": 26.234
   },
   {
    "w": "In",
-   "start": 31.473,
-   "end": 31.628
+   "start": 26.369,
+   "end": 26.587
   },
   {
    "w": "1936",
-   "start": 31.628,
-   "end": 32.976
+   "start": 26.587,
+   "end": 26.914
   },
   {
    "w": "they",
-   "start": 32.976,
-   "end": 33.13
+   "start": 26.914,
+   "end": 27.241
   },
   {
    "w": "changed",
-   "start": 33.13,
-   "end": 33.595
+   "start": 27.644,
+   "end": 28.135
   },
   {
    "w": "one",
-   "start": 33.595,
-   "end": 33.8
+   "start": 28.135,
+   "end": 28.407
   },
   {
    "w": "letter.",
-   "start": 33.8,
-   "end": 34.161
+   "start": 28.407,
+   "end": 28.797
   },
   {
    "w": "Toyota",
-   "start": 34.241,
-   "end": 34.646
+   "start": 28.745,
+   "end": 29.052
   },
   {
    "w": "takes",
-   "start": 34.646,
-   "end": 34.951
+   "start": 29.052,
+   "end": 29.32
   },
   {
    "w": "8",
-   "start": 34.951,
-   "end": 35.154
+   "start": 29.32,
+   "end": 29.435
   },
   {
    "w": "strokes",
-   "start": 35.154,
-   "end": 35.56
+   "start": 29.435,
+   "end": 29.78
   },
   {
    "w": "to",
-   "start": 35.56,
-   "end": 35.712
+   "start": 29.78,
+   "end": 29.933
   },
   {
    "w": "write",
-   "start": 35.712,
-   "end": 35.965
+   "start": 29.933,
+   "end": 30.202
   },
   {
    "w": "in",
-   "start": 35.965,
-   "end": 36.118
+   "start": 30.202,
+   "end": 30.355
   },
   {
    "w": "Japanese,",
-   "start": 36.118,
-   "end": 36.777
+   "start": 30.355,
+   "end": 30.777
   },
   {
    "w": "and",
-   "start": 36.821,
-   "end": 36.995
+   "start": 31.212,
+   "end": 31.403
   },
   {
    "w": "8",
-   "start": 36.995,
-   "end": 37.226
+   "start": 31.403,
+   "end": 31.518
   },
   {
    "w": "means",
-   "start": 37.226,
-   "end": 37.573
+   "start": 31.518,
+   "end": 31.787
   },
   {
    "w": "luck.",
-   "start": 37.573,
-   "end": 37.92
+   "start": 31.787,
+   "end": 31.967
   },
   {
    "w": "And",
-   "start": 37.991,
-   "end": 38.143
+   "start": 32.025,
+   "end": 32.185
   },
   {
    "w": "the",
-   "start": 38.143,
-   "end": 38.243
+   "start": 32.185,
+   "end": 32.346
   },
   {
    "w": "loom",
-   "start": 38.243,
-   "end": 38.496
+   "start": 32.346,
+   "end": 32.538
   },
   {
    "w": "company?",
-   "start": 38.496,
-   "end": 39.0
+   "start": 32.538,
+   "end": 32.858
   },
   {
    "w": "It",
-   "start": 39.071,
-   "end": 39.188
+   "start": 32.964,
+   "end": 33.108
   },
   {
    "w": "still",
-   "start": 39.188,
-   "end": 39.479
+   "start": 33.108,
+   "end": 33.358
   },
   {
    "w": "exists.",
-   "start": 39.479,
-   "end": 40.063
+   "start": 33.723,
+   "end": 33.895
   },
   {
    "w": "So",
-   "start": 40.143,
-   "end": 40.36
+   "start": 33.901,
+   "end": 34.044
   },
   {
    "w": "every",
-   "start": 40.36,
-   "end": 40.631
+   "start": 34.044,
+   "end": 34.295
   },
   {
    "w": "Toyota",
-   "start": 40.631,
-   "end": 41.065
+   "start": 34.295,
+   "end": 34.582
   },
   {
    "w": "you",
-   "start": 41.065,
-   "end": 41.228
+   "start": 34.582,
+   "end": 34.761
   },
   {
    "w": "see",
-   "start": 41.228,
-   "end": 41.445
+   "start": 34.761,
+   "end": 34.94
   },
   {
    "w": "traces",
-   "start": 41.445,
-   "end": 41.879
+   "start": 34.94,
+   "end": 35.227
   },
   {
    "w": "back",
-   "start": 41.879,
-   "end": 42.096
+   "start": 35.227,
+   "end": 35.441
   },
   {
    "w": "to",
-   "start": 42.096,
-   "end": 42.259
+   "start": 35.559,
+   "end": 35.703
   }
  ]
 }
