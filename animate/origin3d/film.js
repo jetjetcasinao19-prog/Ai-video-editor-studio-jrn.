@@ -153,19 +153,24 @@ function pose(i, t) {
 // It works on the frame as drawn: the turn grows as the face slides out and fades away once a face is mostly gone (it was meant to leave),
 // so it is smooth from frame to frame. shot.rescue = false or meta.faceRescue = false turns it off.
 function faceRescue(set) {
-  camera.updateMatrixWorld(); let best = null; const m = H * .045, tanV = Math.tan(camera.fov * Math.PI / 360), tanH = tanV * Wn / H;
-  for (const q of set.people || []) { if (!q.mesh.visible) continue;
-    const hh = q.mesh.geometry.parameters.height, c = q.mesh.position.clone().add(V(0, hh * (1180 - 444) / 1240, 0)), top = c.clone().add(V(0, hh * 184 / 1240, 0));
-    const pc = c.clone().project(camera), pt = top.clone().project(camera); if (pc.z > 1 || pc.z < -1) continue;
-    const x = (pc.x + 1) / 2 * Wn, y = (1 - pc.y) / 2 * H, r = Math.abs((1 - pt.y) / 2 * H - y); if (r < 18 * S || r > H * .3) continue;
-    const out = Math.max(0, -(x - r), x + r - Wn, -(y - r), y + r - H) / (2 * r); if (out >= .9) continue;
-    const w = 1 - smooth(clamp((out - .6) / .3));   // a face that is nearly gone is let go
-    const dx = x - r - m < 0 ? x - r - m : x + r + m > Wn ? x + r + m - Wn : 0, dy = y - r - m < 0 ? y - r - m : y + r + m > H ? y + r + m - H : 0;   // also keeps a little head room
-    if (!dx && !dy) continue;
-    if (!best || r * w > best.k) best = { k: r * w, dx: dx * w, dy: dy * w }; }
-  if (!best) return;
-  const lim = H * .24, dx = cl(best.dx, -lim, lim), dy = cl(best.dy, -lim, lim);
-  camera.rotateY(-Math.atan(dx / (Wn / 2) * tanH)); camera.rotateX(-Math.atan(dy / (H / 2) * tanV)); camera.updateMatrixWorld();
+  camera.updateMatrixWorld(); const m = H * .045, tanV = Math.tan(camera.fov * Math.PI / 360), tanH = tanV * Wn / H, F = [];
+  for (const q of set.people || []) { if (!q.mesh.visible) continue; const hh = q.mesh.geometry.parameters.height, c = q.mesh.position.clone().add(V(0, hh * (1180 - 444) / 1240, 0)); F.push([c, c.clone().add(V(0, hh * 184 / 1240, 0))]); }
+  if (!F.length) return;
+  const look = () => F.map(([c, top]) => { const pc = c.clone().project(camera), pt = top.clone().project(camera); if (pc.z > 1 || pc.z < -1) return null;
+    const x = (pc.x + 1) / 2 * Wn, y = (1 - pc.y) / 2 * H, r = Math.abs((1 - pt.y) / 2 * H - y); if (r < 18 * S || r > H * .3) return null;
+    return { x, y, r, out: Math.max(0, -(x - r), x + r - Wn, -(y - r), y + r - H) / (2 * r) }; }).filter(Boolean);
+  // how bad the frame is: every face that the edge cuts (more for bigger faces), plus faces with no head room
+  const gone = f => 1 - smooth(clamp((f.out - .6) / .3));   // every term ramps in and out, so the turn never jumps between frames
+  const cost = L => L.reduce((a, f) => a + gone(f) * (f.r * Math.min(1, f.out * 8) * (.3 + f.out) + f.r * .15 * clamp((H * .035 - (f.y - f.r)) / (H * .02))), 0);
+  const now = look(); let best = null;
+  for (const f of now) { if (f.out >= .9) continue; const w = gone(f);   // a face that is nearly gone is let go
+    const dx = f.x - f.r - m < 0 ? f.x - f.r - m : f.x + f.r + m > Wn ? f.x + f.r + m - Wn : 0, dy = f.y - f.r - m < 0 ? f.y - f.r - m : f.y + f.r + m > H ? f.y + f.r + m - H : 0;
+    if (dx || dy) { const k = f.r * w; best = best || { k: 0, dx: 0, dy: 0 }; best.k += k; best.dx += dx * w * k; best.dy += dy * w * k; } }   // a blend over all cut faces, the bigger ones count more
+  if (!best || best.k < 1e-3) return; best.dx /= best.k; best.dy /= best.k;
+  const q0 = camera.quaternion.clone(), c0 = cost(now), lim = H * .2, dx = cl(best.dx, -lim, lim), dy = cl(best.dy, -lim, lim);
+  const turn = k => { camera.quaternion.copy(q0); camera.rotateY(-Math.atan(dx * k / (Wn / 2) * tanH)); camera.rotateX(-Math.atan(dy * k / (H / 2) * tanV)); camera.updateMatrixWorld(); };
+  turn(1); const c1 = cost(look());   // the full turn: how much better (or worse, with other faces in the frame) does it make the picture?
+  turn(c0 > 1e-3 ? clamp((c0 - c1) / c0 * 2) : 0);   // all of the turn when it clearly helps, none when it would cut other faces, smoothly in between
 }
 function render3d(i, t) {
   const s = SEG[i], set = SETS[s.set], p = pose(i, t); ctx.shot = i;
