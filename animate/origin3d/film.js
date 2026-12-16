@@ -158,12 +158,13 @@ function faceRescue(set) {
     const hh = q.mesh.geometry.parameters.height, c = q.mesh.position.clone().add(V(0, hh * (1180 - 444) / 1240, 0)), top = c.clone().add(V(0, hh * 184 / 1240, 0));
     const pc = c.clone().project(camera), pt = top.clone().project(camera); if (pc.z > 1 || pc.z < -1) continue;
     const x = (pc.x + 1) / 2 * Wn, y = (1 - pc.y) / 2 * H, r = Math.abs((1 - pt.y) / 2 * H - y); if (r < 18 * S || r > H * .3) continue;
-    const out = Math.max(0, -(x - r), x + r - Wn, -(y - r), y + r - H) / (2 * r); if (out <= 0 || out >= .9) continue;
+    const out = Math.max(0, -(x - r), x + r - Wn, -(y - r), y + r - H) / (2 * r); if (out >= .9) continue;
     const w = 1 - smooth(clamp((out - .6) / .3));   // a face that is nearly gone is let go
-    const dx = x - r - m < 0 ? x - r - m : x + r + m > Wn ? x + r + m - Wn : 0, dy = y - r - m < 0 ? y - r - m : y + r + m > H ? y + r + m - H : 0;
+    const dx = x - r - m < 0 ? x - r - m : x + r + m > Wn ? x + r + m - Wn : 0, dy = y - r - m < 0 ? y - r - m : y + r + m > H ? y + r + m - H : 0;   // also keeps a little head room
+    if (!dx && !dy) continue;
     if (!best || r * w > best.k) best = { k: r * w, dx: dx * w, dy: dy * w }; }
   if (!best) return;
-  const lim = H * .14, dx = cl(best.dx, -lim, lim), dy = cl(best.dy, -lim, lim);
+  const lim = H * .24, dx = cl(best.dx, -lim, lim), dy = cl(best.dy, -lim, lim);
   camera.rotateY(-Math.atan(dx / (Wn / 2) * tanH)); camera.rotateX(-Math.atan(dy / (H / 2) * tanV)); camera.updateMatrixWorld();
 }
 function render3d(i, t) {
