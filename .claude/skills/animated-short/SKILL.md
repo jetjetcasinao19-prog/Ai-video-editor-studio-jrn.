@@ -70,6 +70,13 @@ come first; the older rules below still apply where they don't conflict.
   stop it); every frame gets a film split-tone (teal shadows, `meta.splitTone: false` to stop it) and a slightly
   stronger pop (contrast 1.1, saturation 1.2).
 
+**Crew pass 2 tools (more action, bigger text)**
+- `meta.fx` kinds: `boom:WORD!` (comic burst, 1 per ~8 s on the biggest beats), `sticker:shock|laugh|fire|100|what|money`
+  (corner sticker; not over a 2D card), `speed` (anime focus lines for chases/panic), `zoom` (hard zoom punch).
+- Reactions: `flip` (backflip), `dash` (lean into a run), `stomp`, `bounce`, plus the older jump/hop/doubletake/faint/slip.
+- `meta.popSize` (default 150) for pop words. Voice: Puck at speed 1.32 + `rubberband=pitch=1.12` = hyper cartoon.
+- `origin3d/retime.js`: re-voice a finished short without re-storyboarding (maps every time onto the new words).
+
 **Lapses fixed in this pass — don't reintroduce them**
 - `stamp:` text may contain colons now ("stamp:9:40"). Unknown `arm` names fall back to `hang` instead of
   breaking a cloud render chunk (it did: `phone` is a HOLD item, not an arm). The `hood` hat no longer covers the

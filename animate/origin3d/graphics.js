@@ -138,6 +138,27 @@ export function overlayFx(g, W, H, kind, u, S = 1) {
       else if (arg === 'star') { g.fillStyle = '#ffd23a'; g.beginPath(); for (let n = 0; n < 10; n++) { const r = n % 2 ? 20 : 46, an = n * Math.PI / 5 - Math.PI / 2; g.lineTo(Math.cos(an) * r, Math.sin(an) * r); } g.closePath(); g.fill(); g.stroke(); }
       else { g.fillStyle = ['#c2455c', '#2f5d8a', '#e2b64a', '#4f6b3a'][i % 4]; g.fillRect(-38, -30, 76, 70); g.strokeRect(-38, -30, 76, 70); g.beginPath(); g.arc(0, -30, 20, Math.PI, 0); g.stroke(); }
       g.restore(); } return; }
+  // crew pass 2 (Dec 2026): comic bursts, emoji-style stickers drawn in code, anime speed lines
+  if (k === 'boom') { // boom:POW! — a jagged comic burst that slams in, wobbles, then pops away
+    const p = u < .12 ? eo(u / .12) * 1.25 : u < .22 ? 1.25 - (u - .12) / .1 * .25 : 1, a = u > .9 ? Math.max(0, 1 - (u - .9) / .25) : 1, s = arg || 'BOOM!';
+    g.save(); g.globalAlpha = a; g.translate(W * .5, H * .42); g.rotate(-.12 + Math.sin(u * 9) * .03); g.scale(p * S, p * S);
+    const burst = (r1, r2, col) => { g.beginPath(); for (let n = 0; n < 28; n++) { const an = n / 28 * TAU, r = n % 2 ? r1 : r2 * (.86 + .14 * Math.sin(n * 7.3)); g.lineTo(Math.cos(an) * r * 1.35, Math.sin(an) * r); } g.closePath(); g.fillStyle = col; g.fill(); g.strokeStyle = INK; g.lineWidth = 12; g.stroke(); };
+    burst(230, 330, '#e8402e'); burst(170, 250, '#ffd23a'); font(g, Math.min(150, 900 / Math.max(3, s.length))); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 16; g.strokeStyle = INK; g.strokeText(s, 0, 8); g.fillStyle = '#fff'; g.fillText(s, 0, 8); g.restore(); return; }
+  if (k === 'sticker') { // sticker:shock | laugh | fire | 100 | what | money — a bouncy round sticker in a corner
+    const p = u < .18 ? eo(u / .18) * 1.15 : 1 + Math.sin((u - .18) * 7) * .04, a = u > 1.1 ? Math.max(0, 1 - (u - 1.1) / .25) : 1, kind = arg || 'shock';
+    g.save(); g.globalAlpha = a; g.translate(W * .76, H * .3); g.rotate(.18 + Math.sin(u * 5) * .06); g.scale(p * S, p * S); g.lineWidth = 10; g.strokeStyle = INK;
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(0, 0, 128, 0, TAU); g.fill(); g.stroke();
+    if (kind === 'fire') { g.fillStyle = '#e8402e'; g.beginPath(); g.moveTo(0, 95); g.bezierCurveTo(-95, 60, -60, -40, 0, -105); g.bezierCurveTo(60, -40, 95, 60, 0, 95); g.fill(); g.stroke(); g.fillStyle = '#ffd23a'; g.beginPath(); g.moveTo(0, 80); g.bezierCurveTo(-45, 50, -30, -10, 0, -40); g.bezierCurveTo(30, -10, 45, 50, 0, 80); g.fill(); }
+    else if (kind === '100' || kind === 'what' || kind === 'money') { font(g, kind === '100' ? 110 : 120); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = kind === 'money' ? '#3a8a3a' : '#e8402e'; g.fillText(kind === '100' ? '100' : kind === 'money' ? '$' : '?!', 0, 6); if (kind === '100') { g.lineWidth = 12; g.strokeStyle = '#e8402e'; g.beginPath(); g.moveTo(-80, 62); g.lineTo(80, 56); g.moveTo(-70, 82); g.lineTo(70, 78); g.stroke(); } }
+    else { g.fillStyle = '#ffd23a'; g.beginPath(); g.arc(0, 0, 108, 0, TAU); g.fill(); g.stroke(); g.fillStyle = INK;
+      if (kind === 'laugh') { g.lineWidth = 9; g.beginPath(); g.arc(-38, -18, 18, Math.PI, TAU); g.stroke(); g.beginPath(); g.arc(38, -18, 18, Math.PI, TAU); g.stroke(); g.beginPath(); g.arc(0, 20, 52, 0, Math.PI); g.fill(); g.fillStyle = '#5ab0ff'; g.beginPath(); g.ellipse(-82, 6, 12, 22, 0, 0, TAU); g.ellipse(82, 6, 12, 22, 0, 0, TAU); g.fill(); }
+      else { g.beginPath(); g.ellipse(-38, -22, 14, 22, 0, 0, TAU); g.ellipse(38, -22, 14, 22, 0, 0, TAU); g.fill(); g.beginPath(); g.ellipse(0, 46, 24, 30, 0, 0, TAU); g.fill(); g.lineWidth = 8; g.beginPath(); g.moveTo(-66, -62); g.lineTo(-20, -54); g.moveTo(66, -62); g.lineTo(20, -54); g.stroke(); } }
+    g.restore(); return; }
+  if (k === 'speed') { // anime focus lines that rush toward the centre: action, panic, a chase
+    const a = Math.min(1, u / .08) * (u > .9 ? Math.max(0, 1 - (u - .9) / .25) : 1); g.save(); g.globalAlpha = a * .85; g.fillStyle = '#fff';
+    for (let n = 0; n < 64; n++) { const an = n * 2.39996 + Math.floor(u * 24) * .37, r0 = Math.max(W, H) * (.34 + ((n * 37 + Math.floor(u * 24)) % 10) / 40), r1 = Math.max(W, H) * .9, wd = .012 + (n % 3) * .006;
+      g.beginPath(); g.moveTo(W / 2 + Math.cos(an - wd) * r1, H * .45 + Math.sin(an - wd) * r1); g.lineTo(W / 2 + Math.cos(an) * r0, H * .45 + Math.sin(an) * r0); g.lineTo(W / 2 + Math.cos(an + wd) * r1, H * .45 + Math.sin(an + wd) * r1); g.fill(); }
+    g.restore(); return; }
   if (k === 'stamp') { g.save(); g.globalAlpha = Math.min(1, u / .1) * (u > 1.2 ? Math.max(0, 1 - (u - 1.2) / .3) : 1); const sc = u < .15 ? 2.4 - u / .15 * 1.4 : 1; g.translate(W / 2, H * .38); g.rotate(-.15); g.scale(sc, sc);
     font(g, 120 * S); const s = arg || 'MYTH', tw = g.measureText(s).width; g.strokeStyle = RED; g.lineWidth = 14 * S; g.strokeRect(-tw / 2 - 30 * S, -80 * S, tw + 60 * S, 160 * S); g.fillStyle = RED; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, 0, 8 * S); g.restore(); return; }
   if (k === 'bulb') { const p = eo(u / .25), a = u > 1 ? Math.max(0, 1 - (u - 1) / .3) : 1; g.save(); g.globalAlpha = a; g.translate(W * .78, H * .2); g.scale(p * S, p * S);
@@ -147,4 +168,4 @@ export function overlayFx(g, W, H, kind, u, S = 1) {
     g.beginPath(); if (k === 'hearts') { g.moveTo(0, 24); g.bezierCurveTo(-44, -6, -20, -36, 0, -12); g.bezierCurveTo(20, -36, 44, -6, 0, 24); } else for (let j = 0; j < 10; j++) { const an = -Math.PI / 2 + j * Math.PI / 5, rr = j % 2 ? 12 : 28; g.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); } g.closePath(); g.fill(); g.stroke(); g.restore(); } return; }
 }
 export const FX_SHAKE = (kind, u) => kind === 'shake' && u < .45 ? [Math.sin(u * 80) * 18 * (1 - u / .45), Math.cos(u * 70) * 12 * (1 - u / .45)] : [0, 0];
-export const FX_PUNCH = (kind, u) => kind === 'punch' && u < .3 ? 1 + .08 * Math.sin(Math.PI * u / .3) : 1;
+export const FX_PUNCH = (kind, u) => kind === 'punch' && u < .3 ? 1 + .08 * Math.sin(Math.PI * u / .3) : kind === 'zoom' && u < .5 ? 1 + .2 * Math.sin(Math.PI * Math.min(1, u / .25) / 2) * (u < .35 ? 1 : 1 - (u - .35) / .15) : kind.startsWith('boom') && u < .2 ? 1 + .06 * Math.sin(Math.PI * u / .2) : 1;

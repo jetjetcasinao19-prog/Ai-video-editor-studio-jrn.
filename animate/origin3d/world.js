@@ -102,6 +102,11 @@ export const REACTIONS = {
   spin: [.5, u => ({ flipX: Math.cos(u / .5 * TAU) })],
   pop: [.3, u => ({ squash: -.15 * Math.sin(Math.PI * u / .3) * (1 - u / .3) })],
   cheer: [1.2, u => ({ y: Math.abs(Math.sin(u * 8)) * .2, arm: 'cheer', expr: 'happy' })],
+  // crew pass 2: bigger cartoon moves
+  flip: [.7, u => { const k = clamp(u / .6); return { rot: -TAU * smooth(k), y: Math.sin(Math.PI * k) * .9, squash: u > .6 ? .12 * Math.sin(Math.PI * (u - .6) / .1) : 0 }; }],
+  dash: [.6, u => ({ rot: .22 * Math.sin(Math.PI * clamp(u / .6)), squash: -.06 * Math.sin(Math.PI * clamp(u / .6)) })],
+  stomp: [.5, u => ({ y: u < .2 ? Math.sin(Math.PI * u / .2) * .35 : 0, squash: u > .2 && u < .32 ? .18 * Math.sin(Math.PI * (u - .2) / .12) : 0, expr: 'furious' })],
+  bounce: [1.4, u => ({ y: Math.abs(Math.sin(u * 9)) * .28, squash: -.05 * Math.abs(Math.cos(u * 9)) })],
 };
 const IDLE_ARMS = ['hang', 'hips', 'present'], IDLE_ALT = ['hips', 'chin', 'shrug', 'present'];
 function reacting(list, t, ctx) {

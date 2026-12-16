@@ -381,7 +381,7 @@ function pops(t) {
   for (const [a, txt, d] of POPS) { const u = t - a; if (u < 0 || u > d) continue; const k = eo(clamp(u / .22)), e = smooth(clamp((u - d + .2) / .2)), bob = Math.sin(u * 5) * 6 * S;
     const onCard = (() => { let j = SEG.length - 1; while (j > 0 && SEG[j].t > t) j--; return !!(SEG[j].graphic || SEG[j].split); })();
     o.save(); o.globalAlpha = 1 - e; o.translate(Wn / 2, H * (onCard ? .63 : .2) + (1 - k) * 160 * S + bob); o.rotate(-.05 + .05 * k); o.transform(1, 0, -.12 * (1 - k), 1, 0, 0); o.scale(.4 + .6 * k + .08 * Math.sin(clamp(u / .35) * Math.PI), .4 + .6 * k);
-    bigWords(txt, 0, 0, 120 * S, { fill: HOTC, depth: 10 }); o.restore(); }
+    bigWords(txt, 0, 0, (meta.popSize ?? 150) * S, { fill: HOTC, depth: 12 }); o.restore(); }
 }
 // era tags: [start (s or word), end, big, small]
 const TAGS = (S0.tags || []).map(([s, e, h, sub]) => [typeof s === 'string' ? at(s) : s, typeof e === 'string' ? at(e) : e, h, sub]);
@@ -512,7 +512,7 @@ for (const w of [].concat(meta.follow || [])) { const a = typeof w === 'string' 
 if (meta.autoHits !== false) { let last = -9; const near = t => SFX.some(x => Math.abs(x[0] - t) < .3);
   const marks = [...SEG.slice(1).filter(s => s.graphic || s.split || (s.tr && ['scroll', 'zoom', 'flash'].includes(s.tr[0]))).map(s => s.t), ...(REH ? [REH[0]] : []), ...POPS.map(p => p[0])].sort((a, b) => a - b);
   for (const m of marks) { if (m - last < 3.5 || m < .8) continue; last = m; if (!near(m - .8)) SFX.push([m - .8, 'riser', .45, .8]); if (!near(m)) SFX.push([m, 'impact', .5]); } }
-for (const [t0, kind] of FXL) { const k = kind.split(':')[0]; SFX.push([t0, { money: 'coins', confetti: 'cheer', stamp: 'stamp', bulb: 'ding', punch: 'hit', shake: 'thud', hearts: 'sparkle', sparkle: 'sparkle' }[k] || 'pop', .8]); }
+for (const [t0, kind] of FXL) { const k = kind.split(':')[0]; SFX.push([t0, { money: 'coins', confetti: 'cheer', stamp: 'stamp', bulb: 'ding', punch: 'hit', shake: 'thud', hearts: 'sparkle', sparkle: 'sparkle', boom: 'impact', sticker: 'pop', speed: 'whoosh', zoom: 'whoosh' }[k] || 'pop', .8]); }
 const VFX = (meta.voiceFx || []).map(([a, b, k]) => [typeof a === 'string' ? at(a) : a, typeof b === 'string' ? Wd.find(w => w.start >= at(b) - .01).end : b, k]);
 window.META = { title: meta.title, hook: meta.hook, hookB: meta.hookB, thumbAt: meta.thumbAt, thumbText: meta.thumbText, question: meta.question, description: meta.description, sources: (meta.sources || []).map(x => x[1]), brandKit: meta.brandKit || '' };
 window.AUDIO = { voiceFx: VFX, T, cuts: SEG.slice(1).map(s => [s.t, s.tr ? s.tr[0] : 'move']), loop: LOOPAT, sfx: SFX, music: MUS, amb: SEG.map((s, i) => [s.t, setOf(i).amb, setOf(i).reverb || null]) };
@@ -550,7 +550,7 @@ function fxOver(t) {
   { let i = SEG.length - 1; while (i > 0 && SEG[i].t > t) i--; const u = t - SEG[i].t; if (i > 0 && !SEG[i].tr && meta.cutPunch !== false && !meta.master && u >= 0 && u < .2) z *= 1 + .045 * Math.exp(-u / .06); }   // every hard cut lands with a small punch in
   if (REH) { const u = t - REH[0]; if (u >= 0 && u < .6) z *= 1 + .14 * Math.min(1, u / .06) * Math.exp(-Math.max(0, u - .06) / .2); }
   if (dx || dy || z !== 1) { frz.drawImage(out, 0, 0); o.save(); o.translate(Wn / 2 + dx, H / 2 + dy); o.scale(z, z); o.drawImage(frzC, -Wn / 2, -H / 2); o.restore(); }
-  for (const [a, kind, d] of FXL) { const u = t - a; if (u >= 0 && u <= d && !['shake', 'punch'].includes(kind)) overlayFx(o, Wn, H, kind, u, S); }
+  for (const [a, kind, d] of FXL) { const u = t - a; if (u >= 0 && u <= d && !['shake', 'punch', 'zoom'].includes(kind)) overlayFx(o, Wn, H, kind, u, S); }
 }
 window.frame = (n, q = .93) => { const t0 = n / FPS, t = coldAt(t0); window._t0 = t0; const fz = FREEZE.find(([a, , , d]) => t >= a && t < a + d); const set = composite(fz ? fz[0] : t); if (!fz) speedFx(t); finish(fz ? fz[0] : t, set); freezeLook(t); lightFx(t); foreground(t); fxOver(t); tags(t); hookCard(t); rehook(t); pops(t); waitFor(t); rewindFx(window._t0 ?? t); if (S0.overlay) S0.overlay(o, t, { W: Wn, H, S, INK, at, eo, smooth, clamp }); narrator(t); brand(t); sources(t); caption(t); return out.toDataURL('image/jpeg', q); };
 // ---- automatic check of one frame: faces cut by the frame edge, captions over faces, dark frames ----
