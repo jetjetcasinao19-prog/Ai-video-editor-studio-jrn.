@@ -1,0 +1,581 @@
+{
+ "engine": "Kokoro am_michael (offline, clause timing)",
+ "text": "Corn flakes were an accident. You see, in 1894 Doctor John Kellogg ran a famous health spa in Battle Creek, Michigan. The food was bland. Very bland. His little brother Will worked in the kitchen. One night they left a batch of cooked wheat sitting out. Instead of throwing it away, they rolled it anyway. Out came the first flakes ever. Toast them, and patients loved them. Will tried corn. Even better. But John refused to add sugar. Will added it anyway. In 1906 he started his own cereal company and signed every box. The brothers even sued each other, over their own last name. But Will won. So every bowl you pour exists because",
+ "words": [
+  {
+   "w": "Corn",
+   "start": 0.0,
+   "end": 0.337
+  },
+  {
+   "w": "flakes",
+   "start": 0.337,
+   "end": 0.731
+  },
+  {
+   "w": "were",
+   "start": 0.731,
+   "end": 0.899
+  },
+  {
+   "w": "an",
+   "start": 0.899,
+   "end": 1.012
+  },
+  {
+   "w": "accident.",
+   "start": 1.012,
+   "end": 1.63
+  },
+  {
+   "w": "You",
+   "start": 1.77,
+   "end": 1.993
+  },
+  {
+   "w": "see,",
+   "start": 1.993,
+   "end": 2.44
+  },
+  {
+   "w": "in",
+   "start": 2.49,
+   "end": 2.68
+  },
+  {
+   "w": "1894",
+   "start": 2.68,
+   "end": 5.206
+  },
+  {
+   "w": "Doctor",
+   "start": 5.206,
+   "end": 5.649
+  },
+  {
+   "w": "John",
+   "start": 5.649,
+   "end": 6.028
+  },
+  {
+   "w": "Kellogg",
+   "start": 6.028,
+   "end": 6.47
+  },
+  {
+   "w": "ran",
+   "start": 6.47,
+   "end": 6.723
+  },
+  {
+   "w": "a",
+   "start": 6.723,
+   "end": 6.912
+  },
+  {
+   "w": "famous",
+   "start": 6.912,
+   "end": 7.354
+  },
+  {
+   "w": "health",
+   "start": 7.354,
+   "end": 7.67
+  },
+  {
+   "w": "spa",
+   "start": 7.67,
+   "end": 7.986
+  },
+  {
+   "w": "in",
+   "start": 7.986,
+   "end": 8.176
+  },
+  {
+   "w": "Battle",
+   "start": 8.176,
+   "end": 8.555
+  },
+  {
+   "w": "Creek,",
+   "start": 8.555,
+   "end": 9.06
+  },
+  {
+   "w": "Michigan.",
+   "start": 9.11,
+   "end": 9.85
+  },
+  {
+   "w": "The",
+   "start": 9.99,
+   "end": 10.133
+  },
+  {
+   "w": "food",
+   "start": 10.133,
+   "end": 10.492
+  },
+  {
+   "w": "was",
+   "start": 10.492,
+   "end": 10.707
+  },
+  {
+   "w": "bland.",
+   "start": 10.707,
+   "end": 11.28
+  },
+  {
+   "w": "Very",
+   "start": 11.42,
+   "end": 11.778
+  },
+  {
+   "w": "bland.",
+   "start": 11.778,
+   "end": 12.35
+  },
+  {
+   "w": "His",
+   "start": 12.49,
+   "end": 12.701
+  },
+  {
+   "w": "little",
+   "start": 12.701,
+   "end": 13.018
+  },
+  {
+   "w": "brother",
+   "start": 13.018,
+   "end": 13.334
+  },
+  {
+   "w": "Will",
+   "start": 13.334,
+   "end": 13.545
+  },
+  {
+   "w": "worked",
+   "start": 13.545,
+   "end": 13.862
+  },
+  {
+   "w": "in",
+   "start": 13.862,
+   "end": 14.02
+  },
+  {
+   "w": "the",
+   "start": 14.02,
+   "end": 14.125
+  },
+  {
+   "w": "kitchen.",
+   "start": 14.125,
+   "end": 14.6
+  },
+  {
+   "w": "One",
+   "start": 14.74,
+   "end": 14.954
+  },
+  {
+   "w": "night",
+   "start": 14.954,
+   "end": 15.221
+  },
+  {
+   "w": "they",
+   "start": 15.221,
+   "end": 15.382
+  },
+  {
+   "w": "left",
+   "start": 15.382,
+   "end": 15.649
+  },
+  {
+   "w": "a",
+   "start": 15.649,
+   "end": 15.809
+  },
+  {
+   "w": "batch",
+   "start": 15.809,
+   "end": 16.077
+  },
+  {
+   "w": "of",
+   "start": 16.077,
+   "end": 16.184
+  },
+  {
+   "w": "cooked",
+   "start": 16.184,
+   "end": 16.451
+  },
+  {
+   "w": "wheat",
+   "start": 16.451,
+   "end": 16.718
+  },
+  {
+   "w": "sitting",
+   "start": 16.718,
+   "end": 17.039
+  },
+  {
+   "w": "out.",
+   "start": 17.039,
+   "end": 17.36
+  },
+  {
+   "w": "Instead",
+   "start": 17.5,
+   "end": 17.923
+  },
+  {
+   "w": "of",
+   "start": 17.923,
+   "end": 18.044
+  },
+  {
+   "w": "throwing",
+   "start": 18.044,
+   "end": 18.466
+  },
+  {
+   "w": "it",
+   "start": 18.466,
+   "end": 18.587
+  },
+  {
+   "w": "away,",
+   "start": 18.587,
+   "end": 19.01
+  },
+  {
+   "w": "they",
+   "start": 19.06,
+   "end": 19.239
+  },
+  {
+   "w": "rolled",
+   "start": 19.239,
+   "end": 19.596
+  },
+  {
+   "w": "it",
+   "start": 19.596,
+   "end": 19.715
+  },
+  {
+   "w": "anyway.",
+   "start": 19.715,
+   "end": 20.31
+  },
+  {
+   "w": "Out",
+   "start": 20.45,
+   "end": 20.674
+  },
+  {
+   "w": "came",
+   "start": 20.674,
+   "end": 20.954
+  },
+  {
+   "w": "the",
+   "start": 20.954,
+   "end": 21.066
+  },
+  {
+   "w": "first",
+   "start": 21.066,
+   "end": 21.402
+  },
+  {
+   "w": "flakes",
+   "start": 21.402,
+   "end": 21.794
+  },
+  {
+   "w": "ever.",
+   "start": 21.794,
+   "end": 22.13
+  },
+  {
+   "w": "Toast",
+   "start": 22.27,
+   "end": 22.655
+  },
+  {
+   "w": "them,",
+   "start": 22.655,
+   "end": 23.04
+  },
+  {
+   "w": "and",
+   "start": 23.09,
+   "end": 23.269
+  },
+  {
+   "w": "patients",
+   "start": 23.269,
+   "end": 23.805
+  },
+  {
+   "w": "loved",
+   "start": 23.805,
+   "end": 24.103
+  },
+  {
+   "w": "them.",
+   "start": 24.103,
+   "end": 24.46
+  },
+  {
+   "w": "Will",
+   "start": 24.6,
+   "end": 24.847
+  },
+  {
+   "w": "tried",
+   "start": 24.847,
+   "end": 25.217
+  },
+  {
+   "w": "corn.",
+   "start": 25.217,
+   "end": 25.71
+  },
+  {
+   "w": "Even",
+   "start": 25.85,
+   "end": 26.233
+  },
+  {
+   "w": "better.",
+   "start": 26.233,
+   "end": 26.68
+  },
+  {
+   "w": "But",
+   "start": 26.82,
+   "end": 27.049
+  },
+  {
+   "w": "John",
+   "start": 27.049,
+   "end": 27.392
+  },
+  {
+   "w": "refused",
+   "start": 27.392,
+   "end": 27.907
+  },
+  {
+   "w": "to",
+   "start": 27.907,
+   "end": 28.078
+  },
+  {
+   "w": "add",
+   "start": 28.078,
+   "end": 28.25
+  },
+  {
+   "w": "sugar.",
+   "start": 28.25,
+   "end": 28.65
+  },
+  {
+   "w": "Will",
+   "start": 28.79,
+   "end": 29.043
+  },
+  {
+   "w": "added",
+   "start": 29.043,
+   "end": 29.36
+  },
+  {
+   "w": "it",
+   "start": 29.36,
+   "end": 29.487
+  },
+  {
+   "w": "anyway.",
+   "start": 29.487,
+   "end": 30.12
+  },
+  {
+   "w": "In",
+   "start": 30.26,
+   "end": 30.449
+  },
+  {
+   "w": "1906",
+   "start": 30.449,
+   "end": 31.897
+  },
+  {
+   "w": "he",
+   "start": 31.897,
+   "end": 32.086
+  },
+  {
+   "w": "started",
+   "start": 32.086,
+   "end": 32.653
+  },
+  {
+   "w": "his",
+   "start": 32.653,
+   "end": 32.905
+  },
+  {
+   "w": "own",
+   "start": 32.905,
+   "end": 33.157
+  },
+  {
+   "w": "cereal",
+   "start": 33.157,
+   "end": 33.661
+  },
+  {
+   "w": "company",
+   "start": 33.661,
+   "end": 34.165
+  },
+  {
+   "w": "and",
+   "start": 34.165,
+   "end": 34.353
+  },
+  {
+   "w": "signed",
+   "start": 34.353,
+   "end": 34.731
+  },
+  {
+   "w": "every",
+   "start": 34.731,
+   "end": 35.046
+  },
+  {
+   "w": "box.",
+   "start": 35.046,
+   "end": 35.55
+  },
+  {
+   "w": "The",
+   "start": 35.69,
+   "end": 35.811
+  },
+  {
+   "w": "brothers",
+   "start": 35.811,
+   "end": 36.233
+  },
+  {
+   "w": "even",
+   "start": 36.233,
+   "end": 36.595
+  },
+  {
+   "w": "sued",
+   "start": 36.595,
+   "end": 36.896
+  },
+  {
+   "w": "each",
+   "start": 36.896,
+   "end": 37.198
+  },
+  {
+   "w": "other,",
+   "start": 37.198,
+   "end": 37.56
+  },
+  {
+   "w": "over",
+   "start": 37.61,
+   "end": 37.925
+  },
+  {
+   "w": "their",
+   "start": 37.925,
+   "end": 38.113
+  },
+  {
+   "w": "own",
+   "start": 38.113,
+   "end": 38.365
+  },
+  {
+   "w": "last",
+   "start": 38.365,
+   "end": 38.68
+  },
+  {
+   "w": "name.",
+   "start": 38.68,
+   "end": 39.12
+  },
+  {
+   "w": "But",
+   "start": 39.26,
+   "end": 39.52
+  },
+  {
+   "w": "Will",
+   "start": 39.52,
+   "end": 39.78
+  },
+  {
+   "w": "won.",
+   "start": 39.78,
+   "end": 40.17
+  },
+  {
+   "w": "So",
+   "start": 40.31,
+   "end": 40.556
+  },
+  {
+   "w": "every",
+   "start": 40.556,
+   "end": 40.862
+  },
+  {
+   "w": "bowl",
+   "start": 40.862,
+   "end": 41.169
+  },
+  {
+   "w": "you",
+   "start": 41.169,
+   "end": 41.354
+  },
+  {
+   "w": "pour",
+   "start": 41.354,
+   "end": 41.661
+  },
+  {
+   "w": "exists",
+   "start": 41.661,
+   "end": 42.152
+  },
+  {
+   "w": "because",
+   "start": 42.152,
+   "end": 42.52
+  }
+ ]
+}

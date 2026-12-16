@@ -1,616 +1,616 @@
 {
- "engine": "Kokoro sentence timings + voiced-segment spread",
+ "engine": "Kokoro am_michael (offline, clause timing)",
  "text": "9 drinks a day. That was Coca-Cola's whole first year. You see, in 1886 an Atlanta pharmacist named John Pemberton sold a wine tonic as medicine. Then Atlanta banned alcohol. So he made a new syrup without the wine, in a brass kettle in his backyard. On May 8, he carried a jug of it to Jacobs' Pharmacy. Mixed with soda water, 5 cents a glass. His bookkeeper named it, and wrote the name by hand. Year one? About 9 drinks a day. 50 dollars, total. But here's the sad part. In 1888, Pemberton sold his share and died that same year. He never saw what happened next. Today, people drink almost 2 billion a day. And all of it started with",
  "words": [
   {
    "w": "9",
-   "start": 0.017,
-   "end": 0.137
+   "start": 0.0,
+   "end": 0.246
   },
   {
    "w": "drinks",
-   "start": 0.137,
-   "end": 0.457
+   "start": 0.246,
+   "end": 0.592
   },
   {
    "w": "a",
-   "start": 0.457,
-   "end": 0.577
+   "start": 0.592,
+   "end": 0.74
   },
   {
    "w": "day.",
-   "start": 0.577,
-   "end": 0.817
+   "start": 0.74,
+   "end": 1.036
   },
   {
    "w": "That",
-   "start": 0.976,
-   "end": 1.166
+   "start": 1.116,
+   "end": 1.314
   },
   {
    "w": "was",
-   "start": 1.166,
-   "end": 1.324
+   "start": 1.314,
+   "end": 1.462
   },
   {
    "w": "Coca-Cola's",
-   "start": 1.324,
-   "end": 1.736
+   "start": 1.462,
+   "end": 2.105
   },
   {
    "w": "whole",
-   "start": 1.736,
-   "end": 1.958
+   "start": 2.105,
+   "end": 2.353
   },
   {
    "w": "first",
-   "start": 1.958,
-   "end": 2.179
+   "start": 2.353,
+   "end": 2.65
   },
   {
    "w": "year.",
-   "start": 2.179,
-   "end": 2.401
+   "start": 2.65,
+   "end": 2.946
   },
   {
    "w": "You",
-   "start": 2.576,
-   "end": 2.841
+   "start": 3.027,
+   "end": 3.226
   },
   {
    "w": "see,",
-   "start": 3.026,
-   "end": 3.344
+   "start": 3.226,
+   "end": 3.625
   },
   {
    "w": "in",
-   "start": 3.344,
-   "end": 3.556
+   "start": 3.67,
+   "end": 3.846
   },
   {
    "w": "1886",
-   "start": 3.556,
-   "end": 3.874
+   "start": 3.846,
+   "end": 5.802
   },
   {
    "w": "an",
-   "start": 3.874,
-   "end": 4.087
+   "start": 5.802,
+   "end": 5.92
   },
   {
    "w": "Atlanta",
-   "start": 4.087,
-   "end": 4.563
+   "start": 5.92,
+   "end": 6.389
   },
   {
    "w": "pharmacist",
-   "start": 4.834,
-   "end": 5.47
+   "start": 6.389,
+   "end": 7.095
   },
   {
    "w": "named",
-   "start": 5.47,
-   "end": 5.842
+   "start": 7.095,
+   "end": 7.447
   },
   {
    "w": "John",
-   "start": 5.842,
-   "end": 6.16
+   "start": 7.447,
+   "end": 7.8
   },
   {
    "w": "Pemberton",
-   "start": 6.16,
-   "end": 6.743
+   "start": 7.8,
+   "end": 8.329
   },
   {
    "w": "sold",
-   "start": 6.826,
-   "end": 7.144
+   "start": 8.329,
+   "end": 8.681
   },
   {
    "w": "a",
-   "start": 7.144,
-   "end": 7.302
+   "start": 8.681,
+   "end": 8.858
   },
   {
    "w": "wine",
-   "start": 7.302,
-   "end": 7.621
+   "start": 8.858,
+   "end": 9.152
   },
   {
    "w": "tonic",
-   "start": 7.621,
-   "end": 7.992
+   "start": 9.152,
+   "end": 9.562
   },
   {
    "w": "as",
-   "start": 7.992,
-   "end": 8.204
+   "start": 9.562,
+   "end": 9.68
   },
   {
    "w": "medicine.",
-   "start": 8.204,
-   "end": 8.667
+   "start": 9.68,
+   "end": 10.268
   },
   {
    "w": "Then",
-   "start": 8.711,
-   "end": 8.953
+   "start": 10.339,
+   "end": 10.564
   },
   {
    "w": "Atlanta",
-   "start": 8.953,
-   "end": 9.317
+   "start": 10.564,
+   "end": 11.015
   },
   {
    "w": "banned",
-   "start": 9.317,
-   "end": 9.64
+   "start": 11.015,
+   "end": 11.297
   },
   {
    "w": "alcohol.",
-   "start": 9.64,
-   "end": 10.044
+   "start": 11.297,
+   "end": 11.973
   },
   {
    "w": "So",
-   "start": 10.199,
-   "end": 10.327
+   "start": 12.071,
+   "end": 12.254
   },
   {
    "w": "he",
-   "start": 10.327,
-   "end": 10.455
+   "start": 12.254,
+   "end": 12.39
   },
   {
    "w": "made",
-   "start": 10.455,
-   "end": 10.647
+   "start": 12.39,
+   "end": 12.618
   },
   {
    "w": "a",
-   "start": 10.647,
-   "end": 10.744
+   "start": 12.618,
+   "end": 12.754
   },
   {
    "w": "new",
-   "start": 10.744,
-   "end": 10.904
+   "start": 12.754,
+   "end": 12.937
   },
   {
    "w": "syrup",
-   "start": 10.904,
-   "end": 11.129
+   "start": 12.937,
+   "end": 13.209
   },
   {
    "w": "without",
-   "start": 11.129,
-   "end": 11.417
+   "start": 13.209,
+   "end": 13.528
   },
   {
    "w": "the",
-   "start": 11.417,
-   "end": 11.577
+   "start": 13.528,
+   "end": 13.619
   },
   {
    "w": "wine,",
-   "start": 11.577,
-   "end": 11.802
+   "start": 13.619,
+   "end": 13.938
   },
   {
    "w": "in",
-   "start": 11.941,
-   "end": 12.069
+   "start": 13.982,
+   "end": 14.129
   },
   {
    "w": "a",
-   "start": 12.069,
-   "end": 12.165
+   "start": 14.129,
+   "end": 14.274
   },
   {
    "w": "brass",
-   "start": 12.165,
-   "end": 12.389
+   "start": 14.274,
+   "end": 14.518
   },
   {
    "w": "kettle",
-   "start": 12.389,
-   "end": 12.646
+   "start": 14.518,
+   "end": 14.811
   },
   {
    "w": "in",
-   "start": 12.646,
-   "end": 12.774
+   "start": 14.811,
+   "end": 14.956
   },
   {
    "w": "his",
-   "start": 12.774,
-   "end": 12.934
+   "start": 14.956,
+   "end": 15.152
   },
   {
    "w": "backyard.",
-   "start": 12.934,
-   "end": 13.288
+   "start": 15.152,
+   "end": 15.687
   },
   {
    "w": "On",
-   "start": 13.406,
-   "end": 13.54
+   "start": 15.759,
+   "end": 15.936
   },
   {
    "w": "May",
-   "start": 13.54,
-   "end": 13.709
+   "start": 15.936,
+   "end": 16.172
   },
   {
    "w": "8,",
-   "start": 13.709,
-   "end": 13.844
+   "start": 16.172,
+   "end": 16.527
   },
   {
    "w": "he",
-   "start": 13.989,
-   "end": 14.123
+   "start": 16.571,
+   "end": 16.723
   },
   {
    "w": "carried",
-   "start": 14.123,
-   "end": 14.427
+   "start": 16.723,
+   "end": 17.028
   },
   {
    "w": "a",
-   "start": 14.427,
-   "end": 14.528
+   "start": 17.028,
+   "end": 17.18
   },
   {
    "w": "jug",
-   "start": 14.528,
-   "end": 14.697
+   "start": 17.18,
+   "end": 17.434
   },
   {
    "w": "of",
-   "start": 14.697,
-   "end": 14.832
+   "start": 17.434,
+   "end": 17.536
   },
   {
    "w": "it",
-   "start": 14.832,
-   "end": 14.967
+   "start": 17.536,
+   "end": 17.637
   },
   {
    "w": "to",
-   "start": 14.967,
-   "end": 15.102
+   "start": 17.637,
+   "end": 17.789
   },
   {
    "w": "Jacobs'",
-   "start": 15.102,
-   "end": 15.405
+   "start": 17.789,
+   "end": 18.246
   },
   {
    "w": "Pharmacy.",
-   "start": 15.405,
-   "end": 15.776
+   "start": 18.246,
+   "end": 18.804
   },
   {
    "w": "Mixed",
-   "start": 15.929,
-   "end": 16.194
+   "start": 18.902,
+   "end": 19.228
   },
   {
    "w": "with",
-   "start": 16.194,
-   "end": 16.421
+   "start": 19.228,
+   "end": 19.391
   },
   {
    "w": "soda",
-   "start": 16.421,
-   "end": 16.648
+   "start": 19.391,
+   "end": 19.717
   },
   {
    "w": "water,",
-   "start": 17.012,
-   "end": 17.315
+   "start": 19.717,
+   "end": 20.152
   },
   {
    "w": "5",
-   "start": 17.315,
-   "end": 17.428
+   "start": 20.196,
+   "end": 20.462
   },
   {
    "w": "cents",
-   "start": 17.428,
-   "end": 17.693
+   "start": 20.462,
+   "end": 20.781
   },
   {
    "w": "a",
-   "start": 17.693,
-   "end": 17.807
+   "start": 20.781,
+   "end": 20.94
   },
   {
    "w": "glass.",
-   "start": 17.807,
-   "end": 17.977
+   "start": 20.94,
+   "end": 21.312
   },
   {
    "w": "His",
-   "start": 18.007,
-   "end": 18.145
+   "start": 21.393,
+   "end": 21.584
   },
   {
    "w": "bookkeeper",
-   "start": 18.316,
-   "end": 18.646
+   "start": 21.584,
+   "end": 22.013
   },
   {
    "w": "named",
-   "start": 18.646,
-   "end": 18.838
+   "start": 22.013,
+   "end": 22.3
   },
   {
    "w": "it,",
-   "start": 19.007,
-   "end": 19.145
+   "start": 22.3,
+   "end": 22.491
   },
   {
    "w": "and",
-   "start": 19.349,
-   "end": 19.487
+   "start": 22.536,
+   "end": 22.691
   },
   {
    "w": "wrote",
-   "start": 19.487,
-   "end": 19.679
+   "start": 22.691,
+   "end": 22.951
   },
   {
    "w": "the",
-   "start": 19.679,
-   "end": 19.817
+   "start": 22.951,
+   "end": 23.054
   },
   {
    "w": "name",
-   "start": 19.817,
-   "end": 19.982
+   "start": 23.054,
+   "end": 23.313
   },
   {
    "w": "by",
-   "start": 19.982,
-   "end": 20.092
+   "start": 23.313,
+   "end": 23.521
   },
   {
    "w": "hand.",
-   "start": 20.092,
-   "end": 20.233
+   "start": 23.521,
+   "end": 23.884
   },
   {
    "w": "Year",
-   "start": 20.284,
-   "end": 20.513
+   "start": 23.955,
+   "end": 24.187
   },
   {
    "w": "one?",
-   "start": 20.513,
-   "end": 20.742
+   "start": 24.187,
+   "end": 24.536
   },
   {
    "w": "About",
-   "start": 20.88,
-   "end": 21.157
+   "start": 24.616,
+   "end": 24.904
   },
   {
    "w": "9",
-   "start": 21.157,
-   "end": 21.275
+   "start": 24.904,
+   "end": 25.144
   },
   {
    "w": "drinks",
-   "start": 21.275,
-   "end": 21.591
+   "start": 25.144,
+   "end": 25.479
   },
   {
    "w": "a",
-   "start": 21.591,
-   "end": 21.71
+   "start": 25.479,
+   "end": 25.623
   },
   {
    "w": "day.",
-   "start": 21.71,
-   "end": 21.947
+   "start": 25.623,
+   "end": 25.911
   },
   {
    "w": "50",
-   "start": 22.116,
-   "end": 22.292
+   "start": 25.991,
+   "end": 26.366
   },
   {
    "w": "dollars,",
-   "start": 22.292,
-   "end": 22.731
+   "start": 26.366,
+   "end": 26.929
   },
   {
    "w": "total.",
-   "start": 22.731,
-   "end": 23.082
+   "start": 26.973,
+   "end": 27.5
   },
   {
    "w": "But",
-   "start": 23.204,
-   "end": 23.359
+   "start": 27.571,
+   "end": 27.795
   },
   {
    "w": "here's",
-   "start": 23.359,
-   "end": 23.608
+   "start": 27.795,
+   "end": 28.074
   },
   {
    "w": "the",
-   "start": 23.608,
-   "end": 23.764
+   "start": 28.074,
+   "end": 28.187
   },
   {
    "w": "sad",
-   "start": 23.764,
-   "end": 23.919
+   "start": 28.187,
+   "end": 28.41
   },
   {
    "w": "part.",
-   "start": 23.919,
-   "end": 24.137
+   "start": 28.41,
+   "end": 28.857
   },
   {
    "w": "In",
-   "start": 24.316,
-   "end": 24.52
+   "start": 28.929,
+   "end": 29.071
   },
   {
    "w": "1888,",
-   "start": 24.52,
-   "end": 24.877
+   "start": 29.071,
+   "end": 30.902
   },
   {
    "w": "Pemberton",
-   "start": 24.877,
-   "end": 25.44
+   "start": 30.946,
+   "end": 31.456
   },
   {
    "w": "sold",
-   "start": 25.874,
-   "end": 26.181
+   "start": 31.456,
+   "end": 31.796
   },
   {
    "w": "his",
-   "start": 26.181,
-   "end": 26.436
+   "start": 31.796,
+   "end": 32.023
   },
   {
    "w": "share",
-   "start": 26.436,
-   "end": 26.793
+   "start": 32.023,
+   "end": 32.161
   },
   {
    "w": "and",
-   "start": 26.793,
-   "end": 27.049
+   "start": 32.161,
+   "end": 32.286
   },
   {
    "w": "died",
-   "start": 27.049,
-   "end": 27.356
+   "start": 32.286,
+   "end": 32.57
   },
   {
    "w": "that",
-   "start": 27.356,
-   "end": 27.662
+   "start": 32.57,
+   "end": 32.796
   },
   {
    "w": "same",
-   "start": 27.662,
-   "end": 27.968
+   "start": 32.796,
+   "end": 33.079
   },
   {
    "w": "year.",
-   "start": 27.968,
-   "end": 28.192
+   "start": 33.079,
+   "end": 33.42
   },
   {
    "w": "He",
-   "start": 28.184,
-   "end": 28.308
+   "start": 33.5,
+   "end": 33.649
   },
   {
    "w": "never",
-   "start": 28.308,
-   "end": 28.525
+   "start": 33.649,
+   "end": 33.898
   },
   {
    "w": "saw",
-   "start": 28.525,
-   "end": 28.68
+   "start": 33.898,
+   "end": 34.098
   },
   {
    "w": "what",
-   "start": 28.68,
-   "end": 28.866
+   "start": 34.098,
+   "end": 34.297
   },
   {
    "w": "happened",
-   "start": 28.866,
-   "end": 29.176
+   "start": 34.297,
+   "end": 34.646
   },
   {
    "w": "next.",
-   "start": 29.376,
-   "end": 29.558
+   "start": 34.646,
+   "end": 35.045
   },
   {
    "w": "Today,",
-   "start": 29.607,
-   "end": 29.893
+   "start": 35.116,
+   "end": 35.661
   },
   {
    "w": "people",
-   "start": 30.032,
-   "end": 30.318
+   "start": 35.705,
+   "end": 36.015
   },
   {
    "w": "drink",
-   "start": 30.318,
-   "end": 30.568
+   "start": 36.015,
+   "end": 36.28
   },
   {
    "w": "almost",
-   "start": 30.568,
-   "end": 30.854
+   "start": 36.28,
+   "end": 36.679
   },
   {
    "w": "2",
-   "start": 30.854,
-   "end": 30.962
+   "start": 36.679,
+   "end": 36.855
   },
   {
    "w": "billion",
-   "start": 30.962,
-   "end": 31.283
+   "start": 36.855,
+   "end": 37.164
   },
   {
    "w": "a",
-   "start": 31.283,
-   "end": 31.39
+   "start": 37.164,
+   "end": 37.297
   },
   {
    "w": "day.",
-   "start": 31.39,
-   "end": 31.605
+   "start": 37.297,
+   "end": 37.563
   },
   {
    "w": "And",
-   "start": 31.706,
-   "end": 31.855
+   "start": 37.661,
+   "end": 37.829
   },
   {
    "w": "all",
-   "start": 31.855,
-   "end": 32.004
+   "start": 37.829,
+   "end": 38.054
   },
   {
    "w": "of",
-   "start": 32.004,
-   "end": 32.123
+   "start": 38.054,
+   "end": 38.167
   },
   {
    "w": "it",
-   "start": 32.123,
-   "end": 32.242
+   "start": 38.167,
+   "end": 38.279
   },
   {
    "w": "started",
-   "start": 32.242,
-   "end": 32.511
+   "start": 38.279,
+   "end": 38.787
   },
   {
    "w": "with",
-   "start": 32.511,
-   "end": 32.689
+   "start": 38.787,
+   "end": 38.955
   }
  ]
 }

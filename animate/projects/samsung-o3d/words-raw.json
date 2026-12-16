@@ -1,0 +1,556 @@
+{
+ "engine": "Kokoro am_michael (offline, clause timing)",
+ "text": "Samsung's first business? Dried fish and noodles. You see, in 1938 a 28 year old named Lee Byung-chul opened a small trading shop in Daegu, Korea. He shipped dried fish, fruit, vegetables and his own noodles all the way to China. He named it Samsung. It means three stars. Then the Korean War took almost everything. So he started again. Sugar, in 1953. Then cloth. Then insurance. But no electronics. Not until 1969, more than 30 years later. Wait, a noodle trader making TVs? Then came chips, then phones. Today, Samsung is one of the biggest phone makers on the planet. So the phone in your hand all started with",
+ "words": [
+  {
+   "w": "Samsung's",
+   "start": 0.0,
+   "end": 0.494
+  },
+  {
+   "w": "first",
+   "start": 0.494,
+   "end": 0.864
+  },
+  {
+   "w": "business?",
+   "start": 0.864,
+   "end": 1.42
+  },
+  {
+   "w": "Dried",
+   "start": 1.62,
+   "end": 1.998
+  },
+  {
+   "w": "fish",
+   "start": 1.998,
+   "end": 2.25
+  },
+  {
+   "w": "and",
+   "start": 2.25,
+   "end": 2.44
+  },
+  {
+   "w": "noodles.",
+   "start": 2.44,
+   "end": 3.07
+  },
+  {
+   "w": "You",
+   "start": 3.21,
+   "end": 3.433
+  },
+  {
+   "w": "see,",
+   "start": 3.433,
+   "end": 3.88
+  },
+  {
+   "w": "in",
+   "start": 3.93,
+   "end": 4.105
+  },
+  {
+   "w": "1938",
+   "start": 4.105,
+   "end": 5.801
+  },
+  {
+   "w": "a",
+   "start": 5.801,
+   "end": 5.977
+  },
+  {
+   "w": "28",
+   "start": 5.977,
+   "end": 6.678
+  },
+  {
+   "w": "year",
+   "start": 6.678,
+   "end": 6.912
+  },
+  {
+   "w": "old",
+   "start": 6.912,
+   "end": 7.205
+  },
+  {
+   "w": "named",
+   "start": 7.205,
+   "end": 7.555
+  },
+  {
+   "w": "Lee",
+   "start": 7.555,
+   "end": 7.789
+  },
+  {
+   "w": "Byung-chul",
+   "start": 7.789,
+   "end": 8.433
+  },
+  {
+   "w": "opened",
+   "start": 8.433,
+   "end": 8.842
+  },
+  {
+   "w": "a",
+   "start": 8.842,
+   "end": 9.017
+  },
+  {
+   "w": "small",
+   "start": 9.017,
+   "end": 9.368
+  },
+  {
+   "w": "trading",
+   "start": 9.368,
+   "end": 9.836
+  },
+  {
+   "w": "shop",
+   "start": 9.836,
+   "end": 10.128
+  },
+  {
+   "w": "in",
+   "start": 10.128,
+   "end": 10.304
+  },
+  {
+   "w": "Daegu,",
+   "start": 10.304,
+   "end": 10.83
+  },
+  {
+   "w": "Korea.",
+   "start": 10.88,
+   "end": 11.54
+  },
+  {
+   "w": "He",
+   "start": 11.68,
+   "end": 11.866
+  },
+  {
+   "w": "shipped",
+   "start": 11.866,
+   "end": 12.176
+  },
+  {
+   "w": "dried",
+   "start": 12.176,
+   "end": 12.548
+  },
+  {
+   "w": "fish,",
+   "start": 12.548,
+   "end": 12.92
+  },
+  {
+   "w": "fruit,",
+   "start": 12.97,
+   "end": 13.58
+  },
+  {
+   "w": "vegetables",
+   "start": 13.63,
+   "end": 14.413
+  },
+  {
+   "w": "and",
+   "start": 14.413,
+   "end": 14.609
+  },
+  {
+   "w": "his",
+   "start": 14.609,
+   "end": 14.87
+  },
+  {
+   "w": "own",
+   "start": 14.87,
+   "end": 15.132
+  },
+  {
+   "w": "noodles",
+   "start": 15.132,
+   "end": 15.654
+  },
+  {
+   "w": "all",
+   "start": 15.654,
+   "end": 15.915
+  },
+  {
+   "w": "the",
+   "start": 15.915,
+   "end": 16.045
+  },
+  {
+   "w": "way",
+   "start": 16.045,
+   "end": 16.307
+  },
+  {
+   "w": "to",
+   "start": 16.307,
+   "end": 16.502
+  },
+  {
+   "w": "China.",
+   "start": 16.502,
+   "end": 17.09
+  },
+  {
+   "w": "He",
+   "start": 17.23,
+   "end": 17.409
+  },
+  {
+   "w": "named",
+   "start": 17.409,
+   "end": 17.766
+  },
+  {
+   "w": "it",
+   "start": 17.766,
+   "end": 17.885
+  },
+  {
+   "w": "Samsung.",
+   "start": 17.885,
+   "end": 18.42
+  },
+  {
+   "w": "It",
+   "start": 18.56,
+   "end": 18.685
+  },
+  {
+   "w": "means",
+   "start": 18.685,
+   "end": 19.062
+  },
+  {
+   "w": "three",
+   "start": 19.062,
+   "end": 19.375
+  },
+  {
+   "w": "stars.",
+   "start": 19.375,
+   "end": 19.94
+  },
+  {
+   "w": "Then",
+   "start": 20.08,
+   "end": 20.299
+  },
+  {
+   "w": "the",
+   "start": 20.299,
+   "end": 20.408
+  },
+  {
+   "w": "Korean",
+   "start": 20.408,
+   "end": 20.845
+  },
+  {
+   "w": "War",
+   "start": 20.845,
+   "end": 21.118
+  },
+  {
+   "w": "took",
+   "start": 21.118,
+   "end": 21.337
+  },
+  {
+   "w": "almost",
+   "start": 21.337,
+   "end": 21.829
+  },
+  {
+   "w": "everything.",
+   "start": 21.829,
+   "end": 22.43
+  },
+  {
+   "w": "So",
+   "start": 22.57,
+   "end": 22.794
+  },
+  {
+   "w": "he",
+   "start": 22.794,
+   "end": 22.963
+  },
+  {
+   "w": "started",
+   "start": 22.963,
+   "end": 23.467
+  },
+  {
+   "w": "again.",
+   "start": 23.467,
+   "end": 23.86
+  },
+  {
+   "w": "Sugar,",
+   "start": 24.0,
+   "end": 24.59
+  },
+  {
+   "w": "in",
+   "start": 24.64,
+   "end": 24.798
+  },
+  {
+   "w": "1953.",
+   "start": 24.798,
+   "end": 26.48
+  },
+  {
+   "w": "Then",
+   "start": 26.62,
+   "end": 26.947
+  },
+  {
+   "w": "cloth.",
+   "start": 26.947,
+   "end": 27.52
+  },
+  {
+   "w": "Then",
+   "start": 27.66,
+   "end": 27.935
+  },
+  {
+   "w": "insurance.",
+   "start": 27.935,
+   "end": 28.76
+  },
+  {
+   "w": "But",
+   "start": 28.9,
+   "end": 29.14
+  },
+  {
+   "w": "no",
+   "start": 29.14,
+   "end": 29.38
+  },
+  {
+   "w": "electronics.",
+   "start": 29.38,
+   "end": 30.28
+  },
+  {
+   "w": "Not",
+   "start": 30.42,
+   "end": 30.698
+  },
+  {
+   "w": "until",
+   "start": 30.698,
+   "end": 31.032
+  },
+  {
+   "w": "1969,",
+   "start": 31.032,
+   "end": 32.87
+  },
+  {
+   "w": "more",
+   "start": 32.92,
+   "end": 33.224
+  },
+  {
+   "w": "than",
+   "start": 33.224,
+   "end": 33.406
+  },
+  {
+   "w": "30",
+   "start": 33.406,
+   "end": 33.77
+  },
+  {
+   "w": "years",
+   "start": 33.77,
+   "end": 34.074
+  },
+  {
+   "w": "later.",
+   "start": 34.074,
+   "end": 34.56
+  },
+  {
+   "w": "Wait,",
+   "start": 34.7,
+   "end": 35.23
+  },
+  {
+   "w": "a",
+   "start": 35.28,
+   "end": 35.456
+  },
+  {
+   "w": "noodle",
+   "start": 35.456,
+   "end": 35.868
+  },
+  {
+   "w": "trader",
+   "start": 35.868,
+   "end": 36.28
+  },
+  {
+   "w": "making",
+   "start": 36.28,
+   "end": 36.692
+  },
+  {
+   "w": "TVs?",
+   "start": 36.692,
+   "end": 37.28
+  },
+  {
+   "w": "Then",
+   "start": 37.48,
+   "end": 37.734
+  },
+  {
+   "w": "came",
+   "start": 37.734,
+   "end": 38.052
+  },
+  {
+   "w": "chips,",
+   "start": 38.052,
+   "end": 38.56
+  },
+  {
+   "w": "then",
+   "start": 38.61,
+   "end": 38.92
+  },
+  {
+   "w": "phones.",
+   "start": 38.92,
+   "end": 39.54
+  },
+  {
+   "w": "Today,",
+   "start": 39.68,
+   "end": 40.29
+  },
+  {
+   "w": "Samsung",
+   "start": 40.34,
+   "end": 40.816
+  },
+  {
+   "w": "is",
+   "start": 40.816,
+   "end": 40.952
+  },
+  {
+   "w": "one",
+   "start": 40.952,
+   "end": 41.224
+  },
+  {
+   "w": "of",
+   "start": 41.224,
+   "end": 41.36
+  },
+  {
+   "w": "the",
+   "start": 41.36,
+   "end": 41.496
+  },
+  {
+   "w": "biggest",
+   "start": 41.496,
+   "end": 41.972
+  },
+  {
+   "w": "phone",
+   "start": 41.972,
+   "end": 42.312
+  },
+  {
+   "w": "makers",
+   "start": 42.312,
+   "end": 42.788
+  },
+  {
+   "w": "on",
+   "start": 42.788,
+   "end": 42.992
+  },
+  {
+   "w": "the",
+   "start": 42.992,
+   "end": 43.128
+  },
+  {
+   "w": "planet.",
+   "start": 43.128,
+   "end": 43.74
+  },
+  {
+   "w": "So",
+   "start": 43.88,
+   "end": 44.107
+  },
+  {
+   "w": "the",
+   "start": 44.107,
+   "end": 44.221
+  },
+  {
+   "w": "phone",
+   "start": 44.221,
+   "end": 44.505
+  },
+  {
+   "w": "in",
+   "start": 44.505,
+   "end": 44.676
+  },
+  {
+   "w": "your",
+   "start": 44.676,
+   "end": 44.846
+  },
+  {
+   "w": "hand",
+   "start": 44.846,
+   "end": 45.131
+  },
+  {
+   "w": "all",
+   "start": 45.131,
+   "end": 45.358
+  },
+  {
+   "w": "started",
+   "start": 45.358,
+   "end": 45.869
+  },
+  {
+   "w": "with",
+   "start": 45.869,
+   "end": 46.04
+  }
+ ]
+}

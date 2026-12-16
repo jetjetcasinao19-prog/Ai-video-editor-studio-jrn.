@@ -1,571 +1,571 @@
 {
- "engine": "Kokoro sentence timings + voiced-segment spread",
+ "engine": "Kokoro am_michael (offline, clause timing)",
  "text": "This man is actually buried in a Pringles can. You see, chips in bags crush and go stale. In 1966, a chemist at Procter and Gamble named Fredric Baur had a fix. Make every chip the exact same curved shape, and stack them in a tube. His tube became the Pringles can. But here's the crazy part. He was so proud of it, he told his kids, when I die, bury me in one. When he first said it, his son laughed. Then in 2008, Fredric Baur died, at 89. His children kept the promise. They bought a can, and buried part of his ashes in it, near Cincinnati, Ohio. And that's why",
  "words": [
   {
    "w": "This",
-   "start": 0.019,
-   "end": 0.272
+   "start": 0.0,
+   "end": 0.204
   },
   {
    "w": "man",
-   "start": 0.272,
-   "end": 0.483
+   "start": 0.204,
+   "end": 0.409
   },
   {
    "w": "is",
-   "start": 0.483,
-   "end": 0.651
+   "start": 0.409,
+   "end": 0.511
   },
   {
    "w": "actually",
-   "start": 0.651,
-   "end": 1.073
+   "start": 0.511,
+   "end": 1.022
   },
   {
    "w": "buried",
-   "start": 1.073,
-   "end": 1.41
+   "start": 1.022,
+   "end": 1.329
   },
   {
    "w": "in",
-   "start": 1.41,
-   "end": 1.58
+   "start": 1.329,
+   "end": 1.482
   },
   {
    "w": "a",
-   "start": 1.58,
-   "end": 1.706
+   "start": 1.482,
+   "end": 1.635
   },
   {
    "w": "Pringles",
-   "start": 1.706,
-   "end": 2.128
+   "start": 1.635,
+   "end": 2.096
   },
   {
    "w": "can.",
-   "start": 2.128,
-   "end": 2.381
+   "start": 2.096,
+   "end": 2.402
   },
   {
    "w": "You",
-   "start": 2.556,
-   "end": 2.764
+   "start": 2.5,
+   "end": 2.699
   },
   {
    "w": "see,",
-   "start": 2.764,
-   "end": 3.013
+   "start": 2.699,
+   "end": 3.098
   },
   {
    "w": "chips",
-   "start": 3.013,
-   "end": 3.305
+   "start": 3.143,
+   "end": 3.472
   },
   {
    "w": "in",
-   "start": 3.305,
-   "end": 3.47
+   "start": 3.472,
+   "end": 3.637
   },
   {
    "w": "bags",
-   "start": 3.47,
-   "end": 3.72
+   "start": 3.637,
+   "end": 3.912
   },
   {
    "w": "crush",
-   "start": 3.72,
-   "end": 4.011
+   "start": 3.912,
+   "end": 4.186
   },
   {
    "w": "and",
-   "start": 4.011,
-   "end": 4.219
+   "start": 4.186,
+   "end": 4.35
   },
   {
    "w": "go",
-   "start": 4.219,
-   "end": 4.386
+   "start": 4.35,
+   "end": 4.57
   },
   {
    "w": "stale.",
-   "start": 4.386,
-   "end": 4.718
+   "start": 4.57,
+   "end": 5.009
   },
   {
    "w": "In",
-   "start": 4.934,
-   "end": 5.141
+   "start": 5.098,
+   "end": 5.236
   },
   {
    "w": "1966,",
-   "start": 5.141,
-   "end": 5.502
+   "start": 5.236,
+   "end": 6.75
   },
   {
    "w": "a",
-   "start": 5.502,
-   "end": 5.656
+   "start": 6.795,
+   "end": 6.952
   },
   {
    "w": "chemist",
-   "start": 5.656,
-   "end": 6.12
+   "start": 6.952,
+   "end": 7.318
   },
   {
    "w": "at",
-   "start": 6.439,
-   "end": 6.646
+   "start": 7.318,
+   "end": 7.422
   },
   {
    "w": "Procter",
-   "start": 6.646,
-   "end": 7.11
+   "start": 7.422,
+   "end": 7.84
   },
   {
    "w": "and",
-   "start": 7.11,
-   "end": 7.367
+   "start": 7.84,
+   "end": 7.997
   },
   {
    "w": "Gamble",
-   "start": 7.367,
-   "end": 7.779
+   "start": 7.997,
+   "end": 8.363
   },
   {
    "w": "named",
-   "start": 7.779,
-   "end": 8.14
+   "start": 8.363,
+   "end": 8.678
   },
   {
    "w": "Fredric",
-   "start": 8.14,
-   "end": 8.604
+   "start": 8.678,
+   "end": 9.096
   },
   {
    "w": "Baur",
-   "start": 8.604,
-   "end": 8.913
+   "start": 9.096,
+   "end": 9.357
   },
   {
    "w": "had",
-   "start": 8.913,
-   "end": 9.171
+   "start": 9.357,
+   "end": 9.521
   },
   {
    "w": "a",
-   "start": 9.171,
-   "end": 9.326
+   "start": 9.521,
+   "end": 9.679
   },
   {
    "w": "fix.",
-   "start": 9.496,
-   "end": 9.73
+   "start": 9.679,
+   "end": 10.045
   },
   {
    "w": "Make",
-   "start": 9.745,
-   "end": 9.96
+   "start": 10.116,
+   "end": 10.362
   },
   {
    "w": "every",
-   "start": 9.96,
-   "end": 10.21
+   "start": 10.362,
+   "end": 10.607
   },
   {
    "w": "chip",
-   "start": 10.21,
-   "end": 10.426
+   "start": 10.607,
+   "end": 10.853
   },
   {
    "w": "the",
-   "start": 10.426,
-   "end": 10.606
+   "start": 10.853,
+   "end": 10.951
   },
   {
    "w": "exact",
-   "start": 10.606,
-   "end": 10.856
+   "start": 10.951,
+   "end": 11.295
   },
   {
    "w": "same",
-   "start": 10.856,
-   "end": 11.071
+   "start": 11.295,
+   "end": 11.54
   },
   {
    "w": "curved",
-   "start": 11.071,
-   "end": 11.358
+   "start": 11.54,
+   "end": 11.835
   },
   {
    "w": "shape,",
-   "start": 11.358,
-   "end": 11.645
+   "start": 11.835,
+   "end": 12.179
   },
   {
    "w": "and",
-   "start": 11.645,
-   "end": 11.825
+   "start": 12.223,
+   "end": 12.357
   },
   {
    "w": "stack",
-   "start": 12.05,
-   "end": 12.301
+   "start": 12.357,
+   "end": 12.58
   },
   {
    "w": "them",
-   "start": 12.516,
-   "end": 12.731
+   "start": 12.58,
+   "end": 12.759
   },
   {
    "w": "in",
-   "start": 12.731,
-   "end": 12.874
+   "start": 12.759,
+   "end": 12.893
   },
   {
    "w": "a",
-   "start": 12.874,
-   "end": 12.982
+   "start": 12.893,
+   "end": 13.027
   },
   {
    "w": "tube.",
-   "start": 12.982,
-   "end": 13.162
+   "start": 13.027,
+   "end": 13.339
   },
   {
    "w": "His",
-   "start": 13.22,
-   "end": 13.428
+   "start": 13.438,
+   "end": 13.646
   },
   {
    "w": "tube",
-   "start": 13.428,
-   "end": 13.676
+   "start": 13.646,
+   "end": 13.907
   },
   {
    "w": "became",
-   "start": 13.676,
-   "end": 14.008
+   "start": 13.907,
+   "end": 14.273
   },
   {
    "w": "the",
-   "start": 14.008,
-   "end": 14.214
+   "start": 14.273,
+   "end": 14.378
   },
   {
    "w": "Pringles",
-   "start": 14.214,
-   "end": 14.629
+   "start": 14.378,
+   "end": 14.847
   },
   {
    "w": "can.",
-   "start": 14.629,
-   "end": 14.877
+   "start": 14.847,
+   "end": 15.161
   },
   {
    "w": "But",
-   "start": 15.03,
-   "end": 15.215
+   "start": 15.232,
+   "end": 15.446
   },
   {
    "w": "here's",
-   "start": 15.215,
-   "end": 15.51
+   "start": 15.446,
+   "end": 15.714
   },
   {
    "w": "the",
-   "start": 15.51,
-   "end": 15.695
+   "start": 15.714,
+   "end": 15.821
   },
   {
    "w": "crazy",
-   "start": 15.695,
-   "end": 15.953
+   "start": 15.821,
+   "end": 16.196
   },
   {
    "w": "part.",
-   "start": 15.953,
-   "end": 16.211
+   "start": 16.196,
+   "end": 16.625
   },
   {
    "w": "He",
-   "start": 16.424,
-   "end": 16.571
+   "start": 16.696,
+   "end": 16.845
   },
   {
    "w": "was",
-   "start": 16.571,
-   "end": 16.757
+   "start": 16.845,
+   "end": 16.994
   },
   {
    "w": "so",
-   "start": 16.757,
-   "end": 16.906
+   "start": 16.994,
+   "end": 17.192
   },
   {
    "w": "proud",
-   "start": 16.906,
-   "end": 17.166
+   "start": 17.192,
+   "end": 17.488
   },
   {
    "w": "of",
-   "start": 17.452,
-   "end": 17.6
+   "start": 17.488,
+   "end": 17.587
   },
   {
    "w": "it,",
-   "start": 17.6,
+   "start": 17.587,
    "end": 17.786
   },
   {
    "w": "he",
-   "start": 17.786,
-   "end": 17.934
+   "start": 17.83,
+   "end": 17.98
   },
   {
    "w": "told",
-   "start": 17.934,
-   "end": 18.157
+   "start": 17.98,
+   "end": 18.28
   },
   {
    "w": "his",
-   "start": 18.157,
-   "end": 18.343
+   "start": 18.28,
+   "end": 18.48
   },
   {
    "w": "kids,",
-   "start": 18.343,
-   "end": 18.602
+   "start": 18.48,
+   "end": 18.83
   },
   {
    "w": "when",
-   "start": 18.602,
-   "end": 18.825
+   "start": 18.875,
+   "end": 19.128
   },
   {
    "w": "I",
-   "start": 18.825,
-   "end": 18.936
+   "start": 19.128,
+   "end": 19.317
   },
   {
    "w": "die,",
-   "start": 18.936,
-   "end": 19.159
+   "start": 19.317,
+   "end": 19.696
   },
   {
    "w": "bury",
-   "start": 19.159,
-   "end": 19.381
+   "start": 19.741,
+   "end": 19.994
   },
   {
    "w": "me",
-   "start": 19.381,
-   "end": 19.53
+   "start": 19.994,
+   "end": 20.196
   },
   {
    "w": "in",
-   "start": 19.53,
-   "end": 19.678
+   "start": 20.196,
+   "end": 20.348
   },
   {
    "w": "one.",
-   "start": 19.678,
-   "end": 19.876
+   "start": 20.348,
+   "end": 20.652
   },
   {
    "w": "When",
-   "start": 19.929,
-   "end": 20.11
+   "start": 20.732,
+   "end": 20.901
   },
   {
    "w": "he",
-   "start": 20.11,
-   "end": 20.23
+   "start": 20.901,
+   "end": 21.027
   },
   {
    "w": "first",
-   "start": 20.23,
-   "end": 20.442
+   "start": 21.027,
+   "end": 21.279
   },
   {
    "w": "said",
-   "start": 20.442,
-   "end": 20.623
+   "start": 21.279,
+   "end": 21.447
   },
   {
    "w": "it,",
-   "start": 20.89,
-   "end": 21.042
+   "start": 21.447,
+   "end": 21.616
   },
   {
    "w": "his",
-   "start": 21.042,
-   "end": 21.192
+   "start": 21.661,
+   "end": 21.896
   },
   {
    "w": "son",
-   "start": 21.192,
-   "end": 21.343
+   "start": 21.896,
+   "end": 22.132
   },
   {
    "w": "laughed.",
-   "start": 21.343,
-   "end": 21.645
+   "start": 22.132,
+   "end": 22.545
   },
   {
    "w": "Then",
-   "start": 21.812,
-   "end": 22.141
+   "start": 22.625,
+   "end": 22.828
   },
   {
    "w": "in",
-   "start": 22.141,
-   "end": 22.36
+   "start": 22.828,
+   "end": 22.979
   },
   {
    "w": "2008,",
-   "start": 22.36,
-   "end": 22.743
+   "start": 22.979,
+   "end": 23.991
   },
   {
    "w": "Fredric",
-   "start": 23.393,
-   "end": 23.886
+   "start": 24.036,
+   "end": 24.482
   },
   {
    "w": "Baur",
-   "start": 23.886,
-   "end": 24.214
+   "start": 24.482,
+   "end": 24.761
   },
   {
    "w": "died,",
-   "start": 24.214,
-   "end": 24.598
+   "start": 24.761,
+   "end": 25.152
   },
   {
    "w": "at",
-   "start": 24.598,
-   "end": 24.781
+   "start": 25.196,
+   "end": 25.293
   },
   {
    "w": "89.",
-   "start": 24.781,
-   "end": 24.89
+   "start": 25.293,
+   "end": 25.92
   },
   {
    "w": "His",
-   "start": 24.849,
-   "end": 25.034
+   "start": 26.0,
+   "end": 26.196
   },
   {
    "w": "children",
-   "start": 25.034,
-   "end": 25.405
+   "start": 26.196,
+   "end": 26.638
   },
   {
    "w": "kept",
-   "start": 25.696,
-   "end": 25.919
+   "start": 26.638,
+   "end": 26.884
   },
   {
    "w": "the",
-   "start": 25.919,
-   "end": 26.104
+   "start": 26.884,
+   "end": 26.982
   },
   {
    "w": "promise.",
-   "start": 26.104,
-   "end": 26.352
+   "start": 26.982,
+   "end": 27.473
   },
   {
    "w": "They",
-   "start": 26.412,
-   "end": 26.64
+   "start": 27.554,
+   "end": 27.71
   },
   {
    "w": "bought",
-   "start": 26.64,
-   "end": 26.943
-  },
-  {
-   "w": "a",
-   "start": 26.943,
-   "end": 27.057
-  },
-  {
-   "w": "can,",
-   "start": 27.25,
-   "end": 27.478
-  },
-  {
-   "w": "and",
-   "start": 27.478,
-   "end": 27.668
-  },
-  {
-   "w": "buried",
-   "start": 27.668,
+   "start": 27.71,
    "end": 27.97
   },
   {
-   "w": "part",
+   "w": "a",
    "start": 27.97,
-   "end": 28.198
+   "end": 28.126
+  },
+  {
+   "w": "can,",
+   "start": 28.126,
+   "end": 28.437
+  },
+  {
+   "w": "and",
+   "start": 28.482,
+   "end": 28.627
+  },
+  {
+   "w": "buried",
+   "start": 28.627,
+   "end": 28.915
+  },
+  {
+   "w": "part",
+   "start": 28.915,
+   "end": 29.204
   },
   {
    "w": "of",
-   "start": 28.198,
-   "end": 28.35
+   "start": 29.204,
+   "end": 29.301
   },
   {
    "w": "his",
-   "start": 28.35,
-   "end": 28.539
+   "start": 29.301,
+   "end": 29.494
   },
   {
    "w": "ashes",
-   "start": 28.927,
-   "end": 29.192
+   "start": 29.494,
+   "end": 29.734
   },
   {
    "w": "in",
-   "start": 29.192,
-   "end": 29.344
+   "start": 29.734,
+   "end": 29.879
   },
   {
    "w": "it,",
-   "start": 29.344,
-   "end": 29.533
+   "start": 29.879,
+   "end": 30.071
   },
   {
    "w": "near",
-   "start": 29.533,
-   "end": 29.761
+   "start": 30.116,
+   "end": 30.341
   },
   {
    "w": "Cincinnati,",
-   "start": 29.761,
-   "end": 30.253
+   "start": 30.341,
+   "end": 31.071
   },
   {
    "w": "Ohio.",
-   "start": 30.253,
-   "end": 30.356
+   "start": 31.116,
+   "end": 31.741
   },
   {
    "w": "And",
-   "start": 30.372,
-   "end": 30.568
+   "start": 31.83,
+   "end": 32.018
   },
   {
    "w": "that's",
-   "start": 30.568,
-   "end": 30.881
+   "start": 32.018,
+   "end": 32.33
   },
   {
    "w": "why",
-   "start": 30.881,
-   "end": 31.077
+   "start": 32.33,
+   "end": 32.58
   }
  ]
 }

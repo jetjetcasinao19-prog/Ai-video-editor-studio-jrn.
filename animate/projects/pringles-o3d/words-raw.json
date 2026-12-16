@@ -1,0 +1,571 @@
+{
+ "engine": "Kokoro am_michael (offline, clause timing)",
+ "text": "This man is actually buried in a Pringles can. You see, chips in bags crush and go stale. In 1966, a chemist at Procter and Gamble named Fredric Baur had a fix. Make every chip the exact same curved shape, and stack them in a tube. His tube became the Pringles can. But here's the crazy part. He was so proud of it, he told his kids, when I die, bury me in one. When he first said it, his son laughed. Then in 2008, Fredric Baur died, at 89. His children kept the promise. They bought a can, and buried part of his ashes in it, near Cincinnati, Ohio. And that's why",
+ "words": [
+  {
+   "w": "This",
+   "start": 0.0,
+   "end": 0.229
+  },
+  {
+   "w": "man",
+   "start": 0.229,
+   "end": 0.458
+  },
+  {
+   "w": "is",
+   "start": 0.458,
+   "end": 0.572
+  },
+  {
+   "w": "actually",
+   "start": 0.572,
+   "end": 1.145
+  },
+  {
+   "w": "buried",
+   "start": 1.145,
+   "end": 1.488
+  },
+  {
+   "w": "in",
+   "start": 1.488,
+   "end": 1.66
+  },
+  {
+   "w": "a",
+   "start": 1.66,
+   "end": 1.831
+  },
+  {
+   "w": "Pringles",
+   "start": 1.831,
+   "end": 2.347
+  },
+  {
+   "w": "can.",
+   "start": 2.347,
+   "end": 2.69
+  },
+  {
+   "w": "You",
+   "start": 2.83,
+   "end": 3.053
+  },
+  {
+   "w": "see,",
+   "start": 3.053,
+   "end": 3.5
+  },
+  {
+   "w": "chips",
+   "start": 3.55,
+   "end": 3.919
+  },
+  {
+   "w": "in",
+   "start": 3.919,
+   "end": 4.103
+  },
+  {
+   "w": "bags",
+   "start": 4.103,
+   "end": 4.411
+  },
+  {
+   "w": "crush",
+   "start": 4.411,
+   "end": 4.718
+  },
+  {
+   "w": "and",
+   "start": 4.718,
+   "end": 4.902
+  },
+  {
+   "w": "go",
+   "start": 4.902,
+   "end": 5.148
+  },
+  {
+   "w": "stale.",
+   "start": 5.148,
+   "end": 5.64
+  },
+  {
+   "w": "In",
+   "start": 5.78,
+   "end": 5.934
+  },
+  {
+   "w": "1966,",
+   "start": 5.934,
+   "end": 7.63
+  },
+  {
+   "w": "a",
+   "start": 7.68,
+   "end": 7.856
+  },
+  {
+   "w": "chemist",
+   "start": 7.856,
+   "end": 8.266
+  },
+  {
+   "w": "at",
+   "start": 8.266,
+   "end": 8.383
+  },
+  {
+   "w": "Procter",
+   "start": 8.383,
+   "end": 8.851
+  },
+  {
+   "w": "and",
+   "start": 8.851,
+   "end": 9.027
+  },
+  {
+   "w": "Gamble",
+   "start": 9.027,
+   "end": 9.437
+  },
+  {
+   "w": "named",
+   "start": 9.437,
+   "end": 9.789
+  },
+  {
+   "w": "Fredric",
+   "start": 9.789,
+   "end": 10.257
+  },
+  {
+   "w": "Baur",
+   "start": 10.257,
+   "end": 10.55
+  },
+  {
+   "w": "had",
+   "start": 10.55,
+   "end": 10.784
+  },
+  {
+   "w": "a",
+   "start": 10.784,
+   "end": 10.96
+  },
+  {
+   "w": "fix.",
+   "start": 10.96,
+   "end": 11.37
+  },
+  {
+   "w": "Make",
+   "start": 11.51,
+   "end": 11.785
+  },
+  {
+   "w": "every",
+   "start": 11.785,
+   "end": 12.06
+  },
+  {
+   "w": "chip",
+   "start": 12.06,
+   "end": 12.335
+  },
+  {
+   "w": "the",
+   "start": 12.335,
+   "end": 12.445
+  },
+  {
+   "w": "exact",
+   "start": 12.445,
+   "end": 12.83
+  },
+  {
+   "w": "same",
+   "start": 12.83,
+   "end": 13.105
+  },
+  {
+   "w": "curved",
+   "start": 13.105,
+   "end": 13.435
+  },
+  {
+   "w": "shape,",
+   "start": 13.435,
+   "end": 13.82
+  },
+  {
+   "w": "and",
+   "start": 13.87,
+   "end": 14.02
+  },
+  {
+   "w": "stack",
+   "start": 14.02,
+   "end": 14.27
+  },
+  {
+   "w": "them",
+   "start": 14.27,
+   "end": 14.47
+  },
+  {
+   "w": "in",
+   "start": 14.47,
+   "end": 14.62
+  },
+  {
+   "w": "a",
+   "start": 14.62,
+   "end": 14.77
+  },
+  {
+   "w": "tube.",
+   "start": 14.77,
+   "end": 15.12
+  },
+  {
+   "w": "His",
+   "start": 15.26,
+   "end": 15.494
+  },
+  {
+   "w": "tube",
+   "start": 15.494,
+   "end": 15.786
+  },
+  {
+   "w": "became",
+   "start": 15.786,
+   "end": 16.196
+  },
+  {
+   "w": "the",
+   "start": 16.196,
+   "end": 16.313
+  },
+  {
+   "w": "Pringles",
+   "start": 16.313,
+   "end": 16.839
+  },
+  {
+   "w": "can.",
+   "start": 16.839,
+   "end": 17.19
+  },
+  {
+   "w": "But",
+   "start": 17.33,
+   "end": 17.57
+  },
+  {
+   "w": "here's",
+   "start": 17.57,
+   "end": 17.87
+  },
+  {
+   "w": "the",
+   "start": 17.87,
+   "end": 17.99
+  },
+  {
+   "w": "crazy",
+   "start": 17.99,
+   "end": 18.41
+  },
+  {
+   "w": "part.",
+   "start": 18.41,
+   "end": 18.89
+  },
+  {
+   "w": "He",
+   "start": 19.03,
+   "end": 19.196
+  },
+  {
+   "w": "was",
+   "start": 19.196,
+   "end": 19.363
+  },
+  {
+   "w": "so",
+   "start": 19.363,
+   "end": 19.585
+  },
+  {
+   "w": "proud",
+   "start": 19.585,
+   "end": 19.917
+  },
+  {
+   "w": "of",
+   "start": 19.917,
+   "end": 20.028
+  },
+  {
+   "w": "it,",
+   "start": 20.028,
+   "end": 20.25
+  },
+  {
+   "w": "he",
+   "start": 20.3,
+   "end": 20.468
+  },
+  {
+   "w": "told",
+   "start": 20.468,
+   "end": 20.804
+  },
+  {
+   "w": "his",
+   "start": 20.804,
+   "end": 21.028
+  },
+  {
+   "w": "kids,",
+   "start": 21.028,
+   "end": 21.42
+  },
+  {
+   "w": "when",
+   "start": 21.47,
+   "end": 21.753
+  },
+  {
+   "w": "I",
+   "start": 21.753,
+   "end": 21.965
+  },
+  {
+   "w": "die,",
+   "start": 21.965,
+   "end": 22.39
+  },
+  {
+   "w": "bury",
+   "start": 22.44,
+   "end": 22.723
+  },
+  {
+   "w": "me",
+   "start": 22.723,
+   "end": 22.95
+  },
+  {
+   "w": "in",
+   "start": 22.95,
+   "end": 23.12
+  },
+  {
+   "w": "one.",
+   "start": 23.12,
+   "end": 23.46
+  },
+  {
+   "w": "When",
+   "start": 23.6,
+   "end": 23.789
+  },
+  {
+   "w": "he",
+   "start": 23.789,
+   "end": 23.93
+  },
+  {
+   "w": "first",
+   "start": 23.93,
+   "end": 24.213
+  },
+  {
+   "w": "said",
+   "start": 24.213,
+   "end": 24.401
+  },
+  {
+   "w": "it,",
+   "start": 24.401,
+   "end": 24.59
+  },
+  {
+   "w": "his",
+   "start": 24.64,
+   "end": 24.904
+  },
+  {
+   "w": "son",
+   "start": 24.904,
+   "end": 25.168
+  },
+  {
+   "w": "laughed.",
+   "start": 25.168,
+   "end": 25.63
+  },
+  {
+   "w": "Then",
+   "start": 25.77,
+   "end": 25.997
+  },
+  {
+   "w": "in",
+   "start": 25.997,
+   "end": 26.167
+  },
+  {
+   "w": "2008,",
+   "start": 26.167,
+   "end": 27.3
+  },
+  {
+   "w": "Fredric",
+   "start": 27.35,
+   "end": 27.85
+  },
+  {
+   "w": "Baur",
+   "start": 27.85,
+   "end": 28.162
+  },
+  {
+   "w": "died,",
+   "start": 28.162,
+   "end": 28.6
+  },
+  {
+   "w": "at",
+   "start": 28.65,
+   "end": 28.758
+  },
+  {
+   "w": "89.",
+   "start": 28.758,
+   "end": 29.46
+  },
+  {
+   "w": "His",
+   "start": 29.6,
+   "end": 29.82
+  },
+  {
+   "w": "children",
+   "start": 29.82,
+   "end": 30.315
+  },
+  {
+   "w": "kept",
+   "start": 30.315,
+   "end": 30.59
+  },
+  {
+   "w": "the",
+   "start": 30.59,
+   "end": 30.7
+  },
+  {
+   "w": "promise.",
+   "start": 30.7,
+   "end": 31.25
+  },
+  {
+   "w": "They",
+   "start": 31.39,
+   "end": 31.565
+  },
+  {
+   "w": "bought",
+   "start": 31.565,
+   "end": 31.856
+  },
+  {
+   "w": "a",
+   "start": 31.856,
+   "end": 32.031
+  },
+  {
+   "w": "can,",
+   "start": 32.031,
+   "end": 32.38
+  },
+  {
+   "w": "and",
+   "start": 32.43,
+   "end": 32.592
+  },
+  {
+   "w": "buried",
+   "start": 32.592,
+   "end": 32.915
+  },
+  {
+   "w": "part",
+   "start": 32.915,
+   "end": 33.239
+  },
+  {
+   "w": "of",
+   "start": 33.239,
+   "end": 33.347
+  },
+  {
+   "w": "his",
+   "start": 33.347,
+   "end": 33.563
+  },
+  {
+   "w": "ashes",
+   "start": 33.563,
+   "end": 33.832
+  },
+  {
+   "w": "in",
+   "start": 33.832,
+   "end": 33.994
+  },
+  {
+   "w": "it,",
+   "start": 33.994,
+   "end": 34.21
+  },
+  {
+   "w": "near",
+   "start": 34.26,
+   "end": 34.512
+  },
+  {
+   "w": "Cincinnati,",
+   "start": 34.512,
+   "end": 35.33
+  },
+  {
+   "w": "Ohio.",
+   "start": 35.38,
+   "end": 36.08
+  },
+  {
+   "w": "And",
+   "start": 36.22,
+   "end": 36.43
+  },
+  {
+   "w": "that's",
+   "start": 36.43,
+   "end": 36.78
+  },
+  {
+   "w": "why",
+   "start": 36.78,
+   "end": 37.06
+  }
+ ]
+}

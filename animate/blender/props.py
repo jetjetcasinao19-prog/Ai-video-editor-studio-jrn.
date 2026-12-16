@@ -353,7 +353,119 @@ def factory():
     cyl(1.0, 18, (5, 2, 9), BRICK, 20, .7)
     for z in (6, 12, 17.6): cyl(.95 - z * .014, .4, (5, 2, z), (.45, .18, .12), 20)
 
-PROPS = {'temple': temple, 'amphora': amphora, 'trireme': trireme, 'trojan_horse': trojan_horse, 'liberty': liberty,
+# ---- Brand Origins props (Dec 2026). Generic designs only: no real logos, badges or brand marks. ----
+GREY, GREY2, ORANGE, RUBBER, BLUEG, YELLOW = (.72, .72, .74), (.52, .52, .55), (.95, .45, .10), (.14, .15, .14), (.25, .40, .70), (.96, .80, .22)
+
+def console():
+    """A generic grey 1990s disc game console, 0.6 m wide (prop scale up in the set), with a round lid and two pads."""
+    cube((.6, .42, .1), (0, 0, .05), GREY); cube((.56, .38, .02), (0, 0, .11), GREY2)
+    cyl(.14, .03, (-.08, 0, .125), GREY, 32); cyl(.05, .035, (-.08, 0, .13), GREY2, 16)
+    for x, c in ((.16, RED), (.22, (.2, .6, .3))): cyl(.022, .02, (x, -.1, .12), c, 12)
+    cube((.08, .02, .02), (.19, .12, .115), DARK)
+    for s in (-1, 1):
+        px = s * .5; cube((.2, .1, .035), (px, -.32, .02), GREY)
+        for k in (-1, 1): sphere(.045, (px + k * .09, -.34, .02), GREY, (1, 1.3, .55))
+        rod((px, -.27, .02), (s * .18, -.2, .02), .006, DARK)
+
+def sports_car():
+    """A generic 1960s Italian sports car, 4.3 m, low and orange, no badge."""
+    body = cube((4.3, 1.8, .55), (0, 0, .55), ORANGE); cube((1.4, 1.8, .2), (1.4, 0, .9), ORANGE, (0, math.radians(-6), 0))
+    cube((1.7, 1.5, .45), (-.35, 0, 1.02), ORANGE); cube((.1, 1.4, .42), (.55, 0, 1.0), GLASS, (0, math.radians(-38), 0))
+    for s in (-1, 1): cube((1.3, .02, .32), (-.35, s * .76, 1.04), GLASS)
+    cube((.9, 1.4, .05), (-1.45, 0, .98), GLASS, (0, math.radians(18), 0))
+    for x in (-1.35, 1.35):
+        for s in (-1, 1): wheel(.36, .26, (x, s * .86, .36), CHROME, 10, BLACK)
+    for s in (-1, 1): sphere(.12, (2.12, s * .6, .65), WHITE); cube((.15, .3, .12), (-2.15, s * .55, .6), RED)
+    cube((.1, 1.2, .1), (2.17, 0, .42), CHROME); cube((.1, 1.6, .08), (-2.17, 0, .38), CHROME)
+
+def tractor():
+    """A red 1950s farm tractor, 3 m: big rear wheels, small front wheels, bonnet, seat and exhaust."""
+    cube((1.8, .7, .7), (.5, 0, 1.0), RED); cube((.9, .9, .5), (-.6, 0, .95), RED)
+    cube((.3, .72, .62), (1.42, 0, 1.0), DARK)
+    for i in range(5): cube((.32, .02, .04), (1.42, -.37, .8 + i * .1), CHROME)
+    cyl(.05, .9, (.9, .2, 1.7), DARK, 10); cube((.5, .5, .1), (-.75, 0, 1.4), BLACK); cube((.08, .5, .5), (-1.0, 0, 1.65), BLACK)
+    rod((-.3, 0, 1.3), (-.1, 0, 1.75), .03, DARK); cyl(.18, .04, (-.1, 0, 1.78), BLACK, 16)
+    for s in (-1, 1): wheel(.75, .4, (-.6, s * .78, .75), RED, 8, BLACK); wheel(.38, .22, (1.2, s * .55, .38), RED, 6, BLACK)
+
+def loom():
+    """A wooden hand loom, 1.8 m: frame, warp threads, the beam, the shuttle and a half-woven cloth."""
+    for x in (-.8, .8):
+        for y in (-.5, .5): cube((.08, .08, 1.6), (x, y, .8), WOOD2)
+    for z in (.7, 1.55): cube((1.7, .08, .08), (0, -.5, z), WOOD2); cube((1.7, .08, .08), (0, .5, z), WOOD2)
+    cyl(.08, 1.6, (0, -.5, .9), WOOD, 16).rotation_euler = (0, R90, 0)
+    for i in range(24): cube((.008, 1.0, .008), (-.6 + i * .052, 0, .95), CREAM)
+    cube((1.3, .5, .012), (0, -.25, .955), (.75, .25, .25))
+    cube((.4, .06, .05), (.2, .05, 1.0), WOOD); cube((1.4, .06, .3), (0, .1, 1.3), WOOD)
+    cube((.6, .4, .06), (0, -.9, .5), WOOD2); [cube((.05, .05, .5), (x, -.9 + y, .25), WOOD2) for x in (-.25, .25) for y in (-.15, .15)]
+
+def paper_mill():
+    """An 1860s wooden paper mill on a river bank, 9 m, with a turning-style water wheel and a stone base."""
+    cube((7, 5, 1.2), (0, 0, .6), STONE); cube((6.6, 4.6, 3.6), (0, 0, 3.0), WOOD)
+    for s in (-1, 1): cube((7.2, 2.9, .15), (0, s * 1.3, 5.6), (.35, .25, .2), (s * math.radians(35), 0, 0))
+    for i in range(4): cube((.7, .1, .9), (-2.4 + i * 1.6, -2.32, 3.2), GLASS)
+    cube((1.2, .12, 2), (0, -2.33, 1.9), WOOD2)
+    w = 2.2; cyl(w, .6, (3.9, -1, 2.3), WOOD2, 32).rotation_euler = (0, R90, 0); cyl(w - .25, .64, (3.9, -1, 2.3), WOOD, 32).rotation_euler = (0, R90, 0)
+    for k in range(12): a = k * math.pi / 6; cube((.7, .3, .08), (3.9, -1 + math.cos(a) * w, 2.3 + math.sin(a) * w), WOOD2, (a, 0, 0))
+    cyl(.6, 2.5, (-2.4, 1.2, 6.6), BRICK, 12)
+
+def brass_kettle():
+    """A big 1880s brass kettle on a three-leg stand over a small fire, 1.2 m, with a wooden paddle."""
+    k = sphere(.45, (0, 0, .9), GOLD, (1, 1, .8)); cyl(.42, .06, (0, 0, 1.22), GOLD, 32)
+    bpy.ops.mesh.primitive_torus_add(major_radius=.42, minor_radius=.03, location=(0, 0, 1.25)); bpy.context.object.data.materials.append(mat(BRONZE))
+    for a in (0, 2.1, 4.2): rod((math.cos(a) * .3, math.sin(a) * .3, .6), (math.cos(a) * .55, math.sin(a) * .55, 0), .03, DARK)
+    for a in range(5): cube((.5, .07, .07), (0, 0, .12), WOOD2, (0, 0, a * .63))
+    for a in range(4): cyl(.1, .3, (math.cos(a) * .1, math.sin(a) * .1, .25), ORANGE, 8, .0)
+    cyl(.025, 1.1, (.2, .1, 1.45), WOOD, 10).rotation_euler = (math.radians(20), math.radians(15), 0)
+
+def soda_fountain():
+    """An 1880s pharmacy soda fountain, 2.4 m: marble counter, brass taps, a syrup jug and glasses."""
+    cube((2.4, .7, 1.0), (0, 0, .5), WOOD2); cube((2.5, .8, .06), (0, 0, 1.03), MARBLE)
+    cube((1.4, .3, .5), (0, .15, 1.31), MARBLE2)
+    for i in range(4): x = -.5 + i * .33; cyl(.03, .25, (x, -.05, 1.5), GOLD, 10); rod((x, -.05, 1.55), (x, -.18, 1.45), .018, GOLD)
+    for i in range(3): cyl(.05, .14, (-.9 + i * .14, -.15, 1.13), GLASS, 16, .04)
+    cyl(.12, .3, (.95, -.05, 1.21), CLAY, 20, .08); cyl(.04, .06, (.95, -.05, 1.39), WOOD2, 10)
+
+def chip_can():
+    """A generic snack tube (no brand), 0.8 m tall at prop scale: red tube, lid, a stack of curved chips beside it."""
+    cyl(.18, .8, (0, 0, .4), RED, 32); cyl(.19, .04, (0, 0, .82), (.85, .85, .8), 32); cyl(.185, .1, (0, 0, .5), YELLOW, 32)
+    for i in range(6): sphere(.13, (.4, 0, .06 + i * .045), YELLOW, (1, .8, .14))
+
+def cereal_box():
+    """A generic early cereal box (no brand), 0.9 m at prop scale, and a bowl of flakes."""
+    cube((.6, .22, .9), (0, 0, .45), (.92, .78, .32)); cube((.5, .01, .3), (0, -.115, .6), WHITE); cube((.5, .01, .1), (0, -.115, .3), RED)
+    cyl(.22, .14, (.6, -.1, .07), WHITE, 24, .14)
+    for i in range(10): sphere(.05, (.6 + math.cos(i) * .12, -.1 + math.sin(i * 1.7) * .1, .15), YELLOW, (1, 1, .25))
+
+def running_shoe():
+    """A 1930s leather running shoe with spikes, 0.9 m long at prop scale."""
+    sole = cube((.9, .32, .06), (0, 0, .05), DARK)
+    upper = sphere(.3, (-.1, 0, .2), (.62, .42, .26), (1.5, .55, .55)); cube((.4, .3, .25), (-.28, 0, .2), (.62, .42, .26))
+    for i in range(4): cube((.02, .3, .02), (-.05 + i * .08, 0, .33), WHITE)
+    for s in (-1, 1): cube((.6, .01, .04), (-.05, s * .155, .18), (.95, .92, .85))
+    for i in range(6): cyl(.015, .05, (.12 + (i // 2) * .1, -.08 + (i % 2) * .16, .0), CHROME, 6, .0)
+
+def mobile_phone():
+    """A sturdy 1990s mobile phone, 0.9 m at prop scale: grey-blue body, small green screen, keypad, stub antenna."""
+    cube((.42, .16, .9), (0, 0, .45), BLUEG); cube((.32, .02, .2), (0, -.085, .7), (.55, .75, .45))
+    for r in range(4):
+        for c in range(3): cube((.07, .02, .05), (-.1 + c * .1, -.085, .45 - r * .08), GREY)
+    cyl(.025, .2, (.13, 0, 1.0), BLACK, 10)
+
+def rubber_boots():
+    """A pair of 1920s rubber boots, 0.9 m at prop scale."""
+    for s in (-1, 1):
+        cyl(.13, .8, (s * .2, 0, .5), RUBBER, 20); cube((.36, .26, .14), (s * .2 - .09 + .09, -.08, .07), RUBBER)
+        cyl(.14, .06, (s * .2, 0, .9), (.6, .2, .15), 20)
+
+def market_stall():
+    """A 1930s trading stall, 3 m: wooden counter, a cloth awning, dried fish hung on strings and noodle bundles."""
+    cube((2.8, .9, 1.0), (0, 0, .5), WOOD); for_ = [cube((.08, .08, 2.6), (x, y, 1.3), WOOD2) for x in (-1.4, 1.4) for y in (-.45, .45)]
+    cube((3.1, 1.3, .05), (0, -.1, 2.6), (.75, .2, .18), (math.radians(-8), 0, 0))
+    for i in range(7): x = -1.2 + i * .4; rod((x, -.45, 2.45), (x, -.45, 2.0), .005, DARK); sphere(.14, (x, -.45, 1.9), (.75, .6, .4), (.35, .1, 1))
+    for i in range(5): cyl(.07, .4, (-1 + i * .5, 0, 1.08), CREAM, 12).rotation_euler = (0, R90, 0)
+    cube((.6, .4, .3), (1.0, .1, 1.15), WOOD2)
+
+PROPS = {'console': console, 'sports_car': sports_car, 'tractor': tractor, 'loom': loom, 'paper_mill': paper_mill, 'brass_kettle': brass_kettle, 'soda_fountain': soda_fountain, 'chip_can': chip_can, 'cereal_box': cereal_box, 'running_shoe': running_shoe, 'mobile_phone': mobile_phone, 'rubber_boots': rubber_boots, 'market_stall': market_stall, 'temple': temple, 'amphora': amphora, 'trireme': trireme, 'trojan_horse': trojan_horse, 'liberty': liberty,
          'terracotta': terracotta, 'radarange': radarange, 'bugle': bugle, 'stone_bridge': stone_bridge, 'hoplite_shield': hoplite_shield,
          'board_game': board_game, 'rivet_gun': rivet_gun, 'bomber': bomber, 'conveyor': conveyor, 'projector': projector,
          'film_reel': film_reel, 'steamboat': steamboat, 'mountain_pass': mountain_pass, 'legion_standard': legion_standard,
