@@ -1,0 +1,511 @@
+{
+ "engine": "Kokoro am_puck:1, 2-sentence passes",
+ "text": "The shortest war ever lasted thirty-eight minutes! Zanzibar, August 1896. The sultan dies, and his cousin Khalid grabs the palace. Britain says, nope! Get out by nine a.m. Khalid says, make me! The clock is ticking. He packs the palace with almost three thousand men and one old royal yacht. Nine a.m. comes. Nine-oh-one. At nine-oh-two, five British warships open fire! The palace bursts into flames. The yacht sinks. By nine-forty, the flag comes down. And Khalid? He sneaks out the back and runs to the German consulate. Some historians say it took all morning. But the record books still say",
+ "words": [
+  {
+   "w": "The",
+   "start": 0.032,
+   "end": 0.288
+  },
+  {
+   "w": "shortest",
+   "start": 0.288,
+   "end": 0.8
+  },
+  {
+   "w": "war",
+   "start": 0.8,
+   "end": 1.055
+  },
+  {
+   "w": "ever",
+   "start": 1.055,
+   "end": 1.363
+  },
+  {
+   "w": "lasted",
+   "start": 1.574,
+   "end": 1.984
+  },
+  {
+   "w": "thirty-eight",
+   "start": 2.585,
+   "end": 3.301
+  },
+  {
+   "w": "minutes!",
+   "start": 3.301,
+   "end": 3.813
+  },
+  {
+   "w": "Zanzibar,",
+   "start": 3.813,
+   "end": 4.193
+  },
+  {
+   "w": "August",
+   "start": 4.193,
+   "end": 4.805
+  },
+  {
+   "w": "1896.",
+   "start": 4.805,
+   "end": 5.34
+  },
+  {
+   "w": "The",
+   "start": 5.507,
+   "end": 5.707
+  },
+  {
+   "w": "sultan",
+   "start": 5.707,
+   "end": 6.026
+  },
+  {
+   "w": "dies,",
+   "start": 6.026,
+   "end": 6.305
+  },
+  {
+   "w": "and",
+   "start": 6.305,
+   "end": 6.504
+  },
+  {
+   "w": "his",
+   "start": 6.504,
+   "end": 6.703
+  },
+  {
+   "w": "cousin",
+   "start": 6.703,
+   "end": 7.022
+  },
+  {
+   "w": "Khalid",
+   "start": 7.022,
+   "end": 7.341
+  },
+  {
+   "w": "grabs",
+   "start": 7.341,
+   "end": 7.62
+  },
+  {
+   "w": "the",
+   "start": 7.62,
+   "end": 7.819
+  },
+  {
+   "w": "palace.",
+   "start": 7.819,
+   "end": 8.178
+  },
+  {
+   "w": "Britain",
+   "start": 8.337,
+   "end": 8.704
+  },
+  {
+   "w": "says,",
+   "start": 8.704,
+   "end": 8.989
+  },
+  {
+   "w": "nope!",
+   "start": 8.989,
+   "end": 9.273
+  },
+  {
+   "w": "Get",
+   "start": 9.369,
+   "end": 9.545
+  },
+  {
+   "w": "out",
+   "start": 9.545,
+   "end": 9.719
+  },
+  {
+   "w": "by",
+   "start": 9.719,
+   "end": 9.86
+  },
+  {
+   "w": "nine",
+   "start": 9.86,
+   "end": 10.07
+  },
+  {
+   "w": "a.m.",
+   "start": 10.07,
+   "end": 10.33
+  },
+  {
+   "w": "Khalid",
+   "start": 10.416,
+   "end": 10.724
+  },
+  {
+   "w": "says,",
+   "start": 10.724,
+   "end": 10.994
+  },
+  {
+   "w": "make",
+   "start": 10.994,
+   "end": 11.224
+  },
+  {
+   "w": "me!",
+   "start": 11.224,
+   "end": 11.416
+  },
+  {
+   "w": "The",
+   "start": 11.448,
+   "end": 11.591
+  },
+  {
+   "w": "clock",
+   "start": 11.591,
+   "end": 11.791
+  },
+  {
+   "w": "is",
+   "start": 11.791,
+   "end": 11.906
+  },
+  {
+   "w": "ticking.",
+   "start": 11.906,
+   "end": 12.193
+  },
+  {
+   "w": "He",
+   "start": 12.344,
+   "end": 12.491
+  },
+  {
+   "w": "packs",
+   "start": 12.491,
+   "end": 12.75
+  },
+  {
+   "w": "the",
+   "start": 12.75,
+   "end": 12.935
+  },
+  {
+   "w": "palace",
+   "start": 12.935,
+   "end": 13.231
+  },
+  {
+   "w": "with",
+   "start": 13.231,
+   "end": 13.453
+  },
+  {
+   "w": "almost",
+   "start": 13.453,
+   "end": 13.749
+  },
+  {
+   "w": "three",
+   "start": 13.749,
+   "end": 14.009
+  },
+  {
+   "w": "thousand",
+   "start": 14.009,
+   "end": 14.378
+  },
+  {
+   "w": "men",
+   "start": 14.378,
+   "end": 14.563
+  },
+  {
+   "w": "and",
+   "start": 14.563,
+   "end": 14.748
+  },
+  {
+   "w": "one",
+   "start": 14.748,
+   "end": 14.933
+  },
+  {
+   "w": "old",
+   "start": 14.933,
+   "end": 15.118
+  },
+  {
+   "w": "royal",
+   "start": 15.118,
+   "end": 15.377
+  },
+  {
+   "w": "yacht.",
+   "start": 15.705,
+   "end": 15.969
+  },
+  {
+   "w": "Nine",
+   "start": 15.969,
+   "end": 16.167
+  },
+  {
+   "w": "a.m.",
+   "start": 16.167,
+   "end": 16.71
+  },
+  {
+   "w": "comes.",
+   "start": 16.731,
+   "end": 17.093
+  },
+  {
+   "w": "Nine-oh-one.",
+   "start": 17.253,
+   "end": 17.828
+  },
+  {
+   "w": "At",
+   "start": 17.849,
+   "end": 18.015
+  },
+  {
+   "w": "nine-oh-two,",
+   "start": 18.015,
+   "end": 18.598
+  },
+  {
+   "w": "five",
+   "start": 18.598,
+   "end": 18.848
+  },
+  {
+   "w": "British",
+   "start": 18.848,
+   "end": 19.222
+  },
+  {
+   "w": "warships",
+   "start": 19.222,
+   "end": 19.638
+  },
+  {
+   "w": "open",
+   "start": 19.638,
+   "end": 19.887
+  },
+  {
+   "w": "fire!",
+   "start": 19.887,
+   "end": 20.179
+  },
+  {
+   "w": "The",
+   "start": 20.394,
+   "end": 20.554
+  },
+  {
+   "w": "palace",
+   "start": 20.554,
+   "end": 20.813
+  },
+  {
+   "w": "bursts",
+   "start": 20.813,
+   "end": 21.07
+  },
+  {
+   "w": "into",
+   "start": 21.07,
+   "end": 21.264
+  },
+  {
+   "w": "flames.",
+   "start": 21.264,
+   "end": 21.553
+  },
+  {
+   "w": "The",
+   "start": 21.649,
+   "end": 21.833
+  },
+  {
+   "w": "yacht",
+   "start": 21.833,
+   "end": 22.089
+  },
+  {
+   "w": "sinks.",
+   "start": 22.089,
+   "end": 22.383
+  },
+  {
+   "w": "By",
+   "start": 22.548,
+   "end": 22.683
+  },
+  {
+   "w": "nine-forty,",
+   "start": 22.683,
+   "end": 23.124
+  },
+  {
+   "w": "the",
+   "start": 23.124,
+   "end": 23.295
+  },
+  {
+   "w": "flag",
+   "start": 23.295,
+   "end": 23.498
+  },
+  {
+   "w": "comes",
+   "start": 23.498,
+   "end": 23.735
+  },
+  {
+   "w": "down.",
+   "start": 23.735,
+   "end": 23.973
+  },
+  {
+   "w": "And",
+   "start": 24.069,
+   "end": 24.248
+  },
+  {
+   "w": "Khalid?",
+   "start": 24.248,
+   "end": 24.569
+  },
+  {
+   "w": "He",
+   "start": 24.689,
+   "end": 24.833
+  },
+  {
+   "w": "sneaks",
+   "start": 24.833,
+   "end": 25.121
+  },
+  {
+   "w": "out",
+   "start": 25.121,
+   "end": 25.301
+  },
+  {
+   "w": "the",
+   "start": 25.301,
+   "end": 25.481
+  },
+  {
+   "w": "back",
+   "start": 25.481,
+   "end": 25.697
+  },
+  {
+   "w": "and",
+   "start": 25.697,
+   "end": 25.877
+  },
+  {
+   "w": "runs",
+   "start": 25.877,
+   "end": 26.093
+  },
+  {
+   "w": "to",
+   "start": 26.093,
+   "end": 26.236
+  },
+  {
+   "w": "the",
+   "start": 26.236,
+   "end": 26.417
+  },
+  {
+   "w": "German",
+   "start": 26.417,
+   "end": 26.704
+  },
+  {
+   "w": "consulate.",
+   "start": 26.704,
+   "end": 27.136
+  },
+  {
+   "w": "Some",
+   "start": 27.285,
+   "end": 27.522
+  },
+  {
+   "w": "historians",
+   "start": 27.522,
+   "end": 27.996
+  },
+  {
+   "w": "say",
+   "start": 27.996,
+   "end": 28.193
+  },
+  {
+   "w": "it",
+   "start": 28.193,
+   "end": 28.35
+  },
+  {
+   "w": "took",
+   "start": 28.35,
+   "end": 28.587
+  },
+  {
+   "w": "all",
+   "start": 28.587,
+   "end": 28.784
+  },
+  {
+   "w": "morning.",
+   "start": 28.784,
+   "end": 29.179
+  },
+  {
+   "w": "But",
+   "start": 29.331,
+   "end": 29.477
+  },
+  {
+   "w": "the",
+   "start": 29.477,
+   "end": 29.621
+  },
+  {
+   "w": "record",
+   "start": 29.621,
+   "end": 29.854
+  },
+  {
+   "w": "books",
+   "start": 29.854,
+   "end": 30.057
+  },
+  {
+   "w": "still",
+   "start": 30.057,
+   "end": 30.261
+  },
+  {
+   "w": "say",
+   "start": 30.261,
+   "end": 30.405
+  }
+ ]
+}

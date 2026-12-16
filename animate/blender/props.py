@@ -409,7 +409,6 @@ def lattice_tower():
         w = B * (1 - (z / 30) ** .55) * .9 + .3
         for sx in (-1, 1): rod((sx * w, -w, z), (sx * w, w, z + 1.4), .06, (.45, .30, .20), 6); rod((-w, sx * w, z), (w, sx * w, z + 1.4), .06, (.45, .30, .20), 6)
     cyl(.6, 1.6, (0, 0, 29.8), (.40, .26, .18), 12); cyl(.08, 3, (0, 0, 32), BLACK, 6)
-    for s in (-1, 1): bpy.ops.mesh.primitive_torus_add(major_radius=4.4, minor_radius=.22, location=(0, s * 6.1, 3.4), rotation=(R90, 0, 0)); bpy.context.object.data.materials.append(mat((.45, .30, .20)))
 
 def round_tower():
     """A white marble bell tower, 16 m: eight arcaded rings of columns, a smaller belfry on top, leaning 4°."""

@@ -208,7 +208,7 @@ const HEADS = {
   bonnet(c, col = '#f4f0e6') { c.beginPath(); c.arc(0, -20, 214, Math.PI * .92, Math.PI * 2.08); paint(c, col, 9); c.beginPath(); c.arc(0, -20, 192, Math.PI * 1.02, Math.PI * 1.98); paint(c, null, 5); },
   sultan(c) { c.beginPath(); c.ellipse(0, -250, 240, 150, 0, 0, TAU); paint(c, '#f6f0e2', 9); for (const k of [0, 1, 2]) { c.beginPath(); c.moveTo(-226 + k * 30, -210 - k * 40); c.quadraticCurveTo(0, -250 - k * 60, 226 - k * 40, -220 - k * 40); paint(c, null, 6); } poly(c, [[0, -370], [-40, -540], [14, -490], [60, -570], [36, -370]], '#c8202c', 8, .1); circle(c, 0, -360, 36, '#e2b64a', 8); circle(c, 0, -360, 15, '#1f7a6d', 5); },
   goggles(c) { c.beginPath(); c.moveTo(-190, -90); c.lineTo(190, -90); c.lineWidth = 26; c.strokeStyle = INK; c.stroke(); for (const x of [-60, 70]) { circle(c, x, -96, 54, '#9ad0e8', 9); circle(c, x - 14, -110, 12, '#fff', 0); } },
-  hood(c, col = '#7a3b22') { c.beginPath(); c.arc(0, -10, 214, Math.PI * .95, Math.PI * 2.05); paint(c, col, 9); },
+  hood(c, col = '#7a3b22') { c.beginPath(); c.arc(0, -70, 214, Math.PI * .95, Math.PI * 2.05); paint(c, col, 9); },
   hair(c, col) { c.beginPath(); c.moveTo(-190, -40); c.bezierCurveTo(-210, -230, 210, -230, 190, -40); c.bezierCurveTo(120, -130, -40, -150, -190, -40); paint(c, col, 9); },
   beard(c, col = '#2b1b17') { c.beginPath(); c.moveTo(-110,96); c.bezierCurveTo(-90,240,90,240,110,96); c.bezierCurveTo(60,150,-60,150,-110,96); paint(c, col, 9);
     c.beginPath(); c.moveTo(0,70); c.bezierCurveTo(-40,56,-80,80,-96,112); c.bezierCurveTo(-60,104,-30,104,0,88); c.bezierCurveTo(30,104,60,104,96,112); c.bezierCurveTo(80,80,40,56,0,70); paint(c, col, 7); },
@@ -332,14 +332,14 @@ export function drawPerson(c, kind, o = {}) {
   // neck
   limb(c, [hx, hy + 170], [cx, sh - 30], [cx, sh + 20], skin, 18, 7);
   // arms
-  const P = { hang: [[-150, 140, -122, 250], [150, 140, 122, 250]], point: [[-150, 140, -122, 250], [190, 40, 262, -66]],
+  const P0 = { hang: [[-150, 140, -122, 250], [150, 140, 122, 250]], point: [[-150, 140, -122, 250], [190, 40, 262, -66]],
     scroll: [[-150, 140, -122, 250], [190, 210, 196, 112]], up: [[-230, 40, -232, -130], [230, 40, 232, -130]], hips: [[-228, 100, -78, 190], [228, 100, 78, 190]],
     chin: [[-176, 160, 20, 190], [160, 190, 56, -38]], shrug: [[-190, 150, -250, 30], [190, 150, 250, 30]], bow: [[-200, -20, -250, -60], [120, 90, -40, -40]], reins: [[-60, 200, 130, 190], [120, 170, 170, 180]],
     wave: [[-150, 140, -122, 250], [220, 0, 250, -150 + Math.sin(t * 14) * 30]], hold: [[-150, 140, -122, 250], [170, 150, 210, 40]], paint: [[-150, 140, -122, 250], [220, 60, 300 + Math.sin(t * 9) * 40, -20 + Math.cos(t * 9) * 30]],
     droop: [[-120, 170, -96, 300], [120, 170, 96, 300]], cover: [[-210, -60, -50, -230], [210, -60, 60, -230]], facepalm: [[-150, 140, -122, 250], [150, 40, 100, -170]],
     run: (sw => [[-150 + sw * 70, 110, -110 + sw * 150, 190], [150 - sw * 70, 110, 110 - sw * 150, 190]])(Math.sin(t * TAU * (o.walk || 2.4))),
     drink: [[-150, 140, -122, 250], [170, 120, 110, -180]],
-    cheer: [[-230, 0, -200 + Math.sin(t * 12) * 30, -210], [230, 0, 200 - Math.sin(t * 12) * 30, -210]], present: [[-200, 120, -260, 60], [200, 120, 260, 60]] }[o.arm || 'hang'];
+    cheer: [[-230, 0, -200 + Math.sin(t * 12) * 30, -210], [230, 0, 200 - Math.sin(t * 12) * 30, -210]], present: [[-200, 120, -260, 60], [200, 120, 260, 60]] }, P = P0[o.arm || 'hang'] || P0.hang;
   const arm = i => { const s = i ? 1 : -1, a = P[i], start = [cx + s * 78, sh + 34], mid = [cx + a[0], sh + a[1]], end = [cx + a[2], sh + a[3]];
     limb(c, start, mid, end, O.jacket, 34, 8); mitten(c, end[0], end[1], s); };
   const front = ['scroll', 'chin', 'bow', 'reins', 'cover', 'facepalm'].includes(o.arm);

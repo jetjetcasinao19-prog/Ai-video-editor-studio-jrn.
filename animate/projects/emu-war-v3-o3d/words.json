@@ -1,0 +1,576 @@
+{
+ "engine": "Kokoro am_puck:1, 2-sentence passes",
+ "text": "Australia declared war on birds. And the birds won! It's 1932. Thousands of World War One veterans are farming wheat in Western Australia. Then twenty thousand emus storm the farms and eat everything. Every. Single. Crop. So the farmers call in the army! Major Meredith rolls up with two soldiers, two machine guns, and ten thousand rounds. Easy win, right? Wrong! The emus scatter like football players on a trick play. A gun jams. They chase them in a truck. The emus outrun the truck! After one week, the army retreats. The Major says these birds fight like tanks. Newspapers call it the Great Emu War. And the emus? Still winning. All because Australia",
+ "words": [
+  {
+   "w": "Australia",
+   "start": 0.03,
+   "end": 0.444
+  },
+  {
+   "w": "declared",
+   "start": 0.444,
+   "end": 0.82
+  },
+  {
+   "w": "war",
+   "start": 0.82,
+   "end": 1.008
+  },
+  {
+   "w": "on",
+   "start": 1.008,
+   "end": 1.159
+  },
+  {
+   "w": "birds.",
+   "start": 1.159,
+   "end": 1.46
+  },
+  {
+   "w": "And",
+   "start": 1.55,
+   "end": 1.709
+  },
+  {
+   "w": "the",
+   "start": 1.709,
+   "end": 1.867
+  },
+  {
+   "w": "birds",
+   "start": 1.867,
+   "end": 2.09
+  },
+  {
+   "w": "won!",
+   "start": 2.09,
+   "end": 2.28
+  },
+  {
+   "w": "It's",
+   "start": 2.417,
+   "end": 3.013
+  },
+  {
+   "w": "1932.",
+   "start": 3.257,
+   "end": 3.922
+  },
+  {
+   "w": "Thousands",
+   "start": 3.957,
+   "end": 4.382
+  },
+  {
+   "w": "of",
+   "start": 4.382,
+   "end": 4.537
+  },
+  {
+   "w": "World",
+   "start": 4.537,
+   "end": 4.807
+  },
+  {
+   "w": "War",
+   "start": 4.807,
+   "end": 5.001
+  },
+  {
+   "w": "One",
+   "start": 5.001,
+   "end": 5.194
+  },
+  {
+   "w": "veterans",
+   "start": 5.194,
+   "end": 5.58
+  },
+  {
+   "w": "are",
+   "start": 5.58,
+   "end": 5.773
+  },
+  {
+   "w": "farming",
+   "start": 5.773,
+   "end": 6.121
+  },
+  {
+   "w": "wheat",
+   "start": 6.457,
+   "end": 6.728
+  },
+  {
+   "w": "in",
+   "start": 6.728,
+   "end": 6.882
+  },
+  {
+   "w": "Western",
+   "start": 6.882,
+   "end": 7.23
+  },
+  {
+   "w": "Australia.",
+   "start": 7.23,
+   "end": 7.53
+  },
+  {
+   "w": "Then",
+   "start": 7.594,
+   "end": 7.805
+  },
+  {
+   "w": "twenty",
+   "start": 7.805,
+   "end": 8.086
+  },
+  {
+   "w": "thousand",
+   "start": 8.086,
+   "end": 8.437
+  },
+  {
+   "w": "emus",
+   "start": 8.437,
+   "end": 8.648
+  },
+  {
+   "w": "storm",
+   "start": 8.648,
+   "end": 8.894
+  },
+  {
+   "w": "the",
+   "start": 8.894,
+   "end": 9.07
+  },
+  {
+   "w": "farms",
+   "start": 9.07,
+   "end": 9.316
+  },
+  {
+   "w": "and",
+   "start": 9.316,
+   "end": 9.491
+  },
+  {
+   "w": "eat",
+   "start": 9.491,
+   "end": 9.667
+  },
+  {
+   "w": "everything.",
+   "start": 9.667,
+   "end": 10.124
+  },
+  {
+   "w": "Every.",
+   "start": 10.254,
+   "end": 10.604
+  },
+  {
+   "w": "Single.",
+   "start": 10.751,
+   "end": 11.241
+  },
+  {
+   "w": "Crop.",
+   "start": 11.241,
+   "end": 11.411
+  },
+  {
+   "w": "So",
+   "start": 11.488,
+   "end": 11.63
+  },
+  {
+   "w": "the",
+   "start": 11.63,
+   "end": 11.807
+  },
+  {
+   "w": "farmers",
+   "start": 11.807,
+   "end": 12.127
+  },
+  {
+   "w": "call",
+   "start": 12.127,
+   "end": 12.34
+  },
+  {
+   "w": "in",
+   "start": 12.34,
+   "end": 12.482
+  },
+  {
+   "w": "the",
+   "start": 12.482,
+   "end": 12.659
+  },
+  {
+   "w": "army!",
+   "start": 12.659,
+   "end": 12.908
+  },
+  {
+   "w": "Major",
+   "start": 13.028,
+   "end": 13.314
+  },
+  {
+   "w": "Meredith",
+   "start": 13.314,
+   "end": 13.722
+  },
+  {
+   "w": "rolls",
+   "start": 13.722,
+   "end": 14.007
+  },
+  {
+   "w": "up",
+   "start": 14.007,
+   "end": 14.17
+  },
+  {
+   "w": "with",
+   "start": 14.17,
+   "end": 14.415
+  },
+  {
+   "w": "two",
+   "start": 14.415,
+   "end": 14.619
+  },
+  {
+   "w": "soldiers,",
+   "start": 14.619,
+   "end": 15.068
+  },
+  {
+   "w": "two",
+   "start": 15.068,
+   "end": 15.272
+  },
+  {
+   "w": "machine",
+   "start": 15.272,
+   "end": 15.639
+  },
+  {
+   "w": "guns,",
+   "start": 15.639,
+   "end": 15.925
+  },
+  {
+   "w": "and",
+   "start": 15.925,
+   "end": 16.129
+  },
+  {
+   "w": "ten",
+   "start": 16.129,
+   "end": 16.333
+  },
+  {
+   "w": "thousand",
+   "start": 16.333,
+   "end": 16.741
+  },
+  {
+   "w": "rounds.",
+   "start": 16.741,
+   "end": 17.108
+  },
+  {
+   "w": "Easy",
+   "start": 17.258,
+   "end": 17.513
+  },
+  {
+   "w": "win,",
+   "start": 17.513,
+   "end": 17.768
+  },
+  {
+   "w": "right?",
+   "start": 17.768,
+   "end": 18.108
+  },
+  {
+   "w": "Wrong!",
+   "start": 18.108,
+   "end": 18.21
+  },
+  {
+   "w": "The",
+   "start": 18.286,
+   "end": 18.449
+  },
+  {
+   "w": "emus",
+   "start": 18.449,
+   "end": 18.644
+  },
+  {
+   "w": "scatter",
+   "start": 18.644,
+   "end": 18.938
+  },
+  {
+   "w": "like",
+   "start": 18.938,
+   "end": 19.133
+  },
+  {
+   "w": "football",
+   "start": 19.133,
+   "end": 19.459
+  },
+  {
+   "w": "players",
+   "start": 19.459,
+   "end": 19.752
+  },
+  {
+   "w": "on",
+   "start": 19.752,
+   "end": 19.882
+  },
+  {
+   "w": "a",
+   "start": 19.882,
+   "end": 19.98
+  },
+  {
+   "w": "trick",
+   "start": 20.226,
+   "end": 20.454
+  },
+  {
+   "w": "play.",
+   "start": 20.454,
+   "end": 20.682
+  },
+  {
+   "w": "A",
+   "start": 20.676,
+   "end": 20.828
+  },
+  {
+   "w": "gun",
+   "start": 20.828,
+   "end": 21.081
+  },
+  {
+   "w": "jams.",
+   "start": 21.081,
+   "end": 21.436
+  },
+  {
+   "w": "They",
+   "start": 21.589,
+   "end": 21.734
+  },
+  {
+   "w": "chase",
+   "start": 21.734,
+   "end": 21.903
+  },
+  {
+   "w": "them",
+   "start": 21.903,
+   "end": 22.048
+  },
+  {
+   "w": "in",
+   "start": 22.048,
+   "end": 22.144
+  },
+  {
+   "w": "a",
+   "start": 22.144,
+   "end": 22.216
+  },
+  {
+   "w": "truck.",
+   "start": 22.216,
+   "end": 22.409
+  },
+  {
+   "w": "The",
+   "start": 22.469,
+   "end": 22.637
+  },
+  {
+   "w": "emus",
+   "start": 22.637,
+   "end": 22.837
+  },
+  {
+   "w": "outrun",
+   "start": 22.837,
+   "end": 23.105
+  },
+  {
+   "w": "the",
+   "start": 23.105,
+   "end": 23.272
+  },
+  {
+   "w": "truck!",
+   "start": 23.619,
+   "end": 23.707
+  },
+  {
+   "w": "After",
+   "start": 23.753,
+   "end": 24.013
+  },
+  {
+   "w": "one",
+   "start": 24.013,
+   "end": 24.198
+  },
+  {
+   "w": "week,",
+   "start": 24.443,
+   "end": 24.703
+  },
+  {
+   "w": "the",
+   "start": 24.703,
+   "end": 24.888
+  },
+  {
+   "w": "army",
+   "start": 24.888,
+   "end": 25.111
+  },
+  {
+   "w": "retreats.",
+   "start": 25.111,
+   "end": 25.518
+  },
+  {
+   "w": "The",
+   "start": 25.483,
+   "end": 25.667
+  },
+  {
+   "w": "Major",
+   "start": 25.667,
+   "end": 25.925
+  },
+  {
+   "w": "says",
+   "start": 25.925,
+   "end": 26.146
+  },
+  {
+   "w": "these",
+   "start": 26.146,
+   "end": 26.403
+  },
+  {
+   "w": "birds",
+   "start": 26.403,
+   "end": 26.661
+  },
+  {
+   "w": "fight",
+   "start": 26.661,
+   "end": 26.918
+  },
+  {
+   "w": "like",
+   "start": 26.918,
+   "end": 27.139
+  },
+  {
+   "w": "tanks.",
+   "start": 27.139,
+   "end": 27.433
+  },
+  {
+   "w": "Newspapers",
+   "start": 27.573,
+   "end": 28.01
+  },
+  {
+   "w": "call",
+   "start": 28.01,
+   "end": 28.229
+  },
+  {
+   "w": "it",
+   "start": 28.229,
+   "end": 28.374
+  },
+  {
+   "w": "the",
+   "start": 28.374,
+   "end": 28.557
+  },
+  {
+   "w": "Great",
+   "start": 28.557,
+   "end": 28.812
+  },
+  {
+   "w": "Emu",
+   "start": 28.812,
+   "end": 28.994
+  },
+  {
+   "w": "War.",
+   "start": 28.994,
+   "end": 29.213
+  },
+  {
+   "w": "And",
+   "start": 29.273,
+   "end": 29.496
+  },
+  {
+   "w": "the",
+   "start": 29.496,
+   "end": 29.72
+  },
+  {
+   "w": "emus?",
+   "start": 29.72,
+   "end": 30.033
+  },
+  {
+   "w": "Still",
+   "start": 30.137,
+   "end": 30.408
+  },
+  {
+   "w": "winning.",
+   "start": 30.408,
+   "end": 30.797
+  },
+  {
+   "w": "All",
+   "start": 30.797,
+   "end": 30.923
+  },
+  {
+   "w": "because",
+   "start": 30.923,
+   "end": 31.149
+  },
+  {
+   "w": "Australia",
+   "start": 31.149,
+   "end": 31.427
+  }
+ ]
+}

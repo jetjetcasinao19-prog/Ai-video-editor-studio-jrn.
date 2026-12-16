@@ -102,7 +102,13 @@ export const REACTIONS = {
   spin: [.5, u => ({ flipX: Math.cos(u / .5 * TAU) })],
   pop: [.3, u => ({ squash: -.15 * Math.sin(Math.PI * u / .3) * (1 - u / .3) })],
   cheer: [1.2, u => ({ y: Math.abs(Math.sin(u * 8)) * .2, arm: 'cheer', expr: 'happy' })],
+  // crew pass 2: bigger cartoon moves
+  flip: [.7, u => { const k = clamp(u / .6); return { rot: -TAU * smooth(k), y: Math.sin(Math.PI * k) * .9, squash: u > .6 ? .12 * Math.sin(Math.PI * (u - .6) / .1) : 0 }; }],
+  dash: [.6, u => ({ rot: .22 * Math.sin(Math.PI * clamp(u / .6)), squash: -.06 * Math.sin(Math.PI * clamp(u / .6)) })],
+  stomp: [.5, u => ({ y: u < .2 ? Math.sin(Math.PI * u / .2) * .35 : 0, squash: u > .2 && u < .32 ? .18 * Math.sin(Math.PI * (u - .2) / .12) : 0, expr: 'furious' })],
+  bounce: [1.4, u => ({ y: Math.abs(Math.sin(u * 9)) * .28, squash: -.05 * Math.abs(Math.cos(u * 9)) })],
 };
+const IDLE_ARMS = ['hang', 'hips', 'present'], IDLE_ALT = ['hips', 'chin', 'shrug', 'present'];
 function reacting(list, t, ctx) {
   let out = {};
   for (const [w, kind] of list || []) {
@@ -151,7 +157,7 @@ export function outdoor(o = {}) {
   const scene = new THREE.Scene(), K = SKIES[o.sky || 'day'];
   scene.fog = new THREE.Fog(K.fog, o.fogNear ?? 45, o.fogFar ?? 260);
   const skyMesh = sky(scene, K.top, K.hor, V(...K.sun), K.sc);
-  const set = base(scene, o, K);
+  const set = base(scene, o, K); set.dust = o.dust ?? ['sand', 'dirt'].includes(o.ground);
   set.sun = lights(scene, K.hemi[0], K.hemi[1], K.dir[0], K.dir[1], [10, 14, 8], K.hemi[2], o.shadowArea || 16); set.skyMesh = skyMesh; set.hemi = scene.children.find(c => c.isHemisphereLight);
   if (!K.moon) set.ticks.push(clouds(scene, 12, o.sky === 'dusk' ? 0xffc0b0 : 0xffffff, 28, 70));
   if (K.moon || o.stars) { stars(scene); moon(scene, o.moon || [-40, 60, -170]); }
@@ -280,6 +286,11 @@ function base(scene, o, K) {
       p.mesh.position.set(a.x ?? p.home[0], a.y, a.z ?? p.home[2]);
       const speaks = a.talk ?? p.talk, spk = typeof speaks === 'string' ? speaks : null, talk = typeof speaks === 'number' ? speaks : speaks ? ctx.talk(t, spk) : 0;
       if (talk && a.arm === undefined && a.gestures !== false && ctx.gesture) a.arm = ctx.gesture(t, spk);
+      // more life (Dec 2026 crew pass): everyone pops on the story's hot words, settles in with a squash on every cut,
+      // and calm poses drift through small idle gestures instead of freezing (ctx.autoAct = false or a.still turns it off)
+      if (ctx.beat) { const bt = ctx.beat(t); if (bt) { p.mesh.position.y += bt * .07; a.squash = (a.squash || 0) - bt * .05; } }
+      if (ctx.cutT !== undefined) { const cu = t - ctx.cutT; if (cu >= 0 && cu < .28) a.squash = (a.squash || 0) + Math.sin(cu / .28 * Math.PI) * .06; }
+      if (ctx.autoAct !== false && !a.still && !talk && !a.hold && IDLE_ARMS.includes(a.arm ?? 'hang')) { const sd = p.seed || 0, slot = Math.floor((t + sd * 3.1) / 2.1); if (slot % 3 === 2) a.arm = IDLE_ALT[(slot + Math.round(sd * 10)) % IDLE_ALT.length]; }
       p.who = a.who || p.whoBase;   // a costume change (e.g. at the middle of a spin)
       // follow-through: a spring that trails the body's sideways speed (hair, coat tails, capes)
       _right.set(1, 0, 0).applyQuaternion(camera.quaternion);

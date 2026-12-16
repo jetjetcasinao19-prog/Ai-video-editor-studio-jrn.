@@ -1,0 +1,556 @@
+{
+ "engine": "Kokoro am_puck:1, 2-sentence passes",
+ "text": "The Eiffel Tower was supposed to be torn down! Paris, 1889. Gustave Eiffel builds the tallest tower on Earth for the World's Fair. But there's a catch. He only gets a twenty-year permit. After that, the city can scrap it! And artists hate it. They call it monstrous. Useless! So Eiffel gets clever. He turns his tower into a giant science lab. Weather tests! Wind tests! And then, radio! In 1898, a signal shoots from the top. Soon the French army is using it to talk to bases all around Paris. Now nobody can tear it down! In 1910, the permit gets seventy more years. And today, almost nobody remembers",
+ "words": [
+  {
+   "w": "The",
+   "start": 0.021,
+   "end": 0.254
+  },
+  {
+   "w": "Eiffel",
+   "start": 0.254,
+   "end": 0.627
+  },
+  {
+   "w": "Tower",
+   "start": 0.627,
+   "end": 0.952
+  },
+  {
+   "w": "was",
+   "start": 0.952,
+   "end": 1.185
+  },
+  {
+   "w": "supposed",
+   "start": 1.185,
+   "end": 1.65
+  },
+  {
+   "w": "to",
+   "start": 1.65,
+   "end": 1.836
+  },
+  {
+   "w": "be",
+   "start": 1.836,
+   "end": 2.022
+  },
+  {
+   "w": "torn",
+   "start": 2.372,
+   "end": 2.651
+  },
+  {
+   "w": "down!",
+   "start": 2.651,
+   "end": 2.978
+  },
+  {
+   "w": "Paris,",
+   "start": 2.978,
+   "end": 3.602
+  },
+  {
+   "w": "1889.",
+   "start": 3.602,
+   "end": 4.287
+  },
+  {
+   "w": "Gustave",
+   "start": 4.432,
+   "end": 4.773
+  },
+  {
+   "w": "Eiffel",
+   "start": 4.773,
+   "end": 5.077
+  },
+  {
+   "w": "builds",
+   "start": 5.077,
+   "end": 5.381
+  },
+  {
+   "w": "the",
+   "start": 5.381,
+   "end": 5.57
+  },
+  {
+   "w": "tallest",
+   "start": 5.57,
+   "end": 5.912
+  },
+  {
+   "w": "tower",
+   "start": 5.912,
+   "end": 6.177
+  },
+  {
+   "w": "on",
+   "start": 6.177,
+   "end": 6.329
+  },
+  {
+   "w": "Earth",
+   "start": 6.329,
+   "end": 6.595
+  },
+  {
+   "w": "for",
+   "start": 6.595,
+   "end": 6.784
+  },
+  {
+   "w": "the",
+   "start": 6.784,
+   "end": 6.973
+  },
+  {
+   "w": "World's",
+   "start": 6.973,
+   "end": 7.315
+  },
+  {
+   "w": "Fair.",
+   "start": 7.315,
+   "end": 7.581
+  },
+  {
+   "w": "But",
+   "start": 7.655,
+   "end": 7.821
+  },
+  {
+   "w": "there's",
+   "start": 7.821,
+   "end": 8.12
+  },
+  {
+   "w": "a",
+   "start": 8.12,
+   "end": 8.219
+  },
+  {
+   "w": "catch.",
+   "start": 8.219,
+   "end": 8.485
+  },
+  {
+   "w": "He",
+   "start": 8.64,
+   "end": 8.78
+  },
+  {
+   "w": "only",
+   "start": 8.78,
+   "end": 8.988
+  },
+  {
+   "w": "gets",
+   "start": 8.988,
+   "end": 9.197
+  },
+  {
+   "w": "a",
+   "start": 9.197,
+   "end": 9.301
+  },
+  {
+   "w": "twenty-year",
+   "start": 9.301,
+   "end": 9.753
+  },
+  {
+   "w": "permit.",
+   "start": 9.753,
+   "end": 10.066
+  },
+  {
+   "w": "After",
+   "start": 10.247,
+   "end": 10.491
+  },
+  {
+   "w": "that,",
+   "start": 10.491,
+   "end": 10.736
+  },
+  {
+   "w": "the",
+   "start": 10.736,
+   "end": 10.911
+  },
+  {
+   "w": "city",
+   "start": 10.911,
+   "end": 11.12
+  },
+  {
+   "w": "can",
+   "start": 11.12,
+   "end": 11.296
+  },
+  {
+   "w": "scrap",
+   "start": 11.296,
+   "end": 11.54
+  },
+  {
+   "w": "it!",
+   "start": 11.54,
+   "end": 11.715
+  },
+  {
+   "w": "And",
+   "start": 11.857,
+   "end": 12.004
+  },
+  {
+   "w": "artists",
+   "start": 12.004,
+   "end": 12.268
+  },
+  {
+   "w": "hate",
+   "start": 12.268,
+   "end": 12.445
+  },
+  {
+   "w": "it.",
+   "start": 12.445,
+   "end": 12.591
+  },
+  {
+   "w": "They",
+   "start": 12.613,
+   "end": 12.811
+  },
+  {
+   "w": "call",
+   "start": 12.811,
+   "end": 13.01
+  },
+  {
+   "w": "it",
+   "start": 13.01,
+   "end": 13.141
+  },
+  {
+   "w": "monstrous.",
+   "start": 13.141,
+   "end": 13.538
+  },
+  {
+   "w": "Useless!",
+   "start": 13.701,
+   "end": 14.052
+  },
+  {
+   "w": "So",
+   "start": 14.052,
+   "end": 14.189
+  },
+  {
+   "w": "Eiffel",
+   "start": 14.189,
+   "end": 14.464
+  },
+  {
+   "w": "gets",
+   "start": 14.464,
+   "end": 14.669
+  },
+  {
+   "w": "clever.",
+   "start": 14.669,
+   "end": 14.978
+  },
+  {
+   "w": "He",
+   "start": 15.124,
+   "end": 15.282
+  },
+  {
+   "w": "turns",
+   "start": 15.282,
+   "end": 15.556
+  },
+  {
+   "w": "his",
+   "start": 15.556,
+   "end": 15.752
+  },
+  {
+   "w": "tower",
+   "start": 15.752,
+   "end": 16.027
+  },
+  {
+   "w": "into",
+   "start": 16.027,
+   "end": 16.262
+  },
+  {
+   "w": "a",
+   "start": 16.262,
+   "end": 16.38
+  },
+  {
+   "w": "giant",
+   "start": 16.38,
+   "end": 16.654
+  },
+  {
+   "w": "science",
+   "start": 16.654,
+   "end": 17.006
+  },
+  {
+   "w": "lab.",
+   "start": 17.006,
+   "end": 17.241
+  },
+  {
+   "w": "Weather",
+   "start": 17.284,
+   "end": 17.628
+  },
+  {
+   "w": "tests!",
+   "start": 17.628,
+   "end": 17.933
+  },
+  {
+   "w": "Wind",
+   "start": 18.082,
+   "end": 18.301
+  },
+  {
+   "w": "tests!",
+   "start": 18.301,
+   "end": 18.593
+  },
+  {
+   "w": "And",
+   "start": 18.593,
+   "end": 18.757
+  },
+  {
+   "w": "then,",
+   "start": 18.757,
+   "end": 18.988
+  },
+  {
+   "w": "radio!",
+   "start": 18.988,
+   "end": 19.252
+  },
+  {
+   "w": "In",
+   "start": 19.403,
+   "end": 19.67
+  },
+  {
+   "w": "1898,",
+   "start": 19.67,
+   "end": 20.137
+  },
+  {
+   "w": "a",
+   "start": 20.137,
+   "end": 20.337
+  },
+  {
+   "w": "signal",
+   "start": 20.337,
+   "end": 20.872
+  },
+  {
+   "w": "shoots",
+   "start": 21.148,
+   "end": 21.682
+  },
+  {
+   "w": "from",
+   "start": 21.682,
+   "end": 22.082
+  },
+  {
+   "w": "the",
+   "start": 22.082,
+   "end": 22.416
+  },
+  {
+   "w": "top.",
+   "start": 22.416,
+   "end": 22.721
+  },
+  {
+   "w": "Soon",
+   "start": 22.786,
+   "end": 23.016
+  },
+  {
+   "w": "the",
+   "start": 23.016,
+   "end": 23.209
+  },
+  {
+   "w": "French",
+   "start": 23.209,
+   "end": 23.516
+  },
+  {
+   "w": "army",
+   "start": 23.516,
+   "end": 23.746
+  },
+  {
+   "w": "is",
+   "start": 23.746,
+   "end": 23.899
+  },
+  {
+   "w": "using",
+   "start": 23.899,
+   "end": 24.168
+  },
+  {
+   "w": "it",
+   "start": 24.168,
+   "end": 24.322
+  },
+  {
+   "w": "to",
+   "start": 24.322,
+   "end": 24.476
+  },
+  {
+   "w": "talk",
+   "start": 24.605,
+   "end": 24.835
+  },
+  {
+   "w": "to",
+   "start": 24.835,
+   "end": 24.989
+  },
+  {
+   "w": "bases",
+   "start": 24.989,
+   "end": 25.257
+  },
+  {
+   "w": "all",
+   "start": 25.257,
+   "end": 25.45
+  },
+  {
+   "w": "around",
+   "start": 25.45,
+   "end": 25.757
+  },
+  {
+   "w": "Paris.",
+   "start": 25.757,
+   "end": 26.064
+  },
+  {
+   "w": "Now",
+   "start": 26.199,
+   "end": 26.402
+  },
+  {
+   "w": "nobody",
+   "start": 26.402,
+   "end": 26.728
+  },
+  {
+   "w": "can",
+   "start": 26.728,
+   "end": 26.932
+  },
+  {
+   "w": "tear",
+   "start": 26.932,
+   "end": 27.177
+  },
+  {
+   "w": "it",
+   "start": 27.177,
+   "end": 27.339
+  },
+  {
+   "w": "down!",
+   "start": 27.339,
+   "end": 27.624
+  },
+  {
+   "w": "In",
+   "start": 27.731,
+   "end": 27.938
+  },
+  {
+   "w": "1910,",
+   "start": 27.938,
+   "end": 28.302
+  },
+  {
+   "w": "the",
+   "start": 28.302,
+   "end": 28.563
+  },
+  {
+   "w": "permit",
+   "start": 28.563,
+   "end": 28.978
+  },
+  {
+   "w": "gets",
+   "start": 28.978,
+   "end": 29.29
+  },
+  {
+   "w": "seventy",
+   "start": 29.29,
+   "end": 29.759
+  },
+  {
+   "w": "more",
+   "start": 29.759,
+   "end": 30.07
+  },
+  {
+   "w": "years.",
+   "start": 30.07,
+   "end": 30.486
+  },
+  {
+   "w": "And",
+   "start": 30.639,
+   "end": 30.83
+  },
+  {
+   "w": "today,",
+   "start": 30.83,
+   "end": 31.134
+  },
+  {
+   "w": "almost",
+   "start": 31.134,
+   "end": 31.438
+  },
+  {
+   "w": "nobody",
+   "start": 31.438,
+   "end": 31.743
+  },
+  {
+   "w": "remembers",
+   "start": 31.743,
+   "end": 32.161
+  }
+ ]
+}

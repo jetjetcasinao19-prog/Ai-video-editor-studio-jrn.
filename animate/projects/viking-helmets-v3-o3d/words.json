@@ -1,0 +1,506 @@
+{
+ "engine": "Kokoro am_puck:1, 2-sentence passes",
+ "text": "Vikings never wore horned helmets! Seriously. Archaeologists have found just one nearly complete Viking helmet. It's a plain iron cap. No horns! And think about it. Horns in a sword fight? Easy to grab! Easy to knock off! So where did the horns come from? An opera! Germany, 1876. Richard Wagner puts on a giant Norse opera called The Ring. His costume designer, Carl Emil Doepler, goes big. He adds horns. And wings! The crowd loves it. Soon painters, books and ads copy the look. Twenty years later, horns mean Vikings. Even football fans wear them today! But remember, real",
+ "words": [
+  {
+   "w": "Vikings",
+   "start": 0.044,
+   "end": 0.342
+  },
+  {
+   "w": "never",
+   "start": 0.342,
+   "end": 0.573
+  },
+  {
+   "w": "wore",
+   "start": 0.573,
+   "end": 0.772
+  },
+  {
+   "w": "horned",
+   "start": 0.772,
+   "end": 1.036
+  },
+  {
+   "w": "helmets!",
+   "start": 1.036,
+   "end": 1.367
+  },
+  {
+   "w": "Seriously.",
+   "start": 1.389,
+   "end": 2.089
+  },
+  {
+   "w": "Archaeologists",
+   "start": 2.246,
+   "end": 2.968
+  },
+  {
+   "w": "have",
+   "start": 2.968,
+   "end": 3.239
+  },
+  {
+   "w": "found",
+   "start": 3.239,
+   "end": 3.556
+  },
+  {
+   "w": "just",
+   "start": 3.556,
+   "end": 3.827
+  },
+  {
+   "w": "one",
+   "start": 3.827,
+   "end": 4.052
+  },
+  {
+   "w": "nearly",
+   "start": 4.052,
+   "end": 4.414
+  },
+  {
+   "w": "complete",
+   "start": 4.414,
+   "end": 4.866
+  },
+  {
+   "w": "Viking",
+   "start": 4.866,
+   "end": 5.228
+  },
+  {
+   "w": "helmet.",
+   "start": 5.228,
+   "end": 5.634
+  },
+  {
+   "w": "It's",
+   "start": 5.79,
+   "end": 6.054
+  },
+  {
+   "w": "a",
+   "start": 6.054,
+   "end": 6.186
+  },
+  {
+   "w": "plain",
+   "start": 6.186,
+   "end": 6.494
+  },
+  {
+   "w": "iron",
+   "start": 6.494,
+   "end": 6.759
+  },
+  {
+   "w": "cap.",
+   "start": 6.759,
+   "end": 7.023
+  },
+  {
+   "w": "No",
+   "start": 7.139,
+   "end": 7.358
+  },
+  {
+   "w": "horns!",
+   "start": 7.358,
+   "end": 7.794
+  },
+  {
+   "w": "And",
+   "start": 7.806,
+   "end": 7.908
+  },
+  {
+   "w": "think",
+   "start": 7.908,
+   "end": 8.05
+  },
+  {
+   "w": "about",
+   "start": 8.05,
+   "end": 8.193
+  },
+  {
+   "w": "it.",
+   "start": 8.193,
+   "end": 8.294
+  },
+  {
+   "w": "Horns",
+   "start": 8.452,
+   "end": 8.659
+  },
+  {
+   "w": "in",
+   "start": 8.659,
+   "end": 8.777
+  },
+  {
+   "w": "a",
+   "start": 8.777,
+   "end": 8.864
+  },
+  {
+   "w": "sword",
+   "start": 8.864,
+   "end": 9.071
+  },
+  {
+   "w": "fight?",
+   "start": 9.071,
+   "end": 9.308
+  },
+  {
+   "w": "Easy",
+   "start": 9.441,
+   "end": 9.723
+  },
+  {
+   "w": "to",
+   "start": 9.723,
+   "end": 9.911
+  },
+  {
+   "w": "grab!",
+   "start": 9.911,
+   "end": 10.241
+  },
+  {
+   "w": "Easy",
+   "start": 10.354,
+   "end": 10.467
+  },
+  {
+   "w": "to",
+   "start": 10.467,
+   "end": 10.542
+  },
+  {
+   "w": "knock",
+   "start": 10.542,
+   "end": 10.674
+  },
+  {
+   "w": "off!",
+   "start": 10.674,
+   "end": 10.788
+  },
+  {
+   "w": "So",
+   "start": 10.832,
+   "end": 10.993
+  },
+  {
+   "w": "where",
+   "start": 10.993,
+   "end": 11.276
+  },
+  {
+   "w": "did",
+   "start": 11.276,
+   "end": 11.478
+  },
+  {
+   "w": "the",
+   "start": 11.478,
+   "end": 11.68
+  },
+  {
+   "w": "horns",
+   "start": 11.68,
+   "end": 11.962
+  },
+  {
+   "w": "come",
+   "start": 11.962,
+   "end": 12.204
+  },
+  {
+   "w": "from?",
+   "start": 12.204,
+   "end": 12.488
+  },
+  {
+   "w": "An",
+   "start": 12.628,
+   "end": 13.023
+  },
+  {
+   "w": "opera!",
+   "start": 13.023,
+   "end": 13.817
+  },
+  {
+   "w": "Germany,",
+   "start": 13.828,
+   "end": 14.677
+  },
+  {
+   "w": "1876.",
+   "start": 14.677,
+   "end": 15.272
+  },
+  {
+   "w": "Richard",
+   "start": 15.443,
+   "end": 15.796
+  },
+  {
+   "w": "Wagner",
+   "start": 15.796,
+   "end": 16.108
+  },
+  {
+   "w": "puts",
+   "start": 16.108,
+   "end": 16.343
+  },
+  {
+   "w": "on",
+   "start": 16.343,
+   "end": 16.499
+  },
+  {
+   "w": "a",
+   "start": 16.499,
+   "end": 16.617
+  },
+  {
+   "w": "giant",
+   "start": 16.617,
+   "end": 16.89
+  },
+  {
+   "w": "Norse",
+   "start": 16.89,
+   "end": 17.164
+  },
+  {
+   "w": "opera",
+   "start": 17.164,
+   "end": 17.438
+  },
+  {
+   "w": "called",
+   "start": 17.438,
+   "end": 17.751
+  },
+  {
+   "w": "The",
+   "start": 17.751,
+   "end": 17.947
+  },
+  {
+   "w": "Ring.",
+   "start": 17.947,
+   "end": 18.221
+  },
+  {
+   "w": "His",
+   "start": 18.443,
+   "end": 18.669
+  },
+  {
+   "w": "costume",
+   "start": 18.669,
+   "end": 19.076
+  },
+  {
+   "w": "designer,",
+   "start": 19.076,
+   "end": 19.573
+  },
+  {
+   "w": "Carl",
+   "start": 19.573,
+   "end": 19.844
+  },
+  {
+   "w": "Emil",
+   "start": 19.844,
+   "end": 20.116
+  },
+  {
+   "w": "Doepler,",
+   "start": 20.116,
+   "end": 20.568
+  },
+  {
+   "w": "goes",
+   "start": 20.568,
+   "end": 20.839
+  },
+  {
+   "w": "big.",
+   "start": 20.839,
+   "end": 21.11
+  },
+  {
+   "w": "He",
+   "start": 21.346,
+   "end": 21.538
+  },
+  {
+   "w": "adds",
+   "start": 21.538,
+   "end": 21.827
+  },
+  {
+   "w": "horns.",
+   "start": 21.827,
+   "end": 22.212
+  },
+  {
+   "w": "And",
+   "start": 22.212,
+   "end": 22.323
+  },
+  {
+   "w": "wings!",
+   "start": 22.323,
+   "end": 22.478
+  },
+  {
+   "w": "The",
+   "start": 22.579,
+   "end": 22.88
+  },
+  {
+   "w": "crowd",
+   "start": 22.88,
+   "end": 23.301
+  },
+  {
+   "w": "loves",
+   "start": 23.301,
+   "end": 23.723
+  },
+  {
+   "w": "it.",
+   "start": 23.723,
+   "end": 24.023
+  },
+  {
+   "w": "Soon",
+   "start": 24.09,
+   "end": 24.23
+  },
+  {
+   "w": "painters,",
+   "start": 24.23,
+   "end": 24.487
+  },
+  {
+   "w": "books",
+   "start": 24.487,
+   "end": 24.649
+  },
+  {
+   "w": "and",
+   "start": 24.649,
+   "end": 24.766
+  },
+  {
+   "w": "ads",
+   "start": 24.766,
+   "end": 24.882
+  },
+  {
+   "w": "copy",
+   "start": 24.882,
+   "end": 25.022
+  },
+  {
+   "w": "the",
+   "start": 25.022,
+   "end": 25.139
+  },
+  {
+   "w": "look.",
+   "start": 25.412,
+   "end": 25.467
+  },
+  {
+   "w": "Twenty",
+   "start": 25.579,
+   "end": 25.918
+  },
+  {
+   "w": "years",
+   "start": 25.918,
+   "end": 26.213
+  },
+  {
+   "w": "later,",
+   "start": 26.213,
+   "end": 26.551
+  },
+  {
+   "w": "horns",
+   "start": 26.551,
+   "end": 26.848
+  },
+  {
+   "w": "mean",
+   "start": 26.848,
+   "end": 27.101
+  },
+  {
+   "w": "Vikings.",
+   "start": 27.101,
+   "end": 27.523
+  },
+  {
+   "w": "Even",
+   "start": 27.646,
+   "end": 27.889
+  },
+  {
+   "w": "football",
+   "start": 27.889,
+   "end": 28.293
+  },
+  {
+   "w": "fans",
+   "start": 28.293,
+   "end": 28.537
+  },
+  {
+   "w": "wear",
+   "start": 28.537,
+   "end": 28.779
+  },
+  {
+   "w": "them",
+   "start": 28.779,
+   "end": 29.022
+  },
+  {
+   "w": "today!",
+   "start": 29.022,
+   "end": 29.346
+  },
+  {
+   "w": "But",
+   "start": 29.532,
+   "end": 29.701
+  },
+  {
+   "w": "remember,",
+   "start": 29.701,
+   "end": 30.073
+  },
+  {
+   "w": "real",
+   "start": 30.073,
+   "end": 30.277
+  }
+ ]
+}
