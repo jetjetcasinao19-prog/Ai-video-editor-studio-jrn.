@@ -1,0 +1,551 @@
+{
+ "engine": "Kokoro michael+puck, 2-sentence passes",
+ "text": "Rugby's origin story might actually be fake. You see, the legend says that in 1823, a schoolboy named William Webb Ellis was playing football at Rugby School in England. He caught the ball, and instead of kicking it, he ran with it. Against the rules. A new sport was born. But here's the problem. That story first appeared in 1876, four years after Webb Ellis died. It came from one old student, Matthew Bloxam, who wasn't there. He heard it from someone he never named. Did that stop anyone? No. The school put up a plaque. And the Rugby World Cup trophy is named after him. Which is why",
+ "words": [
+  {
+   "w": "Rugby's",
+   "start": 0.027,
+   "end": 0.408
+  },
+  {
+   "w": "origin",
+   "start": 0.408,
+   "end": 0.746
+  },
+  {
+   "w": "story",
+   "start": 0.746,
+   "end": 1.043
+  },
+  {
+   "w": "might",
+   "start": 1.043,
+   "end": 1.339
+  },
+  {
+   "w": "actually",
+   "start": 1.555,
+   "end": 1.977
+  },
+  {
+   "w": "be",
+   "start": 1.977,
+   "end": 2.147
+  },
+  {
+   "w": "fake.",
+   "start": 2.147,
+   "end": 2.443
+  },
+  {
+   "w": "You",
+   "start": 2.609,
+   "end": 2.842
+  },
+  {
+   "w": "see,",
+   "start": 3.1,
+   "end": 3.38
+  },
+  {
+   "w": "the",
+   "start": 3.38,
+   "end": 3.613
+  },
+  {
+   "w": "legend",
+   "start": 3.613,
+   "end": 3.986
+  },
+  {
+   "w": "says",
+   "start": 3.986,
+   "end": 4.265
+  },
+  {
+   "w": "that",
+   "start": 4.265,
+   "end": 4.545
+  },
+  {
+   "w": "in",
+   "start": 4.545,
+   "end": 4.732
+  },
+  {
+   "w": "1823,",
+   "start": 4.732,
+   "end": 5.058
+  },
+  {
+   "w": "a",
+   "start": 5.058,
+   "end": 5.198
+  },
+  {
+   "w": "schoolboy",
+   "start": 5.198,
+   "end": 5.711
+  },
+  {
+   "w": "named",
+   "start": 6.018,
+   "end": 6.345
+  },
+  {
+   "w": "William",
+   "start": 6.345,
+   "end": 6.765
+  },
+  {
+   "w": "Webb",
+   "start": 6.765,
+   "end": 7.044
+  },
+  {
+   "w": "Ellis",
+   "start": 7.044,
+   "end": 7.37
+  },
+  {
+   "w": "was",
+   "start": 7.37,
+   "end": 7.604
+  },
+  {
+   "w": "playing",
+   "start": 7.604,
+   "end": 8.024
+  },
+  {
+   "w": "football",
+   "start": 8.536,
+   "end": 9.003
+  },
+  {
+   "w": "at",
+   "start": 9.003,
+   "end": 9.189
+  },
+  {
+   "w": "Rugby",
+   "start": 9.189,
+   "end": 9.515
+  },
+  {
+   "w": "School",
+   "start": 9.515,
+   "end": 9.888
+  },
+  {
+   "w": "in",
+   "start": 9.888,
+   "end": 10.075
+  },
+  {
+   "w": "England.",
+   "start": 10.075,
+   "end": 10.136
+  },
+  {
+   "w": "He",
+   "start": 10.195,
+   "end": 10.305
+  },
+  {
+   "w": "caught",
+   "start": 10.305,
+   "end": 10.525
+  },
+  {
+   "w": "the",
+   "start": 10.525,
+   "end": 10.662
+  },
+  {
+   "w": "ball,",
+   "start": 10.662,
+   "end": 10.853
+  },
+  {
+   "w": "and",
+   "start": 10.853,
+   "end": 10.99
+  },
+  {
+   "w": "instead",
+   "start": 10.99,
+   "end": 11.236
+  },
+  {
+   "w": "of",
+   "start": 11.236,
+   "end": 11.346
+  },
+  {
+   "w": "kicking",
+   "start": 11.346,
+   "end": 11.593
+  },
+  {
+   "w": "it,",
+   "start": 11.768,
+   "end": 11.905
+  },
+  {
+   "w": "he",
+   "start": 11.905,
+   "end": 12.015
+  },
+  {
+   "w": "ran",
+   "start": 12.015,
+   "end": 12.152
+  },
+  {
+   "w": "with",
+   "start": 12.152,
+   "end": 12.316
+  },
+  {
+   "w": "it.",
+   "start": 12.316,
+   "end": 12.454
+  },
+  {
+   "w": "Against",
+   "start": 12.586,
+   "end": 12.933
+  },
+  {
+   "w": "the",
+   "start": 12.933,
+   "end": 13.125
+  },
+  {
+   "w": "rules.",
+   "start": 13.125,
+   "end": 13.432
+  },
+  {
+   "w": "A",
+   "start": 13.559,
+   "end": 13.661
+  },
+  {
+   "w": "new",
+   "start": 13.661,
+   "end": 13.831
+  },
+  {
+   "w": "sport",
+   "start": 13.831,
+   "end": 14.069
+  },
+  {
+   "w": "was",
+   "start": 14.069,
+   "end": 14.239
+  },
+  {
+   "w": "born.",
+   "start": 14.239,
+   "end": 14.477
+  },
+  {
+   "w": "But",
+   "start": 14.595,
+   "end": 14.759
+  },
+  {
+   "w": "here's",
+   "start": 14.759,
+   "end": 15.022
+  },
+  {
+   "w": "the",
+   "start": 15.022,
+   "end": 15.185
+  },
+  {
+   "w": "problem.",
+   "start": 15.185,
+   "end": 15.514
+  },
+  {
+   "w": "That",
+   "start": 15.625,
+   "end": 15.973
+  },
+  {
+   "w": "story",
+   "start": 15.973,
+   "end": 16.38
+  },
+  {
+   "w": "first",
+   "start": 16.38,
+   "end": 16.787
+  },
+  {
+   "w": "appeared",
+   "start": 16.787,
+   "end": 17.368
+  },
+  {
+   "w": "in",
+   "start": 17.368,
+   "end": 17.601
+  },
+  {
+   "w": "1876,",
+   "start": 17.601,
+   "end": 18.008
+  },
+  {
+   "w": "four",
+   "start": 18.008,
+   "end": 18.356
+  },
+  {
+   "w": "years",
+   "start": 18.861,
+   "end": 19.267
+  },
+  {
+   "w": "after",
+   "start": 19.267,
+   "end": 19.675
+  },
+  {
+   "w": "Webb",
+   "start": 19.675,
+   "end": 20.024
+  },
+  {
+   "w": "Ellis",
+   "start": 20.024,
+   "end": 20.43
+  },
+  {
+   "w": "died.",
+   "start": 20.43,
+   "end": 20.591
+  },
+  {
+   "w": "It",
+   "start": 20.643,
+   "end": 20.798
+  },
+  {
+   "w": "came",
+   "start": 20.798,
+   "end": 21.032
+  },
+  {
+   "w": "from",
+   "start": 21.032,
+   "end": 21.265
+  },
+  {
+   "w": "one",
+   "start": 21.265,
+   "end": 21.459
+  },
+  {
+   "w": "old",
+   "start": 21.459,
+   "end": 21.654
+  },
+  {
+   "w": "student,",
+   "start": 22.015,
+   "end": 22.405
+  },
+  {
+   "w": "Matthew",
+   "start": 22.405,
+   "end": 22.755
+  },
+  {
+   "w": "Bloxam,",
+   "start": 22.755,
+   "end": 23.105
+  },
+  {
+   "w": "who",
+   "start": 23.105,
+   "end": 23.299
+  },
+  {
+   "w": "wasn't",
+   "start": 23.299,
+   "end": 23.61
+  },
+  {
+   "w": "there.",
+   "start": 23.61,
+   "end": 23.718
+  },
+  {
+   "w": "He",
+   "start": 23.779,
+   "end": 23.907
+  },
+  {
+   "w": "heard",
+   "start": 23.907,
+   "end": 24.13
+  },
+  {
+   "w": "it",
+   "start": 24.13,
+   "end": 24.258
+  },
+  {
+   "w": "from",
+   "start": 24.258,
+   "end": 24.449
+  },
+  {
+   "w": "someone",
+   "start": 24.449,
+   "end": 24.736
+  },
+  {
+   "w": "he",
+   "start": 24.736,
+   "end": 24.865
+  },
+  {
+   "w": "never",
+   "start": 24.865,
+   "end": 25.088
+  },
+  {
+   "w": "named.",
+   "start": 25.088,
+   "end": 25.343
+  },
+  {
+   "w": "Did",
+   "start": 25.479,
+   "end": 25.685
+  },
+  {
+   "w": "that",
+   "start": 25.685,
+   "end": 25.934
+  },
+  {
+   "w": "stop",
+   "start": 25.934,
+   "end": 26.181
+  },
+  {
+   "w": "anyone?",
+   "start": 26.181,
+   "end": 26.552
+  },
+  {
+   "w": "No.",
+   "start": 26.681,
+   "end": 26.772
+  },
+  {
+   "w": "The",
+   "start": 26.772,
+   "end": 26.923
+  },
+  {
+   "w": "school",
+   "start": 26.923,
+   "end": 27.165
+  },
+  {
+   "w": "put",
+   "start": 27.165,
+   "end": 27.315
+  },
+  {
+   "w": "up",
+   "start": 27.315,
+   "end": 27.436
+  },
+  {
+   "w": "a",
+   "start": 27.436,
+   "end": 27.527
+  },
+  {
+   "w": "plaque.",
+   "start": 27.527,
+   "end": 27.799
+  },
+  {
+   "w": "And",
+   "start": 28.005,
+   "end": 28.175
+  },
+  {
+   "w": "the",
+   "start": 28.175,
+   "end": 28.344
+  },
+  {
+   "w": "Rugby",
+   "start": 28.344,
+   "end": 28.582
+  },
+  {
+   "w": "World",
+   "start": 28.582,
+   "end": 28.82
+  },
+  {
+   "w": "Cup",
+   "start": 28.905,
+   "end": 29.075
+  },
+  {
+   "w": "trophy",
+   "start": 29.075,
+   "end": 29.346
+  },
+  {
+   "w": "is",
+   "start": 29.346,
+   "end": 29.482
+  },
+  {
+   "w": "named",
+   "start": 29.482,
+   "end": 29.72
+  },
+  {
+   "w": "after",
+   "start": 29.72,
+   "end": 29.957
+  },
+  {
+   "w": "him.",
+   "start": 29.957,
+   "end": 30.162
+  },
+  {
+   "w": "Which",
+   "start": 30.323,
+   "end": 30.605
+  },
+  {
+   "w": "is",
+   "start": 30.605,
+   "end": 30.766
+  },
+  {
+   "w": "why",
+   "start": 30.766,
+   "end": 30.968
+  }
+ ]
+}

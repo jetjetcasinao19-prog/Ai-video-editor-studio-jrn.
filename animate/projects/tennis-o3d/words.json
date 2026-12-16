@@ -1,0 +1,581 @@
+{
+ "engine": "Kokoro michael+puck, 2-sentence passes",
+ "text": "Tennis was first played with bare hands. You see, around the 1100s, French monks hit a ball over a rope in their courtyards. Or against the monastery walls. With their palms. They called it jeu de paume, the game of the palm. Ouch. Gloves came next, then paddles. Rackets only showed up in the 1500s. Kings fell in love with it and built their own courts. And the name tennis? Many believe it comes from the French word tenez, meaning take this, shouted by the server. The scoring is even weirder. 15, 30, 40. One theory says points were kept on a clock face. Nobody knows for sure. So every racket you swing started with",
+ "words": [
+  {
+   "w": "Tennis",
+   "start": 0.018,
+   "end": 0.311
+  },
+  {
+   "w": "was",
+   "start": 0.311,
+   "end": 0.494
+  },
+  {
+   "w": "first",
+   "start": 0.8,
+   "end": 1.055
+  },
+  {
+   "w": "played",
+   "start": 1.282,
+   "end": 1.575
+  },
+  {
+   "w": "with",
+   "start": 1.575,
+   "end": 1.794
+  },
+  {
+   "w": "bare",
+   "start": 1.794,
+   "end": 2.013
+  },
+  {
+   "w": "hands.",
+   "start": 2.013,
+   "end": 2.069
+  },
+  {
+   "w": "You",
+   "start": 2.091,
+   "end": 2.326
+  },
+  {
+   "w": "see,",
+   "start": 2.326,
+   "end": 2.61
+  },
+  {
+   "w": "around",
+   "start": 2.61,
+   "end": 2.987
+  },
+  {
+   "w": "the",
+   "start": 2.987,
+   "end": 3.224
+  },
+  {
+   "w": "1100s,",
+   "start": 3.224,
+   "end": 3.601
+  },
+  {
+   "w": "French",
+   "start": 3.601,
+   "end": 3.978
+  },
+  {
+   "w": "monks",
+   "start": 4.391,
+   "end": 4.721
+  },
+  {
+   "w": "hit",
+   "start": 4.721,
+   "end": 4.957
+  },
+  {
+   "w": "a",
+   "start": 4.957,
+   "end": 5.099
+  },
+  {
+   "w": "ball",
+   "start": 5.099,
+   "end": 5.382
+  },
+  {
+   "w": "over",
+   "start": 5.382,
+   "end": 5.665
+  },
+  {
+   "w": "a",
+   "start": 5.665,
+   "end": 5.806
+  },
+  {
+   "w": "rope",
+   "start": 5.806,
+   "end": 6.089
+  },
+  {
+   "w": "in",
+   "start": 6.089,
+   "end": 6.278
+  },
+  {
+   "w": "their",
+   "start": 6.278,
+   "end": 6.608
+  },
+  {
+   "w": "courtyards.",
+   "start": 6.964,
+   "end": 7.159
+  },
+  {
+   "w": "Or",
+   "start": 7.166,
+   "end": 7.313
+  },
+  {
+   "w": "against",
+   "start": 7.313,
+   "end": 7.643
+  },
+  {
+   "w": "the",
+   "start": 7.643,
+   "end": 7.825
+  },
+  {
+   "w": "monastery",
+   "start": 7.825,
+   "end": 8.228
+  },
+  {
+   "w": "walls.",
+   "start": 8.228,
+   "end": 8.521
+  },
+  {
+   "w": "With",
+   "start": 8.657,
+   "end": 8.863
+  },
+  {
+   "w": "their",
+   "start": 8.863,
+   "end": 9.102
+  },
+  {
+   "w": "palms.",
+   "start": 9.102,
+   "end": 9.375
+  },
+  {
+   "w": "They",
+   "start": 9.513,
+   "end": 9.683
+  },
+  {
+   "w": "called",
+   "start": 9.683,
+   "end": 9.909
+  },
+  {
+   "w": "it",
+   "start": 9.909,
+   "end": 10.022
+  },
+  {
+   "w": "jeu",
+   "start": 10.022,
+   "end": 10.164
+  },
+  {
+   "w": "de",
+   "start": 10.164,
+   "end": 10.276
+  },
+  {
+   "w": "paume,",
+   "start": 10.276,
+   "end": 10.504
+  },
+  {
+   "w": "the",
+   "start": 10.504,
+   "end": 10.645
+  },
+  {
+   "w": "game",
+   "start": 10.645,
+   "end": 10.815
+  },
+  {
+   "w": "of",
+   "start": 10.815,
+   "end": 10.927
+  },
+  {
+   "w": "the",
+   "start": 10.927,
+   "end": 11.069
+  },
+  {
+   "w": "palm.",
+   "start": 11.069,
+   "end": 11.267
+  },
+  {
+   "w": "Ouch.",
+   "start": 11.385,
+   "end": 11.776
+  },
+  {
+   "w": "Gloves",
+   "start": 11.901,
+   "end": 12.241
+  },
+  {
+   "w": "came",
+   "start": 12.241,
+   "end": 12.496
+  },
+  {
+   "w": "next,",
+   "start": 12.496,
+   "end": 12.794
+  },
+  {
+   "w": "then",
+   "start": 12.794,
+   "end": 13.049
+  },
+  {
+   "w": "paddles.",
+   "start": 13.049,
+   "end": 13.474
+  },
+  {
+   "w": "Rackets",
+   "start": 13.61,
+   "end": 14.14
+  },
+  {
+   "w": "only",
+   "start": 14.14,
+   "end": 14.494
+  },
+  {
+   "w": "showed",
+   "start": 14.494,
+   "end": 14.965
+  },
+  {
+   "w": "up",
+   "start": 14.965,
+   "end": 15.2
+  },
+  {
+   "w": "in",
+   "start": 15.2,
+   "end": 15.435
+  },
+  {
+   "w": "the",
+   "start": 15.435,
+   "end": 15.73
+  },
+  {
+   "w": "1500s.",
+   "start": 16.174,
+   "end": 16.445
+  },
+  {
+   "w": "Kings",
+   "start": 16.415,
+   "end": 16.624
+  },
+  {
+   "w": "fell",
+   "start": 16.624,
+   "end": 16.803
+  },
+  {
+   "w": "in",
+   "start": 16.803,
+   "end": 16.922
+  },
+  {
+   "w": "love",
+   "start": 16.922,
+   "end": 17.1
+  },
+  {
+   "w": "with",
+   "start": 17.1,
+   "end": 17.278
+  },
+  {
+   "w": "it",
+   "start": 17.278,
+   "end": 17.397
+  },
+  {
+   "w": "and",
+   "start": 17.397,
+   "end": 17.546
+  },
+  {
+   "w": "built",
+   "start": 17.761,
+   "end": 17.969
+  },
+  {
+   "w": "their",
+   "start": 17.969,
+   "end": 18.178
+  },
+  {
+   "w": "own",
+   "start": 18.178,
+   "end": 18.326
+  },
+  {
+   "w": "courts.",
+   "start": 18.461,
+   "end": 18.627
+  },
+  {
+   "w": "And",
+   "start": 18.688,
+   "end": 18.861
+  },
+  {
+   "w": "the",
+   "start": 18.861,
+   "end": 19.034
+  },
+  {
+   "w": "name",
+   "start": 19.034,
+   "end": 19.241
+  },
+  {
+   "w": "tennis?",
+   "start": 19.241,
+   "end": 19.552
+  },
+  {
+   "w": "Many",
+   "start": 19.665,
+   "end": 19.893
+  },
+  {
+   "w": "believe",
+   "start": 19.893,
+   "end": 20.235
+  },
+  {
+   "w": "it",
+   "start": 20.235,
+   "end": 20.386
+  },
+  {
+   "w": "comes",
+   "start": 20.386,
+   "end": 20.652
+  },
+  {
+   "w": "from",
+   "start": 20.652,
+   "end": 20.88
+  },
+  {
+   "w": "the",
+   "start": 20.88,
+   "end": 21.069
+  },
+  {
+   "w": "French",
+   "start": 21.069,
+   "end": 21.374
+  },
+  {
+   "w": "word",
+   "start": 21.374,
+   "end": 21.601
+  },
+  {
+   "w": "tenez,",
+   "start": 21.937,
+   "end": 22.241
+  },
+  {
+   "w": "meaning",
+   "start": 22.241,
+   "end": 22.583
+  },
+  {
+   "w": "take",
+   "start": 22.583,
+   "end": 22.811
+  },
+  {
+   "w": "this,",
+   "start": 22.811,
+   "end": 23.076
+  },
+  {
+   "w": "shouted",
+   "start": 23.076,
+   "end": 23.418
+  },
+  {
+   "w": "by",
+   "start": 23.418,
+   "end": 23.57
+  },
+  {
+   "w": "the",
+   "start": 23.57,
+   "end": 23.76
+  },
+  {
+   "w": "server.",
+   "start": 23.76,
+   "end": 23.909
+  },
+  {
+   "w": "The",
+   "start": 23.965,
+   "end": 24.154
+  },
+  {
+   "w": "scoring",
+   "start": 24.154,
+   "end": 24.493
+  },
+  {
+   "w": "is",
+   "start": 24.493,
+   "end": 24.644
+  },
+  {
+   "w": "even",
+   "start": 24.644,
+   "end": 24.87
+  },
+  {
+   "w": "weirder.",
+   "start": 24.87,
+   "end": 25.246
+  },
+  {
+   "w": "15,",
+   "start": 25.434,
+   "end": 25.849
+  },
+  {
+   "w": "30,",
+   "start": 25.849,
+   "end": 26.265
+  },
+  {
+   "w": "40.",
+   "start": 26.265,
+   "end": 26.679
+  },
+  {
+   "w": "One",
+   "start": 26.806,
+   "end": 26.989
+  },
+  {
+   "w": "theory",
+   "start": 26.989,
+   "end": 27.282
+  },
+  {
+   "w": "says",
+   "start": 27.282,
+   "end": 27.501
+  },
+  {
+   "w": "points",
+   "start": 27.615,
+   "end": 27.908
+  },
+  {
+   "w": "were",
+   "start": 27.908,
+   "end": 28.127
+  },
+  {
+   "w": "kept",
+   "start": 28.127,
+   "end": 28.346
+  },
+  {
+   "w": "on",
+   "start": 28.346,
+   "end": 28.492
+  },
+  {
+   "w": "a",
+   "start": 28.492,
+   "end": 28.602
+  },
+  {
+   "w": "clock",
+   "start": 28.602,
+   "end": 28.857
+  },
+  {
+   "w": "face.",
+   "start": 28.857,
+   "end": 29.113
+  },
+  {
+   "w": "Nobody",
+   "start": 29.197,
+   "end": 29.515
+  },
+  {
+   "w": "knows",
+   "start": 29.515,
+   "end": 29.794
+  },
+  {
+   "w": "for",
+   "start": 29.794,
+   "end": 29.992
+  },
+  {
+   "w": "sure.",
+   "start": 29.992,
+   "end": 30.27
+  },
+  {
+   "w": "So",
+   "start": 30.415,
+   "end": 30.56
+  },
+  {
+   "w": "every",
+   "start": 30.56,
+   "end": 30.814
+  },
+  {
+   "w": "racket",
+   "start": 30.814,
+   "end": 31.103
+  },
+  {
+   "w": "you",
+   "start": 31.103,
+   "end": 31.284
+  },
+  {
+   "w": "swing",
+   "start": 31.284,
+   "end": 31.537
+  },
+  {
+   "w": "started",
+   "start": 31.537,
+   "end": 31.863
+  },
+  {
+   "w": "with",
+   "start": 31.863,
+   "end": 32.079
+  }
+ ]
+}

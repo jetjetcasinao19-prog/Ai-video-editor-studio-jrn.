@@ -1,1 +1,10 @@
-# 2.5D STICKMAN CARTOON shorts to render in the cloud (one project folder per line); pushing a change starts it
+golf-o3d
+ping-pong-o3d
+frisbee-o3d
+baseball-o3d
+volleyball-o3d
+snowboarding-o3d
+rugby-o3d
+tennis-o3d
+hockey-o3d
+badminton-o3d
