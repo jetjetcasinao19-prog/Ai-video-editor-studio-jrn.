@@ -1,2 +1,1 @@
-# retry (pip install hiccup)
-emu-war-v3-o3d
+# 2.5D STICKMAN CARTOON shorts to render in the cloud (one project folder per line); pushing a change starts it
