@@ -8,6 +8,7 @@ const toOld = t => WARP ? warpMap(t, 1, 0) : t, toNew = t => WARP ? warpMap(t, 0
 const DUR = WARP ? WARP.new_end + 0.6 : SHOTS[SHOTS.length - 1].end;
 window.SHOT_SPANS = SHOTS.map((s, i) => [toNew(s.start), i === SHOTS.length - 1 ? DUR : toNew(s.end)]);
 const TOTAL_FRAMES = Math.round(DUR * FPS);
+let GRADE_TMP = null, GLOW = null;
 
 // grain tiles
 const grains = [];
@@ -26,13 +27,38 @@ const CHUNKS = (() => {
 })();
 // caption style: all lowercase, no punctuation (hyphens become spaces; letters, digits and % stay)
 const capText = s => s.toLowerCase().replace(/[-\u2013\u2014]/g, ' ').replace(/[^\p{L}\p{N}% ]/gu, '').replace(/\s+/g, ' ').trim();
+// caption look (override in shots.js): CAPTION = { y, size, hi, emph: ['yellow', ...], emphCol, upper }
+const CAP = Object.assign({ y: 1345, size: 78, hi: '#ffe14d', emph: [], emphCol: '#4dd2ff', upper: false, style: 'pop' }, window.CAPTION || {});
 function drawCaption(ctx, t) {
   const c = CHUNKS.find(c => t >= c.s && t < c.e); if (!c) return;
-  const k = clamp((t - c.s) / .1); const sc = .82 + .18 * backOut(k);
-  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(540, 1345); ctx.scale(sc, sc);
-  ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 5;
-  text(ctx, capText(c.text), 0, 0, 70, '#fff', '#111', 13, 'Poppins', 700);
-  ctx.shadowColor = 'transparent'; text(ctx, capText(c.text), 0, 0, 70, '#fff', '#111', 0, 'Poppins', 700);
+  if (CAP.style === 'plain') {
+    const k = clamp((t - c.s) / .1); const sc = .82 + .18 * backOut(k);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(540, CAP.y); ctx.scale(sc, sc);
+    ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 5;
+    text(ctx, capText(c.text), 0, 0, 70, '#fff', '#111', 13, 'Poppins', 700);
+    ctx.shadowColor = 'transparent'; text(ctx, capText(c.text), 0, 0, 70, '#fff', '#111', 0, 'Poppins', 700);
+    ctx.restore(); return;
+  }
+  const ci = CHUNKS.indexOf(c), y = (typeof CAPTION_Y_AT === 'function' && CAPTION_Y_AT(t)) || CAP.y;
+  const words = c.words.map(w => ({ w, s: CAP.upper ? capText(w.w).toUpperCase() : capText(w.w) })).filter(x => x.s);
+  if (!words.length) return;
+  const size = CAP.size * (words.reduce((a, x) => a + x.s.length, 0) > 11 ? .86 : 1);
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.font = `700 ${size}px Poppins`;
+  const gap = size * .28, ws = words.map(x => ctx.measureText(x.s).width), total = ws.reduce((a, b) => a + b, 0) + gap * (words.length - 1);
+  const k = clamp((t - c.s) / .12), sc = .7 + .3 * backOut(k), tilt = (ci % 2 ? 1 : -1) * .035 * (1 - k * .6);
+  ctx.translate(540, y); ctx.rotate(tilt); ctx.scale(sc, sc);
+  let x = -total / 2;
+  words.forEach((wd, i) => {
+    const on = t >= wd.w.s && (i === words.length - 1 || t < words[i + 1].w.s);
+    const em = CAP.emph.some(e => capText(e) === capText(wd.w.w)) || /\d/.test(wd.s);
+    const kk = clamp((t - wd.w.s) / .1), bump = on ? 1 + .14 * (1 - Math.abs(kk * 2 - 1)) + .06 : 1;
+    const cx = x + ws[i] / 2; ctx.save(); ctx.translate(cx, on ? -6 : 0); ctx.scale(bump, bump);
+    const col = em ? CAP.emphCol : on ? CAP.hi : '#ffffff';
+    ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 0; ctx.shadowOffsetY = size * .1;
+    text(ctx, wd.s, 0, 0, size, col, '#0f0d12', size * .22, 'Poppins', 700);
+    ctx.shadowColor = 'transparent'; text(ctx, wd.s, 0, 0, size, col, '#0f0d12', 0, 'Poppins', 700);
+    ctx.restore(); x += ws[i] + gap;
+  });
   ctx.restore();
 }
 function renderShot(ctx, i, t) {
@@ -59,12 +85,30 @@ function renderFrame(f) {
   if (s.tr === 'whip' && i < SHOTS.length - 1 && t > s.end - WT) { const p = easeIn((t - (s.end - WT)) / WT); dx = -p * 420; blur = p * 260; }
   const prev = SHOTS[i - 1];
   if (prev && prev.tr === 'whip' && t < s.start + WT) { const p = 1 - easeOut((t - s.start) / WT); dx = p * 420; blur = p * 260; }
+  window.T_NEW = tNew; window.SHOT_T = t;
   renderShot(bctx, i, t);
-  blit(buf, dx, blur);
-  // grade: vignette + grain
+  // zoom / flash transitions
+  let zs = 1, fl = 0;
+  const ZT = .22;
+  if (s.tr === 'zoom' && i < SHOTS.length - 1 && t > s.end - ZT) { const p = easeIn((t - (s.end - ZT)) / ZT); zs = 1 + p * .5; blur = Math.max(blur, p * 40); }
+  if (prev && prev.tr === 'zoom' && t < s.start + ZT) { const p = 1 - easeOut((t - s.start) / ZT); zs = 1 - p * .25 + 0; blur = Math.max(blur, p * 40); zs = 1 + p * .35; }
+  if (s.tr === 'flash' && i < SHOTS.length - 1 && t > s.end - .1) fl = (t - (s.end - .1)) / .1;
+  if (prev && prev.tr === 'flash' && t < s.start + .25) fl = Math.max(fl, 1 - (t - s.start) / .25);
+  const gr = Object.assign({ sat: 1.12, contrast: 1.06, sepia: 0, bright: 1, warm: .05, glow: .32, vignette: .3 }, window.GRADE || {}, s.grade || {});
+  if (zs !== 1) { out.save(); out.setTransform(1, 0, 0, 1, 0, 0); out.filter = blur > 2 ? `blur(${(blur / 10).toFixed(1)}px)` : 'none'; out.translate(540, 960); out.scale(zs, zs); out.translate(-540, -960); out.drawImage(buf, 0, 0); out.restore(); out.filter = 'none'; }
+  else blit(buf, dx, blur);
+  // colour grade in place (one filtered copy)
+  if (!GRADE_TMP) { GRADE_TMP = document.createElement('canvas'); GRADE_TMP.width = W; GRADE_TMP.height = H; GLOW = document.createElement('canvas'); GLOW.width = W / 4; GLOW.height = H / 4; }
+  const gt = GRADE_TMP.getContext('2d'); gt.globalCompositeOperation = 'copy'; gt.filter = `saturate(${gr.sat}) contrast(${gr.contrast}) sepia(${gr.sepia}) brightness(${gr.bright})`; gt.drawImage(canvas, 0, 0); gt.filter = 'none';
+  out.save(); out.setTransform(1, 0, 0, 1, 0, 0); out.globalCompositeOperation = 'copy'; out.drawImage(GRADE_TMP, 0, 0); out.restore();
+  // glow: bright parts bloom softly
+  if (gr.glow > 0) { const gc = GLOW.getContext('2d'); gc.globalCompositeOperation = 'copy'; gc.filter = 'brightness(.55) contrast(2.4) blur(7px)'; gc.drawImage(canvas, 0, 0, W / 4, H / 4); gc.filter = 'none'; out.save(); out.setTransform(1, 0, 0, 1, 0, 0); out.globalCompositeOperation = 'lighter'; out.globalAlpha = gr.glow; out.drawImage(GLOW, 0, 0, W, H); out.restore(); }
+  // grade: split tone (warm highlights, cool shadows) + vignette + grain
   out.save(); out.setTransform(1, 0, 0, 1, 0, 0);
-  const g = out.createRadialGradient(540, 900, 500, 540, 960, 1250); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(10,5,20,.32)'); out.fillStyle = g; out.fillRect(0, 0, W, H);
-  out.globalCompositeOperation = 'overlay'; out.globalAlpha = .07; const gr = grains[f % 4]; const pat = out.createPattern(gr, 'repeat'); out.fillStyle = pat; out.translate((f * 37) % 256, (f * 91) % 256); out.fillRect(-256, -256, W + 512, H + 512);
+  if (gr.warm) { out.globalCompositeOperation = 'soft-light'; const st = out.createLinearGradient(0, 0, 0, H); st.addColorStop(0, `rgba(255,190,110,${gr.warm * 2})`); st.addColorStop(1, `rgba(40,110,160,${gr.warm * 2})`); out.fillStyle = st; out.fillRect(0, 0, W, H); out.globalCompositeOperation = 'source-over'; }
+  const g = out.createRadialGradient(540, 900, 500, 540, 960, 1250); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(10,5,20,${gr.vignette})`); out.fillStyle = g; out.fillRect(0, 0, W, H);
+  if (fl > 0) { out.fillStyle = `rgba(255,255,255,${clamp(fl)})`; out.fillRect(0, 0, W, H); }
+  out.globalCompositeOperation = 'overlay'; out.globalAlpha = .07; const grn = grains[f % 4]; const pat = out.createPattern(grn, 'repeat'); out.fillStyle = pat; out.translate((f * 37) % 256, (f * 91) % 256); out.fillRect(-256, -256, W + 512, H + 512);
   out.restore();
   drawCaption(out, tNew);
 }

@@ -1,6 +1,10 @@
 # Free voiceover with Kokoro, run from a reel/project folder: reads script.json (a list of sentences), writes audio/vo_kokoro.wav.
-#   tts_kokoro.py [voice] [speed]     defaults: am_michael 1.12 (other voices: af_heart, am_adam, bf_emma, bm_george ...)
-import json, sys, os, shutil, tempfile, numpy as np, soundfile as sf
+#   tts_kokoro.py [voice] [speed] [--plain]
+# Default: an energetic American cartoon narrator: Kokoro "Puck" (am_puck, US English) at 1.15x, then a cartoon chain
+# (pitch +6% with the formants kept, presence EQ, punchy compression) and tight gaps between lines.
+# Other US voices: am_michael (calm), am_fenrir, am_eric, am_liam, af_heart, af_bella, af_nicole. Blend two: "am_puck:.7,am_michael:.3".
+# --plain skips the cartoon chain (the old, natural sound).
+import json, sys, os, shutil, subprocess, tempfile, numpy as np, soundfile as sf
 ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 KIT = os.path.realpath(os.path.join(ROOT, "..", "..", "..", "kit"))  # the voice models live in kit/models
 from kokoro_onnx import Kokoro, EspeakConfig
@@ -15,15 +19,22 @@ if len(data) > 100:
     data = short
 espeak = EspeakConfig(lib_path=espeakng_loader.get_library_path(), data_path=data)
 
-voice = sys.argv[1] if len(sys.argv) > 1 else "am_michael"
-speed = float(sys.argv[2]) if len(sys.argv) > 2 else 1.12
+args = [a for a in sys.argv[1:] if not a.startswith('--')]
+plain = '--plain' in sys.argv
+voice = args[0] if len(args) > 0 else "am_puck"
+speed = float(args[1]) if len(args) > 1 else (1.12 if plain else 1.15)
 k = Kokoro(os.path.join(KIT, "models/kokoro-v1.0.onnx"), os.path.join(KIT, "models/voices-v1.0.bin"), espeak_config=espeak)
+if ':' in voice or ',' in voice:  # blend: "am_puck:.7,am_michael:.3"
+    parts = [p.split(':') for p in voice.split(',')]
+    style = sum(k.get_voice_style(n) * float(w or 1) for n, w in parts) / sum(float(w or 1) for _, w in parts)
+else:
+    style = voice
 os.makedirs("audio", exist_ok=True)
 lines = json.load(open("script.json"))
-GAP = 0.12  # seconds of air between lines (playbook: near-gapless VO)
+GAP = 0.12 if plain else 0.05  # seconds of air between lines: near-gapless keeps the energy up
 out, t, meta = [], 0.0, []
 for i, line in enumerate(lines):
-    samples, sr = k.create(line, voice=voice, speed=speed, lang="en-us")
+    samples, sr = k.create(line, voice=style, speed=speed, lang="en-us")
     # trim leading/trailing silence
     a = np.abs(samples); thr = 0.01
     idx = np.where(a > thr)[0]
@@ -31,11 +42,21 @@ for i, line in enumerate(lines):
     sf.write(f"audio/line_{i:02d}.wav", samples, sr)
     meta.append({"i": i, "text": line, "start": round(t, 3), "dur": round(len(samples) / sr, 3)})
     out.append(samples)
-    gap = GAP + (0.12 if i == 0 or line.rstrip().endswith(('?', '!')) else 0)   # a beat after the hook and after questions
+    beat = 0.12 if plain else 0.08
+    gap = GAP + (beat if i == 0 or line.rstrip().endswith(('?', '!')) else 0)   # a beat after the hook and after questions
     out.append(np.zeros(int(gap * sr), dtype=samples.dtype))
     t += len(samples) / sr + gap
 vo = np.concatenate(out)
-sf.write("audio/vo_kokoro.wav", vo, sr)
+if plain:
+    sf.write("audio/vo_kokoro.wav", vo, sr)
+else:
+    sf.write("audio/vo_raw.wav", vo, sr)
+    chain = ("highpass=f=80,rubberband=pitch=1.06:formant=preserved,"
+             "equalizer=f=220:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=4,equalizer=f=9000:t=h:w=2000:g=2.5,"
+             "acompressor=threshold=-20dB:ratio=4:attack=4:release=70:makeup=3,alimiter=limit=0.95")
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "audio/vo_raw.wav", "-af", chain, "-ar", str(sr), "-ac", "1", "audio/vo_kokoro.wav"])
+    if r.returncode:  # ffmpeg without rubberband: keep the pitch, still compress
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "audio/vo_raw.wav", "-af", chain.replace("rubberband=pitch=1.06:formant=preserved,", ""), "-ar", str(sr), "-ac", "1", "audio/vo_kokoro.wav"], check=True)
 json.dump(meta, open("audio/lines.json", "w"), indent=1)
-print(f"{voice} total {len(vo)/sr:.2f}s")
+print(f"{voice} {'plain' if plain else 'energetic'} total {len(vo)/sr:.2f}s")
 for m in meta: print(m)
