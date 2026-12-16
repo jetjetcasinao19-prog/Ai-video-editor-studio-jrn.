@@ -12,7 +12,9 @@ import { LIB } from '../../origin3d/library.js';
 
 export const meta = {
   title: 'Gladiators Started at a Funeral', slug: 'gladiators-o3d', voice: 'voice.mp3', duration: 37.87,
-  pace: 1.2, pulse: .025, punch: .1, camSpeed: 1.6,
+  pace: 1.2, pulse: .025, punch: .1, camSpeed: 1.6, master: true,
+  hook: 'IT STARTED AT A FUNERAL', hookB: 'NOT ENTERTAINMENT', question: 'Did you know gladiator fights started at funerals?', thumbText: 'IT STARTED AT A FUNERAL', thumbAt: 1.2,
+  light: [[30.3, 'sunburst', 1.4]],
   hot: /entertainment|funeral|died|new|munus|dead|prisoners|bigger|22|crowd|colosseum|famous/i,
   freeze: [[7.6, 'BRUTUS PERA', 'Roman nobleman, died 264 BC', 1.0]],
   fx: [['bigger', 'punch', .3], ['crowd.', 'confetti', .38], ['Colosseum,', 'sparkle', 1.0]],

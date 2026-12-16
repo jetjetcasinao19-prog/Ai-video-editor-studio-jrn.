@@ -96,8 +96,8 @@ export const shots = S => [
   { at: 3.59, graphic: S.G.map({ points: [[-71.24, 42.38, 'Waltham'], [-74.0, 40.7, 'New York']], region: [-80, -66, 37, 46], title: 'MASSACHUSETTS, 1940s' }) },
   // 5.69 Percy Spencer, an engineer who never went past grammar school, is working on radar at Raytheon.
   { set: 'lab', at: 5.69, tr: ['zoom', .3], ...S.cam.push({ target: P0, d0: 5.4, d1: 3.4 }), cover: false },
-  { set: 'lab', at: 7.71, ...S.cam.low({ target: [.6, H, -1.6], yaw: 10, d: 6 }), cover: false },
-  { set: 'lab', at: 9.21, ...S.cam.drone({ points: [[-6, 6, 7], [-2.4, 4, 5], [.4, 3, 4]], look: [.6, 1.2, -2] }), cover: false },
+  { set: 'lab', at: 7.71, ...S.cam.low({ target: [1.1, H, -1.6], yaw: 28, d: 7.8 }), cover: false },
+  { set: 'lab', at: 9.21, ...S.cam.drone({ points: [[-7, 6, 6], [-4, 4, 5.4], [-2.2, 3, 5]], look: [.6, 1.2, -2] }), cover: false },
   // 10.60 He's standing next to a magnetron, the tube that powers radar.
   { at: 10.6, graphic: magnetron },
   { set: 'lab', at: 12.22, ...S.cam.side({ target: [-.6, H, -1.8], yaw: -40, d: 4.4 }), cover: false },
@@ -108,15 +108,15 @@ export const shots = S => [
   { set: 'lab', at: 17.1, tr: ['whip', .28], split: [{ set: 'lab', A: [[2.2, 1.6, 1.2], [2.2, 1.6, -1.8], 40] }, { set: 'lab', A: [[-.3, 1.6, 1.8], [-.3, 1.6, -1.3], 40] }] },
   { set: 'lab', at: 18.33, ...S.cam.dutch({ target: P0, yaw: -20, d: 3.4 }), cover: false },
   // 19.65 He aims the tube at an egg. It explodes.
-  { set: 'lab', at: 19.65, ...S.cam.high({ target: [.4, 1.1, -2.4], yaw: -15, d: 4 }), cover: false },
-  { set: 'lab', at: 21.31, ...S.cam.drone({ points: [[1, 3, 5], [1, 2.4, 4.4], [1, 2.2, 4]], look: [.9, 1.4, -1.6] }), shake: [21.4, .5, .06], cover: false },
+  { set: 'lab', at: 19.65, ...S.cam.high({ target: [.4, 1.1, -2.4], yaw: -22, d: 6.2 }), cover: false },
+  { set: 'lab', at: 21.31, ...S.cam.drone({ points: [[1.4, 3, 6.6], [1.2, 2.6, 6], [1, 2.4, 5.6]], look: [.9, 1.3, -1.6] }), shake: [21.4, .5, .06], cover: false },
   // 22.33 He realizes these waves can cook food.
-  { set: 'lab', at: 22.33, ...S.cam.orbit({ target: P0, r: 4.2, from: -30, to: 10, fov: 44 }), cover: false },
+  { set: 'lab', at: 22.33, ...S.cam.orbit({ target: P0, r: 7, from: -30, to: 10, fov: 50 }), cover: false },
   // 25.04 Raytheon patents it, and the first microwave oven goes on sale.
   { at: 25.04, graphic: S.INSERT.stamp({ text: 'PATENT 1945' }) },
-  { set: 'showroom', at: 26.16, tr: ['scroll', .95, '1947', 'THE RADARANGE'], ...S.cam.drone({ points: [[-4, 5, 6], [-1, 3.6, 4], [.4, 2.4, 2.4]], look: [.6, 1.3, -2.4] }), cover: false },
+  { set: 'showroom', at: 26.16, tr: ['scroll', .95, '1947', 'THE RADARANGE'], ...S.cam.drone({ points: [[-4, 5, 6], [-1.4, 3.8, 4.6], [0, 3, 4.8]], look: [.75, 1.3, -2.4] }), cover: false },
   // 28.23 Almost six feet tall, about 750 pounds.
-  { set: 'showroom', at: 28.23, ...S.cam.low({ target: [.9, 1.2, -2.4], yaw: -20, d: 5 }), cover: false },
+  { set: 'showroom', at: 28.23, ...S.cam.low({ target: [.9, 1.2, -2.4], yaw: -12, d: 6.6 }), cover: false },
   { at: 29.64, graphic: S.G.counter({ title: 'THE FIRST MICROWAVE', from: 0, to: 750, dur: 1, suffix: ' LBS', label: 'the first microwave oven, 1947' }) },
   // 31.41 His reward for the patent? The same $2 bonus Raytheon gave every inventor on staff.
   { set: 'showroom', at: 31.41, tr: ['whip', .28], ...S.cam.crash({ target: [-.9, H + .05, -1.8], dir: [.1, .08, 1], d0: 4.4, d1: 2.2 }), cover: false },

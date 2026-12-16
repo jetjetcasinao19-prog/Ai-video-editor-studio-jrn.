@@ -14,7 +14,9 @@ import { LIB } from '../../origin3d/library.js';
 
 export const meta = {
   title: 'The Marathon Myth', slug: 'marathon-o3d', voice: 'voice.mp3', duration: 42.55,
-  pace: 1.2, pulse: .025, punch: .1, camSpeed: 1.6,
+  pace: 1.2, pulse: .025, punch: .1, camSpeed: 1.6, master: true,
+  hook: 'THE MARATHON MYTH', hookB: 'IT PROBABLY NEVER HAPPENED', question: 'Did you know the marathon story was probably a myth?', thumbText: 'THE MARATHON MYTH', thumbAt: 1.2,
+  light: [[34.04, 'sunburst', 1.4]],
   hot: /battle|never|persian|runner|sparta|win|twist|dead|herodotus|rejoice|conquer|olympics|1896|earth/i,
   freeze: [[10.9, 'PHEIDIPPIDES', 'runner of Athens, 490 BC', 1.0]],
   fx: [[4.05, 'stamp:MYTH?', .55], [21.4, 'shake', .4], [35.8, 'confetti', 1.1]],

@@ -17,7 +17,8 @@ export const meta = {
   freeze: [[32.9, 'PHILLY POLICE', 'named it first, early 1960s', .9]],
   fx: [['profit', 'money', .5], ['not', 'stamp:MYTH', 1.4], ['chaos', 'shake', .5], ['stick', 'punch', .3], ['biggest', 'confetti', 1.6], ['flood', 'fly:bag', 1.3], ['black.', 'fly:coin', 1.1], ['complaint', 'fly:paper', 1.0]],
   sources: [['Back', 'Philadelphia Inquirer · American Dialect Society'], ['1980s', 'Smithsonian Magazine']],
-  pace: 1.2, pulse: .025, punch: .1, camSpeed: 1.7,
+  pace: 1.2, pulse: .025, punch: .1, camSpeed: 1.7, master: true,
+  light: [[30.68, 'sunburst', 1.4]],
   palette: ['#1d2438', '#8e2a30', '#e2b64a', '#f4ead0', '#2f5d8a', '#4a3a2a'], paletteStrength: .22,
 };
 
