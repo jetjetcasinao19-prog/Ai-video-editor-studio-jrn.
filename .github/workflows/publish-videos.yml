@@ -1,0 +1,38 @@
+# Copies the finished videos of one render run into a GitHub Release, so they get permanent download links
+# that work on a phone (Actions artifacts expire and need a computer browser).
+# Use: put the render run's number in animate/publish-run.txt (line 1) and a release name (line 2), then push to
+# main — or Actions → Publish videos → Run workflow.
+name: Publish videos
+on:
+  push:
+    branches: [main]
+    paths: ['animate/publish-run.txt']
+  workflow_dispatch:
+    inputs:
+      run_id: { description: 'Render run number', required: true }
+      tag: { description: 'Release name, e.g. brand-origins-1', required: true }
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick the run
+        run: |
+          if [ -n "${{ inputs.run_id }}" ]; then RUN="${{ inputs.run_id }}"; TAG="${{ inputs.tag }}";
+          else RUN=$(sed -n 1p animate/publish-run.txt | tr -d '[:space:]'); TAG=$(sed -n 2p animate/publish-run.txt | tr -d '[:space:]'); fi
+          echo "RUN=$RUN" >> $GITHUB_ENV; echo "TAG=$TAG" >> $GITHUB_ENV
+      - name: Download the videos
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          mkdir dl && gh run download "$RUN" --repo "$GITHUB_REPOSITORY" --pattern 'video--*' --dir dl
+          mkdir out && find dl -name '*.mp4' -exec cp {} out/ \;
+          find dl -name '*sheet*.jpg' | while read f; do cp "$f" "out/$(basename "$(dirname "$f")")-$(basename "$f")"; done
+          ls -la out
+      - name: Make the release
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TAG" --notes "Videos from render run $RUN." --target "$GITHUB_SHA"
+          gh release upload "$TAG" out/* --repo "$GITHUB_REPOSITORY" --clobber
