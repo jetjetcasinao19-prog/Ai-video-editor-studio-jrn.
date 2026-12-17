@@ -12,6 +12,7 @@
 // Resources; NCpedia/NC Digital Collections; Wikipedia "Caleb Bradham"; Mental Floss; UNC.
 import { LIB } from '../../origin3d/library.js';
 import { card, versus, OBJ, INK, RED, GOLD } from '../brand-origins-kit.js';
+// Dec 2026 round 4: the logo host's shot became a picture card (owner's rule: no main character or host).
 export const meta = {
   title: 'Pepsi Means Stomach Ache', slug: 'pepsi-o3d', voice: 'voice.mp3', duration: 32.43,
   pace: 1.25, pulse: .025, punch: .1, camSpeed: 1.6,
@@ -57,8 +58,6 @@ export const sets = {
     people: [{ who: BRAD, pos: [0, 0, -1.8], h: 2.4, act: t => ({ expr: t < 22.6 ? 'proud' : t < 24.3 ? 'worried' : 'cry', arm: t < 22.6 ? 'present' : t < 24.3 ? 'hang' : 'facepalm', pose: t > 25.8 ? 'slump' : undefined, react: [[22.5, 'doubletake']] }) }] }),
   city: (W, S) => LIB.modernCity(W, { crowds: [{ center: [0, 0, -1], n: 14, spread: [9, 3], era: 'modern', h: 2.2, exprs: ['happy', 'grin', 'smile'] }],
     props: [['billboard', [0, 0, -6], { draw: card({ bg: '#2f5d8a', title: 'THE NAME SURVIVED', color: '#f4ead0', lines: false }) }]] }),
-  host: (W, S) => LIB.newsroom(W, { props: [['screen', [0, 2.8, -3.6], { w: 2.4, h: 1.4, draw: acheCard }]],
-    people: [{ who: 'host', pos: [0, 0, -.6], h: 2.4, talk: true, act: t => ({ expr: t < 20 ? 'suspicious' : 'shock', arm: t < 20 ? 'chin' : 'facepalm' }) }] }),
 };
 
 const H = 1.5, B0 = [0, H, -1.6];
@@ -80,7 +79,7 @@ export const shots = S => [
   { set: 'store', at: 15.7, tr: ['whip', .28], ...S.cam.side({ target: [2.5, H, -1.3], yaw: -25, d: 3.6 }), cover: false },
   { at: 17.4, graphic: S.G.counter({ title: 'FRANCHISES', from: 1, to: 24, dur: 1, label: 'STATES' }) },
   // Then World War One ended, and sugar went from 3 cents a pound to 28.
-  { set: 'host', at: 19.2, tr: ['page', .4], ...S.cam.push({ target: [0, H, -.6], d0: 4, d1: 2.6 }), cover: false },
+  { at: 19.2, tr: ['page', .4], graphic: acheCard },
   { at: 20.8, graphic: sugarCard },
   // Bradham had bought a mountain of it at the top.
   { set: 'warehouse', at: 22.6, tr: ['whip', .28], ...S.cam.pull({ target: [0, H, -1.8], yaw: 10, d: 4.4 }), cover: false },

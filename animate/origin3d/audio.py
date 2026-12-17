@@ -3,7 +3,7 @@
 Everything wraps round the end, so the loop has no seam.   python3 origin3d/audio.py <project> <voice file>
 build/audio.json comes from the film (make.py): { T, cuts: [[t, type]], loop, sfx: [[t, type, gain]], music }
 music: { bpm: 112, root: 50 (MIDI), scale: 'major'|'minor'|'dorian'|'mixo', moods: [[t, 'calm'|'bright'|'tense'|'warm'|'big']] }
-sfx: [t, type, gain, duration] — types: whoosh hit chime ding pop paper bells stamp coins crowd pencil boing thud sparkle tick swell
+sfx: [t, type, gain, duration] — types: whoosh hit chime ding pop paper bells stamp coins crowd pencil boing thud sparkle tick swell zip slideup slidedown squeak bonk tada cash
   steps (wood|snow|stone: 'steps:snow'), door creak register shipbell splat cheer applause gasp typewriter clock thunder clink pour gulp
   riser impact subdrop scratch laugh
 music.hits: [t or word] → a riser before, an impact on it and the music drops out for a beat
@@ -192,6 +192,19 @@ def S(kind):
     if kind == 'trumpet': x = tt(1.1); f = 320 + 260 * np.minimum(1, x * 4) + 30 * np.sin(2 * np.pi * 9 * x); ph = 2 * np.pi * np.cumsum(f) / SR; return (2 * ((ph / (2 * np.pi)) % 1) - 1) * .22 * np.minimum(1, x * 12) * np.minimum(1, (1.1 - x) * 4)   # an elephant's trumpet
     if kind == 'honk': x = tt(.5); return np.sign(np.sin(2 * np.pi * 415 * x)) * .3 * np.minimum(1, (.5 - x) * 20) + np.sign(np.sin(2 * np.pi * 523 * x)) * .25 * np.minimum(1, (.5 - x) * 20)
     if kind == 'whistle': x = tt(.7); return np.sin(2 * np.pi * (2800 + 300 * np.sign(np.sin(2 * np.pi * 18 * x))) * x) * np.sin(np.pi * x / .7) ** .3 * .5
+    # cartoon kit (Dec 2026): the comic sounds kids' shows use on every gag and reveal
+    if kind == 'zip': x = tt(.22); return np.sin(2 * np.pi * np.cumsum(500 + 4000 * (x / .22) ** 2) / SR) * band(noise(.22), 1000, 8000) * np.sin(np.pi * x / .22) * .9
+    if kind == 'slideup' or kind == 'slidedown':   # a slide whistle, up or down
+        x = tt(.7); f = 500 + 1100 * (x / .7 if kind == 'slideup' else 1 - x / .7) + 18 * np.sin(2 * np.pi * 6 * x); ph = 2 * np.pi * np.cumsum(f) / SR
+        return (np.sin(ph) + .25 * np.sin(2 * ph)) * np.sin(np.pi * x / .7) ** .4 * .45
+    if kind == 'squeak': x = tt(.18); return np.sin(2 * np.pi * np.cumsum(1400 + 900 * np.sin(np.pi * x / .18)) / SR) * np.sin(np.pi * x / .18) * .45
+    if kind == 'bonk': x = tt(.35); return Mx(np.sin(2 * np.pi * np.cumsum(420 - 260 * x / .35) / SR) * np.exp(-x * 12) * .9, drum(70, .15) * .7)
+    if kind == 'tada':
+        out = np.zeros(int(1.4 * SR))
+        for i, (f, j0) in enumerate(((523, 0), (659, .08), (784, .16), (1047, .26))):
+            x = tt(1.1 - j0); ph = 2 * np.pi * (f + 6 * np.sin(2 * np.pi * 5 * x)) * x; s1 = (2 * ((ph / (2 * np.pi)) % 1) - 1) * .16 * np.minimum(1, x * 30) * np.exp(-x * 1.6); j = int(j0 * SR); out[j:j + len(s1)] += s1[:len(out) - j]
+        return out
+    if kind == 'cash': return np.concatenate([band(noise(.08), 1500, 6000) * np.exp(-tt(.08) * 40) * .6, Mx(chime(2637, .7) * .7, chime(3520, .7) * .5, *[chime(3000 + i * 230, .3) * .2 for i in range(4)])])
     if kind == 'clink': return Mx(chime(3500, .4) * .6, chime(4200, .3) * .4)
     if kind == 'pour': x = tt(1.0); return band(noise(1.0), 600, 3000) * (.6 + .4 * np.sin(2 * np.pi * 13 * x)) * np.sin(np.pi * x) * .6
     if kind == 'gulp': x = tt(.18); return np.sin(2 * np.pi * (160 - 300 * x) * x) * np.exp(-x * 14) * 1.2

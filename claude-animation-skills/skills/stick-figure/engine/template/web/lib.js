@@ -65,12 +65,17 @@ function cloudShape(ctx, x, y, s, seed = 1) {
   ctx.rect(x - 1.3 * s, y + .05 * s, 2.6 * s, .4 * s);
 }
 function drawCloud(ctx, x, y, s, seed = 1, alpha = 1) {
+  // a soft volumetric cumulus: billows lit from the upper left, a flat grey-blue base, no outline
   ctx.save(); ctx.globalAlpha = alpha;
-  // outline pass
-  cloudShape(ctx, x, y, s, seed); ctx.lineWidth = Math.max(3, s * .05); ctx.strokeStyle = 'rgba(70,120,170,.55)'; ctx.stroke();
-  cloudShape(ctx, x, y, s, seed); ctx.fillStyle = '#ffffff'; ctx.fill();
-  ctx.save(); cloudShape(ctx, x, y, s, seed); ctx.clip();
-  ctx.fillStyle = '#d6e8f7'; ctx.fillRect(x - 1.5 * s, y + .12 * s, 3 * s, .5 * s);
+  const r = rng(seed), R2 = rng(seed * 7 + 3), blobs = [];
+  [[-1.1, .15, .45], [-.55, -.2, .62], [.1, -.38, .72], [.75, -.12, .55], [1.2, .18, .4]].forEach(([bx, by, br]) => { const k = .85 + r() * .3; blobs.push([x + bx * s, y + by * s, br * k * s]); });
+  for (let i = 0; i < 9; i++) { const p = blobs[i % 5], a = -Math.PI * (.15 + R2() * .7); blobs.push([p[0] + Math.cos(a) * p[2] * .7, p[1] + Math.sin(a) * p[2] * .6, p[2] * (.32 + R2() * .25)]); }
+  for (let i = 0; i < 6; i++) blobs.push([x + (-1.2 + i * .48) * s, y + .22 * s, s * (.26 + R2() * .08)]);
+  const shape = () => { ctx.beginPath(); blobs.forEach(b => { ctx.moveTo(b[0] + b[2], b[1]); ctx.arc(b[0], b[1], b[2], 0, TAU); }); };
+  ctx.save(); ctx.beginPath(); ctx.rect(x - 2 * s, y - 2 * s, 4 * s, 2.42 * s); ctx.clip();
+  shape(); ctx.fillStyle = '#c9d7e8'; ctx.fill();
+  blobs.slice().sort((a, b) => b[1] - a[1]).forEach(b => { const g = ctx.createRadialGradient(b[0] - b[2] * .35, b[1] - b[2] * .45, b[2] * .05, b[0], b[1], b[2]); g.addColorStop(0, '#ffffff'); g.addColorStop(.6, '#f3f6fa'); g.addColorStop(1, 'rgba(196,210,230,.9)'); circle(ctx, b[0], b[1], b[2]); ctx.fillStyle = g; ctx.fill(); });
+  shape(); ctx.clip(); const u = ctx.createLinearGradient(0, y - .2 * s, 0, y + .42 * s); u.addColorStop(0, 'rgba(150,170,205,0)'); u.addColorStop(1, 'rgba(140,160,195,.55)'); ctx.fillStyle = u; ctx.fillRect(x - 2 * s, y - .2 * s, 4 * s, .7 * s);
   ctx.restore(); ctx.restore();
 }
 // cartoon puff (smoke / dust)

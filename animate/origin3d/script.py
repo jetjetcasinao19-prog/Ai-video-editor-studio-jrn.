@@ -6,7 +6,11 @@
       long sentences, dead stretches, a rehook in the middle, and whether the end leads back into the start.
   python3 origin3d/script.py hooks --topic "Santa Claus" --twist "Coca-Cola didn't make him red" [--number 1823]
                                    [--payoff "a soda ad made him famous"] [--trait red]
-      five opening lines in five proven patterns, each with the first shot that goes with it.
+      opening lines in proven patterns, each with the first shot that goes with it.
+
+The doctor also checks energy for a US audience of all ages (Dec 2026, the owner: "make the script catchy, active,
+action-driven, with a strong hook, for US viewers"): short punchy sentences, action verbs, talking to "you", a few
+exclaimed lines for the cartoon voice, no slow YouTube openers, no passive voice, US spelling and US units.
 """
 import argparse, json, os, re, sys
 
@@ -14,6 +18,34 @@ SURPRISE = re.compile(r"\b(but|actually|never|only|wasn't|weren't|isn't|didn't|m
 REHOOK = re.compile(r"\b(but|here's|that's not|turns out|until|twist|then|except|instead|so why|the catch|plot twist|wait)\b", re.I)
 LEAD_IN = re.compile(r"(started with|began with|because|that's why|all thanks to|it all started|the answer is|and that's how|which is why|has a beginning|comes from|traces back to)\W*$", re.I)
 OPEN_BAD = re.compile(r"^(in |on |back in |during )?(the )?(\d{3,4}s?|january|february|march|april|may|june|july|august|september|october|november|december)\b", re.I)
+
+# energy for a US audience (Dec 2026)
+WEAK_OPEN = re.compile(r"^(so,?|hey guys|hi,? |hello|today,? (we|i)|in this video|let'?s talk|have you ever wondered|did you know|welcome)\b", re.I)
+PASSIVE = re.compile(r"\b(was|were|is|are|been|being)\s+\w+ed\s+by\b", re.I)
+ACTION = re.compile(r"\b(smash\w*|crash\w*|grab\w*|slam\w*|explod\w*|race[sd]?|racing|ran|run\w*|jump\w*|steal\w*|stole|blew|blow\w*|launch\w*|flip\w*|snatch\w*|sold|sell\w*|bet|won|win\w*|lost|lose|fire[sd]?|kick\w*|punch\w*|chase[sd]?|dump\w*|spill\w*|burn\w*|broke|break\w*|bought|buy\w*|invent\w*|built|build\w*|creat\w*|copied|copy|sued|sue|quit|tore|rip\w*|toss\w*|threw|throw\w*|shot|shoot\w*|dropp?\w*|rocket\w*|exploded|zoom\w*|scream\w*|yell\w*|bang\w*|boom\w*)\b", re.I)
+BRITISH = re.compile(r"\b(colour|favourite|flavour|honour|behaviour|neighbour|theatre|centre|metre|organis\w+|realis\w+|apologis\w+|travell\w+|grey|aluminium|mum|biscuit|holiday-?maker)s?\b", re.I)
+METRIC = re.compile(r"\b\d[\d,.]*\s*(km|kilomet\w+|kg|kilo\w*|cm|centimet\w+|metres?|meters?|°c|celsius|litres?|liters?|tonnes?)\b", re.I)
+US_SWAP = {'colour': 'color', 'favourite': 'favorite', 'flavour': 'flavor', 'honour': 'honor', 'behaviour': 'behavior', 'neighbour': 'neighbor', 'theatre': 'theater', 'centre': 'center', 'metre': 'meter', 'grey': 'gray', 'aluminium': 'aluminum', 'mum': 'mom', 'biscuit': 'cookie'}
+
+def energy(text, S, W, bad, good):
+    """the extra checks for the cartoon voice and a US audience (each worth a few points)"""
+    n = len(W); avg = n / max(1, len(S))
+    (good if avg <= 11 else lambda m: bad(6, m))(f'{avg:.1f} words per sentence (aim 11 or fewer: short lines hit harder in the cartoon voice)')
+    acts = len(ACTION.findall(text))
+    (good if acts >= max(3, n // 30) else lambda m: bad(6, m))(f'{acts} action verbs (aim {max(3, n // 30)}+: show things happening — "he smashed", "they raced", "it exploded")')
+    you = len(re.findall(r"\b(you|your|you're|you've|you'd)\b", text, re.I))
+    (good if you >= 2 else lambda m: bad(4, m))(f'talks to "you" {you} times (aim 2+: put the viewer in the story)')
+    bang = text.count('!')
+    if bang == 0: bad(4, 'no "!" at all — give the cartoon voice two or three lines to shout')
+    elif bang > max(4, len(S) // 2): bad(3, f'{bang} "!" — too many; the big ones stop landing (keep 2–4)')
+    else: good(f'{bang} exclaimed line(s) for the voice to punch')
+    if S and WEAK_OPEN.match(S[0]): bad(10, f'slow YouTube opener ("{S[0][:30]}…") — start on the surprise itself')
+    for s in S:
+        if PASSIVE.search(s): bad(2, f'passive voice — say who did it: "{s[:60]}"'); break
+    for m in BRITISH.finditer(text):
+        w = m.group(1).lower(); bad(2, f'UK spelling "{m.group(0)}" — the audience is in the US' + (f' ("{US_SWAP[w]}")' if w in US_SWAP else '')); break
+    for m in METRIC.finditer(text):
+        bad(2, f'"{m.group(0)}" — US viewers think in miles, pounds, feet and °F (say it that way, or both)'); break
 
 def sentences(text):
     return [s.strip() for s in re.findall(r"[^.!?…]+[.!?…]+[\"')\]]*|[^.!?…]+$", re.sub(r"\s+", " ", text)) if s.strip()]
@@ -77,6 +109,7 @@ def doctor(src, topic=None):
         notes.append(f'  → the loop reads: "…{last}" → "{S[0]}"')
         if LEAD_IN.search(last.rstrip('.!?… ')) or last.rstrip().endswith(('…', '...')): good('the last line leads into the first')
         else: bad(8, 'the last line is a full stop — end on a lead-in ("…and it all started with") so the replay runs on')
+    energy(text, S, W, bad, good)
     print(f'script score: {max(0, score)}/100')
     print('\n'.join(notes))
     return max(0, score)
@@ -87,6 +120,11 @@ HOOKS = [
     ('a number', '{number}. That\'s when {topic} {became}.', 'scroll wipe with the number, then a drone fly-in to the era set'),
     ('a question', 'Why is {topic} {trait}?', 'the host with a "?" pop, a double take, then a hard push-in'),
     ('cold open on the payoff', '{Payoff}. Here\'s how.', 'open on the last scene, freeze frame with a name card, then a whip back in time'),
+    # US-audience patterns (Dec 2026): put the viewer in the shot, make it about something in their hands or their town
+    ('in your hands', 'The {topic} you know almost never happened!', 'macro shot of the thing, a hand grabs it, record scratch, freeze'),
+    ('pattern interrupt', 'Stop. Your {topic} has a secret.', 'the host slams a hand on the desk to camera, whoosh, crash zoom'),
+    ('underdog', 'One broke guy made {topic} famous.', 'a tiny figure in a huge wide shot, then a fast push in on his face'),
+    ('versus', '{Topic} started a war nobody saw coming.', 'split screen, two rivals glare, a bell rings'),
 ]
 def hooks(o):
     topic = o.topic; d = dict(topic=topic, Topic=topic[:1].upper() + topic[1:], twist=o.twist or 'was an accident', number=o.number or 'Years ago',

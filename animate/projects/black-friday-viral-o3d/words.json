@@ -1,0 +1,591 @@
+{
+ "engine": "Groq whisper-large-v3",
+ "text": "You've heard Black Friday mean stores finally make a profit. That's not where the name came from. Back in the early 1960s in Philadelphia, the day after Thanksgiving is total chaos. Shoppers flood downtown. The Army-Navy football game is that weekend too. Traffic jams everywhere. Police officers have to work long shifts. They give the day a grumpy nickname, Black Friday. Store owners hate it. They try to rebrand it Big Friday. It doesn't stick. By the 1980s, a happier story appears. Black Friday is when stores go from red ink to black. A nice story, just not the original one. A cop's complaint that became one of America's biggest shopping days. Every legend has a beginning.",
+ "words": [
+  {
+   "w": "You've",
+   "start": 0.0,
+   "end": 0.259
+  },
+  {
+   "w": "heard",
+   "start": 0.259,
+   "end": 0.537
+  },
+  {
+   "w": "Black",
+   "start": 0.537,
+   "end": 0.907
+  },
+  {
+   "w": "Friday",
+   "start": 0.907,
+   "end": 1.352
+  },
+  {
+   "w": "mean",
+   "start": 1.352,
+   "end": 1.685
+  },
+  {
+   "w": "stores",
+   "start": 1.685,
+   "end": 2.056
+  },
+  {
+   "w": "finally",
+   "start": 2.056,
+   "end": 2.556
+  },
+  {
+   "w": "make",
+   "start": 2.556,
+   "end": 2.833
+  },
+  {
+   "w": "a",
+   "start": 2.833,
+   "end": 2.944
+  },
+  {
+   "w": "profit.",
+   "start": 2.944,
+   "end": 3.38
+  },
+  {
+   "w": "That's",
+   "start": 3.426,
+   "end": 3.685
+  },
+  {
+   "w": "not",
+   "start": 3.685,
+   "end": 3.889
+  },
+  {
+   "w": "where",
+   "start": 3.889,
+   "end": 4.037
+  },
+  {
+   "w": "the",
+   "start": 4.037,
+   "end": 4.167
+  },
+  {
+   "w": "name",
+   "start": 4.167,
+   "end": 4.352
+  },
+  {
+   "w": "came",
+   "start": 4.352,
+   "end": 4.593
+  },
+  {
+   "w": "from.",
+   "start": 4.593,
+   "end": 4.963
+  },
+  {
+   "w": "Back",
+   "start": 5.046,
+   "end": 5.139
+  },
+  {
+   "w": "in",
+   "start": 5.139,
+   "end": 5.269
+  },
+  {
+   "w": "the",
+   "start": 5.269,
+   "end": 5.38
+  },
+  {
+   "w": "early",
+   "start": 5.38,
+   "end": 5.62
+  },
+  {
+   "w": "1960s",
+   "start": 5.62,
+   "end": 6.565
+  },
+  {
+   "w": "in",
+   "start": 6.565,
+   "end": 6.769
+  },
+  {
+   "w": "Philadelphia,",
+   "start": 6.769,
+   "end": 7.583
+  },
+  {
+   "w": "the",
+   "start": 7.583,
+   "end": 7.623
+  },
+  {
+   "w": "day",
+   "start": 7.602,
+   "end": 7.769
+  },
+  {
+   "w": "after",
+   "start": 7.769,
+   "end": 8.065
+  },
+  {
+   "w": "Thanksgiving",
+   "start": 8.065,
+   "end": 8.491
+  },
+  {
+   "w": "is",
+   "start": 8.491,
+   "end": 8.935
+  },
+  {
+   "w": "total",
+   "start": 8.935,
+   "end": 9.426
+  },
+  {
+   "w": "chaos.",
+   "start": 9.426,
+   "end": 10.213
+  },
+  {
+   "w": "Shoppers",
+   "start": 10.407,
+   "end": 10.63
+  },
+  {
+   "w": "flood",
+   "start": 10.63,
+   "end": 11.019
+  },
+  {
+   "w": "downtown.",
+   "start": 11.019,
+   "end": 11.704
+  },
+  {
+   "w": "The",
+   "start": 11.759,
+   "end": 11.87
+  },
+  {
+   "w": "Army-Navy",
+   "start": 11.87,
+   "end": 12.352
+  },
+  {
+   "w": "football",
+   "start": 12.352,
+   "end": 12.722
+  },
+  {
+   "w": "game",
+   "start": 12.722,
+   "end": 12.981
+  },
+  {
+   "w": "is",
+   "start": 12.981,
+   "end": 13.13
+  },
+  {
+   "w": "that",
+   "start": 13.13,
+   "end": 13.241
+  },
+  {
+   "w": "weekend",
+   "start": 13.241,
+   "end": 13.593
+  },
+  {
+   "w": "too.",
+   "start": 13.593,
+   "end": 13.852
+  },
+  {
+   "w": "Traffic",
+   "start": 14.12,
+   "end": 14.306
+  },
+  {
+   "w": "jams",
+   "start": 14.306,
+   "end": 14.657
+  },
+  {
+   "w": "everywhere.",
+   "start": 14.657,
+   "end": 15.454
+  },
+  {
+   "w": "Police",
+   "start": 15.565,
+   "end": 15.731
+  },
+  {
+   "w": "officers",
+   "start": 15.731,
+   "end": 16.102
+  },
+  {
+   "w": "have",
+   "start": 16.102,
+   "end": 16.269
+  },
+  {
+   "w": "to",
+   "start": 16.269,
+   "end": 16.398
+  },
+  {
+   "w": "work",
+   "start": 16.398,
+   "end": 16.602
+  },
+  {
+   "w": "long",
+   "start": 16.602,
+   "end": 16.972
+  },
+  {
+   "w": "shifts.",
+   "start": 16.972,
+   "end": 17.565
+  },
+  {
+   "w": "They",
+   "start": 17.602,
+   "end": 17.713
+  },
+  {
+   "w": "give",
+   "start": 17.713,
+   "end": 17.861
+  },
+  {
+   "w": "the",
+   "start": 17.861,
+   "end": 17.991
+  },
+  {
+   "w": "day",
+   "start": 17.991,
+   "end": 18.194
+  },
+  {
+   "w": "a",
+   "start": 18.194,
+   "end": 18.417
+  },
+  {
+   "w": "grumpy",
+   "start": 18.417,
+   "end": 18.824
+  },
+  {
+   "w": "nickname,",
+   "start": 18.824,
+   "end": 19.546
+  },
+  {
+   "w": "Black",
+   "start": 19.546,
+   "end": 19.787
+  },
+  {
+   "w": "Friday.",
+   "start": 19.787,
+   "end": 20.157
+  },
+  {
+   "w": "Store",
+   "start": 20.481,
+   "end": 20.685
+  },
+  {
+   "w": "owners",
+   "start": 20.685,
+   "end": 21.019
+  },
+  {
+   "w": "hate",
+   "start": 21.019,
+   "end": 21.333
+  },
+  {
+   "w": "it.",
+   "start": 21.333,
+   "end": 21.556
+  },
+  {
+   "w": "They",
+   "start": 21.593,
+   "end": 21.685
+  },
+  {
+   "w": "try",
+   "start": 21.685,
+   "end": 21.87
+  },
+  {
+   "w": "to",
+   "start": 21.87,
+   "end": 22.019
+  },
+  {
+   "w": "rebrand",
+   "start": 22.019,
+   "end": 22.352
+  },
+  {
+   "w": "it",
+   "start": 22.352,
+   "end": 22.593
+  },
+  {
+   "w": "Big",
+   "start": 22.593,
+   "end": 22.991
+  },
+  {
+   "w": "Friday.",
+   "start": 22.991,
+   "end": 23.63
+  },
+  {
+   "w": "It",
+   "start": 23.63,
+   "end": 23.685
+  },
+  {
+   "w": "doesn't",
+   "start": 23.685,
+   "end": 23.944
+  },
+  {
+   "w": "stick.",
+   "start": 23.944,
+   "end": 24.454
+  },
+  {
+   "w": "By",
+   "start": 24.454,
+   "end": 24.509
+  },
+  {
+   "w": "the",
+   "start": 24.509,
+   "end": 24.639
+  },
+  {
+   "w": "1980s,",
+   "start": 24.639,
+   "end": 25.435
+  },
+  {
+   "w": "a",
+   "start": 25.435,
+   "end": 25.694
+  },
+  {
+   "w": "happier",
+   "start": 25.694,
+   "end": 26.028
+  },
+  {
+   "w": "story",
+   "start": 26.028,
+   "end": 26.361
+  },
+  {
+   "w": "appears.",
+   "start": 26.361,
+   "end": 26.926
+  },
+  {
+   "w": "Black",
+   "start": 27.009,
+   "end": 27.213
+  },
+  {
+   "w": "Friday",
+   "start": 27.213,
+   "end": 27.546
+  },
+  {
+   "w": "is",
+   "start": 27.546,
+   "end": 27.769
+  },
+  {
+   "w": "when",
+   "start": 27.769,
+   "end": 27.917
+  },
+  {
+   "w": "stores",
+   "start": 27.917,
+   "end": 28.287
+  },
+  {
+   "w": "go",
+   "start": 28.287,
+   "end": 28.546
+  },
+  {
+   "w": "from",
+   "start": 28.546,
+   "end": 28.843
+  },
+  {
+   "w": "red",
+   "start": 28.843,
+   "end": 29.194
+  },
+  {
+   "w": "ink",
+   "start": 29.194,
+   "end": 29.398
+  },
+  {
+   "w": "to",
+   "start": 29.398,
+   "end": 29.63
+  },
+  {
+   "w": "black.",
+   "start": 29.63,
+   "end": 30.167
+  },
+  {
+   "w": "A",
+   "start": 30.167,
+   "end": 30.278
+  },
+  {
+   "w": "nice",
+   "start": 30.278,
+   "end": 30.407
+  },
+  {
+   "w": "story,",
+   "start": 30.407,
+   "end": 30.935
+  },
+  {
+   "w": "just",
+   "start": 30.935,
+   "end": 31.139
+  },
+  {
+   "w": "not",
+   "start": 31.139,
+   "end": 31.454
+  },
+  {
+   "w": "the",
+   "start": 31.454,
+   "end": 31.62
+  },
+  {
+   "w": "original",
+   "start": 31.62,
+   "end": 32.009
+  },
+  {
+   "w": "one.",
+   "start": 32.009,
+   "end": 32.287
+  },
+  {
+   "w": "A",
+   "start": 32.426,
+   "end": 32.556
+  },
+  {
+   "w": "cop's",
+   "start": 32.556,
+   "end": 32.833
+  },
+  {
+   "w": "complaint",
+   "start": 32.833,
+   "end": 33.315
+  },
+  {
+   "w": "that",
+   "start": 33.315,
+   "end": 33.556
+  },
+  {
+   "w": "became",
+   "start": 33.556,
+   "end": 33.852
+  },
+  {
+   "w": "one",
+   "start": 33.852,
+   "end": 34.111
+  },
+  {
+   "w": "of",
+   "start": 34.111,
+   "end": 34.241
+  },
+  {
+   "w": "America's",
+   "start": 34.241,
+   "end": 34.759
+  },
+  {
+   "w": "biggest",
+   "start": 34.759,
+   "end": 35.259
+  },
+  {
+   "w": "shopping",
+   "start": 35.259,
+   "end": 35.685
+  },
+  {
+   "w": "days.",
+   "start": 35.685,
+   "end": 36.315
+  },
+  {
+   "w": "Every",
+   "start": 36.315,
+   "end": 36.5
+  },
+  {
+   "w": "legend",
+   "start": 36.5,
+   "end": 36.926
+  },
+  {
+   "w": "has",
+   "start": 36.926,
+   "end": 37.278
+  },
+  {
+   "w": "a",
+   "start": 37.278,
+   "end": 37.352
+  },
+  {
+   "w": "beginning.",
+   "start": 37.352,
+   "end": 37.88
+  }
+ ]
+}

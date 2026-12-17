@@ -130,7 +130,7 @@ subprocess.run([sys.executable, os.path.join(HERE, 'audio.py'), P(), voice], che
 os.makedirs(P('out'), exist_ok=True); out = P('out', story_meta['slug'] + tag + '.mp4')
 # a clean master: YouTube re-compresses every upload, so more detail in = more detail out (animation tuning, CRF 16, slow preset)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(fps), '-start_number', str(n0), '-i', os.path.join(fd, '%05d.jpg'), '-i', os.path.join(build, 'mix.wav'),
-                '-frames:v', str(n1 - n0), '-vf', 'unsharp=5:5:0.35:5:5:0' if not A.draft else 'null', '-c:v', 'libx264', '-preset', 'slow' if not A.draft else 'veryfast', '-tune', 'animation', '-x264-params', 'aq-mode=3:aq-strength=0.9', '-crf', '16' if not A.draft else '26', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
+                '-frames:v', str(n1 - n0), '-vf', 'unsharp=5:5:0.5:5:5:0' if not A.draft else 'null', '-c:v', 'libx264', '-preset', 'slow' if not A.draft else 'veryfast', '-tune', 'animation', '-x264-params', 'aq-mode=3:aq-strength=0.9', '-crf', '16' if not A.draft else '26', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
                 '-shortest', '-movflags', '+faststart', out + '.tmp.mp4'], check=True)
 os.replace(out + '.tmp.mp4', out); print('done →', out)
 qa = subprocess.run([sys.executable, os.path.join(ROOT, 'qa.py'), out], capture_output=True, text=True).stdout; print(qa)

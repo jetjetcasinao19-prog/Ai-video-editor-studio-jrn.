@@ -72,6 +72,8 @@ execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'lavfi', '-i', 'sine=f
     await page.click('#projSave');
     await waitStatus('^(Saved|Could not)');
     check('project saved', (await status()).startsWith('Saved at'), await status());
+    // the list is redrawn after the status line (renderProjects is not awaited), so wait for it before reading it
+    await page.waitForFunction(() => document.getElementById('projCount').textContent === '1', null, { timeout: 5000 }).catch(() => {});
     check('list shows the project with its video kept', (await page.textContent('#projCount')) === '1' &&
       /video kept/.test(await page.textContent('#projList')), await page.textContent('#projList'));
     check('video and music stored', await mediaKeys(page) === 2);

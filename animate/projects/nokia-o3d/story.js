@@ -11,6 +11,7 @@
 // Science Museum Group; TechSpot; Silicon Canals; Museum Centre Vapriikki (toilet paper rolls).
 import { LIB } from '../../origin3d/library.js';
 import { card, OBJ, INK, RED } from '../brand-origins-kit.js';
+// Dec 2026 round 4: the logo host's shot became a picture card (owner's rule: no main character or host).
 export const meta = {
   title: 'Nokia Sold Rubber Boots', slug: 'nokia-o3d', voice: 'voice.mp3', duration: 34.47,
   pace: 1.25, pulse: .025, punch: .1, camSpeed: 1.6,
@@ -57,8 +58,6 @@ export const sets = {
     people: [{ who: BIZ, pos: [0, 0, -1.4], h: 2.4, act: t => ({ expr: t < 23 ? 'think' : 'starstruck', arm: t < 23 ? 'chin' : 'up', hold: t > 24 ? 'phone' : undefined, react: [[23.3, 'jump']], pop: t > 21.6 && t < 22.6 ? 'idea' : undefined }) }] }),
   city: (W, S) => LIB.modernCity(W, { crowds: [{ center: [0, 0, -1], n: 14, spread: [9, 3], era: 'modern', h: 2.2, exprs: ['happy', 'grin', 'smile', 'starstruck'] }],
     people: [{ who: BIZ, pos: [0, 0, -2], h: 2.4, act: t => ({ expr: 'proud', hold: 'phone', arm: t > 30 ? 'cheer' : 'hold', react: [[30.6, 'jump']] }) }] }),
-  host: (W, S) => LIB.newsroom(W, { props: [['screen', [0, 2.8, -3.6], { w: 2.4, h: 1.4, draw: bootCard }]],
-    people: [{ who: 'host', pos: [0, 0, -.6], h: 2.4, talk: true, act: t => ({ expr: t < 21 ? 'smug' : 'grin', arm: t > 20.4 && t < 21.6 ? 'point' : 'hips' }) }] }),
 };
 
 const H = 1.5, BOOT0 = [-2.6, 3, -4.6];
@@ -82,7 +81,7 @@ export const shots = S => [
   // Boots, tires, cables, toilet paper, even gas masks for the army.
   { at: 16.7, graphic: listCard },
   // But here's the turn. Cables carry calls.
-  { set: 'host', at: 20.2, tr: ['page', .4], ...S.cam.push({ target: [0, H, -.6], d0: 4, d1: 2.6 }), cover: false },
+  { at: 20.2, tr: ['page', .4], graphic: bootCard },
   { at: 21.1, graphic: callCard },
   // So Nokia started making radios, then phones.
   { set: 'lab', at: 22.2, tr: ['whip', .28], ...S.cam.crash({ target: [0, H, -1.4], dir: [.1, .06, 1], d0: 5.6, d1: 2.4 }), cover: false },

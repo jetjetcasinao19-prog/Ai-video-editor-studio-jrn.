@@ -16,7 +16,7 @@ const fs = require('fs');
     const times = process.argv[3].split(',').map(Number);
     fs.mkdirSync('stills', { recursive: true });
     for (const t of times) {
-      const d = await page.evaluate(f => { renderFrame(f); return grab(.9); }, Math.round(t * 30));
+      const d = await page.evaluate(f => { renderFrame(f); return grab(.97); }, Math.round(t * 30));
       fs.writeFileSync(`stills/s_${t.toFixed(2)}.jpg`, Buffer.from(d.split(',')[1], 'base64'));
     }
   } else if (mode === 'segments') {
@@ -27,9 +27,9 @@ const fs = require('fs');
     for (const id of ids) {
       const f0 = Math.round(shots[id][0] * 30), f1 = id === shots.length - 1 ? total : Math.round(shots[id][1] * 30);
       const tmp = `seg/shot_${String(id).padStart(2, '0')}.part.mp4`, fin = tmp.replace('.part', '');
-      const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', '30', '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', '30', tmp], { stdio: ['pipe', 'inherit', 'inherit'] });
+      const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', '30', '-c:v', 'mjpeg', '-i', '-', '-vf', 'unsharp=5:5:0.55:3:3:0', '-c:v', 'libx264', '-preset', 'medium', '-tune', 'animation', '-crf', '15', '-pix_fmt', 'yuv420p', '-r', '30', tmp], { stdio: ['pipe', 'inherit', 'inherit'] });
       for (let f = f0; f < f1; f++) {
-        const d = await page.evaluate(f => { renderFrame(f); return grab(.95); }, f);
+        const d = await page.evaluate(f => { renderFrame(f); return grab(.97); }, f);
         if (!ff.stdin.write(Buffer.from(d.split(',')[1], 'base64'))) await new Promise(r => ff.stdin.once('drain', r));
       }
       ff.stdin.end(); const code = await new Promise(r => ff.on('close', r));
@@ -38,10 +38,10 @@ const fs = require('fs');
     }
   } else {
     const outF = process.argv[3] || 'out_silent.mp4';
-    const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', '30', '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', outF], { stdio: ['pipe', 'inherit', 'inherit'] });
+    const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', '30', '-c:v', 'mjpeg', '-i', '-', '-vf', 'unsharp=5:5:0.55:3:3:0', '-c:v', 'libx264', '-preset', 'medium', '-tune', 'animation', '-crf', '15', '-pix_fmt', 'yuv420p', outF], { stdio: ['pipe', 'inherit', 'inherit'] });
     const t0 = Date.now();
     for (let f = 0; f < total; f++) {
-      const d = await page.evaluate(f => { renderFrame(f); return grab(.95); }, f);
+      const d = await page.evaluate(f => { renderFrame(f); return grab(.97); }, f);
       if (!ff.stdin.write(Buffer.from(d.split(',')[1], 'base64'))) await new Promise(r => ff.stdin.once('drain', r));
       if (f % 100 === 0) console.log(`frame ${f}/${total} ${((Date.now() - t0) / 1000).toFixed(0)}s`);
     }

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Start a 2.5D STICKMAN CARTOON short from a script (or a voice-over) in one command.
 
-  python3 origin3d/new.py <slug> --script script.txt [--voice am_michael] [--speed 1.15] [--topic "Santa"]
+  python3 origin3d/new.py <slug> --script script.txt [--style cartoon|calm] [--voice am_michael] [--speed 1.12] [--topic "Santa"]
   python3 origin3d/new.py <slug> --audio my-voice.mp3 [--topic …]
   python3 origin3d/new.py <slug> --script dialogue.txt --cast "HOST=am_michael,SANTA=bm_george"   two or more voices
 
@@ -13,11 +13,12 @@ Nothing is rendered: look at it with make.py --sheet, then make.py --draft.
 import argparse, json, os, re, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 ap = argparse.ArgumentParser(); ap.add_argument('slug'); ap.add_argument('--script'); ap.add_argument('--audio'); ap.add_argument('--voice', default='am_michael')
-ap.add_argument('--speed', type=float, default=1.15); ap.add_argument('--topic'); ap.add_argument('--cast', help='SPEAKER=voice,… for a dialogue script')
+ap.add_argument('--speed', type=float, help="the voice's speed (default: the style's own, 1.12 for cartoon)"); ap.add_argument('--style', default='cartoon', help='narration style: cartoon (energetic, the default since Dec 2026) or calm'); ap.add_argument('--topic'); ap.add_argument('--cast', help='SPEAKER=voice,… for a dialogue script')
 ap.add_argument('--no-tighten', action='store_true'); ap.add_argument('--text', help='the script of a recording given with --audio (used if transcription is not reachable)')
 A = ap.parse_args()
 P = os.path.join(ROOT, 'projects', A.slug); os.makedirs(P, exist_ok=True)
 run = lambda *c: subprocess.run(list(c), cwd=ROOT, check=True)
+VOPT = ['--style', A.style] + (['--speed', str(A.speed)] if A.speed else [])
 
 speakers = []
 if A.audio:
@@ -31,13 +32,13 @@ elif A.script:
         for i, l in enumerate(lines):
             m = re.match(r'\s*([A-Z][A-Z0-9 ]*):\s*(.+)', l); spk, said = (m.group(1).strip(), m.group(2)) if m else ('HOST', l)
             d = os.path.join(P, f'.line{i}'); os.makedirs(d, exist_ok=True); open(os.path.join(d, 'line.txt'), 'w').write(said)
-            run('node', 'voice.mjs', os.path.join(d, 'line.txt'), d, '--voice', cast.get(spk, A.voice), '--speed', str(A.speed))
+            run('node', 'voice.mjs', os.path.join(d, 'line.txt'), d, '--voice', cast.get(spk, A.voice), *VOPT)
             parts.append(os.path.join(d, 'voice.mp3')); speakers.append((spk, len(said.split())))
         lst = os.path.join(P, '.lines.txt'); open(lst, 'w').write(''.join(f"file '{p}'\n" for p in parts))
         run('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c:a', 'libmp3lame', '-q:a', '2', os.path.join(P, 'voice.mp3'))
         for i in range(len(parts)): shutil.rmtree(os.path.join(P, f'.line{i}'), ignore_errors=True)
         os.remove(lst)
-    else: run('node', 'voice.mjs', A.script, P, '--voice', A.voice, '--speed', str(A.speed))
+    else: run('node', 'voice.mjs', A.script, P, '--voice', A.voice, *VOPT)
 else: sys.exit('give --script or --audio')
 def estimate_timings():
     # no transcription service: spread the script's words over the stretches of speech in the voice, by length
@@ -88,12 +89,13 @@ for i, s in enumerate(sents):
     mv = moves[i % len(moves)]
     shots.append(f"  // {' '.join(w['w'] for w in s)}\n  {{ set: 'studio', at: {at}, ...S.cam.{mv}({{ target: [0, 2.0, 0] }}) }},")
 spk_note = f"\n// speakers: {sorted(set(s for s, _ in speakers))} — give each character talk: 'NAME' so only they lip-sync" if speakers else ''
-story = f"""// {A.slug} — 2.5D STICKMAN CARTOON. First draft made by origin3d/new.py: one shot per sentence in the host studio.
+story = f"""// {A.slug} — 2.5D STICKMAN CARTOON. First draft made by origin3d/new.py: one shot per sentence in a placeholder studio (no host: build each set with the story's own people).
 // Replace the sets, cast and camera with the real storyboard (origin3d/STYLE.md).{spk_note}
 import {{ LIB }} from '../../origin3d/library.js';
-export const meta = {{ title: '{A.slug}', slug: '{A.slug}', voice: 'voice.mp3', duration: {dur}, hot: /^$/ }};
+export const meta = {{ title: '{A.slug}', slug: '{A.slug}', voice: 'voice.mp3', duration: {dur}, hot: /^$/,
+  pace: 1.45, camSpeed: 1.9, punch: .1, pulse: .03, energy: 1.2 }};   // viral defaults: quick cuts, bigger moves, bouncy acting
 export const sets = {{
-  studio: W => LIB.newsroom(W, {{ people: [{{ who: 'host', pos: [0, 0, 0], h: 2.4, talk: true, act: t => ({{ expr: 'deadpan' }}) }}] }}),
+  studio: W => LIB.newsroom(W, {{ people: [] }}),   // no host (owner's rule): replace with the story's own sets and people
 }};
 export const shots = S => [
 {chr(10).join(shots)}

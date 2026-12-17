@@ -13,6 +13,7 @@
 // Historical Library.
 import { LIB } from '../../origin3d/library.js';
 import { card, versus, OBJ, INK, RED, GOLD } from '../brand-origins-kit.js';
+// Dec 2026 round 4: the logo host's shot became a picture card (owner's rule: no main character or host).
 export const meta = {
   title: 'Corn Flakes Were an Accident', slug: 'corn-flakes-o3d', voice: 'voice.mp3', duration: 31.31,
   pace: 1.25, pulse: .025, punch: .1, camSpeed: 1.6,
@@ -62,8 +63,6 @@ export const sets = {
   court: (W, S) => LIB.office1930(W, { wall: '#c8b890', props: [['table', [0, 0, -3]], ['shelf', [-4, 0, -3.6]], ['books', [0, 1.0, -3]]],
     people: [{ who: JOHN, pos: [-1.3, 0, -1.4], h: 2.4, act: t => ({ expr: t < 28.3 ? 'furious' : 'cry', arm: t < 28.3 ? 'point' : 'facepalm', turn: .5 }) },
       { who: WILL, pos: [1.3, 0, -1.4], h: 2.4, act: t => ({ expr: t < 28.3 ? 'angry' : 'laugh', arm: t < 28.3 ? 'point' : 'cheer', turn: -.5, react: [[28.6, 'jump']] }) }] }),
-  host: (W, S) => LIB.newsroom(W, { props: [['screen', [0, 2.8, -3.6], { w: 2.4, h: 1.4, draw: bowlCard }]],
-    people: [{ who: 'host', pos: [0, 0, -.6], h: 2.4, talk: true, act: t => ({ expr: t < 20 ? 'suspicious' : 'smug', arm: 'chin' }) }] }),
 };
 
 const H = 1.5;
@@ -92,7 +91,7 @@ export const shots = S => [
   // Will tried corn. Even better.
   { set: 'kitchen', at: 17.6, tr: ['whip', .28], ...S.cam.crash({ target: [-.8, H, -1.4], dir: [-.1, .06, 1], d0: 4.6, d1: 2.2 }), cover: false },
   // But John refused to add sugar. Will added it anyway.
-  { set: 'host', at: 19.2, tr: ['page', .4], ...S.cam.push({ target: [0, H, -.6], d0: 4, d1: 2.6 }), cover: false },
+  { at: 19.2, tr: ['page', .4], graphic: bowlCard },
   { at: 19.9, graphic: sugarCard },
   { set: 'kitchen', at: 21.0, ...S.cam.ots({ over: [1.2, 1.9, -1.6], at: [-.8, H, -1.4], side: 1 }), cover: false },
   // In 1906 he started his own cereal company and signed every box.

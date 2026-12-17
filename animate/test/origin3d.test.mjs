@@ -18,9 +18,9 @@ test('origin3d: the script doctor scores a script and checks the loop', () => {
   const r = spawnSync('python3', [path.join(O3, 'script.py'), 'doctor', f, '--topic', 'glue'], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, /script score: \d+\/100/); assert.match(r.stdout, /the last line leads into the first/);
 });
-test('origin3d: the hook builder gives five patterns', () => {
+test('origin3d: the hook builder gives nine patterns', () => {
   const r = spawnSync('python3', [path.join(O3, 'script.py'), 'hooks', '--topic', 'Santa', '--twist', "wasn't made red by Coca-Cola", '--number', '1823'], { encoding: 'utf8' });
-  assert.equal(r.status, 0, r.stderr); assert.equal((r.stdout.match(/first shot:/g) || []).length, 5);
+  assert.equal(r.status, 0, r.stderr); assert.equal((r.stdout.match(/first shot:/g) || []).length, 9);
 });
 test('origin3d: every -o3d story has meta, sets and shots, a voice and word timings', async () => {
   const dirs = fs.readdirSync(path.join(HERE, '..', 'projects')).filter(d => d.endsWith('-o3d') && fs.existsSync(path.join(HERE, '..', 'projects', d, 'story.js')));

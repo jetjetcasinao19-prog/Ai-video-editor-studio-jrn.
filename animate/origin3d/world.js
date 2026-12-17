@@ -162,8 +162,18 @@ export function outdoor(o = {}) {
   if (!K.moon) set.ticks.push(clouds(scene, 12, o.sky === 'dusk' ? 0xffc0b0 : 0xffffff, 28, 70));
   if (K.moon || o.stars) { stars(scene); moon(scene, o.moon || [-40, 60, -170]); }
   ground(scene, o.ground || (o.snow ? 'snow' : 'grass'), 500, 60, o.groundOpts || {});
+  // living grass (Dec 2026): blades and wild flowers that sway, kept off the road and the water (o.tufts: false turns it off)
+  if ((o.ground || (o.snow ? 'snow' : 'grass')) === 'grass' && o.tufts !== false) { const rw = (o.roadW || 6) / 2 + .4, wt = o.water;
+    const skip = (x, z) => (o.road && Math.abs(x) < rw) || (wt && Math.abs(x - (wt.pos || [0, 0, -20])[0]) < (wt.size || [80, 80])[0] / 2 + .3 && Math.abs(z - (wt.pos || [0, 0, -20])[2]) < (wt.size || [80, 80])[1] / 2 + .3);
+    set.ticks.push(L.tufts(scene, { skip, ...(typeof o.tufts === 'object' ? o.tufts : {}), wind: o.wind ?? (o.weather ? 1.6 : 1) }));
+    if (K.sun && !K.moon && !o.weather && o.butterflies !== false) set.ticks.push(L.butterflies(scene, o.butterflies || {})); }
   life(scene, o, set);
-  if (o.road) { const r = TEX(o.road === true ? 'cobble' : o.road, [2, 30]); const m = new THREE.Mesh(new THREE.PlaneGeometry(o.roadW || 6, 240).rotateX(-Math.PI / 2), toon(0xffffff, { map: r })); m.position.y = .015; m.receiveShadow = true; scene.add(m); }
+  if (o.road) { const r = TEX(o.road === true ? 'cobble' : o.road, [2, 30]); const m = new THREE.Mesh(new THREE.PlaneGeometry(o.roadW || 6, 240).rotateX(-Math.PI / 2), toon(0xffffff, { map: r })); m.position.y = .015; m.receiveShadow = true; scene.add(m);
+    // round 2: stone curbs along both edges, and dashed lane lines on a modern road (o.curbs: false / o.lanes: false turn them off)
+    const kind = o.road === true ? 'cobble' : o.road, rw = (o.roadW || 6) / 2;
+    if (o.curbs !== false && kind !== 'dirt' && kind !== 'sand') for (const sd of [-1, 1]) { const cb = box(scene, .26, .14, 240, 0xc9c4b8, [sd * (rw + .1), .07, 0], .02); cb.receiveShadow = true; }
+    if (o.lanes !== false && (kind === 'asphalt' || kind === 'road')) { const dash = new THREE.InstancedMesh(new THREE.PlaneGeometry(.16, 1.6).rotateX(-Math.PI / 2), flat(0xf4ead0), 80), M = new THREE.Matrix4();
+      for (let i = 0; i < 80; i++) dash.setMatrixAt(i, M.makeTranslation(0, .022, -150 + i * 3.6)); scene.add(dash); } }
   if (o.mountains) hills(scene, o.mountains === true ? (o.snow ? 0xc8d6e8 : 0x7a8fb0) : o.mountains, o.snow);
   if (o.town) set.windows = town(scene, o.town, o.townRadius || [16, 40], o.lit ?? (K.moon ? .75 : o.sky === 'dusk' ? .45 : 0), o.snow, o.townSkip);
   if (o.timelapse) set.ticks.push(timelapse(scene, set, o.timelapse));
@@ -173,7 +183,7 @@ export function outdoor(o = {}) {
   return set;
 }
 // living things: o.smoke [[x,y,z]], o.birds true|{…}, o.walkers [{ a, b, n, era }], o.traffic [{ a, b, n, kind }],
-// o.weather 'rain'|'snow'|'leaves'|'mist' (or a list), o.water { size, pos, color, reflect }
+// o.weather 'rain'|'storm'|'snow'|'leaves'|'mist' (or a list), o.water { size, pos, color, reflect }
 function life(scene, o, set) {
   for (const p of o.smoke || []) set.ticks.push(L.smoke(scene, p));
   // busier backgrounds (Dec 2026): a town gets people walking in the distance, dressed for its era, and the sky gets
@@ -189,6 +199,8 @@ function life(scene, o, set) {
   for (const w0 of [].concat(o.weather || [])) { const w = typeof w0 === 'string' ? w0 : w0.kind, from = w0.from ?? -1;
     const before = scene.children.length; let tick = null;
     if (w === 'rain') { tick = L.rain(scene); set.rain = true; set.rainFrom = from; } if (w === 'snow' && !o.snow) tick = snowfall(scene); if (w === 'leaves') tick = L.leaves(scene); if (w === 'mist') tick = L.mist(scene, o.mist || {});
+    if (w === 'storm') { const r = L.rain(scene, { n: 2200 }); set.rain = true; set.rainFrom = from; const h0 = set.hemi ? set.hemi.intensity : 1, s0 = set.sun ? set.sun.intensity : 1;   // round 2: heavy rain and lightning flashes
+      tick = (t, cam) => { r(t, cam); const u = t % 5.3, f = u < .09 ? 1 : u > .16 && u < .24 ? .6 : 0; if (set.hemi) set.hemi.intensity = h0 * (1 + 2.6 * f); if (set.sun) set.sun.intensity = s0 * (1 + 1.5 * f); }; }
     const added = scene.children.slice(before);
     if (tick) set.ticks.push((t, cam) => { const on = t >= from; added.forEach(m => m.visible = on); if (on) tick(t, cam); }); }
   if (o.water) set.ticks.push(L.water(scene, o.water));
@@ -264,6 +276,7 @@ function base(scene, o, K) {
     reverb: o.reverb || null,   // 'room' | 'hall' | 'church' | 'street' | … (else it follows the ambience)
     bounce: new THREE.Color(...(o.bounce || BOUNCE[o.floor || o.ground || (K.sun ? 'grass' : 'wood')] || [.06, .05, .04])),
     amb: o.amb ?? ([].concat(o.weather || []).includes('rain') ? 'rain' : o.water ? 'harbour' : o.town === 'modern' ? 'city' : (o.props || []).some(p => p[0] === 'fireplace') ? 'fire' : K.sun ? (K.moon ? 'night' : o.traffic ? 'street' : 'birds') : 'room'),
+    dust: o.dust ?? (K.sun ? L.DUST[o.road ? 'road' : (o.ground || (o.snow ? 'snow' : 'grass'))] ?? null : null),   // footstep puffs: a colour, or null for none
     lightDir: V(...(K.sun || [-5, 9, 8])).normalize(), tint: new THREE.Color(...(o.charTint || TINT[o.sky || (K.sun ? 'day' : 'room')] || TINT.day)), sunDir: K.sun && !o.noRays ? V(...K.sun).normalize() : null };
   for (const [type, pos, opts] of o.props || []) { const p = prop(scene, type, pos, opts || {}); if (opts && opts.name) set.objs[opts.name] = p; if (p && p.tick) set.ticks.push(p.tick); }
   // set dressing: small props of the place along the edges, so no room or street looks empty (o.dress = false turns it off)
@@ -304,7 +317,14 @@ function base(scene, o, K) {
       // even ink: lines keep their on-screen thickness however near or far the character is
       const ph = p.mesh.geometry.parameters.height, pd = Math.max(.5, camera.position.distanceTo(p.mesh.position)), frac = ph / (2 * pd * Math.tan(camera.fov * Math.PI / 360));
       setInk(Math.max(.75, Math.min(2.2, .55 / frac)));
-      p.set({ t, blink: blink(t, p.seed), ...a, talk, viseme: talk && ctx.viseme ? ctx.viseme(t, spk) : null, sway: sp.x, rot: (a.rot || 0) - ant * .035, squash: (a.squash || 0) + ant * .03 + Math.sin(t * 1.7 + (p.seed || 0) * 2.3) * .008 });
+      // talk energy (Dec 2026): a speaking character bounces and rocks with the words, like a cartoon host (meta.energy, 0 = still)
+      const en = (ctx && ctx.energy) ?? 1, bob = talk && en ? talk * en : 0;
+      p.set({ t, blink: blink(t, p.seed), ...a, talk, viseme: talk && ctx.viseme ? ctx.viseme(t, spk) : null, sway: sp.x + bob * Math.sin(t * 2.2 + (p.seed || 0)) * .12,
+        rot: (a.rot || 0) - ant * .035 + bob * Math.sin(t * 3.1 + (p.seed || 0) * 1.7) * .03,
+        squash: (a.squash || 0) + ant * .03 + Math.sin(t * 1.7 + (p.seed || 0) * 2.3) * .008 + bob * Math.max(0, Math.sin(t * 7.5 + (p.seed || 0))) * .03 });
+      if (set.dust && a.walk && a.y < .5) { if (!p.dust) p.dust = L.footDust(scene, set.dust);
+        p.dust(t, a, dt => { const b = p.act(t - dt, ctx) || {}; return { x: b.x ?? p.home[0], z: b.z ?? p.home[2], flip: b.flip }; }, ph); }
+      else if (p.dust) p.dust(t, {}, null, ph);
       setInk(1);
       if (a.bubble || a.pop) { if (!p.bubble) p.bubble = bubbleCard(scene); const b = p.bubble; b.set(a.bubble ? { ...a.bubble } : { pop: a.pop }, t);
         const k = ease(Math.min(1, (t - b.since) / .22)); b.mesh.visible = true; b.mesh.scale.setScalar(.2 + .8 * k); const hh = p.mesh.geometry.parameters.height;
@@ -335,6 +355,10 @@ function hills(scene, col, snow) {
     const m = mesh(scene, geo, col, [Math.cos(a) * r, h / 2 - 1.5, Math.sin(a) * r], .3); m.castShadow = false;
     if (snow !== false) mesh(m, new THREE.ConeGeometry(h * .38, h * .3, 9), 0xffffff, [0, h * .355, 0], 0);
   }
+  // round 2: a nearer row of round green foothills in front of the peaks, for depth (its own random numbers)
+  const R = L.prng(777), near = new THREE.Color(col).lerp(new THREE.Color(snow ? 0xdfe8f2 : 0x6f9a5a), .55).getHex();
+  for (let i = 0; i < 14; i++) { const a = i / 14 * TAU + R() * .3, r = 112 + R() * 18, w = 16 + R() * 14, hh = 7 + R() * 9;
+    const m = mesh(scene, new THREE.SphereGeometry(1, 14, 8, 0, TAU, 0, Math.PI / 2), near, [Math.cos(a) * r, -1.2, Math.sin(a) * r], .25); m.scale.set(w, hh, w * .7); m.castShadow = false; }
 }
 function snowfall(scene) {
   const n = 900, g = new THREE.BufferGeometry(), p = new Float32Array(n * 3), base = [];
@@ -392,7 +416,8 @@ export function prop(scene, type, pos, o = {}) {
   const P = PROPS[type]; if (!P) throw new Error('unknown prop ' + type);
   const r = P(g, o) || {}; r.group = g;
   if (o.contact !== false && !NO_CONTACT.has(type)) { // a soft dark patch where it meets the ground
-    const b = new THREE.Box3().setFromObject(g), sz = b.getSize(V()); const c = new THREE.Mesh(new THREE.CircleGeometry(.5, 24).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: SOFT(), transparent: true, depthWrite: false, opacity: .55 }));
+    const b = new THREE.Box3().setFromObject(g), sz = b.getSize(V()); if (b.isEmpty()) return r;   // nothing drawn (e.g. a Blender model not built yet): no patch, or its NaN size breaks the camera checks
+    const c = new THREE.Mesh(new THREE.CircleGeometry(.5, 24).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: SOFT(), transparent: true, depthWrite: false, opacity: .55 }));
     c.scale.set(sz.x * 1.5 + .3, 1, sz.z * 1.5 + .3); c.position.set((b.min.x + b.max.x) / 2, pos[1] + .012, (b.min.z + b.max.z) / 2); scene.add(c); }
   return r;
 }
@@ -404,7 +429,8 @@ const PROPS = {
   column(g, o) { const h = o.h || 5; cyl(g, .32, .36, h, o.color || 0xf2ece0, [0, h / 2, 0], .05, 14); box(g, .9, .3, .9, o.color || 0xf2ece0, [0, h + .15, 0], .04); box(g, .9, .3, .9, o.color || 0xf2ece0, [0, .15, 0], .04); },
   cushion(g, o) { box(g, 2.4, .35, 1.1, o.color || 0xb8262e, [0, .18, 0], .04); for (const x of [-.8, 0, .8]) box(g, .6, .5, .25, 0xe2b64a, [x, .55, -.42], .03); },
   boat(g, o) { const hull = new THREE.Shape(); hull.moveTo(-2.4, .9); hull.lineTo(-2, 0); hull.lineTo(2, 0); hull.lineTo(2.6, .9); hull.closePath(); const geo = new THREE.ExtrudeGeometry(hull, { depth: 1.4, bevelEnabled: false }); geo.translate(0, 0, -.7); mesh(g, geo, o.color || 0x6a4228, [0, 0, 0], .04); cyl(g, .05, .06, 4, 0x5a3a22, [0, 2.6, 0], .02, 6);
-    const sail = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 2.4), toon(0xf4ead0, { side: THREE.DoubleSide })); sail.position.set(.9, 2.8, 0); g.add(sail); return { tick: t => { g.position.y = Math.sin(t * 1.5) * .06; g.rotation.z = Math.sin(t * 1.2) * .03; } }; },
+    const sail = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 2.4), toon(0xf4ead0, { side: THREE.DoubleSide })); sail.position.set(.9, 2.8, 0); g.add(sail); const y0 = g.position.y, rz = g.rotation.z, rx = g.rotation.x, ph = g.position.x * .7;   // bobs on its own waterline (it used to snap to y 0)
+    return { tick: t => { g.position.y = y0 + Math.sin(t * 1.5 + ph) * .1 + Math.sin(t * 2.7 + ph) * .03; g.rotation.z = rz + Math.sin(t * 1.2 + ph) * .05; g.rotation.x = rx + Math.sin(t * .9 + ph) * .03; } }; },
   cabin(g, o) { const w = o.w || 5, h = o.h || 2.8; for (let y = .2; y < h; y += .36) { const l = cyl(g, .19, .19, w, 0x7a4a2a, [0, y, 1.8], .03, 8); l.rotation.z = Math.PI / 2; const l2 = cyl(g, .19, .19, w, 0x6a3e22, [0, y, -1.8], .03, 8); l2.rotation.z = Math.PI / 2; } box(g, .2, h, 3.6, 0x6a3e22, [-w / 2, h / 2, 0], .03); box(g, .2, h, 3.6, 0x6a3e22, [w / 2, h / 2, 0], .03);
     const roof = mesh(g, new THREE.ConeGeometry(w * .78, 2, 4).rotateY(Math.PI / 4), o.snow ? 0xf2f6fa : 0x8a7a5a, [0, h + 1, 0], .08); roof.scale.z = .8; box(g, 1, 1.8, .1, 0x4a2a14, [0, .9, 2.02], .03); box(g, .6, 2, .6, 0x8a8078, [w * .3, h + 1.2, 0], .04); },
   fence(g, o) { const n = o.n || 8; for (let i = 0; i < n; i++) { box(g, .12, 1, .06, o.color || 0xf4f0e6, [i * .4, .5, 0], .02); } for (const y of [.35, .75]) box(g, n * .4, .1, .05, o.color || 0xf4f0e6, [(n - 1) * .2, y, -.05], .02); },

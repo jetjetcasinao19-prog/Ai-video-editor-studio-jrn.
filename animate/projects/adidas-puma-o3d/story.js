@@ -12,6 +12,7 @@
 // "the town of bent necks". Sources: Wikipedia "Dassler brothers feud"; History.com; Mental Floss; TIME; Fortune.
 import { LIB } from '../../origin3d/library.js';
 import { card, versus, OBJ, INK, RED, GOLD } from '../brand-origins-kit.js';
+// Dec 2026 round 4: the logo host's shot became a picture card (owner's rule: no main character or host).
 export const meta = {
   title: 'Adidas vs Puma: Brothers at War', slug: 'adidas-puma-o3d', voice: 'voice.mp3', duration: 34.07,
   pace: 1.25, pulse: .025, punch: .1, camSpeed: 1.6,
@@ -66,8 +67,6 @@ export const sets = {
       { who: ADI, pos: [-1.8, 0, -1.6], h: 2.4, act: t => ({ expr: 'smug', arm: 'hips', hold: t > 20.3 && t < 23 ? 'MY FACTORY' : undefined }) },
       { who: RUDI, pos: [1.8, 0, -6.6], h: 2.4, act: t => ({ expr: t < 23 ? 'angry' : 'smug', arm: t > 24.6 ? 'present' : 'hang', hold: t > 24.3 && t < 25.5 ? 'RUDA' : t >= 25.5 ? 'PUMA' : undefined, ...W.walk(t, [[22.9, [1.8, -1.6]], [24.2, [1.8, -6.6]]]) }) },
     ] }),
-  host: (W, S) => LIB.newsroom(W, { props: [['screen', [0, 2.8, -3.6], { w: 2.4, h: 1.4, draw: shoeCard }]],
-    people: [{ who: 'host', pos: [0, 0, -.6], h: 2.4, talk: true, act: t => ({ expr: t < 30 ? 'suspicious' : 'smug', arm: t > 32 ? 'point' : 'chin' }) }] }),
 };
 
 const H = 1.5, MID = [0, H, -1.4];
@@ -85,7 +84,7 @@ export const shots = S => [
   // Then the war came.
   { set: 'shelter', at: 12.7, tr: ['flash', .3], ...S.cam.push({ target: MID, d0: 5, d1: 3.4 }), shake: [13.0, .8, .4], cover: false },
   // The story goes, during an air raid, Adi cursed the enemy planes, and Rudi thought he meant him.
-  { set: 'host', at: 13.6, tr: ['page', .4], ...S.cam.push({ target: [0, H, -.6], d0: 4, d1: 2.6 }), cover: false },
+  { at: 13.6, tr: ['page', .4], graphic: shoeCard },
   { set: 'shelter', at: 14.8, tr: ['whip', .28], ...S.cam.crash({ target: [-1.1, H, -1.2], dir: [-.2, .05, 1], d0: 4, d1: 2 }), cover: false },
   { set: 'shelter', at: 16.8, ...S.cam.crash({ target: [1.1, H, -1.2], dir: [.2, .05, 1], d0: 3.6, d1: 1.9 }), cover: false },
   // In 1948 they split the company in two.

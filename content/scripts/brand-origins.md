@@ -103,3 +103,14 @@ Series badge: BRAND ORIGINS, parts 1–10 in this order. Voice: Kokoro "Michael"
 > This man is actually buried in a Pringles can. You see, chips in bags crush and go stale. In 1966, a chemist at Procter and Gamble named Fredric Baur had a fix. Make every chip the exact same curved shape, and stack them in a tube. His tube became the Pringles can. But here's the crazy part. He was so proud of it, he told his kids, when I die, bury me in one. When he first said it, his son laughed. Then in 2008, Fredric Baur died, at 89. His children kept the promise. They bought a can, and buried part of his ashes in it, near Cincinnati, Ohio. And that's why
 
 **Sources:** TIME (2008); NPR; NBC/AP; Toledo Blade; Snopes
+
+
+## Part 11 (draft, viral crew pass): Slinky
+
+**Titles:** The Slinky Was Built for a Warship · A Navy Spring Fell Off a Shelf · The Toy That Walked by Accident
+
+> The Slinky was supposed to fix a warship! In 1943, Navy engineer Richard James was building springs to keep ship gauges steady at sea. Then he knocked one off a shelf. And you won't believe it. It didn't fall. It walked! Step, step, step, all the way down to the floor. Richard raced home and showed his wife, Betty. She flipped through a dictionary and found the perfect name. Slinky! But here's the crazy part. In 1945, they took it to a Philadelphia store, right before Christmas, and nobody noticed. So Richard set up a ramp and let it walk. Boom! Four hundred sold in ninety minutes. Today, you'll find Slinkys walking down stairs all over America. And it all started because
+
+**Script doctor:** 92/100 (122 words, about 35 s, 7 words a sentence, 6 action verbs, "you" twice, loops back to the hook).
+**Sound cues:** squeak on "knocked", slidedown on "step, step, step", bonk at the floor, tada on "Slinky!", cash on "Four hundred sold".
+**Sources:** Wikipedia "Slinky" and "Richard T. James"; PBS American Experience "The Slinky"; Time "Slinky at 70".

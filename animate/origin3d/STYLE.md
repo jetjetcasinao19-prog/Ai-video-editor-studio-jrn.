@@ -3,9 +3,13 @@
 **Trigger:** "edit this in 2.5D stickman cartoon" (any spacing or capitals). Every new stickman short is made
 here. Older stickman shorts (`projects/*-toon`, `*-25d`) stay on their old engines; don't move them.
 
-Flat 2D characters (the cast and the host from the channel logo) act inside real 3D worlds (three.js, drawn in
+Flat 2D characters (the story's cast) act inside real 3D worlds (three.js, drawn in
 a headless browser), lit like the set, with a camera that never stops. The technique is measured from three
 Rick's Clips shorts; the art, the cast and the brand are our own.
+
+**No main character (owner's rule, Dec 17 2026):** new videos have no recurring host. Each shot is carried by the
+people of that story (the inventor, a customer, a fan, a passer-by of that era). The host and `W.HOST_AS` stay in
+the kit for old projects only; don't put them in a new video unless the owner asks for the host again.
 
 ## The workflow
 1. **Script.** `python3 origin3d/script.py hooks --topic … --twist …` → five opening lines. Write the script
@@ -98,7 +102,7 @@ export const music = { era: 'ragtime', moods: [[0, 'warm'], [20, 'tense']], hits
   `moods` (calm warm bright tense big), `hits` (a riser, an impact, the music drops out).
 - Effects: whoosh hit thud chime ding pop paper bells stamp coins crowd cheer applause laugh gasp pencil boing sparkle tick
   swell steps(:wood|snow|stone) door creak register shipbell splat typewriter clock thunder clink pour gulp riser impact
-  subdrop scratch honk whistle gong gallop camera buzzer stone trumpet. Real recordings in `origin3d/sfx/<type>.wav` replace the synthesized ones.
+  subdrop scratch honk whistle gong gallop camera buzzer stone trumpet, and a cartoon kit: zip slideup slidedown squeak bonk tada cash. Real recordings in `origin3d/sfx/<type>.wav` replace the synthesized ones.
 - Each set has its own bed (room fire birds night street city harbour rain underwater space) and reverb (`reverb:` to choose).
 - The narration gets EQ, a de-esser, a breath gate and a compressor; `meta.voiceFx` for radio phone echo whisper giant.
 
@@ -112,6 +116,21 @@ or over a busy picture, dark frames, three shots of one size in a row, the same 
 Voices here are English only (Kokoro); for other languages use the owner's or another voice as `voice-es.mp3` +
 `words-es.json` and render with `--lang es`. I can't listen to audio: say so when handing over.
 
+
+## Viral crew pass (Dec 2026)
+- **Voice:** `voice.mjs` and `new.py` now default to `--style cartoon`: a brighter, faster, punchier read (the hook line
+  and lines that end in "!" a touch quicker, shorter pauses, EQ and compression for a bright cartoon tone).
+  `--style calm` is the old documentary read. Groq Orpheus (`--engine groq`, voices troy or austin) is livelier still.
+- **Script:** `script.py doctor` also scores energy for a US audience: short sentences, action verbs, "you", a few "!",
+  no slow YouTube opener, no passive voice, US spelling and miles/feet/pounds. `hooks` gives nine patterns.
+- **Living worlds:** grass grounds grow thousands of swaying blades with wild flowers (`tufts: false` or
+  `tufts: { n, clear }`, `wind: 1.6` for a gusty day), clouds drift across the sky all film, water has crossing waves,
+  sparkles and a foam edge, and boats bob on their own waterline.
+- **Acting:** a speaking character bounces and rocks with the words (`meta.energy`, 1 by default, 0 = still), and
+  walking or running feet kick up dust on dirt, sand, snow, roads and stone (`dust: '#hex'` on a set, `dust: null` off).
+- **Cartoon sounds:** `zip slideup slidedown squeak bonk tada cash` for gags, reveals and money beats.
+- **New drafts** from `new.py` start with quick cuts (`pace 1.45`), bigger camera moves (`camSpeed 1.9`), zoom punches,
+  and a caption pulse (no host).
 
 ## Pace and angles (Dec 2026)
 - `meta.pace: 1.45` cuts every longer shot on spoken words into quicker shots of the same moment from new angles
@@ -314,3 +333,7 @@ lines, no cut punch, a gentle word punch (≤ .04) — smooth moving shots inste
 about 23 shots a minute, low and wide angles, one or two long journey moves, a light change in the last act
 (`meta.light` near 80 % of the length), captions one or two words at ~70 % height, sharp pictures. Use it on every new
 2.5D short.
+
+### Round 4 (Dec 2026): Rick's clip camera and super realistic detail
+- `film.js` adds a beat pulse to every shot's own camera: a 4% zoom (through fov) on each spoken word that starts a new chunk (at least .38 s apart), fading in .22 s, plus a 6% punch that settles right after each cut. Turn it off with `meta.rick: false`, or tune it with `meta.rick: { beat, beatDur, cut }`.
+- Detail: supersampling 1.5x by default (was 1.25), a 5-step toon ramp (softer, rounder shading), 2048 shadow maps with a normal bias (crisp contact shadows without acne), and a slightly stronger final unsharp in `make.py`.

@@ -298,8 +298,10 @@ node transcribe.mjs projects/<slug>/voice.mp3 projects/<slug> --fix "Mark=Marc"
 **2b. Only a script, no recording?** Save it as `projects/<slug>/script.txt`
 (blank line = paragraph pause, "..." = dramatic pause), then:
 ```bash
-node voice.mjs projects/<slug>/script.txt projects/<slug> --speed 1.1
+node voice.mjs projects/<slug>/script.txt projects/<slug>            # cartoon style: bright and energetic
 ```
+The default read is `--style cartoon` (Dec 2026, the owner asked for an energetic cartoon voice for US viewers
+of any age): quicker, shorter pauses, a punchier hook, bright EQ. `--style calm` is the old documentary read.
 **The narrator is Kokoro "Michael" (`am_michael`, the default)** — the owner's
 choice (Dec 2026): if the owner sends a voice-over, use their recording; if not,
 always use Michael. Other Kokoro voices: `af_heart`, `af_bella`,
