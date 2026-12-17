@@ -9,6 +9,23 @@ function limbPts(ox, oy, side, a1, a2, l1, l2) {
   const b = a1 + a2; const hx = ex + side * Math.sin(b) * l2, hy = ey + Math.cos(b) * l2;
   return [[ox, oy], [ex, ey], [hx, hy], b];
 }
+// clothes on the limbs: sleeves, trousers and bare skin read as real people while keeping the bold 2D ink.
+// Off per figure with clothes:false, or for a whole reel with window.CHAR = { clothes: false }.
+const CHAR = Object.assign({ clothes: true }, (typeof window !== 'undefined' && window.CHAR) || {});
+function limbStroke(ctx, p, w, col, n = 3) { ctx.beginPath(); ctx.moveTo(...p[0]); for (let i = 1; i < n; i++) ctx.lineTo(...p[i]); ctx.lineWidth = w; ctx.strokeStyle = col; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke(); }
+function clothLimb(ctx, p, col, w, upperOnly) {
+  const q = upperOnly ? [p[0], [(p[0][0] + p[1][0] * 2) / 3 * 1, (p[0][1] + p[1][1] * 2) / 3]] : p, n = upperOnly ? 2 : 3;
+  limbStroke(ctx, q, w + .016, INK, n); limbStroke(ctx, q, w, col, n);
+  ctx.save(); ctx.translate(-w * .18, -w * .1); limbStroke(ctx, q, w * .28, 'rgba(255,255,255,.18)', n); ctx.restore();
+  ctx.save(); ctx.translate(w * .22, w * .12); limbStroke(ctx, q, w * .3, 'rgba(10,5,20,.2)', n); ctx.restore();
+}
+function limbLooks(o, cols) {
+  const k = o.outfit, skin = HEAD;
+  const jacket = k === 'suit' ? (o.jacket || '#2e3442') : k === 'labcoat' ? (o.jacket || '#f7f7f4') : k === 'uniform' ? (o.jacket || '#25407a') : k === 'hoodie' ? (o.jacket || cols[0]) : cols[0];
+  const arm = o.sleeve || (k === 'dress' ? skin : jacket), short = k === 'tee' || k === 'dress' || o.shortSleeves;
+  const legs = o.pants || (k === 'dress' || o.skirt ? skin : k === 'suit' || k === 'uniform' ? jacket : k === 'labcoat' ? '#3b4150' : '#3c4a66');
+  return { arm, short, legs, skin };
+}
 function drawStick(ctx, o) {
   if (o.live != null || o.talk) o = liveFigure(o);
   if (o.gait) { const g = o.gait; o = Object.assign({}, o, { legs: o.legs || g.legs, arms: o.arms || g.arms, bob: (o.bob || 0) + g.bob, lean: (o.lean || 0) + g.lean, squash: (o.squash || 1) * (g.squash || 1), profile: true }); }
@@ -22,7 +39,8 @@ function drawStick(ctx, o) {
   if (o.alpha != null) ctx.globalAlpha = o.alpha;
   // contact shadow
   if (o.shadow !== false && !sil) {
-    ctx.save(); ctx.scale(s, s); ellipse(ctx, 0, 0, .2 * (o.shadowScale || 1), .035 * (o.shadowScale || 1)); ctx.fillStyle = 'rgba(40,20,30,.22)'; ctx.fill(); ctx.restore();
+    const ss = o.shadowScale || 1; if (typeof softShadow === 'function') { softShadow(ctx, s * .03 * ss, 0, s * .26 * ss, s * .045 * ss, .42); softShadow(ctx, 0, 0, s * .12 * ss, s * .02 * ss, .4); }
+    else { ctx.save(); ctx.scale(s, s); ellipse(ctx, 0, 0, .2 * ss, .035 * ss); ctx.fillStyle = 'rgba(40,20,30,.22)'; ctx.fill(); ctx.restore(); }
   }
   ctx.scale(s * flip, s * (o.squash || 1)); ctx.scale(1, 1);
   ctx.rotate(o.lean || 0);
@@ -30,14 +48,17 @@ function drawStick(ctx, o) {
   const legs = o.legs || { L: [.12, -.05], R: [.12, -.05] };
   const arms = o.arms || { L: [.35, -.15], R: [.35, -.15] };
   const hipY = -.3, shY = -.535;
+  const dressed = !sil && CHAR.clothes && o.clothes !== false, LK = dressed ? limbLooks(o, o.cols || PAL.red) : null;
   // legs
   const legP = {};
   for (const [k, side] of [['L', -1], ['R', 1]]) {
     const [a1, a2] = legs[k];
     const p = limbPts(side * .055, hipY, side, a1, a2, .155, .155); legP[k] = p;
-    ctx.beginPath(); ctx.moveTo(...p[0]); ctx.lineTo(...p[1]); ctx.lineTo(...p[2]);
-    ctx.lineWidth = limbW; ctx.strokeStyle = ink; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
-    ellipse(ctx, p[2][0] + (o.profile ? .022 : side * .022), p[2][1] + .004, .042, .022, 0); ctx.fillStyle = sil || o.shoes || ink; ctx.fill();
+    if (dressed) clothLimb(ctx, p, LK.legs, LK.legs === LK.skin ? .03 : .05);
+    else { ctx.beginPath(); ctx.moveTo(...p[0]); ctx.lineTo(...p[1]); ctx.lineTo(...p[2]);
+    ctx.lineWidth = limbW; ctx.strokeStyle = ink; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke(); }
+    ellipse(ctx, p[2][0] + (o.profile ? .022 : side * .022), p[2][1] + .004, dressed ? .048 : .042, dressed ? .025 : .022, 0); ctx.fillStyle = sil || o.shoes || (dressed ? '#2e2420' : ink); ctx.fill();
+    if (dressed && !o.shoes) { ctx.lineWidth = .01; ctx.strokeStyle = INK; ctx.stroke(); }
     if (o.shoes && !sil) { ctx.lineWidth = .01; ctx.strokeStyle = INK; ctx.stroke(); ellipse(ctx, p[2][0] + (o.profile ? .03 : side * .03), p[2][1] - .006, .014, .006); ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.fill(); }
   }
   // torso (bean)
@@ -56,6 +77,9 @@ function drawStick(ctx, o) {
     if (o.vest) { ctx.save(); torso(); ctx.clip(); ctx.fillStyle = o.vest; ctx.fillRect(-tw / 2 - .01, tTop, .07, 1); ctx.fillRect(tw / 2 - .06, tTop, .07, 1); ctx.restore(); }
     if (o.belt !== false && !o.outfit) { ctx.save(); torso(); ctx.clip(); ctx.fillStyle = '#4a2c1c'; ctx.fillRect(-tw, -.34, tw * 2, .035); ctx.fillStyle = '#e8c04a'; ctx.fillRect(-.022, -.343, .044, .041); ctx.restore(); }
     shadeShape(ctx, torso, 1, .18, .38, [-tw / 2, tTop, tw, tBot - tTop]);
+    if (dressed) { ctx.save(); torso(); ctx.clip(); const cg = ctx.createLinearGradient(-tw / 2, 0, tw / 2, 0); cg.addColorStop(0, 'rgba(255,248,230,.18)'); cg.addColorStop(.5, 'rgba(255,248,230,0)'); ctx.fillStyle = cg; ctx.fillRect(-tw, tTop, tw * 2, 1);
+      const ng = ctx.createLinearGradient(0, tTop, 0, tTop + .07); ng.addColorStop(0, 'rgba(10,5,20,.35)'); ng.addColorStop(1, 'rgba(10,5,20,0)'); ctx.fillStyle = ng; ctx.fillRect(-tw, tTop, tw * 2, .07);
+      ctx.beginPath(); ctx.moveTo(-.05, tBot - .02); ctx.quadraticCurveTo(-.02, tBot - .08, -.04, tBot - .13); ctx.moveTo(.06, tBot - .015); ctx.quadraticCurveTo(.035, tBot - .07, .05, tBot - .11); ctx.lineWidth = .006; ctx.strokeStyle = 'rgba(10,5,20,.22)'; ctx.stroke(); ctx.restore(); }
     torso(); fillStroke(ctx, null, lw);
   }
   // arms
@@ -67,10 +91,12 @@ function drawStick(ctx, o) {
     else [a1, a2] = arms[k];
     const p = limbPts(side * .1, shY, side, a1, a2, .14 * al, .13 * al); handP[k] = p;
     if (o.propBehind) o.propBehind(ctx, k, p[2], p[3], side);
-    ctx.beginPath(); ctx.moveTo(...p[0]); ctx.lineTo(...p[1]); ctx.lineTo(...p[2]);
-    ctx.lineWidth = limbW; ctx.strokeStyle = ink; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+    if (dressed) { if (LK.short) clothLimb(ctx, p, LK.skin, .03); clothLimb(ctx, p, LK.short ? (LK.arm === LK.skin ? LK.skin : LK.arm) : LK.arm, LK.arm === LK.skin ? .03 : .048, LK.short && LK.arm !== LK.skin); }
+    else { ctx.beginPath(); ctx.moveTo(...p[0]); ctx.lineTo(...p[1]); ctx.lineTo(...p[2]);
+    ctx.lineWidth = limbW; ctx.strokeStyle = ink; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke(); }
     if (o.prop) o.prop(ctx, k, p[2], p[3], side);
-    circle(ctx, p[2][0], p[2][1], .03); ctx.fillStyle = ink; ctx.fill();
+    if (dressed) { circle(ctx, p[2][0], p[2][1], .034); ctx.fillStyle = HEAD; ctx.fill(); ctx.lineWidth = .011; ctx.strokeStyle = INK; ctx.stroke(); circle(ctx, p[2][0] + .008, p[2][1] + .008, .02); ctx.fillStyle = 'rgba(120,100,90,.18)'; ctx.fill(); }
+    else { circle(ctx, p[2][0], p[2][1], .03); ctx.fillStyle = ink; ctx.fill(); }
   }
   // head
   const hr = .19, hx = 0, hy = -.765;
@@ -80,6 +106,8 @@ function drawStick(ctx, o) {
     circle(ctx, hx, hy, hr); ctx.fillStyle = HEAD; ctx.fill();
     ctx.save(); circle(ctx, hx, hy, hr); ctx.clip(); circle(ctx, hx - .05, hy - .045, hr * 1.02); ctx.fillStyle = 'rgba(0,0,0,0)';
     ctx.beginPath(); ctx.arc(hx, hy, hr + .01, 0, TAU); ctx.arc(hx - .045, hy - .04, hr * 1.0, 0, TAU, true); ctx.fillStyle = HEAD_SH; ctx.fill(); ctx.restore();
+    if (CHAR.clothes && o.clothes !== false) { ctx.save(); circle(ctx, hx, hy, hr); ctx.clip(); const hg = ctx.createRadialGradient(hx - hr * .4, hy - hr * .45, hr * .05, hx, hy, hr * 1.1); hg.addColorStop(0, 'rgba(255,255,255,.55)'); hg.addColorStop(.45, 'rgba(255,255,255,0)'); hg.addColorStop(1, 'rgba(120,90,110,.16)'); ctx.fillStyle = hg; ctx.fillRect(hx - hr, hy - hr, hr * 2, hr * 2);
+      ellipse(ctx, hx + (o.face && o.face.turn || 0) * .06, hy + hr * .98, hr * .6, hr * .12); ctx.fillStyle = 'rgba(90,60,70,.12)'; ctx.fill(); ctx.restore(); }
     if (o.blush) { ellipse(ctx, hx - .1, hy + .06, .035, .02); ellipse(ctx, hx + .1, hy + .06, .035, .02); ctx.fillStyle = 'rgba(240,120,120,.35)'; ctx.fill(); }
     const fl = (o.face || {}).flush;
     if (fl) { ctx.save(); circle(ctx, hx, hy, hr); ctx.clip(); const g = ctx.createLinearGradient(0, hy - hr, 0, hy + hr); const c = fl === 'green' ? '90,190,90' : fl === 'blue' ? '110,150,230' : '235,60,50'; g.addColorStop(0, `rgba(${c},${(o.face.flushAmt || .75)})`); g.addColorStop(.75, `rgba(${c},0)`); ctx.fillStyle = g; ctx.fillRect(hx - hr, hy - hr, hr * 2, hr * 2); ctx.restore(); }
