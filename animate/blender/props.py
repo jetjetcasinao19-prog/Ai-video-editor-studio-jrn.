@@ -467,12 +467,12 @@ def coil(path, n_turns, r, wire, rgb, steps_per_turn=36):
     bpy.context.view_layer.objects.active = o; o.select_set(True); bpy.ops.object.convert(target='MESH'); return o
 
 def slinky():
-    """A Slinky standing on end: 60 flat turns of steel wire, 0.3 m wide (a hero size, 4x life) and 0.2 m tall."""
-    coil(lambda s: (0, 0, .012 + s * .2), 60, .15, .007, (.78, .80, .83))
+    """A Slinky standing on end: 40 turns of steel wire, 0.3 m wide (a hero size, 4x life) and 0.2 m tall."""
+    coil(lambda s: (0, 0, .012 + s * .2), 40, .15, .0025, (.78, .80, .83))
 
 def slinky_arch():
     """A Slinky mid-step, the classic walking arch: one end on a step, the other 0.3 m lower, bent over the top."""
-    coil(lambda s: (-.22 + .44 * s, 0, .16 * math.sin(math.pi * s) + (1 - s) * .22 + .02), 70, .15, .007, (.78, .80, .83))
+    coil(lambda s: (-.22 + .44 * s, 0, .16 * math.sin(math.pi * s) + (1 - s) * .22 + .02), 60, .15, .003, (.78, .80, .83))
 
 def staircase():
     """A home staircase, 1.2 m wide and 1.6 m tall: 8 wooden steps climbing away from the camera (+y here, -z in the engine),
