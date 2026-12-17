@@ -1,10 +1,10 @@
 // SAMPLE for review (round 3, Dec 17 2026): mickey-mouse-viral-o3d with no host (owner's rule: no main character in new
-// videos; a young fan at home closes it) and a gentler New York crash zoom so no face is cut. Delete it if you don't keep it.
+// videos; a fan at home closes it) and a gentler New York crash zoom so no face is cut. Delete it if you don't keep it.
 // "Mickey Was Plan B" — 2.5D STICKMAN CARTOON (origin3d) remake of ../mickey-mouse-vox, on its voice-over
 // (tightened with tighten.py --speed 1.12). Everyday Origins, part 2.
 // Walt at his drawing desk; the hit rabbit cartoon (a title card, the character is never drawn); New York: a contract
 // stamped UNIVERSAL and his animators walking out; the train home; Ub Iwerks sketching a generic mouse in pencil; a
-// cartoon with sound; the Colony Theatre, the screen shows a paddle wheel and music notes; 2024 public domain; a young fan at home.
+// cartoon with sound; the Colony Theatre, the screen shows a paddle wheel and music notes; 2024 public domain; a fan at home.
 // Mickey himself is NEVER drawn (owner's rule) — we see the sketch of a plain mouse, the theatre and the crowd.
 // Blender props: projector, film_reel, steamboat.
 //
@@ -119,9 +119,9 @@ export const sets = {
     people: [{ who: WALT, pos: [3.6, 0, -2.2], h: 2.4, act: t => ({ expr: t < 26.8 ? 'nervous' : 'starstruck', arm: t < 26.8 ? 'hang' : 'cheer', react: [[26.9, 'jump']] }) }] }),
   river: (W, S) => W.outdoor({ sky: 'day', ground: 'grass', town: null, mountains: true, water: { size: [80, 30], pos: [0, 0, -12], color: 0x3a6a8a },
     props: [['model', [0, .1, -12], { name: 'steamboat', scale: .55, rot: .3 }], ['tree', [-6, 0, -3]], ['bush', [4, 0, -2]]] }),
-  fan: (W, S) => W.room({ wallTex: 'wallpaper', wall: '#2a2a3a', wall2: 'rgba(255,255,255,.06)', floor: 'planks', window: 'city', lamp: true,
+  fan: (W, S) => W.room({ wall: '#2a2a3a', floor: 'planks', lamp: true,   // a calm plain wall keeps the captions readable
     props: [['model', [-2.4, 0, -2.6], { name: 'projector', scale: 1.1, rot: .6 }], ['model', [2.4, .98, -2.6], { name: 'film_reel', scale: .9, rot: -.5 }], ['desk', [2.4, 0, -2.6]]],
-    people: [{ who: 'kid', pos: [0, 0, -.6], h: 2.4, act: t => ({ expr: t < 34.5 ? 'starstruck' : 'grin', arm: t > 31.9 && t < 33 ? 'point' : 'hips' }) }] }),
+    people: [{ who: 'suit', pos: [0, 0, -.6], h: 2.4, act: t => ({ expr: t < 34.5 ? 'starstruck' : 'grin', arm: t > 31.9 && t < 33 ? 'point' : 'hips' }) }] }),
 };
 
 const H = 1.5, WALT0 = [-.4, H, -1.4];
