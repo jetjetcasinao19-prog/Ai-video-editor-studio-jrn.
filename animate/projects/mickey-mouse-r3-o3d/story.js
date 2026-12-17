@@ -107,7 +107,8 @@ export const sets = {
     people: [
       { who: BOSS, pos: [.8, 0, -3.0], h: 2.4, talk: true, act: t => ({ expr: t < 10.8 ? 'smug' : 'grin', arm: t < 10.8 ? 'point' : 'hips' }) },
       { who: WALT, pos: [-1.2, 0, -1.2], h: 2.4, act: t => ({ expr: t < 9.7 ? 'worried' : t < 10.8 ? 'shock' : 'cry', arm: t < 10.8 ? 'hang' : 'facepalm', react: [[9.75, 'doubletake']] }) },
-      ...[0, 1, 2].map(i => ({ who: ANIM(i), pos: [-3.2 + i * 1.1, 0, -3.2], h: 2.3, act: t => { const k = Math.min(1, Math.max(0, (t - 10.9 - i * .25) / 1.7)); return { hide: t < 10.7, x: -3.2 + i * 1.1 + 2.4 * k, z: -3.2 - i * .3, flip: false, walk: k > 0 && k < 1 ? 2.2 : 0, expr: 'smug', arm: i === 1 ? 'wave' : 'hang' }; } })),
+      ...[0, 1, 2].map(i => ({ who: ANIM(i), pos: [-3.2 + i * 1.1, 0, -3.2], h: 2.3, act: t => { const k = Math.min(1, Math.max(0, (t - 10.9 - i * .25) / 1.7)); return { hide: t < 10.7 || t >= 12.1,   // gone once the camera crashes in on Walt (a half-cut face at the frame edge)
+ x: -3.2 + i * 1.1 + 2.4 * k, z: -3.2 - i * .3, flip: false, walk: k > 0 && k < 1 ? 2.2 : 0, expr: 'smug', arm: i === 1 ? 'wave' : 'hang' }; } })),
     ] }),
   train: (W, S) => W.room({ w: 7, d: 5, h: 3.6, wallTex: 'wood', wall: '#7a4a2a', floor: 'planks', window: 'day', windowAt: [0, 2],
     props: [['sofa', [0, 0, -1.6], { color: 0x3a5a3a }], ['candle', [2, 1.2, -2.2]]],
@@ -120,7 +121,7 @@ export const sets = {
     props: [['model', [0, .1, -12], { name: 'steamboat', scale: .55, rot: .3 }], ['tree', [-6, 0, -3]], ['bush', [4, 0, -2]]] }),
   fan: (W, S) => W.room({ wallTex: 'wallpaper', wall: '#2a2a3a', wall2: 'rgba(255,255,255,.06)', floor: 'planks', window: 'city', lamp: true,
     props: [['model', [-2.4, 0, -2.6], { name: 'projector', scale: 1.1, rot: .6 }], ['model', [2.4, .98, -2.6], { name: 'film_reel', scale: .9, rot: -.5 }], ['desk', [2.4, 0, -2.6]]],
-    people: [{ who: 'kid', pos: [0, 0, -.6], h: 2.1, act: t => ({ expr: t < 34.5 ? 'starstruck' : 'grin', arm: t > 31.9 && t < 33 ? 'point' : 'hips' }) }] }),
+    people: [{ who: 'kid', pos: [0, 0, -.6], h: 2.4, act: t => ({ expr: t < 34.5 ? 'starstruck' : 'grin', arm: t > 31.9 && t < 33 ? 'point' : 'hips' }) }] }),
 };
 
 const H = 1.5, WALT0 = [-.4, H, -1.4];
