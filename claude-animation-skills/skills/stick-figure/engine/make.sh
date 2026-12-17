@@ -29,6 +29,8 @@ case "$VOICE" in
 esac
 # trim leading/trailing silence so the hook lands on frame 1
 ffmpeg -v error -y -i audio/vo.wav -af "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse" audio/vo_trim.wav && mv audio/vo_trim.wav audio/vo.wav
+# cut dead air: every pause longer than 0.16 s drops to 0.10 s (the voice itself is untouched; DEADAIR=0 skips it)
+[ "${DEADAIR:-1}" = "0" ] || "$PY" "$ENGINE/tools/deadair.py" audio/vo.wav
 
 echo "== aligning words to the voice"
 "$PY" "$ENGINE/tools/align.py" audio/vo.wav
