@@ -416,7 +416,8 @@ export function prop(scene, type, pos, o = {}) {
   const P = PROPS[type]; if (!P) throw new Error('unknown prop ' + type);
   const r = P(g, o) || {}; r.group = g;
   if (o.contact !== false && !NO_CONTACT.has(type)) { // a soft dark patch where it meets the ground
-    const b = new THREE.Box3().setFromObject(g), sz = b.getSize(V()); const c = new THREE.Mesh(new THREE.CircleGeometry(.5, 24).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: SOFT(), transparent: true, depthWrite: false, opacity: .55 }));
+    const b = new THREE.Box3().setFromObject(g), sz = b.getSize(V()); if (b.isEmpty()) return r;   // nothing drawn (e.g. a Blender model not built yet): no patch, or its NaN size breaks the camera checks
+    const c = new THREE.Mesh(new THREE.CircleGeometry(.5, 24).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: SOFT(), transparent: true, depthWrite: false, opacity: .55 }));
     c.scale.set(sz.x * 1.5 + .3, 1, sz.z * 1.5 + .3); c.position.set((b.min.x + b.max.x) / 2, pos[1] + .012, (b.min.z + b.max.z) / 2); scene.add(c); }
   return r;
 }

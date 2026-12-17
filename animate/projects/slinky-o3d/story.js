@@ -63,7 +63,6 @@ const walkCard = card({ bg: '#e9dfc8', title: 'IT WALKED!', sub: 'STEP, STEP, ST
 const nameCard = card({ bg: '#1d2633', title: '“SLINKY”', sub: 'BETTY FOUND IT IN A DICTIONARY', color: '#f4ead0', subColor: GOLD, draw: coilUp, lines: false });
 const flopCard = card({ bg: '#e9dfc8', title: 'PHILADELPHIA, 1945', sub: 'NOBODY NOTICED', draw: coilUp, stamp: 'IGNORED', stampColor: RED });
 const salesCard = versus({ title: 'ONE RAMP LATER', a: ['BEFORE', '0 SOLD', '#8e2a30'], b: ['90 MINUTES', '400 SOLD', '#2a7a3a'] });
-const stairsCard = card({ bg: '#e8eef2', title: 'ALL OVER AMERICA', sub: 'DOWN EVERY STAIRCASE', draw: coilWalk, lines: false });
 
 export const sets = {
   // 1943: a Navy dock with a grey cruiser, Richard holding a test spring
@@ -84,12 +83,12 @@ export const sets = {
     props: [['counter', [0, 0, -2.8], { w: 4 }], ['xmastree', [-4.2, 0, -3.4]], ['shelf', [4.4, 0, -3.8]], ['sign', [2.6, 0, -3.6], { text: 'TOYS' }], ['model', [-.6, 1.05, -2.8], { name: 'slinky', scale: 1.4 }], ['model', [.7, 1.05, -2.8], { name: 'slinky', scale: 1.4 }], ['frame', [0, 2.8, -4.3], { w: 1.2, h: .9, draw: flopCard }]],
     people: [{ who: RICH, pos: [0, 0, -3.5], h: 2.3, act: t => t < 23.8 ? { expr: t < 22.8 ? 'smile' : 'sad', arm: t < 22.8 ? 'present' : 'hang' } : { expr: t < 25.4 ? 'determined' : 'starstruck', arm: t < 25.4 ? 'point' : 'cheer', react: [[25.5, 'jump']] } },
       ...[0, 1, 2, 3].map(i => ({ who: SHOP(i), pos: [-5 + i * 3, 0, -1.2 - (i % 2) * .5], h: 2.2,
-        act: t => t < 24.6 ? { x: ((-6 + i * 3.3 + (t - 18.6) * 1.3) % 12) - 6, z: -1.2 - (i % 2) * .5, walk: 1.4, expr: 'deadpan', arm: 'hang' }
+        act: t => t < 24.6 ? { x: -2.7 + i * 1.8 + .7 * Math.sin(t * .7 + i * 1.7), z: -1.4 - (i % 2) * .5, walk: 1.1, flip: Math.cos(t * .7 + i * 1.7) < 0, expr: 'deadpan', arm: 'hang' }
           : { x: -2.4 + i * 1.6, z: -1.3 - (i % 2) * .4, expr: 'starstruck', arm: i % 2 ? 'cheer' : 'point', react: [[25.5 + i * .08, 'jump']], pop: t < 26.2 ? '!' : null } }))] }),
   // today: a family staircase with a Slinky walking down it, two kids cheering
   stairs: (W, S) => W.room({ wallTex: 'plaster', wall: '#e8e2d4', floor: 'planks', floorOpts: { color: '#9a6a44' }, window: 'day', grade: ['#ffd0a0', .1],
     props: [['model', [.4, 0, -3.6], { name: 'staircase', scale: 1.5 }], ['model', [.4, 1.5, -2.2], { name: 'slinky_arch', scale: 2.2, rot: -1.57 }], ['plant', [-3.6, 0, -3.2]], ['rug', [0, .01, -1.2]]],
-    people: [0, 1].map(i => ({ who: KID(i), pos: [-1.8 + i * 3.6, 0, -1.2], h: 1.8, act: t => ({ expr: t < 29.4 ? 'surprised' : 'laugh', arm: t < 29.4 ? 'point' : 'cheer', react: [[29.16 + i * .1, 'hop']] }) })) }),
+    people: [0, 1].map(i => ({ who: KID(i), pos: [-1.4 + i * 2.8, 0, -1.9], h: 1.8, act: t => ({ expr: t < 29.4 ? 'surprised' : 'laugh', arm: t < 29.4 ? 'point' : 'cheer', react: [[29.16 + i * .1, 'hop']] }) })) }),
 };
 
 const H = 1.5, R0 = [0, H, -1.4];
@@ -102,7 +101,7 @@ export const shots = S => [
   { at: 4.0, graphic: navyCard },
   { set: 'shop', at: 5.3, tr: ['whip', .28], ...S.cam.push({ target: [-.2, H, -1.6], d0: 5.5, d1: 3.4 }), cover: false },
   // Then he knocked one off a shelf.
-  { set: 'shop', at: 7.15, ...S.cam.crash({ target: [-.2, H, -1.6], dir: [-.2, .05, 1], d0: 4.6, d1: 2.2 }), shake: [7.46, .4, .05], cover: false },
+  { set: 'shop', at: 7.15, ...S.cam.crash({ target: [-.2, H, -1.6], dir: [-.75, .08, 1], d0: 4.6, d1: 2.4 }), shake: [7.46, .4, .05], cover: false },
   // And you won't believe it. It didn't fall. It walked!
   { set: 'shop', at: 8.45, ...S.cam.orbit({ target: [-1.2, .5, -1.2], r: 2.6, h: .6, from: 35, to: -15 }), cover: false },
   { at: 10.2, graphic: walkCard },
@@ -117,18 +116,17 @@ export const shots = S => [
   // But here's the crazy part. In 1945, they took it to a Philadelphia store, right before Christmas,
   { set: 'store', at: 17.35, tr: ['page', .4], ...S.cam.drone({ points: [[-6, 4.6, 7], [-2, 3.2, 3.6], [0, 2.4, 1.8]], look: [0, 1.4, -2.8] }), cover: false },
   { set: 'store', at: 19.6, ...S.cam.side({ target: [0, H, -2.4], yaw: 30, d: 3.6 }), cover: false },
-  { set: 'store', at: 21.1, ...S.cam.high({ target: [0, 1.0, -2], yaw: 0, d: 4.2 }), cover: false },
+  { set: 'store', at: 21.1, ...S.cam.low({ target: [0, 1.9, -3.5], yaw: -35, d: 2.2 }), cover: false },
   // and nobody noticed.
   { at: 22.8, graphic: flopCard },
   // So Richard set up a ramp and let it walk. Boom!
   { set: 'store', at: 23.75, ...S.cam.push({ target: [0, H, -3.4], d0: 5, d1: 3.2 }), cover: false },
-  { set: 'store', at: 25.45, ...S.cam.crash({ target: [0, H, -2.2], dir: [.18, .06, 1], d0: 5.5, d1: 2.8 }), shake: [25.5, .4, .06], cover: false },
+  { set: 'store', at: 25.45, ...S.cam.crash({ target: [0, 1.7, -3.0], dir: [.8, .1, 1], d0: 6.5, d1: 4.2 }), shake: [25.5, .4, .06], cover: false },
   // Four hundred sold in ninety minutes.
   { at: 26.3, graphic: salesCard },
   // Today, you'll find Slinkys walking down stairs all over America.
   { set: 'stairs', at: 27.75, tr: ['whip', .28], ...S.cam.drone({ points: [[-4.5, 2.6, 4], [-1.5, 2.2, 2], [.6, 2.0, .8]], look: [.4, 1.4, -2.6] }), cover: false },
-  { set: 'stairs', at: 29.1, ...S.cam.low({ target: [.4, 1.2, -2.4], yaw: 15, d: 3 }), cover: false },
-  { at: 30.0, graphic: stairsCard },
+  { set: 'stairs', at: 29.1, ...S.cam.low({ target: [.4, 1.3, -2.4], yaw: -40, d: 3.4 }), cover: false },
   // And it all started because → back to Richard and the warship, like the first shot
   { set: 'dock', at: 30.9, tr: ['dissolve', .3], ...S.cam.push({ target: R0, dir: [.14, .05, 1], d0: 6, d1: 4.4 }), speed: 1, cover: false },
 ];

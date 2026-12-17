@@ -72,6 +72,8 @@ jobs:
       - name: Browser and tools
         run: |
           pip install playwright numpy scipy soundfile pillow
+          # the runner's Microsoft apt mirror sometimes answers 403 and fails the whole install; Chromium needs nothing from it
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft*.list /etc/apt/sources.list.d/microsoft*.sources
           python -m playwright install --with-deps chromium
           sudo apt-get install -y -qq ffmpeg
       - name: Draw this machine's piece
@@ -105,6 +107,8 @@ jobs:
         with: {python-version: '3.13'}
       - run: |
           pip install playwright numpy scipy soundfile pillow
+          # the runner's Microsoft apt mirror sometimes answers 403 and fails the whole install; Chromium needs nothing from it
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft*.list /etc/apt/sources.list.d/microsoft*.sources
           python -m playwright install --with-deps chromium
           sudo apt-get install -y -qq ffmpeg
       - uses: actions/download-artifact@v4

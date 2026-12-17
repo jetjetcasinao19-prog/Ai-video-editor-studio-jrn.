@@ -1,4 +1,4 @@
 # 2.5D STICKMAN CARTOON shorts to render in the cloud (one project folder per line); pushing a change starts it
-# round 4 samples: Rick's clip camera and clarity
+# round 4 samples, second pass: Slinky framing fixes, prop shadow fix
 slinky-o3d
 mickey-mouse-r3-o3d
