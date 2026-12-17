@@ -49,8 +49,11 @@ if [ "${AUDIO_ONLY:-0}" != "1" ] || [ ! -f silent.mp4 ]; then
     ids=""; for ((i = w; i < N; i += WORKERS)); do ids="${ids:+$ids,}$i"; done
     [ -n "$ids" ] && { node "$ENGINE/tools/render.js" segments "$ids" > "seg/log$w.txt" 2>&1 & pids+=($!); }
   done
-  for p in "${pids[@]}"; do wait "$p"; done
-  [ "$(ls seg/shot_??.mp4 | wc -l)" -eq "$N" ] || { echo "a shot failed to render, see $DIR/seg/log*.txt"; exit 1; }
+  bad=0; for p in "${pids[@]}"; do wait "$p" || bad=1; done
+  if [ "$bad" = 1 ] || [ "$(ls seg/shot_??.mp4 2>/dev/null | wc -l)" -ne "$N" ]; then
+    echo "a shot failed to render; worker logs:"; for l in seg/log*.txt; do echo "--- $l"; tail -n 25 "$l"; done
+    exit 1
+  fi
   for f in seg/shot_??.mp4; do echo "file '$PWD/$f'"; done > seg/list.txt
   ffmpeg -v error -y -f concat -safe 0 -i seg/list.txt -c copy silent.mp4
 fi
