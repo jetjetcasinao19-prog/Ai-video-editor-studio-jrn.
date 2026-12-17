@@ -6,7 +6,7 @@ const WARP = window.WARP || null;
 function warpMap(x, from, to) { const A = WARP.anchors; if (x <= A[0][from]) return x - A[0][from] + A[0][to]; for (let i = 0; i < A.length - 1; i++) if (x <= A[i + 1][from]) { const k = (x - A[i][from]) / (A[i + 1][from] - A[i][from]); return A[i][to] + k * (A[i + 1][to] - A[i][to]); } const L = A[A.length - 1]; return x - L[from] + L[to]; }
 const toOld = t => WARP ? warpMap(t, 1, 0) : t, toNew = t => WARP ? warpMap(t, 0, 1) : t;
 const DUR = WARP ? WARP.new_end + 0.6 : SHOTS[SHOTS.length - 1].end;
-window.SHOT_SPANS = SHOTS.map((s, i) => [toNew(s.start), i === SHOTS.length - 1 ? DUR : toNew(s.end)]);
+window.SHOT_SPANS = SHOTS.map((s, i) => [i === 0 ? 0 : toNew(s.start), i === SHOTS.length - 1 ? DUR : toNew(s.end)]);   // the first shot always starts at frame 0 (toNew(0) can be negative when the trimmed voice starts earlier)
 const TOTAL_FRAMES = Math.round(DUR * FPS);
 let GRADE_TMP = null, GLOW = null;
 
@@ -145,7 +145,7 @@ function renderFrame(f) {
   if (gr.warm) { out.globalCompositeOperation = 'soft-light'; const st = out.createLinearGradient(0, 0, 0, H); st.addColorStop(0, `rgba(255,190,110,${gr.warm * 2})`); st.addColorStop(1, `rgba(40,110,160,${gr.warm * 2})`); out.fillStyle = st; out.fillRect(0, 0, W, H); out.globalCompositeOperation = 'source-over'; }
   const g = out.createRadialGradient(540, 900, 500, 540, 960, 1250); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(10,5,20,${gr.vignette})`); out.fillStyle = g; out.fillRect(0, 0, W, H);
   if (fl > 0) { out.fillStyle = `rgba(255,255,255,${clamp(fl)})`; out.fillRect(0, 0, W, H); }
-  out.globalCompositeOperation = 'overlay'; out.globalAlpha = (gr.grain ?? .045); const grn = grains[f % 4]; const pat = out.createPattern(grn, 'repeat'); out.fillStyle = pat; out.translate((f * 37) % 256, (f * 91) % 256); out.fillRect(-256, -256, W + 512, H + 512);
+  out.globalCompositeOperation = 'overlay'; out.globalAlpha = (gr.grain ?? .045); const grn = grains[((f % 4) + 4) % 4]; const pat = out.createPattern(grn, 'repeat'); out.fillStyle = pat; out.translate((f * 37) % 256, (f * 91) % 256); out.fillRect(-256, -256, W + 512, H + 512);
   out.restore();
   drawCaption(out, tNew);
 }
