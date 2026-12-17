@@ -44,6 +44,27 @@ Build each shot's camera from parts: `camAdd(base, camHand(t), camCrash(lt, at),
 - **Auto Rick's clip camera (round 4, Dec 2026, on by default).** On top of each shot's own camera, `rickCam` adds a move per shot from a rotation (push, punch, pan, pull, tiltup, punch, tilt, push, pan: never the same twice in a row), a 3.5% zoom bump on every caption chunk that fades in .22 s, about 2 px handheld and a tiny roll. It zooms onto the head line (y 1150) so a push never drops a face behind the caption, and it works through `applyCam` depth, so near layers move more than the sky (parallax) and everything stays sharp vector. Per shot: `move: 'pull'`, `focus: [x, y]`, `rick: false`. Per reel: `window.RICK = { push, pull, punch, pan, tilt, beat, hand, moves, focus }`. New transition `'shake'` (jitter plus blur plus zoom on both sides of the cut), like the reel's whip and zoom cuts.
 - **Clarity (round 4):** softer glow (.24) and grain (.045), frames grabbed at JPEG .97, final encode crf 15 with `-tune animation` and a light unsharp.
 
+## Brand Origins reels (Dec 2026) — `web/brand.js`, `tools/brand2stick.js`
+The eleven Brand Origins stories (`animate/projects/<slug>-o3d/story.js`: PlayStation, Lamborghini, Nokia, Samsung,
+Adidas/Puma, Coca-Cola, Pepsi, Toyota, Corn Flakes, Pringles, Slinky) play in this skill as stick figure reels.
+- `node tools/brand2stick.js [slug ...]` (NODE_PATH = the kit's node_modules) writes `examples/brand-<slug>/`: the story as
+  it is, the approved voice (`audio/vo.mp3`, used as is by make.sh) with its word timings, `script.json`, and
+  `audio/cues.json` for `template/brandaudio.py` (music by the story's era and moods, its sound list, whooshes on cuts).
+  Edit the story, never the generated example, then re-run the tool.
+- `web/brand.js` draws each set in true perspective with the stick kit's painter: textured rooms with window light, towns
+  of real boxes with lit windows, mountains that turn with the camera, haze, contact shadows and depth of field. The
+  story's camera moves (crash, orbit, drone, push, low, high, side, dutch, spin, fpv, over the shoulder, follow) are the
+  2.5D studio's own, and the Rick's clip camera adds its beat pulse and handheld drift on top (strong moves keep only that).
+  A close camera widens its lens just enough to keep a whole head in frame; someone right by the lens becomes a soft dark
+  shoulder; speech bubbles stay on screen.
+- People are stick figures dressed from the story's `who` (suit and tie, hats, glasses, hair colour); expressions, arm
+  poses, props, hops and double takes come from each `act`. No main character or host is added.
+- Picture cards (`brandkit.js`, `gfx.js`) and sets (`brandlib.js`) are copied from the 2.5D studio by
+  `node tools/brand_sync.mjs`; re-run it after changing `animate/origin3d/library.js`, `graphics.js` or the brand kit.
+- Models (car_1920s, factory, conveyor, stone_bridge, slinky, slinky_arch, staircase, warship) draw as Blender pictures from
+  8 sides when `web/models/` has them (Actions → Blender → `sprites.py`, save: yes, on main), else as drawn stand-ins.
+- Render: Actions → "Render stick-figure reels" → reels `brand-lamborghini brand-nokia ...`.
+
 ## First use
 This skill's folder is the "Base directory" Claude Code shows when it loads it.
 ```bash
