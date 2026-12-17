@@ -132,7 +132,8 @@ export const NARRATOR = 'am_michael';
 // the first line, of lines that end in "!", of questions; fx = the FFmpeg finish on the whole voice.
 export const STYLES = {
   calm: { speed: 1, pause: 1, hook: 1, bang: 1, ask: 1, fx: null },
-  cartoon: { speed: 1.12, pause: .55, hook: 1.06, bang: 1.05, ask: .96,
+  cartoon: { speed: 1.12, pause: .4,   // round 3: less dead air between lines (was .55)
+    hook: 1.06, bang: 1.05, ask: .96,
     // +1.5 semitones (tempo kept) → rumble cut → less boxiness → presence and air → firm, even loudness
     fx: 'asetrate=44100*1.0905,aresample=44100,atempo=0.917,highpass=f=85,equalizer=f=300:t=q:w=1.1:g=-2.5,' +
         'equalizer=f=3000:t=q:w=1.3:g=4,highshelf=f=7500:g=3,acompressor=threshold=-20dB:ratio=4:attack=4:release=70:makeup=5,alimiter=limit=0.94' },

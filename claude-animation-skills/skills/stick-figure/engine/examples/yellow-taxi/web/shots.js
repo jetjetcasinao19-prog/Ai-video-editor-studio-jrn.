@@ -101,7 +101,7 @@ function hookScene(ctx, lt, t) {
   motionStreaks(ctx, lt, .3, 1);
 }
 SHOTS.push({ start: 0, end: 1.62, tr: 'cut', draw(ctx, lt, t) { hookScene(ctx, lt, t); } });
-// S1 — "And it's the law!"  (cop, crash zoom on "law", Folio reacts in the foreground)
+// S1 — "And it's the law!"  (cop, crash zoom on "law", a New Yorker reacts in the foreground)
 SHOTS.push({ start: 1.62, end: 2.58, tr: 'zoom', draw(ctx, lt, t) {
   const hit = .54;
   const cam = camAdd({ x: 560, y: 980, z: 1.15, r: 0 }, camHand(t, 3), camCrash(lt, hit - .1, .18), camKick(lt, [hit], 34), camDutch(lt, hit, -.06));
@@ -113,7 +113,7 @@ SHOTS.push({ start: 1.62, end: 2.58, tr: 'zoom', draw(ctx, lt, t) {
   popText(ctx, 'BY LAW', 540, 420, 160, lt, hit, { col: '#fff', box: '#d42a2a', rot: -.12, sw: 0 });
   impact(ctx, 860, 520, lt - hit, 160);
 } });
-// S2 — "Back in 1915,"  Folio sprints into 1915: tracking shot, old cars, dust from his boots
+// S2 — "Back in 1915,"  a 1915 passer-by hurries through 1915: tracking shot, old cars, dust from his boots
 SHOTS.push({ start: 2.58, end: 4.12, tr: 'whip', grade: SEPIA, draw(ctx, lt, t) {
   const fx = -150 + lt * 720, g = sprint(t);
   const cam = camAdd(camFollow(fx, 1060, 720, { z: 1.05, lead: 160 }), camHand(t, 5), { r: -.03 });
@@ -127,7 +127,7 @@ SHOTS.push({ start: 2.58, end: 4.12, tr: 'whip', grade: SEPIA, draw(ctx, lt, t) 
   popText(ctx, '1915', 540, 470, 230, lt, .3, { col: '#fff4d6', font: 'Lora', rot: -.05 });
   motionStreaks(ctx, t, .4, -1); flashFrame(ctx, (Math.sin(t * 40) * .5 + .5) * .05);
 } });
-// S3 — "a Chicago car salesman named John Hertz had a problem."  crane down onto Hertz, Folio leans on the sign post
+// S3 — "a Chicago car salesman named John Hertz had a problem."  crane down onto Hertz, a passer-by watches from the back
 SHOTS.push({ start: 4.12, end: 7.40, tr: 'whip', grade: SEPIA, draw(ctx, lt, t) {
   const prob = 2.92;
   const cam = camAdd(camKeys(lt, [[0, { x: 540, y: 820, z: .95 }], [1.2, { y: 1050, z: 1.02 }], [prob, { z: 1.06 }], [prob + .25, { z: 1.22 }, backOut]]), camHand(t, 3), camDutch(lt, prob, .05));
@@ -143,7 +143,7 @@ SHOTS.push({ start: 4.12, end: 7.40, tr: 'whip', grade: SEPIA, draw(ctx, lt, t) 
   popText(ctx, 'JOHN HERTZ', 540, 300, 96, lt, 1.8, { col: '#fff4d6', box: '#a3281f', sw: 0, out: 2.8 });
   popText(ctx, 'PROBLEM', 540, 820, 130, lt, prob, { col: '#ff4a3a', rot: .06 });
 } });
-// S4 — "His lot was packed with used cars nobody wanted."  Folio walks the rows measuring cars, the camera trucks with him
+// S4 — "His lot was packed with used cars nobody wanted."  a passer-by walks the rows, the camera trucks with him
 SHOTS.push({ start: 7.40, end: 9.80, tr: 'whip', grade: SEPIA, draw(ctx, lt, t) {
   const fx = 120 + lt * 260;
   const cam = camAdd({ x: 360 + lt * 230, y: 1000, z: .92 + lt * .03, r: 0 }, camHand(t, 3));
@@ -156,7 +156,7 @@ SHOTS.push({ start: 7.40, end: 9.80, tr: 'whip', grade: SEPIA, draw(ctx, lt, t) 
   const tx = -200 + lt * 520, ty = 1980 - Math.abs(Math.sin(lt * 5)) * 60; ctx.save(); ctx.translate(tx, ty); ctx.rotate(lt * 6); ctx.strokeStyle = '#8a6a3a'; ctx.lineWidth = 6; for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.arc(0, 0, 40 + i * 6, i, i + 3.5); ctx.stroke(); } ctx.restore();
   drawStick(ctx, C(GENT, { x: fx, y: 1960, s: 820, t, gait: walk(t, { speed: 7.5 }), arms: { L: walk(t).arms.L, R: [1.6, -.4] }, prop: null, face: { eyes: 'think', mouth: 'flat', look: [.8, .3] } }));
 } });
-// S5 — "So he turned them into taxis!"  Folio pops up behind the car
+// S5 — "So he turned them into taxis!"  a rider pops up behind the car
 SHOTS.push({ start: 9.80, end: 11.40, tr: 'whip', grade: SEPIA, draw(ctx, lt, t) {
   const land = 1.0;
   const cam = camAdd({ x: 560, y: 1180, z: 1.15, r: 0 }, camHand(t, 3), camPunch(lt, land, .14), camKick(lt, [land], 26));
@@ -174,7 +174,7 @@ SHOTS.push({ start: 9.80, end: 11.40, tr: 'whip', grade: SEPIA, draw(ctx, lt, t)
   impact(ctx, 640, 520, lt - land, 190, { word: 'TAXI!' });
   sparkle(ctx, 820, 640, 70 * kf(lt, [[land + .1, 0], [land + .25, 1], [land + .6, 0]]), 1);
 } });
-// S6 — "But the streets were a sea of black cars."  Folio runs along the curb looking for it; tilted tracking shot that pulls wide
+// S6 — "But the streets were a sea of black cars."  a passer-by runs along the curb looking for it; tilted tracking shot that pulls wide
 SHOTS.push({ start: 11.40, end: 13.40, tr: 'whip', grade: SEPIA, draw(ctx, lt, t) {
   const fx = 100 + lt * 420;
   const cam = camAdd(camFollow(fx, 1180, 420, { z: kf(lt, [[0, 1.3], [2, .95]]), lead: 120 }), camHand(t, 4), { r: .04 });
@@ -188,7 +188,7 @@ SHOTS.push({ start: 11.40, end: 13.40, tr: 'whip', grade: SEPIA, draw(ctx, lt, t
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   popMark(ctx, '?', 720, 640, lt, .8, 170);
 } });
-// S7 — "How do you make yours pop?"  Folio's thinking pose from the model sheet, slow push + focus pull
+// S7 — "How do you make yours pop?"  Hertz's thinking pose, slow push + focus pull
 SHOTS.push({ start: 13.40, end: 14.76, tr: 'zoom', grade: SEPIA, draw(ctx, lt, t) {
   const cam = camAdd({ x: 540, y: 1000, z: 1.2 + lt * .14, r: -.02 + lt * .02 }, camHand(t, 3));
   rackFocus(ctx, .6, c => carLot(c, t, cam));
@@ -198,7 +198,7 @@ SHOTS.push({ start: 13.40, end: 14.76, tr: 'zoom', grade: SEPIA, draw(ctx, lt, t
   const cols = ['#e0392f', '#2f63c9', '#3fa35b', '#7a4bc4']; const ci = Math.floor(lt * 6) % 4;
   bubble(ctx, 790, 380, 220, lt - .15, c => { c.save(); c.scale(.0042, .0042); drawCar(c, 0, 90, 1, 0, { kind: 'old', col: cols[ci], dist: 0, bounce: 0 }); c.restore(); text(c, '?', .9, -.5, .7, '#ffd23a', INK, .1, 'Poppins', 700); }, [640, 720]);
 } });
-// S8 — "The story goes, he asked a university"  Hertz and Folio walk up the steps
+// S8 — "The story goes, he asked a university"  Hertz walks up the steps
 SHOTS.push({ start: 14.76, end: 16.70, tr: 'whip', grade: SEPIA, draw(ctx, lt, t) {
   const cam = camAdd(camKeys(lt, [[0, { x: 420, y: 820, z: .9 }], [1.9, { x: 560, y: 960, z: 1.0 }]]), camHand(t, 3));
   university(ctx, t, cam);
@@ -210,7 +210,7 @@ SHOTS.push({ start: 14.76, end: 16.70, tr: 'whip', grade: SEPIA, draw(ctx, lt, t
   drawStick(ctx, C(HERTZ, { x: fx, y: 1900, s: 820, t, gait: fw ? walk(t, { speed: 9 }) : null, prop: HOLD.briefcase('L'), face: fw ? { eyes: 'normal', mouth: 'smile' } : { eyes: 'smug', mouth: 'smirk', look: [.9, 0] } }));
   ctx.setTransform(1, 0, 0, 1, 0, 0); popMark(ctx, '!', 820, 760, lt, 1.25, 120);
 } });
-// S8b — "which color you can spot from the farthest away."  Folio's scroll becomes a spyglass; vertigo dolly on the cards
+// S8b — "which color you can spot from the farthest away."  the student looks through binoculars; vertigo dolly on the cards
 SHOTS.push({ start: 16.70, end: 19.05, tr: 'whip', grade: { sepia: .25, sat: 1.0, warm: .08 }, draw(ctx, lt, t) {
   const base = camAdd({ x: 540, y: 960, z: 1.0, r: 0 }, camHand(t, 3));
   const v = camVertigo(lt, .3, 2.2, base, .35);
@@ -226,7 +226,7 @@ SHOTS.push({ start: 16.70, end: 19.05, tr: 'whip', grade: { sepia: .25, sat: 1.0
   drawStick(ctx, C(STUDENT, { x: 300, y: 2250, s: 1350, t, arms: { L: { ik: [.2, -.78], bend: -1 }, R: { ik: [.16, -.8], bend: -1 } }, prop: HOLD.binoculars(), face: { eyes: lt > 1.6 ? 'excited' : 'determined', mouth: lt > 1.6 ? 'open' : 'flat' } }));
   ctx.setTransform(1, 0, 0, 1, 0, 0); popText(ctx, 'FARTHEST?', 640, 330, 100, lt, .9, { col: '#fff', box: '#2a63a8', sw: 0, out: 2.1 });
 } });
-// S9 — "The winner? Yellow!"  Folio jumps for joy
+// S9 — "The winner? Yellow!"  the student jumps for joy
 SHOTS.push({ start: 19.05, end: 20.10, tr: 'flash', draw(ctx, lt, t) {
   const hit = .63;
   ctx.setTransform(1, 0, 0, 1, 0, 0); const g = ctx.createRadialGradient(540, 820, 50, 540, 960, 1300); g.addColorStop(0, lt > hit ? '#fff1a8' : '#3a3550'); g.addColorStop(1, lt > hit ? '#ff9a1a' : '#121020'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -276,7 +276,7 @@ SHOTS.push({ start: 22.95, end: 23.80, tr: 'whip', draw(ctx, lt, t) {
   drawStick(ctx, C(HERTZ, { x: 540, y: 2120, s: 1250, t, arms: { L: [2.5, .4], R: [2.5, .4] }, prop: HOLD.bill(3), face: { eyes: 'dollar', mouth: 'grin' } }));
   ctx.setTransform(1, 0, 0, 1, 0, 0); popText(ctx, 'KA-CHING!', 540, 330, 150, lt, hit, { col: '#7dff6b', rot: -.07 });
 } });
-// S12 — "But New York had its own problem."  rainy 1960s night; Folio under an umbrella, slow push
+// S12 — "But New York had its own problem."  rainy 1960s night; a New Yorker under an umbrella, slow push
 const FIFTIES = [{ lane: 0, x0: 200, v: 420, kind: 'fin', col: '#e0566e' }, { lane: 0, x0: 1000, v: 420, kind: 'fin', col: '#5ab0e0' }, { lane: 1, x0: -100, v: 480, kind: 'fin', col: '#f2f2ea' }, { lane: 1, x0: 800, v: 480, kind: 'sedan', col: '#3fa35b' }];
 SHOTS.push({ start: 23.80, end: 25.40, tr: 'cut', grade: { warm: .02, sat: 1.15, glow: .45 }, draw(ctx, lt, t) {
   const cam = camAdd(camKeys(lt, [[0, { x: 540, y: 900, z: .95 }], [1.6, { y: 1120, z: 1.12 }]]), camHand(t, 3));
@@ -286,7 +286,7 @@ SHOTS.push({ start: 23.80, end: 25.40, tr: 'cut', grade: { warm: .02, sat: 1.15,
   applyCam(ctx, cam, 1); drawRain(ctx, t, 1.1, .2); drawSplashes(ctx, t, 1500);
   ctx.setTransform(1, 0, 0, 1, 0, 0); popText(ctx, 'NEW YORK', 300, 280, 80, lt, .15, { col: '#fff', box: '#d42a8a', sw: 0 }); popText(ctx, '1960s', 720, 300, 80, lt, .3, { col: '#1a1a1f', box: '#ffd23a', sw: 0, rot: .06 });
 } });
-// S13 — "Fake cabs, everywhere!"  the camera orbits a dizzy Folio while fake cabs splash past
+// S13 — "Fake cabs, everywhere!"  the camera orbits a dizzy New Yorker while fake cabs splash past
 const FAKES = [{ lane: 1, x0: -400, v: 1000, kind: 'fin', col: '#e0392f', sign: 'TAXY', driver: C(SHADY, { face: { mouth: 'smirk' } }) }, { lane: 1, x0: 500, v: 1000, kind: 'sedan', col: '#3fa35b', sign: 'TAKSI', driver: C(SHADY, { hatCol: '#7a4bc4', face: { mouth: 'grin' } }) }, { lane: 0, x0: 200, v: 900, kind: 'fin', col: '#ff8a1a', sign: 'CAB?', driver: SHADY }, { lane: 0, x0: 1100, v: 900, kind: 'sedan', col: '#9a5ad8', sign: 'TAXl', driver: SHADY }];
 SHOTS.push({ start: 25.40, end: 26.68, tr: 'whip', grade: { warm: .02, sat: 1.15, glow: .45 }, draw(ctx, lt, t) {
   const cam = camAdd({ x: 540, y: 1150, z: 1.0, r: 0 }, camHand(t, 5), camOrbit(lt, 0, 1.28, 260, -1));
@@ -298,7 +298,7 @@ SHOTS.push({ start: 25.40, end: 26.68, tr: 'whip', grade: { warm: .02, sat: 1.15
   applyCam(ctx, cam, 1); drawRain(ctx, t, 1.1, .2);
   ctx.setTransform(1, 0, 0, 1, 0, 0); popMark(ctx, '?', 300, 700, lt, .2, 150); popMark(ctx, '?', 800, 650, lt, .35, 130, '#7dff6b');
 } });
-// S14 — "So in the sixties, the city said: real cabs? Yellow only!"  over-the-shoulder from Folio (back view)
+// S14 — "So in the sixties, the city said: real cabs? Yellow only!"  a New Yorker watches City Hall
 SHOTS.push({ start: 26.68, end: 29.80, tr: 'whip', draw(ctx, lt, t) {
   const card = 1.48, bang = 2.6;
   const cam = camAdd(camKeys(lt, [[0, { x: 640, y: 1100, z: 1.05 }], [2.2, { x: 540, y: 1000, z: 1.0 }]]), camHand(t, 3), camPunch(lt, bang, .1), camKick(lt, [bang], 30));
@@ -317,7 +317,7 @@ SHOTS.push({ start: 26.68, end: 29.80, tr: 'whip', draw(ctx, lt, t) {
   applyCam(ctx, cam, 1.3); drawStick(ctx, C(LADY, { x: 120, y: 2350, s: 1250, t, arms: lt > bang ? { L: [2.6, .4], R: [2.6, .4] } : { L: [.3, -.2], R: [.3, -.2] }, bob: lt > bang ? -Math.abs(Math.sin(t * 10)) * .02 : 0 }));
   ctx.setTransform(1, 0, 0, 1, 0, 0); popText(ctx, 'YELLOW ONLY', 540, 250, 120, lt, 2.28, { col: '#1a1a1f', box: '#ffd23a', sw: 0, rot: -.06 }); impact(ctx, 300, 1100, lt - bang, 140);
 } });
-// S15 — "And here's the crazy part."  crash zoom into Folio's excited face
+// S15 — "And here's the crazy part."  crash zoom into the professor's excited face
 SHOTS.push({ start: 29.80, end: 31.20, tr: 'zoom', draw(ctx, lt, t) {
   const hit = .52;
   ctx.setTransform(1, 0, 0, 1, 0, 0); const g = ctx.createRadialGradient(540, 900, 80, 540, 960, 1300); g.addColorStop(0, '#ffcf6a'); g.addColorStop(1, '#a3281f'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -352,7 +352,7 @@ SHOTS.push({ start: 31.20, end: 35.20, tr: 'whip', draw(ctx, lt, t) {
   popText(ctx, 'SINGAPORE', 540, 170, 80, lt, .15, { col: '#fff', box: '#d42a2a', sw: 0, out: 2.2 });
   popText(ctx, '-9% CRASHES', 540, 960, 120, lt, 2.4, { col: '#1a1a1f', box: '#7dff6b', sw: 0, rot: -.05 });
 } });
-// S17 — "Because yellow basically screams, look at me!"  Folio measures the taxi, it SCREAMS, he covers his ears
+// S17 — "Because yellow basically screams, look at me!"  a New Yorker stares at the taxi, it SCREAMS, they cover their ears
 SHOTS.push({ start: 35.20, end: 37.55, tr: 'whip', draw(ctx, lt, t) {
   const scream = 1.12, look = 1.76;
   const cam = camAdd(camKeys(lt, [[0, { x: 620, y: 1200, z: 1.0 }], [2.3, { z: 1.28 }]]), camHand(t, 3), camPunch(lt, look, .12), camKick(lt, [scream], 18));

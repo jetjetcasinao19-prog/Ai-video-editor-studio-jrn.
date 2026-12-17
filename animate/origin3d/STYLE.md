@@ -3,9 +3,13 @@
 **Trigger:** "edit this in 2.5D stickman cartoon" (any spacing or capitals). Every new stickman short is made
 here. Older stickman shorts (`projects/*-toon`, `*-25d`) stay on their old engines; don't move them.
 
-Flat 2D characters (the cast and the host from the channel logo) act inside real 3D worlds (three.js, drawn in
+Flat 2D characters (the story's cast) act inside real 3D worlds (three.js, drawn in
 a headless browser), lit like the set, with a camera that never stops. The technique is measured from three
 Rick's Clips shorts; the art, the cast and the brand are our own.
+
+**No main character (owner's rule, Dec 17 2026):** new videos have no recurring host. Each shot is carried by the
+people of that story (the inventor, a customer, a fan, a passer-by of that era). The host and `W.HOST_AS` stay in
+the kit for old projects only; don't put them in a new video unless the owner asks for the host again.
 
 ## The workflow
 1. **Script.** `python3 origin3d/script.py hooks --topic … --twist …` → five opening lines. Write the script
@@ -126,7 +130,7 @@ Voices here are English only (Kokoro); for other languages use the owner's or an
   walking or running feet kick up dust on dirt, sand, snow, roads and stone (`dust: '#hex'` on a set, `dust: null` off).
 - **Cartoon sounds:** `zip slideup slidedown squeak bonk tada cash` for gags, reveals and money beats.
 - **New drafts** from `new.py` start with quick cuts (`pace 1.45`), bigger camera moves (`camSpeed 1.9`), zoom punches,
-  a caption pulse and a grinning host.
+  and a caption pulse (no host).
 
 ## Pace and angles (Dec 2026)
 - `meta.pace: 1.45` cuts every longer shot on spoken words into quicker shots of the same moment from new angles

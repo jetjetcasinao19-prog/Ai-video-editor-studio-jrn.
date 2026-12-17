@@ -89,13 +89,13 @@ for i, s in enumerate(sents):
     mv = moves[i % len(moves)]
     shots.append(f"  // {' '.join(w['w'] for w in s)}\n  {{ set: 'studio', at: {at}, ...S.cam.{mv}({{ target: [0, 2.0, 0] }}) }},")
 spk_note = f"\n// speakers: {sorted(set(s for s, _ in speakers))} — give each character talk: 'NAME' so only they lip-sync" if speakers else ''
-story = f"""// {A.slug} — 2.5D STICKMAN CARTOON. First draft made by origin3d/new.py: one shot per sentence in the host studio.
+story = f"""// {A.slug} — 2.5D STICKMAN CARTOON. First draft made by origin3d/new.py: one shot per sentence in a placeholder studio (no host: build each set with the story's own people).
 // Replace the sets, cast and camera with the real storyboard (origin3d/STYLE.md).{spk_note}
 import {{ LIB }} from '../../origin3d/library.js';
 export const meta = {{ title: '{A.slug}', slug: '{A.slug}', voice: 'voice.mp3', duration: {dur}, hot: /^$/,
-  pace: 1.45, camSpeed: 1.9, punch: .1, pulse: .03, energy: 1.2 }};   // viral defaults: quick cuts, bigger moves, a bouncy host
+  pace: 1.45, camSpeed: 1.9, punch: .1, pulse: .03, energy: 1.2 }};   // viral defaults: quick cuts, bigger moves, bouncy acting
 export const sets = {{
-  studio: W => LIB.newsroom(W, {{ people: [{{ who: 'host', pos: [0, 0, 0], h: 2.4, talk: true, act: t => ({{ expr: 'grin' }}) }}] }}),
+  studio: W => LIB.newsroom(W, {{ people: [] }}),   // no host (owner's rule): replace with the story's own sets and people
 }};
 export const shots = S => [
 {chr(10).join(shots)}
