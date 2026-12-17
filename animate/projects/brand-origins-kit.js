@@ -23,10 +23,10 @@ export const card = ({ bg = PAPER, title, sub, color = INK, subColor = RED, draw
 // two prices / numbers side by side, the second slams in
 export const versus = ({ title, a, b, bg = PAPER } = {}) => (g, w, h, u) => {
   g.fillStyle = bg; g.fillRect(0, 0, w, h); g.textAlign = 'center';
-  if (title) { g.fillStyle = INK; font(g, h * .045); g.fillText(title, w / 2, h * .29); }
+  if (title) { g.fillStyle = INK; let px = h * .045; font(g, px); while (g.measureText(title).width > w * .86) font(g, px *= .92); g.fillText(title, w / 2, h * .29); }
   const box = (x, [label, val, col], k) => { if (k <= 0) return; g.save(); g.translate(x, h * .5); g.scale(k, k);
     g.fillStyle = col; g.strokeStyle = INK; g.lineWidth = 9; g.beginPath(); g.roundRect(-w * .2, -h * .12, w * .4, h * .24, 24); g.fill(); g.stroke();
-    g.fillStyle = CREAM; font(g, h * .028); g.fillText(label, 0, -h * .06); let px = h * .07; font(g, px); while (g.measureText(val).width > w * .36) font(g, px *= .9); g.fillText(val, 0, h * .05); g.restore(); };
+    g.fillStyle = CREAM; let lp = h * .028; font(g, lp); while (g.measureText(label).width > w * .38) font(g, lp *= .9); g.fillText(label, 0, -h * .06); let px = h * .07; font(g, px); while (g.measureText(val).width > w * .36) font(g, px *= .9); g.fillText(val, 0, h * .05); g.restore(); };
   box(w * .27, a, eo(u / .3)); box(w * .73, b, u > .5 ? Math.max(1, 1.6 - (u - .5) / .15 * .6) * eo((u - .5) / .12) : 0);
 };
 // the objects (drawn around 0,0 — card() moves the origin to the middle of the picture)

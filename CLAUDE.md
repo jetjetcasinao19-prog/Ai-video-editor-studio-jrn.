@@ -69,13 +69,15 @@ OmniRoute gateway if `OMNIROUTE_URL` is set, else Groq Whisper or local Whisper
 explicit yes in the conversation. Guide: `docs/AI-WORKFLOW.md`.
 
 ## Animated shorts from code (server side)
+**Always ask which style first** when the owner says "edit this in 2D cartoon" or names no style: show the
+numbered list in the `animated-short` skill and wait. Never pick a default.
 When the owner says **"edit this in 2.5D stickman cartoon"** (any spacing/capitals, e.g. "2.5D stick man Cartoon"),
 **"edit this in 2D(OTTOMAN)"**, **"edit this in 2D(OTTOMAN VOX)"**, **"edit this in 2D(INKBLOT)"**
 (or "edit this in 2D(<style>)"), or sends a voice-over or script and asks for an
 animated short / cartoon "written from code", use the `animated-short` skill
 (`.claude/skills/animated-short/SKILL.md`). It lives in `animate/`
 (Node canvas frames → FFmpeg, Python-generated score and sound effects).
-Styles: **2.5D STICKMAN CARTOON** (the default for The Origin of Things; every new short is made with
+Styles: **2.5D STICKMAN CARTOON** (usual for The Origin of Things; every new 2.5D short is made with
 `animate/origin3d/` since Dec 2026 — 2D cast and the host from the logo in lit three.js worlds, guide
 `animate/origin3d/STYLE.md`, render `python3 animate/origin3d/make.py projects/<slug>` or in the cloud via
 `animate/render-queue-o3d.txt`; the older `styles/toon` engine stays only for the older `*-toon` shorts), OTTOMAN (Ottoman miniature painting), OTTOMAN VOX (the same 2D Ottoman
@@ -148,6 +150,24 @@ Fetch it with `git submodule update --init --depth 1 radare2`; build and
 install with `cd radare2 && sys/install.sh --install` (needs gcc and make),
 then run `r2 -A <file>`. Use it only on programs the owner has the right to
 inspect.
+
+## Claude animation skills (merged repo)
+`claude-animation-skills/` is artemnovitckii/claude-animation-skills (MIT), merged with its history. 16 skills that
+make 9:16 animations from code (`/graph`, `/stick-figure`, `/vox`, `/ps2`, ...); list and setup in its `README.md`.
+`.claude/skills/` holds links to them, so don't run its `install.sh` here. One-time setup on a computer or cloud
+session: `bash claude-animation-skills/kit/setup.sh` (`--voice` for the free voice, ~1 GB). Needs ffmpeg, Node 18+,
+Python 3.9+. Not part of the phone app and left out of Pages.
+In Claude's cloud session `setup.sh` stops at Playwright's browser download (blocked). After it has installed
+`kit/node_modules`, copy `dist/gsap.min.js` from `npm pack gsap@3.12.5` into `claude-animation-skills/kit/vendor/`
+and set both `HYPERFRAMES_BROWSER_PATH` and `PRODUCER_HEADLESS_SHELL_PATH` to the `chrome-headless-shell` under
+`/opt/pw-browsers/` (tested with `/graph`). `/stick-figure` also works there: `bash kit/setup.sh --voice` fails at the
+browser step, so create `kit/.venv` and download the Kokoro and Parakeet models by hand (the commands are in `setup.sh`),
+then `export CHROME=<that chrome-headless-shell>` before `make.sh`.
+`/stick-figure` was upgraded for the owner in Dec 2026 (crew pass): **Folio**, the host from the owner's model sheet, as the main
+character (`engine/template/web/folio.js`), real walk/run/jump cycles, a fast camera toolkit (`camera.js`), the Michael+Puck voice, hair/hats/outfits/20+ expressions/lip-sync, a world kit (city, cars, roads, nature, animals, weather, money), FX,
+colour grade + glow, word-highlight captions, `sfxlib.py` sound + music beds, and the "Why is every taxi in New York yellow?"
+example (`skills/stick-figure/engine/examples/yellow-taxi/`). Its SKILL.md has the crew rules for viral reels. The Origin of Things shorts still use
+`animate/origin3d/` unless the owner asks for one of these styles.
 
 ## Brand kits — the owner has TWO channels
 | Channel | Niche | Brand kit | Animated style |

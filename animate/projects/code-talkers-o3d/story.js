@@ -15,7 +15,8 @@ import { LIB } from '../../origin3d/library.js';
 
 export const meta = {
   title: 'The Code That Was Never Broken', slug: 'code-talkers-o3d', voice: 'voice.mp3', duration: 38.65,
-  pace: 1.2, pulse: .025, punch: .1, camSpeed: 1.6,
+  pace: 1.2, pulse: .025, punch: .1, camSpeed: 1.6, master: true,
+  light: [[30.92, 'sunburst', 1.4]],
   hot: /never|broken|29|idea|secret|yes|enemy|1968|win|war/i,
   freeze: [[7.35, 'PHILIP JOHNSTON', 'grew up speaking Navajo', 1.0]],
   fx: [['idea.', 'bulb', 1.2], ['yes.', 'stamp:APPROVED', 1.2], [27.15, 'stamp:UNBROKEN', .85], ['1968.', 'stamp:DECLASSIFIED', 1.4], [25.7, 'fly:paper', 1.0], ['win', 'sparkle', 1.3]],

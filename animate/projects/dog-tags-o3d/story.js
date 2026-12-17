@@ -14,10 +14,12 @@ import { LIB } from '../../origin3d/library.js';
 
 export const meta = {
   title: 'Where Dog Tags Came From', slug: 'dog-tags-o3d', voice: 'voice.mp3', duration: 41.2,
-  pace: 1.2, pulse: .025, punch: .1, camSpeed: 1.6,
+  pace: 1.2, pulse: .025, punch: .1, camSpeed: 1.6, master: true,
+  hook: 'BEFORE DOG TAGS…', hookB: 'PAPER NOTES ON THEIR COATS', question: 'Would you have trusted a paper note with your name?', thumbText: 'BEFORE DOG TAGS', thumbAt: 1.2,
+  light: [[32.96, 'sunburst', 1.4]],
   hot: /own|paper|names|home|money|no\.|finally|aluminum|second|records|tradition/i,
   freeze: [[17.2, 'JOHN KENNEDY', 'New York, 1862', 1.0]],
-  fx: [['money.', 'fly:coin', .7], ['no.', 'stamp:REJECTED', .42], ['details.', 'sparkle', .8], [27.86, 'punch', .25], [28.4, 'punch', .25], ['tradition', 'sparkle', 1.2]],
+  fx: [[2.36, 'punch', .3], [7.45, 'punch', .25], ['money.', 'fly:coin', .7], ['no.', 'stamp:REJECTED', .42], ['details.', 'sparkle', .8], [27.86, 'punch', .25], [28.4, 'punch', .25], ['tradition', 'sparkle', 1.2]],
   sources: [['1860s,', 'U.S. Army Quartermaster Museum'], ['1906,', 'General Orders No. 204 · Arlington National Cemetery']],
   palette: ['#1d2438', '#2a3a6a', '#c8a26a', '#f4ead0', '#9aa0a8', '#8e2a30'], paletteStrength: .2,
 };

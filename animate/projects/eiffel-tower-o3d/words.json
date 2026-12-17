@@ -1,0 +1,571 @@
+{
+ "engine": "Kokoro michael+puck, 2-sentence passes",
+ "text": "The Eiffel Tower was supposed to be torn down. You see, it was built for the 1889 World's Fair in Paris. And Gustave Eiffel only got a 20-year permit. After that, the city could take it apart. Plenty of people wanted that. Famous artists called it monstrous and useless. So Eiffel needed a reason to keep it. He turned it into a giant lab. Weather experiments. Wind tests. And radio. In 1898, a radio signal was sent from the top. Soon the army used it to talk to bases all around Paris. Suddenly, France couldn't live without it. In 1910, the permit was extended for 70 years. And today, almost nobody remembers that",
+ "words": [
+  {
+   "w": "The",
+   "start": 0.036,
+   "end": 0.216
+  },
+  {
+   "w": "Eiffel",
+   "start": 0.216,
+   "end": 0.505
+  },
+  {
+   "w": "Tower",
+   "start": 0.505,
+   "end": 0.757
+  },
+  {
+   "w": "was",
+   "start": 0.757,
+   "end": 0.937
+  },
+  {
+   "w": "supposed",
+   "start": 0.937,
+   "end": 1.298
+  },
+  {
+   "w": "to",
+   "start": 1.298,
+   "end": 1.442
+  },
+  {
+   "w": "be",
+   "start": 1.442,
+   "end": 1.586
+  },
+  {
+   "w": "torn",
+   "start": 1.586,
+   "end": 1.803
+  },
+  {
+   "w": "down.",
+   "start": 1.803,
+   "end": 2.055
+  },
+  {
+   "w": "You",
+   "start": 2.245,
+   "end": 2.514
+  },
+  {
+   "w": "see,",
+   "start": 2.727,
+   "end": 3.049
+  },
+  {
+   "w": "it",
+   "start": 3.049,
+   "end": 3.264
+  },
+  {
+   "w": "was",
+   "start": 3.264,
+   "end": 3.532
+  },
+  {
+   "w": "built",
+   "start": 3.532,
+   "end": 3.907
+  },
+  {
+   "w": "for",
+   "start": 4.045,
+   "end": 4.314
+  },
+  {
+   "w": "the",
+   "start": 4.314,
+   "end": 4.582
+  },
+  {
+   "w": "1889",
+   "start": 4.582,
+   "end": 4.904
+  },
+  {
+   "w": "World's",
+   "start": 4.904,
+   "end": 5.386
+  },
+  {
+   "w": "Fair",
+   "start": 5.482,
+   "end": 5.804
+  },
+  {
+   "w": "in",
+   "start": 5.804,
+   "end": 6.018
+  },
+  {
+   "w": "Paris.",
+   "start": 6.018,
+   "end": 6.336
+  },
+  {
+   "w": "And",
+   "start": 6.392,
+   "end": 6.591
+  },
+  {
+   "w": "Gustave",
+   "start": 6.591,
+   "end": 6.95
+  },
+  {
+   "w": "Eiffel",
+   "start": 6.95,
+   "end": 7.269
+  },
+  {
+   "w": "only",
+   "start": 7.269,
+   "end": 7.509
+  },
+  {
+   "w": "got",
+   "start": 7.509,
+   "end": 7.708
+  },
+  {
+   "w": "a",
+   "start": 7.708,
+   "end": 7.828
+  },
+  {
+   "w": "20-year",
+   "start": 7.828,
+   "end": 8.187
+  },
+  {
+   "w": "permit.",
+   "start": 8.187,
+   "end": 8.546
+  },
+  {
+   "w": "After",
+   "start": 8.701,
+   "end": 8.905
+  },
+  {
+   "w": "that,",
+   "start": 8.905,
+   "end": 9.11
+  },
+  {
+   "w": "the",
+   "start": 9.319,
+   "end": 9.465
+  },
+  {
+   "w": "city",
+   "start": 9.465,
+   "end": 9.641
+  },
+  {
+   "w": "could",
+   "start": 9.641,
+   "end": 9.845
+  },
+  {
+   "w": "take",
+   "start": 9.845,
+   "end": 10.021
+  },
+  {
+   "w": "it",
+   "start": 10.021,
+   "end": 10.138
+  },
+  {
+   "w": "apart.",
+   "start": 10.138,
+   "end": 10.373
+  },
+  {
+   "w": "Plenty",
+   "start": 10.464,
+   "end": 10.711
+  },
+  {
+   "w": "of",
+   "start": 10.711,
+   "end": 10.835
+  },
+  {
+   "w": "people",
+   "start": 10.835,
+   "end": 11.082
+  },
+  {
+   "w": "wanted",
+   "start": 11.082,
+   "end": 11.329
+  },
+  {
+   "w": "that.",
+   "start": 11.329,
+   "end": 11.545
+  },
+  {
+   "w": "Famous",
+   "start": 11.718,
+   "end": 12.027
+  },
+  {
+   "w": "artists",
+   "start": 12.027,
+   "end": 12.375
+  },
+  {
+   "w": "called",
+   "start": 12.375,
+   "end": 12.685
+  },
+  {
+   "w": "it",
+   "start": 12.685,
+   "end": 12.84
+  },
+  {
+   "w": "monstrous",
+   "start": 12.84,
+   "end": 13.265
+  },
+  {
+   "w": "and",
+   "start": 13.265,
+   "end": 13.459
+  },
+  {
+   "w": "useless.",
+   "start": 13.459,
+   "end": 13.845
+  },
+  {
+   "w": "So",
+   "start": 13.986,
+   "end": 14.126
+  },
+  {
+   "w": "Eiffel",
+   "start": 14.126,
+   "end": 14.406
+  },
+  {
+   "w": "needed",
+   "start": 14.406,
+   "end": 14.686
+  },
+  {
+   "w": "a",
+   "start": 14.686,
+   "end": 14.791
+  },
+  {
+   "w": "reason",
+   "start": 14.791,
+   "end": 15.071
+  },
+  {
+   "w": "to",
+   "start": 15.071,
+   "end": 15.211
+  },
+  {
+   "w": "keep",
+   "start": 15.211,
+   "end": 15.421
+  },
+  {
+   "w": "it.",
+   "start": 15.421,
+   "end": 15.595
+  },
+  {
+   "w": "He",
+   "start": 15.741,
+   "end": 15.878
+  },
+  {
+   "w": "turned",
+   "start": 15.878,
+   "end": 16.152
+  },
+  {
+   "w": "it",
+   "start": 16.152,
+   "end": 16.288
+  },
+  {
+   "w": "into",
+   "start": 16.288,
+   "end": 16.494
+  },
+  {
+   "w": "a",
+   "start": 16.494,
+   "end": 16.596
+  },
+  {
+   "w": "giant",
+   "start": 16.596,
+   "end": 16.836
+  },
+  {
+   "w": "lab.",
+   "start": 16.836,
+   "end": 17.041
+  },
+  {
+   "w": "Weather",
+   "start": 17.199,
+   "end": 17.48
+  },
+  {
+   "w": "experiments.",
+   "start": 17.48,
+   "end": 17.917
+  },
+  {
+   "w": "Wind",
+   "start": 17.935,
+   "end": 18.185
+  },
+  {
+   "w": "tests.",
+   "start": 18.185,
+   "end": 18.517
+  },
+  {
+   "w": "And",
+   "start": 18.656,
+   "end": 18.87
+  },
+  {
+   "w": "radio.",
+   "start": 18.87,
+   "end": 19.211
+  },
+  {
+   "w": "In",
+   "start": 19.347,
+   "end": 19.571
+  },
+  {
+   "w": "1898,",
+   "start": 19.571,
+   "end": 19.963
+  },
+  {
+   "w": "a",
+   "start": 19.963,
+   "end": 20.131
+  },
+  {
+   "w": "radio",
+   "start": 20.131,
+   "end": 20.523
+  },
+  {
+   "w": "signal",
+   "start": 20.965,
+   "end": 21.414
+  },
+  {
+   "w": "was",
+   "start": 21.414,
+   "end": 21.694
+  },
+  {
+   "w": "sent",
+   "start": 21.694,
+   "end": 22.029
+  },
+  {
+   "w": "from",
+   "start": 22.029,
+   "end": 22.365
+  },
+  {
+   "w": "the",
+   "start": 22.365,
+   "end": 22.645
+  },
+  {
+   "w": "top.",
+   "start": 22.645,
+   "end": 22.8
+  },
+  {
+   "w": "Soon",
+   "start": 22.861,
+   "end": 23.089
+  },
+  {
+   "w": "the",
+   "start": 23.089,
+   "end": 23.279
+  },
+  {
+   "w": "army",
+   "start": 23.279,
+   "end": 23.508
+  },
+  {
+   "w": "used",
+   "start": 23.508,
+   "end": 23.736
+  },
+  {
+   "w": "it",
+   "start": 23.736,
+   "end": 23.889
+  },
+  {
+   "w": "to",
+   "start": 23.889,
+   "end": 24.041
+  },
+  {
+   "w": "talk",
+   "start": 24.179,
+   "end": 24.407
+  },
+  {
+   "w": "to",
+   "start": 24.407,
+   "end": 24.56
+  },
+  {
+   "w": "bases",
+   "start": 24.56,
+   "end": 24.826
+  },
+  {
+   "w": "all",
+   "start": 24.826,
+   "end": 25.016
+  },
+  {
+   "w": "around",
+   "start": 25.016,
+   "end": 25.321
+  },
+  {
+   "w": "Paris.",
+   "start": 25.321,
+   "end": 25.625
+  },
+  {
+   "w": "Suddenly,",
+   "start": 25.697,
+   "end": 26.038
+  },
+  {
+   "w": "France",
+   "start": 26.279,
+   "end": 26.526
+  },
+  {
+   "w": "couldn't",
+   "start": 26.526,
+   "end": 26.836
+  },
+  {
+   "w": "live",
+   "start": 26.836,
+   "end": 27.023
+  },
+  {
+   "w": "without",
+   "start": 27.023,
+   "end": 27.301
+  },
+  {
+   "w": "it.",
+   "start": 27.301,
+   "end": 27.4
+  },
+  {
+   "w": "In",
+   "start": 27.457,
+   "end": 27.667
+  },
+  {
+   "w": "1910,",
+   "start": 27.667,
+   "end": 28.035
+  },
+  {
+   "w": "the",
+   "start": 28.035,
+   "end": 28.296
+  },
+  {
+   "w": "permit",
+   "start": 28.296,
+   "end": 28.716
+  },
+  {
+   "w": "was",
+   "start": 28.716,
+   "end": 28.978
+  },
+  {
+   "w": "extended",
+   "start": 28.978,
+   "end": 29.503
+  },
+  {
+   "w": "for",
+   "start": 29.503,
+   "end": 29.765
+  },
+  {
+   "w": "70",
+   "start": 29.765,
+   "end": 29.975
+  },
+  {
+   "w": "years.",
+   "start": 29.975,
+   "end": 30.394
+  },
+  {
+   "w": "And",
+   "start": 30.512,
+   "end": 30.721
+  },
+  {
+   "w": "today,",
+   "start": 31.121,
+   "end": 31.455
+  },
+  {
+   "w": "almost",
+   "start": 31.455,
+   "end": 31.788
+  },
+  {
+   "w": "nobody",
+   "start": 31.788,
+   "end": 32.122
+  },
+  {
+   "w": "remembers",
+   "start": 32.122,
+   "end": 32.581
+  },
+  {
+   "w": "that",
+   "start": 32.581,
+   "end": 32.709
+  }
+ ]
+}

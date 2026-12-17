@@ -1,0 +1,506 @@
+{
+ "engine": "Kokoro michael+puck, 2-sentence passes",
+ "text": "The shortest war in history lasted 38 minutes. You see, in August 1896, the Sultan of Zanzibar suddenly died. His cousin Khalid grabbed the throne without Britain's approval. Britain gave him an ultimatum. Leave the palace by 9 a.m. Khalid refused. He locked himself inside with almost 3,000 defenders and one old royal yacht. At 9:02, five British warships opened fire. The palace burned. The yacht sank. And by 9:40, the flag came down. Khalid slipped out the back and ran to the German consulate. Some historians say the fighting really took all morning. But the record books still say",
+ "words": [
+  {
+   "w": "The",
+   "start": 0.029,
+   "end": 0.242
+  },
+  {
+   "w": "shortest",
+   "start": 0.242,
+   "end": 0.668
+  },
+  {
+   "w": "war",
+   "start": 0.668,
+   "end": 0.881
+  },
+  {
+   "w": "in",
+   "start": 0.881,
+   "end": 1.05
+  },
+  {
+   "w": "history",
+   "start": 1.05,
+   "end": 1.434
+  },
+  {
+   "w": "lasted",
+   "start": 1.733,
+   "end": 2.074
+  },
+  {
+   "w": "38",
+   "start": 2.074,
+   "end": 2.245
+  },
+  {
+   "w": "minutes.",
+   "start": 2.505,
+   "end": 2.683
+  },
+  {
+   "w": "You",
+   "start": 2.724,
+   "end": 3.024
+  },
+  {
+   "w": "see,",
+   "start": 3.024,
+   "end": 3.384
+  },
+  {
+   "w": "in",
+   "start": 3.384,
+   "end": 3.624
+  },
+  {
+   "w": "August",
+   "start": 3.624,
+   "end": 4.103
+  },
+  {
+   "w": "1896,",
+   "start": 4.103,
+   "end": 4.523
+  },
+  {
+   "w": "the",
+   "start": 4.523,
+   "end": 4.823
+  },
+  {
+   "w": "Sultan",
+   "start": 4.823,
+   "end": 5.303
+  },
+  {
+   "w": "of",
+   "start": 5.457,
+   "end": 5.697
+  },
+  {
+   "w": "Zanzibar",
+   "start": 5.697,
+   "end": 6.297
+  },
+  {
+   "w": "suddenly",
+   "start": 6.297,
+   "end": 6.896
+  },
+  {
+   "w": "died.",
+   "start": 6.896,
+   "end": 7.316
+  },
+  {
+   "w": "His",
+   "start": 7.574,
+   "end": 7.751
+  },
+  {
+   "w": "cousin",
+   "start": 7.751,
+   "end": 8.034
+  },
+  {
+   "w": "Khalid",
+   "start": 8.034,
+   "end": 8.318
+  },
+  {
+   "w": "grabbed",
+   "start": 8.318,
+   "end": 8.636
+  },
+  {
+   "w": "the",
+   "start": 8.636,
+   "end": 8.813
+  },
+  {
+   "w": "throne",
+   "start": 8.813,
+   "end": 9.096
+  },
+  {
+   "w": "without",
+   "start": 9.096,
+   "end": 9.415
+  },
+  {
+   "w": "Britain's",
+   "start": 9.574,
+   "end": 9.964
+  },
+  {
+   "w": "approval.",
+   "start": 9.964,
+   "end": 10.353
+  },
+  {
+   "w": "Britain",
+   "start": 10.441,
+   "end": 10.77
+  },
+  {
+   "w": "gave",
+   "start": 10.77,
+   "end": 10.989
+  },
+  {
+   "w": "him",
+   "start": 10.989,
+   "end": 11.171
+  },
+  {
+   "w": "an",
+   "start": 11.171,
+   "end": 11.317
+  },
+  {
+   "w": "ultimatum.",
+   "start": 11.317,
+   "end": 11.755
+  },
+  {
+   "w": "Leave",
+   "start": 11.953,
+   "end": 12.213
+  },
+  {
+   "w": "the",
+   "start": 12.213,
+   "end": 12.399
+  },
+  {
+   "w": "palace",
+   "start": 12.399,
+   "end": 12.696
+  },
+  {
+   "w": "by",
+   "start": 12.696,
+   "end": 12.845
+  },
+  {
+   "w": "9",
+   "start": 12.845,
+   "end": 12.957
+  },
+  {
+   "w": "a.m.",
+   "start": 12.957,
+   "end": 13.248
+  },
+  {
+   "w": "Khalid",
+   "start": 13.311,
+   "end": 13.722
+  },
+  {
+   "w": "refused.",
+   "start": 13.722,
+   "end": 14.235
+  },
+  {
+   "w": "He",
+   "start": 14.388,
+   "end": 14.554
+  },
+  {
+   "w": "locked",
+   "start": 14.683,
+   "end": 15.016
+  },
+  {
+   "w": "himself",
+   "start": 15.016,
+   "end": 15.39
+  },
+  {
+   "w": "inside",
+   "start": 15.39,
+   "end": 15.724
+  },
+  {
+   "w": "with",
+   "start": 16.016,
+   "end": 16.266
+  },
+  {
+   "w": "almost",
+   "start": 16.266,
+   "end": 16.599
+  },
+  {
+   "w": "3,000",
+   "start": 16.599,
+   "end": 16.89
+  },
+  {
+   "w": "defenders",
+   "start": 16.89,
+   "end": 17.349
+  },
+  {
+   "w": "and",
+   "start": 17.349,
+   "end": 17.557
+  },
+  {
+   "w": "one",
+   "start": 17.557,
+   "end": 17.766
+  },
+  {
+   "w": "old",
+   "start": 17.766,
+   "end": 17.973
+  },
+  {
+   "w": "royal",
+   "start": 17.973,
+   "end": 18.265
+  },
+  {
+   "w": "yacht.",
+   "start": 18.265,
+   "end": 18.429
+  },
+  {
+   "w": "At",
+   "start": 18.486,
+   "end": 18.667
+  },
+  {
+   "w": "9:02,",
+   "start": 18.667,
+   "end": 18.983
+  },
+  {
+   "w": "five",
+   "start": 18.983,
+   "end": 19.254
+  },
+  {
+   "w": "British",
+   "start": 19.254,
+   "end": 19.661
+  },
+  {
+   "w": "warships",
+   "start": 19.661,
+   "end": 20.112
+  },
+  {
+   "w": "opened",
+   "start": 20.112,
+   "end": 20.474
+  },
+  {
+   "w": "fire.",
+   "start": 20.474,
+   "end": 20.79
+  },
+  {
+   "w": "The",
+   "start": 20.914,
+   "end": 21.091
+  },
+  {
+   "w": "palace",
+   "start": 21.091,
+   "end": 21.376
+  },
+  {
+   "w": "burned.",
+   "start": 21.376,
+   "end": 21.695
+  },
+  {
+   "w": "The",
+   "start": 21.828,
+   "end": 21.978
+  },
+  {
+   "w": "yacht",
+   "start": 21.978,
+   "end": 22.189
+  },
+  {
+   "w": "sank.",
+   "start": 22.189,
+   "end": 22.399
+  },
+  {
+   "w": "And",
+   "start": 22.57,
+   "end": 22.777
+  },
+  {
+   "w": "by",
+   "start": 22.777,
+   "end": 22.943
+  },
+  {
+   "w": "9:40,",
+   "start": 22.943,
+   "end": 23.233
+  },
+  {
+   "w": "the",
+   "start": 23.233,
+   "end": 23.44
+  },
+  {
+   "w": "flag",
+   "start": 23.44,
+   "end": 23.689
+  },
+  {
+   "w": "came",
+   "start": 23.689,
+   "end": 23.937
+  },
+  {
+   "w": "down.",
+   "start": 23.937,
+   "end": 24.228
+  },
+  {
+   "w": "Khalid",
+   "start": 24.42,
+   "end": 24.71
+  },
+  {
+   "w": "slipped",
+   "start": 24.71,
+   "end": 25.036
+  },
+  {
+   "w": "out",
+   "start": 25.036,
+   "end": 25.218
+  },
+  {
+   "w": "the",
+   "start": 25.218,
+   "end": 25.399
+  },
+  {
+   "w": "back",
+   "start": 25.399,
+   "end": 25.616
+  },
+  {
+   "w": "and",
+   "start": 25.616,
+   "end": 25.797
+  },
+  {
+   "w": "ran",
+   "start": 25.797,
+   "end": 25.979
+  },
+  {
+   "w": "to",
+   "start": 25.979,
+   "end": 26.124
+  },
+  {
+   "w": "the",
+   "start": 26.124,
+   "end": 26.305
+  },
+  {
+   "w": "German",
+   "start": 26.305,
+   "end": 26.595
+  },
+  {
+   "w": "consulate.",
+   "start": 26.595,
+   "end": 27.03
+  },
+  {
+   "w": "Some",
+   "start": 27.182,
+   "end": 27.4
+  },
+  {
+   "w": "historians",
+   "start": 27.4,
+   "end": 27.834
+  },
+  {
+   "w": "say",
+   "start": 27.834,
+   "end": 28.016
+  },
+  {
+   "w": "the",
+   "start": 28.016,
+   "end": 28.197
+  },
+  {
+   "w": "fighting",
+   "start": 28.197,
+   "end": 28.56
+  },
+  {
+   "w": "really",
+   "start": 28.56,
+   "end": 28.85
+  },
+  {
+   "w": "took",
+   "start": 28.85,
+   "end": 29.067
+  },
+  {
+   "w": "all",
+   "start": 29.067,
+   "end": 29.249
+  },
+  {
+   "w": "morning.",
+   "start": 29.249,
+   "end": 29.61
+  },
+  {
+   "w": "But",
+   "start": 29.817,
+   "end": 29.974
+  },
+  {
+   "w": "the",
+   "start": 29.974,
+   "end": 30.131
+  },
+  {
+   "w": "record",
+   "start": 30.131,
+   "end": 30.383
+  },
+  {
+   "w": "books",
+   "start": 30.383,
+   "end": 30.602
+  },
+  {
+   "w": "still",
+   "start": 30.602,
+   "end": 30.822
+  },
+  {
+   "w": "say",
+   "start": 30.822,
+   "end": 30.979
+  }
+ ]
+}

@@ -1,7 +1,52 @@
 ---
 name: animated-short
-description: Turn a voice-over (or just a script) into a 2D animated short drawn entirely in code (no stock footage, no AI images) — every frame painted on a canvas, synced word-by-word to the voice, with a generated soundtrack, sound effects, post copy and a schedule row. ALWAYS use when the owner says "edit this in 2.5D stickman cartoon" (any spacing or capitals: "2.5D stick man Cartoon", "2.5d stickman", "stickman cartoon"), "edit this in 2D(OTTOMAN)", "edit this in 2D(OTTOMAN VOX)", "edit this in 2D(INKBLOT)" or "edit this in 2D (<style>)" (any spacing or capitals, e.g. "edit this in 2d inkblot"), and when the owner sends a voice-over (mp3/wav) or a script and asks for an animated video, a cartoon, a "2D animated short", a psychology explainer, or a video "written from code". Styles: 2.5D STICKMAN CARTOON (the default for The Origin of Things since Dec 2026 — big-headed 2D stickmen in cel-shaded 3D sets, a host who narrates, loop endings), OTTOMAN (Ottoman miniature painting — history/origins), OTTOMAN VOX (the same 2D Ottoman figures shown as a Vox explainer — paper cutouts, maps, charts, highlighter), INKBLOT (Rorschach case file — psychology).
+description: Turn a voice-over (or just a script) into a 2D animated short drawn entirely in code (no stock footage, no AI images) — every frame painted on a canvas, synced word-by-word to the voice, with a generated soundtrack, sound effects, post copy and a schedule row. ALWAYS use when the owner says "edit this in 2D cartoon" (then ASK which style before doing anything), "edit this in 2.5D stickman cartoon" (any spacing or capitals: "2.5D stick man Cartoon", "2.5d stickman", "stickman cartoon"), "edit this in 2D(OTTOMAN)", "edit this in 2D(OTTOMAN VOX)", "edit this in 2D(INKBLOT)" or "edit this in 2D (<style>)" (any spacing or capitals, e.g. "edit this in 2d inkblot"), and when the owner sends a voice-over (mp3/wav) or a script and asks for an animated video, a cartoon, a "2D animated short", a psychology explainer, or a video "written from code". Styles: 2.5D STICKMAN CARTOON (the default for The Origin of Things since Dec 2026 — big-headed 2D stickmen in cel-shaded 3D sets, a host who narrates, loop endings), OTTOMAN (Ottoman miniature painting — history/origins), OTTOMAN VOX (the same 2D Ottoman figures shown as a Vox explainer — paper cutouts, maps, charts, highlighter), INKBLOT (Rorschach case file — psychology).
 ---
+
+## FIRST: ask which style (the owner's rule)
+Every time this skill is used and the owner has not named a style ("edit this in
+2D cartoon", "make this a cartoon", a voice-over or script with no style), ask
+which style and **wait for the answer** before transcribing, planning, writing
+files or rendering. Never pick one yourself, whatever the topic or channel.
+A named style ("edit this in 2D(INKBLOT)", "2.5D stickman cartoon") is the
+answer: say which style you are using and carry on. "2D cartoon" alone is not a
+style name. Ask with this numbered list so the owner can reply with a number or a
+name from a phone:
+
+**Full voice-over shorts (this skill)**
+1. 2.5D STICKMAN CARTOON (usual for The Origin of Things; new shorts use `animate/origin3d/`, see CLAUDE.md)
+2. OTTOMAN
+3. OTTOMAN VOX
+4. INKBLOT (usual for MindTrace)
+
+**Voice-over explainers (merged pack)**
+5. STICK FIGURE (`stick-figure`)
+6. ZACH D FILMS 3D (`zach-d-films`, same as `zach-3d-films`)
+
+**Quick silent animations (merged pack)**
+7. PS2 (`ps2`)
+8. SIMS (`sims`)
+9. ROBLOX (`roblox`)
+10. ANTHROPIC (`anthropic`)
+11. VOX COLLAGE (`vox`; plain "VOX" still means OTTOMAN VOX)
+12. LOW POLY (`low-poly`)
+13. MINECRAFT (`minecraft`)
+14. KURZGESAGT (`kurzgesagt`)
+15. DAN KOE (`dan-koe`)
+16. MAP ROUTE (`map-route`)
+17. BREAKDOWN (`breakdown`)
+18. GRAPH (`graph`)
+19. MINIMAL (`minimalistic-graphics`)
+
+For 1-4 follow this file. For 5-19 read
+`claude-animation-skills/skills/<folder>/SKILL.md` and follow its build steps,
+keeping this project's rules: the channel's brand kit and `voice.md`, US English,
+true and checked facts, a hook in the first 1-2 s, a loop ending, and the
+publisher step for post copy and schedule. One-time setup:
+`bash claude-animation-skills/kit/setup.sh` (`--voice` for 5 and 6).
+7-19 make short clips with no sound, mostly from fixed templates. If the owner
+sent a voice-over or a full script for one of them, say first that it needs new
+scene code plus adding the audio, and offer 1-6 instead.
 
 ## Trigger: "edit this in 2.5D stickman cartoon" / "edit this in 2D(STYLE)"
 These are the owner's one-command phrases for this skill (the plain "edit this"
@@ -10,13 +55,13 @@ below without asking questions you can answer yourself:
 - **"2.5D stickman cartoon"** (any spacing or capitals: "2.5D stick man Cartoon",
   "2.5d stickman", "stickman cartoon", "2D(STICKMAN)", "2D(TOON)") → `meta.style: 'toon'`,
   `animate/styles/toon/`. Read `styles/toon/STYLE.md` first and copy
-  `animate/projects/bubble-wrap-toon/`. **This is the default style for The Origin of Things**
+  `animate/projects/bubble-wrap-toon/`. **This is the usual style for The Origin of Things**
   (the owner changed the channel's look from OTTOMAN VOX to it in Dec 2026).
 - **Style** = the words in brackets, lower-cased, spaces and hyphens dropped
   → `animate/styles/<style>/` (`OTTOMAN` → `styles/ottoman`, `INKBLOT` →
   `styles/inkblot`, `OTTOMAN VOX` / `OTTOMAN-VOX` / `OTTOMANVOX` / `VOX` /
   "Vox style" → `styles/ottomanvox` — read its `STYLE.md` first). No style named →
-  INKBLOT for psychology / mind / behaviour topics, 2.5D STICKMAN CARTOON for everything else. A style that does
+  ask (see "FIRST: ask which style" above). A style that does
   not exist yet: say so in one line and offer to build it as a new style
   (see the end of this file) or to use Ottoman now.
 - **Voice-over** = the audio file attached in this conversation; else the
@@ -30,6 +75,59 @@ below without asking questions you can answer yourself:
   and outro line; never hard-code them in the story.
 - **Finish the whole job**: render → check → send the MP4 → publisher agent
   writes post copy + schedule rows (step 7) → commit and push.
+
+## Crew pass (Dec 2026) — the owner's "make it viral, more action" brief. Follow it for every new short.
+The owner asked the whole crew (writer, director, animator, voice and video engineer) to raise the bar. These rules
+come first; the older rules below still apply where they don't conflict.
+
+**Script (US audience, any age)**
+- Hook = the strangest true claim in 4–7 words, said on frame 0, then a 2–4 word twist ("Australia declared war
+  on birds. And the birds won!"). No "You see," openers, no throat-clearing.
+- Present tense, active verbs, short sentences (3–10 words). One idea per line. Use "you" and questions
+  ("Easy win, right? Wrong!"). Rhythm tricks: triples ("Every. Single. Crop."), a mid-video turn word (Wrong! /
+  Then, boom! / And the craziest part?) that becomes `meta.rehook`.
+- US comparisons for every big number: football fields, Olympic pools, school buses, the Statue of Liberty,
+  miles per hour against an Olympic sprinter. US spelling, units in feet, miles, gallons, Fahrenheit.
+- 105–120 words, 30–35 s, payoff line, then the last words loop into the first ("…All because Australia" →
+  "declared war on birds"). Facts still need two sources; comparisons must be checked arithmetic.
+- Sensitive facts (deaths) get one plain, respectful line, never a joke, and are never shown on screen.
+
+**Voice — the ORIGINAL Michael+Puck narrator (the owner's choice, Dec 2026: "the new one sucks")**
+- Default, always: `python3 animate/origin3d/voice_energetic.py script.txt out.wav words.json 1.22 am_michael:.5,am_puck:.5`
+  (models in `$KOKORO_DIR`, default `~/kokoro`), then ffmpeg `highpass=f=70,acompressor=threshold=-18dB:ratio=2.5:
+  attack=8:release=120` → mp3. No pitch shift, no cartoon EQ. Then `tighten.py --speed 1.1` (1.05 or 1.0 if the
+  short would fall under 30 s) to land on about 3.3–3.6 words a second. Make word starts strictly increasing after
+  tightening (the aligner can overlap at sentence joins). Write `!` and `?` in the script for natural energy.
+- The pitched-up "hyper cartoon" Puck voice (Voice A) was tried and rejected by the owner: never use it unless asked.
+
+**Direction and animation (more action, less narration)**
+- A new picture every 1.2–1.8 s; at least one moving subject in every 3D shot: people walk/run on paths
+  (`act` returns `x`/`z` plus `walk: true`), animals stampede (live standee cards moved in `tick`), waves/props
+  advance. Nobody stands still for more than one shot unless the line is about stillness.
+- The engine now does this for free: every character hops on `meta.hot` words (`meta.beat: false` turns it
+  off), squashes in on every cut, and calm poses (hang/hips/present) drift through idle gestures (`a.still: true`
+  or `meta.autoAct: false` to stop it). Choose `hot` words carefully — they are the beat the whole cast moves on.
+- Reactions on the punch words: `react: [[t, 'jump']]` for shocks, `'hop'` for wins; `fx` `punch` on triples.
+- Cameras: wide (drone/high) to set the place, then low/side for people, crash only onto an open face (never
+  into a crowd or a hat), orbit for scale. Re-check any shot that ends closer than 2.4 m.
+- Dry ground (sand, dirt) gets drifting dust and a warm horizon haze automatically (`dust: false` on the set to
+  stop it); every frame gets a film split-tone (teal shadows, `meta.splitTone: false` to stop it) and a slightly
+  stronger pop (contrast 1.1, saturation 1.2).
+
+**Crew pass 2 tools (more action, bigger text)**
+- `meta.fx` kinds: `boom:WORD!` (comic burst, 1 per ~8 s on the biggest beats), `sticker:shock|laugh|fire|100|what|money`
+  (corner sticker; not over a 2D card), `speed` (anime focus lines for chases/panic), `zoom` (hard zoom punch).
+- Reactions: `flip` (backflip), `dash` (lean into a run), `stomp`, `bounce`, plus the older jump/hop/doubletake/faint/slip.
+- `meta.popSize` (default 150) for pop words.
+- `origin3d/retime.js`: re-voice a finished short without re-storyboarding (maps every time onto the new words).
+
+**Lapses fixed in this pass — don't reintroduce them**
+- `stamp:` text may contain colons now ("stamp:9:40"). Unknown `arm` names fall back to `hang` instead of
+  breaking a cloud render chunk (it did: `phone` is a HOLD item, not an arm). The `hood` hat no longer covers the
+  eyes. Versus card titles and labels shrink to fit. `meta.pops` drop lower when a 2D card is on screen so they
+  never sit on its title; still avoid a pop that repeats the card's own number.
+- `meta.duration` must be ≥ the last word's end (round the voice length up), or the test fails.
+- Kit drawings on cards: keep them inside the middle band (scale ~.0012–.0017) so titles stay clear.
 
 ## Retention rules — read before writing anything
 **Why:** in November 2026 YouTube Studio showed **85.1% of viewers swiped

@@ -1,0 +1,526 @@
+{
+ "engine": "Kokoro am_michael:.5,am_puck:.5, 2-sentence passes",
+ "text": "The Hundred Years' War lasted one hundred sixteen years! England, 1337. King Edward the Third says, I'm the real king of France! France says, absolutely not! So they fight. Then they stop. Then they fight again! For five generations! There are long breaks, a peace treaty, even a royal wedding. Then more fighting! Along the way come longbows, the Battle of Agincourt, and a teenage hero named Joan of Arc. In 1453, France finally wins. England keeps just one town, Calais. And the name? Nobody called it that back then. French historians made it up in the 1800s, and they rounded down! So technically,",
+ "words": [
+  {
+   "w": "The",
+   "start": 0.027,
+   "end": 0.245
+  },
+  {
+   "w": "Hundred",
+   "start": 0.245,
+   "end": 0.636
+  },
+  {
+   "w": "Years'",
+   "start": 0.636,
+   "end": 0.985
+  },
+  {
+   "w": "War",
+   "start": 0.985,
+   "end": 1.203
+  },
+  {
+   "w": "lasted",
+   "start": 1.203,
+   "end": 1.551
+  },
+  {
+   "w": "one",
+   "start": 1.551,
+   "end": 1.768
+  },
+  {
+   "w": "hundred",
+   "start": 1.768,
+   "end": 2.16
+  },
+  {
+   "w": "sixteen",
+   "start": 2.609,
+   "end": 3.001
+  },
+  {
+   "w": "years!",
+   "start": 3.001,
+   "end": 3.331
+  },
+  {
+   "w": "England,",
+   "start": 3.331,
+   "end": 4.036
+  },
+  {
+   "w": "1337.",
+   "start": 4.255,
+   "end": 4.836
+  },
+  {
+   "w": "King",
+   "start": 4.929,
+   "end": 5.117
+  },
+  {
+   "w": "Edward",
+   "start": 5.117,
+   "end": 5.369
+  },
+  {
+   "w": "the",
+   "start": 5.369,
+   "end": 5.526
+  },
+  {
+   "w": "Third",
+   "start": 5.526,
+   "end": 5.746
+  },
+  {
+   "w": "says,",
+   "start": 5.746,
+   "end": 5.965
+  },
+  {
+   "w": "I'm",
+   "start": 5.965,
+   "end": 6.123
+  },
+  {
+   "w": "the",
+   "start": 6.123,
+   "end": 6.28
+  },
+  {
+   "w": "real",
+   "start": 6.28,
+   "end": 6.468
+  },
+  {
+   "w": "king",
+   "start": 6.468,
+   "end": 6.657
+  },
+  {
+   "w": "of",
+   "start": 6.657,
+   "end": 6.783
+  },
+  {
+   "w": "France!",
+   "start": 7.065,
+   "end": 7.218
+  },
+  {
+   "w": "France",
+   "start": 7.293,
+   "end": 7.616
+  },
+  {
+   "w": "says,",
+   "start": 7.616,
+   "end": 7.9
+  },
+  {
+   "w": "absolutely",
+   "start": 7.9,
+   "end": 8.386
+  },
+  {
+   "w": "not!",
+   "start": 8.386,
+   "end": 8.629
+  },
+  {
+   "w": "So",
+   "start": 8.785,
+   "end": 8.953
+  },
+  {
+   "w": "they",
+   "start": 8.953,
+   "end": 9.205
+  },
+  {
+   "w": "fight.",
+   "start": 9.205,
+   "end": 9.54
+  },
+  {
+   "w": "Then",
+   "start": 9.567,
+   "end": 9.63
+  },
+  {
+   "w": "they",
+   "start": 9.63,
+   "end": 9.694
+  },
+  {
+   "w": "stop.",
+   "start": 9.694,
+   "end": 9.767
+  },
+  {
+   "w": "Then",
+   "start": 9.945,
+   "end": 10.106
+  },
+  {
+   "w": "they",
+   "start": 10.106,
+   "end": 10.268
+  },
+  {
+   "w": "fight",
+   "start": 10.268,
+   "end": 10.456
+  },
+  {
+   "w": "again!",
+   "start": 10.456,
+   "end": 10.672
+  },
+  {
+   "w": "For",
+   "start": 10.79,
+   "end": 11.001
+  },
+  {
+   "w": "five",
+   "start": 11.001,
+   "end": 11.255
+  },
+  {
+   "w": "generations!",
+   "start": 11.255,
+   "end": 11.845
+  },
+  {
+   "w": "There",
+   "start": 11.975,
+   "end": 12.205
+  },
+  {
+   "w": "are",
+   "start": 12.205,
+   "end": 12.37
+  },
+  {
+   "w": "long",
+   "start": 12.37,
+   "end": 12.567
+  },
+  {
+   "w": "breaks,",
+   "start": 12.567,
+   "end": 12.865
+  },
+  {
+   "w": "a",
+   "start": 12.865,
+   "end": 12.963
+  },
+  {
+   "w": "peace",
+   "start": 12.963,
+   "end": 13.194
+  },
+  {
+   "w": "treaty,",
+   "start": 13.194,
+   "end": 13.491
+  },
+  {
+   "w": "even",
+   "start": 13.491,
+   "end": 13.688
+  },
+  {
+   "w": "a",
+   "start": 13.688,
+   "end": 13.787
+  },
+  {
+   "w": "royal",
+   "start": 13.787,
+   "end": 14.017
+  },
+  {
+   "w": "wedding.",
+   "start": 14.017,
+   "end": 14.347
+  },
+  {
+   "w": "Then",
+   "start": 14.511,
+   "end": 14.705
+  },
+  {
+   "w": "more",
+   "start": 14.705,
+   "end": 14.9
+  },
+  {
+   "w": "fighting!",
+   "start": 14.9,
+   "end": 15.256
+  },
+  {
+   "w": "Along",
+   "start": 15.402,
+   "end": 15.675
+  },
+  {
+   "w": "the",
+   "start": 15.675,
+   "end": 15.869
+  },
+  {
+   "w": "way",
+   "start": 15.869,
+   "end": 16.064
+  },
+  {
+   "w": "come",
+   "start": 16.064,
+   "end": 16.297
+  },
+  {
+   "w": "longbows,",
+   "start": 16.297,
+   "end": 16.726
+  },
+  {
+   "w": "the",
+   "start": 16.726,
+   "end": 16.921
+  },
+  {
+   "w": "Battle",
+   "start": 16.921,
+   "end": 17.233
+  },
+  {
+   "w": "of",
+   "start": 17.233,
+   "end": 17.388
+  },
+  {
+   "w": "Agincourt,",
+   "start": 17.388,
+   "end": 17.855
+  },
+  {
+   "w": "and",
+   "start": 17.855,
+   "end": 18.05
+  },
+  {
+   "w": "a",
+   "start": 18.05,
+   "end": 18.167
+  },
+  {
+   "w": "teenage",
+   "start": 18.167,
+   "end": 18.518
+  },
+  {
+   "w": "hero",
+   "start": 18.518,
+   "end": 18.752
+  },
+  {
+   "w": "named",
+   "start": 18.752,
+   "end": 19.024
+  },
+  {
+   "w": "Joan",
+   "start": 19.024,
+   "end": 19.258
+  },
+  {
+   "w": "of",
+   "start": 19.258,
+   "end": 19.414
+  },
+  {
+   "w": "Arc.",
+   "start": 19.414,
+   "end": 19.647
+  },
+  {
+   "w": "In",
+   "start": 19.893,
+   "end": 20.196
+  },
+  {
+   "w": "1453,",
+   "start": 20.196,
+   "end": 20.727
+  },
+  {
+   "w": "France",
+   "start": 20.727,
+   "end": 21.334
+  },
+  {
+   "w": "finally",
+   "start": 21.593,
+   "end": 22.275
+  },
+  {
+   "w": "wins.",
+   "start": 22.647,
+   "end": 22.815
+  },
+  {
+   "w": "England",
+   "start": 22.863,
+   "end": 23.181
+  },
+  {
+   "w": "keeps",
+   "start": 23.181,
+   "end": 23.428
+  },
+  {
+   "w": "just",
+   "start": 23.428,
+   "end": 23.64
+  },
+  {
+   "w": "one",
+   "start": 23.64,
+   "end": 23.816
+  },
+  {
+   "w": "town,",
+   "start": 23.816,
+   "end": 24.064
+  },
+  {
+   "w": "Calais.",
+   "start": 24.064,
+   "end": 24.381
+  },
+  {
+   "w": "And",
+   "start": 24.508,
+   "end": 24.65
+  },
+  {
+   "w": "the",
+   "start": 24.65,
+   "end": 24.792
+  },
+  {
+   "w": "name?",
+   "start": 24.792,
+   "end": 24.99
+  },
+  {
+   "w": "Nobody",
+   "start": 25.114,
+   "end": 25.375
+  },
+  {
+   "w": "called",
+   "start": 25.375,
+   "end": 25.635
+  },
+  {
+   "w": "it",
+   "start": 25.635,
+   "end": 25.766
+  },
+  {
+   "w": "that",
+   "start": 26.023,
+   "end": 26.218
+  },
+  {
+   "w": "back",
+   "start": 26.218,
+   "end": 26.414
+  },
+  {
+   "w": "then.",
+   "start": 26.414,
+   "end": 26.545
+  },
+  {
+   "w": "French",
+   "start": 26.632,
+   "end": 26.984
+  },
+  {
+   "w": "historians",
+   "start": 26.984,
+   "end": 27.513
+  },
+  {
+   "w": "made",
+   "start": 27.513,
+   "end": 27.777
+  },
+  {
+   "w": "it",
+   "start": 27.777,
+   "end": 27.954
+  },
+  {
+   "w": "up",
+   "start": 27.954,
+   "end": 28.129
+  },
+  {
+   "w": "in",
+   "start": 28.129,
+   "end": 28.305
+  },
+  {
+   "w": "the",
+   "start": 28.305,
+   "end": 28.526
+  },
+  {
+   "w": "1800s,",
+   "start": 28.526,
+   "end": 28.878
+  },
+  {
+   "w": "and",
+   "start": 28.878,
+   "end": 29.099
+  },
+  {
+   "w": "they",
+   "start": 29.099,
+   "end": 29.363
+  },
+  {
+   "w": "rounded",
+   "start": 29.363,
+   "end": 29.759
+  },
+  {
+   "w": "down!",
+   "start": 29.759,
+   "end": 30.068
+  },
+  {
+   "w": "So",
+   "start": 30.279,
+   "end": 30.415
+  },
+  {
+   "w": "technically,",
+   "start": 30.415,
+   "end": 30.888
+  }
+ ]
+}

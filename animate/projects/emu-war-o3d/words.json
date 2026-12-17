@@ -1,0 +1,596 @@
+{
+ "engine": "Kokoro michael+puck, 2-sentence passes",
+ "text": "In 1932, Australia went to war with emus. And lost. You see, after World War One, veterans became wheat farmers in Western Australia. Then about 20,000 emus showed up and started eating their crops. So the farmers asked for machine guns. The army sent Major Meredith, two soldiers, two machine guns, and 10,000 rounds of ammunition. But the emus split into tiny groups and ran. One gun jammed. They mounted a gun on a truck, but the birds were faster. After a week, the army pulled out. The Major said the emus could face machine guns like tanks. Newspapers called it the Emu War. And the emus? They're still there. And that's the story of how, in 1932,",
+ "words": [
+  {
+   "w": "In",
+   "start": 0.018,
+   "end": 0.234
+  },
+  {
+   "w": "1932,",
+   "start": 0.234,
+   "end": 0.61
+  },
+  {
+   "w": "Australia",
+   "start": 0.61,
+   "end": 1.202
+  },
+  {
+   "w": "went",
+   "start": 1.202,
+   "end": 1.525
+  },
+  {
+   "w": "to",
+   "start": 1.525,
+   "end": 1.74
+  },
+  {
+   "w": "war",
+   "start": 1.74,
+   "end": 2.009
+  },
+  {
+   "w": "with",
+   "start": 2.009,
+   "end": 2.333
+  },
+  {
+   "w": "emus.",
+   "start": 2.333,
+   "end": 2.709
+  },
+  {
+   "w": "And",
+   "start": 2.827,
+   "end": 3.013
+  },
+  {
+   "w": "lost.",
+   "start": 3.013,
+   "end": 3.273
+  },
+  {
+   "w": "You",
+   "start": 3.439,
+   "end": 3.658
+  },
+  {
+   "w": "see,",
+   "start": 3.658,
+   "end": 3.92
+  },
+  {
+   "w": "after",
+   "start": 3.92,
+   "end": 4.226
+  },
+  {
+   "w": "World",
+   "start": 4.226,
+   "end": 4.533
+  },
+  {
+   "w": "War",
+   "start": 4.533,
+   "end": 4.751
+  },
+  {
+   "w": "One,",
+   "start": 4.751,
+   "end": 5.014
+  },
+  {
+   "w": "veterans",
+   "start": 5.014,
+   "end": 5.451
+  },
+  {
+   "w": "became",
+   "start": 5.451,
+   "end": 5.801
+  },
+  {
+   "w": "wheat",
+   "start": 5.801,
+   "end": 6.107
+  },
+  {
+   "w": "farmers",
+   "start": 6.107,
+   "end": 6.501
+  },
+  {
+   "w": "in",
+   "start": 6.501,
+   "end": 6.675
+  },
+  {
+   "w": "Western",
+   "start": 6.675,
+   "end": 7.069
+  },
+  {
+   "w": "Australia.",
+   "start": 7.069,
+   "end": 7.594
+  },
+  {
+   "w": "Then",
+   "start": 7.739,
+   "end": 7.978
+  },
+  {
+   "w": "about",
+   "start": 8.221,
+   "end": 8.5
+  },
+  {
+   "w": "20,000",
+   "start": 8.5,
+   "end": 8.819
+  },
+  {
+   "w": "emus",
+   "start": 8.819,
+   "end": 9.057
+  },
+  {
+   "w": "showed",
+   "start": 9.057,
+   "end": 9.376
+  },
+  {
+   "w": "up",
+   "start": 9.376,
+   "end": 9.535
+  },
+  {
+   "w": "and",
+   "start": 9.535,
+   "end": 9.735
+  },
+  {
+   "w": "started",
+   "start": 9.735,
+   "end": 10.094
+  },
+  {
+   "w": "eating",
+   "start": 10.094,
+   "end": 10.412
+  },
+  {
+   "w": "their",
+   "start": 10.412,
+   "end": 10.691
+  },
+  {
+   "w": "crops.",
+   "start": 10.83,
+   "end": 11.018
+  },
+  {
+   "w": "So",
+   "start": 11.1,
+   "end": 11.248
+  },
+  {
+   "w": "the",
+   "start": 11.248,
+   "end": 11.433
+  },
+  {
+   "w": "farmers",
+   "start": 11.433,
+   "end": 11.765
+  },
+  {
+   "w": "asked",
+   "start": 11.765,
+   "end": 12.024
+  },
+  {
+   "w": "for",
+   "start": 12.024,
+   "end": 12.209
+  },
+  {
+   "w": "machine",
+   "start": 12.209,
+   "end": 12.541
+  },
+  {
+   "w": "guns.",
+   "start": 12.855,
+   "end": 12.991
+  },
+  {
+   "w": "The",
+   "start": 13.055,
+   "end": 13.259
+  },
+  {
+   "w": "army",
+   "start": 13.259,
+   "end": 13.505
+  },
+  {
+   "w": "sent",
+   "start": 13.505,
+   "end": 13.752
+  },
+  {
+   "w": "Major",
+   "start": 13.752,
+   "end": 14.038
+  },
+  {
+   "w": "Meredith,",
+   "start": 14.536,
+   "end": 14.987
+  },
+  {
+   "w": "two",
+   "start": 14.987,
+   "end": 15.192
+  },
+  {
+   "w": "soldiers,",
+   "start": 15.373,
+   "end": 15.824
+  },
+  {
+   "w": "two",
+   "start": 15.824,
+   "end": 16.028
+  },
+  {
+   "w": "machine",
+   "start": 16.028,
+   "end": 16.397
+  },
+  {
+   "w": "guns,",
+   "start": 16.397,
+   "end": 16.685
+  },
+  {
+   "w": "and",
+   "start": 16.685,
+   "end": 16.889
+  },
+  {
+   "w": "10,000",
+   "start": 16.889,
+   "end": 17.217
+  },
+  {
+   "w": "rounds",
+   "start": 17.217,
+   "end": 17.545
+  },
+  {
+   "w": "of",
+   "start": 17.545,
+   "end": 17.709
+  },
+  {
+   "w": "ammunition.",
+   "start": 17.709,
+   "end": 17.918
+  },
+  {
+   "w": "But",
+   "start": 17.966,
+   "end": 18.144
+  },
+  {
+   "w": "the",
+   "start": 18.144,
+   "end": 18.32
+  },
+  {
+   "w": "emus",
+   "start": 18.32,
+   "end": 18.533
+  },
+  {
+   "w": "split",
+   "start": 18.533,
+   "end": 18.78
+  },
+  {
+   "w": "into",
+   "start": 18.78,
+   "end": 18.992
+  },
+  {
+   "w": "tiny",
+   "start": 18.992,
+   "end": 19.204
+  },
+  {
+   "w": "groups",
+   "start": 19.204,
+   "end": 19.487
+  },
+  {
+   "w": "and",
+   "start": 19.487,
+   "end": 19.664
+  },
+  {
+   "w": "ran.",
+   "start": 19.664,
+   "end": 19.875
+  },
+  {
+   "w": "One",
+   "start": 19.994,
+   "end": 20.183
+  },
+  {
+   "w": "gun",
+   "start": 20.183,
+   "end": 20.372
+  },
+  {
+   "w": "jammed.",
+   "start": 20.372,
+   "end": 20.712
+  },
+  {
+   "w": "They",
+   "start": 20.961,
+   "end": 21.138
+  },
+  {
+   "w": "mounted",
+   "start": 21.138,
+   "end": 21.404
+  },
+  {
+   "w": "a",
+   "start": 21.404,
+   "end": 21.492
+  },
+  {
+   "w": "gun",
+   "start": 21.492,
+   "end": 21.639
+  },
+  {
+   "w": "on",
+   "start": 21.639,
+   "end": 21.757
+  },
+  {
+   "w": "a",
+   "start": 21.757,
+   "end": 21.845
+  },
+  {
+   "w": "truck,",
+   "start": 22.106,
+   "end": 22.343
+  },
+  {
+   "w": "but",
+   "start": 22.343,
+   "end": 22.49
+  },
+  {
+   "w": "the",
+   "start": 22.49,
+   "end": 22.637
+  },
+  {
+   "w": "birds",
+   "start": 22.637,
+   "end": 22.844
+  },
+  {
+   "w": "were",
+   "start": 22.844,
+   "end": 23.021
+  },
+  {
+   "w": "faster.",
+   "start": 23.021,
+   "end": 23.209
+  },
+  {
+   "w": "After",
+   "start": 23.27,
+   "end": 23.496
+  },
+  {
+   "w": "a",
+   "start": 23.496,
+   "end": 23.593
+  },
+  {
+   "w": "week,",
+   "start": 23.593,
+   "end": 23.818
+  },
+  {
+   "w": "the",
+   "start": 23.818,
+   "end": 23.98
+  },
+  {
+   "w": "army",
+   "start": 23.98,
+   "end": 24.174
+  },
+  {
+   "w": "pulled",
+   "start": 24.174,
+   "end": 24.431
+  },
+  {
+   "w": "out.",
+   "start": 24.431,
+   "end": 24.625
+  },
+  {
+   "w": "The",
+   "start": 24.759,
+   "end": 24.945
+  },
+  {
+   "w": "Major",
+   "start": 24.945,
+   "end": 25.206
+  },
+  {
+   "w": "said",
+   "start": 25.206,
+   "end": 25.43
+  },
+  {
+   "w": "the",
+   "start": 25.43,
+   "end": 25.616
+  },
+  {
+   "w": "emus",
+   "start": 25.616,
+   "end": 25.84
+  },
+  {
+   "w": "could",
+   "start": 25.84,
+   "end": 26.101
+  },
+  {
+   "w": "face",
+   "start": 26.101,
+   "end": 26.325
+  },
+  {
+   "w": "machine",
+   "start": 26.325,
+   "end": 26.66
+  },
+  {
+   "w": "guns",
+   "start": 26.66,
+   "end": 26.884
+  },
+  {
+   "w": "like",
+   "start": 27.432,
+   "end": 27.609
+  },
+  {
+   "w": "tanks.",
+   "start": 27.609,
+   "end": 27.763
+  },
+  {
+   "w": "Newspapers",
+   "start": 27.659,
+   "end": 28.125
+  },
+  {
+   "w": "called",
+   "start": 28.125,
+   "end": 28.436
+  },
+  {
+   "w": "it",
+   "start": 28.436,
+   "end": 28.592
+  },
+  {
+   "w": "the",
+   "start": 28.592,
+   "end": 28.786
+  },
+  {
+   "w": "Emu",
+   "start": 28.786,
+   "end": 28.981
+  },
+  {
+   "w": "War.",
+   "start": 28.981,
+   "end": 29.214
+  },
+  {
+   "w": "And",
+   "start": 29.38,
+   "end": 29.538
+  },
+  {
+   "w": "the",
+   "start": 29.538,
+   "end": 29.695
+  },
+  {
+   "w": "emus?",
+   "start": 29.695,
+   "end": 29.916
+  },
+  {
+   "w": "They're",
+   "start": 29.944,
+   "end": 30.175
+  },
+  {
+   "w": "still",
+   "start": 30.175,
+   "end": 30.355
+  },
+  {
+   "w": "there.",
+   "start": 30.355,
+   "end": 30.562
+  },
+  {
+   "w": "And",
+   "start": 30.695,
+   "end": 30.93
+  },
+  {
+   "w": "that's",
+   "start": 30.93,
+   "end": 31.306
+  },
+  {
+   "w": "the",
+   "start": 31.306,
+   "end": 31.541
+  },
+  {
+   "w": "story",
+   "start": 31.895,
+   "end": 32.224
+  },
+  {
+   "w": "of",
+   "start": 32.224,
+   "end": 32.412
+  },
+  {
+   "w": "how,",
+   "start": 32.412,
+   "end": 32.695
+  },
+  {
+   "w": "in",
+   "start": 32.695,
+   "end": 32.883
+  },
+  {
+   "w": "1932,",
+   "start": 32.883,
+   "end": 33.164
+  }
+ ]
+}
