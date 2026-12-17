@@ -1,0 +1,75 @@
+# Renders /stick-figure example reels (claude-animation-skills/skills/stick-figure/engine/examples/<name>) in the cloud.
+# Start it by pushing a change to claude-animation-skills/render-queue-stick.txt (one example name per line),
+# or Actions tab → "Render stick-figure reels" → Run workflow.
+# Then open the run → Artifacts → reel--<name> (the MP4 and a review sheet, kept 30 days).
+name: Render stick-figure reels
+on:
+  push:
+    paths: [claude-animation-skills/render-queue-stick.txt]
+  workflow_dispatch:
+    inputs:
+      reels:
+        description: Example names in engine/examples, separated by spaces
+        required: true
+        default: yellow-taxi
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      reels: ${{ steps.p.outputs.reels }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - id: p
+        env:
+          IN_REELS: ${{ github.event.inputs.reels }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          E = 'claude-animation-skills/skills/stick-figure/engine/examples'
+          names = os.environ.get('IN_REELS') or ' '.join(l.strip() for l in open('claude-animation-skills/render-queue-stick.txt') if l.strip() and not l.lstrip().startswith('#'))
+          names = [x for x in names.split() if os.path.isfile(f'{E}/{x}/web/shots.js')]
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f: f.write(f'reels={json.dumps(names)}\n')
+          print('reels:', names)
+          PY
+  render:
+    needs: plan
+    if: needs.plan.outputs.reels != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        reel: ${{ fromJSON(needs.plan.outputs.reels) }}
+    name: render ${{ matrix.reel }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - name: kit (Playwright, Kokoro voice, Parakeet word timings)
+        run: bash claude-animation-skills/kit/setup.sh --voice
+      - name: build the reel
+        env:
+          REEL: ${{ matrix.reel }}
+        run: |
+          E="$PWD/claude-animation-skills/skills/stick-figure/engine"
+          D="$RUNNER_TEMP/reels/$REEL"; mkdir -p "$(dirname "$D")"
+          cp -r "$E/template" "$D" && cp -r "$E/examples/$REEL/." "$D/"
+          WORKERS=4 bash "$E/make.sh" "$D"
+          mkdir -p out && cp "$D/$REEL.mp4" out/
+          ffprobe -v error -show_entries format=duration:stream=width,height -of default=nw=1 "out/$REEL.mp4"
+          # review sheet: 12 frames across the reel
+          dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "out/$REEL.mp4")
+          ffmpeg -v error -y -i "out/$REEL.mp4" -vf "fps=12/${dur},scale=270:-1,tile=6x2" -frames:v 1 "out/${REEL}_sheet.jpg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel--${{ matrix.reel }}
+          path: out/
+          retention-days: 30
