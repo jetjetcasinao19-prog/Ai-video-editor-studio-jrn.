@@ -21,7 +21,9 @@ cd "$DIR"; mkdir -p audio
 
 echo "== voice: $VOICE"
 case "$VOICE" in
-  keep)       [ -f audio/vo.wav ] || { [ -f audio/vo_kokoro.wav ] || "$PY" "$ENGINE/tools/tts_kokoro.py"; cp audio/vo_kokoro.wav audio/vo.wav; } ;;
+  keep)       # a reel that ships its own take (audio/vo.mp3, e.g. the Brand Origins voices) uses it as it is
+              [ -f audio/vo.wav ] || [ ! -f audio/vo.mp3 ] || ffmpeg -v error -y -i audio/vo.mp3 -ac 1 -ar 44100 audio/vo.wav
+              [ -f audio/vo.wav ] || { [ -f audio/vo_kokoro.wav ] || "$PY" "$ENGINE/tools/tts_kokoro.py"; cp audio/vo_kokoro.wav audio/vo.wav; } ;;
   kokoro)     "$PY" "$ENGINE/tools/tts_kokoro.py"; cp audio/vo_kokoro.wav audio/vo.wav ;;
   elevenlabs) "$PY" "$ENGINE/tools/tts_elevenlabs.py" audio/vo_el.mp3
               ffmpeg -v error -y -i audio/vo_el.mp3 -ac 1 -ar 44100 audio/vo.wav ;;
