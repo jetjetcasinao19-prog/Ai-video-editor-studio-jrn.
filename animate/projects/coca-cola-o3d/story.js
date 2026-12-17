@@ -13,6 +13,7 @@
 // TodayIFoundOut.
 import { LIB } from '../../origin3d/library.js';
 import { card, versus, OBJ, INK, RED, GOLD } from '../brand-origins-kit.js';
+// Dec 2026 round 4: the logo host's shot became a picture card (owner's rule: no main character or host).
 export const meta = {
   title: 'Coke Sold 9 Drinks a Day', slug: 'coca-cola-o3d', voice: 'voice.mp3', duration: 33.14,
   pace: 1.25, pulse: .025, punch: .1, camSpeed: 1.6,
@@ -61,8 +62,6 @@ export const sets = {
     props: [['fence', [-4, 0, -4]], ['table', [0, 0, -2.6]], ['billboard', [3.4, 0, -4.4], { draw: kettleCard }], ['barrel', [2.4, 0, -1.6]]],
     people: [{ who: PEM, pos: [-.8, 0, -1.8], h: 2.4, act: t => ({ expr: t < 11.6 ? 'think' : 'determined', arm: 'paint', hold: 'cup', react: [[12.4, 'nod']] }) }] }),
   city: (W, S) => LIB.modernCity(W, { crowds: [{ center: [0, 0, -1], n: 16, spread: [9, 3], era: 'modern', h: 2.2, exprs: ['happy', 'grin', 'smile', 'starstruck'], cheer: [[30.5, 32]] }] }),
-  host: (W, S) => LIB.newsroom(W, { props: [['screen', [0, 2.8, -3.6], { w: 2.4, h: 1.4, draw: tallyCard }]],
-    people: [{ who: 'host', pos: [0, 0, -.6], h: 2.4, talk: true, act: t => ({ expr: t < 24 ? 'sad' : 'deadpan', arm: 'hang' }) }] }),
 };
 
 const H = 1.5, PEM0 = [-.6, H, -1.2];
@@ -91,7 +90,7 @@ export const shots = S => [
   { set: 'pharmacy', at: 20.3, tr: ['whip', .28], A: [[0, 3.8, 3.8], [0, 1.2, -2], 56], B: [[0, 3.2, 5.6], [0, 1.2, -2], 56], cover: false },
   { at: 21.9, graphic: yearCard },
   // But here's the sad part. In 1888, Pemberton sold his share and died that same year. He never saw what happened next.
-  { set: 'host', at: 23.2, tr: ['page', .4], ...S.cam.push({ target: [0, H, -.6], d0: 4, d1: 2.6 }), cover: false },
+  { at: 23.2, tr: ['page', .4], graphic: tallyCard },
   { set: 'pharmacy', at: 24.3, tr: ['dissolve', .3], ...S.cam.pull({ target: PEM0, yaw: -10, d: 3 }), grade: ['#506080', .3], cover: false },
   { at: 26.3, graphic: card({ bg: '#e9dfc8', title: '1888', sub: 'HE SOLD HIS SHARE', draw: OBJ.jug, st: 'SOLD' }) },
   { set: 'pharmacy', at: 27.8, ...S.cam.high({ target: PEM0, yaw: 30, d: 4 }), grade: ['#506080', .35], cover: false },

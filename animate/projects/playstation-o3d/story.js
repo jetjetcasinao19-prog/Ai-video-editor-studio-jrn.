@@ -11,6 +11,7 @@
 // (about 102 million). Sources: Wikipedia "Super NES CD-ROM"; Video Games Chronicle "PlayStation at 30";
 // GamesRadar "PlayStation 25th anniversary"; Game Informer oral history (2019); TechRadar.
 import { LIB } from '../../origin3d/library.js';
+// Dec 2026 round 4: the logo host's shot became a picture card (owner's rule: no main character or host).
 export const meta = {
   title: 'Nintendo Created PlayStation', slug: 'playstation-o3d', voice: 'voice.mp3', duration: 35.78,
   pace: 1.25, pulse: .025, punch: .1, camSpeed: 1.6,
@@ -94,8 +95,6 @@ export const sets = {
     props: [['counter', [0, 0, -3]], ['shelf', [-4, 0, -4]], ['shelf', [4, 0, -4]], ['sign', [0, 3.4, -4.3], { text: 'OUT NOW · 1994' }], ['crate', [2.6, 0, -2.2]], ['crate', [-2.6, 0, -2.2]]],
     crowds: [{ center: [0, 0, -.4], n: 12, spread: [8, 2.4], era: 'modern', h: 2.2, exprs: ['starstruck', 'grin', 'happy', 'laugh'], cheer: [[29.4, 36]] }],
     people: [{ who: KEN, pos: [0, 0, -2.2], h: 2.4, act: t => ({ expr: 'proud', arm: t > 33 ? 'cheer' : 'present', hold: 'GAME CONSOLE', react: [[33.3, 'jump']] }) }] }),
-  host: (W, S) => LIB.newsroom(W, { props: [['screen', [0, 2.8, -3.6], { w: 2.4, h: 1.4, draw: (x, w, h, t) => consoleCard(x, w, h, 2) }]],
-    people: [{ who: 'host', pos: [0, 0, -.6], h: 2.4, talk: true, act: t => ({ expr: t < 34.4 ? 'smug' : 'wink', arm: t > 32 ? 'point' : 'hips' }) }] }),
 };
 
 const H = 1.5, KEN0 = [0, H, -1.4];
@@ -120,7 +119,7 @@ export const shots = S => [
   // Sony found out with everyone else.
   { set: 'expo', at: 'found', tr: ['whip', .28], A: [[0, 5.4, 6], [0, 1.2, -.4], 58], B: [[0, 4.2, 8.2], [0, 1.2, -.4], 58], speed: 1.3, cover: false },
   // Wait, why? Nintendo was scared Sony would control the discs, and the money.
-  { set: 'host', at: 'Wait,', tr: ['page', .4], ...S.cam.push({ target: [0, H, -.6], d0: 4, d1: 2.6 }), cover: false },
+  { at: 'Wait,', tr: ['page', .4], graphic: (x, w, h, t) => consoleCard(x, w, h, 2) },
   { at: 'scared', graphic: discCard },
   // Inside Sony, many wanted to walk away from games.
   { set: 'board', at: 'Inside', tr: ['zoom', .3], ...S.cam.high({ target: [0, 1.3, -2.6], yaw: 0, d: 5.4 }), cover: false },

@@ -12,6 +12,7 @@
 // Japan Patent Office; Wikipedia "History of Toyota"; Hagerty; ABC News.
 import { LIB } from '../../origin3d/library.js';
 import { card, versus, OBJ, INK, RED, GOLD } from '../brand-origins-kit.js';
+// Dec 2026 round 4: the logo host's shot became a picture card (owner's rule: no main character or host).
 export const meta = {
   title: 'Toyota Started With a Loom', slug: 'toyota-o3d', voice: 'voice.mp3', duration: 36.15,
   pace: 1.25, pulse: .025, punch: .1, camSpeed: 1.6,
@@ -62,8 +63,6 @@ export const sets = {
   garage: (W, S) => W.room({ wallTex: 'brick', wall: '#7a5a4a', floor: 'stone', window: 'day', lamp: true, grade: ['#ffb060', .1],
     props: [['model', [.6, 0, -2.6], { name: 'car_1920s', scale: 1.2, rot: .5 }], ['labbench', [-3.4, 0, -3.4]], ['shelf', [3.8, 0, -3.8]], ['frame', [-3.4, 2.6, -4.3], { w: 1.2, h: .9, draw: loomCard }]],
     people: [{ who: KIICHIRO, pos: [-1.6, 0, -1.4], h: 2.4, act: t => ({ expr: t < 24 ? 'determined' : 'proud', arm: t < 23 ? 'paint' : 'present', hold: t < 23 ? 'pen' : undefined, react: [[23.4, 'hop']] }) }] }),
-  host: (W, S) => LIB.newsroom(W, { props: [['screen', [0, 2.8, -3.6], { w: 2.4, h: 1.4, draw: loomCard }]],
-    people: [{ who: 'host', pos: [0, 0, -.6], h: 2.4, talk: true, act: t => ({ expr: t < 26 ? 'suspicious' : 'smug', arm: t < 26 ? 'chin' : 'point' }) }] }),
 };
 
 const H = 1.5, LOOM0 = [0, 2.6, -3.35];
@@ -93,7 +92,7 @@ export const shots = S => [
   { set: 'garage', at: 22.4, ...S.cam.pull({ target: [-.4, 1.2, -2], yaw: 20, d: 4 }), cover: false },
   { at: 23.6, graphic: carCard },
   // Wait, why Toyota and not Toyoda? In 1936 they changed one letter.
-  { set: 'host', at: 24.7, tr: ['page', .4], ...S.cam.push({ target: [0, H, -.6], d0: 4, d1: 2.6 }), cover: false },
+  { at: 24.7, tr: ['page', .4], graphic: loomCard },
   { at: 26.4, graphic: nameCard },
   // Toyota takes 8 strokes to write in Japanese, and 8 means luck.
   { at: 29.0, graphic: strokesCard },

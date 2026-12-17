@@ -12,6 +12,7 @@
 // tractors. Sources: Car and Driver; Motor1; SlashGear; Discovery UK; RM Sotheby's.
 import { LIB } from '../../origin3d/library.js';
 import { card, versus, OBJ, stamp } from '../brand-origins-kit.js';
+// Dec 2026 round 4: the logo host's shot became a picture card (owner's rule: no main character or host).
 export const meta = {
   title: 'Ferrari Insulted a Tractor Maker', slug: 'lamborghini-o3d', voice: 'voice.mp3', duration: 35.65,
   pace: 1.25, pulse: .025, punch: .1, camSpeed: 1.6,
@@ -61,8 +62,6 @@ export const sets = {
     props: [['model', [0, 0, -14], { name: 'factory', scale: 1.4 }], ['sign', [-3.4, 0, -4], { text: 'EST. 1963' }], ['flowerpot', [3, 0, -3]]],
     traffic: [{ a: [-30, 0, -3], b: [30, 0, -3], n: 3, kind: 'car' }],
     people: [{ who: FERRUCCIO, pos: [0, 0, -1.6], h: 2.4, act: t => ({ expr: t < 25.9 ? 'determined' : 'proud', arm: t < 25 ? 'point' : 'cheer', react: [[27.2, 'jump']] }) }] }),
-  host: (W, S) => LIB.newsroom(W, { props: [['screen', [0, 2.8, -3.6], { w: 2.4, h: 1.4, draw: tractorCard }]],
-    people: [{ who: 'host', pos: [0, 0, -.6], h: 2.4, talk: true, act: t => ({ expr: t < 32 ? 'smug' : 'grin', arm: t > 30.9 ? 'point' : 'hips' }) }] }),
 };
 
 const H = 1.5, F0 = [-1.1, H, -1.6];
@@ -88,7 +87,7 @@ export const shots = S => [
   { set: 'office', at: 15.6, tr: ['whip', .28], ...S.cam.follow({ from: [-3.6, 0, -1.6], to: [-1.1, 0, -1.6], offset: [.4, 2.2, 5], look: [0, 1.4, 0] }), cover: false },
   { set: 'office', at: 16.9, ...S.cam.side({ target: [.9, H, -3], yaw: 20, d: 3.8 }), cover: false },
   // And here's the twist. The story goes, Enzo told him to stick to tractors.
-  { set: 'host', at: 17.6, tr: ['page', .4], ...S.cam.push({ target: [0, H, -.6], d0: 4, d1: 2.6 }), cover: false },
+  { at: 17.6, tr: ['page', .4], graphic: tractorCard },
   { set: 'office', at: 18.6, tr: ['whip', .28], ...S.cam.low({ target: [.9, H, -3], yaw: 15, d: 3.2 }), cover: false },
   { set: 'office', at: 20.2, ...S.cam.crash({ target: F0, dir: [-.4, .05, 1], d0: 4.4, d1: 2.2 }), cover: false },
   // In 1963, Ferruccio opened his own car factory, less than an hour from Ferrari.

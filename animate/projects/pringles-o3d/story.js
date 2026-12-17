@@ -12,6 +12,7 @@
 // Sources: TIME (June 2008); NPR; NBC News / AP; Toledo Blade; Snopes.
 import { LIB } from '../../origin3d/library.js';
 import { card, versus, OBJ, INK, RED, GOLD } from '../brand-origins-kit.js';
+// Dec 2026 round 4: the logo host's shot became a picture card (owner's rule: no main character or host).
 export const meta = {
   title: "He's Buried in a Pringles Can", slug: 'pringles-o3d', voice: 'voice.mp3', duration: 31.53,
   pace: 1.25, pulse: .025, punch: .1, camSpeed: 1.6,
@@ -51,8 +52,6 @@ export const sets = {
   rest: (W, S) => W.outdoor({ sky: 'golden', ground: 'grass', groundOpts: { color: '#7a9a5a' }, trees: 10, birds: true, mountains: 0x8a9a7a, weather: 'leaves',
     props: [['stones', [0, 0, -2.6]], ['flowerpot', [-.6, 0, -2.3]], ['flowerpot', [.6, 0, -2.3]], ['bush', [-3.6, 0, -3]], ['bush', [3.8, 0, -3.4]], ['tree', [-6, 0, -6]]],
     people: [...[0, 1, 2].map(i => ({ who: KID(i), pos: [-1.6 + i * 1.6, 0, -1.2], h: 2.3, act: t => ({ expr: t < 27.5 ? 'sad' : 'smile', arm: i === 1 && t < 29 ? 'hold' : 'hang', hold: i === 1 && t < 29 ? 'CHIPS' : undefined, back: t < 27, react: [[28.0, 'nod']] }) }))] }),
-  host: (W, S) => LIB.newsroom(W, { props: [['screen', [0, 2.8, -3.6], { w: 2.4, h: 1.4, draw: canCard }]],
-    people: [{ who: 'host', pos: [0, 0, -.6], h: 2.4, talk: true, act: t => ({ expr: t < 16 ? 'smug' : 'shock', arm: t < 16 ? 'hips' : 'cover' }) }] }),
 };
 
 const H = 1.5, B0 = [0, H, -1.4];
@@ -73,7 +72,7 @@ export const shots = S => [
   { set: 'lab', at: 13.2, ...S.cam.crash({ target: B0, dir: [-.15, .06, 1], d0: 5, d1: 2.4 }), cover: false },
   { at: 14.2, graphic: canCard },
   // But here's the crazy part. He was so proud of it, he told his kids, when I die, bury me in one.
-  { set: 'host', at: 15.0, tr: ['page', .4], ...S.cam.push({ target: [0, H, -.6], d0: 4, d1: 2.6 }), cover: false },
+  { at: 15.0, tr: ['page', .4], graphic: canCard },
   { set: 'home', at: 16.4, tr: ['whip', .28], ...S.cam.push({ target: [0, H, -1.6], d0: 6, d1: 4 }), cover: false },
   { set: 'home', at: 17.9, ...S.cam.low({ target: [-.8, H, -1.6], yaw: 20, d: 3.2 }), cover: false },
   { at: 18.6, graphic: wishCard },
