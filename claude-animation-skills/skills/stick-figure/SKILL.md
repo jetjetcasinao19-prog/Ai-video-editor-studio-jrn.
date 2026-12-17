@@ -17,17 +17,23 @@ description: Makes a code-animated stick-figure explainer reel (9:16, 30 to 45 s
 
 Two worked examples come with it:
 - `engine/template`: "What if pirate eye patches had nothing to do with missing eyes?" (ship, sea, below deck; 29 s).
-- `engine/examples/yellow-taxi`: "Why is every taxi in New York yellow?" hosted by **Folio** (21 shots: city streets, 1915 Chicago, a car lot, a university, a color test, City Hall, a split-screen crash; 44 s). **Copy this one for new reels**: it uses the whole kit. `engine/examples/folio-sheet.js` renders Folio's turnaround, cycles and expressions.
+- `engine/examples/yellow-taxi`: "Why is every taxi in New York yellow?" (21 shots: city streets, 1915 Chicago, a car lot, a university, a color test, City Hall, a split-screen crash; 44 s). No host: the story's own people carry every shot (a New Yorker, the cop, Hertz, a 1915 passer-by, a rider, the student, the professor). **Copy this one for new reels**: it uses the whole kit.
+- `engine/examples/yellow-taxi-folio`: the same reel as it was with Folio as host. Kept only for reference and so the change can be undone.
 
-## Folio — the main character (The Origin of Things host)
-Every reel for The Origin of Things stars **Folio** (`web/folio.js`), drawn from the owner's model sheet: messy dark-brown hair swept up with a folded paper scrap tucked in it, round wire glasses, cream face, a cropped burgundy coat with a big flared collar and rolled cuffs, one gold button, a belt with a gold-capped scroll on the hip, long thin legs, tall brown boots and white gloves. Palette `FOLIO` (dark brown, burgundy, gold). Only the main character is Folio; side and background characters stay `drawStick` people.
-- `drawFolio(ctx, { x, y, s, flip, t, view: 'front'|'side'|'back', face, arms, legs, gait, lean, bob, squash, headTilt, prop, live, talk, hairSway, blush })`. His hair and the scroll on his hip swing with his motion.
-- Expressions from the sheet: `face.eyes` **`smug`** (heavy lids, one brow up), **`think`** (looking up to the side; with a hand on the chin: `arms.R = { ik: [.03, -.68], bend: -1 }`), **`excited`** (big round eyes), **`determined`** (angled brows, flat lids), plus `worried`, `shock`, `wide`, `happy`, `closed`, `spiral`, `star`, `x`. `face.mouth`: `smile smirk o open grin frown flat wavy shout talk`.
-- His props: `FHOLD.scroll(hand, angle)`, `FHOLD.spyglass()` (the scroll as a telescope), `FHOLD.tape(len, t)` (the scroll unrolled as a measuring tape), plus every `HOLD` prop.
-- Folio is the host: he is in most shots, reacting, investigating (measuring, looking through the spyglass), running through the time periods, and he hails the cab in the loop shot. The story's people (Hertz, the mayor...) stay stick people.
+## No main character (owner's rule, Dec 2026)
+New reels have **no recurring host or mascot**. Each shot is carried by the people of that story (built with `drawStick` and a cast look made with `P({...})`) and by the world itself. Pick whoever fits the moment: the inventor, a customer, a passer-by of that era, a scientist. Give each era its own clothes so the viewer reads the time period at a glance.
+- Folio (`web/folio.js`, `drawFolio`, `FHOLD`) stays in the kit only because the gaits live in that file and old reels use him. Don't put him in a new reel unless the owner asks for him again.
+- `engine/examples/folio-sheet.js` still renders his old turnaround sheet.
+
+## Realism kit (round 3)
+- **World** (`world.js`): `window.REAL = { line: .4, ink: 'rgba(24,18,30,.55)' }` sets how thin and soft object outlines are (`line: 1` is the old thick cartoon ink). Buildings, roads, sidewalks, cars, trees, grass, mountains, skies and street furniture draw with real light: key light, cast and contact shadows, textures (brick, concrete, asphalt, bark), glass reflections, car-paint gloss and aerial haze (`drawSkyline(..., { fog, hazeCol })`). Helpers: `softShadow`, `texture`, `glossOver`, `glassFill`, `tone`, `vband`, `hband`.
+- **Clouds** (`lib.js` `drawCloud`): volumetric, lit from above with a flat grey underside.
+- **People** (`chars.js`): `window.CHAR = { clothes: true }` dresses every stick person: sleeves and trousers in the outfit's colours (suit, labcoat, uniform and hoodie use the jacket colour; a dress shows bare arms; a tee has short sleeves), skin-coloured hands, bigger shoes, cloth folds and a lit, shaded head. Per person `clothes: false` brings back the bare stick limbs. Silhouettes stay plain.
+- **Dead air** (`tools/deadair.py`): `make.sh` shortens every pause in the voice-over longer than 0.16 s to 0.10 s (and trims the ends), with short crossfades. `DEADAIR=0 ./make.sh ...` turns it off; `align.py` then re-times the shots and captions to the tighter take.
+- **Editing** (`main.js`): every shot slowly pushes in (`breathe`), and every hard cut lands with a small settle punch (`cutPunch`); set them per reel with `window.EDIT = { breathe: .03, cutPunch: .06 }` or per shot. New transitions for a shot's `tr`: `spin` (fast roll and zoom through the cut), `whipUp` (vertical whip) and `smash` (a white hit and a shake on the new shot), next to `cut`, `whip`, `zoom` and `flash`. Mix them: whips for time jumps, `smash` for a punchline, `spin` for a twist.
 
 ## Movement: walk, run, jump
-Gaits work for both rigs (`drawFolio` and `drawStick`: pass `gait: walk(t)`): `walk`, `strut`, `sneak`, `run`, `sprint`, `scramble`, and `jumpPose(k)` (anticipation squat, air, landing squash; k 0..1). Legs scissor with a knee bend on the swing, the body dips at each contact, arms counter-swing, runners lean forward. Move the figure at the speed the cycle suggests (walk about 250 px/s at s 800, run about 450, sprint about 700) so the feet don't skate, and show the side view (`view: 'side'`, automatic with a gait for Folio). The old `walkLegs`/`walkArms` swung both legs the same way; they now call the new gait.
+Gaits work for `drawStick` (pass `gait: walk(t)`; `drawFolio` takes them too): `walk`, `strut`, `sneak`, `run`, `sprint`, `scramble`, and `jumpPose(k)` (anticipation squat, air, landing squash; k 0..1). Legs scissor with a knee bend on the swing, the body dips at each contact, arms counter-swing, runners lean forward. Move the figure at the speed the cycle suggests (walk about 250 px/s at s 800, run about 450, sprint about 700) so the feet don't skate, . The old `walkLegs`/`walkArms` swung both legs the same way; they now call the new gait.
 
 ## Camera (fast "Rick's clip" moves) — `web/camera.js`
 Build each shot's camera from parts: `camAdd(base, camHand(t), camCrash(lt, at), camKick(lt, [hits]), ...)`.
@@ -57,7 +63,7 @@ A reel is one folder:
   - `chars.js` the stick rig `drawStick` with hair, hats, outfits, faces, accessories, held props (`HOLD`), money (`drawBill`, `drawCoin`).
   - `world.js` the world kit: skies, skylines, brick buildings, streets, roads, cars, street furniture, trees, grass, mountains, rocks, boats, animals, weather, crowds.
   - `fx.js` pop text, speed lines, impacts, confetti, dust, exhaust, camera kicks, punch zooms, bubbles, `layer()`.
-  - `folio.js` the host Folio + the gaits; `camera.js` the camera moves.
+  - `folio.js` the gaits (and the retired host Folio); `camera.js` the camera moves.
   - `main.js` transitions, colour grade, glow, vignette, grain, captions.
 - `audio.py`: the sound for this reel, built from `sfxlib.py` (SFX + music beds + mix).
 

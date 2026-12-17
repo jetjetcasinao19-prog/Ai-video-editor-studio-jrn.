@@ -15,6 +15,9 @@ const PROF = P({ outfit: 'labcoat', cols: PAL.blue, hair: 'bald', beard: true, b
 const STUDENT = P({ cols: PAL.green, hat: 'cap', hatCol: '#7a2430', capText: 'U', hair: 'spiky', hairCol: '#6a3a1a', shoes: '#fff', live: 5 });
 const MAYOR = P({ outfit: 'suit', jacket: '#1f2a44', tie: '#e0392f', hair: 'slick', hairCol: '#8a8a8a', glasses: 'square', shoes: '#111', live: 6 });
 const LADY = P({ outfit: 'dress', cols: ['#2fb5a0', '#2fb5a0'], hair: 'long', hairCol: '#7a3a1a', shoes: '#e0392f', live: 7 });
+// period extras for the 1915 scenes (no recurring host: the story's own people carry every shot)
+const GENT = P({ outfit: 'suit', jacket: '#5b6470', tie: '#2f3a52', hat: 'cap', hatCol: '#5a5048', hair: 'slick', hairCol: '#2a1a12', shoes: '#2a1e18', live: 8 });
+const RIDER = P({ outfit: 'dress', cols: ['#7a4a6a', '#7a4a6a'], hair: 'bun', hairCol: '#3a2418', shoes: '#2a1e18', live: 9 });
 const SHADY = P({ glasses: 'shades', mustache: 'walrus', hairCol: '#222', hat: 'cap', hatCol: '#333' });
 
 // ---------- sets ----------
@@ -83,7 +86,6 @@ function university(ctx, t, cam) {
 
 // ---------- shots ----------
 const SHOTS = [];
-const F = extra => Object.assign({ live: 11 }, extra);   // Folio, the host
 const CARDS = [['#e0392f', -360], ['#2f63c9', -120], ['#3fa35b', 120], ['#ffd23a', 360]];
 // the hook street (shared with the loop ending: S18 plays the seconds just before it)
 const HOOK_CARS = [{ lane: 1, x0: -200, v: 1150, kind: 'taxi' }, { lane: 1, x0: 650, v: 1150, kind: 'taxi' }, { lane: 0, x0: 300, v: 700, kind: 'taxi' }, { lane: 0, x0: 1100, v: 700, kind: 'sedan', col: '#3a8ad8' }, { lane: 0, x0: -300, v: 700, kind: 'taxi' }];
@@ -94,7 +96,7 @@ function hookScene(ctx, lt, t) {
   const fly = lt > .55;
   for (let i = 0; i < 4; i++) { const k = clamp(lt - .55), px = 760 + i * 70, py = 1620 + (i % 2) * 30; if (!fly) drawPigeon(ctx, px, py, .9, lt, { ph: i, flip: i % 2 ? -1 : 1 }); else drawPigeon(ctx, px + k * 200 * (i % 2 ? -1 : 1), py - k * k * 900 - k * 300, .9, lt, { fly: true, ph: i }); }
   const wave = Math.sin(lt * 12) * .18;
-  drawFolio(ctx, F({ x: 380, y: 2080, s: 1120, t: lt, arms: { L: [.35, -.3], R: [2.3 + wave, .45] }, face: { eyes: 'excited', mouth: 'shout', look: [.9, -.3] }, headTilt: -.07, hairSway: [Math.sin(lt * 3) * .08 - .1, 0] }));
+  drawStick(ctx, C(NYER_OLD, { x: 380, y: 2080, s: 1120, t: lt, arms: { L: [.35, -.3], R: [2.3 + wave, .45] }, face: { eyes: 'excited', mouth: 'shout', look: [.9, -.3] }, headTilt: -.07 }));
   popText(ctx, 'TAXI!', 600, 520, 150, lt, .18, { rot: -.08 });
   motionStreaks(ctx, lt, .3, 1);
 }
@@ -106,7 +108,7 @@ SHOTS.push({ start: 1.62, end: 2.58, tr: 'zoom', draw(ctx, lt, t) {
   layer(ctx, c => { street(c, t, cam, {}); applyCam(c, cam, 1); traffic(c, t, HOOK_CARS); }, 'blur(6px)');
   applyCam(ctx, cam, 1);
   drawStick(ctx, C(COP, { x: 600, y: 2150, s: 1350, t, talk: true, arms: { L: [.9, -2.1], R: lt > .3 ? [1.75, -.15] : [2.6, .3] }, prop: HOLD.whistle(), face: { eyes: lt > hit ? 'angry' : 'normal', browAng: .35, look: [0, .1] }, headTilt: lt > hit ? .05 : 0 }));
-  applyCam(ctx, cam, 1.25); drawFolio(ctx, F({ x: 60, y: 2350, s: 1100, t, face: lt > hit ? { eyes: 'shock', mouth: 'o' } : { eyes: 'smug', mouth: 'smirk' }, arms: { L: [.3, -.2], R: [2.7, .4] } }));
+  applyCam(ctx, cam, 1.25); drawStick(ctx, C(NYER_OLD, { x: 60, y: 2350, s: 1100, t, face: lt > hit ? { eyes: 'shock', mouth: 'o' } : { eyes: 'smug', mouth: 'smirk' }, arms: { L: [.3, -.2], R: [2.7, .4] } }));
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   popText(ctx, 'BY LAW', 540, 420, 160, lt, hit, { col: '#fff', box: '#d42a2a', rot: -.12, sw: 0 });
   impact(ctx, 860, 520, lt - hit, 160);
@@ -119,7 +121,7 @@ SHOTS.push({ start: 2.58, end: 4.12, tr: 'whip', grade: SEPIA, draw(ctx, lt, t) 
   applyCam(ctx, cam, 1);
   traffic(ctx, t, [{ lane: 1, x0: 100, v: 260, kind: 'old' }, { lane: 0, x0: 700, v: 220, kind: 'old', col: '#2a2830' }, { lane: 0, x0: -100, v: 220, kind: 'old' }], { old: true });
   for (let i = 0; i < 3; i++) { const ph = (t * 3 + i / 3) % 1; puff(ctx, fx - 120 - ph * 240, 1880 - ph * 40, 30 + ph * 50, 0, '#e8dcc6', 50 + i, (1 - ph) * .8); }
-  drawFolio(ctx, F({ x: fx, y: 1900, s: 880, t, gait: g, face: { eyes: 'determined', mouth: 'grin' }, prop: FHOLD.scroll('L', .3) }));
+  drawStick(ctx, C(GENT, { x: fx, y: 1900, s: 880, t, gait: g, face: { eyes: 'determined', mouth: 'grin' }, prop: HOLD.briefcase('L') }));
   applyCam(ctx, cam, 1.6); drawStreetLamp(ctx, 1500, 2200, 700, 0);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   popText(ctx, '1915', 540, 470, 230, lt, .3, { col: '#fff4d6', font: 'Lora', rot: -.05 });
@@ -132,7 +134,7 @@ SHOTS.push({ start: 4.12, end: 7.40, tr: 'whip', grade: SEPIA, draw(ctx, lt, t) 
   carLot(ctx, t, cam);
   applyCam(ctx, cam, 1);
   drawCar(ctx, 160, 1250, .8, t, { kind: 'old', dist: 0, bounce: 0 }); drawCar(ctx, 900, 1270, .85, t, { kind: 'old', col: '#2a2830', dist: 0, bounce: 0, dir: -1 });
-  drawFolio(ctx, F({ x: 960, y: 1240, s: 420, flip: -1, t, lean: -.08, arms: { L: [.9, -2.2], R: [.3, -.2] }, face: lt > prob ? { eyes: 'worried', mouth: 'wavy' } : { eyes: 'smug', mouth: 'smirk', look: [-.8, .2] } }));
+  drawStick(ctx, C(GENT, { x: 960, y: 1240, s: 420, flip: -1, t, lean: -.08, arms: { L: [.9, -2.2], R: [.3, -.2] }, face: lt > prob ? { eyes: 'worried', mouth: 'wavy' } : { eyes: 'smug', mouth: 'smirk', look: [-.8, .2] } }));
   const sad = lt > prob;
   drawStick(ctx, C(HERTZ, { x: 540, y: 2020, s: 1120, t, arms: sad ? { L: [.15, -.05], R: [.15, -.05] } : { L: [.9, -2.2], R: lt < 1.6 ? [.9, -2.2] : [2.3, .5] }, face: sad ? { eyes: 'wide', mouth: 'wavy', browAng: -.4, browUp: 1, flush: 'blue', flushAmt: .45 } : { eyes: 'normal', mouth: lt > 1.6 ? 'grin' : 'smile', browOne: 1 }, headTilt: sad ? .08 : -.04, lean: sad ? .04 : 0 }));
   if (sad) { sweatDrop(ctx, 760, 1020 + (lt - prob) * 80, 40, clamp((lt - prob) * 4)); sweatDrop(ctx, 330, 1060 + (lt - prob) * 60, 30, clamp((lt - prob - .15) * 4)); }
@@ -152,7 +154,7 @@ SHOTS.push({ start: 7.40, end: 9.80, tr: 'whip', grade: SEPIA, draw(ctx, lt, t) 
   drawStick(ctx, C(HERTZ, { x: 1150, y: 1500, s: 520, t, flip: -1, arms: { L: [.2, -.1], R: [1.1, -1.9] }, face: { eyes: 'half', mouth: 'frown', browAng: -.3, look: [-.6, 0] }, lean: -.05 }));
   const fa = t * 7; circle(ctx, 1150 + Math.cos(fa) * 100, 1040 + Math.sin(fa * 1.3) * 30, 7); ctx.fillStyle = INK; ctx.fill();
   const tx = -200 + lt * 520, ty = 1980 - Math.abs(Math.sin(lt * 5)) * 60; ctx.save(); ctx.translate(tx, ty); ctx.rotate(lt * 6); ctx.strokeStyle = '#8a6a3a'; ctx.lineWidth = 6; for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.arc(0, 0, 40 + i * 6, i, i + 3.5); ctx.stroke(); } ctx.restore();
-  drawFolio(ctx, F({ x: fx, y: 1960, s: 820, t, gait: walk(t, { speed: 7.5 }), arms: { L: walk(t).arms.L, R: [1.6, -.4] }, prop: FHOLD.tape(.42, t), face: { eyes: 'think', mouth: 'flat', look: [.8, .3] } }));
+  drawStick(ctx, C(GENT, { x: fx, y: 1960, s: 820, t, gait: walk(t, { speed: 7.5 }), arms: { L: walk(t).arms.L, R: [1.6, -.4] }, prop: null, face: { eyes: 'think', mouth: 'flat', look: [.8, .3] } }));
 } });
 // S5 — "So he turned them into taxis!"  Folio pops up behind the car
 SHOTS.push({ start: 9.80, end: 11.40, tr: 'whip', grade: SEPIA, draw(ctx, lt, t) {
@@ -161,7 +163,7 @@ SHOTS.push({ start: 9.80, end: 11.40, tr: 'whip', grade: SEPIA, draw(ctx, lt, t)
   carLot(ctx, t, cam);
   applyCam(ctx, cam, 1);
   const peek = kf(lt, [[land, 0], [land + .25, 1, backOut]]);
-  drawFolio(ctx, F({ x: 950, y: 1640 + (1 - peek) * 300 + jumpPose(clamp((lt - land) / .6)).bob * 400, s: 620, flip: -1, t, arms: { L: [2.6, .4], R: [2.6, .4] }, face: { eyes: 'excited', mouth: 'open' } }));
+  drawStick(ctx, C(RIDER, { x: 950, y: 1640 + (1 - peek) * 300 + jumpPose(clamp((lt - land) / .6)).bob * 400, s: 620, flip: -1, t, arms: { L: [2.6, .4], R: [2.6, .4] }, face: { eyes: 'excited', mouth: 'open' } }));
   const sq = lt > land ? kf(lt, [[land, .9], [land + .3, 1, backOut]]) : 1;
   drawCar(ctx, 690, 1700, 1.25, t, { kind: 'old', dist: 0, bounce: 0, squash: sq });
   const roofY = 1700 - 52 * 1.25 - 245 * 1.25 * sq;
@@ -182,7 +184,7 @@ SHOTS.push({ start: 11.40, end: 13.40, tr: 'whip', grade: SEPIA, draw(ctx, lt, t
   traffic(ctx, t, cars, { old: true });
   const hx = wrap(320 + 240 * t, -700, 1800); rrect(ctx, hx - 60, 1450 - 52 - 290, 120, 40, 8); fillStroke(ctx, '#fff8e0', 5); text(ctx, 'TAXI', hx, 1450 - 52 - 270, 28, '#1a1a1f', null, 0, 'Poppins', 700);
   drawCrowd(ctx, 2000, t, { n: 4, s: 520, seed: 22 });
-  drawFolio(ctx, F({ x: fx, y: 1960, s: 760, t, gait: run(t, { speed: 13 }), face: { eyes: 'worried', mouth: 'wavy', look: [.3, -.3] }, headTilt: Math.sin(t * 4) * .08 }));
+  drawStick(ctx, C(GENT, { x: fx, y: 1960, s: 760, t, gait: run(t, { speed: 13 }), face: { eyes: 'worried', mouth: 'wavy', look: [.3, -.3] }, headTilt: Math.sin(t * 4) * .08 }));
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   popMark(ctx, '?', 720, 640, lt, .8, 170);
 } });
@@ -191,7 +193,7 @@ SHOTS.push({ start: 13.40, end: 14.76, tr: 'zoom', grade: SEPIA, draw(ctx, lt, t
   const cam = camAdd({ x: 540, y: 1000, z: 1.2 + lt * .14, r: -.02 + lt * .02 }, camHand(t, 3));
   rackFocus(ctx, .6, c => carLot(c, t, cam));
   applyCam(ctx, cam, 1);
-  drawFolio(ctx, F({ x: 520, y: 2180, s: 1450, t, arms: { L: [.3, -.25], R: { ik: [.03, -.68], bend: -1 } }, face: { eyes: 'think', mouth: 'o' }, headTilt: -.08 }));
+  drawStick(ctx, C(HERTZ, { x: 520, y: 2180, s: 1450, t, arms: { L: [.3, -.25], R: { ik: [.03, -.68], bend: -1 } }, face: { eyes: 'think', mouth: 'o' }, headTilt: -.08 }));
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   const cols = ['#e0392f', '#2f63c9', '#3fa35b', '#7a4bc4']; const ci = Math.floor(lt * 6) % 4;
   bubble(ctx, 790, 380, 220, lt - .15, c => { c.save(); c.scale(.0042, .0042); drawCar(c, 0, 90, 1, 0, { kind: 'old', col: cols[ci], dist: 0, bounce: 0 }); c.restore(); text(c, '?', .9, -.5, .7, '#ffd23a', INK, .1, 'Poppins', 700); }, [640, 720]);
@@ -205,7 +207,7 @@ SHOTS.push({ start: 14.76, end: 16.70, tr: 'whip', grade: SEPIA, draw(ctx, lt, t
   drawStick(ctx, C(PROF, { x: 800, y: 1690, s: 720, flip: -1, t, arms: { L: [.3, -.1], R: [1.1, -1.9] }, prop: HOLD.swatch('#ffd23a'), face: { eyes: 'normal', mouth: lt > 1.2 ? 'smile' : 'o', look: [.7, 0], browUp: lt > 1.2 ? 1 : 0 } }));
   drawStick(ctx, C(HERTZ, { x: hx, y: 1700, s: 700, t, gait: walking ? walk(t) : null, arms: walking ? undefined : { L: [.3, -.1], R: [1.5, -.4] }, talk: !walking, face: { eyes: 'normal', look: [.8, 0] } }));
   const fx = kf(lt, [[0, -450], [1.3, 60]], x => x), fw = lt < 1.3;
-  drawFolio(ctx, F({ x: fx, y: 1900, s: 820, t, gait: fw ? walk(t, { speed: 9 }) : null, view: fw ? 'side' : 'front', prop: FHOLD.scroll('L', .3), face: fw ? { eyes: 'normal', mouth: 'smile' } : { eyes: 'smug', mouth: 'smirk', look: [.9, 0] } }));
+  drawStick(ctx, C(HERTZ, { x: fx, y: 1900, s: 820, t, gait: fw ? walk(t, { speed: 9 }) : null, prop: HOLD.briefcase('L'), face: fw ? { eyes: 'normal', mouth: 'smile' } : { eyes: 'smug', mouth: 'smirk', look: [.9, 0] } }));
   ctx.setTransform(1, 0, 0, 1, 0, 0); popMark(ctx, '!', 820, 760, lt, 1.25, 120);
 } });
 // S8b — "which color you can spot from the farthest away."  Folio's scroll becomes a spyglass; vertigo dolly on the cards
@@ -221,7 +223,7 @@ SHOTS.push({ start: 16.70, end: 19.05, tr: 'whip', grade: { sepia: .25, sat: 1.0
   CARDS.forEach(([col, dx], i) => { const y = 915; const far = 1 - (i === 3 ? 0 : fade); const xx = 540 + dx * .42; line(ctx, xx, y, xx, y - 100, 6, '#7a5a3a'); rrect(ctx, xx - 55, y - 200, 110, 100, 8); ctx.fillStyle = i === 3 ? col : mix(col, '#dfe8ee', 1 - far); ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = mix('#221c22', '#dfe8ee', i === 3 ? 0 : fade * .8); ctx.stroke(); });
   if (lt > 1.5) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(540 + 360 * .42, 765, 5, 540 + 360 * .42, 765, 160); g.addColorStop(0, `rgba(255,230,90,${.6 * clamp(lt - 1.5)})`); g.addColorStop(1, 'rgba(255,230,90,0)'); ctx.fillStyle = g; ctx.fillRect(400, 600, 400, 400); ctx.restore(); }
   applyCam(ctx, v.fg, 1);
-  drawFolio(ctx, F({ x: 300, y: 2250, s: 1350, view: 'side', t, arms: { L: { ik: [.2, -.78], bend: -1 }, R: { ik: [.16, -.8], bend: -1 } }, prop: FHOLD.spyglass('R'), face: { eyes: lt > 1.6 ? 'excited' : 'determined', mouth: lt > 1.6 ? 'open' : 'flat' } }));
+  drawStick(ctx, C(STUDENT, { x: 300, y: 2250, s: 1350, t, arms: { L: { ik: [.2, -.78], bend: -1 }, R: { ik: [.16, -.8], bend: -1 } }, prop: HOLD.binoculars(), face: { eyes: lt > 1.6 ? 'excited' : 'determined', mouth: lt > 1.6 ? 'open' : 'flat' } }));
   ctx.setTransform(1, 0, 0, 1, 0, 0); popText(ctx, 'FARTHEST?', 640, 330, 100, lt, .9, { col: '#fff', box: '#2a63a8', sw: 0, out: 2.1 });
 } });
 // S9 — "The winner? Yellow!"  Folio jumps for joy
@@ -233,7 +235,7 @@ SHOTS.push({ start: 19.05, end: 20.10, tr: 'flash', draw(ctx, lt, t) {
   else for (let i = 0; i < 4; i++) { const a = lt * 9 + i * TAU / 4; rrect(ctx, 540 + Math.cos(a) * 280 - 90, 820 + Math.sin(a) * 140 - 120, 180, 240, 14); fillStroke(ctx, CARDS[i][0], 8); }
   if (lt > hit) { const sc = backOut(clamp((lt - hit) / .2)); ctx.save(); ctx.translate(540, 760); ctx.scale(sc, sc); ctx.rotate(-.05); rrect(ctx, -170, -230, 340, 460, 26); fillStroke(ctx, '#ffd23a', 12); rrect(ctx, -135, -195, 270, 300, 14); fillStroke(ctx, '#ffe36a', 6); text(ctx, '#1', 0, 170, 90, INK, null, 0, 'Poppins', 700); ctx.restore(); }
   const jp = jumpPose(clamp((lt - hit + .2) / .7));
-  drawFolio(ctx, F({ x: 780, y: 2050, s: 900, t, legs: jp.legs, arms: lt > hit ? jp.arms : { L: [.4, -.5], R: [.4, -.5] }, bob: jp.bob, squash: jp.squash, face: lt > hit ? { eyes: 'excited', mouth: 'open' } : { eyes: 'determined', mouth: 'wavy' } }));
+  drawStick(ctx, C(STUDENT, { x: 780, y: 2050, s: 900, t, legs: jp.legs, arms: lt > hit ? jp.arms : { L: [.4, -.5], R: [.4, -.5] }, bob: jp.bob, squash: jp.squash, face: lt > hit ? { eyes: 'excited', mouth: 'open' } : { eyes: 'determined', mouth: 'wavy' } }));
   confetti(ctx, 540, 760, lt, hit, 90);
   ctx.setTransform(1, 0, 0, 1, 0, 0); popText(ctx, 'YELLOW!', 540, 300, 170, lt, hit, { col: '#ffd23a' });
 } });
@@ -262,7 +264,7 @@ SHOTS.push({ start: 21.30, end: 22.95, tr: 'cut', grade: { sepia: .3, warm: .08 
   if (lt < .95) exhaust(ctx, cx - 230, 1410, t, 1);
   const seen = lt > .7;
   [[120, 1950, 'L'], [800, 1960, 'L'], [1000, 2010, 'R']].forEach(([x, y], i) => { const run = seen ? clamp((lt - .7 - i * .08) * 1.5) : 0; drawStick(ctx, Object.assign({ hat: 'none', belt: false }, CROWD_LOOKS[i * 2 % 8], { x: x + (540 - x) * run * .25, y, s: 640, t, live: i + 9, legs: run > 0 ? walkLegs(t, 14) : undefined, arms: seen ? { L: [.35, -.15], R: [2.7 + Math.sin(t * 12 + i) * .2, .2] } : undefined, face: seen ? { eyes: 'star', mouth: 'grin' } : { eyes: 'normal', mouth: 'smile', look: [-.8, 0] } })); });
-  { const rk = clamp((lt - .7) * 1.3); drawFolio(ctx, F({ x: 420 + rk * 60, y: 2010, s: 700, t, gait: rk > 0 && rk < 1 ? run(t) : null, arms: lt > .7 ? { L: [.35, -.2], R: [2.7 + Math.sin(t * 12) * .2, .3] } : undefined, face: lt > .7 ? { eyes: 'star', mouth: 'open' } : { eyes: 'normal', mouth: 'smile', look: [-.8, 0] } })); }
+  { const rk = clamp((lt - .7) * 1.3); drawStick(ctx, C(RIDER, { x: 420 + rk * 60, y: 2010, s: 700, t, gait: rk > 0 && rk < 1 ? run(t) : null, arms: lt > .7 ? { L: [.35, -.2], R: [2.7 + Math.sin(t * 12) * .2, .3] } : undefined, face: lt > .7 ? { eyes: 'star', mouth: 'open' } : { eyes: 'normal', mouth: 'smile', look: [-.8, 0] } })); }
   ctx.setTransform(1, 0, 0, 1, 0, 0); for (let i = 0; i < 3; i++) popMark(ctx, '!', 220 + i * 300, 1000 - i * 30, lt, .75 + i * .07, 120);
 } });
 // S11 — "Ka-ching!"
@@ -280,7 +282,7 @@ SHOTS.push({ start: 23.80, end: 25.40, tr: 'cut', grade: { warm: .02, sat: 1.15,
   const cam = camAdd(camKeys(lt, [[0, { x: 540, y: 900, z: .95 }], [1.6, { y: 1120, z: 1.12 }]]), camHand(t, 3));
   street(ctx, t, cam, { night: true });
   applyCam(ctx, cam, 1); traffic(ctx, t, FIFTIES, { night: true, wet: true });
-  drawFolio(ctx, F({ x: 560, y: 2080, s: 1150, t, arms: { L: [.3, -.3], R: [1.6, -1.6] }, prop: HOLD.umbrella('#e0392f'), face: { eyes: 'worried', mouth: 'wavy', look: [.8, 0] }, headTilt: .05 }));
+  drawStick(ctx, C(LADY, { x: 560, y: 2080, s: 1150, t, arms: { L: [.3, -.3], R: [1.6, -1.6] }, prop: HOLD.umbrella('#e0392f'), face: { eyes: 'worried', mouth: 'wavy', look: [.8, 0] }, headTilt: .05 }));
   applyCam(ctx, cam, 1); drawRain(ctx, t, 1.1, .2); drawSplashes(ctx, t, 1500);
   ctx.setTransform(1, 0, 0, 1, 0, 0); popText(ctx, 'NEW YORK', 300, 280, 80, lt, .15, { col: '#fff', box: '#d42a8a', sw: 0 }); popText(ctx, '1960s', 720, 300, 80, lt, .3, { col: '#1a1a1f', box: '#ffd23a', sw: 0, rot: .06 });
 } });
@@ -292,7 +294,7 @@ SHOTS.push({ start: 25.40, end: 26.68, tr: 'whip', grade: { warm: .02, sat: 1.15
   applyCam(ctx, cam, 1); traffic(ctx, t, FAKES, { night: true, wet: true });
   for (const c of FAKES) { const dir = c.lane ? 1 : -1, x = wrap(c.x0 + dir * c.v * t, -700, 1800), y = c.lane ? 1450 : 1235, s = c.lane ? 1 : .78; ctx.save(); ctx.translate(x + 40 * dir, y - 150 * s); ctx.rotate(-.15); text(ctx, 'FAKE', 0, 0, 70 * s, '#ff3b3b', '#fff', 10 * s, 'Poppins', 700); ctx.restore(); }
   const spin = Math.sin(t * 9) * .9;
-  drawFolio(ctx, F({ x: 560, y: 2080, s: 1150, t, view: Math.sin(t * 9) > .5 ? 'side' : 'front', flip: Math.sin(t * 4.5) > 0 ? 1 : -1, arms: { L: [2.6, .3], R: [1.6, -1.6] }, prop: HOLD.umbrella('#e0392f'), face: { eyes: 'spiral', mouth: 'o', look: [spin, 0] }, headTilt: spin * .12 }));
+  drawStick(ctx, C(LADY, { x: 560, y: 2080, s: 1150, t, flip: Math.sin(t * 4.5) > 0 ? 1 : -1, arms: { L: [2.6, .3], R: [1.6, -1.6] }, prop: HOLD.umbrella('#e0392f'), face: { eyes: 'spiral', mouth: 'o', look: [spin, 0] }, headTilt: spin * .12 }));
   applyCam(ctx, cam, 1); drawRain(ctx, t, 1.1, .2);
   ctx.setTransform(1, 0, 0, 1, 0, 0); popMark(ctx, '?', 300, 700, lt, .2, 150); popMark(ctx, '?', 800, 650, lt, .35, 130, '#7dff6b');
 } });
@@ -312,7 +314,7 @@ SHOTS.push({ start: 26.68, end: 29.80, tr: 'whip', draw(ctx, lt, t) {
   circle(ctx, 540, 1110, 22); fillStroke(ctx, '#2a2a30', 5); line(ctx, 540, 1130, 540, 1300, 8);
   if (lt > card) { const sc = backOut(clamp((lt - card) / .25)); ctx.save(); ctx.translate(880, 880); ctx.scale(sc, sc); ctx.rotate(.08); rrect(ctx, -150, -130, 300, 260, 18); fillStroke(ctx, '#fff', 8); ctx.save(); ctx.scale(.42, .42); drawCar(ctx, 0, 150, 1, t, { kind: 'taxi', dist: 0, bounce: 0 }); ctx.restore(); ctx.restore(); }
   for (let i = 0; i < 4; i++) { const x = 380 + i * 230; drawStick(ctx, P({ x, y: 2250, s: 700, sil: '#2a2633', shadow: false })); const fl = Math.max(0, Math.sin(t * 7 + i * 2.1)) ** 20; if (fl > .1) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; circle(ctx, x + 60, 1600, 120 * fl); ctx.fillStyle = `rgba(255,255,255,${fl})`; ctx.fill(); ctx.restore(); } }
-  applyCam(ctx, cam, 1.3); drawFolio(ctx, F({ x: 120, y: 2350, s: 1250, t, view: 'back', arms: lt > bang ? { L: [2.6, .4], R: [2.6, .4] } : { L: [.3, -.2], R: [.3, -.2] }, bob: lt > bang ? -Math.abs(Math.sin(t * 10)) * .02 : 0 }));
+  applyCam(ctx, cam, 1.3); drawStick(ctx, C(LADY, { x: 120, y: 2350, s: 1250, t, arms: lt > bang ? { L: [2.6, .4], R: [2.6, .4] } : { L: [.3, -.2], R: [.3, -.2] }, bob: lt > bang ? -Math.abs(Math.sin(t * 10)) * .02 : 0 }));
   ctx.setTransform(1, 0, 0, 1, 0, 0); popText(ctx, 'YELLOW ONLY', 540, 250, 120, lt, 2.28, { col: '#1a1a1f', box: '#ffd23a', sw: 0, rot: -.06 }); impact(ctx, 300, 1100, lt - bang, 140);
 } });
 // S15 — "And here's the crazy part."  crash zoom into Folio's excited face
@@ -321,7 +323,7 @@ SHOTS.push({ start: 29.80, end: 31.20, tr: 'zoom', draw(ctx, lt, t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0); const g = ctx.createRadialGradient(540, 900, 80, 540, 960, 1300); g.addColorStop(0, '#ffcf6a'); g.addColorStop(1, '#a3281f'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   speedLines(ctx, 540, 820, t, lt > hit ? 1 : .4);
   const cam = camAdd({ x: 540, y: 960, z: 1.0, r: 0 }, camHand(t, 4), camCrash(lt, hit, .45), camDutch(lt, hit, .07)); applyCam(ctx, cam, 1);
-  drawFolio(ctx, F({ x: 540, y: 2250, s: 1650, t, arms: lt > hit ? { L: [2.4, .9], R: [2.4, .9] } : { L: [.4, -.3], R: { ik: [.03, -.68], bend: -1 } }, face: lt > hit ? { eyes: 'excited', mouth: 'open', blush: true } : { eyes: 'think', mouth: 'o' } }));
+  drawStick(ctx, C(PROF, { x: 540, y: 2250, s: 1650, t, arms: lt > hit ? { L: [2.4, .9], R: [2.4, .9] } : { L: [.4, -.3], R: { ik: [.03, -.68], bend: -1 } }, face: lt > hit ? { eyes: 'excited', mouth: 'open', blush: true } : { eyes: 'think', mouth: 'o' } }));
   ctx.setTransform(1, 0, 0, 1, 0, 0); popText(ctx, 'WAIT...', 540, 300, 130, lt, hit, { col: '#fff' });
 } });
 // S16 — "In Singapore, yellow taxis crashed about 9% less than blue ones." (split screen)
@@ -363,7 +365,7 @@ SHOTS.push({ start: 35.20, end: 37.55, tr: 'whip', draw(ctx, lt, t) {
   drawCar(ctx, cx, 1460, 1.25, t, { kind: 'taxi', dist: cx, lights: loud && Math.sin(t * 30) > 0, face: { wide: loud, mouth: loud ? 'open' : null, brow: loud ? 1 : 0, look: [1, 0] }, squash: loud ? 1 + Math.sin(t * 40) * .03 : 1 });
   drawStick(ctx, Object.assign({ hat: 'none', belt: false }, CROWD_LOOKS[1], { x: 930, y: 2080, s: 820, t, live: 21, flip: -1, arms: lt > scream ? { L: [2.7, .3], R: [2.7, .3] } : undefined, face: lt > scream ? { eyes: 'wide', mouth: 'o', browUp: 1, look: [-1, -.3] } : { eyes: 'normal', mouth: 'smile', look: [-1, 0] }, headTilt: lt > scream ? .1 : 0 }));
   const ears = lt > scream;
-  drawFolio(ctx, F({ x: 200, y: 2100, s: 980, t, arms: ears ? { L: { ik: [-.17, -.8] }, R: { ik: [.17, -.8] } } : { L: [.4, -.3], R: [1.6, -.3] }, prop: ears ? null : FHOLD.tape(.5, t), face: ears ? { eyes: 'closed', mouth: 'shout' } : { eyes: 'determined', mouth: 'flat', look: [.9, .2] }, headTilt: ears ? Math.sin(t * 30) * .04 : 0 }));
+  drawStick(ctx, C(NYER_OLD, { x: 200, y: 2100, s: 980, t, arms: ears ? { L: { ik: [-.17, -.8] }, R: { ik: [.17, -.8] } } : { L: [.4, -.3], R: [1.6, -.3] }, prop: null, face: ears ? { eyes: 'closed', mouth: 'shout' } : { eyes: 'determined', mouth: 'flat', look: [.9, .2] }, headTilt: ears ? Math.sin(t * 30) * .04 : 0 }));
   ctx.setTransform(1, 0, 0, 1, 0, 0); popText(ctx, 'LOOK AT ME!', 540, 360, 140, lt, look, { col: '#ffd23a' });
 } });
 // S18 — "That's why every taxi in New York..." = the seconds just before the hook, so the reel loops
