@@ -42,7 +42,17 @@ jobs:
 
       - name: Install Blender
         run: |
-          sudo snap install blender --classic
+          # the snap store sometimes hangs for good (Dec 2026: 20+ minutes); give it 5 minutes, then take the
+          # official Linux build from download.blender.org (newest release folder, its linux-x64 tarball)
+          if ! timeout 300 sudo snap install blender --classic; then
+            echo "snap install hung or failed, downloading the official build instead"
+            REL=$(curl -fsSL https://download.blender.org/release/ | grep -oE 'Blender[0-9]+\.[0-9]+/' | sort -uV | tail -1)
+            TAR=$(curl -fsSL "https://download.blender.org/release/$REL" | grep -oE 'blender-[0-9.]+-linux-x64\.tar\.xz' | sort -uV | tail -1)
+            echo "using $REL$TAR"
+            curl -fsSL "https://download.blender.org/release/$REL$TAR" -o /tmp/blender.tar.xz
+            sudo mkdir -p /opt/blender && sudo tar -xJf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
+            sudo ln -sf /opt/blender/blender /usr/local/bin/blender
+          fi
           blender --version | head -1
 
       - name: Run the script
