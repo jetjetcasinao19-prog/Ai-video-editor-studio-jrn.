@@ -79,13 +79,13 @@ export const sets = {
       { who: BETTY, pos: [1.1, 0, -1.6], h: 2.3, act: t => ({ expr: t < 14.6 ? 'surprised' : t < 16.7 ? 'think' : 'laugh', arm: t > 14.6 && t < 16.7 ? 'hold' : t > 16.7 ? 'cheer' : 'hang', hold: t > 14.6 && t < 16.7 ? 'book' : undefined,
         bubble: t > 16.75 && t < 17.4 ? { text: 'SLINKY!', kind: 'shout' } : null, react: [[16.8, 'hop']] }) }] }),
   // 1945, a Philadelphia store before Christmas: shoppers walk past, then the ramp, then a crowd
-  store: (W, S) => W.room({ wallTex: 'wallpaper', wall: '#2f4a3a', floor: 'planks', floorOpts: { color: '#7a5236' }, window: 'snownight', grade: ['#ff9050', .14],
+  store: (W, S) => W.room({ wallTex: 'wallpaper', wall: '#6a8a5a', floor: 'planks', floorOpts: { color: '#8a6040' }, window: 'snownight', grade: ['#ff9050', .14],
     props: [['counter', [1.9, 0, -3.5], { w: 2.6 }], ['xmastree', [-4.2, 0, -3.4]], ['shelf', [4.4, 0, -3.8]], ['sign', [2.6, 0, -3.6], { text: 'TOYS' }], ['model', [1.3, 1.22, -3.5], { name: 'slinky', scale: 1.3 }], ['model', [2.5, 1.22, -3.5], { name: 'slinky', scale: 1.3 }], ['frame', [0, 2.8, -4.3], { w: 1.2, h: .9, draw: flopCard }]],
     people: [{ who: RICH, pos: [.4, 0, -2.6], h: 2.3, act: t => t < 23.8 ? { expr: t < 22.8 ? 'smile' : 'sad', arm: t < 22.8 ? 'present' : 'hang' } : { expr: t < 25.4 ? 'determined' : 'starstruck', arm: t < 25.4 ? 'point' : 'cheer', react: [[25.5, 'jump']] } },
       ...[0, 1, 2, 3].map(i => ({ who: SHOP(i), pos: [-5 + i * 3, 0, -1.2 - (i % 2) * .5], h: 2.2,
-        act: t => t < 19.4 ? { x: -2.4 + i * 1.6 + .6 * Math.sin(t * .7 + i * 1.7), z: -1.6 - (i % 2) * .5, walk: 1.1, flip: Math.cos(t * .7 + i * 1.7) < 0, expr: 'deadpan', arm: 'hang' }
-          : t < 24.6 || i > 1 ? { hide: true }
-          : { x: i ? 1.15 : -.35, z: -3.0, expr: 'starstruck', arm: i ? 'cheer' : 'point', react: [[25.5 + i * .08, 'jump']], pop: t < 26.2 ? '!' : null } }))] }),
+        act: t => i === 0 || i === 3 ? (t < 25.4 ? { hide: true } : { x: i ? .85 : -.05, z: -3.1, expr: 'starstruck', arm: i ? 'cheer' : 'point', react: [[25.5 + i * .03, 'jump']], pop: t < 26.2 ? '!' : null })
+          : t < 19.4 ? { x: (i === 1 ? -.7 : .7) + .3 * Math.sin(t * .8 + i * 1.7), z: -1.8, walk: 1.1, flip: Math.cos(t * .8 + i * 1.7) < 0, expr: 'deadpan', arm: 'hang' }
+          : { hide: true } }))] }),
   // today: a family staircase with a Slinky walking down it, two kids cheering
   stairs: (W, S) => W.room({ wallTex: 'plaster', wall: '#e8e2d4', floor: 'planks', floorOpts: { color: '#9a6a44' }, window: 'day', grade: ['#ffd0a0', .1],
     props: [['model', [.4, 0, -3.6], { name: 'staircase', scale: 1.5 }], ['model', [.4, 1.5, -2.2], { name: 'slinky_arch', scale: 2.2, rot: -1.57 }], ['plant', [-3.6, 0, -3.2]], ['rug', [0, .01, -1.2]]],
@@ -127,7 +127,7 @@ export const shots = S => [
   { at: 26.3, graphic: salesCard },
   // Today, you'll find Slinkys walking down stairs all over America.
   { set: 'stairs', at: 27.75, tr: ['whip', .28], ...S.cam.drone({ points: [[-4.5, 2.6, 4], [-1.5, 2.2, 2], [.6, 2.0, .8]], look: [.4, 1.4, -2.6] }), cover: false },
-  { set: 'stairs', at: 29.1, ...S.cam.low({ target: [-1.3, 1.45, -2.6], yaw: 20, d: 2.0 }), cover: false },
+  { set: 'stairs', at: 29.1, ...S.cam.low({ target: [-1.3, 1.5, -2.6], yaw: 20, d: 1.4 }), cover: false },
   // And it all started because → back to Richard and the warship, like the first shot
   { set: 'dock', at: 30.9, tr: ['dissolve', .3], ...S.cam.push({ target: R0, dir: [.14, .05, 1], d0: 6, d1: 4.4 }), speed: 1, cover: false },
 ];
