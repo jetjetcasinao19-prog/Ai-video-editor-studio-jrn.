@@ -1,1 +1,12 @@
 # 2.5D STICKMAN CARTOON shorts to render in the cloud (one project folder per line); pushing a change starts it
+# Dec 2026 round 4: Brand Origins 1-10 in the new style (Rick's clip camera, sharper detail, no host)
+playstation-o3d
+lamborghini-o3d
+nokia-o3d
+samsung-o3d
+adidas-puma-o3d
+coca-cola-o3d
+pepsi-o3d
+toyota-o3d
+corn-flakes-o3d
+pringles-o3d
