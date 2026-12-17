@@ -7,7 +7,7 @@ export const clamp = x => Math.min(1, Math.max(0, x));
 export const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
 export const eo = x => x >= 1 ? 1 : 1 - Math.pow(2, -9 * clamp(x));
 let seed = 11; export const rnd = (a = 1, b) => { seed = (seed * 16807) % 2147483647; const r = seed / 2147483647; return b === undefined ? r * a : a + r * (b - a); };
-const ramp = new THREE.DataTexture(new Uint8Array([112, 172, 255]), 3, 1, THREE.RedFormat); ramp.needsUpdate = true;
+const ramp = new THREE.DataTexture(new Uint8Array([96, 138, 182, 224, 255]), 5, 1, THREE.RedFormat); ramp.needsUpdate = true;
 const mats = new Map();
 /** Hand-painted surface detail on every 3D object (Dec 2026 quality pass): world-space paint grain in two sizes, so big
  * walls and floors never read as flat plastic, and grime where a wall meets the ground. Off: toon(c, { grain: false }). */
@@ -109,7 +109,7 @@ export function clouds(scene, n, color, y0, y1) {
 }
 export function lights(scene, skyC, groundC, sunC, sunI, pos, hemiI = 1.3, area = 14) {
   scene.add(new THREE.HemisphereLight(skyC, groundC, hemiI));
-  const s = new THREE.DirectionalLight(sunC, sunI); s.position.set(...pos); s.castShadow = true; s.shadow.mapSize.set(1024, 1024);
+  const s = new THREE.DirectionalLight(sunC, sunI); s.position.set(...pos); s.castShadow = true; s.shadow.mapSize.set(2048, 2048); s.shadow.normalBias = .02;   // round 4: crisper contact shadows
   Object.assign(s.shadow.camera, { left: -area, right: area, top: area, bottom: -area, far: 90 }); s.shadow.bias = -.0015; scene.add(s); return s;
 }
 /** The material of a 2D character in 3D: lit like the set. lx = where the light comes from across the figure

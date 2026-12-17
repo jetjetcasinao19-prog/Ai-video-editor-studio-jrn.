@@ -41,6 +41,8 @@ Build each shot's camera from parts: `camAdd(base, camHand(t), camCrash(lt, at),
 - `camCrash` crash zoom that holds; `camPunch` in-and-out punch; `camDutch` dutch tilt; `camOrbit` a fake orbit (fast arc + roll, sells depth through parallax); `camCrane` rise or drop; `camWhip` in-shot whip; `camKick` impact shake.
 - `camVertigo` dolly zoom (pass `.bg` to the backdrop layers, `.fg` to the action); `rackFocus(ctx, amt, fn)` soft background; `fgWipe` a pole sweeping across the lens; foreground layers at depth above 1 (`applyCam(ctx, cam, 1.3)`) for over-the-shoulder shots.
 - Rule: no shot without a move. One big move per shot (track, orbit, crash, crane, vertigo) plus handheld drift and kicks on the hits.
+- **Auto Rick's clip camera (round 4, Dec 2026, on by default).** On top of each shot's own camera, `rickCam` adds a move per shot from a rotation (push, punch, pan, pull, tiltup, punch, tilt, push, pan: never the same twice in a row), a 3.5% zoom bump on every caption chunk that fades in .22 s, about 2 px handheld and a tiny roll. It zooms onto the head line (y 1150) so a push never drops a face behind the caption, and it works through `applyCam` depth, so near layers move more than the sky (parallax) and everything stays sharp vector. Per shot: `move: 'pull'`, `focus: [x, y]`, `rick: false`. Per reel: `window.RICK = { push, pull, punch, pan, tilt, beat, hand, moves, focus }`. New transition `'shake'` (jitter plus blur plus zoom on both sides of the cut), like the reel's whip and zoom cuts.
+- **Clarity (round 4):** softer glow (.24) and grain (.045), frames grabbed at JPEG .97, final encode crf 15 with `-tune animation` and a light unsharp.
 
 ## First use
 This skill's folder is the "Base directory" Claude Code shows when it loads it.

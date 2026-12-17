@@ -25,6 +25,7 @@ const CHUNKS = (() => {
   ch.forEach((c, i) => { const n = ch[i + 1]; c.e = n && n.s - c.e < .5 ? n.s : c.e + .25; });
   return ch;
 })();
+const BEATS = CHUNKS.map(c => c.s); // caption chunk onsets drive the camera's beat pulse
 // caption style: all lowercase, no punctuation (hyphens become spaces; letters, digits and % stay)
 const capText = s => s.toLowerCase().replace(/[-\u2013\u2014]/g, ' ').replace(/[^\p{L}\p{N}% ]/gu, '').replace(/\s+/g, ' ').trim();
 // caption look (override in shots.js): CAPTION = { y, size, hi, emph: ['yellow', ...], emphCol, upper }
@@ -101,7 +102,10 @@ function renderFrame(f) {
   const prev = SHOTS[i - 1];
   if (prev && prev.tr === 'whip' && t < s.start + WT) { const p = 1 - easeOut((t - s.start) / WT); dx = p * 420; blur = p * 260; }
   window.T_NEW = tNew; window.SHOT_T = t;
+  const prevCut = !!(prev && (!prev.tr || prev.tr === 'cut'));
+  RC = rickCam(i, t - s.start, s.end - s.start, tNew, s, prevCut, BEATS, s.breathe ?? ED.breathe, s.cutPunch ?? ED.cutPunch);
   renderShot(bctx, i, t);
+  RC = RC0;
   // zoom / flash transitions
   let zs = 1, fl = 0;
   const ZT = .22;
@@ -114,15 +118,20 @@ function renderFrame(f) {
   if (prev && prev.tr === 'spin' && t < s.start + WT) { const p = 1 - easeOut((t - s.start) / WT); rot = -p * .28; zs = Math.max(zs, 1 + p * .55); soft = Math.max(soft, p * 45); }
   if (s.tr === 'whipUp' && i < SHOTS.length - 1 && t > s.end - WT) { const p = easeIn((t - (s.end - WT)) / WT); dy = -p * 760; soft = p * 50; }
   if (prev && prev.tr === 'whipUp' && t < s.start + WT) { const p = 1 - easeOut((t - s.start) / WT); dy = p * 760; soft = Math.max(soft, p * 50); }
+  // shake: jitter plus blur on both sides of the cut
+  if (s.tr === 'shake' && i < SHOTS.length - 1 && t > s.end - WT) { const p = easeIn((t - (s.end - WT)) / WT), sh = shake(t, 46 * p, 4); dx += sh[0]; dy += sh[1]; soft = Math.max(soft, p * 35); zs = Math.max(zs, 1 + p * .08); }
+  if (prev && prev.tr === 'shake' && t < s.start + WT) { const p = 1 - easeOut((t - s.start) / WT), sh = shake(t, 46 * p, 4); dx += sh[0]; dy += sh[1]; soft = Math.max(soft, p * 35); zs = Math.max(zs, 1 + p * .08); }
   if (s.tr === 'smash' && i < SHOTS.length - 1 && t > s.end - .05) fl = 1;
   if (prev && prev.tr === 'smash' && t < s.start + .3) { const k = (t - s.start) / .3, kf = clamp((t - s.start) / .14); fl = Math.max(fl, (1 - kf) * (1 - kf) * .9); const sh = shake(t, 26 * (1 - k), 3); dx += sh[0]; dy += sh[1]; }
   // shot life: slow push across the shot, and a settle punch on a plain cut
   const sk = clamp((t - s.start) / Math.max(.1, s.end - s.start));
-  let life = 1 + (s.breathe ?? ED.breathe) * ease(sk);
-  if (prev && (!prev.tr || prev.tr === 'cut')) life += (s.cutPunch ?? ED.cutPunch) * (1 - easeOut(clamp((t - s.start) / .24)));
+  // (with the auto camera on, breathe and the cut punch live inside it instead, so the picture is never scaled as a bitmap)
+  const rickOn = RICK.on && s.rick !== false;
+  let life = rickOn ? 1 : 1 + (s.breathe ?? ED.breathe) * ease(sk);
+  if (!rickOn && prevCut) life += (s.cutPunch ?? ED.cutPunch) * (1 - easeOut(clamp((t - s.start) / .24)));
   zs *= life;
   if (prev && prev.tr === 'flash' && t < s.start + .25) fl = Math.max(fl, 1 - (t - s.start) / .25);
-  const gr = Object.assign({ sat: 1.12, contrast: 1.06, sepia: 0, bright: 1, warm: .05, glow: .32, vignette: .3 }, window.GRADE || {}, s.grade || {});
+  const gr = Object.assign({ sat: 1.12, contrast: 1.06, sepia: 0, bright: 1, warm: .05, glow: .24, vignette: .28 }, window.GRADE || {}, s.grade || {});
   const zoomTr = (s.tr === 'zoom' || (prev && prev.tr === 'zoom'));
   composite(dx, dy, zs, rot, zoomTr ? 0 : blur, Math.max(soft, zoomTr ? blur : 0));
   // colour grade in place (one filtered copy)
@@ -136,9 +145,9 @@ function renderFrame(f) {
   if (gr.warm) { out.globalCompositeOperation = 'soft-light'; const st = out.createLinearGradient(0, 0, 0, H); st.addColorStop(0, `rgba(255,190,110,${gr.warm * 2})`); st.addColorStop(1, `rgba(40,110,160,${gr.warm * 2})`); out.fillStyle = st; out.fillRect(0, 0, W, H); out.globalCompositeOperation = 'source-over'; }
   const g = out.createRadialGradient(540, 900, 500, 540, 960, 1250); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(10,5,20,${gr.vignette})`); out.fillStyle = g; out.fillRect(0, 0, W, H);
   if (fl > 0) { out.fillStyle = `rgba(255,255,255,${clamp(fl)})`; out.fillRect(0, 0, W, H); }
-  out.globalCompositeOperation = 'overlay'; out.globalAlpha = .07; const grn = grains[f % 4]; const pat = out.createPattern(grn, 'repeat'); out.fillStyle = pat; out.translate((f * 37) % 256, (f * 91) % 256); out.fillRect(-256, -256, W + 512, H + 512);
+  out.globalCompositeOperation = 'overlay'; out.globalAlpha = (gr.grain ?? .045); const grn = grains[f % 4]; const pat = out.createPattern(grn, 'repeat'); out.fillStyle = pat; out.translate((f * 37) % 256, (f * 91) % 256); out.fillRect(-256, -256, W + 512, H + 512);
   out.restore();
   drawCaption(out, tNew);
 }
 window.renderFrame = renderFrame; window.TOTAL_FRAMES = TOTAL_FRAMES; window.DUR = DUR;
-window.grab = (q = .93) => canvas.toDataURL('image/jpeg', q);
+window.grab = (q = .97) => canvas.toDataURL('image/jpeg', q);

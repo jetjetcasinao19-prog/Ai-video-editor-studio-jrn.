@@ -452,6 +452,37 @@ def timber_house():
     bpy.ops.mesh.primitive_cone_add(radius1=4.4, radius2=0, depth=3.4, location=(0, -.4, 8.9), vertices=4, rotation=(0, 0, math.radians(45))); bpy.context.object.data.materials.append(mat((.30, .20, .14)))
     cube((1.1, .1, 1.9), (0, -2.55, .95), WOOD2)
 
+def coil(path, n_turns, r, wire, rgb, steps_per_turn=36):
+    """A metal coil (a Slinky) wound around a 3D path: path(s) -> (x, y, z) for s in 0..1."""
+    import mathutils
+    pts, N = [], int(n_turns * steps_per_turn)
+    for i in range(N + 1):
+        s = i / N; c = mathutils.Vector(path(s)); d = (mathutils.Vector(path(min(1, s + 1e-3))) - mathutils.Vector(path(max(0, s - 1e-3)))).normalized()
+        up = mathutils.Vector((0, 1, 0)) if abs(d.y) < .9 else mathutils.Vector((1, 0, 0)); a = d.cross(up).normalized(); b = d.cross(a).normalized()
+        ang = s * n_turns * 2 * math.pi; pts.append(c + a * math.cos(ang) * r + b * math.sin(ang) * r)
+    cu = bpy.data.curves.new('coil', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = wire; cu.bevel_resolution = 2
+    sp = cu.splines.new('POLY'); sp.points.add(len(pts) - 1)
+    for p_, v in zip(sp.points, pts): p_.co = (v.x, v.y, v.z, 1)
+    o = bpy.data.objects.new('coil', cu); bpy.context.collection.objects.link(o); cu.materials.append(mat(rgb))
+    bpy.context.view_layer.objects.active = o; o.select_set(True); bpy.ops.object.convert(target='MESH'); return o
+
+def slinky():
+    """A Slinky standing on end: 60 flat turns of steel wire, 0.3 m wide (a hero size, 4x life) and 0.2 m tall."""
+    coil(lambda s: (0, 0, .012 + s * .2), 60, .15, .007, (.78, .80, .83))
+
+def slinky_arch():
+    """A Slinky mid-step, the classic walking arch: one end on a step, the other 0.3 m lower, bent over the top."""
+    coil(lambda s: (-.22 + .44 * s, 0, .16 * math.sin(math.pi * s) + (1 - s) * .22 + .02), 70, .15, .007, (.78, .80, .83))
+
+def staircase():
+    """A home staircase, 1.2 m wide and 1.6 m tall: 8 wooden steps climbing away from the camera (+y here, -z in the engine),
+    white risers facing the viewer, a banister on round posts. The top step's front edge is at y = 1.82, z = 1.6."""
+    for i in range(8):
+        y = i * .28
+        cube((1.2, .30, .04), (0, y, .2 * (i + 1)), WOOD2); cube((1.2, .02, .2), (0, y - .14, .2 * i + .1), CREAM)
+        cube((1.2, .28, .2 * i + .18), (0, y, (.2 * i + .18) / 2), (.55, .40, .28))
+        cyl(.018, .8, (.56, y, .2 * (i + 1) + .4), CREAM, 8)
+    rod((.56, -.3, 1.0), (.56, 7 * .28 + .1, 2.4), .035, WOOD2); cyl(.05, 1.2, (.56, -.3, .6), WOOD2, 12)
 
 PROPS = {'temple': temple, 'amphora': amphora, 'trireme': trireme, 'trojan_horse': trojan_horse, 'liberty': liberty,
          'terracotta': terracotta, 'radarange': radarange, 'bugle': bugle, 'stone_bridge': stone_bridge, 'hoplite_shield': hoplite_shield,
@@ -460,7 +491,8 @@ PROPS = {'temple': temple, 'amphora': amphora, 'trireme': trireme, 'trojan_horse
          'chariot': chariot, 'burial_pit': burial_pit, 'tent': tent, 'lantern': lantern, 'flag_pole': flag_pole,
          'sailing_ship': sailing_ship, 'castle_tower': castle_tower, 'car_1920s': car_1920s, 'radio_mic': radio_mic, 'factory': factory,
          'army_truck': army_truck, 'warship': warship, 'molasses_tank': molasses_tank, 'palace': palace, 'lattice_tower': lattice_tower,
-         'round_tower': round_tower, 'el_train': el_train, 'bread_oven': bread_oven, 'timber_house': timber_house}
+         'round_tower': round_tower, 'el_train': el_train, 'bread_oven': bread_oven, 'timber_house': timber_house,
+         'slinky': slinky, 'slinky_arch': slinky_arch, 'staircase': staircase}
 # ---------------------------------------------------------------------------------------------------------------
 names = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 names = [n for n in names if n in PROPS] or list(PROPS)

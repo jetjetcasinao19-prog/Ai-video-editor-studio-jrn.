@@ -4,6 +4,11 @@ function mix(a, b, t) { const A = hex2rgb(a), B = hex2rgb(b); return `rgb(${A.ma
 
 function applyCam(ctx, cam, depth = 1) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
+  // the auto camera (camera.js rickCam), in screen space, scaled by depth for parallax
+  if (typeof RC !== 'undefined' && RC && (RC.z !== 1 || RC.ox || RC.oy || RC.r)) {
+    const dd = Math.min(1.4, depth), zd = 1 + (RC.z - 1) * dd;
+    ctx.translate(RC.fx + RC.ox * dd, RC.fy + RC.oy * dd); ctx.rotate(RC.r * dd); ctx.scale(zd, zd); ctx.translate(-RC.fx, -RC.fy);
+  }
   const z = 1 + (cam.z - 1) * depth;
   ctx.translate(W / 2, H / 2); ctx.rotate((cam.r || 0) * depth); ctx.scale(z, z);
   ctx.translate(-(540 + (cam.x - 540) * depth), -(960 + (cam.y - 960) * depth));

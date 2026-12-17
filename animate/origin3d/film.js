@@ -39,7 +39,7 @@ const viseme = (t, spk) => { const x = wordAt(t, spk); if (!x) return 'M'; const
 const ctx = { at, talk, viseme, gesture, shot: 0, words: Wd, T, energy: meta.energy ?? 1 };   // energy: how much speakers bounce with the words
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-const SS = +(Q.get('ss') || meta.ss || 1.25);   // draw the 3D bigger, then shrink: cleaner edges (meta.ss = 1 for drafts)
+const SS = +(Q.get('ss') || meta.ss || 1.5);   // draw the 3D bigger, then shrink: cleaner edges and finer detail (round 4: 1.5; meta.ss = 1 for drafts)
 renderer.setSize(Math.round(Wn * SS), Math.round(H * SS), false); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const camera = new THREE.PerspectiveCamera(45, 9 / 16, .1, 900);
 // ---- camera moves: a shot can be { set, at, ...cam.orbit({…}) } ----
@@ -172,9 +172,20 @@ function faceRescue(set) {
   turn(1); const c1 = cost(look());   // the full turn: how much better (or worse, with other faces in the frame) does it make the picture?
   turn(c0 > 1e-3 ? clamp((c0 - c1) / c0 * 2) : 0);   // all of the turn when it clearly helps, none when it would cut other faces, smoothly in between
 }
+// round 4, Rick's clip camera: the lens never rests. Every spoken beat (a new caption chunk) lands as a quick 4% punch-in that
+// decays in .22 s, and a plain cut settles with a small punch. meta.rick = false turns it off; meta.rick = { beat, cut } tunes it.
+const RICKM = meta.rick === false ? null : Object.assign({ beat: .04, beatDur: .22, cut: .06 }, typeof meta.rick === 'object' ? meta.rick : {});
+const RICKB = []; { let last = -9; for (const w of Wd) if (w.start - last >= .38) { RICKB.push(w.start); last = w.start; } }
+function rickFov(i, t) {
+  if (!RICKM || SEG[i].graphic || SEG[i].rick === false) return 1;
+  let z = 0, b = -9; for (const x of RICKB) { if (x <= t) b = x; else break; }
+  const bk = (t - b) / RICKM.beatDur; if (bk >= 0 && bk < 1) z += RICKM.beat * (1 - bk) * (1 - bk);
+  const u = t - SEG[i].t; if (i && !SEG[i].tr && !SEG[i].fast && u < .24) z += RICKM.cut * (1 - u / .24) ** 2;
+  return 1 / (1 + z);
+}
 function render3d(i, t) {
   const s = SEG[i], set = SETS[s.set], p = pose(i, t); ctx.shot = i; ctx.cutT = s.t;
-  camera.position.copy(p.p); camera.fov = p.fov; camera.updateProjectionMatrix();
+  camera.position.copy(p.p); camera.fov = p.fov * rickFov(i, t); camera.updateProjectionMatrix();
   if (set.bounds && s.inside !== false) { const B = set.bounds; camera.position.x = cl(camera.position.x, -B.x, B.x); camera.position.y = cl(camera.position.y, B.y[0], B.y[1]); camera.position.z = cl(camera.position.z, B.z[0], B.z[1]); }
   else if (camera.position.y < .2) camera.position.y = .2;
   const hand = s.handheld ?? (s.auto ? 1.7 : 1); camera.position.x += (Math.sin(t * 2.3) * .012 + Math.sin(t * 5.1) * .006) * hand; camera.position.y += Math.sin(t * 2.9) * .012 * hand;

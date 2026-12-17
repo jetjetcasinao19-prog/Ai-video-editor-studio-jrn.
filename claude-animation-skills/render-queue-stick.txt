@@ -1,2 +1,3 @@
 # /stick-figure example reels to render in the cloud (one example name per line); pushing a change starts it
+# round 4: Rick's clip camera
 yellow-taxi

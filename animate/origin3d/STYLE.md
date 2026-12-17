@@ -333,3 +333,7 @@ lines, no cut punch, a gentle word punch (≤ .04) — smooth moving shots inste
 about 23 shots a minute, low and wide angles, one or two long journey moves, a light change in the last act
 (`meta.light` near 80 % of the length), captions one or two words at ~70 % height, sharp pictures. Use it on every new
 2.5D short.
+
+### Round 4 (Dec 2026): Rick's clip camera and super realistic detail
+- `film.js` adds a beat pulse to every shot's own camera: a 4% zoom (through fov) on each spoken word that starts a new chunk (at least .38 s apart), fading in .22 s, plus a 6% punch that settles right after each cut. Turn it off with `meta.rick: false`, or tune it with `meta.rick: { beat, beatDur, cut }`.
+- Detail: supersampling 1.5x by default (was 1.25), a 5-step toon ramp (softer, rounder shading), 2048 shadow maps with a normal bias (crisp contact shadows without acne), and a slightly stronger final unsharp in `make.py`.
