@@ -1,4 +1,3 @@
 # 2.5D STICKMAN CARTOON shorts to render in the cloud (one project folder per line); pushing a change starts it
-# round 4 samples, second pass: Slinky framing fixes, prop shadow fix
+# round 4 samples, third pass: Slinky store and stairs reframed
 slinky-o3d
-mickey-mouse-r3-o3d
