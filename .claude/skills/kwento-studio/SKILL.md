@@ -1,6 +1,6 @@
 ---
 name: kwento-studio
-description: Use when the owner says "Kwento Studio" or "kwento short", or wants a vertical Tagalog or Taglish cartoon story short made with that program. Points to the owner's private kwento-studio repository, where the program and its full guide live.
+description: Use when the owner says "edit this in kwento studio" (any spacing or capitals), "Kwento Studio" or "kwento short", or wants a vertical Tagalog or Taglish cartoon story short made with that program. Points to the owner's private kwento-studio repository, where the program and its full guide live.
 ---
 
 # Kwento Studio (pointer)
